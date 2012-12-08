@@ -5,13 +5,7 @@ import android.widget.RemoteViews;
 
 public class ServiceThreads {
 	static  class ScrollThread extends Thread {
-		
-/*		01-22 01:28:11.703 E/AndroidRuntime(11527): FATAL EXCEPTION: Thread-44133
-		01-22 01:28:11.703 E/AndroidRuntime(11527): java.lang.StringIndexOutOfBoundsException: length=61; index=62
-		01-22 01:28:11.703 E/AndroidRuntime(11527): at java.lang.String.indexAndLength(String.java:589)
-		01-22 01:28:11.703 E/AndroidRuntime(11527): at java.lang.String.substring(String.java:1448)
-		01-22 01:28:11.703 E/AndroidRuntime(11527): at se.locutus.sl.realtidhem.ServiceThreads$ScrollThread.run(ServiceThreads.java:37)*/
-		
+			
 		private AppWidgetManager manager;
 		private WidgetConfiguration config;
 		private boolean running = true;
