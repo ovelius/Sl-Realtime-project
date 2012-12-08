@@ -1,0 +1,23 @@
+application: slrealtime
+version: 5
+runtime: python
+api_version: 1
+
+handlers:
+  
+
+- url: /g/.*
+  script: g.py
+
+- url: /plan/.*
+  script: plan.py
+
+- url: /pos/.*
+  script: pos.py
+  
+- url: /admin/.*
+  script: admin.py
+  login: admin
+
+- url: .*
+  script: main.py

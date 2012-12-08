@@ -1,0 +1,58 @@
+<html>
+<head>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.5.1/jquery.min.js" ></script>
+<script type="text/javascript"> 
+	function loadImg(src, id) {
+        var img = new Image();
+        $(img).load(function () {
+            //$(this).css('display', 'none'); // .hide() doesn't work in Safari when the element isn't on the DOM already
+			$(id).append(this);
+            $(id).fadeIn();
+        }).error(function () {
+            // notify the user that the image could not be loaded
+        }).attr('src', src);
+    }
+	function fetchDeps(sid) {
+		var i = 0;
+		$.get('./?fetchDep='+sid, function(data) {
+			$('#d'+sid).html('');
+			$(data).each( function() {
+					if( i > 3) {
+						$('#d'+sid).append(this+"<br>");
+						i = 0;
+					} else {
+						$('#d'+sid).append(this+", ");
+					}
+					i = i +1;
+			});
+		});
+		return false;
+	}
+	
+	function loadBox(key,boxType) {
+		$.get('./?'+boxType+'='+key, function(data) {
+			$('#s'+key).html(data);
+		});
+	}
+</script> 
+</head>
+<h3>Stored positions ( {{ count}})</h3>
+<table>
+<tr><th>Name</th><th>Key(SID)</th><th>Departures</th><th>Location</th><th>SmallBox</th><th>LargeBox</th></tr>
+{% for pos in positions %}
+<tr><td>{{ pos.name }}</td><td>{{ pos.sid }}</td><td style="width:500px" id="d{{ pos.sid }}"><a href="#" onclick="return fetchDeps({{ pos.sid }})">{{  pos|countDepartures  }}</a></td><td>
+<a href="http://maps.google.com/maps?f=q&source=s_q&hl=en&z=14&geocode=&q={{ pos.location.lat }},{{ pos.location.lon }}" 
+onclick="loadImg('http://maps.google.com/maps/api/staticmap?&zoom=15&size=512x512&maptype=roadmap&markers=color:blue%7Clabel:S%7C{{ pos.location.lat }},{{ pos.location.lon }}&sensor=false','#map{{ pos.sid }}'); return false;" >{{ pos.location }}</a>
+<div id="map{{ pos.sid }}" style="display:none">
+</div>
+</td>
+<td id="s{{ pos.smallbox.key }}"><a href="#" onclick="loadBox('{{ pos.smallbox.key }}','smallBoxKey'); return false;">{{ pos.smallbox }}</a></td>
+<td id="s{{ pos.largebox.key }}"><a href="#" onclick="loadBox('{{ pos.largebox.key }}','largeBoxKey'); return false;">{{ pos.largebox }}</a></td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="./?offset={{ offset }}">Nästa...</a>
+
+</html>
+

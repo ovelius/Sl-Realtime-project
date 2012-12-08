@@ -1,0 +1,58 @@
+<html>
+
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.5.1/jquery.min.js" ></script>
+<script type="text/javascript"> 
+	function setForced(key,a) {
+		var current = $(a).html();
+		if( current == 'False'){
+			$.get('./?setForced=True&key='+key, function(data) { if( data != '') {
+				$(a).html('True');
+			} });
+		} else {
+			$.get('./?setForced=False&key='+key, function(data) { if( data != '') {
+				$(a).html('False');
+			} });
+		}
+		return false;
+	}
+</script> 
+
+<form method="post">
+<table>
+<tr><td>Longmessage:</td><td><input name="longMessage"></td></tr>
+<tr><td>Shortmessage:</td><td><input name="shortMessage"></td></tr>
+<tr><td>URL:</td><td><input name="url"></td></tr>
+<tr><td>Api:</td><td><input name="apiVersion"></td></tr>
+</table>
+<input type="submit">
+</form>
+
+
+<table>
+<tr><th>Edit</th><th>LongMessage</th><th>ShortMessage</th><th>ApiVersion</th><th>ForceUpdate</th><th>URL</th><th>openCount</th></tr>
+{% for msg in messages %}
+<tr>
+<td><a href="./?key={{ msg.key }}">edit</a></td>
+<td>{{ msg.longMessage|escape }}</td>
+<td>{{ msg.shortMessage|escape }}</td>
+<td>{{ msg.apiVersion }}</td>
+<td><a href="#" onclick="return setForced('{{msg.key}}',this)">{{ msg.msgForced }}</a></td>
+<td>{{ msg.url }}</td>
+<td>{{ msg.openCount }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<p> Memcache Stats: {{ hitrate }} %</p>
+<p> Memcache Data hit: {{ mdata }} kb </p>
+
+
+<p> Hello template world!</p>
+<p> Stats:</p>
+<table>
+<tr><th>key</th><th>count</th></tr>
+{% for key in apistats %}
+<tr><td>{{ key }}</td><td>{{ apistats }}</td></tr>
+{% endfor %}
+</table>
+</html>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DPS xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www1.sl.se/realtidws/">
+  <LatestUpdate>2011-12-10T23:51:34.8672464+01:00</LatestUpdate>
+  <ExecutionTime>00:00:00.3124940</ExecutionTime>
+  <Buses>
+    <DpsBus>
+      <SiteId>9191</SiteId>
+      <StopAreaNumber>10130</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Medborgarplatsen</StopAreaName>
+      <LineNumber>66</LineNumber>
+      <Destination>Sofia</Destination>
+      <TimeTabledDateTime>2011-12-10T23:51:48</TimeTabledDateTime>
+      <ExpectedDateTime>2011-12-10T23:51:48</ExpectedDateTime>
+      <DisplayTime>0 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9191</SiteId>
+      <StopAreaNumber>10130</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Medborgarplatsen</StopAreaName>
+      <LineNumber>59</LineNumber>
+      <Destination>Norra Hammarbyhamnen</Destination>
+      <TimeTabledDateTime>2011-12-11T00:05:00</TimeTabledDateTime>
+      <ExpectedDateTime>2011-12-11T00:05:00</ExpectedDateTime>
+      <DisplayTime>13 min</DisplayTime>
+    </DpsBus>
+  </Buses>
+  <Metros />
+  <Trains />
+  <Trams />
+</DPS>

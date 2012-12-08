@@ -1,0 +1,18 @@
+﻿<UserControl x:Class="PhoneApp101.WindowsPhoneControlBack"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    FontFamily="{StaticResource PhoneFontFamilyNormal}"
+    FontSize="{StaticResource PhoneFontSizeNormal}"
+    Foreground="{StaticResource PhoneForegroundBrush}"
+    d:DesignHeight="173" d:DesignWidth="173">
+
+    <Grid x:Name="LayoutRoot" Width="173" Height="173" Background="{StaticResource PhoneAccentBrush}" >
+        <TextBlock TextWrapping="Wrap" Margin="0,74,13,12" FontSize="16" HorizontalAlignment="Right" Width="155" Foreground="White" Text="11 kungsträdgården 11 min, akalla 22 min" x:Name="minline" />
+        <TextBlock TextWrapping="NoWrap" x:Name="title" Text="TextBlock" VerticalAlignment="Top" d:LayoutOverrides="Width" Foreground="White" Height="32" Margin="5,10,12,0" />
+        <TextBlock Margin="5,46,8,0" TextWrapping="NoWrap" x:Name="timeStampText" Text="Uppdaterad 21:45" VerticalAlignment="Top" Foreground="White" d:LayoutOverrides="VerticalAlignment" Height="22" FontSize="13.333"/>
+        <Image Height="25"  HorizontalAlignment="Left" Margin="140,10,0,0" Name="subIMG" Stretch="Fill" VerticalAlignment="Top" Width="25" Source="/PhoneApp101;component/sub.png" />
+    </Grid>
+</UserControl>

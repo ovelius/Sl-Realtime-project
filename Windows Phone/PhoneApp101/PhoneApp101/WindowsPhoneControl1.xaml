@@ -1,0 +1,20 @@
+﻿<UserControl x:Class="PhoneApp101.WindowsPhoneControl1"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    FontFamily="{StaticResource PhoneFontFamilyNormal}"
+    FontSize="{StaticResource PhoneFontSizeNormal}"
+    Foreground="{StaticResource PhoneForegroundBrush}"
+    d:DesignHeight="173" d:DesignWidth="173">
+
+    <Grid x:Name="LayoutRoot" Width="173" Height="173" Background="{StaticResource PhoneAccentBrush}" >
+        
+        <TextBlock TextWrapping="NoWrap" Height="35" Margin="12,72,0,0"  VerticalAlignment="Top" Foreground="White" FontSize="16" Text="11 kungsträdgå" Name="line1" HorizontalAlignment="Left" Width="148" />
+        <TextBlock TextWrapping="NoWrap" Margin="0,0,13,8" FontSize="50" HorizontalAlignment="Right" Width="155" Foreground="White" Text="1 min" x:Name="minline" Height="74" VerticalAlignment="Bottom" />
+        <TextBlock TextWrapping="NoWrap" x:Name="title" Text="TextBlock" VerticalAlignment="Top" d:LayoutOverrides="Width" Foreground="White" Height="32" Margin="12,10,12,0" />
+        <TextBlock Margin="12,46,8,0" TextWrapping="NoWrap" x:Name="timeStampText" Text="Uppdaterad 21:45" VerticalAlignment="Top" Foreground="White" d:LayoutOverrides="VerticalAlignment" Height="22" FontSize="13.333"/>
+        <Image Height="25" HorizontalAlignment="Left" Margin="140,10,0,0" Name="subIMG" Stretch="Fill" VerticalAlignment="Top" Width="25" Source="/PhoneApp101;component/sub.png" />
+    </Grid>
+</UserControl>

@@ -1,0 +1,140 @@
+package se.locutus.util;
+
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.HashMap;
+import java.util.Map;
+
+import javax.servlet.http.HttpServletRequest;
+
+import se.locutus.db.SQLWrapper;
+
+public class DepartureStatistics extends Thread {
+	
+	private static HashMap<String, DeviationTemp> deviations = new HashMap<String,DeviationTemp>(); 
+	private HashMap<String,DeviationTemp> flushItems;
+	public static final long MINUTES = 5*60*1000;
+	private static TimedDataSample deviationSamples = new TimedDataSample(240, MINUTES);
+	
+	public static TimedDataSample getDeviationSamples() {
+	  return deviationSamples;
+	}
+	
+	private static class DeviationTemp {
+		long sid;
+		String departureName;
+		long scheduleTime;
+		long absdiff;
+		long ts;
+		
+		public DeviationTemp(long sid,String departureName,long scheduleTime,long absdiff) {
+			this.sid = sid;
+			this.departureName = departureName;
+			this.scheduleTime = scheduleTime;
+			this.absdiff = absdiff;
+			ts = System.currentTimeMillis();
+		}
+		
+		boolean save() {
+			try {
+				PreparedStatement p = SQLWrapper.createPreparedStatement("INSERT INTO `statistics` (sid,departureName,scheduleTime,absdiff,ts) VALUES (?,?,?,?,?) ON DUPLICATE KEY UPDATE "+
+				 "sid = VALUES(sid), departureName = VALUES(departureName), scheduleTime=VALUES(scheduleTime),absdiff= VALUES(absdiff),  ts=VALUES(ts)");
+				
+				p.setLong(1, sid);
+				p.setString(2, departureName);
+				p.setLong(3, scheduleTime);
+				p.setLong(4,absdiff);
+				p.setLong(5, ts);
+			
+			return p.executeUpdate() == 1;
+			} catch (SQLException e) {
+				e.printStackTrace();
+				return false;
+			}
+		}
+	}
+
+	public static void createTable() {
+		Statement st = SQLWrapper.createStatement();
+		try {
+			st.executeUpdate("CREATE TABLE IF NOT EXISTS `statistics` (`sid` INT NOT NULL ,"+
+					 "departureName VARCHAR(100) NOT NULL," +
+					 "scheduleTime BIGINT NOT NULL," +
+					 "absdiff BIGINT NOT NULL," +
+					 "PRIMARY KEY(sid,scheduleTime,departureName)," +
+					 "ts BIGINT NOT NULL" +
+					 ")");			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
+
+	public void run() {
+		if(flushItems != null) {
+			Debug.print(getClass(), "Flushing departure statistics "+flushItems.size());
+			if(flushItems.size() > 0) {
+				for(DeviationTemp dt : flushItems.values()) {
+					if(!dt.save()) {
+						Debug.print(getClass(), "Unable to save statistic: "+dt);
+					}
+				}
+				flushItems.clear();
+			}
+		}
+	}
+
+	public static void getStatistics(Map<String, String> map,
+				HttpServletRequest request) {		 
+		map.put("ItemCount", ""+deviations.size());
+	 }
+	
+	
+	public DepartureStatistics(HashMap<String,DeviationTemp> flushItems) {
+		this.flushItems = flushItems;
+	}
+	
+	public static final int FLUSH_SIZE = 250;
+	private static Thread shutDownHook;
+
+	public static void registerDeparture(long siteId,String lineDef, long scheduledTime, long expected) {
+	  long absdiff = expected-scheduledTime;
+
+	  if (absdiff > ViewDepartureStatistics.HOURS ||
+	      absdiff < -ViewDepartureStatistics.HOURS) {
+	    Debug.print(DepartureStatistics.class, "Dropping insane record");
+      return; 
+    }
+	  
+	  deviationSamples.Collect(absdiff/1000.0);
+		DeviationTemp dt = new DeviationTemp(siteId, lineDef,scheduledTime, absdiff);
+		deviations.put(siteId+"_"+lineDef+"_"+expected, dt);
+		if(deviations.size() > FLUSH_SIZE) {
+			HashMap<String, DeviationTemp> temp = deviations;
+			deviations = new HashMap<String,DeviationTemp>();
+			new DepartureStatistics(temp).start();
+		}
+		if(shutDownHook == null) {
+			shutDownHook = new Thread() { public void run() {
+				for(DeviationTemp dt : deviations.values()) {
+					if(!dt.save()) {
+						Debug.print(getClass(), "Unable to save statistic: "+dt);
+					}
+				}
+			}};
+			Runtime.getRuntime().addShutdownHook(shutDownHook);
+		}
+	}
+
+	/**
+	 * @param args
+	 */
+	public static void main(String[] args) {
+		createTable();
+		registerDeparture(22,"2 sofia", 300, 200); 
+		registerDeparture(22,"2 sofia", 300, 200); 
+		registerDeparture(22,"2 sofia", 700, 800); 
+	}
+
+
+}

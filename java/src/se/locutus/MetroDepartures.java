@@ -1,0 +1,123 @@
+package se.locutus;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+
+
+import org.w3c.dom.Document;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+
+import se.locutus.connection.DocumentManager;
+import se.locutus.db.PositionCache;
+import se.locutus.db.PositionMapping;
+import se.locutus.util.Content;
+import se.locutus.util.Debug;
+
+public class MetroDepartures extends Departures {
+	
+
+
+
+
+
+
+	@Override
+	public boolean hasExpired(String[] deps) {
+		throw new RuntimeException("Dont use this!");
+	}
+
+
+	public static final String URL = "https://api.trafiklab.se/sl/realtid/GetDepartures.xml?key=8fbd90b5dbc153fbbe04a4aa1389f4e2&siteId=";
+	public static final String URI = "/sl/realtid/GetDepartures.xml?key=8fbd90b5dbc153fbbe04a4aa1389f4e2&siteId=";
+	
+	public MetroDepartures(String siteId) {
+		super();
+	    try {
+	    	Document doc = DocumentManager.getDocument(buildURI(siteId));
+	    	createTime = System.currentTimeMillis();
+	    	NodeList nodes = doc.getElementsByTagName("Departure");
+	    	Node main = nodes.item(0); //"Metros" node
+	    	
+	    	nodes = main.getChildNodes();
+	    	for( int i = 0; i< nodes.getLength(); i++)
+	    		if( nodes.item(i).getNodeName().equals("Metros")) {
+	    			main = nodes.item(i);
+	    			break;
+	    		}
+	    	nodes = main.getChildNodes(); // the "Metro" nodes
+	    	
+	        for( int i =0; i<nodes.getLength(); i++) {  
+	        		if( nodes.item(i).getNodeName().equals("Metro"))
+	        			departures.add( new MetroDeparture(nodes.item(i)));
+	        }
+	        
+	        PositionMapping m = PositionCache.getAndVerifyMapping(Long.parseLong(siteId));
+	        if( !m.isTrafficSet() && departures.size() > 0) {
+	        	m.setTrafficType(PositionMapping.TRAFFICTYPE_METRO+1);
+	        }
+	        
+	        if( !m.hasMetro() && departures.size() > 0) {
+	        	m.setTrafficType(PositionMapping.TRAFFICTYPE_METRO+1);
+	        }
+	    } catch (Exception e) {
+	    	Debug.print(getClass(),"Error loading metro departures:"+e.getMessage());
+	    	departures = null;
+	    };
+	}
+
+	
+	private static String buildURL(String siteId) {
+		StringBuilder b = new StringBuilder(URL);
+		b.append(siteId);
+		return b.toString();
+	}
+	
+	private static String buildURI(String siteId) {
+		StringBuilder b = new StringBuilder(URI);
+		b.append(siteId);
+		return b.toString();
+	}
+	
+	public void getJSON(int index, boolean small, HashMap<String, Object> map, String tts) {
+		MetroDeparture d = null;
+		
+		if( index == -1) {
+			ArrayList<String> subwayNames = new ArrayList<String>();
+			for( int i =0; i<departures.size(); i++) {
+				d = (MetroDeparture)departures.get(i);
+				subwayNames.add("'"+d.getLine()+"'");
+			}
+			map.put("subwayNames", subwayNames);
+		} else {
+			if( departures != null && index < departures.size())
+				d = (MetroDeparture)departures.get(index);
+			if( d != null) {
+				d.toJSON(createTime, small, map);
+				if( tts != null) {
+					String data = d.getTTS(tts, map.get("min").toString());
+					if( data != null)
+						map.put("tts",data );
+				}
+			}
+			else
+				Content.errorMessage(map,"Försök igen. Kunde inte hämta avgång "+index+" för hållplatsen");
+		}
+	}
+
+
+	public boolean hasExpired(int index) {
+		if( departures == null || departures.size() == 0)  return true;
+		if( index < 0 ) return false;
+		if( departures.size()-1 < index) return true; 
+		
+		MetroDeparture d = (MetroDeparture)departures.get(index);
+		return d.hasExpired(System.currentTimeMillis());		
+	}
+	
+	
+	public String toString() {
+		return this.departures.toString();
+	}
+	
+}

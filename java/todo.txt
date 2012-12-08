@@ -1,0 +1,16 @@
+
+Välja ifall "min" eller "m" ska visas
+Adress istället för hållplats i ta mig hem
+Gillar du appen rate:a den, missnöjd med något? Hör av dig med dina idéer!
+
+1) Jag skulle vilja kunna "starta om sökningen". Nu "låser den" på första sträckan och tror att jag har hoppat på första bussen/tunnelbanan när jag så ej gjort (efter ett tag förstår den dock att jag ej är på)
+2) Resvägen skulle behöva förtydligas: första benet i resan framgår (nr, tid, färdriktning), men för nästa ben på resan syns endast avgångsstation/tid (och ej vilken tunnelbana/buss man ska ta).
+Undrar om det inte vore bättre att ha ett pop-up fönster som tydligare beskriver föreslagen resväg.
+Ben 1: Tid,nr, färdriktning (ändstation på linjen), avgångsstation, slutstation
+Ben 2: Nr, tid, färdriktning, avgångsstation, slutstation
+Etc
+
+Kanske widgeten bara ska ha en enda knapp "beräkna väg". Varje gång man trycker sker ny beräkning och pop-up öppnas.
+
+
+
