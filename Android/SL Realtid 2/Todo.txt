@@ -1,0 +1,8 @@
+
+Nästa: Fixa så att min. finns kvar."max frippe"
+Bestämma vilken ruta varje station finns i.
+
+1.
+Longitutden måste dubblas:
+http://maps.google.com/maps/api/staticmap?zoom=7&size=512x512&maptype=roadmap&markers=color:blue|label:S|60.0,18.00&markers=color:blue|label:S2|59.0,16.00&sensor=false
+2. Färgerna måste ställas in "default".

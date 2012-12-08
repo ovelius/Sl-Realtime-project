@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ android:layout_width="wrap_content" android:layout_height="wrap_content">
+ 
+
+ 
+ <ScrollView android:id="@+id/ScrollView01"
+ android:layout_width="wrap_content" android:layout_below="@+id/ImageView01"
+ android:layout_height="wrap_content">
+
+<LinearLayout 
+    			android:layout_width="fill_parent"
+    			android:layout_height="fill_parent"
+  				android:orientation="vertical">
+ 
+ 
+ <TextView  android:id="@+id/TextView01"
+ android:layout_width="wrap_content" android:layout_height="wrap_content"  android:text="@string/donateText"  />
+ 
+ 
+ <ImageView 
+ android:layout_width="wrap_content" android:layout_height="wrap_content"
+ android:layout_centerHorizontal="true"  android:src="@drawable/donatehelp" />
+ 
+  <TextView  android:id="@+id/TextView01"
+ android:layout_width="wrap_content" android:layout_height="wrap_content"  android:text="@string/donateText2"  />
+ 
+  
+ <CheckBox  android:layout_height="wrap_content" android:id="@+id/notagain" android:layout_width="wrap_content" android:text="@string/donotshow"></CheckBox>
+ 
+ 
+  <Button android:id="@+id/Button01" android:layout_below="@id/ScrollView01"
+ android:layout_width="100sp" android:layout_height="wrap_content"
+  android:layout_gravity="center" android:text="OK" />
+ 
+</LinearLayout>
+ 
+ </ScrollView>
+ 
+
+ 
+</RelativeLayout>

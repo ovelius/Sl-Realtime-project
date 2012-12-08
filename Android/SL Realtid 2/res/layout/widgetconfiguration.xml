@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView  xmlns:android="http://schemas.android.com/apk/res/android"
+android:layout_width="fill_parent"
+android:layout_height="wrap_content">
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:orientation="vertical" >
+
+    
+       <CheckBox android:id="@+id/changebyposition"
+android:layout_width="fill_parent"
+  android:layout_height="70dip" android:text="@string/poscheck" />   
+   
+       <View
+ android:layout_width="fill_parent"
+ android:layout_height="1dip"
+ android:background="@android:color/darker_gray" />       
+       
+       <FrameLayout    xmlns:android="http://schemas.android.com/apk/res/android"
+				android:id="@+id/lookView" 
+    			android:layout_width="fill_parent"
+    			
+    			android:layout_height="75dip"
+    			android:onClick="changeLook"
+    			android:focusable="true"
+    			android:background="@drawable/bgconfig"
+  				>
+
+<TextView android:id="@+id/View02" android:textSize="18dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setLooks"> </TextView>
+<ImageView android:layout_gravity="bottom" android:focusable="true" android:layout_width="wrap_content"  android:textColor="#FFFFFF"   android:layout_height="40dip" android:id="@+id/img1"  android:src="@drawable/sl_tavla_t1" ></ImageView>
+
+<ImageView  
+        			android:layout_width="wrap_content"  
+        			android:layout_marginRight="14dip"
+        			android:layout_gravity="right|center_vertical" 
+        			android:layout_height="wrap_content" 
+        			android:src="@android:drawable/ic_menu_more" 
+        			/>
+
+
+</FrameLayout>
+
+
+<View
+ android:layout_width="fill_parent"
+ android:layout_height="1dip"
+ android:background="@android:color/darker_gray"  />
+
+
+<FrameLayout    xmlns:android="http://schemas.android.com/apk/res/android"
+				android:id="@+id/colorView" 
+    			android:layout_width="fill_parent"
+    			
+    			android:layout_height="75dip"
+    			android:onClick="changeColor"
+    			android:focusable="true"
+    			android:background="@drawable/bgconfig"
+  				>
+
+<TextView  android:textSize="18dip" android:layout_width="wrap_content" android:layout_height="wrap_content"  android:id="@+id/colorText"  android:text="@string/setColor"> </TextView>
+<TextView android:layout_gravity="center"  android:layout_width="wrap_content"   android:textSize="14dip"  android:layout_height="40dip" android:id="@+id/color1"  android:textColor="#ff0000" android:text="19 T-centralen 14 min" ></TextView>
+
+<ImageView  
+        			android:layout_width="wrap_content"  
+        			android:layout_marginRight="14dip"
+        			android:layout_gravity="right|center_vertical" 
+        			android:layout_height="wrap_content" 
+        			android:src="@android:drawable/ic_menu_more" 
+        			/>
+
+
+</FrameLayout>
+
+
+<View
+ android:layout_width="fill_parent"
+ android:layout_height="1dip"
+ android:background="@android:color/darker_gray"  />
+
+       
+          <CheckBox android:id="@+id/minlength"
+android:layout_width="fill_parent"
+ android:layout_height="70dip" android:text="@string/minlength" />
+          
+<View
+ android:layout_width="fill_parent"
+ android:layout_height="1dip"
+ android:background="@android:color/darker_gray"  />
+          
+   <CheckBox android:id="@+id/leftcheck"
+android:layout_width="fill_parent"
+ android:layout_height="70dip" android:text="@string/leftcheck" />
+        <View
+ android:layout_width="fill_parent"
+ android:layout_height="1dip"
+ android:background="@android:color/darker_gray" />       
+        
+   <CheckBox android:id="@+id/rightcheck"
+android:layout_width="fill_parent"
+ android:layout_height="70dip" android:text="@string/rightcheck"      />
+   <View
+ android:layout_width="fill_parent"
+ android:layout_height="1dip"
+ android:background="@android:color/darker_gray" />   
+ 
+   
+      <CheckBox android:id="@+id/seccheck"
+android:layout_width="fill_parent"
+ android:layout_height="70dip" android:text="@string/seccheck"      />
+<View
+ android:layout_width="fill_parent"
+ android:layout_height="1dip"
+ android:background="@android:color/darker_gray" />       
+            <CheckBox android:id="@+id/ttscheck"
+android:layout_width="fill_parent"
+ android:layout_height="70dip" android:text="@string/ttscheck"      />
+      
+        
+        <LinearLayout
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="fill_parent"
+  android:layout_height="wrap_content"
+  android:layout_gravity="center_horizontal"
+  android:weightSum="5"
+  >
+
+
+    
+        
+        </LinearLayout>
+
+ 
+            
+</LinearLayout>
+</ScrollView>

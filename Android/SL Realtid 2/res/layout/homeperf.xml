@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+                     
+    	<EditTextPreference
+			  			android:title="Gångavstånd"
+  						android:summary="Hur långt anser du det rimligt att du går?(m)"
+  						android:defaultValue="700"
+  						android:maxLength="4"
+						android:numeric="integer"
+  						android:key="walkD" 
+  						/>
+    	<EditTextPreference
+			  			android:title="Gå till pendeltåg/tunnelbana"
+  						android:summary="Hur långt anser du det rimligt att du går till närmaste tunnelbana eller pendeltåg för en snabbare resa?(m)"
+  						android:defaultValue="400"
+  						android:maxLength="4"
+						android:numeric="integer"
+  						android:key="subD" 
+  						/>
+    	
+    	<EditTextPreference
+			  			android:title="Noggranhet i position"
+  						android:summary="Sök endast resor om min position är minst såhär noggran. För högt värde ger sämre resultat."
+  						android:defaultValue="1000"
+  						android:maxLength="4"
+						android:numeric="integer"
+  						android:key="accD" 
+  						
+  						/>
+    	                                                    
+		<CheckBoxPreference
+                        android:title="Jag fryser"
+                        android:defaultValue="true"
+                        android:summary="(Kommer snart) Ger högre prioritet för resor med kortare byten när vädret är kallare än -5 grader"
+                        android:key="nofreeze" 
+                        android:enabled="false"
+                        />
+
+         
+</PreferenceScreen>

@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+
+
+<ScrollView  xmlns:android="http://schemas.android.com/apk/res/android"
+android:layout_width="fill_parent"
+android:layout_height="wrap_content">
+
+<LinearLayout    xmlns:android="http://schemas.android.com/apk/res/android"
+    			android:layout_width="fill_parent"
+    			android:layout_height="fill_parent"
+  				android:orientation="vertical">
+
+    
+    
+    
+
+   <FrameLayout    xmlns:android="http://schemas.android.com/apk/res/android"
+    			android:layout_width="fill_parent"
+    			android:layout_gravity="right"
+    			android:layout_height="75dip"
+    			android:onClick="changeType"
+    			android:id="@+id/typeView"
+    			android:focusable="true"
+    			android:background="@drawable/bgconfig"
+  				>
+
+
+<TextView android:layout_gravity="top"  android:id="@+id/View01"    android:textSize="18dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setType"> </TextView>
+<TextView android:layout_gravity="center_vertical" android:textColor="#FFFFFF" android:layout_marginTop="10dp"  android:layout_marginLeft="10dp"  android:textSize="22dip"  android:id="@+id/type" android:layout_width="wrap_content" android:text="@string/chooseOne" android:layout_height="wrap_content" > </TextView>
+
+ 		<ImageView  
+        			android:layout_width="wrap_content"  
+        			android:layout_marginRight="16dip"
+        			android:id="@+id/typeViewImg"
+        			android:layout_gravity="right|center_vertical" 
+        			android:layout_height="wrap_content" 
+        			android:src="@android:drawable/ic_menu_more" 
+        			/>
+
+</FrameLayout>
+
+       
+<View
+ android:layout_width="fill_parent"
+ android:layout_height="1dip"
+ android:background="@android:color/darker_gray" />       
+       
+    
+    
+
+<FrameLayout    xmlns:android="http://schemas.android.com/apk/res/android"
+    			android:layout_width="fill_parent"
+    			android:id="@+id/stationView"
+    			android:layout_gravity="right"
+    			android:layout_height="75dip"
+    			android:onClick="searchStation"
+    			android:focusable="true"
+    			android:background="@drawable/bgconfig"
+  				>
+<TextView android:layout_gravity="top" android:layout_width="wrap_content" android:textSize="18dip"  android:layout_height="wrap_content"  android:id="@+id/setStopText"  android:text="@string/setStop"> </TextView>
+
+  				
+<TextView android:singleLine="true"  android:layout_gravity="center_vertical" android:textColor="#FFFFFF" 	 android:layout_marginLeft="10dp"  android:textSize="22dip"  android:id="@+id/station" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/chooseOne" > </TextView>
+  				
+<se.locutus.sl.realtidhem.CustomAutoComplete android:id="@+id/autocomplete_station"
+         android:layout_height="wrap_content"
+         android:layout_width="fill_parent"
+        android:completionThreshold="3"
+        android:layout_gravity="bottom"
+        android:layout_marginLeft="10dp" android:layout_marginRight="14dp" android:visibility="invisible"></se.locutus.sl.realtidhem.CustomAutoComplete>
+        
+        <ProgressBar android:layout_weight="2" 
+        			 android:id="@+id/searching" 
+        			 android:indeterminateOnly="true" 
+        			 android:layout_width="26dp"  
+        			 android:layout_marginRight="18dip"
+        			 android:layout_marginBottom="14dip"
+        			 android:layout_gravity="right|bottom" 
+        			 android:layout_height="26dp" 
+        			 android:visibility="gone" android:minHeight="20dip" />
+                
+             <ImageView  
+             		android:id="@+id/img2"
+             
+        			android:layout_width="wrap_content"  
+        			android:layout_marginRight="14dip"
+        			android:layout_gravity="right|center_vertical" 
+        			android:layout_height="wrap_content" 
+        			android:src="@android:drawable/ic_menu_more" 
+        			/>
+            
+</FrameLayout>    
+
+
+
+
+
+
+
+
+
+<FrameLayout    xmlns:android="http://schemas.android.com/apk/res/android"
+    			android:layout_width="fill_parent"
+    			android:layout_gravity="right"
+    			android:layout_height="75dip"
+    			android:id="@+id/depsView"
+    			android:onClick="changeDeps"
+    		
+    			android:focusable="true"
+    			android:background="@drawable/bgconfig"
+  				>
+
+<View
+ android:layout_width="fill_parent"
+ android:layout_height="1dip"
+ android:background="@android:color/darker_gray"  />
+
+
+<TextView android:layout_gravity="top" android:id="@+id/View04" android:textSize="18dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setDepartures"> </TextView>
+<TextView 	android:singleLine="true"  android:layout_gravity="center_vertical" android:textColor="#FFFFFF" android:layout_marginLeft="10dp" android:textSize="22dip" android:id="@+id/deps" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/chooseOne"> </TextView>
+
+             <ImageView  
+        			android:layout_width="wrap_content"  
+        			android:layout_marginRight="14dip"
+        			android:layout_gravity="right|center_vertical" 
+        			android:layout_height="wrap_content" 
+        			android:src="@android:drawable/ic_menu_more" 
+        			/>
+
+
+</FrameLayout>
+
+
+
+<View
+ android:layout_width="fill_parent"
+ android:layout_height="1dip"
+ android:background="@android:color/darker_gray"  />
+
+<FrameLayout    xmlns:android="http://schemas.android.com/apk/res/android"
+    			android:layout_width="fill_parent"
+    			android:layout_gravity="right"
+    			android:layout_height="75dip"
+    			android:id="@+id/depsView"
+    			android:onClick="changeCustomName"
+    		
+    			android:focusable="true"
+    			android:background="@drawable/bgconfig"
+  				>
+
+<View
+ android:layout_width="fill_parent"
+ android:layout_height="1dip"
+ android:background="@android:color/darker_gray"  />
+
+
+<TextView android:layout_gravity="top" android:id="@+id/View04" android:textSize="18dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/stopname"> </TextView>
+
+    
+<TextView 	android:singleLine="true"  android:layout_gravity="center_vertical" 
+    android:textColor="#FFFFFF" android:layout_marginLeft="10dp" android:textSize="22dip" 
+    android:id="@+id/customName" android:layout_width="wrap_content" 
+    android:layout_height="wrap_content" android:text=""> </TextView>
+             <EditText
+                 android:id="@+id/customNameText"
+                 android:layout_width="fill_parent"
+                 android:layout_height="wrap_content" 
+             
+                  android:layout_gravity="bottom"
+        android:layout_marginLeft="10dp" 
+        android:layout_marginRight="14dp" 
+android:visibility="invisible"
+                 
+                 >
+             </EditText>
+
+             <ImageView  
+        			android:layout_width="wrap_content"  
+        			android:layout_marginRight="14dip"
+        			android:layout_gravity="right|center_vertical" 
+        			android:layout_height="wrap_content" 
+        			android:id="@+id/customNameImg"
+        			android:src="@android:drawable/ic_menu_more" 
+        			/>
+
+
+
+</FrameLayout>
+
+
+<LinearLayout
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="fill_parent"
+  android:layout_height="fill_parent"
+  android:layout_gravity="bottom"
+  android:weightSum="10"
+  >
+
+     <Button
+         android:layout_width="fill_parent"
+         android:layout_height="fill_parent"
+         android:layout_gravity="bottom"
+         android:layout_weight="10"
+         android:onClick="OKClick"
+         android:text="@string/ok" >
+</Button>
+        
+         
+  
+</LinearLayout>
+
+
+
+</LinearLayout>
+
+</ScrollView>
+

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+      package="se.locutus.sl.realtidhem"
+      android:versionName="1.5.5" android:versionCode="37">
+
+	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"></uses-permission>
+	<uses-permission android:name="android.permission.INTERNET"></uses-permission>
+	<uses-permission android:name="android.permission.GET_TASKS"></uses-permission>
+	<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"></uses-permission>
+	<uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+	<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+	
+    <application android:icon="@drawable/icon" android:label="@string/app_name">
+        
+        <activity android:configChanges="locale" android:noHistory="true" android:name=".StopConfiguration"
+                  android:label="@string/app_name" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"></action>
+            </intent-filter>
+        </activity>
+        
+             <activity android:configChanges="locale" android:noHistory="true" android:name=".HomeStopConfiguration"
+                  android:label="@string/app_name" >
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"></action>
+            </intent-filter>
+        </activity>
+        
+            
+        <activity android:name=".TabSettingsHost"    >
+              <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"></action>
+            </intent-filter>
+        </activity>
+        
+           <activity android:name=".HomeTabsSettings" android:noHistory="true" android:launchMode="singleTop" >
+              <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"></action>
+            </intent-filter>
+        </activity>   
+            
+            
+         <activity android:configChanges="locale"  android:name=".ListStops" android:label="@string/reconfigure" ></activity>
+        <activity android:name=".WidgetSettings"  ></activity>
+        <activity android:name=".HomeContextActivity" android:noHistory="true"  android:label="@string/traveloptions" android:theme="@android:style/Theme.Dialog"></activity>
+        <activity android:name=".RealtimeContextActivity" android:noHistory="true"  android:label="@string/realtimeoptions" android:theme="@android:style/Theme.Dialog"></activity>
+        <activity android:name=".DeviationContext" android:noHistory="true"  android:label="@string/deviationmessage" android:theme="@android:style/Theme.Dialog"></activity>
+        
+	    <activity android:name=".CloseConfig" android:noHistory="true"  android:theme="@android:style/Theme.Dialog"></activity>            
+        
+        <activity android:name=".GlobalSettings" android:label="@string/all_settings" ></activity>
+        <activity android:name=".HomeWidgetSettings"  ></activity>
+        
+      
+            
+        <activity android:name=".BallConfiguration"
+                  android:label="@string/app_name" >
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"></action>
+            </intent-filter>
+        </activity>
+  
+         <service android:name="se.locutus.sl.realtidhem.UpdateService"></service>
+
+		<receiver android:name="SLRealtidWidget" android:label="@string/realtidNorm">
+			<intent-filter>
+				<action android:name="android.appwidget.action.APPWIDGET_UPDATE"></action>
+			</intent-filter>
+			<meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"></meta-data>
+		</receiver>
+		<receiver android:name="SLRealtidWidgetHome" android:label="@string/realtidHome">
+			<intent-filter>
+				<action android:name="android.appwidget.action.APPWIDGET_UPDATE"></action>
+			</intent-filter>
+			<meta-data android:name="android.appwidget.provider" android:resource="@xml/widgethome"></meta-data>
+		</receiver>
+		<receiver android:name="SLRealtidWidgetSmall" android:label="@string/realtidPytt">
+			<intent-filter>
+				<action android:name="android.appwidget.action.APPWIDGET_UPDATE"></action>
+			</intent-filter>
+			<meta-data android:name="android.appwidget.provider" android:resource="@xml/widget2"></meta-data>			
+		</receiver>
+		<receiver android:name="se.locutus.sl.realtidhem.SLRealtidWidgetBall" android:label="@string/realtidBoll">
+			<intent-filter>
+				<action android:name="android.appwidget.action.APPWIDGET_UPDATE"></action>
+			</intent-filter>
+			<meta-data android:name="android.appwidget.provider" android:resource="@xml/ballwidget"></meta-data>			
+		</receiver>
+    </application>
+<uses-sdk android:minSdkVersion="4" android:targetSdkVersion="4" />
+</manifest> 

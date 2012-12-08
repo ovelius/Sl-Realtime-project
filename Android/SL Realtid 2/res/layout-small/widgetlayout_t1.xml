@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+			  android:id="@+id/widgetmain"
+              android:layout_width="fill_parent" 
+              android:layout_height="fill_parent" 
+              android:orientation="horizontal"
+              android:background="@drawable/sltavla_t1"
+           	  android:layout_gravity="center"	 	
+     		  android:focusable="true"
+     		  android:clickable="true"
+                      android:minWidth="294dip" android:minHeight="72dip"
+                      android:maxWidth="294dip" android:maxHeight="72dip"
+              >
+              
+                                    <FrameLayout   android:layout_width="fill_parent"
+            	android:layout_height="fill_parent">
+            	  
+            	<ImageView android:minHeight="72dip" android:id="@+id/larrow" android:maxWidth="82dip" android:clickable="true" android:layout_gravity="left" android:layout_height="fill_parent" android:layout_width="wrap_content" android:src="@drawable/larrow" android:focusable="true" android:maxHeight="72dip" android:minWidth="82dip"></ImageView>
+              <ImageView android:minHeight="72dip" android:id="@+id/rarrow" android:maxWidth="82dip" android:clickable="true" android:layout_gravity="right" android:layout_height="fill_parent" android:layout_width="wrap_content" android:src="@drawable/rarrow" android:focusable="true" android:maxHeight="72dip" android:minWidth="82dip"></ImageView>
+              
+              
+    <LinearLayout
+      android:orientation="vertical"
+      android:layout_width="fill_parent"
+      android:layout_height="wrap_content"
+       >
+         
+          <TextView android:id="@+id/widgettag"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+                 android:layout_gravity="center"
+                 android:textColor="#ffffff"
+                 android:paddingTop="7dip"
+                 android:textSize="14dip"
+                 android:singleLine="true" 
+                  android:typeface="monospace" 
+              android:text="Information" />
+     
+     <LinearLayout
+      android:orientation="horizontal"
+      android:layout_width="fill_parent"
+      android:layout_height="wrap_content"
+       >
+      <TextView android:id="@+id/widgetline1"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+             android:paddingLeft="15dip"
+             android:paddingTop="5dip"
+             android:textSize="16dip"
+             android:typeface="monospace" 
+                 android:textColor="#ff9900"
+              android:maxLines="1"
+              android:text="Vänta..." 
+              />
+              
+              <TextView android:id="@+id/widgetmin"
+              android:layout_width="fill_parent"
+              android:layout_height="wrap_content"
+             android:paddingRight="15dip"
+             android:paddingTop="5dip"
+             android:textSize="16dip"
+             android:typeface="monospace" 
+              android:maxLines="1"
+                 android:textColor="#ff9900"
+              android:text="" android:gravity="right"/>
+        </LinearLayout>
+     
+    	<TextView 
+    			android:id="@+id/widgettext"
+        	    android:layout_width="fill_parent"
+            	android:layout_height="wrap_content"
+            	 android:textSize="16dip"
+            	  android:typeface="monospace" 
+             android:textColor="#ff9900"
+             android:textColorHighlight="#ff9900"
+           android:paddingLeft="15dip"
+             android:paddingTop="0dip"
+             android:paddingRight="15dip"
+        		      android:singleLine="true" 
+    android:ellipsize="marquee"
+    android:marqueeRepeatLimit ="marquee_forever"
+      android:maxLines="1"
+    	      
+    	           android:focusable="true"
+     		  		android:clickable="true"
+    	 
+    	      
+                  android:layout_gravity="center"
+              	  android:text="Om inget händer, tryck här" android:gravity="left"><requestFocus/> 
+            </TextView>
+  
+   
+    
+
+  </LinearLayout>
+              
+    
+</FrameLayout>
+              
+</LinearLayout>
