@@ -325,9 +325,7 @@
     
     
     <string name="type1">Tunnelbana</string>
-    <string name="type3">Valda avgångar</string>
-    
-    
+    <string name="type3">Pendeltåg, buss eller lokalbana</string>
     <string-array name="trafficTypes">
   
         <item>@string/type1</item>

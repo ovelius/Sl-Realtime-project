@@ -1,0 +1,505 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DPS xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www1.sl.se/realtidws/">
+  <LatestUpdate>2012-12-21T10:38:29.8411134+01:00</LatestUpdate>
+  <ExecutionTime>00:00:00.4687650</ExecutionTime>
+  <Buses>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10289</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>69</LineNumber>
+      <Destination>Blockhusudden</Destination>
+      <TimeTabledDateTime>2012-12-21T10:40:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:42:29</ExpectedDateTime>
+      <DisplayTime>3 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10289</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>53</LineNumber>
+      <Destination>Henriksdalsberget</Destination>
+      <TimeTabledDateTime>2012-12-21T10:43:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:43:00</ExpectedDateTime>
+      <DisplayTime>10:43</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10289</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>69K</LineNumber>
+      <Destination>Kaknästornet</Destination>
+      <TimeTabledDateTime>2012-12-21T10:48:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:49:51</ExpectedDateTime>
+      <DisplayTime>11 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10289</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>65</LineNumber>
+      <Destination>Skeppsholmen</Destination>
+      <TimeTabledDateTime>2012-12-21T10:54:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:54:00</ExpectedDateTime>
+      <DisplayTime>15 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10289</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>69</LineNumber>
+      <Destination>Blockhusudden</Destination>
+      <TimeTabledDateTime>2012-12-21T10:55:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:55:00</ExpectedDateTime>
+      <DisplayTime>16 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10289</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>53</LineNumber>
+      <Destination>Finnberget</Destination>
+      <TimeTabledDateTime>2012-12-21T10:55:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:55:00</ExpectedDateTime>
+      <DisplayTime>10:55</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10289</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>69K</LineNumber>
+      <Destination>Kaknästornet</Destination>
+      <TimeTabledDateTime>2012-12-21T11:04:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T11:04:00</ExpectedDateTime>
+      <DisplayTime>25 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10289</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>53</LineNumber>
+      <Destination>Henriksdalsberget</Destination>
+      <TimeTabledDateTime>2012-12-21T11:07:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T11:07:00</ExpectedDateTime>
+      <DisplayTime>11:07</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>69K</LineNumber>
+      <Destination>Tomteboda</Destination>
+      <TimeTabledDateTime>2012-12-21T10:35:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:38:13</ExpectedDateTime>
+      <DisplayTime>0 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>59</LineNumber>
+      <Destination>Norra Hammarbyhamnen</Destination>
+      <TimeTabledDateTime>2012-12-21T10:39:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:39:00</ExpectedDateTime>
+      <DisplayTime>10:39</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>65</LineNumber>
+      <Destination>Vanadisplan</Destination>
+      <TimeTabledDateTime>2012-12-21T10:41:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:41:18</ExpectedDateTime>
+      <DisplayTime>2 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>52</LineNumber>
+      <Destination>Nybroplan</Destination>
+      <TimeTabledDateTime>2012-12-21T10:40:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:41:41</ExpectedDateTime>
+      <DisplayTime>3 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>59</LineNumber>
+      <Destination>Karolinska sjukhuset</Destination>
+      <TimeTabledDateTime>2012-12-21T10:42:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:42:00</ExpectedDateTime>
+      <DisplayTime>10:42</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>56</LineNumber>
+      <Destination>Hornsberg</Destination>
+      <TimeTabledDateTime>2012-12-21T10:42:48</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:42:48</ExpectedDateTime>
+      <DisplayTime>4 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>69</LineNumber>
+      <Destination>Tomteboda</Destination>
+      <TimeTabledDateTime>2012-12-21T10:43:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:43:39</ExpectedDateTime>
+      <DisplayTime>5 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>53</LineNumber>
+      <Destination>Roslagstull</Destination>
+      <TimeTabledDateTime>2012-12-21T10:40:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:43:46</ExpectedDateTime>
+      <DisplayTime>5 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>52</LineNumber>
+      <Destination>Fridhemsplan</Destination>
+      <TimeTabledDateTime>2012-12-21T10:47:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:47:00</ExpectedDateTime>
+      <DisplayTime>8 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>69K</LineNumber>
+      <Destination>Tomteboda</Destination>
+      <TimeTabledDateTime>2012-12-21T10:48:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:48:00</ExpectedDateTime>
+      <DisplayTime>9 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>56</LineNumber>
+      <Destination>Hakberget</Destination>
+      <TimeTabledDateTime>2012-12-21T10:49:18</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:48:52</ExpectedDateTime>
+      <DisplayTime>10 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>52</LineNumber>
+      <Destination>Nybroplan</Destination>
+      <TimeTabledDateTime>2012-12-21T10:50:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:50:00</ExpectedDateTime>
+      <DisplayTime>11 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>53</LineNumber>
+      <Destination>Roslagstull</Destination>
+      <TimeTabledDateTime>2012-12-21T10:52:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:52:00</ExpectedDateTime>
+      <DisplayTime>10:52</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>59</LineNumber>
+      <Destination>Karolinska sjukhuset</Destination>
+      <TimeTabledDateTime>2012-12-21T10:55:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:55:00</ExpectedDateTime>
+      <DisplayTime>16 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>69</LineNumber>
+      <Destination>Tomteboda</Destination>
+      <TimeTabledDateTime>2012-12-21T10:55:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:55:55</ExpectedDateTime>
+      <DisplayTime>17 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>52</LineNumber>
+      <Destination>Fridhemsplan</Destination>
+      <TimeTabledDateTime>2012-12-21T10:57:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:57:00</ExpectedDateTime>
+      <DisplayTime>10:57</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>52</LineNumber>
+      <Destination>Nybroplan</Destination>
+      <TimeTabledDateTime>2012-12-21T11:00:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T11:00:00</ExpectedDateTime>
+      <DisplayTime>21 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>69K</LineNumber>
+      <Destination>Tomteboda</Destination>
+      <TimeTabledDateTime>2012-12-21T11:00:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T11:00:00</ExpectedDateTime>
+      <DisplayTime>21 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>56</LineNumber>
+      <Destination>Hornsberg</Destination>
+      <TimeTabledDateTime>2012-12-21T10:57:48</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T11:00:45</ExpectedDateTime>
+      <DisplayTime>22 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>65</LineNumber>
+      <Destination>Vanadisplan</Destination>
+      <TimeTabledDateTime>2012-12-21T11:01:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T11:01:53</ExpectedDateTime>
+      <DisplayTime>23 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>59</LineNumber>
+      <Destination>Norra Hammarbyhamnen</Destination>
+      <TimeTabledDateTime>2012-12-21T11:03:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T11:03:00</ExpectedDateTime>
+      <DisplayTime>11:03</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>53</LineNumber>
+      <Destination>Roslagstull</Destination>
+      <TimeTabledDateTime>2012-12-21T11:04:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T11:04:00</ExpectedDateTime>
+      <DisplayTime>11:04</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>59</LineNumber>
+      <Destination>Karolinska sjukhuset</Destination>
+      <TimeTabledDateTime>2012-12-21T11:06:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T11:06:00</ExpectedDateTime>
+      <DisplayTime>11:06</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>52</LineNumber>
+      <Destination>Fridhemsplan</Destination>
+      <TimeTabledDateTime>2012-12-21T11:07:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T11:07:00</ExpectedDateTime>
+      <DisplayTime>28 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>69</LineNumber>
+      <Destination>Tomteboda</Destination>
+      <TimeTabledDateTime>2012-12-21T11:07:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T11:07:00</ExpectedDateTime>
+      <DisplayTime>28 min</DisplayTime>
+    </DpsBus>
+    <DpsBus>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>10537</StopAreaNumber>
+      <TransportMode>BUS</TransportMode>
+      <StopAreaName>Centralen</StopAreaName>
+      <LineNumber>56</LineNumber>
+      <Destination>Hakberget</Destination>
+      <TimeTabledDateTime>2012-12-21T11:04:18</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T11:07:06</ExpectedDateTime>
+      <DisplayTime>28 min</DisplayTime>
+    </DpsBus>
+  </Buses>
+  <Metros />
+  <Trains>
+    <DpsTrain>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>0</StopAreaNumber>
+      <TransportMode>TRAIN</TransportMode>
+      <StopAreaName>Stockholms central</StopAreaName>
+      <LineNumber>38</LineNumber>
+      <Destination>Uppsala C</Destination>
+      <TimeTabledDateTime>2012-12-21T10:39:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:39:10</ExpectedDateTime>
+      <DisplayTime>0 min</DisplayTime>
+      <JourneyDirection>2</JourneyDirection>
+    </DpsTrain>
+    <DpsTrain>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>0</StopAreaNumber>
+      <TransportMode>TRAIN</TransportMode>
+      <StopAreaName>Stockholms central</StopAreaName>
+      <LineNumber>35</LineNumber>
+      <Destination>Kungsängen</Destination>
+      <TimeTabledDateTime>2012-12-21T10:43:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:43:00</ExpectedDateTime>
+      <DisplayTime>4 min</DisplayTime>
+      <JourneyDirection>2</JourneyDirection>
+    </DpsTrain>
+    <DpsTrain>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>0</StopAreaNumber>
+      <TransportMode>TRAIN</TransportMode>
+      <StopAreaName>Stockholms central</StopAreaName>
+      <LineNumber>36</LineNumber>
+      <Destination>Märsta</Destination>
+      <TimeTabledDateTime>2012-12-21T10:46:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:46:00</ExpectedDateTime>
+      <DisplayTime>7 min</DisplayTime>
+      <JourneyDirection>2</JourneyDirection>
+    </DpsTrain>
+    <DpsTrain>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>0</StopAreaNumber>
+      <TransportMode>TRAIN</TransportMode>
+      <StopAreaName>Stockholms central</StopAreaName>
+      <LineNumber>35</LineNumber>
+      <Destination>Bålsta</Destination>
+      <TimeTabledDateTime>2012-12-21T10:58:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:58:00</ExpectedDateTime>
+      <DisplayTime>19 min</DisplayTime>
+      <JourneyDirection>2</JourneyDirection>
+    </DpsTrain>
+    <DpsTrain>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>0</StopAreaNumber>
+      <TransportMode>TRAIN</TransportMode>
+      <StopAreaName>Stockholms central</StopAreaName>
+      <LineNumber>36</LineNumber>
+      <Destination>Märsta</Destination>
+      <TimeTabledDateTime>2012-12-21T11:01:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T11:01:00</ExpectedDateTime>
+      <DisplayTime>22 min</DisplayTime>
+      <JourneyDirection>2</JourneyDirection>
+    </DpsTrain>
+    <DpsTrain>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>0</StopAreaNumber>
+      <TransportMode>TRAIN</TransportMode>
+      <StopAreaName>Stockholms central</StopAreaName>
+      <LineNumber>36</LineNumber>
+      <Destination>Södertälje centrum</Destination>
+      <TimeTabledDateTime>2012-12-21T10:46:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:46:00</ExpectedDateTime>
+      <DisplayTime>7 min</DisplayTime>
+      <JourneyDirection>1</JourneyDirection>
+    </DpsTrain>
+    <DpsTrain>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>0</StopAreaNumber>
+      <TransportMode>TRAIN</TransportMode>
+      <StopAreaName>Stockholms central</StopAreaName>
+      <LineNumber>35</LineNumber>
+      <Destination>Västerhaninge</Destination>
+      <TimeTabledDateTime>2012-12-21T10:49:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:49:00</ExpectedDateTime>
+      <DisplayTime>10 min</DisplayTime>
+      <JourneyDirection>1</JourneyDirection>
+    </DpsTrain>
+    <DpsTrain>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>0</StopAreaNumber>
+      <TransportMode>TRAIN</TransportMode>
+      <StopAreaName>Stockholms central</StopAreaName>
+      <LineNumber>38</LineNumber>
+      <Destination>Älvsjö</Destination>
+      <TimeTabledDateTime>2012-12-21T10:53:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T10:53:00</ExpectedDateTime>
+      <DisplayTime>10:53</DisplayTime>
+      <JourneyDirection>1</JourneyDirection>
+    </DpsTrain>
+    <DpsTrain>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>0</StopAreaNumber>
+      <TransportMode>TRAIN</TransportMode>
+      <StopAreaName>Stockholms central</StopAreaName>
+      <LineNumber>36</LineNumber>
+      <Destination>Södertälje centrum</Destination>
+      <TimeTabledDateTime>2012-12-21T11:01:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T11:01:00</ExpectedDateTime>
+      <DisplayTime>22 min</DisplayTime>
+      <JourneyDirection>1</JourneyDirection>
+    </DpsTrain>
+    <DpsTrain>
+      <SiteId>9002</SiteId>
+      <StopAreaNumber>0</StopAreaNumber>
+      <TransportMode>TRAIN</TransportMode>
+      <StopAreaName>Stockholms central</StopAreaName>
+      <LineNumber>35</LineNumber>
+      <Destination>Nynäshamn</Destination>
+      <TimeTabledDateTime>2012-12-21T11:04:00</TimeTabledDateTime>
+      <ExpectedDateTime>2012-12-21T11:04:00</ExpectedDateTime>
+      <DisplayTime>25 min</DisplayTime>
+      <JourneyDirection>1</JourneyDirection>
+    </DpsTrain>
+  </Trains>
+  <Trams />
+</DPS>

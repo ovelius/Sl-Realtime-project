@@ -2,6 +2,7 @@ package se.locutus;
 
 import java.util.HashMap;
 
+import se.locutus.departuredata.Trips;
 import se.locutus.util.Debug;
 import se.locutus.util.Stat;
 

@@ -1,7 +1,4 @@
 
-Välja ifall "min" eller "m" ska visas
-Adress istället för hållplats i ta mig hem
-Gillar du appen rate:a den, missnöjd med något? Hör av dig med dina idéer!
 
 1) Jag skulle vilja kunna "starta om sökningen". Nu "låser den" på första sträckan och tror att jag har hoppat på första bussen/tunnelbanan när jag så ej gjort (efter ett tag förstår den dock att jag ej är på)
 2) Resvägen skulle behöva förtydligas: första benet i resan framgår (nr, tid, färdriktning), men för nästa ben på resan syns endast avgångsstation/tid (och ej vilken tunnelbana/buss man ska ta).

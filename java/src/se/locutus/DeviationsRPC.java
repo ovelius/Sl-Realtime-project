@@ -21,6 +21,8 @@ import org.w3c.dom.NodeList;
 import se.locutus.connection.DocumentManager;
 import se.locutus.util.Debug;
 import se.locutus.connection.RPCRemote;
+import se.locutus.departuredata.Departure;
+import se.locutus.departuredata.Deviation;
 
 public class DeviationsRPC implements RPCRemote {
 	

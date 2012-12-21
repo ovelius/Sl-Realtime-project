@@ -1,7 +1,5 @@
 package se.locutus.testing;
 
-import static org.junit.Assert.*;
-
 import java.util.ArrayList;
 
 import org.junit.Test;
@@ -24,7 +22,6 @@ public class PositionTests {
     for (PositionMapping p : stops) {
       System.out.println(p.toString()+ " dst:" +p.getRealDistance(lat, lng));
     }
-    
     System.out.println("\n\nSecond sorting:");
 
     ArrayList<PositionMapping> sorted = PosCalc.sortToNearest(lat, lng, stops, 200.0f, false);

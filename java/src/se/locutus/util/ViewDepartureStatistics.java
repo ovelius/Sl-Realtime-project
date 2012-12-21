@@ -11,8 +11,8 @@ import javax.servlet.http.HttpServletRequest;
 
 import org.apache.http.HttpRequest;
 
-import se.locutus.Departure;
 import se.locutus.db.SQLWrapper;
+import se.locutus.departuredata.Departure;
 
 public class ViewDepartureStatistics {
 

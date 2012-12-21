@@ -160,7 +160,7 @@
 	
 	
     <string name="type1">Metro</string>
-    <string name="type3">Choose departures</string>
+    <string name="type3">Trains or buses</string>
 	
 	<string-array name="transportTypes">
         <item>Metro</item>

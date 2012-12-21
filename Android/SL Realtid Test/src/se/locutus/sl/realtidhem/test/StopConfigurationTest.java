@@ -1,7 +1,7 @@
 package se.locutus.sl.realtidhem.test;
 
-import se.locutus.sl.realtidhem.StopConfiguration;
-import se.locutus.sl.realtidhem.WidgetConfiguration;
+import se.locutus.sl.realtidhem.activity.StopConfiguration;
+import se.locutus.sl.realtidhem.config.WidgetConfiguration;
 import android.appwidget.AppWidgetManager;
 import android.content.Intent;
 import android.content.SharedPreferences;

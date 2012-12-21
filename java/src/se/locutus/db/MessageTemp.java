@@ -8,6 +8,7 @@ import java.util.PriorityQueue;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.text.SimpleDateFormat;
 
 import se.locutus.util.Debug;
@@ -314,14 +315,6 @@ public class MessageTemp implements Comparable<MessageTemp> {
 		return nr+":"+text+" ("+s+" - "+st+") valid:"+initialized;
 	}
 
-	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-		//MessageTemp t  = new MessageTemp("070","hej",System.currentTimeMillis(),System.currentTimeMillis()+120000);
-		//t.save();
-		
-		//MessageTemp k = new MessageTemp(System.currentTimeMillis());
-		//System.out.println(t+" "+k);
-	}
 
 	
 

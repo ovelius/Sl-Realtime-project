@@ -1,0 +1,110 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  Internal Error (javaClasses.cpp:129), pid=5424, tid=5392
+#  fatal error: Invalid layout of preloaded class
+#
+# JRE version: 7.0_07-b11
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (23.3-b01 mixed mode windows-amd64 compressed oops)
+# Failed to write core dump. Minidumps are not enabled by default on client versions of Windows
+#
+# If you would like to submit a bug report, please visit:
+#   http://bugreport.sun.com/bugreport/crash.jsp
+#
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00000000028ad800):  JavaThread "Unknown thread" [_thread_in_vm, id=5392, stack(0x0000000002790000,0x0000000002890000)]
+
+Stack: [0x0000000002790000,0x0000000002890000]
+
+---------------  P R O C E S S  ---------------
+
+Java Threads: ( => current thread )
+
+Other Threads:
+
+=>0x00000000028ad800 (exited) JavaThread "Unknown thread" [_thread_in_vm, id=5392, stack(0x0000000002790000,0x0000000002890000)]
+
+VM state:not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+GC Heap History (0 events):
+No events
+
+Deoptimization events (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+Events (10 events):
+Event: 0.009 loading class 0x0000000002983b50 done
+Event: 0.009 loading class 0x0000000002948e20 done
+Event: 0.009 loading class 0x0000000002948b80
+Event: 0.009 loading class 0x00000000029a9880
+Event: 0.009 loading class 0x00000000029a9880 done
+Event: 0.009 loading class 0x00000000029a9bc0
+Event: 0.010 loading class 0x00000000029a9bc0 done
+Event: 0.010 loading class 0x00000000029a8bd0
+Event: 0.010 loading class 0x00000000029a8bd0 done
+Event: 0.010 loading class 0x0000000002948b80 done
+
+
+Dynamic libraries:
+0x000007f61c6f0000 - 0x000007f61c724000 	C:\Program Files\Java\jre7\bin\javaw.exe
+0x000007f86a460000 - 0x000007f86a61e000 	C:\Windows\SYSTEM32\ntdll.dll
+0x000007f869dd0000 - 0x000007f869f06000 	C:\Windows\system32\KERNEL32.DLL
+0x000007f8677d0000 - 0x000007f8678c3000 	C:\Windows\system32\KERNELBASE.dll
+0x000007f867a00000 - 0x000007f867ade000 	C:\Windows\system32\ADVAPI32.dll
+0x000007f869480000 - 0x000007f8695cc000 	C:\Windows\system32\USER32.dll
+0x000007f8650f0000 - 0x000007f865359000 	C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.9200.16384_none_418c2a697189c07f\COMCTL32.dll
+0x000007f869a50000 - 0x000007f869af5000 	C:\Windows\system32\msvcrt.dll
+0x000007f867b40000 - 0x000007f867b88000 	C:\Windows\SYSTEM32\sechost.dll
+0x000007f869280000 - 0x000007f8693c0000 	C:\Windows\system32\RPCRT4.dll
+0x000007f868f90000 - 0x000007f8690d0000 	C:\Windows\system32\GDI32.dll
+0x000007f869d20000 - 0x000007f869d59000 	C:\Windows\system32\IMM32.DLL
+0x000007f8678e0000 - 0x000007f8679f4000 	C:\Windows\system32\MSCTF.dll
+0x000007f867370000 - 0x000007f867378000 	C:\PROGRA~2\NVIDIA~1\3DVISI~1\NVSTIN~1.DLL
+0x000007f8696c0000 - 0x000007f8696c7000 	C:\Windows\system32\PSAPI.DLL
+0x0000000051d30000 - 0x0000000051dd3000 	C:\Windows\WinSxS\amd64_microsoft.vc90.crt_1fc8b3b9a1e18e3b_9.0.30729.6871_none_08e717a5a83adddf\MSVCR90.dll
+0x0000000051090000 - 0x0000000051161000 	C:\Program Files\Java\jre7\bin\msvcr100.dll
+0x0000000050580000 - 0x0000000050c9f000 	C:\Program Files\Java\jre7\bin\server\jvm.dll
+0x000007f8583a0000 - 0x000007f8583a9000 	C:\Windows\SYSTEM32\WSOCK32.dll
+0x000007f864320000 - 0x000007f864340000 	C:\Windows\SYSTEM32\WINMM.dll
+0x000007f867b90000 - 0x000007f867be8000 	C:\Windows\system32\WS2_32.dll
+0x000007f864400000 - 0x000007f864432000 	C:\Windows\SYSTEM32\WINMMBASE.dll
+0x000007f8678d0000 - 0x000007f8678d9000 	C:\Windows\system32\NSI.dll
+0x0000000051080000 - 0x000000005108f000 	C:\Program Files\Java\jre7\bin\verify.dll
+0x0000000051050000 - 0x0000000051078000 	C:\Program Files\Java\jre7\bin\java.dll
+0x0000000051030000 - 0x0000000051045000 	C:\Program Files\Java\jre7\bin\zip.dll
+
+VM Arguments:
+jvm_args: -Dfile.encoding=Cp1252 -Xbootclasspath:E:\android-sdk-windows\platforms\android-7\android.jar 
+java_command: org.eclipse.jdt.internal.junit.runner.RemoteTestRunner -version 3 -port 59148 -testLoaderClass org.eclipse.jdt.internal.junit4.runner.JUnit4TestLoader -loaderpluginname org.eclipse.jdt.junit4.runtime -classNames se.locutus.sl.realtidhem.test.ContentExtractorsTest
+Launcher Type: SUN_STANDARD
+
+Environment Variables:
+JAVA_HOME=C:\Program Files\Java\jdk1.7.0_07
+CLASSPATH=E:\Docs\Google Drive\ID2212\HW2\Marketplace\build\classes
+PATH=C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Program Files (x86)\OpenVPN\bin;C:\Program Files\Java\jre7\bin
+USERNAME=eriko_000
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 42 Stepping 7, GenuineIntel
+
+
+
+---------------  S Y S T E M  ---------------
+
+OS: Windows 8 , 64 bit Build 9200 
+
+CPU:total 8 (4 cores per cpu, 2 threads per core) family 6 model 42 stepping 7, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, avx, ht, tsc, tscinvbit
+
+Memory: 4k page, physical 8280232k(2967152k free), swap 9525416k(2803652k free)
+
+vm_info: Java HotSpot(TM) 64-Bit Server VM (23.3-b01) for windows-amd64 JRE (1.7.0_07-b11), built on Sep  7 2012 01:19:25 by "java_re" with unknown MS VC++:1600
+
+time: Thu Dec 20 14:05:12 2012
+elapsed time: 0 seconds
+
