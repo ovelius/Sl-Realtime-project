@@ -12,14 +12,14 @@ import se.locutus.util.DepartureStatistics;
 
 public class Departure implements Comparable<Departure>{
 
-
   protected boolean realTime;
   protected long expireTime;
   protected int minutes = -1; 
   protected long expectedTime = 0;
   protected long timeTableTime = 0;
 
-  public static final SimpleDateFormat TIMESTAMP = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
+  public static final SimpleDateFormat TIMESTAMP = 
+      new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
 
   protected  String Destination ="";
   protected  String LineNumber ="";
@@ -106,7 +106,6 @@ public class Departure implements Comparable<Departure>{
   }
 
   public boolean matchesString(String s) {
-    //System.out.println("Matching "+s+" with "+ this.toString());
     if( s.startsWith(LineNumber)) {
       return s.equals(LineNumber+" "+Destination);
     } else {

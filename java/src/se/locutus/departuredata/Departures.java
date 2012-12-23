@@ -61,7 +61,7 @@ public class Departures {
     }
   }
 
-  private void getAllDepartures(HashMap<String, Object> map, boolean rtonly) {
+  public void getAllDeparturesJSON(HashMap<String, Object> map, boolean rtonly) {
     TreeSet<String> toMap = new TreeSet<String>();
     ArrayList<String> cachedDeps = new ArrayList<String>();
 
@@ -73,7 +73,7 @@ public class Departures {
 
     boolean update = false;
 
-    for (int i = 0; i<departures.size(); i++) {
+    for (int i = 0; i < departures.size(); i++) {
       Departure d = departures.get(i);
       String str =
           "'" + d.getLineNumber() + " " + d.getDestination() + "'";
@@ -104,23 +104,21 @@ public class Departures {
    * @return
    */
   public Departure getJSON(String[] deps, boolean small, 
-      HashMap<String, Object> map, int minsec, String tts, boolean rtonly) {
+      HashMap<String, Object> map, int minsec, String tts) {
 
     int scale = 0;
     long cTime = System.currentTimeMillis();
 
     ArrayList<Departure> dep = new ArrayList<Departure>();
-    if (deps == null || deps.length== 0) {
-      getAllDepartures(map, rtonly);
-      return null;
-    }
-
     PositionMapping m = PositionCache.getAndVerifyMapping(sid);
     for (int i = 0; i < departures.size(); i++) {
       Departure departure = this.departures.get(i);
       if (departure.LineNumber != null && departure.LineNumber.startsWith("3")) {
         m.checkTrains("'"+departure.LineNumber+" ");
       }
+     // if (cTime > (departure.getExpectedTime() + 30*1000)) {
+     //   continue;
+      //}
       for (int j = 0; j<deps.length; j++) {
         if (this.departures.get(i).matchesString(deps[j])) {
           dep.add(this.departures.get(i));
@@ -180,7 +178,7 @@ public class Departures {
     long time = System.currentTimeMillis();
 
     if (departures.size() == 0) {
-      return time > this.createTime + (3*60*1000);
+      return time > createTime + (20*1000);
     }
 
     if (deps == null || deps.length == 0) {
@@ -204,7 +202,7 @@ public class Departures {
       }
     }
     if (found == false) {
-      return time > this.createTime + (3*60*1000);
+      return time > this.createTime + (30*1000);
     }
     return false;
   }

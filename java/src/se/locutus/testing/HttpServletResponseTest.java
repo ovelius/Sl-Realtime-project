@@ -18,6 +18,7 @@ public class HttpServletResponseTest implements HttpServletResponse {
 
   private StringWriter writer = new StringWriter();
   private PrintWriter pwriter = new PrintWriter(writer);
+  private String contentType;
 
   @SuppressWarnings("unchecked")
   public HashMap<String, Object> getDataAsJSON() {
@@ -47,8 +48,7 @@ public class HttpServletResponseTest implements HttpServletResponse {
 
   @Override
   public String getContentType() {
-    // TODO Auto-generated method stub
-    return null;
+    return contentType;
   }
 
   @Override
@@ -106,8 +106,7 @@ public class HttpServletResponseTest implements HttpServletResponse {
 
   @Override
   public void setContentType(String arg0) {
-    // TODO Auto-generated method stub
-    
+    this.contentType = arg0;
   }
 
   @Override

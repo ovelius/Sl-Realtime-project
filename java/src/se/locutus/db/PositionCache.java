@@ -72,7 +72,6 @@ public class PositionCache implements RPCStat {
       instance = new PositionCache();
     }
     return instance.getMapping(sid, map);
-
   }
 
   public boolean hasExpired(String key) {

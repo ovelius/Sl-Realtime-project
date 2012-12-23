@@ -33,6 +33,8 @@ public class HTTPSConnection extends Thread {
    private long lastUsed;
    private long lastResponseTime = 800;
    
+   private int zeroResponse = 0;
+   
    int bufferpos = 0;
    int inbuffer = 0;
    byte[] buff = new byte[100*1024];
@@ -65,7 +67,17 @@ public class HTTPSConnection extends Thread {
   public boolean isBusy() {
     return LastUsedMs() < lastResponseTime;
   }
-   
+
+  public void zeroResponse() {
+    zeroResponse++;
+    if (zeroResponse > 3) {
+      Debug.print(getClass(), "Dropping connections, too many zero responses");
+      close();
+    }
+  }
+  public void nonZeroResponse() {
+    this.zeroResponse = 0;
+  }
    public HTTPSConnection(String host, int port, long expectedResponseTime) {
      SSLSocketFactory f = (SSLSocketFactory) SSLSocketFactory.getDefault();
      created++;
@@ -200,13 +212,12 @@ public class HTTPSConnection extends Thread {
      try {
       out.close();
       in.close();
-          socket.close();
-          closed = true;
+      socket.close();
+      closed = true;
     } catch (IOException e) {
       // TODO Auto-generated catch block
       e.printStackTrace();
     }
-         
    }
    
 

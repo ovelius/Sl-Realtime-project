@@ -115,7 +115,14 @@ public class DocumentManager implements RPCStat {
         Entry<Double> sample = fetchStatistis.getFirstSample(); 
         long responseSample = sample == null ? 800 : 
                               (long)Math.min((long)(double)sample.value, 4000);
-        String data = connections.getConnection(responseSample).Request(uri);
+        HTTPSConnection c = connections.getConnection(responseSample);
+        String data = c.Request(uri);
+        // Ugly hack to close connections to bad server.
+        if (data.length() < 400) {
+          c.zeroResponse();
+        } else {
+          c.nonZeroResponse();
+        }
         d = factory.newDocumentBuilder().parse(new InputSource(new StringReader(data)));
         if (fetchStatistis.Collect(System.currentTimeMillis()-time)) {
           int connectionDelta = connections.createdConnections() - createdConnections;

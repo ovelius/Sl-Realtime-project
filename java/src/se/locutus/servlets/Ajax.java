@@ -35,58 +35,58 @@ public class Ajax extends HttpServlet {
   }
 
   private Autocomplete searcher = new Autocomplete();
-	/**
-	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
-	 */
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		String q = request.getParameter("q");
-		String d = request.getParameter("d");	
-		if( q != null) {
-			response.setCharacterEncoding("UTF-8");
-	    	response.setContentType("text/json");
+  /**
+   * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
+   */
+  protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    String q = request.getParameter("q");
+    String d = request.getParameter("d");
+    if( q != null) {
+      response.setCharacterEncoding("UTF-8");
+        response.setContentType("text/json");
 
-	    	HashMap<String,Object> map = new HashMap<String,Object>();
-	    	searcher.buildSuggestions(q.toLowerCase(), map, 0);
-	    	
-	    	ArrayList<String> suggestions = (ArrayList<String>)map.get("suggestions");
-	    	String data = suggestions.toString().replace('\'', '"');
-	    	response.getOutputStream().write( data.getBytes()); 
-			return;
-		}
-		if(d!= null) {
-			PreparedStatement st = SQLWrapper.createPreparedStatement("SELECT DISTINCT name FROM sl.departures WHERE name LIKE ? LIMIT 5");
-			try {
-				st.setString(1, "'"+d+"%");
-				ResultSet rs = st.executeQuery();
-				StringBuilder data = new StringBuilder();
-				while(rs.next()) {
-					data.append(rs.getString("name")); data.append("\n");
-				}
-				response.getOutputStream().write(data.toString().getBytes());
-			} catch (SQLException e) {
-				e.printStackTrace();
-			}
-			return;
-		}
-		
-		TreeMap<String,String> data = new TreeMap<String,String>();
-		try{
-			ViewDepartureStatistics.getData(request,data);
-		} catch(Exception e) {
-			data.put("Fel", e.toString());
-			e.printStackTrace();
-		}
-		response.setCharacterEncoding("UTF-8");
-    	response.setContentType("application/json");
-    	String out = Content.toJSON(data);
-    	response.getOutputStream().write(out.getBytes());
-	}
+        HashMap<String,Object> map = new HashMap<String,Object>();
+        searcher.buildSuggestions(q.toLowerCase(), map, 0);
+      
+        ArrayList<String> suggestions = (ArrayList<String>)map.get("suggestions");
+        String data = suggestions.toString().replace('\'', '"');
+        response.getOutputStream().write( data.getBytes()); 
+      return;
+    }
+    if(d!= null) {
+      PreparedStatement st = SQLWrapper.createPreparedStatement("SELECT DISTINCT name FROM sl.departures WHERE name LIKE ? LIMIT 5");
+      try {
+        st.setString(1, "'"+d+"%");
+        ResultSet rs = st.executeQuery();
+        StringBuilder data = new StringBuilder();
+        while(rs.next()) {
+          data.append(rs.getString("name")); data.append("\n");
+        }
+        response.getOutputStream().write(data.toString().getBytes());
+      } catch (SQLException e) {
+        e.printStackTrace();
+      }
+      return;
+    }
 
-	/**
-	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
-	 */
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-	}
+    TreeMap<String,String> data = new TreeMap<String,String>();
+    try{
+      ViewDepartureStatistics.getData(request,data);
+    } catch(Exception e) {
+      data.put("Fel", e.toString());
+      e.printStackTrace();
+    }
+    response.setCharacterEncoding("UTF-8");
+      response.setContentType("application/json");
+      String out = Content.toJSON(data);
+      response.getOutputStream().write(out.getBytes());
+  }
+
+  /**
+   * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
+   */
+  protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    // TODO Auto-generated method stub
+  }
 
 }

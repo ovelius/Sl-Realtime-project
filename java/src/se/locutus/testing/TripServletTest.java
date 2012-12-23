@@ -1,4 +1,4 @@
-package se.locutus.servlets;
+package se.locutus.testing;
 
 import static org.junit.Assert.*;
 
@@ -12,15 +12,16 @@ import javax.servlet.http.HttpServletResponse;
 
 import org.junit.Test;
 
-import se.locutus.testing.HttpServletRequestTest;
-import se.locutus.testing.HttpServletResponseTest;
+import se.locutus.db.SQLWrapper;
+import se.locutus.servlets.TripSerlvet;
 import se.locutus.util.Debug;
 
 
-public class TestTrips {
+public class TripServletTest {
 
   @Test
   public void testSpecifcTrip() throws ServletException, IOException {
+    //SQLWrapper.testModeOn();
     HttpServletRequestTest request = new HttpServletRequestTest();
     HttpServletResponseTest response = new HttpServletResponseTest();
 
@@ -32,7 +33,7 @@ public class TestTrips {
     TripSerlvet tp = new TripSerlvet();
     Debug.enable();
     tp.doGet(request, response);
-    assert response.getContentType() == "application/json";
+    assertEquals("application/json", response.getContentType());
 
     HashMap<String, Object> jsonData = response.getDataAsJSON();
     for (String key : jsonData.keySet()) {
