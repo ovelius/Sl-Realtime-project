@@ -13,11 +13,16 @@ public class SQLWrapper extends Thread {
   public static final String URL = "jdbc:mysql://anka.locutus.se:3307/sl";
   public static final String TEST_URL = "jdbc:hsqldb:file:./testdata/hsqldb";
   private static boolean testMode = false;
+  private static boolean disabled = false;
   private Connection con;
 
   private static SQLWrapper sql = null;
 
   public SQLWrapper() {
+    if (disabled) {
+      throw new 
+          RuntimeException("Database connection programmatically disabled");
+    }
     String url = testMode ? TEST_URL : URL;
     long t = System.currentTimeMillis();
     Debug.print(SQLWrapper.class, "Creating new SQL connection");
@@ -45,6 +50,10 @@ public class SQLWrapper extends Thread {
 
   public static void testModeOn() {
     testMode = true;
+  }
+
+  public static void disable() {
+    disabled = true;
   }
 
   public static void makeSureConnected() throws SQLException {
@@ -83,7 +92,7 @@ public class SQLWrapper extends Thread {
   }
 
   public static void close() {
-    if( sql != null) {
+    if (sql != null) {
       sql.run();
       sql = null;
     }

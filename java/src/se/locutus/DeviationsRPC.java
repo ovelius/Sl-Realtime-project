@@ -1,19 +1,14 @@
 package se.locutus;
 
 import java.io.IOException;
-import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-
-import org.w3c.dom.DOMException;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
@@ -25,110 +20,108 @@ import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.Deviation;
 
 public class DeviationsRPC implements RPCRemote {
-	
-	public static String URI = "/sl/storningsinfo/GetAllDeviations?key=b52db5ccd8492ad02d646693881be0ae";
-	public static final long UPDATE_INTERVAL = 60*1000*15;
-	private long lastUpdate;
-	private HashMap<String, ArrayList<Deviation>> deviations = new HashMap<String, ArrayList<Deviation>>(); 
-	
-	@Override
-	public boolean parseMessage(HttpServletRequest request,
-			HttpServletResponse response, HashMap<String, Object> map)
-			throws IOException {
-	
-		if(request.getParameter("dev") == null) {
-			return false;
-		}
-		
-		long t = System.currentTimeMillis();
-		if(t - lastUpdate >UPDATE_INTERVAL) {
-			new UpdateThread().start();
-			lastUpdate = t;
-		}
-		
-		HashSet<String> ignoreDeviations = new HashSet<String>();
-		String[] rs = request.getParameterValues("r");
-		if(rs != null) {
-			for(String k : rs ) {
-				ignoreDeviations.add(k);				
-			}
-		}
-		
-		String[] departures;
-		
-		if("1".equals(request.getParameter("t"))) {
-			departures = new String[1];
-			departures[0] = "subwayy d";
-		} else {
-			departures = DepartureRPC.getDeparturesFromRequest(request);			
-		}
-		if(departures != null) {
-			for (String dep : departures) {
-				if(dep.startsWith(" ") || dep.length() < 2) continue;
-				String key = dep.substring(0,dep.indexOf(" "));
-				if(key.length()<1) continue;
-				if(!Character.isDigit(key.charAt(key.length()-1))){
-					key = key.substring(0,key.length()-1);
-				}
-				ArrayList<Deviation> list = deviations.get(key);
-				
-				if(list != null) {
-					for(int i =0; i<list.size(); i++) {
-						Deviation d = list.get(i);
-						if(!d.valid(t)) {
-							Debug.print(DeviationsRPC.class, "Dropping old deviation:"+d);
-							list.remove(i);
-							continue;
-						}
-						String devkey = "d-"+d.getId();
-						if(ignoreDeviations.contains(devkey)) continue;
-						map.put(devkey, d.getDetails());
-						map.put("expires"+d.getId(), d.expiresTimestamp());
-						map.put("dev", "true");
-					}
-				}
-			}
-		}
-		return false;
-	}
-	
-	private class UpdateThread extends Thread{
-		public void run() {
-			try {
-				Document doc = DocumentManager.getDocument(URI);
-				Node data = doc.getFirstChild().getFirstChild();
-				NodeList deviations = data.getChildNodes();
-				
-				Debug.print(getClass(), "Loading "+deviations.getLength()+" deviations");
-				for(int i = 0; i < deviations.getLength(); i++){
-					Deviation d = new Deviation(deviations.item(i));
-					d.addAll(DeviationsRPC.this.deviations);
-					Debug.print(getClass(), "Loaded "+d.toString());
-				}
-			} catch(Exception e) {
-				DeviationsRPC.this.lastUpdate = 0;
-				Debug.print(getClass(), "Unable to load deviations:"+e.getMessage());
-				e.printStackTrace();
-			}
-		}
-	}
 
-	@Override
-	public void getStatistics(Map<String, String> map,HttpServletRequest request, boolean write) {
-		map.put(" LastUpdate", Departure.TIMESTAMP.format(this.lastUpdate));	
-		int max = request.getParameter("MaxDev") != null ? Integer.parseInt(request.getParameter("MaxDev")) : 4;
-		HashSet<String> ids = new HashSet<String>();
-		for(String key : deviations.keySet()) {
-			for(Deviation d : deviations.get(key)) {
-				if(ids.contains(d.getId())) continue;
-				if(ids.size() < max)
-					map.put(d.getId(), d.toString());
-				ids.add(d.getId());
-			}
-		}
-		map.put(" DeviationCount(sample)", ""+ids.size());
-	}
+  public static String URI = "/sl/storningsinfo/GetAllDeviations?key=b52db5ccd8492ad02d646693881be0ae";
+  public static final long UPDATE_INTERVAL = 60*1000*15;
+  private long lastUpdate;
+  private HashMap<String, ArrayList<Deviation>> deviations = 
+      new HashMap<String, ArrayList<Deviation>>(); 
 
-	
+  @Override
+  public boolean parseMessage(HttpServletRequest request,
+      HttpServletResponse response, HashMap<String, Object> map)
+      throws IOException {
 
+    if (request.getParameter("dev") == null) {
+      return false;
+    }
+
+    long t = System.currentTimeMillis();
+    if(t - lastUpdate > UPDATE_INTERVAL) {
+      new UpdateThread().start();
+      lastUpdate = t;
+    }
+
+    HashSet<String> ignoreDeviations = new HashSet<String>();
+    String[] rs = request.getParameterValues("r");
+    if(rs != null) {
+      for(String k : rs ) {
+        ignoreDeviations.add(k);
+      }
+    }
+
+    String[] departures;
+
+    if ("1".equals(request.getParameter("t"))) {
+      departures = new String[1];
+      departures[0] = "subwayy d";
+    } else {
+      departures = DepartureRPC.getDeparturesFromRequest(request);
+    }
+    if (departures != null) {
+      for (String dep : departures) {
+        if(dep.startsWith(" ") || dep.length() < 2) continue;
+        String key = dep.substring(0,dep.indexOf(" "));
+        if(key.length()<1) continue;
+        if(!Character.isDigit(key.charAt(key.length()-1))){
+          key = key.substring(0,key.length()-1);
+        }
+        ArrayList<Deviation> list = deviations.get(key);
+
+        if (list != null) {
+          for(int i =0; i<list.size(); i++) {
+            Deviation d = list.get(i);
+            if(!d.valid(t)) {
+              Debug.print(DeviationsRPC.class, "Dropping old deviation:"+d);
+              list.remove(i);
+              continue;
+            }
+            String devkey = "d-"+d.getId();
+            if(ignoreDeviations.contains(devkey)) continue;
+            map.put(devkey, d.getDetails());
+            map.put("expires"+d.getId(), d.expiresTimestamp());
+            map.put("dev", "true");
+          }
+        }
+      }
+    }
+    return false;
+  }
+
+  private class UpdateThread extends Thread{
+    public void run() {
+      try {
+        Document doc = DocumentManager.getDocument(URI);
+        Node data = doc.getFirstChild().getFirstChild();
+        NodeList deviations = data.getChildNodes();
+
+        Debug.print(getClass(), "Loading "+deviations.getLength()+" deviations");
+        for(int i = 0; i < deviations.getLength(); i++){
+          Deviation d = new Deviation(deviations.item(i));
+          d.addAll(DeviationsRPC.this.deviations);
+          Debug.print(getClass(), "Loaded "+d.toString());
+        }
+      } catch(Exception e) {
+        DeviationsRPC.this.lastUpdate = 0;
+        Debug.print(getClass(), "Unable to load deviations:"+e.getMessage());
+        e.printStackTrace();
+      }
+    }
+  }
+
+  @Override
+  public void getStatistics(Map<String, String> map,HttpServletRequest request, boolean write) {
+    map.put(" LastUpdate", Departure.TIMESTAMP.format(this.lastUpdate));
+    int max = request.getParameter("MaxDev") != null ? Integer.parseInt(request.getParameter("MaxDev")) : 4;
+    HashSet<String> ids = new HashSet<String>();
+    for(String key : deviations.keySet()) {
+      for(Deviation d : deviations.get(key)) {
+        if(ids.contains(d.getId())) continue;
+        if(ids.size() < max)
+          map.put(d.getId(), d.toString());
+        ids.add(d.getId());
+      }
+    }
+    map.put(" DeviationCount(sample)", ""+ids.size());
+  }
 }

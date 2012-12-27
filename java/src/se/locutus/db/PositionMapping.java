@@ -73,8 +73,6 @@ public class PositionMapping {
     else
       q = largeBoxSearch();
 
-
-
     try {
       ArrayList<PositionMapping> pos = new ArrayList<PositionMapping>();
       ResultSet rs = null;
@@ -155,12 +153,12 @@ public class PositionMapping {
           break;
         }
       }
-    } else if(name.charAt(1) == LOKALBANA[0].charAt(1) && 
+    } else if(name.charAt(1) == LOKALBANA[0].charAt(1) &&
               confirmedHasTrafficType(TRAFFICTYPE_LOKALBANA)) {
       for( int i = 0; i<LOKALBANA.length; i++) {
         if( name.startsWith(LOKALBANA[i])){
 
-        this.setTrafficType(TRAFFICTYPE_LOKALBANA);
+        setTrafficType(TRAFFICTYPE_LOKALBANA);
 
         break;
         }
@@ -224,9 +222,6 @@ public class PositionMapping {
            "smallbox VARCHAR(100) NOT NULL,"+
            "largebox VARCHAR(100) NOT NULL, trafficTypes INT NULL DEFAULT 0 "+
            ")");
-
-
-
     } catch (SQLException e) {
       e.printStackTrace();
     }
@@ -403,6 +398,18 @@ public class PositionMapping {
     } catch (SQLException e) {
       e.printStackTrace();
     }
+  }
+
+  public PositionMapping(long sid, String name,
+      double lng, double lat, int trafficTypes) {
+    super();
+    this.sid = sid;
+    this.name = name;
+    this.specificName = name;
+    this.lng = lng;
+    this.lat = lat;
+    this.trafficTypes = trafficTypes;
+    PositionCache.mockPositionMapping(this);
   }
 
   public PositionMapping(long sid) {

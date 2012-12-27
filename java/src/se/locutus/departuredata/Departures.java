@@ -98,6 +98,7 @@ public class Departures {
     ls.addAll(toMap);
     map.put("allDep", ls);
   }
+  public static boolean FILTER_EXPIRED_DEPARTURES = true;
   /**
    * Return JSON data for the widget. 
    * @param departures an array of string on the format "94 Frihamnen"
@@ -112,16 +113,19 @@ public class Departures {
     ArrayList<Departure> dep = new ArrayList<Departure>();
     PositionMapping m = PositionCache.getAndVerifyMapping(sid);
     for (int i = 0; i < departures.size(); i++) {
-      Departure departure = this.departures.get(i);
-      if (departure.LineNumber != null && departure.LineNumber.startsWith("3")) {
+      Departure departure = departures.get(i);
+      if (m != null &&
+          departure.LineNumber != null && 
+          departure.LineNumber.startsWith("3")) {
         m.checkTrains("'"+departure.LineNumber+" ");
       }
-     // if (cTime > (departure.getExpectedTime() + 30*1000)) {
-     //   continue;
-      //}
-      for (int j = 0; j<deps.length; j++) {
-        if (this.departures.get(i).matchesString(deps[j])) {
-          dep.add(this.departures.get(i));
+      if (FILTER_EXPIRED_DEPARTURES && 
+          cTime > (departure.getExpectedTime() + 30*1000)) {
+        continue;
+      }
+      for (int j = 0; j < deps.length; j++) {
+        if (departures.get(i).matchesString(deps[j])) {
+          dep.add(departures.get(i));
         }
       }
     }

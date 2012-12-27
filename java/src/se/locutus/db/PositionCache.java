@@ -16,7 +16,6 @@ import se.locutus.util.Debug;
 
 public class PositionCache implements RPCStat {
 
-
   private Autocomplete source = new Autocomplete();
   private HashMap<Long,PositionMapping> cache = new HashMap<Long, PositionMapping>();
   private HashMap<String,Long> sidMapping = new HashMap<String,Long>();
@@ -24,11 +23,7 @@ public class PositionCache implements RPCStat {
   private HashMap<String,ArrayList<PositionMapping>> boxCache = new HashMap<String,ArrayList<PositionMapping>>();
   private HashMap<String,Long> boxCacheTimeLong = new HashMap<String,Long>();
 
-  private HashMap<String,Long> boxPopularityTimeLong = new HashMap<String,Long>();
-  private HashMap<String,Integer> boxPopularity = new HashMap<String,Integer>();
-
   public static final int BOX_CACHE_TIMEOUT = 120*60*1000;
-
 
   public static synchronized void initCache() {
     if( instance == null) {
@@ -62,9 +57,20 @@ public class PositionCache implements RPCStat {
   }
 
   private static PositionCache instance;
+  private static boolean enabled = true;
+
+  public static void mockPositionMapping(PositionMapping m) {
+    if (instance == null) {
+      initCache();
+    }
+    instance.cache.put(m.getSid(), m);
+  }
+  public static void disable() {
+    enabled = false;
+  }
 
   public static PositionMapping getAndVerifyMapping(long sid) {
-    return getAndVerifyMapping(sid, null);
+    return enabled ? getAndVerifyMapping(sid, null) : null;
   }
 
   public static PositionMapping getAndVerifyMapping(long sid, Map<String,Object> map) {
@@ -78,33 +84,6 @@ public class PositionCache implements RPCStat {
 
     Long t = boxCacheTimeLong.get(key);
     return t == null || t < System.currentTimeMillis();
-  }
-
-  private synchronized static void increasePopularity(String key) {
-
-    if( instance == null) initCache();
-
-    long time = System.currentTimeMillis();
-    long t = instance.boxPopularityTimeLong.containsKey(key) ? instance.boxPopularityTimeLong.get(key) : 0;
-
-    if( t < time) {
-      instance.boxPopularity.put(key, 1);
-      instance.boxPopularityTimeLong.put(key, time+(BOX_CACHE_TIMEOUT));
-    } else {
-      int p = instance.boxPopularity.containsKey(key) ? instance.boxPopularity.get(key) :0;
-      instance.boxPopularity.put(key, p+1);
-    }
-  }
-
-  public static void boxPopularity(double lat, double lng) {
-    if( instance == null) {
-      instance = new PositionCache();
-    }
-    Debug.print(PositionCache.class,"Increasing popularity of area "+lat+" "+lng);
-    String key = new Box(lat, lng, true).toKey();
-    String key2 = new Box(lat, lng, false).toKey();
-
-    increasePopularity(key); increasePopularity(key2);
   }
 
   public static ArrayList<String> getAllStops(int limit, String search) {
@@ -133,39 +112,6 @@ public class PositionCache implements RPCStat {
     }
 
     return stops;
-  }
-
-
-
-  public static ArrayList<String> getPopularity() {
-    if( instance == null) {
-      instance = new PositionCache();
-    }
-    double max = 0;
-    ArrayList<String> script = new ArrayList<String>();
-    for( String key : instance.boxPopularity.keySet()) {
-      int p =instance.boxPopularity.get(key);
-      max = Math.max(p, max);
-    }
-
-    long time = System.currentTimeMillis();
-    Iterator<String> it = instance.boxPopularity.keySet().iterator();
-    while( it.hasNext()) {
-      String key = it.next();
-      long t = instance.boxPopularityTimeLong.get(key);
-      if( t > time) {
-        double d = instance.boxPopularity.get(key);
-        String v = Box.fromKeyToJavaScript(key,  Math.max( (d/max)*0.85, 0.1));
-        script.add(v);
-      } else {
-        instance.boxPopularityTimeLong.remove(key);
-        it.remove();
-        Debug.print(PositionCache.class,"Removing old box:"+key);
-      }
-    }
-
-    return script;
-
   }
 
   public static PositionMapping getByName(double lat, double lng) {
@@ -209,11 +155,10 @@ public class PositionCache implements RPCStat {
     }
   }
 
-  public static ArrayList<PositionMapping> findByBox(double lat, double lng, boolean small) {
+  public static ArrayList<PositionMapping> findByBox(double lat, double lng,
+                                                     boolean small) {
     String key = new Box(lat, lng, small).toKey();
     ArrayList<PositionMapping> m = null;
-
-    PositionCache.increasePopularity(key);
 
     if( m == null) {
       Box[] boxes = null;

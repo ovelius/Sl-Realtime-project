@@ -34,7 +34,6 @@ public class Autocomplete {
       return;
     }
 
-
     q = q.replaceAll(" ", "%20").replaceAll("\n", "");
 
     ContentLoader loader = new ContentLoader();
@@ -106,8 +105,6 @@ public class Autocomplete {
     Gson g = new Gson();
     HashMap<String,ArrayList>  m = g.fromJson(data, HashMap.class);
     ArrayList list = m.get("suggestions");
-
-
 
     loader.shutdown();
 

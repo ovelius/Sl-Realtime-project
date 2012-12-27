@@ -102,12 +102,8 @@ public class MetroDeparture extends Departure {
     return line;
   }
 
-
-
   public String getTTS(String lang, String min){
-
     try {
-
     int i = this.DisplayRow1.indexOf(" ");
     int s = this.DisplayRow1.lastIndexOf(" ");
     String line = this.DisplayRow1.substring(0,i);
@@ -166,9 +162,9 @@ public class MetroDeparture extends Departure {
 
 
 
-  public void toJSON(long createdTime, boolean small, HashMap<String, Object> map) {
-
-    map.put("min",this.getMinutes(createdTime, small));
+  public void toJSON(long createdTime, boolean small,
+                     HashMap<String, Object> map) {
+    map.put("min", getMinutes(createdTime, small));
     map.put("line1", DisplayRow1.replaceAll("\\d+ min", ""));
     map.put("line2", replaceLineMinutes(DisplayRow2, createdTime, small));
     map.put("dataAge", "0");
@@ -179,18 +175,14 @@ public class MetroDeparture extends Departure {
     Matcher m = MINMATCH.matcher(data);
     while( m.find()) {
       String s = data.substring( m.start()+1, m.end());
-
-
-      //System.out.println("found "+s);
       String[] ss = s.split(" ");
 
       int min = Integer.parseInt(ss[0]);
       minReplace.put(s, min);
       if( min < minutes && set) {
         minutes = min;
-        this.expectedTime = System.currentTimeMillis() + (minutes*60*1000);
+        expectedTime = System.currentTimeMillis() + (minutes*60*1000);
       }
-
     }
   }
 

@@ -15,7 +15,8 @@ import se.locutus.util.Stat;
 
 public class DepartureRPC implements RPCRemote {
 
-  private SyncrhonousDataFetcher departureFetcher = new SyncrhonousDataFetcher();
+  private SyncrhonousDataFetcher departureFetcher = 
+      new SyncrhonousDataFetcher(false);
   private static DepartureRPC mInstance;
   public DepartureRPC() {
     mInstance = this;
@@ -62,7 +63,7 @@ public class DepartureRPC implements RPCRemote {
       if (departures == null || departures.length == 0) {
         departureFetcher.getAllDeparturesJSON(map, sid, rtonly);
       } else {
-        departureFetcher.getMapJSON(map, sid, departures, small, minsec, tts);
+        departureFetcher.getDeparturesMap(map, sid, departures, small, minsec, tts);
       }
     }
     return false;

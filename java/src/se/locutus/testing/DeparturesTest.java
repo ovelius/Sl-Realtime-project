@@ -10,6 +10,8 @@ import org.junit.Before;
 import org.junit.Test;
 
 import se.locutus.connection.DocumentManager;
+import se.locutus.db.PositionCache;
+import se.locutus.db.SQLWrapper;
 import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.Departures;
 import se.locutus.util.Debug;
@@ -27,6 +29,8 @@ public class DeparturesTest {
   @Before
   public void setUp() {
     Debug.enable();
+    SQLWrapper.disable();
+    PositionCache.disable();
     DepartureStatistics.setEnabled(false);
   }
   @Test
@@ -97,7 +101,11 @@ public class DeparturesTest {
     assertTrue(mappedDepartures.get("69 Blockhusudden").isRealTime());
     String[] selected = new String[] {"69 Blockhusudden"};
 
-    //departures.getJSON(selected, false, data, 120, null, false);
+    Departures.FILTER_EXPIRED_DEPARTURES = false;
+    departures.getJSON(selected, false, data, 120, null);
+    System.out.println(data.toString());
+    assertEquals("3 min", data.get("min"));
+    assertEquals("69 Blockhusudden", data.get("line1"));
   }
 
 }

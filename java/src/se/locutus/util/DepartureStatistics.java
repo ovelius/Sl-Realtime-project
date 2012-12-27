@@ -103,7 +103,8 @@ public class DepartureStatistics extends Thread {
   public static final int FLUSH_SIZE = 250;
   private static Thread shutDownHook;
 
-  public static void registerDeparture(long siteId,String lineDef, long scheduledTime, long expected) {
+  public static void registerDeparture(long siteId,String lineDef,
+      long scheduledTime, long expected) {
     if (!enabled) {
       return;
     }

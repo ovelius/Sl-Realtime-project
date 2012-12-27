@@ -3,8 +3,6 @@ package se.locutus.db;
 import java.util.ArrayList;
 import java.util.Collections;
 
-import se.locutus.util.Distance;
-
 public class PosCalc {
 	
 	/*smallbox data:

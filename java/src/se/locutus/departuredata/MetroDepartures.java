@@ -23,40 +23,44 @@ public class MetroDepartures extends Departures {
 
   public MetroDepartures(String siteId) {
     super();
-      try {
-        Document doc = DocumentManager.getDocument(buildURI(siteId));
-        createTime = System.currentTimeMillis();
+    try {
+      Document doc = DocumentManager.getDocument(buildURI(siteId));
+      createTime = System.currentTimeMillis();
 
-        NodeList nodes = doc.getElementsByTagName("Departure"); // Root element.
-        Node main = nodes.item(0); //"Metros" node
+      NodeList nodes = doc.getElementsByTagName("Departure"); // Root element.
+      Node main = nodes.item(0); //"Metros" node
 
-        nodes = main.getChildNodes();
-        for (int i = 0; i< nodes.getLength(); i++) {
-          if (nodes.item(i).getNodeName().equals("Metros")) {
-            main = nodes.item(i);
-            break;
-          }
+      nodes = main.getChildNodes();
+      for (int i = 0; i< nodes.getLength(); i++) {
+        if (nodes.item(i).getNodeName().equals("Metros")) {
+          main = nodes.item(i);
+          break;
         }
-        nodes = main.getChildNodes(); // the "Metro" nodes
+      }
+      nodes = main.getChildNodes(); // the "Metro" nodes
 
-        for (int i =0; i<nodes.getLength(); i++) {  
-          if( nodes.item(i).getNodeName().equals("Metro"))
-            departures.add(new MetroDeparture(nodes.item(i)));
-        }
+      for (int i =0; i<nodes.getLength(); i++) {  
+        if( nodes.item(i).getNodeName().equals("Metro"))
+          departures.add(new MetroDeparture(nodes.item(i)));
+      }
 
-        PositionMapping m = PositionCache.getAndVerifyMapping(Long.parseLong(siteId));
+      PositionMapping m =
+          PositionCache.getAndVerifyMapping(Long.parseLong(siteId));
+      if (m != null) {
         if (!m.isTrafficSet() && departures.size() > 0) {
           m.setTrafficType(PositionMapping.TRAFFICTYPE_METRO+1);
         }
         if (!m.hasMetro() && departures.size() > 0) {
           m.setTrafficType(PositionMapping.TRAFFICTYPE_METRO+1);
         }
-      } catch (Exception e) {
-        Debug.print(getClass(),"Error loading metro departures:"+e.getMessage());
-        departures = null;
-      };
+      }
+    } catch (Exception e) {
+      Debug.print(getClass(),
+          "Error loading metro departures:" + e.getMessage());
+      e.printStackTrace();
+      departures = null;
+    };
   }
-
 
   private static String buildURL(String siteId) {
     StringBuilder b = new StringBuilder(Constants.URI_METRO);
@@ -70,10 +74,11 @@ public class MetroDepartures extends Departures {
     return b.toString();
   }
 
-  public void getJSON(int index, boolean small, HashMap<String, Object> map, String tts) {
+  public void getJSON(int index, boolean small, HashMap<String, Object> map,
+      String tts) {
     MetroDeparture d = null;
 
-    if( index == -1) {
+    if (index == -1) {
       ArrayList<String> subwayNames = new ArrayList<String>();
       for( int i =0; i<departures.size(); i++) {
         d = (MetroDeparture)departures.get(i);

@@ -3,9 +3,6 @@ package se.locutus.db;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
-
-import se.locutus.util.Distance;
 
 public class Box {
 	
