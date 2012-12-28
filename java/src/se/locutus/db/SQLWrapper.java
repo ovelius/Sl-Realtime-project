@@ -11,7 +11,7 @@ import se.locutus.util.Debug;
 public class SQLWrapper extends Thread {
 
   public static final String URL = "jdbc:mysql://anka.locutus.se:3307/sl";
-  public static final String TEST_URL = "jdbc:hsqldb:file:./testdata/hsqldb";
+  public static final String TEST_URL = "jdbc:sqlite:./testdata/sql-data/sl.sqllite";
   private static boolean testMode = false;
   private static boolean disabled = false;
   private Connection con;
@@ -96,6 +96,10 @@ public class SQLWrapper extends Thread {
       sql.run();
       sql = null;
     }
+  }
+
+  public static void enable() {
+	disabled = false;
   }
 
 }

@@ -261,6 +261,10 @@ public class PositionCache implements RPCStat {
     }
   }
 
+  public static void enable() {
+	enabled = true;
+  }
+
 
 
 }

@@ -49,7 +49,7 @@ public class MetroDeparture extends Departure {
 
   @Override
   public String getMinutes(long createdTime, boolean small) {
-    if( this.minutes != Integer.MAX_VALUE) {
+    if (minutes != Integer.MAX_VALUE) {
       long secs = (System.currentTimeMillis() - createdTime)/1000;
       int min = minutes;
       min -= secs/60;
@@ -58,15 +58,15 @@ public class MetroDeparture extends Departure {
       if( secs > 40 && min > 0)
         min--;
 
-      if( min == 0)
+      if (min == 0)
         return "Nu";
       else if( small )
         return min+"m";
       else
         return min+" min";
     } else {
-      Matcher m = TIMEMATCH.matcher(this.DisplayRow1);
-      if( m.matches()){
+      Matcher m = TIMEMATCH.matcher(DisplayRow1);
+      if (m.matches()){
         return m.group(1);
       } else {
         return "";
@@ -159,8 +159,6 @@ public class MetroDeparture extends Departure {
     map.put("min",this.getMinutes(createTime, small));
     map.put("line1", DisplayRow1.replaceAll("\\d+ min", ""));
   }
-
-
 
   public void toJSON(long createdTime, boolean small,
                      HashMap<String, Object> map) {

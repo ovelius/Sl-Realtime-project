@@ -1,4 +1,4 @@
-package se.locutus.testing;
+package se.locutus.testing.integration;
 
 import static org.junit.Assert.*;
 
@@ -6,29 +6,36 @@ import java.io.IOException;
 import java.util.HashMap;
 
 import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletRequestWrapper;
-import javax.servlet.http.HttpServletResponse;
 
+import org.junit.Before;
 import org.junit.Test;
 
+import se.locutus.db.PositionCache;
 import se.locutus.db.SQLWrapper;
 import se.locutus.servlets.TripSerlvet;
+import se.locutus.testing.HttpServletRequestTest;
+import se.locutus.testing.HttpServletResponseTest;
 import se.locutus.util.Debug;
 
 
 public class TripServletTest {
 
+  @Before
+  public void setUp() {
+    Debug.enable();
+    PositionCache.enable();
+    SQLWrapper.enable();
+  }
+
   @Test
   public void testSpecifcTrip() throws ServletException, IOException {
-    //SQLWrapper.testModeOn();
     HttpServletRequestTest request = new HttpServletRequestTest();
     HttpServletResponseTest response = new HttpServletResponseTest();
 
     request.putParameter("lng", "18.057773");
     request.putParameter("lat", "59.331061");
     request.putParameter("sid", "9200");
-    request.putParameter("from", "7000");
+    request.putParameter("from", "1007");
 
     TripSerlvet tp = new TripSerlvet();
     Debug.enable();
