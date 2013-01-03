@@ -85,7 +85,7 @@ public class PositionMapping {
         rs = q.executeQuery();
 
 
-      if( rs != null && rs.first()) { 
+      if( rs != null && rs.next()) { 
         do{
           pos.add(new PositionMapping(rs));
 
@@ -384,7 +384,7 @@ public class PositionMapping {
         prep.setString(1, name);
         rs = prep.executeQuery();
 
-        if( rs!= null && rs.first()) {
+        if( rs!= null && rs.next()) {
           this.name = rs.getString("name");
           specificName = rs.getString("specificName");
           lng = rs.getDouble("lng");
@@ -421,7 +421,7 @@ public class PositionMapping {
         prep.setLong(1, sid);
         rs = prep.executeQuery();
 
-        if( rs!= null && rs.first()) {
+        if (rs!= null && rs.next()) {
           name = rs.getString("name");
           specificName = rs.getString("specificName");
           lng = rs.getDouble("lng");
