@@ -12,6 +12,7 @@ import android.content.Intent;
 public class RealtimeWidgetGenericProvider extends AppWidgetProvider {
   @Override
   public void onEnabled(Context context) {
+    super.onEnabled(context);
     if(!UpdateService.hasInstance()) {
       Intent in = new Intent(context, UpdateService.class);   
       context.startService(in); 
@@ -20,6 +21,7 @@ public class RealtimeWidgetGenericProvider extends AppWidgetProvider {
 
   public void onUpdate(Context context, AppWidgetManager appWidgetManager,
                        int[] widgetIds) {
+    super.onUpdate(context, appWidgetManager, widgetIds);
     if(!UpdateService.hasInstance()) {
       Intent in = new Intent(context, UpdateService.class);   
       context.startService(in); 

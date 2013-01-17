@@ -133,7 +133,7 @@ public class SyncrhonousDataFetcher {
     // Special handling of situation where no data is received.
     // In this case we try to keep the data in cache.
     Departures inCache = cache.get(siteID);
-    if (!metro && inCache != null && inCache.getDepartures().size() > 1 && 
+    /*if (!metro && inCache != null && inCache.getDepartures().size() > 1 && 
         newDep.getDepartures().size() == 0) {
       int cacheCount = inCache.getDepartures().size();
       if (!inCache.getDepartures().get(cacheCount - 1)
@@ -142,7 +142,7 @@ public class SyncrhonousDataFetcher {
             "Did not replace content in cache.");
         return inCache;
       }
-    }
+    }*/
     return newDep;
   }
 
