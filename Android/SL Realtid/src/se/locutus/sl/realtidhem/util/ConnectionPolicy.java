@@ -47,7 +47,6 @@ public class ConnectionPolicy {
       } catch (InterruptedException e) {
         e.printStackTrace();
       }
-      ctx.resetText(AppWidgetManager.getInstance(ctx));
       Log.e("Sl widget", "Restarting non-responsive launcher:"+launcher);
     }
   }

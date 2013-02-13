@@ -127,7 +127,7 @@ public class StopConfiguration extends Activity  {
       finish();
       return;
     }
-    if( settings.getBoolean("showIntro", true)) {
+    if (settings.getBoolean("showIntro", true)) {
        final Dialog dialog = new Dialog(this);
            dialog.setContentView(R.layout.intro);
            dialog.setTitle(R.string.introDialog);
@@ -295,7 +295,7 @@ public class StopConfiguration extends Activity  {
     return stationIndex ==0 ? String.valueOf(mAppWidgetId) : stationIndex+"_"+mAppWidgetId;
   }
   private void hideAutoText() {
-    setText(R.id.deps, "");
+    setText(R.id.deps, getResources().getString(R.string.chooseDeps));
     showView(R.id.deps);
     showView(R.id.station);
     hideView(R.id.autocomplete_station);
@@ -325,61 +325,57 @@ public class StopConfiguration extends Activity  {
 
   private void showDialogs() {
     reconfigure = state.containsKey("reconfigure");
-      stationIndex = state.getInt("stationIndex",0);
+    stationIndex = state.getInt("stationIndex",0);
 
-      if( settings.contains("stationRealName"+getWidgetSuffix()))
-        setText(R.id.station,settings.getString("stationRealName"+getWidgetSuffix(),this.getResources().getString(R.string.chooseStop)));
-      else
-        setText(R.id.station,settings.getString("stationName"+getWidgetSuffix(),this.getResources().getString(R.string.chooseStop) ));
-      
-      setText(R.id.customNameText,settings.getString("stationName"+getWidgetSuffix(),this.getResources().getString(R.string.chooseStop) ));
-      setText(R.id.customName,settings.getString("stationName"+getWidgetSuffix(),this.getResources().getString(R.string.chooseStop) ));
-      
-      if( settings.contains("dep"+getWidgetSuffix())) {
-        showView(R.id.depsView);
-        setText(R.id.deps,settings.getString("dep"+getWidgetSuffix(),"").replaceAll("%20", " "));      
-      } else
-      if( settings.contains("sname"+getWidgetSuffix())) {
-        showView(R.id.depsView);
-        setText(R.id.deps,settings.getString("sname"+getWidgetSuffix(),this.getResources().getString(R.string.chooseDeps) ));      
+    if( settings.contains("stationRealName"+getWidgetSuffix()))
+      setText(R.id.station,settings.getString("stationRealName"+getWidgetSuffix(),this.getResources().getString(R.string.chooseStop)));
+    else
+      setText(R.id.station,settings.getString("stationName"+getWidgetSuffix(),this.getResources().getString(R.string.chooseStop) ));
+
+    setText(R.id.customNameText,settings.getString("stationName"+getWidgetSuffix(),this.getResources().getString(R.string.chooseStop) ));
+    setText(R.id.customName,settings.getString("stationName"+getWidgetSuffix(),this.getResources().getString(R.string.chooseStop) ));
+
+    if (settings.contains("dep"+getWidgetSuffix())) {
+      showView(R.id.depsView);
+      setText(R.id.deps,settings.getString("dep"+getWidgetSuffix(),"").replaceAll("%20", " "));      
+    } else if( settings.contains("sname"+getWidgetSuffix())) {
+      showView(R.id.depsView);
+      setText(R.id.deps,settings.getString("sname"+getWidgetSuffix(),this.getResources().getString(R.string.chooseDeps) ));      
+    }
+
+    if (settings.contains("ttype"+getWidgetSuffix())) {
+      showView(R.id.typeView);
+      int ttype = ContentExtractors.typeToIndex(settings.getInt("ttype"+getWidgetSuffix(),0));
+      setText(R.id.type,TRAFFICTYPENAMES[ttype] );
+    }
+    if( widgetSize == WidgetConfiguration.WIDGET_SIZE_BALL) {
+      edit.putInt("ttype"+getWidgetSuffix(),ContentExtractors.COMBINED);
+    }
+    if (reconfigure) {
+      disableView(R.id.typeView, R.id.typeViewImg);
+      disableView(R.id.stationView, R.id.img2);
+    }
+    if (mAppWidgetId == AppWidgetManager.INVALID_APPWIDGET_ID) {
+      showNoWidgetError();
+      return;
+    }
+    int ttype = settings.getInt("ttype"+getWidgetSuffix(),-1);
+    if (settings.contains("sid"+getWidgetSuffix())) {
+      if(ttype == ContentExtractors.COMBINED) {
+        successFul =  settings.contains("dep"+getWidgetSuffix()); 
+      } else if(ttype != -1) {
+        successFul =  settings.contains("sindex"+getWidgetSuffix()); 
       }
-
-      if (settings.contains("ttype"+getWidgetSuffix())) {
+    }
+    if (!reconfigure && !successFul) {
+      if (settings.contains("sid"+getWidgetSuffix()))
         showView(R.id.typeView);
-        int ttype = ContentExtractors.typeToIndex(settings.getInt("ttype"+getWidgetSuffix(),0));
-        setText(R.id.type,TRAFFICTYPENAMES[ttype] );      
-      }
-      if( widgetSize == WidgetConfiguration.WIDGET_SIZE_BALL) {
-        edit.putInt("ttype"+getWidgetSuffix(),ContentExtractors.COMBINED);
-      
-      }
-      if( reconfigure ) {
-         disableView(R.id.typeView, R.id.typeViewImg);
-         disableView(R.id.stationView, R.id.img2);    
-      }        
-        if( mAppWidgetId == AppWidgetManager.INVALID_APPWIDGET_ID) {
-           showSettingsDialog();
-           return;
-        }
-        int ttype = settings.getInt("ttype"+getWidgetSuffix(),-1);
-        if( settings.contains("sid"+getWidgetSuffix())) {
-          if(ttype == ContentExtractors.COMBINED ) {
-            successFul =  settings.contains("dep"+getWidgetSuffix()); 
-          } else if(ttype != -1) {
-            successFul =  settings.contains("sindex"+getWidgetSuffix()); 
-          }
-        }
-        
-        if( !reconfigure && !successFul) {
-          if( settings.contains("sid"+getWidgetSuffix()))
-            showView(R.id.typeView);
-          if( settings.contains("ttype"+getWidgetSuffix()))
-            showView(R.id.depsView);
-        }
-      
+      if( settings.contains("ttype"+getWidgetSuffix()))
+        showView(R.id.depsView);
+    }
   }
 
-  private void showSettingsDialog(){
+  private void showNoWidgetError(){
     AlertDialog.Builder alertbox = new AlertDialog.Builder(this);
       alertbox.setMessage(R.string.errorStartHelper);
       alertbox.setTitle(R.string.errorStart);
@@ -457,11 +453,8 @@ public class StopConfiguration extends Activity  {
      cDialog = ProgressDialog.show(StopConfiguration.this, StopConfiguration.this.getString(R.string.wait), StopConfiguration.this.getString(R.string.loading), true,false);
      cDialog.show();
      
-     (new Thread() { public void run() {      
-     
+     (new Thread() { public void run() {
        int trafficTypeIndex = settings.getInt("ttype"+getWidgetSuffix(),0);
-       Log.w("Sl widget", "Ttype:"+trafficTypeIndex);
-    
        String nurl;
          if(trafficTypeIndex== ContentExtractors.COMBINED)
           nurl = UpdateService.URL+"F?sid="+sid+"&t="+trafficTypeIndex+"&a="+UpdateService.getAPIVersion();
@@ -521,8 +514,6 @@ public class StopConfiguration extends Activity  {
          public void onClick(DialogInterface dialog, int item) {  
                 edit.putInt("sindex"+getWidgetSuffix(), item);
                 String sname = (String)items[item];
-                
-                
               TextView v = (TextView)StopConfiguration.this.findViewById(R.id.deps);
               v.setText(sname);
                   edit.putString("sname"+getWidgetSuffix(), sname);
@@ -534,6 +525,10 @@ public class StopConfiguration extends Activity  {
         });      
     try {cDialog  = builder.show(); } catch(Exception e) { }
     }
+
+  public boolean isSuccessFul() {
+    return successFul;
+  }
 
   private void SelectDepartures(final String data) {
 

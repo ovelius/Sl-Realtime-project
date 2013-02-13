@@ -51,9 +51,9 @@
     <activity android:configChanges="locale"  android:name=".activity.ListStops" android:label="@string/reconfigure" ></activity>
     <activity android:name=".activity.WidgetSettings"  ></activity>
     <activity android:name=".popups.HomeContextActivity" android:noHistory="true"  android:label="@string/traveloptions" android:theme="@android:style/Theme.Dialog"></activity>
-    <activity android:name=".popups.RealtimeContextActivity" android:noHistory="true"  android:label="@string/realtimeoptions" android:theme="@android:style/Theme.Dialog"></activity>
+    <activity android:name=".popups.RealtimeContextActivity" android:label="@string/realtimeoptions" android:theme="@android:style/Theme.Dialog"></activity>
     <activity android:name=".popups.DeviationContext" android:noHistory="true"  android:label="@string/deviationmessage" android:theme="@android:style/Theme.Dialog"></activity>
-    <activity android:name=".popups.CloseConfig" android:noHistory="true"  android:theme="@android:style/Theme.Dialog"></activity>            
+    <activity android:name=".popups.CloseConfig" android:theme="@android:style/Theme.Dialog"></activity>            
     <activity android:name=".activity.GlobalSettings" android:label="@string/all_settings" ></activity>
     <activity android:name=".activity.HomeWidgetSettings"  ></activity>
 

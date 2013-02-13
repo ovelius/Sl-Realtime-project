@@ -78,7 +78,7 @@ public class ListStops extends ListActivity {
     edit.putBoolean("configurationOK"+mAppWidgetId , true);
     edit.commit();
     //Log.w("listStops", "Confirming widget:"+mAppWidgetId);
-    WidgetConfiguration config =  new WidgetConfiguration(-1,settings, mAppWidgetId, ListStops.this,null);
+    WidgetConfiguration config = new WidgetConfiguration(settings, mAppWidgetId, ListStops.this);
 
     TabSettingsHost.setConfig(config);
     refreshList(); 
@@ -259,7 +259,7 @@ public class ListStops extends ListActivity {
     i.putExtra("stationIndex", position);
     i.putExtra("reconfigure", true);
     i.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,  this.mAppWidgetId);
-     ListStops.this.startActivityForResult(i, 0);
+    ListStops.this.startActivityForResult(i, 0);
   }
 
   @Override
@@ -325,7 +325,7 @@ public class ListStops extends ListActivity {
 
       
           case R.string.activate:
-            config.setLocationIndex(index,0.0,0.0);
+            config.setLocationToIndex(index,0.0,0.0);
             Toast.makeText(this, R.string.showTime, Toast.LENGTH_SHORT).show();
             this.restartService = false;
             this.finish();
@@ -407,7 +407,7 @@ public class ListStops extends ListActivity {
             FileSettings n = new FileSettings(baseDir+files.get(which));
             n.setId(mAppWidgetId);
 
-            WidgetConfiguration config = new WidgetConfiguration( -1, n,mAppWidgetId , ListStops.this ,null);
+            WidgetConfiguration config = new WidgetConfiguration(n,mAppWidgetId , ListStops.this);
             SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getBaseContext()); 
             config.saveTo(settings, false);
 

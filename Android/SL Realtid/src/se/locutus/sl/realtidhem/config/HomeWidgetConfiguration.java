@@ -48,9 +48,9 @@ public class HomeWidgetConfiguration extends WidgetConfiguration{
 		return from;
 	}
 
-  public HomeWidgetConfiguration(int index,SharedPreferences settings, int id,
+  public HomeWidgetConfiguration(SharedPreferences settings, int id,
 			Context ctx, UpdateService service) {
-		super(index,settings, id, ctx, service);
+		super(settings, id, service);
 
     this.stopName = settings.getString("stopName"+id, null);
     this.depTime = settings.getString("depTime"+id, null);
@@ -69,9 +69,9 @@ public class HomeWidgetConfiguration extends WidgetConfiguration{
 		params.put("lng", String.valueOf(lng));
 		params.put("subD", String.valueOf(subD));
 		params.put("walkD", String.valueOf(walkD));
-		if(tts) {
-			params.put("tts", service.getLocale());
-		}
+		/*if(tts) {
+			params.put("tts", ctx.getLocale());
+		}*/ // FIXME
 		if(accuracy != 0.0) {
 			params.put("acc", String.valueOf(accuracy));
 		}
@@ -106,7 +106,7 @@ public class HomeWidgetConfiguration extends WidgetConfiguration{
 	}
 	
 	public void lock() {
-		SharedPreferences settings =PreferenceManager.getDefaultSharedPreferences(service); 
+		SharedPreferences settings =PreferenceManager.getDefaultSharedPreferences(ctx); 
 		SharedPreferences.Editor edit = settings.edit();
 		
 		edit.putString("stopName"+this.getID(), this.stopName);
@@ -121,7 +121,7 @@ public class HomeWidgetConfiguration extends WidgetConfiguration{
 
 	public void unlock() {
 		
-		SharedPreferences settings =PreferenceManager.getDefaultSharedPreferences(service); 
+		SharedPreferences settings =PreferenceManager.getDefaultSharedPreferences(ctx); 
 		SharedPreferences.Editor edit = settings.edit();
 
 		from = 0;
@@ -146,8 +146,8 @@ public class HomeWidgetConfiguration extends WidgetConfiguration{
 	
 	
 	@Override
-	public void parseMessage(JSONObject j, int widgetId,int stopIndex) throws JSONException {
-		super.parseMessage(j, widgetId, stopIndex);
+	public void parseMessage(JSONObject j, int widgetId,int stopIndex, UpdateService service) throws JSONException {
+		super.parseMessage(j, widgetId, stopIndex, service);
 		if( j.has("from") )
 			this.from = j.getLong("from");
 		if( j.has("lat")) {
@@ -181,12 +181,11 @@ public class HomeWidgetConfiguration extends WidgetConfiguration{
 	}
 
 	@Override
-	public void openConfiguration(Context ctx) {
-		//Log.e("Sl", "Starting homeWidget config");
-		Intent i = new Intent(ctx,HomeContextActivity.class); // Configuration.class
+	public Intent getConfigurationIntent(Context ctx) {
+		Intent i = new Intent(ctx, HomeContextActivity.class); // Configuration.class
 		i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
 		HomeContextActivity.setConfig(this);
-		ctx.startActivity(i);
+		return i;
 	}
 	
 	
@@ -196,12 +195,12 @@ public class HomeWidgetConfiguration extends WidgetConfiguration{
 	
 	public boolean clicked(long time) {
 		if( this.manualFrom==0 && !this.lock && this.badAccuracy()) {
-			Intent i = new Intent(service,CloseConfig.class); // Configuration.class
+			Intent i = new Intent(ctx,CloseConfig.class); // Configuration.class
 			i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
 			i.putExtra("setStop", true);
 			i.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,id);
-			service.stopAllThreads();
-			service.startActivity(i);
+			//ctx.stopAllThreads(); FIXME
+			ctx.startActivity(i);
 			return false;
 		}
 		

@@ -203,8 +203,8 @@
     <string name="feedback">Give feedback about this function</string>
     
         <string name="stops">Stops</string>
-        <string name="widgetsettings">Widget-settings</string>
-        <string name="commonsettings">General-settings</string>
+        <string name="widgetsettings">Widget settings</string>
+        <string name="commonsettings">General settings</string>
         
     <string name="wait">Wait..</string>
     <string name="theme">Choose appearence</string>
@@ -248,7 +248,7 @@
     <string name="all_settings">Settings for all widgets</string>
     
     <string name="errorStart">No activity</string>
-    <string name="errorStartHelper">To use this app, go back to your homescreen and add an SLRealtidsinfo widgets</string>
+    <string name="errorStartHelper">To use this app, go back to your homescreen and add a SLRealtidsinfo widgets</string>
     
     
     <string name="informationLoad">Fetch information</string>

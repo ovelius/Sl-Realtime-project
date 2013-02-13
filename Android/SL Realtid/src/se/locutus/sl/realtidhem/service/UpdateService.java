@@ -25,6 +25,7 @@ import se.locutus.sl.realtidhem.widgetproviders.SLRealtidWidgetSmall;
 
 
 
+import android.annotation.SuppressLint;
 import android.app.PendingIntent;
 import android.app.Service;
 import android.appwidget.AppWidgetManager;
@@ -47,7 +48,7 @@ import android.widget.RemoteViews;
 
 public class UpdateService extends Service {
   public static final String URL = "http://anka.locutus.se/";
-  public static final String LOGTAG = "SL Widget";
+  public static final String LOGTAG = UpdateService.class.toString();
   public static final int STALE_TIMEOUT = 51000;
   public static final int STALE_SECONDS = 30000;
 
@@ -86,15 +87,13 @@ public class UpdateService extends Service {
   private static HashSet<Integer> confirmedIDs = new HashSet<Integer>();
   private static boolean screenOn = true;
 
-  private boolean updateIsRunning = false;
+ // private boolean updateIsRunning = false;
   private boolean forceUpdate = false;
 
   private int scrollSpeed = 100;
 
   private boolean batteryOK = true;
   private boolean automaticUpdate = false;
-  private boolean resetAfterUpdate = false;
-
   private boolean needsLocation = false;
 
   private int ballScale = 60;
@@ -114,6 +113,10 @@ public class UpdateService extends Service {
 
   private static UpdateService mInstance;
   private DeviationMessageFilter deviations;
+  @SuppressLint("UseSparseArrays")
+  private HashMap<Integer, WidgetConfiguration> widgetConfigurations = 
+      new HashMap<Integer, WidgetConfiguration>();
+  private AppWidgetManager appWidgetManager;
 
   @Override
   public void onCreate() {
@@ -261,8 +264,8 @@ public class UpdateService extends Service {
     if (needsLocation)
        locationL.start(this);
 
-    for( int i = 0; i<this.widgetConfigurations.length; i++) {
-      widgetConfigurations[i].getRemoteViews(true);
+    for (WidgetConfiguration config : widgetConfigurations.values()) {
+      config.getRemoteViews(true);
     }
 
      setOnpendingEvents( this);
@@ -299,12 +302,12 @@ public class UpdateService extends Service {
 
   public void headSetUpdate() {
     AppWidgetManager manager = AppWidgetManager.getInstance(this);
-    for( WidgetConfiguration c : this.widgetConfigurations) {
-      if( c.headSetMode && c.runUpdate==0 ) {
-          c.runUpdate = System.currentTimeMillis();
-          c.touchCount = 1;
-          ServiceThreads.UpdateThread u = new ServiceThreads.UpdateThread(c,manager,this);
-          u.start();
+    for (WidgetConfiguration c : widgetConfigurations.values()) {
+      if (c.headSetMode && c.runUpdate==0) {
+        c.runUpdate = System.currentTimeMillis();
+        c.touchCount = 1;
+        ServiceThreads.UpdateThread u = new ServiceThreads.UpdateThread(c, manager, this);
+        u.start();
       }
     }
   }
@@ -347,8 +350,6 @@ public class UpdateService extends Service {
   public int getScrollSpeed() {
     return scrollSpeed;
   }
-
-  private WidgetConfiguration[] widgetConfigurations;
 
   private void countWidgets(SharedPreferences settings) {
     AppWidgetManager manager = AppWidgetManager.getInstance(this);
@@ -410,66 +411,60 @@ public class UpdateService extends Service {
           homeIds.add(homeids[i]);
       }
 
-
-    widgetConfigurations = new WidgetConfiguration[confirmedIDs.size()];
-
-    int c = 0;
-    for( Integer k : confirmedIDs){
-
-      if( homeIds.contains(k)) {
-        this.widgetConfigurations[c] = 
-            new HomeWidgetConfiguration(c, settings, k, this, this);
+    for (Integer widgetId : confirmedIDs) {
+      WidgetConfiguration config = null;
+      if (homeIds.contains(widgetId)) {
+        config = new HomeWidgetConfiguration(settings, widgetId, this, this);
       } else {
-        this.widgetConfigurations[c] =
-            new WidgetConfiguration(c, settings, k, this, this);
+        config = new WidgetConfiguration(settings, widgetId, this);
       }
 
-      if( settings.getBoolean("tts"+k, false) && this.ttsengine == null){
-         ttsengine = new TextToSpeech(this, null);
+      if (settings.getBoolean("tts"+widgetId, false) && this.ttsengine == null) {
+        ttsengine = new TextToSpeech(this, null);
       }
 
-      if( widgetConfigurations[c].isAutomatiSelection())
-        this.needsLocation = true;
+      needsLocation = config.isAutomatiSelection() || needsLocation;
+      headSetMode = config.usesHeadSet() || headSetMode;
 
-      if( widgetConfigurations[c].usesHeadSet() ) {
-        this.headSetMode = true;
+      if (smallIds.contains(widgetId)) {
+        config.setWidgetSize(WidgetConfiguration.WIDGET_SIZE_SMALL, settings);
+      } else if (ballIds.contains(widgetId)) {
+        config.setWidgetSize(WidgetConfiguration.WIDGET_SIZE_BALL, settings);
+        RemoteViews remoteViews = config.getRemoteViews(true);
+        remoteViews.setImageViewBitmap(R.id.widgetmain, 
+            BallGraphics.getStaleGraphics(null,  config.getLocationTextColor(0)));
+        manager.updateAppWidget(widgetId, remoteViews);
+      } else { 
+       config.setWidgetSize(WidgetConfiguration.WIDGET_SIZE_NORMAL,settings);
       }
-
-      if( smallIds.contains(k)){
-          widgetConfigurations[c].setWidgetSize(WidgetConfiguration.WIDGET_SIZE_SMALL,settings);
-        } else if( ballIds.contains(k)) {
-          this.widgetConfigurations[c].setWidgetSize(WidgetConfiguration.WIDGET_SIZE_BALL,settings);
-          RemoteViews remoteViews = widgetConfigurations[c].getRemoteViews(true);
-          remoteViews.setImageViewBitmap(R.id.widgetmain, BallGraphics.getStaleGraphics(null,  this.widgetConfigurations[c].getLocationTextColor(0) ));
-          manager.updateAppWidget(widgetConfigurations[c].getID() , remoteViews);
-        }else 
-          widgetConfigurations[c].setWidgetSize(WidgetConfiguration.WIDGET_SIZE_NORMAL,settings);
-      c++;
+      widgetConfigurations.put(widgetId, config);
     }
-    Log.w(LOGTAG,"Found "+confirmedIDs.size()+" active widgets");
+    Log.i(LOGTAG,"Found "+confirmedIDs.size()+" active widgets");
   }
-
 
   private void handeOnStart(Intent intent, int startId ) {
     SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getBaseContext()); 
-    if( intent != null && intent.getExtras() != null && intent.getExtras().getBoolean("updateLauncher")) {
-       String launcher = ConnectionPolicy.findLauncher(this, this.getClass().getPackage().getName());
-           SharedPreferences.Editor edit = settings.edit();
-           edit.putString("launcher", launcher);
-           edit.commit();
-           this.launcher = launcher;
-           Log.w(LOGTAG, "Launcher set to"+launcher);
+    if (intent != null && intent.getExtras() != null && 
+        intent.getExtras().getBoolean("updateLauncher")) {
+      String launcher = 
+          ConnectionPolicy.findLauncher(this, this.getClass().getPackage().getName());
+      SharedPreferences.Editor edit = settings.edit();
+      edit.putString("launcher", launcher);
+      edit.commit();
+      this.launcher = launcher;
+      Log.i(LOGTAG, "Launcher set to"+launcher);
      } 
   }
+
   @Override
-    public void onStart(Intent intent, int startId) {
+  public void onStart(Intent intent, int startId) {
     handeOnStart(intent, startId );
   }
 
   public static final int START_STICKY =  0x00000001;
   public int onStartCommand(Intent intent, int flags, int startId) {
-    handeOnStart(intent, startId );
-      return START_STICKY;
+      handeOnStart(intent, startId );
+    return START_STICKY;
   }
 
 
@@ -509,20 +504,20 @@ public class UpdateService extends Service {
 
   public boolean isStale() {
     long time = System.currentTimeMillis();
-    for(WidgetConfiguration c : this.widgetConfigurations)
-      if( !c.isStale(time))
+    for (WidgetConfiguration c : widgetConfigurations.values()) {
+      if (!c.isStale(time))
         return false;
-       
+    }
     return true;
   }
 
 
   public boolean needsUpdate() {
     long time = System.currentTimeMillis();
-     for(WidgetConfiguration c : this.widgetConfigurations)
-       if( c.needUpdate(time))
+     for (WidgetConfiguration c : widgetConfigurations.values()) {
+       if (c.needUpdate(time))
          return true;
-       
+     }
      return false;
   }
 
@@ -548,76 +543,70 @@ public class UpdateService extends Service {
       config.views.setTextViewText(id, s);
   }
 
-     public void setStaleMessages(String line1, String text, boolean isFinal) {
-       for( WidgetConfiguration w : this.widgetConfigurations)
-        setStaleMessages(w,line1, text, isFinal);
+  public void setStaleMessages(String line1, String text, boolean isFinal) {
+    for (WidgetConfiguration config : widgetConfigurations.values())
+      setStaleMessages(config, line1, text, isFinal);
+  }
+
+  public void setStaleMessages(WidgetConfiguration config,String line1, String text, boolean isFinal) {
+    if (config.errorMessageSet) return;
+    if (config.views == null) refreshViews(config.id);
+
+    AppWidgetManager manager = AppWidgetManager.getInstance(this);
+    if (config.getWidgetSize() != WidgetConfiguration.WIDGET_SIZE_BALL) {
+      setLine(R.id.widgetline1, config, line1);
+      if (idleTextMessage != null) {
+        text = idleTextMessage;
+      }
+      setLine(R.id.widgettext, config, text);
+      setLine(R.id.widgetmin, config, "");
+    } else {
+      config.views.setImageViewBitmap(R.id.widgetmain, BallGraphics.getStaleGraphics(config.getName(), config.getActiveLocationTextColor()));
+    }
+
+    manager.updateAppWidget(config.getID(), config.views);
+    config.staleMessageSet = isFinal;
+    config.line2=text;
+  }
+
+   public void disableWidget(int id,int type,String msg) {
+     RemoteViews remoteViews;
+     if( type == WidgetConfiguration.WIDGET_SIZE_BALL) {
+       remoteViews =new RemoteViews(getPackageName(), R.layout.ball_layout);
+       remoteViews.setImageViewBitmap(R.id.widgetmain, BallGraphics.getErrorGraphics(msg));
+     } else {
+       remoteViews =new RemoteViews(getPackageName(), R.layout.widgetlayout_t1);
+       remoteViews.setTextViewText(R.id.widgettag, msg);
+       remoteViews.setTextViewText(R.id.widgettext, msg);
+       remoteViews.setTextViewText(R.id.widgetline1, msg);
      }
-
-     public void setStaleMessages(WidgetConfiguration config,String line1, String text, boolean isFinal) {
-       if( config.errorMessageSet ) return;
-       if( config.views == null) refreshViews(config.id);
-       AppWidgetManager manager = AppWidgetManager.getInstance(this);
-       if( config.getWidgetSize() != WidgetConfiguration.WIDGET_SIZE_BALL) {
-         setLine(R.id.widgetline1, config, line1);
-         if( idleTextMessage != null) {
-           text = idleTextMessage;         
-         }
-         setLine(R.id.widgettext, config, text);
-         setLine(R.id.widgetmin, config, "");
-       } else {
-         config.views.setImageViewBitmap(R.id.widgetmain, BallGraphics.getStaleGraphics(config.getName(), config.getActiveLocationTextColor()));
-       }
-       
-       try {       
-         manager.updateAppWidget(config.getID(), config.views);
-       } catch(RuntimeException e) {
-         String msg = e.getMessage();
-         if( msg.equals("system server dead?"))
-           Log.e("sl", "System server dead received");
-
-       }
-       config.staleMessageSet = isFinal;
-       config.line2=text;
+     AppWidgetManager manager = AppWidgetManager.getInstance(this);
+     manager.updateAppWidget(id, remoteViews);
+   }
+  
+   public void setErrorMessages( WidgetConfiguration config,String line1, String text) {
+     RemoteViews remoteViews = config.getRemoteViews(true);
+     AppWidgetManager manager = AppWidgetManager.getInstance(this);
+     if( config.getWidgetSize() != WidgetConfiguration.WIDGET_SIZE_BALL) {
+       setLine(R.id.widgetline1, config, line1);
+       setLine(R.id.widgettext, config, text);
+       setLine(R.id.widgetmin, config, "");
+     } else {
+       remoteViews.setImageViewBitmap(R.id.widgetmain, BallGraphics.getErrorGraphics(line1));
      }
-
-     public void disableWidget(int id,int type,String msg) {
-       RemoteViews remoteViews;
-       if( type == WidgetConfiguration.WIDGET_SIZE_BALL) {
-         remoteViews =new RemoteViews(getPackageName(), R.layout.ball_layout);
-         remoteViews.setImageViewBitmap(R.id.widgetmain, BallGraphics.getErrorGraphics(msg));
-       } else {
-         remoteViews =new RemoteViews(getPackageName(), R.layout.widgetlayout_t1);
-         remoteViews.setTextViewText(R.id.widgettag, msg);
-         remoteViews.setTextViewText(R.id.widgettext, msg);
-         remoteViews.setTextViewText(R.id.widgetline1, msg);
-       }
-       AppWidgetManager manager = AppWidgetManager.getInstance(this);
-       manager.updateAppWidget(id, remoteViews);
-     }
-
-     public void setErrorMessages( WidgetConfiguration config,String line1, String text) {
-       RemoteViews remoteViews = config.getRemoteViews(true);
-       AppWidgetManager manager = AppWidgetManager.getInstance(this);
-       if( config.getWidgetSize() != WidgetConfiguration.WIDGET_SIZE_BALL) {
-         setLine(R.id.widgetline1, config, line1);
-         setLine(R.id.widgettext, config, text);
-         setLine(R.id.widgetmin, config, "");
-       } else {
-         remoteViews.setImageViewBitmap(R.id.widgetmain, BallGraphics.getErrorGraphics(line1));
-       }
-       try {       
-         manager.updateAppWidget(config.getID(), remoteViews);
-       } catch(RuntimeException e) {
-         String msg = e.getMessage();
-         if( msg.equals("system server dead?"))
-           Log.e("sl","System server dead received");
+     try {       
+       manager.updateAppWidget(config.getID(), remoteViews);
+     } catch(RuntimeException e) {
+       String msg = e.getMessage();
+       if( msg.equals("system server dead?"))
+         Log.e("sl","System server dead received");
        }
        config.errorMessageSet = true;
        config.line2 = text;
      }
    
 
-     private AppWidgetManager appWidgetManager;
+   
    
   public static void sendDebugTrace(StackTraceElement[] e,String additional) {
     ContentLoader c = new ContentLoader(false);
@@ -640,59 +629,53 @@ public class UpdateService extends Service {
     @Override
     public void run() {
       try {
-        updateIsRunning = true;
         UpdateService.this.runUpdate();
       } catch (Exception e) {
         sendDebugTrace(e.getStackTrace(),"Timer:"+e.toString()+e.getMessage()+" version:"+API_VERSION);
         e.printStackTrace();
       }
-      updateIsRunning = false;
     }
   }
 
 
-    public WidgetConfiguration getConfigFromId(int id) {
-      int index = indexFromId(id);
-      return widgetConfigurations[index];
-    }
-
-  public int indexFromId(int id) {
+ /*  private int indexFromId(int id) {
     for( int i = 0; i<widgetConfigurations.length; i++)
       if( widgetConfigurations[i].getID()==id)
         return i;
       return -1;
-  }
+  }*/
 
   private Thread autoUpdateThread;
   public void runUpdate() {
+    final long time = System.currentTimeMillis();
 
-      final long time = System.currentTimeMillis();
-
-      if( !this.automaticUpdate) {
-        if( UpdateService.this.isInBackgroundMode  && !ConnectionPolicy.isActive(UpdateService.this, launcher)) {
-          return;
-        } else if(UpdateService.this.isInBackgroundMode  && ConnectionPolicy.isActive(UpdateService.this, launcher)){ /*return to normal mode*/
-          UpdateService.this.disableTimer();
-          UpdateService.this.initTimer(UpdateService.this, UpdateService.STANDARD_REFRESH_DELAY ,UpdateService.STANDARD_REFRESH_DELAY);
-        }
+    if (!this.automaticUpdate) {
+      if (UpdateService.this.isInBackgroundMode  && 
+          !ConnectionPolicy.isActive(UpdateService.this, launcher)) {
+        return;
+      } else if(UpdateService.this.isInBackgroundMode  && 
+                ConnectionPolicy.isActive(UpdateService.this, launcher)){ /*return to normal mode*/
+        disableTimer();
+        initTimer(UpdateService.this, UpdateService.STANDARD_REFRESH_DELAY , UpdateService.STANDARD_REFRESH_DELAY);
       }
+    }
 
-      isInBackgroundMode = false;
-      int testResult = ConnectionPolicy.shouldConnectNow(getApplicationContext(),launcher);
-      boolean noBackgroundData =  testResult == ConnectionPolicy.NO_BACKGROUND_DATA;
-      boolean noNetwork = testResult == ConnectionPolicy.NO_NETWORK_INFO;
-      boolean wrongActiviy = testResult == ConnectionPolicy.ACTIVIY_ERROR;
+    isInBackgroundMode = false;
+    int testResult = ConnectionPolicy.shouldConnectNow(getApplicationContext(),launcher);
+    boolean noBackgroundData =  testResult == ConnectionPolicy.NO_BACKGROUND_DATA;
+    boolean noNetwork = testResult == ConnectionPolicy.NO_NETWORK_INFO;
+    boolean wrongActiviy = testResult == ConnectionPolicy.ACTIVIY_ERROR;
 
-      boolean autoUpdateTimeout = this.autoTimeOut(time);
+    boolean autoUpdateTimeout = this.autoTimeOut(time);
 
-      ContentLoader c = new ContentLoader(false);
-      final ContentLoader c2 = new ContentLoader(false);
+    ContentLoader c = new ContentLoader(false);
+    final ContentLoader c2 = new ContentLoader(false);
 
       /* per widget loop starts here */
-      for( int i = 0; i<this.widgetConfigurations.length && screenOn; i++ ) {
+      for (Integer id : this.widgetConfigurations.keySet()) {
+        if (!screenOn) break;
 
-        WidgetConfiguration config = this.widgetConfigurations[i];
-        final int id = config.getID();
+        WidgetConfiguration config = widgetConfigurations.get(id);
         boolean isStale = config.isStale(time);
         boolean needsUpdate = config.needUpdate(time);
 
@@ -738,11 +721,12 @@ public class UpdateService extends Service {
   
 
           /* I heard you like threads! */
-          if( autoUpdateThread == null) {
-            final WidgetConfiguration config2 = widgetConfigurations[i];
+          if (autoUpdateThread == null) {
+            final WidgetConfiguration config2 = widgetConfigurations.get(id);
+            final int widgetIdForThread2 = id;
             autoUpdateThread =new Thread() { public void run() {
               config2.runUpdate = time;
-              if( confirmedIDs.contains(id) &&  performJSONUpdate(c2,config2, appWidgetManager, true, time)) {
+              if( confirmedIDs.contains(widgetIdForThread2) &&  performJSONUpdate(c2,config2, appWidgetManager, true, time)) {
                 config2.errorMessageSet = false;
                 config2.staleMessageSet = false;
               }
@@ -790,126 +774,89 @@ public class UpdateService extends Service {
       }
       c.shutdown();
       c2.shutdown();
-
-      if(resetAfterUpdate) {
-        resetText(AppWidgetManager.getInstance(this));
-        resetAfterUpdate = false;
-      }
     }
 
-
-
-    public static PendingIntent createPendingIntentAction(Context c,String action, int index) {
-      Intent active = new Intent(c,SLRealtidWidget.class);
-      active.setAction(action);
-      active.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, index);
-        return  PendingIntent.getBroadcast(c, index, active, PendingIntent.FLAG_UPDATE_CURRENT);
-    }
+  public static PendingIntent createPendingIntentAction(Context c, String action, int widgetId) {
+    Intent active = new Intent(c, SLRealtidWidget.class);
+    active.setAction(action);
+    active.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId);
+    return PendingIntent.getBroadcast(c, widgetId, active, PendingIntent.FLAG_UPDATE_CURRENT);
+  }
 
   public void setOnpendingEvents( final Context context) {
     AppWidgetManager manager = AppWidgetManager.getInstance(context); 
-    if( UpdateService.this.widgetConfigurations != null) {
-      for (int j = 0; j <UpdateService.this.widgetConfigurations.length; j++) {
-        setOnPendingEvent(j,manager);
+    if (UpdateService.this.widgetConfigurations != null) {
+      for (int widgetId : widgetConfigurations.keySet()) {
+        setOnPendingEvent(widgetId, manager, null, null);
       }
     }
   }
 
-     public void setOnPendingEvent(int j,AppWidgetManager manager) {
-       if( j != -1) {
-        WidgetConfiguration config  = UpdateService.this.widgetConfigurations[j];
-        RemoteViews remoteViews = config.views;
-        UpdateService.this.setLine(R.id.widgettag, config, config.getName());
-
-        PendingIntent actionPendingIntent = createPendingIntentAction(this,UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH,j);
-        remoteViews.setOnClickPendingIntent(R.id.widgetmain, actionPendingIntent);
-
-        if( !config.isBall()) {
-          actionPendingIntent = createPendingIntentAction(this,UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH_LEFT,j);
-          remoteViews.setOnClickPendingIntent(R.id.larrow, actionPendingIntent);
-
-
-          actionPendingIntent = createPendingIntentAction(this,UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH_RIGHT,j);
-          remoteViews.setOnClickPendingIntent(R.id.rarrow, actionPendingIntent);
-
-          if( !config.isRightSelect())
-            remoteViews.setImageViewResource(R.id.rarrow, R.drawable.adummy);
-          else
-            remoteViews.setImageViewResource(R.id.rarrow, R.drawable.rarrow);
-
-
-          if( !config.isLeftSelect())
-            remoteViews.setImageViewResource(R.id.larrow, R.drawable.adummy);
-          else
-            remoteViews.setImageViewResource(R.id.larrow, R.drawable.larrow);
-
-          actionPendingIntent = createPendingIntentAction(this,UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH_MIDDLE,j);
-          remoteViews.setOnClickPendingIntent(R.id.widgettext, actionPendingIntent);
-
-        }
-
-
-
-        manager.updateAppWidget(config.getID(), remoteViews);
-       }
-     }
-     
-     public void setOnPendingEvent(int index,RemoteViews remoteViews, String info) {
-       if( index != -1) {
-         WidgetConfiguration config  = UpdateService.this.widgetConfigurations[index];
-         
-         
-        setLine(R.id.widgettag,remoteViews,  config, config.getName());
-        PendingIntent actionPendingIntent = createPendingIntentAction(this,UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH,index);
-        remoteViews.setOnClickPendingIntent(R.id.widgetmain, actionPendingIntent);
-
-        if( !config.isBall()) {
-          actionPendingIntent = createPendingIntentAction(this,UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH_LEFT,index);
-          remoteViews.setOnClickPendingIntent(R.id.larrow, actionPendingIntent);
-
-
-          actionPendingIntent = createPendingIntentAction(this,UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH_RIGHT,index);
-          remoteViews.setOnClickPendingIntent(R.id.rarrow, actionPendingIntent);
-
-          if( !config.isRightSelect())
-            remoteViews.setImageViewResource(R.id.rarrow, R.drawable.adummy);
-          else
-            remoteViews.setImageViewResource(R.id.rarrow, R.drawable.rarrow);
-
-
-          if( !config.isLeftSelect())
-            remoteViews.setImageViewResource(R.id.larrow, R.drawable.adummy);
-          else
-            remoteViews.setImageViewResource(R.id.larrow, R.drawable.larrow);
-
-
-
-          actionPendingIntent = createPendingIntentAction(this,UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH_MIDDLE,index);
-          remoteViews.setOnClickPendingIntent(R.id.widgettext, actionPendingIntent);
-
-        }
-       }
-     }
-     
-    public void setHeadSetStatus(boolean status) {
-      this.headSetConnected = status;
+  private void setOnPendingEvent(int widgetId, AppWidgetManager manager,
+      RemoteViews remoteViews, String info) {
+    WidgetConfiguration config = widgetConfigurations.get(widgetId);
+    if (manager == null) {
+      manager = appWidgetManager; 
     }
-     
-    public void refreshViews(int id) {
-      int index = this.indexFromId(id);
-      this.widgetConfigurations[index].getRemoteViews(true);
+    if (remoteViews == null) {
+      remoteViews = config.views;
+    }
+    if (info == null) {
+      info = config.getName();
     }
 
-    public void saveMessageToConfig(String msg,String url) {
-      SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getBaseContext());   
-      SharedPreferences.Editor edit = settings.edit();
+    UpdateService.this.setLine(R.id.widgettag, config, info);
 
-      if( msg != null)
-        edit.putString("msg", msg);
-      if( url != null)
-        edit.putString("url", url);
-      edit.commit();
+    PendingIntent actionPendingIntent = 
+        createPendingIntentAction(this,UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH, widgetId);
+    remoteViews.setOnClickPendingIntent(R.id.widgetmain, actionPendingIntent);
+
+    if (!config.isBall()) {
+      actionPendingIntent = createPendingIntentAction(this,UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH_LEFT, widgetId);
+      remoteViews.setOnClickPendingIntent(R.id.larrow, actionPendingIntent);
+
+      actionPendingIntent = createPendingIntentAction(this,UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH_RIGHT, widgetId);
+      remoteViews.setOnClickPendingIntent(R.id.rarrow, actionPendingIntent);
+
+      if (!config.isRightSelect())
+        remoteViews.setImageViewResource(R.id.rarrow, R.drawable.adummy);
+      else
+        remoteViews.setImageViewResource(R.id.rarrow, R.drawable.rarrow);
+
+
+      if( !config.isLeftSelect())
+        remoteViews.setImageViewResource(R.id.larrow, R.drawable.adummy);
+      else
+        remoteViews.setImageViewResource(R.id.larrow, R.drawable.larrow);
+
+      actionPendingIntent = createPendingIntentAction(this,UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH_MIDDLE, widgetId);
+      remoteViews.setOnClickPendingIntent(R.id.widgettext, actionPendingIntent);
     }
+    manager.updateAppWidget(config.getID(), remoteViews);
+  }
+
+  public void setOnPendingEvent(int widgetId, RemoteViews remoteViews, String info) {
+    setOnPendingEvent(widgetId, null, remoteViews, info);
+  }
+
+  public void setHeadSetStatus(boolean status) {
+    headSetConnected = status;
+  }
+
+  public void refreshViews(int widgetId) {
+    widgetConfigurations.get(widgetId).getRemoteViews(true);
+  }
+
+  public void saveMessageToConfig(String msg, String url) {
+    SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getBaseContext());   
+    SharedPreferences.Editor edit = settings.edit();
+
+    if( msg != null)
+      edit.putString("msg", msg);
+    if( url != null)
+      edit.putString("url", url);
+    edit.commit();
+  }
 
     public boolean performJSONUpdate(ContentLoader c,WidgetConfiguration config, AppWidgetManager appWidgetManager, boolean automatic, long start ) {
 
@@ -1061,8 +1008,8 @@ public class UpdateService extends Service {
               infoText = j.getString("infoText");
             }
 
-            deviations.parseMessage(j,config.getID(),config.getLocationIndex());
-            config.parseMessage(j, config.getID(),config.getLocationIndex());
+            deviations.parseMessage(j,config.getID(),config.getLocationIndex(), this);
+            config.parseMessage(j, config.getID(),config.getLocationIndex(), this);
             config.updated();
             success = true;
 
@@ -1075,7 +1022,7 @@ public class UpdateService extends Service {
 
       if(!success && isStale && !config.errorMessageSet) {
           line1 = (String)UpdateService.this.getApplicationContext().getResources().getText(R.string.offline);
-        min = "";        
+        min = "";
         line2 = (String)UpdateService.this.getApplicationContext().getResources().getText(R.string.offlineMsg);
         config.errorMessageSet = true;
         config.setDataAge(STALE_TIMEOUT-5000);
@@ -1129,227 +1076,228 @@ public class UpdateService extends Service {
       appWidgetManager.updateAppWidget(widgetId, config.views);
       return success;
     }
-     
+
   public TextToSpeech getTtsengine() {
     return ttsengine;
   }
 
-
-
-    public void resetText(AppWidgetManager manager) {
-      if( updateIsRunning ) {
-        resetAfterUpdate = true;
-        return;
-      }
-
-      try {
-        this.stopAllThreads();
-        Thread.sleep(UpdateService.CONFIG_CHANGE_DELAY);
-      } catch (InterruptedException e) {
-      }
-
-      for( int i = 0; i<UpdateService.this.widgetConfigurations.length; i++) {
-        WidgetConfiguration config =UpdateService.this.widgetConfigurations[i]; 
-        setLine(R.id.widgettext,config, config.line2);
-        if( config.line1 != null)
-          setLine(R.id.widgetline1, config, config.line1);
-        setLine(R.id.widgetmin,config, config.minLine);
-        setLine(R.id.widgettag, config, config.getName());
-        PendingIntent actionPendingIntent = createPendingIntentAction(UpdateService.this,UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH,i);
-        config.views.setOnClickPendingIntent(R.id.widgetmain, actionPendingIntent);
-        manager.updateAppWidget(config.getID(), config.views);
-      }
+  /*public void resetText(AppWidgetManager manager) {
+    if (updateIsRunning) {
+      resetAfterUpdate = true;
+      return;
     }
 
-    private ServiceThreads.ScrollThread t;
+    stopAllThreads();
 
-    public void stopAllThreads() {
-      if( t != null)
+    for (int widgetId : widgetConfigurations.keySet()) {
+      WidgetConfiguration config = widgetConfigurations.get(widgetId); 
+      setLine(R.id.widgettext,config, config.line2);
+      if (config.line1 != null)
+        setLine(R.id.widgetline1, config, config.line1);
+
+      setLine(R.id.widgetmin, config, config.minLine);
+      setLine(R.id.widgettag, config, config.getName());
+      PendingIntent actionPendingIntent = 
+          createPendingIntentAction(UpdateService.this, 
+              UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH, widgetId);
+      config.views.setOnClickPendingIntent(R.id.widgetmain, actionPendingIntent);
+      manager.updateAppWidget(widgetId, config.views);
+    }
+  }*/
+
+  private ServiceThreads.ScrollThread t;
+
+  public void stopAllThreads() {
+    if (t != null)
       t.setRunning(false);
-      for( WidgetConfiguration c : this.widgetConfigurations) {
-        if( c.counter != null)
-          c.counter.setRunning(false);
+
+    for (WidgetConfiguration c : this.widgetConfigurations.values()) {
+      if (c.counter != null)
+        c.counter.setRunning(false);
+    }
+  }
+
+
+  public void changeStopIndex(int widgetId, int translate) {
+    WidgetConfiguration config = widgetConfigurations.get(widgetId);
+    if (config.hasMultipleLocations()) {
+      if ((config.isLeftSelect() && translate==-1) || (config.isRightSelect() && translate==1) ) {
+        if (locationL!= null) 
+          config.translateLocationIndexByOffset(translate, locationL.getLat(), locationL.getLng());
+        else
+          config.translateLocationIndexByOffset(translate, 0.0, 0.0);
+
+        refreshViews(widgetId);
+        disableTimer();
+        initTimer(this);
       }
     }
+    widgetTouchedEvent(widgetId);
+  }
 
 
-    public void changeStopIndex(int index, int translate) {
-      WidgetConfiguration c = this.widgetConfigurations[index];
-      if(  c.hasMultipleLocations()) {
-        if( (c.isLeftSelect() && translate==-1) || (c.isRightSelect() && translate==1) ) {
-
-          if( locationL!= null) 
-           c.translateLocationIndex(translate, locationL.getLat(), locationL.getLng());
-           else
-           c.translateLocationIndex(translate, 0.0, 0.0);
-        }
-      }
-
-      widgetTouched(index);
-    }
-
-
-    public static void touchWidget(int id,Context context){
-
-      if( UpdateService.mInstance == null ) {
-        Intent i = new Intent(context, UpdateService.class);
-        context.stopService(i);
-        Intent is = new Intent(context, UpdateService.class);
-        context.startService(is);
+  public static void touchWidget(int id,Context context){
+    if (UpdateService.mInstance == null) {
+      Intent i = new Intent(context, UpdateService.class);
+      context.stopService(i);
+      Intent is = new Intent(context, UpdateService.class);
+      context.startService(is);
+    } else {
+      if( mInstance.forceUpdate ) {
+        String pname = mInstance.getClass().getPackage().getName();
+        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("market://search?q=pname:"+pname));
+        i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        mInstance.forceUpdate = false;
+        mInstance.startActivity(i);
+        return;
       } else {
-        if( mInstance.forceUpdate ) {
-          String pname = mInstance.getClass().getPackage().getName();
-          Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("market://search?q=pname:"+pname));
-          i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-          mInstance.forceUpdate = false;
-          mInstance.startActivity(i);
-          return;
-        } else {
-          mInstance.widgetTouched(id);
-        }
+        mInstance.widgetTouchedEvent(id);
       }
     }
+  }
 
-    public static UpdateService getInstance(Context context) {
-      if (mInstance == null) {
-        Intent is = new Intent(context, UpdateService.class); 
-        context.startService(is);
-      }
-      return mInstance;
+  //testing only.
+  public static void setInstance(UpdateService service) {
+    mInstance = service;
+  }
+
+  public static UpdateService getInstance() {
+    return mInstance;
+  }
+
+  public void widgetTouchedEvent(final int widgetId) {
+    if (widgetConfigurations.get(widgetId) == null) {
+      stopSelf();
+      Intent is = new Intent(this, UpdateService.class);
+      startService(is);
+      return;
     }
 
+    final AppWidgetManager manager = AppWidgetManager.getInstance(this);
 
-    public void widgetTouched( final int index ) {
-      final AppWidgetManager manager = AppWidgetManager.getInstance(this);
+    lastTouched = System.currentTimeMillis();
+    if (!automaticUpdate && this.updateTimer == null)
+      initTimer(this, STANDARD_REFRESH_DELAY, STANDARD_REFRESH_DELAY);
 
-      if( this.widgetConfigurations.length <= index) {
-        this.stopSelf();
-        Intent is = new Intent(this, UpdateService.class);
-            this.startService(is);
-            return;
-      }
+    boolean startConfigure = false;
 
-      lastTouched = System.currentTimeMillis();
-      if( !automaticUpdate && this.updateTimer == null)
-         initTimer(this, STANDARD_REFRESH_DELAY, STANDARD_REFRESH_DELAY);
+    WidgetConfiguration config = widgetConfigurations.get(widgetId);
+    final int id = config.getID();
 
-      boolean startConfigure = false;
+    if (t != null)
+      t.setRunning(false);
 
-      WidgetConfiguration config = this.widgetConfigurations[index];
-      final int id = config.getID();
+    boolean isStale = config.isStale(lastTouched);
+    RemoteViews remoteViews = config.getRemoteViews(true);
 
-      if( t != null)
-        t.setRunning(false);
+    Log.i(LOGTAG,"Touch widget "+id+" stale:"+isStale);
 
-      boolean isStale = config.isStale(lastTouched);
-      RemoteViews remoteViews = config.getRemoteViews(true);
+    if (isStale) {
+      if (config.clicked(lastTouched) && config.runUpdate == 0 || (lastTouched-config.runUpdate) > UpdateService.UPDATE_TRY_AGAIN) {
+        config.runUpdate = lastTouched;
+        config.touchCount = 1;
+        ServiceThreads.UpdateThread u = new ServiceThreads.UpdateThread(config,manager,this);
+        u.start();
+      } else {
+        config.touchCount++;
+        String msg =touchMsg[config.touchCount % touchMsg.length];
 
-      Log.w(LOGTAG,"Touch widget "+id+" stale:"+isStale);
-
-      if( isStale ) { //widget is stale
-
-        if( config.clicked(lastTouched) && config.runUpdate == 0 || (lastTouched-config.runUpdate) > UpdateService.UPDATE_TRY_AGAIN) {
-          config.runUpdate = lastTouched;
-          config.touchCount = 1;
-          ServiceThreads.UpdateThread u = new ServiceThreads.UpdateThread(config,manager,this);
-          u.start();
-        } else {
-          config.touchCount++;
-          String msg =touchMsg[config.touchCount % touchMsg.length];
-
-          if( config.touchCount > 18 && this.ttsengine != null) {
-            ttsengine.speak(msg, TextToSpeech.QUEUE_FLUSH, null);
-          }
-
-          config.line1 = msg;
-          setLine(R.id.widgetline1, config, msg);
-          manager.updateAppWidget(id, remoteViews);
-
+        if( config.touchCount > 18 && this.ttsengine != null) {
+          ttsengine.speak(msg, TextToSpeech.QUEUE_FLUSH, null);
         }
-      } else { /*Widget is not stale!*/
-        if( config.isFastClick(lastTouched) ) {
-          config.touchCount++;
-          if( config.touchCount >= 2) {
-            this.stopAllThreads();
-            startConfigure = true;
-            config.touchCount =0;
-            config.openConfiguration(this);
-          }
-        } else {
+
+        config.line1 = msg;
+        setLine(R.id.widgetline1, config, msg);
+        manager.updateAppWidget(id, remoteViews);
+      }
+    } else { /*Widget is not stale!*/
+      if( config.isFastClick(lastTouched) ) {
+        config.touchCount++;
+        if (config.touchCount >= 2) {
+          this.stopAllThreads();
+          startConfigure = true;
           config.touchCount =0;
+          Intent configIntent = config.getConfigurationIntent(this);
+          configIntent.putExtra("title", idleTextMessage);
+          configIntent.putExtra("url", openURL);
+          startActivity(configIntent);
         }
-        config.clicked(lastTouched);
-      }
-
-
-      if( !startConfigure && config.getWidgetSize() != WidgetConfiguration.WIDGET_SIZE_BALL) {
-        t = new ServiceThreads.ScrollThread(manager, config, UpdateService.this);
-        t.start();
-      } 
-    }
-
-    @Override
-    public IBinder onBind(Intent intent) {
-      return null;
-    }
-
-    public static void widgetDeleted( int id ) {
-      if( mInstance != null) {
-        confirmedIDs.remove(id);
-        if( confirmedIDs.size() == 0) {
-          mInstance.stopSelf();
-        }
-      }
-    }
-     
-    public boolean hasLocation() {
-      return locationL != null && locationL.getLat() != 0.0;
-    }
-
-    public SLLocationListener getLocationListener() {
-      return locationL;
-    }
-
-    public String getUsedURL(){
-      return mInstance.usedURL;
-    }
-    public static String getRealtimeURL(){
-      return URL+"F";
-    }
-    public static String getTripURL() {
-      return URL+"T";
-    }
-
-    public static boolean hasInstance() {
-      return mInstance != null;
-    }
-
-
-    public void linkClick( int index) {
-      WidgetConfiguration config = this.widgetConfigurations[index];
-      if(config.isStale(System.currentTimeMillis()) && this.idleTextMessage != null && this.idleTextMessage.equals( config.line2) && this.openURL != null  && openURL.startsWith("http://anka.locutus.se/")) {
-        Intent browserIntent = new Intent("android.intent.action.VIEW", Uri.parse(openURL));
-        browserIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        startActivity(browserIntent);
       } else {
-        this.widgetTouched(index);
+        config.touchCount =0;
+      }
+      config.clicked(lastTouched);
+    }
+
+
+    if( !startConfigure && config.getWidgetSize() != WidgetConfiguration.WIDGET_SIZE_BALL) {
+      t = new ServiceThreads.ScrollThread(manager, config, UpdateService.this);
+      t.start();
+    } 
+  }
+
+  @Override
+  public IBinder onBind(Intent intent) {
+    return null;
+  }
+
+  public static void widgetDeleted( int id ) {
+    if( mInstance != null) {
+      confirmedIDs.remove(id);
+      if (confirmedIDs.size() == 0) {
+        mInstance.stopSelf();
       }
     }
+  }
 
-    public static void update(AppWidgetManager appWidgetManager) {
-      if( mInstance != null) 
-        mInstance.resetText(appWidgetManager);
-    }
+  public boolean hasLocation() {
+    return locationL != null && locationL.getLat() != 0.0;
+  }
 
-    public static int getAPIVersion(){
-      return API_VERSION;
-    }  
-    public String getOpenURL() {
-      return openURL;
-    }
+  public SLLocationListener getLocationListener() {
+    return locationL;
+  }
 
-    public String getIdleTextMessage() {
-      return idleTextMessage;
+  public String getUsedURL(){
+    return mInstance.usedURL;
+  }
+  public static String getRealtimeURL(){
+    return URL+"F";
+  }
+  public static String getTripURL() {
+    return URL+"T";
+  }
+
+  public static boolean hasInstance() {
+    return mInstance != null;
+  }
+
+
+  public void linkTouch(int widgetId) {
+    WidgetConfiguration config = widgetConfigurations.get(widgetId);
+    if (config.isStale(System.currentTimeMillis()) && this.idleTextMessage != null && this.idleTextMessage.equals( config.line2) && this.openURL != null  && openURL.startsWith("http://anka.locutus.se/")) {
+      Intent browserIntent = new Intent("android.intent.action.VIEW", Uri.parse(openURL));
+      browserIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      startActivity(browserIntent);
+    } else {
+      widgetTouchedEvent(widgetId);
     }
+  }
+
+  //public static void update(AppWidgetManager appWidgetManager) {
+    //if( mInstance != null) 
+    //  mInstance.resetText(appWidgetManager);
+ // }
+
+  public static int getAPIVersion(){
+    return API_VERSION;
+  }  
+
+  public String getIdleTextMessage() {
+    return idleTextMessage;
+  }
+
+  public WidgetConfiguration getWidgetConfiguration(int id) {
+    return widgetConfigurations.get(id);
+  }
 
 }

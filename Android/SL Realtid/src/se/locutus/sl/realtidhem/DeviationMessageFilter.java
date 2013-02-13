@@ -9,6 +9,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import se.locutus.sl.realtidhem.popups.DeviationContext;
+import se.locutus.sl.realtidhem.service.UpdateService;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -120,7 +121,7 @@ public class DeviationMessageFilter implements RPCLocal{
   }
 
   @Override
-  public void parseMessage(JSONObject data, int widgetId, int stopIndex) throws JSONException {
+  public void parseMessage(JSONObject data, int widgetId, int stopIndex, UpdateService service) throws JSONException {
     if(this.DEVIATION_ACTION == IGNORE) return;
     if(!data.has("dev")) return;
     String widgetKey = widgetId+"_"+stopIndex; 

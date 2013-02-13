@@ -65,6 +65,9 @@ public class ContentLoader {
     return httpclient;
   }
 
+  public ContentLoader() { 
+    this(false);
+  }
   public ContentLoader(boolean cookies) {  
     httpclient = new DefaultHttpClient();
     httpclient.getParams().setBooleanParameter(

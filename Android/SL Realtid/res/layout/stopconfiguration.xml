@@ -119,7 +119,7 @@ android:layout_height="wrap_content">
 
 
 <TextView android:layout_gravity="top" android:id="@+id/View04" android:textSize="18dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setDepartures"> </TextView>
-<TextView 	android:singleLine="true"  android:layout_gravity="center_vertical" android:textColor="#FFFFFF" android:layout_marginLeft="10dp" android:textSize="22dip" android:id="@+id/deps" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/chooseOne"> </TextView>
+<TextView 	android:singleLine="true"  android:layout_gravity="center_vertical" android:textColor="#FFFFFF" android:layout_marginLeft="10dp" android:textSize="22dip" android:id="@+id/deps" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/chooseDeps"> </TextView>
 
              <ImageView  
         			android:layout_width="wrap_content"  

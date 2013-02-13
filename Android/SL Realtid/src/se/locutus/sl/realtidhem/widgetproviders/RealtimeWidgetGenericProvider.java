@@ -1,12 +1,15 @@
 package se.locutus.sl.realtidhem.widgetproviders;
 
+import se.locutus.sl.realtidhem.R;
 import se.locutus.sl.realtidhem.config.WidgetConfiguration;
 import se.locutus.sl.realtidhem.service.UpdateService;
 import se.locutus.sl.realtidhem.service.UpdateServiceBroadcastReceiver;
+import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.Context;
 import android.content.Intent;
+import android.widget.RemoteViews;
 
 
 public class RealtimeWidgetGenericProvider extends AppWidgetProvider {
@@ -21,12 +24,32 @@ public class RealtimeWidgetGenericProvider extends AppWidgetProvider {
 
   public void onUpdate(Context context, AppWidgetManager appWidgetManager,
                        int[] widgetIds) {
-    super.onUpdate(context, appWidgetManager, widgetIds);
-    if(!UpdateService.hasInstance()) {
+    UpdateService service = UpdateService.getInstance();
+    if (service == null) {
       Intent in = new Intent(context, UpdateService.class);   
       context.startService(in); 
-    } else {
-      UpdateService.update(appWidgetManager);
+    } 
+
+    for (int widgetId : widgetIds) {
+      WidgetConfiguration config = service == null ? null : 
+                                                     service.getWidgetConfiguration(widgetId);
+      RemoteViews views = config == null ? 
+          new RemoteViews(context.getPackageName(), R.layout.widgetlayout_t1) :
+              config.getRemoteViews(false);
+
+      // Always set the pending intent.
+      PendingIntent actionPendingIntent = 
+          UpdateService.createPendingIntentAction(context, 
+              UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH, widgetId);
+      views.setOnClickPendingIntent(R.id.widgetmain, actionPendingIntent);
+
+      if (config != null) {
+        views.setTextViewText(R.id.widgettext, config.line2);
+        views.setTextViewText(R.id.widgetline1, config.line1);
+        views.setTextViewText(R.id.widgetmin, config.minLine);
+        views.setTextViewText(R.id.widgettag, config.getName());
+      }
+      appWidgetManager.updateAppWidget(widgetId, views);
     }
   }
 

@@ -51,14 +51,13 @@ public class HomeStopConfiguration extends Activity  {
 	public static final int[] DEFAULTCOLORS = { 0xffff9900, -1, 0xffff9900 };
 
 	
-	
 	public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         Intent intent = getIntent();
         Bundle extras = intent.getExtras();
         
         setContentView(R.layout.homeconfiguration);
-          
+
 
         settings = HomeTabsSettings.settings == null ? PreferenceManager.getDefaultSharedPreferences(this) : HomeTabsSettings.settings;
         edit = settings.edit();

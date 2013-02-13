@@ -53,7 +53,7 @@ public class UpdateServiceBroadcastReceiver extends BroadcastReceiver {
           service.initTimer(context);
         }
       } else if(action.equals(Intent.ACTION_CONFIGURATION_CHANGED)) {  
-        service.resetText(AppWidgetManager.getInstance(context));
+        // service.resetText(AppWidgetManager.getInstance(context));
       } else if(action.equals(Intent.ACTION_HEADSET_PLUG)){
         Log.e("sl widget", "Extra headset value:"+intent.getExtras().getInt("state"));
         service.setHeadSetStatus( intent.getExtras().getInt("state") != 0  );
@@ -62,30 +62,18 @@ public class UpdateServiceBroadcastReceiver extends BroadcastReceiver {
 
   public static void widgetProviderOnReceive(Context context, Intent intent) {
     String action = intent.getAction();
+    int widgetId = intent.getIntExtra( AppWidgetManager.EXTRA_APPWIDGET_ID, -1);
     if (action.equals(UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH)) { 
-      if( intent.getExtras() != null) {
-        int index = intent.getExtras().getInt(
-            AppWidgetManager.EXTRA_APPWIDGET_ID,
-            AppWidgetManager.INVALID_APPWIDGET_ID);
-        UpdateService.touchWidget(index, context);
-      }
+      UpdateService.touchWidget(widgetId, context);
     }
     if (service == null) return;
 
     if (action.equals(UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH_LEFT)) {
-      int index = intent.getExtras().getInt(AppWidgetManager.EXTRA_APPWIDGET_ID,
-          AppWidgetManager.INVALID_APPWIDGET_ID);
-      service.changeStopIndex( index, -1);
+      service.changeStopIndex(widgetId, -1);
     } else if (action.equals(UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH_RIGHT)) {
-      int index = intent.getExtras().getInt(
-          AppWidgetManager.EXTRA_APPWIDGET_ID,
-          AppWidgetManager.INVALID_APPWIDGET_ID);
-      service.changeStopIndex( index, 1);
+      service.changeStopIndex(widgetId, 1);
     } else if (action.equals(UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH_MIDDLE)) {
-      int index = intent.getExtras().getInt(
-          AppWidgetManager.EXTRA_APPWIDGET_ID,
-          AppWidgetManager.INVALID_APPWIDGET_ID);
-      service.linkClick( index); 
+      service.linkTouch(widgetId); 
     }
   }
 }

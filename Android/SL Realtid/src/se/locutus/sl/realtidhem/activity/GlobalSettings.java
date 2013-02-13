@@ -7,7 +7,8 @@ import android.preference.PreferenceActivity;
 
 public class GlobalSettings extends  PreferenceActivity{
 
-  @Override
+@SuppressWarnings("deprecation")
+@Override
   public void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     setContentView(R.layout.settings);
