@@ -125,7 +125,7 @@ public class TabSettingsHost extends TabActivity {
   @Override
   protected void onDestroy() {
     super.onDestroy();
-    if( this.isFinishing() &&  config != null) {
+    if (this.isFinishing() &&  config != null) {
       Intent i = new Intent(this, UpdateService.class);
       stopService(i);
       Intent is = new Intent(this, UpdateService.class);

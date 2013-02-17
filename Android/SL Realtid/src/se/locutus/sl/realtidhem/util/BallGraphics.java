@@ -51,20 +51,17 @@ public class BallGraphics {
     return image;
   }
 
-  public static Bitmap getStaleGraphics(String msg, int bgcolor){
+  public static Bitmap getStaleGraphics(String msg, int textColor){
     initDraw();
 
-    if( bgcolor == -1)
-      paint.setColor(DEFAULTBGCOLOR);
-    else
-      paint.setColor(bgcolor);
+    paint.setColor(DEFAULTBGCOLOR);
 
     paint.setAntiAlias(true);
     canvas.drawArc(rect, -90, 360, true, paint);
 
     paint.setTextSize(40);
     float w = paint.measureText("?");
-    paint.setColor(TEXTCOLOR);
+    paint.setColor(textColor);
     paint.setAntiAlias(true);
     canvas.drawText("?",WIDTH_HEIGHT/2-(w/2),WIDTH_HEIGHT/2, paint);
 
@@ -79,9 +76,9 @@ public class BallGraphics {
     return image;
   }
 
-  public static Bitmap drawGraphics(String m, String line1,int minScale, int bgcolor){
+  public static Bitmap drawGraphics(String m, String line1,int minScale, int textColor){
     int min =0;
-    if (!"Nu".equals(m) && !"".equals(m)) {
+    if (m.contains("m")) {
       m = m.substring(0,m.indexOf("m"));
       if(m.endsWith(" "))
         m = m.substring(0,m.length()-1);
@@ -95,10 +92,7 @@ public class BallGraphics {
     double scale = 360.0/minScale;
     int deg = (int)(min*scale);
 
-    if( bgcolor == -1)
-      p.setColor(DEFAULTBGCOLOR);
-    else
-      p.setColor(bgcolor);
+    p.setColor(DEFAULTBGCOLOR);
 
     p.setAntiAlias(true);
     canvas.drawArc(rect, -90, 360, true, p);
@@ -113,8 +107,8 @@ public class BallGraphics {
     p.setColor(Color.argb(255, r, 200-r, 0));
     p.setAntiAlias(true);
     canvas.drawArc(rect, -90, -deg, true, p);
-    p.setStrokeWidth(0);
-    p.setColor(TEXTCOLOR);
+    p.setStrokeWidth(0);  
+    p.setColor(textColor);
     p.setTextSize(20);
     float w = p.measureText(m);
     p.setAntiAlias(true);

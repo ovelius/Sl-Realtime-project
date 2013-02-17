@@ -2,23 +2,29 @@ package se.locutus.sl.realtidhem.popups;
 
 import java.util.ArrayList;
 
+import se.locutus.sl.realtidhem.CustomAutoComplete;
 import se.locutus.sl.realtidhem.R;
 import se.locutus.sl.realtidhem.StopAdapter;
 import se.locutus.sl.realtidhem.service.UpdateService;
+import se.locutus.sl.realtidhem.service.UpdateServiceBroadcastReceiver;
 import se.locutus.sl.realtidhem.util.ContentExtractors;
 import se.locutus.sl.realtidhem.util.ContentLoader;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.appwidget.AppWidgetManager;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemClickListener;
 import android.widget.ArrayAdapter;
+import android.widget.EditText;
 import android.widget.ListView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 
@@ -31,9 +37,12 @@ public class CloseConfig extends Activity implements OnItemClickListener{
   private String[] subNames ;
   private String selectedSid; 
   private String selectedName;
+  private int selectedType;
 
+  private CustomAutoComplete autoText;
   private int widgetid;
   private boolean stopOnly;
+  private boolean sendServiceIntent;
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
@@ -60,6 +69,30 @@ public class CloseConfig extends Activity implements OnItemClickListener{
     if (intent.hasExtra("title")) {
       setTitle(intent.getStringExtra("title"));
     }
+
+    sendServiceIntent = intent.getBooleanExtra("sendServiceIntent", false);
+    autoText = (CustomAutoComplete) findViewById(R.id.autocomplete_station);
+    ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, R.layout.textview, new String[] {""});
+    autoText.setAdapter(adapter);
+
+    autoText.setOnItemClickListener(new AdapterView.OnItemClickListener(){
+      @Override
+      public void onItemClick(AdapterView<?> arg0, View arg1,
+          int index, long arg3) {
+        String name = arg0.getAdapter().getItem(index).toString();
+        String sid = autoText.getSid(name);
+        if (sid != null) {
+          InputMethodManager imm =
+              (InputMethodManager)getSystemService(Context.INPUT_METHOD_SERVICE);
+          imm.hideSoftInputFromWindow(autoText.getWindowToken(), 0);
+
+          selectedSid = sid;
+          selectedName = name;
+          selectedType = 0; // Not supported.
+          handleStopSelected();
+        }
+      }
+    });
 
     final String url = UpdateService.URL + "P?lat=" + lat + "&lng=" + lng;
 
@@ -95,7 +128,7 @@ public class CloseConfig extends Activity implements OnItemClickListener{
             ListView stops = (ListView)findViewById(R.id.liststops);
             stops.setAdapter(new StopAdapter(CloseConfig.this, R.layout.liststop, stopList));
             stops.setOnItemClickListener(CloseConfig.this);
-            stops.setVisibility(View.VISIBLE);
+            findViewById(R.id.chooseStop).setVisibility(View.VISIBLE);
           }
         });
     }}.start();
@@ -135,19 +168,27 @@ public class CloseConfig extends Activity implements OnItemClickListener{
                           long arg3) {
     selectedSid = stopList.get(index).sid;
     selectedName = stopList.get(index).name;
+    selectedType = stopList.get(index).type;
+    handleStopSelected();
+  }
 
+  private void handleStopSelected() {
     if (stopOnly) {
       Intent result = new Intent();
       result.putExtra("sid", selectedSid);
       result.putExtra("stationName", selectedName);
       result.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetid);
-      CloseConfig.this.setResult(RESULT_OK, result);
+      if (sendServiceIntent) {
+        result.setClass(this, UpdateService.class);
+        result.setAction(UpdateServiceBroadcastReceiver.ACTION_UPDATE_WIDGET);
+        startService(result);
+      }
+      setResult(RESULT_OK, result);
       finish();
     } else {
-      final boolean loadMetro = stopList.get(index).type != 1;
+      final boolean loadMetro =  selectedType != 1;
 
-      ListView stops = (ListView)findViewById(R.id.liststops);
-      stops.setVisibility(View.GONE);
+      findViewById(R.id.chooseStop).setVisibility(View.GONE);
       findViewById(R.id.progress).setVisibility(View.VISIBLE);
 
       final String departuresUrl = String.format("%sF?rt&sid=%s&t=%d", UpdateService.URL,

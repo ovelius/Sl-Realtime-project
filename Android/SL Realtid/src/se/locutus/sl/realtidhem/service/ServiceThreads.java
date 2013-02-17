@@ -25,13 +25,10 @@ public class ServiceThreads {
     }
 
     public void run() {
-      RemoteViews v = config.getRemoteViews(true);
+      RemoteViews v = config.getNewRemoteViews();
       int id = config.getID();
       if (config.line2 == null) {
-        config.line2= service.getIdleTextMessage(); 
-      }
-      if (config.line2 == null) {
-        config.line2 = "We got a bug in the electrical system!";
+        config.line2 = service.getIdleTextMessage(); 
       }
 
       String s = config.line2+"     "+config.line2;
@@ -44,14 +41,10 @@ public class ServiceThreads {
       int length = config.line2.length()+5;
       int i = 0;
 
-      while(i<length &&  running) {
+      while (i < length &&  running) {
         s = set[i];
-        if (i%20 == 0 && !service.isAtHomeScreen()) {
-          running = false;
-          break;
-        }
 
-        service.setLine(R.id.widgettext,v,config,s);
+        v.setTextViewText(R.id.widgettext, s);
         manager.updateAppWidget(id, v);
         i++;
 
@@ -61,10 +54,8 @@ public class ServiceThreads {
         }
       }
 
-      service.setLine(R.id.widgettext,config, config.line2);
-      if( config.line1 != null && !config.isStale(System.currentTimeMillis())) {
-        service.setLine(R.id.widgetline1,config, config.line1);
-      }
+      v.setTextViewText(R.id.widgetline1, config.line1);
+      v.setTextViewText(R.id.widgettext, config.line2);
       manager.updateAppWidget(id, v);
     }
   }
@@ -73,7 +64,6 @@ public class ServiceThreads {
 
     private final AppWidgetManager manager;
     private boolean running = true;
-    private final boolean small;
     private int counter;
     private final UpdateService service;
     private final WidgetConfiguration config;
@@ -82,15 +72,14 @@ public class ServiceThreads {
       running = r;
     }
 
-    public SecThread(AppWidgetManager manager,WidgetConfiguration config,boolean small, int counter , UpdateService service) {
+    public SecThread(AppWidgetManager manager,WidgetConfiguration config, int counter , UpdateService service) {
       this.config = config;
       this.manager = manager;
       this.counter = counter;
-      this.small = small;
       this.service = service;
     }
     public void run() {
-      RemoteViews v = config.views;
+      RemoteViews v = config.getNewRemoteViews();
       int id = config.getID();
       long time = System.currentTimeMillis();
 
@@ -102,20 +91,20 @@ public class ServiceThreads {
         }
         if( running ) {
           counter--;
-          if( small )
-            service.setLine(R.id.widgetmin,v,config,counter+"s");
+          if(config.isSmallFormat())
+            v.setTextViewText(R.id.widgetmin, counter+"s");
           else
-            service.setLine(R.id.widgetmin,v,config,counter+" sek");
+            v.setTextViewText(R.id.widgetmin, counter+" sek");
 
           manager.updateAppWidget(id, v);
           time = System.currentTimeMillis();
         }
       }
-      if( running && counter > 0) {
+      if (running && counter > 0) {
         config.setDataAge(UpdateService.STALE_TIMEOUT);
         service.runUpdate();
       } else if(counter == 0) {
-        service.setLine(R.id.widgetmin,v,config,"Nu");
+        v.setTextViewText(R.id.widgetmin, "Nu");
         manager.updateAppWidget(id, v);
       }
     }
@@ -134,11 +123,7 @@ public class ServiceThreads {
 
     public void run() {
       long start = config.runUpdate;
-      config.line1 = UpdateService.touchMsg[0];
-      RemoteViews v = config.views;
-      service.setLine(R.id.widgetline1, config, config.line1);
-      manager.updateAppWidget(config.getID(), v);
-      service.performJSONUpdate(new ContentLoader(false),config,manager , false, start);
+      service.performJSONUpdate(new ContentLoader(), config,manager, false, start);
       if (start >= config.runUpdate)
         config.runUpdate = 0;
     }

@@ -5,6 +5,7 @@ import se.locutus.sl.realtidhem.activity.StopConfiguration;
 import se.locutus.sl.realtidhem.config.WidgetConfiguration;
 import android.app.Instrumentation;
 import android.appwidget.AppWidgetManager;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
@@ -40,9 +41,12 @@ public class StopConfigurationTest extends ActivityInstrumentationTestCase2<Stop
     solo = new Solo(getInstrumentation(), getActivity());
   }
 
-  private String getStringResource(int id) {
-    return getActivity().getResources().getString(id);
+  private static String getStringResource(Context context, int id) {
+    return context.getResources().getString(id);
   }
+/*  private String getStringResource(int id) {
+    return getStringResource(getActivity(), id);
+  }*/
 
   private void putBooleanSetting(String key, boolean value) {
     Instrumentation instrumentation = getInstrumentation();
@@ -74,15 +78,7 @@ public class StopConfigurationTest extends ActivityInstrumentationTestCase2<Stop
     assertTrue(solo.getCurrentActivity().isFinishing());
   }
 
-  public void testBasicAddSubway() throws InterruptedException {
-    Intent i = new Intent();
-    i.putExtra("widgetSize", WidgetConfiguration.WIDGET_SIZE_NORMAL);
-    i.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, DUMMY_WIDGET_ID);
-    setActivityIntent(i);
-
-    putBooleanSetting("showIntro", false);
-    setUpDefault();
-
+  public static void configureSubway(Solo solo) {
     solo.clickOnText("Choose one");
     assertTrue(solo.searchText("Metro"));
     solo.clickOnText("Metro");
@@ -99,15 +95,8 @@ public class StopConfigurationTest extends ActivityInstrumentationTestCase2<Stop
     solo.clickInList(3); // Click on second departure.
 
     solo.clickOnText("OK");
-    assertTrue(solo.getCurrentActivity().isFinishing());
-    assertTrue(getActivity().isSuccessFul());
-
-    assertEquals(2 ,getIntSetting("sindex" + DUMMY_WIDGET_ID));
-    assertEquals("9001", getStringSetting("sid" + DUMMY_WIDGET_ID));
-    assertEquals("T-Centralen (Stockholm)", getStringSetting("stationName" + DUMMY_WIDGET_ID));
   }
-
-  public void testBasicDepartures() throws InterruptedException {
+  public void testBasicAddSubway() throws InterruptedException {
     Intent i = new Intent();
     i.putExtra("widgetSize", WidgetConfiguration.WIDGET_SIZE_NORMAL);
     i.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, DUMMY_WIDGET_ID);
@@ -116,9 +105,20 @@ public class StopConfigurationTest extends ActivityInstrumentationTestCase2<Stop
     putBooleanSetting("showIntro", false);
     setUpDefault();
 
+    configureSubway(solo); 
+
+    assertTrue(solo.getCurrentActivity().isFinishing());
+    assertTrue(getActivity().isSuccessFul());
+
+    assertEquals(2 ,getIntSetting("sindex" + DUMMY_WIDGET_ID));
+    assertEquals("9001", getStringSetting("sid" + DUMMY_WIDGET_ID));
+    assertEquals("T-Centralen (Stockholm)", getStringSetting("stationName" + DUMMY_WIDGET_ID));
+  }
+
+  public static void addDeparture(Context context, Solo solo) {
     solo.clickOnText("Choose one");
-    assertTrue(solo.searchText(getStringResource(R.string.type3)));
-    solo.clickOnText(getStringResource(R.string.type3));
+    assertTrue(solo.searchText(getStringResource(context, R.string.type3)));
+    solo.clickOnText(getStringResource(context, R.string.type3));
 
     solo.clickOnText("Choose a stop");
     solo.enterText(0, "Kist");
@@ -133,6 +133,19 @@ public class StopConfigurationTest extends ActivityInstrumentationTestCase2<Stop
     solo.clickOnText("OK");
 
     solo.clickOnText("OK");
+  }
+
+  public void testBasicDepartures() throws InterruptedException {
+    Intent i = new Intent();
+    i.putExtra("widgetSize", WidgetConfiguration.WIDGET_SIZE_NORMAL);
+    i.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, DUMMY_WIDGET_ID);
+    setActivityIntent(i);
+
+    putBooleanSetting("showIntro", false);
+    setUpDefault();
+
+    addDeparture(getActivity(), solo); 
+
     assertTrue(solo.getCurrentActivity().isFinishing());
     assertTrue(getActivity().isSuccessFul());
     assertEquals("178%20Jakobsbergs%20station,178%20M%C3%B6rby%20station",

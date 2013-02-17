@@ -101,7 +101,6 @@ public class ConnectionPolicy {
 
 
   public static final int GO_AHEAD = 0;
-  public static final int NO_BACKGROUND_DATA = 1;
   public static final int NO_NETWORK_INFO = 2;
   public static final int ACTIVIY_ERROR = 3;
 
@@ -110,18 +109,12 @@ public class ConnectionPolicy {
         (ConnectivityManager)context.getSystemService(
             Context.CONNECTIVITY_SERVICE);
     /* user wants to do stuff in background */
-    boolean backgroundDataEnabled = con.getBackgroundDataSetting();
-
     NetworkInfo activeNetworkInfo = determineActiveNetworkInfo(
         con.getAllNetworkInfo());
     if (activeNetworkInfo == null) {
       return NO_NETWORK_INFO;
     }
 
-    if( (activeNetworkInfo.getType() != ConnectivityManager.TYPE_WIFI && 
-         !backgroundDataEnabled)) {
-      return NO_BACKGROUND_DATA;
-    }
     return isActive(context,launcher) ? GO_AHEAD :ACTIVIY_ERROR ;
   }
 }

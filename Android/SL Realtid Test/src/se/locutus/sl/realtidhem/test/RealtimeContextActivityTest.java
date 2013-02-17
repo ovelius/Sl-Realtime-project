@@ -85,8 +85,7 @@ public class RealtimeContextActivityTest extends ActivityInstrumentationTestCase
 
     assertTrue(solo.searchText("Show stop"));
     assertTrue(solo.searchText("Widget settings"));
-    assertTrue(solo.searchText("Donate"));
-    assertTrue(solo.searchText("Report a problem"));
+    assertTrue(solo.searchText("Report"));
 
     solo.goBack();
     Thread.sleep(2000);
@@ -105,9 +104,8 @@ public class RealtimeContextActivityTest extends ActivityInstrumentationTestCase
 
     assertTrue(solo.searchText("Show stop"));
     assertTrue(solo.searchText("Widget settings"));
-    assertTrue(solo.searchText("Donate"));
     assertTrue(solo.searchText("Temporary"));
-    assertTrue(solo.searchText("Report a problem"));
+    assertTrue(solo.searchText("Report"));
 
     solo.clickOnText("Temporary");
     CloseConfigTest.selectMetro(solo);

@@ -80,15 +80,12 @@
              android:paddingTop="0dip"
              android:paddingRight="15dip"
         		      android:singleLine="true" 
-    android:ellipsize="marquee"
-    android:marqueeRepeatLimit ="marquee_forever"
+  
       android:maxLines="1"
-    	      
-    	        android:focusable="true"
      		  		android:clickable="true"
     	      
                   android:layout_gravity="center"
-              	  android:text="Om inget händer, tryck här" android:gravity="left"><requestFocus/> 
+              	  android:text="Om inget händer, tryck här" android:gravity="left">
             </TextView>
   
    

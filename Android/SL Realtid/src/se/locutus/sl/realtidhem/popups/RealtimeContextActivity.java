@@ -32,7 +32,8 @@ public class RealtimeContextActivity extends Activity {
   private UpdateService service;
   private int widgetId, widgetLocationIndex;
   private String locationName;
-  private Double lat, lng;
+  private double lat, lng;
+  private double locationLat, locationLng;
   private String url;
   private boolean locked = false;
 
@@ -63,11 +64,17 @@ public class RealtimeContextActivity extends Activity {
       lng = intent.getDoubleExtra("lng", 0.0);
     }
 
-    if (intent.hasExtra("hasDeviations")) { 
+    if (intent.hasExtra("locationLat")) {
+      locationLat = intent.getDoubleExtra("locationLat", 0.0);
+      locationLng = intent.getDoubleExtra("locationLng", 0.0);
+      findViewById(R.id.mapshowrow).setVisibility(View.VISIBLE);
+    }
+
+    if (intent.getBooleanExtra("hasDeviations", false)) { 
       findViewById(R.id.deviationsRow).setVisibility(View.VISIBLE);
     }
 
-    if (intent.hasExtra("url")) {
+    if (intent.getStringExtra("url") != null) {
       url = intent.getStringExtra("url");
       View urlLine = findViewById(R.id.urlbar);
       urlLine.setVisibility(View.VISIBLE);
@@ -115,7 +122,7 @@ public class RealtimeContextActivity extends Activity {
       String dep = data.getStringExtra("departure");
       String sid = data.getStringExtra("sid");
       int metroIndex = data.getIntExtra("metroIndex", -1);
-      getConfig().setTempData(PreferenceManager.getDefaultSharedPreferences(getBaseContext()), name, 
+      getConfig().setTemporaryData(PreferenceManager.getDefaultSharedPreferences(getBaseContext()), name, 
           dep, metroIndex, System.currentTimeMillis() + EXPIRE_TIME, sid);
       finish();
     }
@@ -151,76 +158,39 @@ public class RealtimeContextActivity extends Activity {
 
   public void reportProblem(View target) {
     if (isTime()) {
-      Intent i = new Intent(Intent.ACTION_SEND);  
-      i.setType("message/rfc822");
-      i.putExtra(Intent.EXTRA_EMAIL, new String[]{"erik.ovelius@gmail.com"});  
-      i.putExtra(Intent.EXTRA_SUBJECT,"SL Realtid: Feedback för hållplats " + locationName +
-          " ("+getConfig().getLocationSite(widgetLocationIndex)+")");  
-
-      StringBuilder b = new StringBuilder("Felsökningsinfo: ");
-      HashMap<String,String> data = new HashMap<String,String>();
-      getConfig().sendMessage(data, widgetId, widgetLocationIndex);
-
-      for(String k : data.keySet()) {
-        b.append(k);
-        b.append(":"); 
-        b.append(data.get(k).toString());
-        b.append("\n");
-      }
-      b.append("\nBeskriv ditt problem:\n\n");
-      i.putExtra(Intent.EXTRA_TEXT,b.toString());  
-      startActivity(Intent.createChooser(i, ""));      
-    }
-  }
-  
-  @SuppressLint("CommitPrefEdits")
-  public static void donateWindow(final SharedPreferences settings,
-      final Context ctx ) {
-    final SharedPreferences.Editor edit = settings.edit();
-    if (settings.getBoolean("showDonateHelper", true)) {
-      final Dialog dialog = new Dialog(ctx);
-      dialog.setContentView(R.layout.donateintro);
-      dialog.setTitle(R.string.donateTitle);
-      dialog.setCancelable(true);
-
-      Button button = (Button) dialog.findViewById(R.id.Button01);
-      button.setOnClickListener(new OnClickListener() {
-      @Override
-      public void onClick(View v) {
-        CheckBox b = (CheckBox)dialog.findViewById(R.id.notagain);
-        if(b.isChecked()) {
-          edit.putBoolean("showDonateHelper", false);
-          edit.commit();
-        }
-        Intent sendIntent = new Intent(Intent.ACTION_VIEW);         
-        sendIntent.setData(Uri.parse("sms:72550"));
-        sendIntent.putExtra("sms_body","realtidsms <din text här>");
-        sendIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        ctx.startActivity(sendIntent);
-        dialog.cancel();
-        }
-      });
-      dialog.show();
-    } else {
-      Intent sendIntent = new Intent(Intent.ACTION_VIEW);         
-      sendIntent.setData(Uri.parse("sms:72550"));
-      sendIntent.putExtra("sms_body","realtidsms ");
-      sendIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-      ctx.startActivity(sendIntent);
+      String streamUrl = "https://plus.google.com/communities/115624354906222791380";
+      Intent browserIntent = new Intent("android.intent.action.VIEW", Uri.parse(streamUrl));
+      browserIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      startActivity(browserIntent);
     }
   }
 
-  public void sendDonation(View target) {
-    if (isTime()) {
-      SharedPreferences settings =PreferenceManager.getDefaultSharedPreferences(getBaseContext());
-      donateWindow(settings, this);
+  private void mailProblem() {
+    Intent i = new Intent(Intent.ACTION_SEND);
+    i.setType("message/rfc822");
+    i.putExtra(Intent.EXTRA_EMAIL, new String[]{"erik.ovelius@gmail.com"});  
+    i.putExtra(Intent.EXTRA_SUBJECT,"SL Realtid: Feedback för hållplats " + locationName +
+        " ("+getConfig().getLocationSite(widgetLocationIndex)+")");  
+
+    StringBuilder b = new StringBuilder("Felsökningsinfo: ");
+    HashMap<String,String> data = new HashMap<String,String>();
+    getConfig().sendMessage(data, widgetId, widgetLocationIndex);
+
+    for(String k : data.keySet()) {
+      b.append(k);
+      b.append(":"); 
+      b.append(data.get(k).toString());
+      b.append("\n");
     }
+    b.append("\nBeskriv ditt problem:\n\n");
+    i.putExtra(Intent.EXTRA_TEXT,b.toString());  
+    startActivity(Intent.createChooser(i, ""));      
   }
 
   public void showOnMap(View target) {
     if (isTime()) {
       String name = android.net.Uri.encode(locationName);
-      String url = "http://maps.google.com/maps?q="+lat+","+lng+"%20("+name+")";          
+      String url = "http://maps.google.com/maps?q="+locationLat+","+locationLng+"%20("+name+")";          
       Intent map = new Intent("android.intent.action.VIEW", Uri.parse(url));
       map.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
       startActivity(map);

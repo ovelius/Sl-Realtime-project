@@ -235,7 +235,7 @@ public class ContentExtractors {
    * @return
    */
   public static int toSeconds(String secs) {
-    if( secs.endsWith("s")) {
+    if (secs.endsWith("s")) {
       return Integer.parseInt(secs.substring(0, secs.length()-1));
     } else {
       return Integer.parseInt(secs.split(" ")[0]); 

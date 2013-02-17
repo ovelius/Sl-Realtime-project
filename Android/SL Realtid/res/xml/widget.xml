@@ -3,6 +3,6 @@
     android:updatePeriodMillis="0" 
     android:initialLayout="@layout/widgetlayout_t1" 
     android:configure="se.locutus.sl.realtidhem.activity.TabSettingsHost"
-    android:widgetCategory="home_screen|keyguard"
+    android:widgetCategory="home_screen"
     android:minWidth="294dip"
     android:minHeight="72dip" />

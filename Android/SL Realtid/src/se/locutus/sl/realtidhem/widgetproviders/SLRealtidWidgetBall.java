@@ -26,11 +26,11 @@ public class SLRealtidWidgetBall extends RealtimeWidgetGenericProvider {
                                                      service.getWidgetConfiguration(widgetId);
       RemoteViews views = config == null ? 
           new RemoteViews(context.getPackageName(), R.layout.ball_layout) :
-              config.getRemoteViews(false);
+              config.getRemoteViews();
 
       // Always set the pending intent.
       PendingIntent actionPendingIntent = 
-          UpdateService.createPendingIntentAction(context, 
+          createPendingIntentAction(context, 
               UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH, widgetId);
       views.setOnClickPendingIntent(R.id.widgetmain, actionPendingIntent);
 

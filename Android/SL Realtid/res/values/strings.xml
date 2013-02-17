@@ -42,8 +42,14 @@
 	<string name="showDeviations">Show current deviations</string>
 	  
 	<string name="addStop">Tap "Add stop..."</string>
+	<string name="freeSearch">Search:</string>
+	<string name="chooseCloseBy">Choose a stop nearby:</string>
 	<string name="pressBack">Press the Back button when finished to save settings!</string>
-	    
+
+  <string name="moveup">Move up in list</string>
+  <string name="movedown">Move down in list</string>
+  <string name="movetoanother">Transfer stop to another widget...</string>
+
 	<string name="minlength">Remove linenumber and shorten \'min\' to \'m\'</string>    
 	    
 	<string name="home">Home</string>    
@@ -284,7 +290,7 @@
    
     
     
-    <string name="report">Report a problem with stop</string>
+    <string name="report">Report problem/Visit community support page (Google+)</string>
     
     <string name="rightcheck">Touch the right side of widget to change station</string>
     <string name="leftcheck">Touch the left side of the widget to change station</string>
@@ -337,10 +343,7 @@
          
     <string name="setup">Settings</string>
     <string name="useMenu">Use the menu button to change settings</string>
-  
-    <string name="slurl">http://mobilrt.sl.se/</string>
-    
-    
+ 
     <string name="noInfo">No information available</string>
     <string name="noInfoHelper">could be loaded. Try again later.</string>
     

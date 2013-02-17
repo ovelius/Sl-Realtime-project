@@ -100,8 +100,33 @@ public class CloseConfigTest extends ActivityInstrumentationTestCase2<CloseConfi
     assertEquals("Rådhuset", result.getStringExtra("stationName"));
   }
 
+  public void testStopOnlyFreeSearch() throws InterruptedException {
+    Intent intent = new Intent();
+    intent.putExtra("title", "Testing");
+    intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, DUMMY_ID);
+    intent.putExtra("lat", 59.3299);
+    intent.putExtra("lng", 18.0573);
+    intent.putExtra("stopOnly", true);
+
+    setActivityIntent(intent);
+    createSolo();
+
+    assertTrue(solo.searchText("Testing"));
+    solo.typeText(0, "Kista");
+    solo.clickOnText("Kista");
+
+    Thread.sleep(2000);
+    assertTrue(solo.getCurrentActivity().isFinishing());
+
+    Intent result = assertFinishCalledWithResult(Activity.RESULT_OK, getActivity());
+    assertEquals(result.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, -1), DUMMY_ID);
+    assertEquals("9302", result.getStringExtra("sid"));
+    assertEquals("Kista (Stockholm)", result.getStringExtra("stationName"));
+  }
+
   public static void selectMetro(Solo solo) throws InterruptedException {
     solo.clickOnText("Rådhuset");
+    Thread.sleep(2000);
     solo.clickInList(2);
 
     Thread.sleep(2000);
