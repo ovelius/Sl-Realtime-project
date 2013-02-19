@@ -78,7 +78,7 @@ public class RealtimeContextActivity extends Activity {
       url = intent.getStringExtra("url");
       View urlLine = findViewById(R.id.urlbar);
       urlLine.setVisibility(View.VISIBLE);
-      String text = getString(R.string.urlopen) + "(" + intent.getStringExtra("url") + ")";
+      String text = getString(R.string.urlopen);
       ((TextView)findViewById(R.id.urlText)).setText(text);
     }
 
@@ -156,12 +156,16 @@ public class RealtimeContextActivity extends Activity {
     }
   }
 
+  public static void toCommunityPage(Context context) {
+    String streamUrl = "https://plus.google.com/communities/115624354906222791380";
+    Intent browserIntent = new Intent("android.intent.action.VIEW", Uri.parse(streamUrl));
+    browserIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    context.startActivity(browserIntent);
+  }
+
   public void reportProblem(View target) {
     if (isTime()) {
-      String streamUrl = "https://plus.google.com/communities/115624354906222791380";
-      Intent browserIntent = new Intent("android.intent.action.VIEW", Uri.parse(streamUrl));
-      browserIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-      startActivity(browserIntent);
+      toCommunityPage(this);
     }
   }
 

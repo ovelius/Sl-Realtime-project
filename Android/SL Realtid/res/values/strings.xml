@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	
-	<string name="versionText">Smarter deviation message handling. Please send feedback to ovelius@kth.se. </string>	
+	<string name="versionText">Complete rewrite of the widget framework, no more lockups :) Some minor new features added.
+	    Please send feedback to ovelius@kth.se. </string>	
 	
+	<string name="community">To the community!</string>
   <string name="deviationmessage">Current deviations</string>
 	<string name="deviationhelper">These are the current deviations for your selected connections. Dismiss them by touching them. You can view them later in the context menu.</string>
 	
@@ -55,11 +57,11 @@
 	<string name="home">Home</string>    
 	
 	<string name="like">Help!</string>
-	<string name="rate">I depend on your feedback. Rate the app or donate via SMS to help the development of this app. Send your suggestions to: erik.ovelius@gmail.com</string>
+	<string name="rate">I depend on your feedback. Rate the app on Google Play or contribute to the community page and decide where we got next!</string>
 	
 	<string name="ratenow">Rate it now</string>
 	<string name="ratelater">Rate it later</string>
-	
+
 	<string name="deviations">Traffic deviations</string>
 	<string name="showdeviations">Show deviations</string>
 	<string name="showdeviationsdesc">How do you want the app to show traffic deviations</string>
@@ -290,7 +292,8 @@
    
     
     
-    <string name="report">Report problem/Visit community support page (Google+)</string>
+    <string name="report">Visit community support page(Google+)</string>
+    <string name="reportMail">Report problem via mail</string>
     
     <string name="rightcheck">Touch the right side of widget to change station</string>
     <string name="leftcheck">Touch the left side of the widget to change station</string>

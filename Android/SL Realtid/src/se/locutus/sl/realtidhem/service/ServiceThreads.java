@@ -3,6 +3,7 @@ package se.locutus.sl.realtidhem.service;
 import se.locutus.sl.realtidhem.R;
 import se.locutus.sl.realtidhem.config.WidgetConfiguration;
 import se.locutus.sl.realtidhem.util.ContentLoader;
+import se.locutus.sl.realtidhem.widgetproviders.RealtimeWidgetGenericProvider;
 
 import android.appwidget.AppWidgetManager;
 import android.widget.RemoteViews;
@@ -33,12 +34,12 @@ public class ServiceThreads {
 
       String s = config.line2+"     "+config.line2;
       String[] set = new String[config.line2.length()+5];
-      for(int i = 0; i< set.length; i++) {
+      for (int i = 0; i< set.length; i++) {
         set[i] = s.substring(i);
       }
 
       int scrollSpeed = service.getScrollSpeed();
-      int length = config.line2.length()+5;
+      int length = config.line2.length() + 5;
       int i = 0;
 
       while (i < length &&  running) {
@@ -54,8 +55,7 @@ public class ServiceThreads {
         }
       }
 
-      v.setTextViewText(R.id.widgetline1, config.line1);
-      v.setTextViewText(R.id.widgettext, config.line2);
+      RealtimeWidgetGenericProvider.setAllWidgetViews(service, v, config, null);
       manager.updateAppWidget(id, v);
     }
   }

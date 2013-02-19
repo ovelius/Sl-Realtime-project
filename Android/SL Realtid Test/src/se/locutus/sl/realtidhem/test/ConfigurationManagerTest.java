@@ -74,14 +74,14 @@ public class ConfigurationManagerTest extends AndroidTestCase {
     addDummyConfiguration(dummyId);
     addDummyConfiguration(dummyId + 1);
 
-    ConfigurationManager.removeLocationConfiguration(getContext(), 0, dummyId);
+    ConfigurationManager.removeLocationConfiguration(getContext(), 0, dummyId, true);
 
     // Replaced by higher index.
     assertSettingValue("sid" + getKeyPrefix(0, dummyId), "1001");
     assertSettingValue("sid" + getKeyPrefix(1, dummyId), null);
 
     // Actually removed.
-    ConfigurationManager.removeLocationConfiguration(getContext(), 1, dummyId + 1);
+    ConfigurationManager.removeLocationConfiguration(getContext(), 1, dummyId + 1, true);
     assertSettingValue("sid" + getKeyPrefix(0, dummyId + 1), "1000");
     assertSettingValue("sid" + getKeyPrefix(1, dummyId + 1), null);
   }
@@ -98,7 +98,12 @@ public class ConfigurationManagerTest extends AndroidTestCase {
     assertSettingValue("sid" + getKeyPrefix(3, dummyId), "1000");
     assertSettingValue("stationName" + getKeyPrefix(0, dummyId), "Station3");
     assertSettingValue("stationName" + getKeyPrefix(3, dummyId), "Station0");
-
+    assertSettingValue("stopCount" + dummyId, 4);
+    ConfigurationManager.moveConfiguration(dummyId, getContext(), 3, 0);
+    assertSettingValue("sid" + getKeyPrefix(0, dummyId), "1000");
+    assertSettingValue("sid" + getKeyPrefix(3, dummyId), "1003");
+    assertSettingValue("stationName" + getKeyPrefix(0, dummyId), "Station0");
+    assertSettingValue("stationName" + getKeyPrefix(3, dummyId), "Station3");
     assertSettingValue("stopCount" + dummyId, 4);
   }
 

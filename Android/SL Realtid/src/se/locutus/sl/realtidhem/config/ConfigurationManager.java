@@ -66,7 +66,23 @@ public class ConfigurationManager {
   }
 
   public static boolean moveConfiguration(int id, Context c, int fromIndex, int toIndex) {
-    return moveConfiguration(c, fromIndex, id, toIndex, id);
+    SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(c);
+    Map<String, ?> allSettings = settings.getAll();
+    Map<String, Object> temporary = new HashMap<String, Object>();
+    SharedPreferences.Editor edit = settings.edit();
+
+    // Collect values and put them in temporary map.
+    for (String key : SETTINGKEYS) {
+      String fromKey = key + getKeyPrefix(fromIndex, id);
+      String toKey = key + getKeyPrefix(toIndex, id);
+      Object value = allSettings.get(fromKey);
+      temporary.put(toKey, value);
+      putGenericValue(edit, fromKey, allSettings.get(toKey));
+    }
+    for (Map.Entry<String, Object> entry : temporary.entrySet()) {
+      putGenericValue(edit, entry.getKey(), entry.getValue());
+    }
+    return edit.commit();
   }
   public static boolean moveConfiguration(Context c, int fromIndex, int fromId, int toId) {
     if (fromId == toId) {
@@ -93,12 +109,14 @@ public class ConfigurationManager {
     Map<String, Object> temporary = new HashMap<String, Object>();
     int stopCount = settings.getInt("stopCount" + fromId, -1);
 
+    // Collect values and put them in temporary map.
     for (String key : SETTINGKEYS) {
-      String usedKey = key + getKeyPrefix(fromIndex, fromId);
-      Object value = allSettings.get(usedKey);
-      temporary.put(key + getKeyPrefix(toIndex, toId), value);
+      String fromKey = key + getKeyPrefix(fromIndex, fromId);
+      String toKey = key + getKeyPrefix(toIndex, toId);
+      Object value = allSettings.get(fromKey);
+      temporary.put(toKey, value);
     }
-    removeLocationConfiguration(c, fromIndex, fromId);
+    removeLocationConfiguration(c, fromIndex, fromId, toId != fromId);
 
     SharedPreferences.Editor edit = settings.edit();
     for (Map.Entry<String, Object> entry : temporary.entrySet()) {
@@ -112,14 +130,14 @@ public class ConfigurationManager {
     return edit.commit();
   }
 
-  public static void removeLocationConfiguration(Context c, int index, int id) {
+  public static void removeLocationConfiguration(Context c, int index, int id, boolean replace) {
     SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(c);
     SharedPreferences.Editor edit = settings.edit();
     int stops = settings.getInt("stopCount"+id, 1);
     int replaceWith = stops-1;
     if (replaceWith == 0) {
       throw new RuntimeException("Cant remove this crap!");
-    } else if(replaceWith == index) {
+    } else if(replaceWith == index || !replace) {
       for (String key : SETTINGKEYS) {
         edit.remove(key+getKeyPrefix(index,id));
       }

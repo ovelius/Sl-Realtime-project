@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	
-	<string name="versionText">Smartare hantering av trafikmeddelanden!
+	<string name="versionText">Komplett omskriving av widgeterna, inga fler låsningar. Några mindre nya funktion baserat på inskickade förslag.
 	    Hör av er till ovelius@kth.se med feedback.</string>	
+	
+	<string name="community">Till community sidan!</string>
 	
 	<string name="versionTitle">Ny version!</string>
 	<string name="giverating">Lämna omdöme</string>
@@ -61,7 +63,8 @@
      <string name="minlength">Visa inte linjenummer och korta \'min\' till \'m\' </string>
     
     <string name="like">Hjälp!</string>
-	<string name="rate">Den här appen utvecklas efter önskemål. Ge den ett omdöme på android market eller donera via SMS! Förslag på förbättringar? Maila erik.ovelius@gmail.com</string>
+	<string name="rate">Den här appen utvecklas efter önskemål.
+	    Ge den ett omdöme på android market eller gå till community sidan för att berätta vad du vill se härnäst!</string>
 	
 	<string name="ratenow">Lämna omdöme nu</string>
 	<string name="ratelater">Inte just nu</string>
@@ -166,7 +169,8 @@
     <string name="setColor">Textfärg:</string>
      <string name="bgColor">Bakgrundsfärg:</string>
 
-    <string name="report">Rapportera problem/få hjälp via appens gruppsida (Google+)</string>
+    <string name="report">Få hjälp via community (Google+)</string>
+    <string name="reportMail">Rapportera problem via mail</string>
 
     <string name="rightcheck">Peta till höger på widget för att byta hållplats</string>
     <string name="leftcheck">Peta till vänster på widget för att byta hållplats</string>
@@ -296,6 +300,7 @@
     Gå tillbaka till din hemmaskärm för att lägga till widgets. Tryck tre gångar snabbt på en widget för att ändra inställningar</string>
     
     
+    
     <string name="updateMethod">Hur vill du att informationen uppdateras?</string>
     
     <string-array name="updateMethodList">
@@ -342,15 +347,6 @@
     </string-array>
     
     <string name="showTime">Visar endast denna hållplats i 10 minuter.</string>
-    
-    <string name="limit">Begränsning</string>
-    <string name="limitText">Ledsen! Gratisversionen av programmet tillåter att du max övervakar två hållplatser på två widgets, eller tre hållplatser på en widget. Köp den fulla versionen för att stödja mig och slippa begränsningar =)</string>
-    
-    <string name="limitText2">Ledsen! Gratisversionen av programmet tillåter att du max övervakar två hållplatser på två widgets, eller tre hållplatser på en widget. Köp den fulla versionen för att stödja mig och lägga till hur många du vill =)</string>
- 
-    <string name="limitTextHome">Ledsen! Den här funktionen använder mycket beräkningskapacitet och är därför inte tillgänglig i gratisversionen. Köp den fulla versionen för att stödja mig och slippa begränsningar =)</string>
- 
-         
     <string name="setup">Inställningar</string>
     <string name="useMenu">Använd menyknappen i den här vyn om du vill ändra inställningen</string>
   

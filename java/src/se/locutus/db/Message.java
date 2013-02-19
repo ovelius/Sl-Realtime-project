@@ -7,6 +7,8 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import se.locutus.util.Debug;
+
 
 public class Message {
 
@@ -202,4 +204,12 @@ public class Message {
 		return ls;
 	}
 
+	public static void main(String[] b) {
+	  Debug.enable();
+	  String url = "https://plus.google.com/u/0/communities/115624354906222791380";
+	  Message m = new Message(41);
+	  System.err.println(m.toString() + "opencount:" +m.getOpenCount());
+	  m.setUrl(url);
+	  m.save();
+	}
 }

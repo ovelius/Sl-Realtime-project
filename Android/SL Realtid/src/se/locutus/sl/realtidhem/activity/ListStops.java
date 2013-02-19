@@ -11,6 +11,7 @@ import se.locutus.sl.realtidhem.config.ConfigurationManager;
 import se.locutus.sl.realtidhem.config.FileSettings;
 import se.locutus.sl.realtidhem.config.HomeWidgetConfiguration;
 import se.locutus.sl.realtidhem.config.WidgetConfiguration;
+import se.locutus.sl.realtidhem.popups.RealtimeContextActivity;
 import se.locutus.sl.realtidhem.service.UpdateService;
 import se.locutus.sl.realtidhem.util.AlertBoxHelper;
 
@@ -146,7 +147,7 @@ public class ListStops extends ListActivity {
   private void reconfigureAndRefreshList() {
     new Thread() { public void run() {
       try {
-        Thread.sleep(500);
+        Thread.sleep(200);
       } catch (InterruptedException e) {
         e.printStackTrace();
       }
@@ -199,15 +200,16 @@ public class ListStops extends ListActivity {
         finish();
       }
       })
-      /*.setNeutralButton(R.string.donateSMS, new DialogInterface.OnClickListener() {
+      .setNeutralButton(R.string.community, new DialogInterface.OnClickListener() {
         @Override
         public void onClick(DialogInterface dialog, int arg1) {
-          edit.putInt("nextRate", created+20);
+          RealtimeContextActivity.toCommunityPage(ListStops.this);
+          /*edit.putInt("nextRate", created+20);
           edit.commit();
-          RealtimeContextActivity.donateWindow(settings, ListStops.this);
-          dialog.dismiss();
+          RealtimeContextActivity.donateWindow(settings, );
+          dialog.dismiss();*/
         }
-      }) */
+      })
       .setNegativeButton(R.string.ratelater, new DialogInterface.OnClickListener() {
         public void onClick(DialogInterface dialog, int whichButton) {
           edit.putInt("nextRate", created+20);
@@ -282,7 +284,7 @@ public class ListStops extends ListActivity {
       }
       menu.add(1,  R.string.delete, 0, R.string.delete);
       menu.add(2, R.string.showMap, 0, R.string.showMap);
-      menu.add(2,  R.string.report, 0, R.string.report);
+      menu.add(2,  R.string.reportMail, 0, R.string.reportMail);
     }
   }
 
@@ -321,7 +323,7 @@ public class ListStops extends ListActivity {
         map.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(map);
         return true;
-      case R.string.report:
+      case R.string.reportMail:
         Intent i = new Intent(Intent.ACTION_SEND);  
         i.setType("message/rfc822") ; // use from live device
         i.putExtra(Intent.EXTRA_EMAIL, new String[]{"erik.ovelius@gmail.com"});  
@@ -335,7 +337,7 @@ public class ListStops extends ListActivity {
       case R.string.delete:
         if (config.locationCount() > 1) {
           SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getBaseContext());
-          ConfigurationManager.removeLocationConfiguration(this, index, this.mAppWidgetId);
+          ConfigurationManager.removeLocationConfiguration(this, index, this.mAppWidgetId, true);
           config.reconfigure(settings);
           refreshList();
         } else {

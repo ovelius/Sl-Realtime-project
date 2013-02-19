@@ -237,7 +237,7 @@ public class UpdateService extends Service {
        locationListener.start(this);
   }
 
-  public void linkTouch(int widgetId) {
+ /* public void linkTouch(int widgetId) {
     WidgetConfiguration config = widgetConfigurations.get(widgetId);
     if (config.isStale(System.currentTimeMillis()) && idleTextMessage != null &&
         idleTextMessage.equals(config.line2) && openURL != null  
@@ -248,7 +248,7 @@ public class UpdateService extends Service {
     } else {
       widgetTouchedEvent(widgetId);
     }
-  }
+  }*/
 
   public void initTimer(Context context) {
     initTimer(context,  STANDARD_START_DELAY, STANDARD_REFRESH_DELAY);
@@ -285,14 +285,13 @@ public class UpdateService extends Service {
 
   private void verifyWidgetIds(SharedPreferences settings, int[] ids, Set<Integer> verifiedSet) {
     for (int i = 0; i<ids.length; i++) {
-      if (settings.getString("sid"+ids[i], "-1") != "-1") {
-        if (!settings.getBoolean("configurationOK"+ids[i], false)) {
-          ConfigurationManager.deleteWidget(ids[i], this);
-          disableWidget(ids[i],WidgetConfiguration.WIDGET_SIZE_NORMAL, 
-              "Uppgraderad, skapa om mig!");
-        } else {
-          verifiedSet.add(ids[i]);
-        }
+      if (settings.getString("sid"+ids[i], "-1") == "-1" ||
+          !settings.getBoolean("configurationOK"+ids[i], false)) {
+        ConfigurationManager.deleteWidget(ids[i], this);
+        disableWidget(ids[i],WidgetConfiguration.WIDGET_SIZE_NORMAL, 
+            "Uppgraderad, skapa om mig!");
+      } else {
+        verifiedSet.add(ids[i]);
       }
     }
   }
@@ -355,6 +354,10 @@ public class UpdateService extends Service {
   }
 
   private void handeOnStart(Intent intent, int startId ) {
+    if (intent == null) {
+      // Bulk start by the OS, ignore.
+      return;
+    }
     if (intent.getBooleanExtra("updateLauncher", false)) {
       SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getBaseContext());
       String launcher = 
@@ -376,13 +379,14 @@ public class UpdateService extends Service {
                                       AppWidgetManager.INVALID_APPWIDGET_ID);
     if (widgetId !=  AppWidgetManager.INVALID_APPWIDGET_ID) {
       if (action.equals(UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH)) { 
-        touchWidget(widgetId, context);
+        touchWidget(widgetId);
       } else if (action.equals(UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH_LEFT)) {
         changeStopIndex(widgetId, -1);
       } else if (action.equals(UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH_RIGHT)) {
        changeStopIndex(widgetId, 1);
       } else if (action.equals(UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH_MIDDLE)) {
-        linkTouch(widgetId); 
+        // linkTouch(widgetId); Disable this for now. 
+        touchWidget(widgetId);
       } else if (action.equals(UpdateServiceBroadcastReceiver.ACTION_UPDATE_WIDGET)) {
         WidgetConfiguration config = getWidgetConfiguration(widgetId);
         if (config instanceof HomeWidgetConfiguration) {
@@ -478,9 +482,9 @@ public class UpdateService extends Service {
   private void setLine1(WidgetConfiguration config, String line1) {
     config.line1 = line1;
     if (!config.isBall()) {
-      config.views.setTextViewText(R.id.widgetline1, config.line1);
+      config.getRemoteViews().setTextViewText(R.id.widgetline1, config.line1);
     } else {
-      config.views.setImageViewBitmap(R.id.widgetmain,
+      config.getRemoteViews().setImageViewBitmap(R.id.widgetmain,
           BallGraphics.getStaleGraphics(config.line1, config.getTextColor()));
     }
   }
@@ -663,7 +667,7 @@ public class UpdateService extends Service {
   private boolean proceedAfterLocationChecks(WidgetConfiguration config, boolean automatic) {
     boolean isStale = config.isStale(System.currentTimeMillis());
     // Check our location.
-    if (locationListener.isLocationEnabled() ){
+    if (locationListener != null && locationListener.isLocationEnabled() ){
       if (locationListener.isStale()) {
         locationListener.manualRefresh();
       }
@@ -840,16 +844,16 @@ public class UpdateService extends Service {
   }
 
 
-  public void touchWidget(int id,Context context){
+  public void touchWidget(int id){
     if (UpdateService.mInstance == null) {
-      Intent i = new Intent(context, UpdateService.class);
-      context.stopService(i);
-      Intent is = new Intent(context, UpdateService.class);
-      context.startService(is);
+      Intent i = new Intent(this, UpdateService.class);
+      stopService(i);
+      Intent is = new Intent(this, UpdateService.class);
+      startService(is);
     } else {
        // Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("market://search?q=pname:"+pname));
        // i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-      mInstance.widgetTouchedEvent(id);
+      widgetTouchedEvent(id);
     }
   }
 
@@ -877,8 +881,6 @@ public class UpdateService extends Service {
 
     boolean isStale = config.isStale(lastTouched);
     RemoteViews remoteViews = config.getRemoteViews();
-
-    //Log.i(LOGTAG,"Touch widget "+id+" stale:"+isStale);
 
     if (isStale) {
       if (config.clicked(lastTouched) && config.runUpdate == 0 || 
