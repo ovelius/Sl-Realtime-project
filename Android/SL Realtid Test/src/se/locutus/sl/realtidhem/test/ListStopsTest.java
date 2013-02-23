@@ -53,6 +53,14 @@ public class ListStopsTest extends ActivityInstrumentationTestCase2<ListStops> {
     TabSettingsHost.setConfig(null);
   }
 
+  private Object getSetting(String key) {
+    SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getActivity());
+    Object result = settings.getAll().get(key);
+    if (result == null) {
+      return Boolean.FALSE;
+    }
+    return result;
+  }
   private void putStringSetting(String key, String value) {
     Instrumentation instrumentation = getInstrumentation();
     SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(instrumentation.getTargetContext());
@@ -92,6 +100,7 @@ public class ListStopsTest extends ActivityInstrumentationTestCase2<ListStops> {
     assertTrue(solo.getCurrentActivity().isFinishing());
     Intent result = CloseConfigTest.assertFinishCalledWithResult(Activity.RESULT_CANCELED, getActivity());
     assertEquals(result, null);
+    assertEquals(Boolean.FALSE, getSetting("configurationOK" + DUMMY_WIDGET_ID));
   }
 
   public void testBasicNoConfigAddStop() throws Exception {
@@ -106,6 +115,7 @@ public class ListStopsTest extends ActivityInstrumentationTestCase2<ListStops> {
     Intent result = CloseConfigTest.assertFinishCalledWithResult(Activity.RESULT_OK, getActivity());
     assertEquals(DUMMY_WIDGET_ID, result.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,
         AppWidgetManager.INVALID_APPWIDGET_ID));
+    assertEquals(Boolean.TRUE, getSetting("configurationOK" + DUMMY_WIDGET_ID));
   }
 
   public void testReconfigureAddAnotherStop() throws Exception {
@@ -138,6 +148,7 @@ public class ListStopsTest extends ActivityInstrumentationTestCase2<ListStops> {
 
     Thread.sleep(2000);
     assertTrue(solo.getCurrentActivity().isFinishing());
+    assertEquals(Boolean.TRUE, getSetting("configurationOK" + DUMMY_WIDGET_ID));
   }
 
   public void testStopMoving() throws Exception {
@@ -167,6 +178,7 @@ public class ListStopsTest extends ActivityInstrumentationTestCase2<ListStops> {
     solo.goBack();
     Thread.sleep(2000);
     assertTrue(solo.getCurrentActivity().isFinishing());
+    assertEquals(Boolean.TRUE, getSetting("configurationOK" + DUMMY_WIDGET_ID));
   }
 
   private static final String configFileName = "configTest.wcfg";
@@ -198,6 +210,7 @@ public class ListStopsTest extends ActivityInstrumentationTestCase2<ListStops> {
     assertTrue((new File(absFile).exists()));
     Thread.sleep(2000);
     assertTrue(solo.getCurrentActivity().isFinishing());
+    assertEquals(Boolean.TRUE, getSetting("configurationOK" + DUMMY_WIDGET_ID));
   }
 
   public void testLoadFromFile() throws Exception {
@@ -212,5 +225,6 @@ public class ListStopsTest extends ActivityInstrumentationTestCase2<ListStops> {
 
     Thread.sleep(2000);
     assertTrue(solo.getCurrentActivity().isFinishing());
+    assertEquals(Boolean.TRUE, getSetting("configurationOK" + DUMMY_WIDGET_ID));
   }
 }

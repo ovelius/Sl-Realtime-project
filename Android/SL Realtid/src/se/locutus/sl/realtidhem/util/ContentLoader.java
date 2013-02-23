@@ -18,6 +18,13 @@ import org.apache.http.protocol.HTTP;
 
 public class ContentLoader {
 
+  public static ContentLoader newContentLoader() {
+    return new ContentLoader(false); 
+  }
+  public static ContentLoader newContentLoader(boolean cookies) {
+   return new ContentLoader(cookies);
+  }
+
   private DefaultHttpClient httpclient; 
 
   public String postToUrl(String url, Map<String,String> parameters){
@@ -61,14 +68,10 @@ public class ContentLoader {
     }
   }
 
-  public DefaultHttpClient getHttpClient() {
-    return httpclient;
-  }
+  protected ContentLoader() {
 
-  public ContentLoader() { 
-    this(false);
   }
-  public ContentLoader(boolean cookies) {  
+  private ContentLoader(boolean cookies) {  
     httpclient = new DefaultHttpClient();
     httpclient.getParams().setBooleanParameter(
         "http.protocol.handle-redirects", false);

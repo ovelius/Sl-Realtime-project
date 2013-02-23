@@ -11,23 +11,20 @@ public class MetroDeparture extends Departure {
 
   private String DisplayRow1 = "";
   private String DisplayRow2 = "";
+  private String line1 = "";
 
-  public static final Pattern MINMATCH =  Pattern.compile("\\s\\d+?\\smin\\.?");
-  public static final Pattern TIMEMATCH =  Pattern.compile("\\s(\\d\\d:\\d\\d)");
+  public static final Pattern MINMATCH = Pattern.compile("\\s\\d+?\\smin\\.?");
+  public static final Pattern TIMEMATCH = Pattern.compile("\\s(\\d\\d:\\d\\d)");
 
   private HashMap<String, Integer> minReplace = new HashMap<String,Integer>();
 
   public MetroDeparture(Node node) {
-
     super();
-    //System.out.println("Constructing metro departure from"+ node.getNodeName());
-
     NodeList nodes = node.getChildNodes();
     realTime = true;
     for( int i = 0; i<nodes.getLength(); i++) {
       Node n = nodes.item(i);
-      //System.out.println(n.getNodeName()+"="+n.getTextContent());
-      if( n.getNodeName().equals("DisplayRow1")) {
+      if (n.getNodeName().equals("DisplayRow1")) {
         DisplayRow1 = n.getTextContent();
       } else if( n.getNodeName().equals("DisplayRow2")) {
         DisplayRow2 = n.getTextContent();
@@ -35,14 +32,15 @@ public class MetroDeparture extends Departure {
     }
 
     minutes = Integer.MAX_VALUE;
-    feedMatch( DisplayRow1 , true );
-    feedMatch( DisplayRow2 , false);
+    feedMatch(DisplayRow1 , true);
+    feedMatch(DisplayRow2 , false);
 
-    if( minutes < Integer.MAX_VALUE) {
+    line1 = DisplayRow1.replaceAll("\\d+ min\\.?", "").replaceAll("\\d\\d:\\d\\d", "").trim();
+
+    if (minutes < Integer.MAX_VALUE) {
       expireTime = System.currentTimeMillis() +  (minutes > 3 ? (minutes*60*1000)/2 : 30000); 
     } else {
-      //  default to thirty seconds
-      this.minutes = 0;
+      // Default to thirty seconds
       expireTime = System.currentTimeMillis() + (30*1000);
     }
   }
@@ -60,13 +58,20 @@ public class MetroDeparture extends Departure {
 
       if (min == 0)
         return "Nu";
-      else if( small )
-        return min+"m";
+
+      StringBuilder sb = new StringBuilder();
+      sb.append(min);
+      if (small)
+        sb.append("m");
       else
-        return min+" min";
+        sb.append(" min");
+      if (!realTime) {
+        sb.append(".");
+      }
+      return sb.toString();
     } else {
       Matcher m = TIMEMATCH.matcher(DisplayRow1);
-      if (m.matches()){
+      if (m.find()) {
         return m.group(1);
       } else {
         return "";
@@ -79,7 +84,7 @@ public class MetroDeparture extends Departure {
   }
 
   private String replaceLineMinutes(String line, long createdTime, boolean small) {
-    for( String smin : this.minReplace.keySet()) {
+    for(String smin : this.minReplace.keySet()) {
       long secs = (System.currentTimeMillis() - createdTime)/1000;
       int min = minReplace.get(smin);
       min -= secs/60;
@@ -90,13 +95,12 @@ public class MetroDeparture extends Departure {
 
       String rmin = min+" min";
 
-
       line =  line.replaceAll(smin, rmin);
     }
 
     if( small ) {
       line = line.replaceAll("\\smin", "m");
-      line = line.replaceAll("\\d+\\s", "");
+      line = line.replaceAll("[^\\s]\\d+\\s", "");
     }
 
     return line;
@@ -104,17 +108,17 @@ public class MetroDeparture extends Departure {
 
   public String getTTS(String lang, String min){
     try {
-    int i = this.DisplayRow1.indexOf(" ");
-    int s = this.DisplayRow1.lastIndexOf(" ");
-    String line = this.DisplayRow1.substring(0,i);
-    String dest = this.DisplayRow1.substring(i+1,s-1);
-
-    if( lang.equals("sv"))
-      return this.getSweTTS(line,dest,min);
-    else if( lang.equals("en"))
-      return this.getEngTTS(line,dest,min);
-    else
-      return this.getEngTTS(line,dest,min);
+      int i = this.DisplayRow1.indexOf(" ");
+      int s = this.DisplayRow1.lastIndexOf(" ");
+      String line = this.DisplayRow1.substring(0,i);
+      String dest = this.DisplayRow1.substring(i+1,s-1);
+  
+      if( lang.equals("sv"))
+        return this.getSweTTS(line,dest,min);
+      else if( lang.equals("en"))
+        return this.getEngTTS(line,dest,min);
+      else
+        return this.getEngTTS(line,dest,min);
 
     } catch(Exception e) {
       return null;
@@ -130,10 +134,10 @@ public class MetroDeparture extends Departure {
       else
         min = min.replace("min", "minutes").replace("Nu","now");
 
-      if( min.equals("now"))
-            return "line "+line+" departs "+min;
-          else
-            return "line "+line+" departs in "+min;
+      if (min.equals("now"))
+        return "line "+line+" departs "+min;
+      else
+        return "line "+line+" departs in "+min;
     }
   }
 
@@ -156,30 +160,34 @@ public class MetroDeparture extends Departure {
   @Override
   public void putLine1(HashMap<String, Object> map, long createTime,
       long currentTime, boolean small, int minsec, String tts) {
-    map.put("min",this.getMinutes(createTime, small));
-    map.put("line1", DisplayRow1.replaceAll("\\d+ min", ""));
+    map.put("min", this.getMinutes(createTime, small));
+    map.put("line1", line1);
   }
 
   public void toJSON(long createdTime, boolean small,
                      HashMap<String, Object> map) {
     map.put("min", getMinutes(createdTime, small));
-    map.put("line1", DisplayRow1.replaceAll("\\d+ min", ""));
+    if (small) {
+      map.put("line1", line1.replaceAll("^\\d+\\s*", ""));
+    } else {
+      map.put("line1", line1);
+    }
     map.put("line2", replaceLineMinutes(DisplayRow2, createdTime, small));
     map.put("dataAge", "0");
   }
 
   private void feedMatch(String data, boolean set) {
-
     Matcher m = MINMATCH.matcher(data);
-    while( m.find()) {
-      String s = data.substring( m.start()+1, m.end());
+    while (m.find()) {
+      String s = data.substring(m.start() + 1, m.end());
       String[] ss = s.split(" ");
 
       int min = Integer.parseInt(ss[0]);
       minReplace.put(s, min);
-      if( min < minutes && set) {
+      if (min < minutes && set) {
         minutes = min;
         expectedTime = System.currentTimeMillis() + (minutes*60*1000);
+        realTime = !s.endsWith(".");
       }
     }
   }

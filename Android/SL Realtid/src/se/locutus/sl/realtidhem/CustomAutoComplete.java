@@ -114,7 +114,7 @@ public class CustomAutoComplete extends AutoCompleteTextView {
     fetchThread = new Thread() {
       public void run() {
         try {
-          ContentLoader c = new ContentLoader(false);
+          ContentLoader c = ContentLoader.newContentLoader();
           String url = CustomAutoComplete.this.url +
                        android.net.Uri.encode(text.toString());
 

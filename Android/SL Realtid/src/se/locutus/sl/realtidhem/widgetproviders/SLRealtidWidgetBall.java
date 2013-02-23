@@ -3,7 +3,6 @@ package se.locutus.sl.realtidhem.widgetproviders;
 import se.locutus.sl.realtidhem.R;
 import se.locutus.sl.realtidhem.config.WidgetConfiguration;
 import se.locutus.sl.realtidhem.service.UpdateService;
-import se.locutus.sl.realtidhem.service.UpdateServiceBroadcastReceiver;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.content.Context;
@@ -30,8 +29,7 @@ public class SLRealtidWidgetBall extends RealtimeWidgetGenericProvider {
 
       // Always set the pending intent.
       PendingIntent actionPendingIntent = 
-          createPendingIntentAction(context, 
-              UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH, widgetId);
+          createPendingIntentAction(context, ACTION_WIDGET_TOUCH, widgetId);
       views.setOnClickPendingIntent(R.id.widgetmain, actionPendingIntent);
 
       appWidgetManager.updateAppWidget(widgetId, views);

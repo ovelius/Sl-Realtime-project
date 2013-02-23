@@ -1,82 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
-            <PreferenceCategory
-                android:title="@string/deviations" >
-                 	<ListPreference 
-                 	    android:title="@string/showdeviations"
-                        android:summary="@string/showdeviationsdesc"
-                        android:key="devaction"
-                        android:defaultValue="0"
-                        android:entries="@array/devaction"
-                        android:entryValues="@array/devactionIndex" />
-                </PreferenceCategory>   
-                
-        <PreferenceCategory
-                android:title="Allmänt" >                
-		<ListPreference android:title="@string/informationLoad"
-                        android:summary="@string/updateMethod"
-                        android:key="updateMethod"
-                        android:defaultValue="1"
-                        android:entries="@array/updateMethodList"
-                        android:entryValues="@array/updateMethodIndex" />
-                        
-			<ListPreference android:title="@string/scrollSpeed"
-                        android:summary="@string/scrollSum"
-                        android:key="scrollSpeed"
-                        android:defaultValue="100"
-                        android:entries="@array/scrollSpeed"
-                        android:entryValues="@array/scrollSpeedIndex" />
-                        
-                        
-			<EditTextPreference
-			  			android:title="@string/minDistance"
-  						android:summary="@string/minDistanceHelper"
-  						android:defaultValue="5"
-  						android:maxLength="2"
-						android:numeric="integer"
-  						android:key="minDistance" 
-  						/>
-			
-                                                            
-		</PreferenceCategory>
-		        <PreferenceCategory android:title="@string/viewing" >
-		        		<ListPreference android:title="@string/language"
-                        android:key="locale"
-                        android:defaultValue="sv"
-                        android:entries="@array/languageList"
-                        android:entryValues="@array/languageKeys" />
-		        
-		        
-                		<CheckBoxPreference
-                        android:title="@string/showDistance"
-                        android:defaultValue="true"
-                        android:summary="@string/showDistanceHelp"
-                        android:key="showDistance" />
-                        
-                        <CheckBoxPreference
-                        android:title="@string/shortNames"
-                        android:defaultValue="true"
-                        android:summary="@string/shortNamesHelper"
-                        android:key="shortNames" />
-                </PreferenceCategory>
-                
-        
-        <PreferenceCategory
-                android:title="Widgetbollar" >                        
-			<CheckBoxPreference
-                        android:title="@string/clockScaleAuto"
-                        android:defaultValue="false"
-                        android:summary="@string/clockScaleAutoHelper"
-                        android:key="ballAutoScale" />                        
-                        
-			<EditTextPreference
-			  			android:title="@string/clockScale"
-  						android:summary="@string/clockScaleHelper"
-  						android:defaultValue="60"
-  						android:maxLength="2"
-						android:numeric="integer"
-  						android:key="ballScale" 
-  						/>                        
-         </PreferenceCategory>
-         
+  <PreferenceCategory android:title="@string/commonsettings" >
+    <ListPreference android:title="@string/informationLoad"
+                    android:summary="@string/updateMethod"
+                    android:key="updateMethod"
+                    android:defaultValue="1"
+                    android:entries="@array/updateMethodList"
+                    android:entryValues="@array/updateMethodIndex" />
+    <EditTextPreference android:title="@string/minDistance"
+                        android:summary="@string/minDistanceHelper"
+                        android:defaultValue="5"
+                        android:maxLength="2"
+                        android:numeric="integer"
+                        android:key="minDistance" />
+  </PreferenceCategory>
+    <PreferenceCategory android:title="@string/deviations" >
+      <ListPreference android:title="@string/showdeviations"
+                      android:summary="@string/showdeviationsdesc"
+                      android:key="devaction"
+                      android:defaultValue="0"
+                      android:entries="@array/devaction"
+                      android:entryValues="@array/devactionIndex" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/viewing" >
+      <ListPreference android:title="@string/language"
+                      android:key="locale"
+                      android:defaultValue="sv"
+                      android:entries="@array/languageList"
+                     android:entryValues="@array/languageKeys" />
+      <ListPreference android:title="@string/scrollSpeed"
+                android:summary="@string/scrollSum"
+                android:key="scrollSpeed"
+                android:defaultValue="100"
+                android:entries="@array/scrollSpeed"
+                android:entryValues="@array/scrollSpeedIndex" />
+      <CheckBoxPreference android:title="@string/showDistance"
+                          android:defaultValue="true"
+                          android:summary="@string/showDistanceHelp"
+                          android:key="showDistance" />
+      <CheckBoxPreference android:title="@string/shortNames"
+                          android:defaultValue="true"
+                          android:summary="@string/shortNamesHelper"
+                          android:key="shortNames" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="Widgetbollar" >
+      <CheckBoxPreference android:title="@string/clockScaleAuto"
+                          android:defaultValue="false"
+                          android:summary="@string/clockScaleAutoHelper"
+                          android:key="ballAutoScale" />
+      <EditTextPreference android:title="@string/clockScale"
+                          android:summary="@string/clockScaleHelper"
+                          android:defaultValue="60"
+                          android:maxLength="2"
+                          android:numeric="integer"
+                          android:key="ballScale" />
+    </PreferenceCategory>
 </PreferenceScreen>

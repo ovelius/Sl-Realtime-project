@@ -51,7 +51,7 @@ public class WidgetConfiguration implements RPCLocal{
   private int bestLocationIndex;
   protected int widgetSize;
   
-  protected int locationDistance;
+  protected int locationDistance = 0;
   
   protected long lastLocationUpdate;
   protected long lastUpdate;
@@ -466,6 +466,8 @@ public class WidgetConfiguration implements RPCLocal{
   
   public void updated(){
     lastUpdate = System.currentTimeMillis();
+    errorMessageSet = false;
+    staleMessageSet = false;
   }
   
   public boolean useSeconds() {

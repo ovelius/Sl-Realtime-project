@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	
-	<string name="versionText">Komplett omskriving av widgeterna, inga fler låsningar. Några mindre nya funktion baserat på inskickade förslag.
+	<string name="versionText">Tack Thomas! Komplett omskriving av widgeterna, inga fler låsningar. Några mindre nya funktion baserat på inskickade förslag.
 	    Hör av er till ovelius@kth.se med feedback.</string>	
 	
 	<string name="community">Till community sidan!</string>
@@ -78,7 +78,7 @@
 
   <string name="moveup">Flytta upp</string>
   <string name="movedown">Flytta ned</string>
-  <string name="movetoanother">Flytta hållplats till annan widget...</string>
+  <string name="movetoanother">Flytta till...</string>
 
 	<string name="configError">Konfigurationen är inte färdig!</string>
 	<string name="lockTrip">Följ resan som avgår ifrån</string>
@@ -117,7 +117,7 @@
 	
 	
 	<string name="donotshow">Visa inte det här meddelandet igen</string>
-	<string name="informationLoad">Ladda information</string>
+	<string name="informationLoad">Uppdatering av widgetar</string>
 	<string name="scrollSpeed">Scrollhastighet</string>
 	  <string name="scrollSum">Hur fort ska texten scrolla?</string>
  <string name="language">Språk</string>
@@ -298,11 +298,9 @@
     <string name="errorStart">Ingen aktivitet</string>
     <string name="errorStartHelper">Du använder det här programmet som en widget från din hemmaskärm. 
     Gå tillbaka till din hemmaskärm för att lägga till widgets. Tryck tre gångar snabbt på en widget för att ändra inställningar</string>
-    
-    
-    
-    <string name="updateMethod">Hur vill du att informationen uppdateras?</string>
-    
+
+    <string name="updateMethod">Hur vill du att informationen uppdateras? Automatisk uppdatering drar mer batteri.</string>
+
     <string-array name="updateMethodList">
         <item>Automatiskt</item>
         <item>Manuellt</item>

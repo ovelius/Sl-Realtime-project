@@ -461,7 +461,7 @@ public class StopConfiguration extends Activity  {
          else
           nurl = UpdateService.URL+"F?sid="+sid+"&names=on&t="+trafficTypeIndex+"&a="+UpdateService.getAPIVersion();
          
-       ContentLoader c = new ContentLoader(false);
+       ContentLoader c = ContentLoader.newContentLoader();
        final String data = c.loadUrl(nurl);
       if( cDialog != null ) {
         cDialog.dismiss();

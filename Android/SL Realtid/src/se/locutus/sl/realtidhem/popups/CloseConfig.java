@@ -6,9 +6,9 @@ import se.locutus.sl.realtidhem.CustomAutoComplete;
 import se.locutus.sl.realtidhem.R;
 import se.locutus.sl.realtidhem.StopAdapter;
 import se.locutus.sl.realtidhem.service.UpdateService;
-import se.locutus.sl.realtidhem.service.UpdateServiceBroadcastReceiver;
 import se.locutus.sl.realtidhem.util.ContentExtractors;
 import se.locutus.sl.realtidhem.util.ContentLoader;
+import se.locutus.sl.realtidhem.widgetproviders.RealtimeWidgetGenericProvider;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -98,7 +98,7 @@ public class CloseConfig extends Activity implements OnItemClickListener{
 
     new Thread() {
       public void run() {
-        ContentLoader loader = new ContentLoader(false);
+        ContentLoader loader = ContentLoader.newContentLoader();
         String data = loader.loadUrl(url);
 
         final String[] names  = ContentExtractors.getArrayFromJSON(data, "names");
@@ -180,7 +180,7 @@ public class CloseConfig extends Activity implements OnItemClickListener{
       result.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetid);
       if (sendServiceIntent) {
         result.setClass(this, UpdateService.class);
-        result.setAction(UpdateServiceBroadcastReceiver.ACTION_UPDATE_WIDGET);
+        result.setAction(RealtimeWidgetGenericProvider.ACTION_UPDATE_WIDGET);
         startService(result);
       }
       setResult(RESULT_OK, result);
@@ -198,7 +198,7 @@ public class CloseConfig extends Activity implements OnItemClickListener{
 
       Thread loadAndDisplayData = new Thread() { public void run() {
 
-        ContentLoader loader = new ContentLoader();
+        ContentLoader loader = ContentLoader.newContentLoader();
         if (loadMetro) {
           String result = loader.loadUrl(metroUrl);
           subNames = ContentExtractors.getArrayFromJSON(result, "subwayNames");

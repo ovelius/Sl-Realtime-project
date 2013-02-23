@@ -101,8 +101,8 @@ public class ServiceThreads {
         }
       }
       if (running && counter > 0) {
-        config.setDataAge(UpdateService.STALE_TIMEOUT);
-        service.runUpdate();
+        config.setDataAge(UpdateService.STALE_TIMEOUT + 1);
+        service.runManualUpdate();
       } else if(counter == 0) {
         v.setTextViewText(R.id.widgetmin, "Nu");
         manager.updateAppWidget(id, v);
@@ -123,7 +123,9 @@ public class ServiceThreads {
 
     public void run() {
       long start = config.runUpdate;
-      service.performJSONUpdate(new ContentLoader(), config,manager, false, start);
+      if (service.performUpdate(ContentLoader.newContentLoader(), config,start)) {
+        manager.updateAppWidget(config.getID(), config.getRemoteViews());
+      }
       if (start >= config.runUpdate)
         config.runUpdate = 0;
     }

@@ -79,7 +79,7 @@ public class ListStops extends ListActivity {
 
     Intent intent = getIntent();
     mAppWidgetId = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,
-        AppWidgetManager.INVALID_APPWIDGET_ID);
+                                      AppWidgetManager.INVALID_APPWIDGET_ID);
     type = intent.getIntExtra("type",-1);
     widgetSize = intent.getIntExtra("widgetSize", WidgetConfiguration.WIDGET_SIZE_NORMAL);
 
@@ -93,7 +93,7 @@ public class ListStops extends ListActivity {
   protected void onResume() {
     super.onResume();
     refreshList();
-    SharedPreferences settings =PreferenceManager.getDefaultSharedPreferences(getBaseContext());
+    SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getBaseContext());
     WidgetConfiguration config = TabSettingsHost.getConfig();
 
     if (config == null) {
@@ -126,10 +126,15 @@ public class ListStops extends ListActivity {
     index = -1;
   }
 
-  private void reloadConfigureList(SharedPreferences settings) {
+  private void setConfigurationOK() {
+    SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getBaseContext());
     SharedPreferences.Editor edit = settings.edit();
     edit.putBoolean("configurationOK"+mAppWidgetId , true);
     edit.commit();
+  }
+
+  private void reloadConfigureList() {
+    SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getBaseContext());
     WidgetConfiguration config = new WidgetConfiguration(settings, mAppWidgetId, ListStops.this);
 
     TabSettingsHost.setConfig(config);
@@ -154,7 +159,7 @@ public class ListStops extends ListActivity {
       SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getBaseContext());
       WidgetConfiguration config = TabSettingsHost.getConfig();
       config.reconfigure(settings);
-      runOnUiThread(  new Runnable() { public void run(){ refreshList(); }});
+      runOnUiThread(new Runnable() { public void run(){ refreshList(); }});
     }}.start();
   }
 
@@ -164,16 +169,14 @@ public class ListStops extends ListActivity {
 
     if (resultCode == RESULT_OK) {
       if( mAppWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
-        SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getBaseContext());
-        reloadConfigureList(settings);
+        reloadConfigureList();
       } else {
         Toast.makeText(this, R.string.reload, Toast.LENGTH_SHORT).show();
         reconfigureAndRefreshList();
       }
     } else {
-      SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getBaseContext());
       if(TabSettingsHost.hasConfig()) {
-        reloadConfigureList(settings);
+        reloadConfigureList();
       }
     }
   }
@@ -530,6 +533,7 @@ public class ListStops extends ListActivity {
           items.add(new StopAdapter.StopInfo( config.getLocationName(i), "", 0));
       }
       setListAdapter(new StopAdapter(this, R.layout.liststop,items));
+      setConfigurationOK();
     }
   }
 

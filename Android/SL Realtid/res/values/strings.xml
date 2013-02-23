@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	
-	<string name="versionText">Complete rewrite of the widget framework, no more lockups :) Some minor new features added.
+	<string name="versionText">Thank you Thomas! Complete rewrite of the widget framework, no more lockups :) Some minor new features added.
 	    Please send feedback to ovelius@kth.se. </string>	
 	
 	<string name="community">To the community!</string>
@@ -50,7 +50,7 @@
 
   <string name="moveup">Move up in list</string>
   <string name="movedown">Move down in list</string>
-  <string name="movetoanother">Transfer stop to another widget...</string>
+  <string name="movetoanother">Move to...</string>
 
 	<string name="minlength">Remove linenumber and shorten \'min\' to \'m\'</string>    
 	    
@@ -259,7 +259,7 @@
     <string name="errorStartHelper">To use this app, go back to your homescreen and add a SLRealtidsinfo widgets</string>
     
     
-    <string name="informationLoad">Fetch information</string>
+    <string name="informationLoad">Updatering widgets</string>
     <string name="scrollSpeed">Scroll speed</string>
     <string name="scrollSum">How fast should the text scroll?</string>
     
@@ -301,9 +301,8 @@
     <string name="poscheck">Automatically show nearest station</string>
     <string name="ttscheck">Use TTS to announce departures</string>
     
-    
-    
-    <string name="updateMethod">How do you want information to be updated?</string>
+
+    <string name="updateMethod">How do you want information to be updated? Automatic method uses slightly more battery.</string>
     
     <string-array name="updateMethodList">
         <item>Automatic</item>

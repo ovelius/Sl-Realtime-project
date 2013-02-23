@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Departure xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www1.sl.se/realtidws/">
+  <LatestUpdate>2011-12-11T02:52:43.883006+01:00</LatestUpdate>
+  <ExecutionTime>00:00:00</ExecutionTime>
+  <Buses />
+  <Metros>
+    <Metro>
+      <SiteId>9192</SiteId>
+      <TransportMode>METRO</TransportMode>
+      <StationName>Slussen</StationName>
+      <GroupOfLine>Tunnelbanans gröna linje</GroupOfLine>
+      <DisplayRow1>18 Kungsträdg.  05:00</DisplayRow1>
+      <DisplayRow2>19 Hagsätra  05:30,    18 Farsta strand  05:45</DisplayRow2>
+    </Metro>
+    <Metro>
+      <SiteId>9192</SiteId>
+      <TransportMode>METRO</TransportMode>
+      <StationName>Slussen</StationName>
+      <GroupOfLine>Tunnelbanans gröna linje</GroupOfLine>
+      <DisplayRow1>19 Alvik  00:00</DisplayRow1>
+      <DisplayRow2>18 Hässelby str.  00:30,    19 Alvik  2 min</DisplayRow2>
+    </Metro>
+  </Metros>
+  <Trains />
+  <Trams />
+  <TrainError>
+    <HasError>true</HasError>
+    <FaultCode>Server</FaultCode>
+    <ErrorLevel>Info</ErrorLevel>
+    <ErrorCode>1003</ErrorCode>
+    <ErrorSource>/realtidws/RealTimeService.asmx/GetDepartures</ErrorSource>
+    <ErrorMessage>Site not found</ErrorMessage>
+  </TrainError>
+  <TramError>
+    <HasError>true</HasError>
+    <FaultCode>Server</FaultCode>
+    <ErrorLevel>Info</ErrorLevel>
+    <ErrorCode>1003</ErrorCode>
+    <ErrorSource>/realtidws/RealTimeService.asmx/GetDepartures</ErrorSource>
+    <ErrorMessage>Site not found</ErrorMessage>
+  </TramError>
+</Departure>

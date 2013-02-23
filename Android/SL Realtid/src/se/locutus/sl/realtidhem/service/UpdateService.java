@@ -19,7 +19,7 @@ import se.locutus.sl.realtidhem.config.ConfigurationManager;
 import se.locutus.sl.realtidhem.config.HomeWidgetConfiguration;
 import se.locutus.sl.realtidhem.config.WidgetConfiguration;
 import se.locutus.sl.realtidhem.util.BallGraphics;
-import se.locutus.sl.realtidhem.util.ConnectionPolicy;
+import se.locutus.sl.realtidhem.util.UpdatePolicy;
 import se.locutus.sl.realtidhem.util.ContentExtractors;
 import se.locutus.sl.realtidhem.util.ContentLoader;
 import se.locutus.sl.realtidhem.widgetproviders.RealtimeWidgetGenericProvider;
@@ -39,7 +39,6 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.PackageManager.NameNotFoundException;
-import android.net.Uri;
 import android.os.IBinder;
 import android.preference.PreferenceManager;
 import android.speech.tts.TextToSpeech;
@@ -47,6 +46,7 @@ import android.util.Log;
 import android.widget.RemoteViews;
 
 public class UpdateService extends Service {
+  public static final boolean ENABLE_LOG = true;
   public static final String URL = "http://anka.locutus.se/";
   private static final String LOGTAG = UpdateService.class.getSimpleName();
   public static final int STALE_TIMEOUT = 51000;
@@ -78,59 +78,52 @@ public class UpdateService extends Service {
 
   private Timer updateTimer;
   private MyTask updateTask; 
-  private String launcher;
 
   private String locale;
   private String openURL;
 
-  private UpdateServiceBroadcastReceiver receiver;
-  private boolean screenOn = true;
-
-  private int scrollSpeed = 100;
-
-  private boolean batteryOK = true;
   private boolean automaticUpdate = false;
   private boolean needsLocation = false;
+  private boolean ballAutoScale = true;
+  private boolean isInBackgroundMode = false;
 
+  private int scrollSpeed = 100;
   private int ballScale = 60;
   private int minDistance = 5000;
   private int lastOKScale = ballScale;
+
   private TextToSpeech ttsengine = null;
-  private boolean ballAutoScale = true;
 
   private String idleTextMessage = null;
-  private String usedURL;
+  private String usedURL = null;
   private boolean messageFromConfig = true;
 
-  private boolean isInBackgroundMode = false;
   private long lastTouched;
 
   private static UpdateService mInstance;
   private DeviationMessageFilter deviations;
-  @SuppressLint("UseSparseArrays")
-  private HashMap<Integer, WidgetConfiguration> widgetConfigurations = 
-      new HashMap<Integer, WidgetConfiguration>();
   private AppWidgetManager appWidgetManager;
   private Thread autoUpdateThread;
   private ServiceThreads.ScrollThread scrollThread;
+  private UpdatePolicy updatePolicy;
+
+  @SuppressLint("UseSparseArrays")
+  protected HashMap<Integer, WidgetConfiguration> widgetConfigurations = 
+      new HashMap<Integer, WidgetConfiguration>();
 
   @Override
   public void onCreate() {
     super.onCreate();
 
     BallGraphics.init();
-    ConnectionPolicy.init(this);
+
     if (mInstance != null)
-      Log.e(LOGTAG, "Service instance replaced!");
+      Log("Service instance replaced!");
 
     mInstance = this;
     touchMsg = this.getResources().getStringArray(R.array.updateTryManual);
     usedURL = URL+"F?sid=";
     appWidgetManager =  AppWidgetManager.getInstance(this);
-
-    Context context = this.getApplicationContext();
-    unregisterReceiver(context);
-    receiver = new UpdateServiceBroadcastReceiver(this);
 
     SharedPreferences settings = 
         PreferenceManager.getDefaultSharedPreferences(getBaseContext());
@@ -153,10 +146,6 @@ public class UpdateService extends Service {
       locale = new Locale(this.locale);
     }
 
-    if (!settings.contains("launcher")) {
-      Log.w(LOGTAG, "Settings does not contain launcher package, using default");
-    }
-    this.launcher = settings.getString("launcher", "com.android.launcher");
     try {
       this.ballScale = Integer.parseInt(settings.getString("ballScale", "60"));
     } catch (Exception e) {
@@ -189,7 +178,7 @@ public class UpdateService extends Service {
     try {
       scrollSpeed = Integer.parseInt(settings.getString("scrollSpeed","100"));
     } catch (Exception e) {
-      Log.w(LOGTAG, "Unable to parse property 'scrollSpeed' from settings");
+      Log("Unable to parse property 'scrollSpeed' from settings");
     }
 
     automaticUpdate = (method == UPDATE_METHOD_AUTOMATIC);
@@ -198,15 +187,14 @@ public class UpdateService extends Service {
 
     if (widgetConfigurations.size() == 0) {
       Log.w(LOGTAG, "No confirmed ids, shutting down service");
-      UpdateService.this.disableTimer();
+      UpdateService.this.disableTimer("No widgets");
       stopSelf();
       return;
     }
 
     PackageInfo pInfo = null;
     try {
-      pInfo = getPackageManager().getPackageInfo(this.getPackageName(), 
-                                                 PackageManager.GET_META_DATA);
+      pInfo = getPackageManager().getPackageInfo(getPackageName(), PackageManager.GET_META_DATA);
     } catch (NameNotFoundException e) {
       e.printStackTrace();
     }
@@ -220,23 +208,37 @@ public class UpdateService extends Service {
         this.ttsengine.setLanguage(locale);
       }
     }
-    if (this.automaticUpdate) {
-      context.registerReceiver(receiver,
-          new IntentFilter(Intent.ACTION_BATTERY_LOW));
-      context.registerReceiver(receiver,
-          new IntentFilter(Intent.ACTION_BATTERY_OKAY));
-      context.registerReceiver(receiver,
-          new IntentFilter(Intent.ACTION_SCREEN_ON));
-      context.registerReceiver(receiver,
-          new IntentFilter(Intent.ACTION_SCREEN_OFF));
+
+    unregisterReceiver();
+    String launcher = settings.getString("launcher", null);
+    updatePolicy = new UpdatePolicy(this, launcher);
+    if (automaticUpdate) {
+      registerReceiver(updatePolicy, new IntentFilter(Intent.ACTION_BATTERY_LOW));
+      registerReceiver(updatePolicy, new IntentFilter(Intent.ACTION_BATTERY_OKAY));
     }
-    initTimer(context);
+    registerReceiver(updatePolicy, new IntentFilter(Intent.ACTION_SCREEN_ON));
+    registerReceiver(updatePolicy, new IntentFilter(Intent.ACTION_SCREEN_OFF));
+    initTimer();
 
     locationListener = new SLLocationListener();
     if (needsLocation)
        locationListener.start(this);
   }
 
+  private class MyTask extends TimerTask {
+    @Override
+    public void run() {
+      try {
+        if (automaticUpdate)
+          runAutomaticUpdate();
+        else 
+          runManualUpdate();
+      } catch (Exception e) {
+        sendDebugTrace(e.getStackTrace(),"Timer:"+e.toString()+e.getMessage()+" version:"+API_VERSION);
+        e.printStackTrace();
+      }
+    }
+  }
  /* public void linkTouch(int widgetId) {
     WidgetConfiguration config = widgetConfigurations.get(widgetId);
     if (config.isStale(System.currentTimeMillis()) && idleTextMessage != null &&
@@ -250,13 +252,13 @@ public class UpdateService extends Service {
     }
   }*/
 
-  public void initTimer(Context context) {
-    initTimer(context,  STANDARD_START_DELAY, STANDARD_REFRESH_DELAY);
+  public void initTimer() {
+    initTimer(STANDARD_START_DELAY, STANDARD_REFRESH_DELAY);
   }
 
-  public void initTimer(Context context, int startDelay, int triggerDelay) {
+  public void initTimer(int startDelay, int triggerDelay) {
     if (updateTimer != null) {
-      disableTimer();
+      disableTimer("Reinit");
     }
     updateTimer = new Timer();
     updateTask = new MyTask();
@@ -266,14 +268,14 @@ public class UpdateService extends Service {
     Log("Timer started");
   }
 
-  public void disableTimer() {
+  public void disableTimer(String reason) {
     if (updateTimer != null) {
       updateTimer.cancel();
       updateTimer.purge();
       updateTimer = null;
     }
     stopAllThreads();
-    Log("Timer disabled");
+    Log("Timer disabled: " + reason);
   }
 
   public static int activeWidgets() {
@@ -360,34 +362,33 @@ public class UpdateService extends Service {
     }
     if (intent.getBooleanExtra("updateLauncher", false)) {
       SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getBaseContext());
-      String launcher = 
-          ConnectionPolicy.findLauncher(this, this.getClass().getPackage().getName());
+      String launcher = updatePolicy.getLauncherPkg();
       SharedPreferences.Editor edit = settings.edit();
       edit.putString("launcher", launcher);
       edit.commit();
-      this.launcher = launcher;
       Log("Launcher set to"+launcher);
     }
     if (intent.hasExtra(AppWidgetManager.EXTRA_APPWIDGET_ID)) {
       widgetProviderOnReceive(this, intent);
     }
   }
+
   private void widgetProviderOnReceive(Context context, Intent intent) {
     String action = intent.getAction();
     Log("Receive intent: " + action);
     int widgetId = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 
                                       AppWidgetManager.INVALID_APPWIDGET_ID);
     if (widgetId !=  AppWidgetManager.INVALID_APPWIDGET_ID) {
-      if (action.equals(UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH)) { 
+      if (action.equals(RealtimeWidgetGenericProvider.ACTION_WIDGET_TOUCH)) { 
         touchWidget(widgetId);
-      } else if (action.equals(UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH_LEFT)) {
+      } else if (action.equals(RealtimeWidgetGenericProvider.ACTION_WIDGET_TOUCH_LEFT)) {
         changeStopIndex(widgetId, -1);
-      } else if (action.equals(UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH_RIGHT)) {
+      } else if (action.equals(RealtimeWidgetGenericProvider.ACTION_WIDGET_TOUCH_RIGHT)) {
        changeStopIndex(widgetId, 1);
-      } else if (action.equals(UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH_MIDDLE)) {
+      } else if (action.equals(RealtimeWidgetGenericProvider.ACTION_WIDGET_TOUCH_MIDDLE)) {
         // linkTouch(widgetId); Disable this for now. 
         touchWidget(widgetId);
-      } else if (action.equals(UpdateServiceBroadcastReceiver.ACTION_UPDATE_WIDGET)) {
+      } else if (action.equals(RealtimeWidgetGenericProvider.ACTION_UPDATE_WIDGET)) {
         WidgetConfiguration config = getWidgetConfiguration(widgetId);
         if (config instanceof HomeWidgetConfiguration) {
           HomeWidgetConfiguration homeConfig = (HomeWidgetConfiguration)config;
@@ -402,14 +403,14 @@ public class UpdateService extends Service {
     return Service.START_STICKY;
   }
 
-  public void unregisterReceiver(Context context) {
-     if(receiver != null) {
+  public void unregisterReceiver() {
+     if(updatePolicy != null) {
        try{
-         context.unregisterReceiver( receiver);
+         unregisterReceiver(updatePolicy);
        } catch (Exception e) {
          Log.w(LOGTAG,"receiver not registered exception");
        }
-       receiver = null;
+       updatePolicy = null;
      }
      if(UpdateService.locationListener != null) {
        try{
@@ -423,9 +424,8 @@ public class UpdateService extends Service {
 
    @Override
   public void onDestroy() {
-    Context context = this.getApplicationContext();
-    unregisterReceiver(context);
-    disableTimer();
+    unregisterReceiver();
+    disableTimer("Service destroyed");
     if (ttsengine != null) {
       ttsengine.stop();
       ttsengine.shutdown();
@@ -434,7 +434,7 @@ public class UpdateService extends Service {
     mInstance = null;
   }
 
-  public boolean isStale() {
+  public boolean allWidgetsAreStale() {
     long time = System.currentTimeMillis();
     for (WidgetConfiguration c : widgetConfigurations.values()) {
       if (!c.isStale(time))
@@ -443,19 +443,21 @@ public class UpdateService extends Service {
     return true;
   }
 
-  public void setStaleMessages(String line1, String text, boolean isFinal) {
-    for (WidgetConfiguration config : widgetConfigurations.values())
+  public void setStaleMessages(CharSequence line1, CharSequence text, boolean isFinal) {
+    for (WidgetConfiguration config : widgetConfigurations.values()) {
       setStaleMessages(config, line1, text, isFinal);
+    }
   }
 
-  public void setStaleMessages(WidgetConfiguration config,String line1, String text, boolean isFinal) {
+  public void setStaleMessages(WidgetConfiguration config, CharSequence line1, CharSequence text,
+      boolean isFinal) {
     if (config.errorMessageSet) return;
     if (idleTextMessage != null) {
       text = idleTextMessage;
     }
 
-    config.line1 = line1;
-    config.line2 = text;
+    config.line1 = (String)line1;
+    config.line2 = (String)text;
     config.minLine = "";
 
     AppWidgetManager manager = AppWidgetManager.getInstance(this);
@@ -496,21 +498,18 @@ public class UpdateService extends Service {
     }
   }
 
-  public void setErrorMessages( WidgetConfiguration config,String line1, String text) {
-    RemoteViews remoteViews = config.getRemoteViews();
+  public void setErrorMessages(WidgetConfiguration config, CharSequence line1, CharSequence text) {
     AppWidgetManager manager = AppWidgetManager.getInstance(this);
-    if (config.getWidgetSize() != WidgetConfiguration.WIDGET_SIZE_BALL) {
-      config.views.setTextViewText(R.id.widgetline1, line1);
-      config.views.setTextViewText(R.id.widgettext, text);
-      config.views.setTextViewText(R.id.widgetmin, "");
-    } else {
-      remoteViews.setImageViewBitmap(R.id.widgetmain, BallGraphics.getErrorGraphics(line1));
-    }
-    manager.updateAppWidget(config.getID(), remoteViews);
+    config.line1 = (String)line1;
+    config.line2 = (String)text;
+    config.minLine = "";
+    config.errorMessageSet = true;
+    RealtimeWidgetGenericProvider.setAllWidgetViews(this, config.getRemoteViews(), config, null);
+    manager.updateAppWidget(config.getID(), config.getRemoteViews());
   }
 
-  private static void sendDebugTrace(StackTraceElement[] e,String additional) {
-    ContentLoader c = new ContentLoader(false);
+  private void sendDebugTrace(StackTraceElement[] e,String additional) {
+    ContentLoader c = getNewContentLoader();
     StringBuilder s = new StringBuilder(additional);
     s.append("\n\n");
     for( StackTraceElement g : e) {
@@ -526,123 +525,92 @@ public class UpdateService extends Service {
     c.shutdown();
   }
 
-  private class MyTask extends TimerTask {
-    @Override
-    public void run() {
-      try {
-        UpdateService.this.runUpdate();
-      } catch (Exception e) {
-        sendDebugTrace(e.getStackTrace(),"Timer:"+e.toString()+e.getMessage()+" version:"+API_VERSION);
-        e.printStackTrace();
-      }
-    }
-  }
-
-  private boolean continueWithAutomaticUpdate(WidgetConfiguration config, long time,
-      boolean isStale) {
-    int testResult = ConnectionPolicy.shouldConnectNow(getApplicationContext(), launcher);
-    boolean noNetwork = testResult == ConnectionPolicy.NO_NETWORK_INFO;
-    boolean wrongActivity = testResult == ConnectionPolicy.ACTIVIY_ERROR;
-
+  protected boolean continueWithAutomaticUpdate(WidgetConfiguration config, long time,
+      boolean isStale, UpdatePolicy.UpdatePolicyResults policyCheck) {
     if(!config.needUpdate(time)) {
       return false;
     }
 
-    if (!config.staleMessageSet && !config.errorMessageSet && isStale) {
-      if (!batteryOK) {
-        setStaleMessages(config, (String)getResources().getText(R.string.batteryLow),
-            (String)getResources().getText(R.string.clickToUpdate), true);
-      } else if(noNetwork) {
-        setErrorMessages(config, (String)getResources().getText(R.string.netError),
-            (String)getResources().getText(R.string.netErrorHelper));
+    if (policyCheck != UpdatePolicy.UpdatePolicyResults.GO_AHEAD) {
+      CharSequence[] message = updatePolicy.getMessagesForResult(policyCheck);
+      if (policyCheck.error) {
+        this.setErrorMessages(config, message[0], message[1]);
+      } else if (isStale && !config.staleMessageSet) {
+        this.setStaleMessages(config, message[0], message[1], true);
       }
+      Log("Not running automatic update because: " + policyCheck);
+      return false;
     }
-    // Log(String.format("%s %s %s %s", wrongActivity, batteryOK, noNetwork, screenOn));
-    return !wrongActivity && batteryOK && !noNetwork && screenOn;
+    return true;
   }
 
-  public void runUpdate() {
+  protected void runManualUpdate() {
     final long time = System.currentTimeMillis();
+    int staleWidgets = 0;
 
-    if (automaticUpdate) {
-      if (UpdateService.this.isInBackgroundMode  && 
-          !ConnectionPolicy.isActive(UpdateService.this, launcher)) {
+    for (Integer id : widgetConfigurations.keySet()) {
+      WidgetConfiguration config = widgetConfigurations.get(id);
+      if (config.isStale(time)) {
+        staleWidgets++;
+        setStaleMessages(config, getBaseContext().getResources().getText(R.string.manually),
+            getBaseContext().getResources().getText(R.string.clickToUpdate), true);
+      }
+    }
+    if (staleWidgets == widgetConfigurations.size()) {
+      // Every widget is stale in manual mode, disable timer and go to sleep.
+      disableTimer("Manual: Every widget stale");
+      setStaleMessages(getBaseContext().getResources().getText(R.string.manually),
+            getBaseContext().getResources().getText(R.string.clickToUpdate), true);
+    }
+  }
+
+  protected void runAutomaticUpdate() {
+    final long time = System.currentTimeMillis();
+    updatePolicy.prepareUpdate();
+
+    if (isInBackgroundMode) {
+      if (updatePolicy.shouldUpdateNow(null) == UpdatePolicy.UpdatePolicyResults.ACTIVIY_ERROR) {
         return;
-      } else if(UpdateService.this.isInBackgroundMode  && 
-                ConnectionPolicy.isActive(UpdateService.this, launcher)){ 
-        /* return to normal mode */
-        disableTimer();
-        initTimer(UpdateService.this, UpdateService.STANDARD_REFRESH_DELAY, 
-            UpdateService.STANDARD_REFRESH_DELAY);
+      } else { 
+        disableTimer("Reset to background mode");
+        initTimer(UpdateService.STANDARD_REFRESH_DELAY, UpdateService.STANDARD_REFRESH_DELAY);
       }
     }
 
     isInBackgroundMode = false;
     boolean autoUpdateTimeout = autoTimeOut(time);
-    boolean runAutomaticUpdate = false;
 
-    ContentLoader c = new ContentLoader(false);
-    final ContentLoader c2 = new ContentLoader(false);
+    ContentLoader c = getNewContentLoader();
+    final ContentLoader c2 = getNewContentLoader();
 
     int staleWidgets = 0;
-    /* per widget loop starts here */
     for (Integer id : widgetConfigurations.keySet()) {
       WidgetConfiguration config = widgetConfigurations.get(id);
       boolean isStale = config.isStale(time);
       if (isStale) staleWidgets++;
 
-      if (!UpdateService.this.automaticUpdate || autoUpdateTimeout ) {
+      if (autoUpdateTimeout) {
         if (isStale) {
-          setStaleMessages(config,(String)getBaseContext().getResources().getText(R.string.manually),
-              (String)getBaseContext().getResources().getText(R.string.clickToUpdate), true);
+          setStaleMessages(config, getBaseContext().getResources().getText(R.string.manually),
+              getBaseContext().getResources().getText(R.string.clickToUpdate), true);
         }
         continue;
       }
 
-      // Automatic update sequence.
-      runAutomaticUpdate = continueWithAutomaticUpdate(config, time, isStale);
-      if (runAutomaticUpdate) {
-        if(isStale) {
-          setLine1(config, touchMsg[0]);
-          if (this.idleTextMessage != null)
-            setLine2(config,  idleTextMessage);
-          appWidgetManager.updateAppWidget(id, config.views);
-        }
+      prepareToUpdate(config, time);
+      UpdatePolicy.UpdatePolicyResults policyCheck = updatePolicy.shouldUpdateNow(config);
 
-        if (autoUpdateThread == null) {
-          // Run in first thread.
-          final WidgetConfiguration config2 = widgetConfigurations.get(id);
-          autoUpdateThread = new Thread() { public void run() {
-            config2.runUpdate = time;
-            if (performJSONUpdate(c2,config2, appWidgetManager, true, time)) {
-              config2.errorMessageSet = false;
-              config2.staleMessageSet = false;
-            }
-            autoUpdateThread = null;
-          }};
-          autoUpdateThread.start();
-        } else {
-          config.runUpdate = time;
-          if (performJSONUpdate(c,config, appWidgetManager,true,time)) {
-            config.staleMessageSet = false;
-            config.errorMessageSet = false;
-          }
-        }
+      if (continueWithAutomaticUpdate(config, time, isStale, policyCheck)) {
+        executeMultithreadUpdate(config, time, c, c2);
+        staleWidgets--; // Don't consider this widget stale anymore.
       }
-    } /* per widget loop stops here */
+    }
 
-
-    boolean isGlobalStale = (staleWidgets == widgetConfigurations.size());
-
-    if (!runAutomaticUpdate && isGlobalStale) { //every widget has gone stale!
+    if (staleWidgets == widgetConfigurations.size()) { //every widget has gone stale!
       isInBackgroundMode = true;
-      disableTimer();
-      if (!automaticUpdate) {
-        setStaleMessages((String)getBaseContext().getResources().getText(R.string.manually),
-            (String)getBaseContext().getResources().getText(R.string.clickToUpdate),true);
-      }  else {
-        initTimer(UpdateService.this, UpdateService.BACKGROUND_REFRESH_DELAY,
-            UpdateService.BACKGROUND_REFRESH_DELAY);
+      disableTimer("Automatic: Every widget stale");
+      if (updatePolicy.shouldUpdateNow(null) == UpdatePolicy.UpdatePolicyResults.ACTIVIY_ERROR) {
+        initTimer(UpdateService.BACKGROUND_REFRESH_DELAY, UpdateService.BACKGROUND_REFRESH_DELAY);
       }
     }
 
@@ -651,6 +619,43 @@ public class UpdateService extends Service {
     }
     c.shutdown();
     c2.shutdown();
+  }
+
+  private void prepareToUpdate(WidgetConfiguration config, long startTime) {
+    if (config.isStale(startTime)) {
+      setLine1(config, touchMsg[0]);
+      if (idleTextMessage != null)
+        setLine2(config, idleTextMessage);
+      appWidgetManager.updateAppWidget(config.getID(), config.views);
+    }
+    // Check our location.
+    if (locationListener != null && locationListener.isLocationEnabled() ){
+      if (locationListener.isStale()) {
+        locationListener.manualRefresh();
+      }
+      if (locationListener.newLocationAvailable(config.lastLocationUpdate())){
+        config.feedPostion(locationListener.getLat(), locationListener.getLng(), 
+            locationListener.getAccuracy(), locationListener.getLastLocationUpdate());
+      }
+    }
+  }
+
+  private void executeMultithreadUpdate(final WidgetConfiguration config, final long time,
+      ContentLoader c, final ContentLoader c2) {
+    if (autoUpdateThread == null) {
+      // Run in first thread.
+      autoUpdateThread = new Thread() { public void run() {
+        if (performUpdate(c2, config, time)) {
+          appWidgetManager.updateAppWidget(config.getID(), config.getRemoteViews());
+        }
+        autoUpdateThread = null;
+      }};
+      autoUpdateThread.start();
+    } else {
+      if (performUpdate(c, config, time)) {
+        appWidgetManager.updateAppWidget(config.getID(), config.getRemoteViews());
+      }
+    }
   }
 
   private void saveMessageToConfig(String msg, String url) {
@@ -664,112 +669,63 @@ public class UpdateService extends Service {
     edit.commit();
   }
 
-  private boolean proceedAfterLocationChecks(WidgetConfiguration config, boolean automatic) {
-    boolean isStale = config.isStale(System.currentTimeMillis());
-    // Check our location.
-    if (locationListener != null && locationListener.isLocationEnabled() ){
-      if (locationListener.isStale()) {
-        locationListener.manualRefresh();
-      }
-      if (locationListener.newLocationAvailable(config.lastLocationUpdate())){
-        config.feedPostion(locationListener.getLat(), locationListener.getLng(), 
-            locationListener.getAccuracy(), locationListener.getLastLocationUpdate());
-        config.getRemoteViews();
-      }
+  public boolean performUpdate(ContentLoader c, WidgetConfiguration config, long start) {
+
+    HashMap<String,String> params = new HashMap<String,String>();
+    // Store our current stopindex.
+    int lookupStopIndex = config.getLocationIndex();
+    config.sendMessage(params, config.getID(), config.getLocationIndex());
+    deviations.sendMessage(params, config.getID(), config.getLocationIndex());
+
+    String url;
+    if(config instanceof HomeWidgetConfiguration) {
+      url = ContentExtractors.buildURL(params, UpdateService.getTripURL()); 
+    } else {
+      url = ContentExtractors.buildURL(params, UpdateService.getRealtimeURL());
     }
+    Log("Loading from url:"+url);
+    String data = c.loadUrl(url);
+    // In case we are succeeded by another request, abort here.
+    if (lookupStopIndex != config.getLocationIndex()) return false;
+    if (start < config.runUpdate) return false; 
 
-    // Fail in automatic mode.
-    if (config.isFurtherThan(minDistance) && automatic && isStale) {
-      config.line1 = (String)getResources().getText(R.string.tooFar1);
-      config.minLine = "";
-      config.line2 = idleTextMessage != null ? idleTextMessage : 
-          (String)getResources().getText(R.string.tooFar2);
-      config.setDataAge(UpdateService.STALE_TIMEOUT);
-      config.updated();
-      config.errorMessageSet = true;
-      return false;
-    }
-
-    // Fail for homewidgets.
-    if (config.locationIsStale() && config instanceof HomeWidgetConfiguration) {
-      config.line1 = (String)getResources().getText(R.string.locationError);
-      config.minLine = ""; 
-      config.line2 = (String)getResources().getText(R.string.locationErrorHelper);
-      config.setDataAge(UpdateService.STALE_TIMEOUT-10000);
-      config.errorMessageSet = true;
-      config.updated();
-      return false;
-    }
-    return true;
-  }
-
-  public boolean performJSONUpdate(ContentLoader c,
-      WidgetConfiguration config, AppWidgetManager appWidgetManager, 
-      boolean automatic, long start) {
-
-    int widgetId = config.getID(); 
-    boolean setAnyWay = false;
+    // Data successfully loaded.
     boolean success = false;
-    int scale = this.ballScale;
+    if (data != null && data.length() > 0) {
+      try {
+        JSONObject j = new JSONObject(data);
 
-    boolean update = proceedAfterLocationChecks(config, automatic);
-
-    if (update) {
-      HashMap<String,String> params = new HashMap<String,String>();
-      // Store our current stopindex.
-      int lookupStopIndex = config.getLocationIndex();
-      config.sendMessage(params, config.getID(), config.getLocationIndex());
-      deviations.sendMessage(params, config.getID(), config.getLocationIndex());
-      String url;
-
-      if(config instanceof HomeWidgetConfiguration) {
-        url = ContentExtractors.buildURL(params, UpdateService.getTripURL()); 
-      } else {
-        url = ContentExtractors.buildURL(params, UpdateService.getRealtimeURL());
-      }
-      Log.i(LOGTAG, "Loading from url:"+url);
-      String data = c.loadUrl(url);
-      // In case we are superseeded by another request, abort here.
-      if (lookupStopIndex != config.getLocationIndex()) return false;
-      if (start < config.runUpdate) return false; 
-
-      if (data != null && data.length() > 0) {
-        try {
-          JSONObject j = new JSONObject(data);
-
-          if (ballAutoScale &&  j.has("scale")) {
-            this.lastOKScale =  j.getInt("scale");
-          }
-
-          if (j.has("url") ) {
-            openURL = j.getString("url");
-          } else {
-            openURL = null;
-          }
-
-          if (j.has("msg") ) {
-            idleTextMessage = j.getString("msg");
-            if (messageFromConfig) {
-              saveMessageToConfig(this.idleTextMessage, this.openURL);
-              messageFromConfig = false;
-            }
-          } else {
-            idleTextMessage = null;
-          }
-
-          deviations.parseMessage(j,config.getID(),config.getLocationIndex(), this);
-          config.parseMessage(j, config.getID(),config.getLocationIndex(), this);
-
-          if (j.has("secs") && config.useSeconds()) {
-            int secs = ContentExtractors.toSeconds(config.minLine);
-            config.counter = new ServiceThreads.SecThread(appWidgetManager, config, secs, this);
-          }
-          config.updated();
-          success = true;
-
-        } catch (JSONException e) {
-          Log.e(LOGTAG, e.toString());
+        if (ballAutoScale &&  j.has("scale")) {
+          this.lastOKScale =  j.getInt("scale");
         }
+
+        if (j.has("url") ) {
+          openURL = j.getString("url");
+        } else {
+          openURL = null;
+        }
+
+        if (j.has("msg") ) {
+          idleTextMessage = j.getString("msg");
+          if (messageFromConfig) {
+            saveMessageToConfig(this.idleTextMessage, this.openURL);
+            messageFromConfig = false;
+          }
+        } else {
+          idleTextMessage = null;
+        }
+
+        deviations.parseMessage(j,config.getID(),config.getLocationIndex(), this);
+        config.parseMessage(j, config.getID(),config.getLocationIndex(), this);
+
+        if (j.has("secs") && config.useSeconds()) {
+          int secs = ContentExtractors.toSeconds(config.minLine);
+          config.counter = new ServiceThreads.SecThread(appWidgetManager, config, secs, this);
+        }
+        config.updated();
+        success = true;
+      } catch (JSONException e) {
+        Log(e.toString());
       }
     }
 
@@ -779,37 +735,33 @@ public class UpdateService extends Service {
       config.line2 = (String)getResources().getText(R.string.offlineMsg);
       config.errorMessageSet = true;
       config.setDataAge(STALE_TIMEOUT - 5000);
-      setAnyWay = true;
     }
 
     if (config.getWidgetSize() != WidgetConfiguration.WIDGET_SIZE_BALL) {
-      if (success || setAnyWay) {
-        RealtimeWidgetGenericProvider.setAllWidgetViews(this, config.getRemoteViews(), config, null);
-      }
-      if (success) {
-        config.touchCount = 0;
-        if(scrollThread != null)  
-          scrollThread.setRunning(false);
-      }
+      RealtimeWidgetGenericProvider.setAllWidgetViews(this, config.getRemoteViews(), config, null);
     } else {
-      if (setAnyWay) {
+      if (!success) {
         config.views.setImageViewBitmap(R.id.widgetmain, BallGraphics.getErrorGraphics(config.line1));
       } else {
-        if(ballAutoScale) scale = this.lastOKScale;
+        int scale = ballAutoScale ? lastOKScale : ballScale;
         config.views.setImageViewBitmap(R.id.widgetmain,
             BallGraphics.drawGraphics(config.minLine, config.line1, scale, 
                                       config.getTextColor()));
       }
     }
 
+    if(scrollThread != null)  
+      scrollThread.setRunning(false);
+
     try{
-      if (config.counter!= null) config.counter.start();
-    } catch(Exception e){
+      if (success) {
+        config.touchCount = 0;
+        if (config.counter!= null)
+          config.counter.start();
+      }
+    } catch(Exception e){}
 
-    }
-
-    appWidgetManager.updateAppWidget(widgetId, config.views);
-    return success;
+    return true;
   }
 
   public TextToSpeech getTtsengine() {
@@ -835,9 +787,6 @@ public class UpdateService extends Service {
           config.translateLocationIndexByOffset(translate, locationListener.getLat(), locationListener.getLng());
         else
           config.translateLocationIndexByOffset(translate, 0.0, 0.0);
- 
-        disableTimer();
-        initTimer(this);
       }
     }
     widgetTouchedEvent(widgetId);
@@ -869,7 +818,7 @@ public class UpdateService extends Service {
 
     lastTouched = System.currentTimeMillis();
     if (!automaticUpdate && this.updateTimer == null)
-      initTimer(this, STANDARD_REFRESH_DELAY, STANDARD_REFRESH_DELAY);
+      initTimer(STANDARD_REFRESH_DELAY, STANDARD_REFRESH_DELAY);
 
     boolean startConfigure = false;
 
@@ -895,12 +844,13 @@ public class UpdateService extends Service {
           config.views.setImageViewBitmap(R.id.widgetmain,
               BallGraphics.getStaleGraphics(config.line1, config.getTextColor()));
         }
-        manager.updateAppWidget(config.getID(), config.views);
+        manager.updateAppWidget(config.getID(), config.getRemoteViews());
+        prepareToUpdate(config, lastTouched);
         ServiceThreads.UpdateThread u = new ServiceThreads.UpdateThread(config, manager, this);
         u.start();
       } else {
         config.touchCount++;
-        String msg =touchMsg[config.touchCount % touchMsg.length];
+        String msg = touchMsg[config.touchCount % touchMsg.length];
 
         if( config.touchCount > 18 && this.ttsengine != null) {
           ttsengine.speak(msg, TextToSpeech.QUEUE_FLUSH, null);
@@ -936,6 +886,10 @@ public class UpdateService extends Service {
       scrollThread = new ServiceThreads.ScrollThread(manager, config, UpdateService.this);
       scrollThread.start();
     } 
+  }
+
+  protected ContentLoader getNewContentLoader() {
+    return ContentLoader.newContentLoader();
   }
 
   @Override
@@ -991,27 +945,17 @@ public class UpdateService extends Service {
     return widgetConfigurations.get(id);
   }
 
-  public boolean isAtHomeScreen() {
-    return ConnectionPolicy.isActive(this, launcher);
-  }
-
   public int getScrollSpeed() {
     return scrollSpeed;
   }
   private static void Log(String str) {
-    Log.i(LOGTAG, str);
+    if (ENABLE_LOG) {
+      Log.i(LOGTAG, str);
+    }
   }
 
   private boolean autoTimeOut(long time) {
     return (time-lastTouched) > AUTOUPDATE_TIMEOUT;
-  }
-
-  public void setScreenOn(boolean screenOn) {
-    this.screenOn = screenOn;
-  }
-
-  public boolean isBatteryOK() {
-    return batteryOK;
   }
 
   public boolean isAutomatic() {
@@ -1027,8 +971,8 @@ public class UpdateService extends Service {
     return mInstance;
   }
 
-  public void setBatteryOK(boolean batteryOK) {
-    this.batteryOK = batteryOK;
+  public int getMinDistance() {
+    return minDistance;
   }
 
 }

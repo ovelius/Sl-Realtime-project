@@ -26,13 +26,6 @@ public class HomeTabsSettings extends TabActivity {
 		i.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,  mAppWidgetId);
 	}
 
-	@Override
-	protected void onResume() {
-		// TODO Auto-generated method stub
-		super.onResume();
-		
-	}
-
 	public static SharedPreferences settings;
 	
 	@Override

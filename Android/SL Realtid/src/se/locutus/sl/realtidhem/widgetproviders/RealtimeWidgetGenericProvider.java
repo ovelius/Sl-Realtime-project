@@ -4,7 +4,6 @@ import se.locutus.sl.realtidhem.R;
 import se.locutus.sl.realtidhem.config.ConfigurationManager;
 import se.locutus.sl.realtidhem.config.WidgetConfiguration;
 import se.locutus.sl.realtidhem.service.UpdateService;
-import se.locutus.sl.realtidhem.service.UpdateServiceBroadcastReceiver;
 import se.locutus.sl.realtidhem.util.BallGraphics;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
@@ -13,8 +12,16 @@ import android.content.Context;
 import android.content.Intent;
 import android.widget.RemoteViews;
 
-
 public class RealtimeWidgetGenericProvider extends AppWidgetProvider {
+
+  public static final String ACTION_UPDATE_WIDGET = "se.locutus.sl.realtid.UpdateWidget";
+  public static final String ACTION_WIDGET_TOUCH = "se.locutus.sl.realtid.TouchSlWidget";
+  public static final String ACTION_WIDGET_TOUCH_LEFT = "se.locutus.sl.realtid.TouchLeftSlWidget";
+  public static final String ACTION_WIDGET_TOUCH_RIGHT = "se.locutus.sl.realtid.TouchRightSlWidget";
+  public static final String ACTION_WIDGET_TOUCH_MIDDLE = "se.locutus.sl.realtid.TouchMiddleSlWidget";
+  public static final String ALL_INTENTS[] = {ACTION_WIDGET_TOUCH, ACTION_WIDGET_TOUCH_LEFT,
+      ACTION_WIDGET_TOUCH_RIGHT, ACTION_WIDGET_TOUCH_MIDDLE};
+
   @Override
   public void onEnabled(Context context) {
     super.onEnabled(context);
@@ -38,8 +45,7 @@ public class RealtimeWidgetGenericProvider extends AppWidgetProvider {
     if (mainTouchIntent == null) {
       // Always set the pending main touch intent.
       mainTouchIntent = 
-          createPendingIntentAction(context, 
-              UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH, widgetId);
+          createPendingIntentAction(context, ACTION_WIDGET_TOUCH, widgetId);
       views.setOnClickPendingIntent(R.id.widgetmain, mainTouchIntent);
     }
 
@@ -56,15 +62,15 @@ public class RealtimeWidgetGenericProvider extends AppWidgetProvider {
         if (config.isRightSelect()) {
           views.setImageViewResource(R.id.rarrow, R.drawable.rarrow);
           PendingIntent pendingIntent = createPendingIntentAction(context,
-              UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH_RIGHT, widgetId);
+              ACTION_WIDGET_TOUCH_RIGHT, widgetId);
           views.setOnClickPendingIntent(R.id.rarrow, pendingIntent);
         } else {
-          views.setImageViewResource(R.id.rarrow, R.drawable.adummy);        
+          views.setImageViewResource(R.id.rarrow, R.drawable.adummy);
         }
         if (config.isLeftSelect()) {
           views.setImageViewResource(R.id.larrow, R.drawable.larrow);
           PendingIntent pendingIntent = createPendingIntentAction(context,
-              UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH_LEFT, widgetId);
+              ACTION_WIDGET_TOUCH_LEFT, widgetId);
           views.setOnClickPendingIntent(R.id.larrow, pendingIntent);
         } else {
           views.setImageViewResource(R.id.larrow, R.drawable.adummy);
@@ -73,9 +79,9 @@ public class RealtimeWidgetGenericProvider extends AppWidgetProvider {
         views.setImageViewResource(R.id.rarrow, R.drawable.adummy);
         views.setImageViewResource(R.id.larrow, R.drawable.adummy);
       }
-    
+
       PendingIntent pendingIntent = createPendingIntentAction(context,
-          UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH_MIDDLE, widgetId);
+          ACTION_WIDGET_TOUCH_MIDDLE, widgetId);
       views.setOnClickPendingIntent(R.id.widgettext, pendingIntent);
     }
   }
@@ -98,7 +104,7 @@ public class RealtimeWidgetGenericProvider extends AppWidgetProvider {
       // Always set the pending main touch intent.
       PendingIntent actionPendingIntent = 
           createPendingIntentAction(context, 
-              UpdateServiceBroadcastReceiver.ACTION_WIDGET_TOUCH, widgetId);
+              ACTION_WIDGET_TOUCH, widgetId);
       views.setOnClickPendingIntent(R.id.widgetmain, actionPendingIntent);
 
       // Set other properties if configuration is available.
