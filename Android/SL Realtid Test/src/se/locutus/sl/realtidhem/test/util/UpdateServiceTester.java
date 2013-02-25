@@ -1,10 +1,15 @@
 package se.locutus.sl.realtidhem.test.util;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import se.locutus.sl.realtidhem.config.WidgetConfiguration;
 import se.locutus.sl.realtidhem.util.ContentLoader;
+import se.locutus.sl.realtidhem.util.UpdatePolicy;
 
 public class UpdateServiceTester extends se.locutus.sl.realtidhem.service.UpdateService {
 
+  private static Map<Class<?>, int[]> mockIds = new HashMap<Class<?>, int[]>();
   public void putConfiguration(int id, WidgetConfiguration config) {
     widgetConfigurations.put(id, config);
   }
@@ -19,4 +24,17 @@ public class UpdateServiceTester extends se.locutus.sl.realtidhem.service.Update
     return new ContentLoaderTester();
   }
 
+  public void runAutomaticUpdate() {
+    super.runAutomaticUpdate();
+  }
+
+  public static void addMockedIds(Class<?> key, int[] ids) {
+    mockIds.put(key, ids);
+  }
+  protected int[] getWidgets(Class<?> widgetType) {
+    return mockIds.get(widgetType) == null ? new int[0] : mockIds.get(widgetType);
+  }
+  public UpdatePolicy getUpdatePolicy() {
+    return updatePolicy;
+  }
 }

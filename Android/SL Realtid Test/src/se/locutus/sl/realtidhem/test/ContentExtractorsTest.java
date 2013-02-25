@@ -10,7 +10,7 @@ import se.locutus.sl.realtidhem.util.ContentExtractors;
 
 public class ContentExtractorsTest extends AndroidTestCase {
 
-  public void testSuggestDepartures() {
+ public void testSuggestDepartures() {
     TreeSet<String> ad = new TreeSet<String>();
     ad.add("178 Kista");
     ad.add("179 Kista");

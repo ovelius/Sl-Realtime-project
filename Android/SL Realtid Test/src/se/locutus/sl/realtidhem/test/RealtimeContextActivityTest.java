@@ -105,7 +105,7 @@ public class RealtimeContextActivityTest extends ActivityInstrumentationTestCase
     assertTrue(solo.searchText("Show stop"));
     assertTrue(solo.searchText("Widget settings"));
     assertTrue(solo.searchText("Temporary"));
-    assertTrue(solo.searchText("Report"));
+    assertTrue(solo.searchText("Visit"));
 
     solo.clickOnText("Temporary");
     CloseConfigTest.selectMetro(solo);

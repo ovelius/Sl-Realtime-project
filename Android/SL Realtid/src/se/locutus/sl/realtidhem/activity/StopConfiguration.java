@@ -1,6 +1,5 @@
 package se.locutus.sl.realtidhem.activity;
 
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.TreeSet;
@@ -8,6 +7,7 @@ import java.util.TreeSet;
 import se.locutus.sl.realtidhem.CustomAutoComplete;
 import se.locutus.sl.realtidhem.R;
 import se.locutus.sl.realtidhem.config.WidgetConfiguration;
+import se.locutus.sl.realtidhem.popups.RealtimeContextActivity;
 import se.locutus.sl.realtidhem.service.UpdateService;
 import se.locutus.sl.realtidhem.util.AlertBoxHelper;
 import se.locutus.sl.realtidhem.util.ContentExtractors;
@@ -24,7 +24,6 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.View.OnClickListener;
@@ -385,6 +384,16 @@ public class StopConfiguration extends Activity  {
           StopConfiguration.this.finish();
         }
       });
+      alertbox.setNeutralButton(R.string.report, new DialogInterface.OnClickListener() {
+        @Override
+        public void onClick(DialogInterface dialog, int arg1) {
+          RealtimeContextActivity.toCommunityPage(StopConfiguration.this);
+          /*edit.putInt("nextRate", created+20);
+          edit.commit();
+          RealtimeContextActivity.donateWindow(settings, );
+          dialog.dismiss();*/
+        }
+      });
       cDialog = alertbox.show();
   }
 
@@ -409,42 +418,35 @@ public class StopConfiguration extends Activity  {
     } catch(Exception e) {}
   }
 
-   private void askTrafficType() {
-            AlertDialog.Builder builder = new AlertDialog.Builder(StopConfiguration.this);
-          builder.setTitle(R.string.choosetransport);
-          builder.setItems(TRAFFICTYPENAMES, new DialogInterface.OnClickListener() {
-              public void onClick(DialogInterface dialog, int item) {
-                switch( item ) { 
-                  case 0: 
-                    edit.putInt("ttype"+getWidgetSuffix() ,ContentExtractors.METRO);
-                    break;
-                  case 1:
-                    edit.putInt("ttype"+getWidgetSuffix() ,ContentExtractors.COMBINED);
-                    break;
-                }
-              
-                 edit.remove("dep"+getWidgetSuffix());             
-                 edit.remove("sindex"+getWidgetSuffix());
-                 edit.remove("sname"+getWidgetSuffix());
+  private void askTrafficType() {
+    AlertDialog.Builder builder = new AlertDialog.Builder(StopConfiguration.this);
+    builder.setTitle(R.string.choosetransport);
+    builder.setItems(TRAFFICTYPENAMES, new DialogInterface.OnClickListener() {
+      public void onClick(DialogInterface dialog, int item) {
+        switch( item ) { 
+          case 0: 
+            edit.putInt("ttype"+getWidgetSuffix() ,ContentExtractors.METRO);
+            break;
+          case 1:
+            edit.putInt("ttype"+getWidgetSuffix() ,ContentExtractors.COMBINED);
+            break;
+        }
+         edit.remove("dep"+getWidgetSuffix());
+         edit.remove("sindex"+getWidgetSuffix());
+         edit.remove("sname"+getWidgetSuffix());
 
-              
-                setText(R.id.type,TRAFFICTYPENAMES[item]);            
-                setText(R.id.deps,StopConfiguration.this.getResources().getString(R.string.chooseOne));
-              
-              
-                edit.commit();
-                showView(R.id.depsView);     
-                dialog.dismiss();                
-              }
-          });
-          cDialog = builder.show();
-   }
-   
-   
-   
+        setText(R.id.type,TRAFFICTYPENAMES[item]);
+        setText(R.id.deps,StopConfiguration.this.getResources().getString(R.string.chooseOne));
 
-   
-   public void loadData(final String sid) {
+        edit.commit();
+        showView(R.id.depsView);
+        dialog.dismiss();
+      }
+    });
+    cDialog = builder.show();
+  }
+
+  public void loadData(final String sid) {
      if( cDialog != null ) {
         cDialog.dismiss();
         cDialog = null;

@@ -123,7 +123,11 @@ public class ServiceThreads {
 
     public void run() {
       long start = config.runUpdate;
-      if (service.performUpdate(ContentLoader.newContentLoader(), config,start)) {
+      if (config.isStale(start)) {
+        service.setLine1(config, UpdateService.touchMsg[0]);
+        manager.updateAppWidget(config.getID(), config.views);
+      }
+      if (service.loadData(ContentLoader.newContentLoader(), config,start)) {
         manager.updateAppWidget(config.getID(), config.getRemoteViews());
       }
       if (start >= config.runUpdate)

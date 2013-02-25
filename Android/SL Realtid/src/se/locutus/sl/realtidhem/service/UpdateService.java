@@ -71,7 +71,7 @@ public class UpdateService extends Service {
 
   public static final int AUTOUPDATE_TIMEOUT = 5*60*1000;
 
-  public static int API_VERSION;
+  public static int API_VERSION = -1;
 
   private static SLLocationListener locationListener;
   public static String[] touchMsg; 
@@ -105,7 +105,7 @@ public class UpdateService extends Service {
   private AppWidgetManager appWidgetManager;
   private Thread autoUpdateThread;
   private ServiceThreads.ScrollThread scrollThread;
-  private UpdatePolicy updatePolicy;
+  protected UpdatePolicy updatePolicy;
 
   @SuppressLint("UseSparseArrays")
   protected HashMap<Integer, WidgetConfiguration> widgetConfigurations = 
@@ -121,7 +121,7 @@ public class UpdateService extends Service {
       Log("Service instance replaced!");
 
     mInstance = this;
-    touchMsg = this.getResources().getStringArray(R.array.updateTryManual);
+    touchMsg = getResources().getStringArray(R.array.updateTryManual);
     usedURL = URL+"F?sid=";
     appWidgetManager =  AppWidgetManager.getInstance(this);
 
@@ -181,17 +181,6 @@ public class UpdateService extends Service {
       Log("Unable to parse property 'scrollSpeed' from settings");
     }
 
-    automaticUpdate = (method == UPDATE_METHOD_AUTOMATIC);
-    countWidgets(settings);
-    deviations = new DeviationMessageFilter(this,settings);
-
-    if (widgetConfigurations.size() == 0) {
-      Log.w(LOGTAG, "No confirmed ids, shutting down service");
-      UpdateService.this.disableTimer("No widgets");
-      stopSelf();
-      return;
-    }
-
     PackageInfo pInfo = null;
     try {
       pInfo = getPackageManager().getPackageInfo(getPackageName(), PackageManager.GET_META_DATA);
@@ -199,6 +188,17 @@ public class UpdateService extends Service {
       e.printStackTrace();
     }
     API_VERSION = pInfo.versionCode;
+
+    automaticUpdate = (method == UPDATE_METHOD_AUTOMATIC);
+    countWidgets(settings);
+    deviations = new DeviationMessageFilter(this,settings);
+
+    if (widgetConfigurations.size() == 0) {
+      Log("No confirmed ids, shutting down service");
+      UpdateService.this.disableTimer("No widgets");
+      stopSelf();
+      return;
+    }
 
     if (this.ttsengine != null) {
       if (this.ttsengine.isLanguageAvailable(locale) == TextToSpeech.LANG_NOT_SUPPORTED) {
@@ -212,6 +212,7 @@ public class UpdateService extends Service {
     unregisterReceiver();
     String launcher = settings.getString("launcher", null);
     updatePolicy = new UpdatePolicy(this, launcher);
+
     if (automaticUpdate) {
       registerReceiver(updatePolicy, new IntentFilter(Intent.ACTION_BATTERY_LOW));
       registerReceiver(updatePolicy, new IntentFilter(Intent.ACTION_BATTERY_OKAY));
@@ -287,15 +288,15 @@ public class UpdateService extends Service {
 
   private void verifyWidgetIds(SharedPreferences settings, int[] ids, Set<Integer> verifiedSet) {
     for (int i = 0; i<ids.length; i++) {
-      if (settings.getString("sid"+ids[i], "-1") == "-1" ||
-          !settings.getBoolean("configurationOK"+ids[i], false)) {
-        ConfigurationManager.deleteWidget(ids[i], this);
-        disableWidget(ids[i],WidgetConfiguration.WIDGET_SIZE_NORMAL, 
-            "Uppgraderad, skapa om mig!");
-      } else {
+      if (settings.getBoolean("configurationOK"+ids[i], false)) {
         verifiedSet.add(ids[i]);
       }
     }
+  }
+
+  protected int[] getWidgets(Class<?> widgetType) {
+    AppWidgetManager manager = AppWidgetManager.getInstance(this);
+    return manager.getAppWidgetIds(new ComponentName(this, widgetType));
   }
 
   private void countWidgets(SharedPreferences settings) {
@@ -306,14 +307,9 @@ public class UpdateService extends Service {
     HashSet<Integer> homeIds = new HashSet<Integer>();
     HashSet<Integer> allIds = new HashSet<Integer>();
 
-    verifyWidgetIds(settings,
-        manager.getAppWidgetIds(new ComponentName(this, SLRealtidWidget.class)), allIds);
-
-    verifyWidgetIds(settings,
-        manager.getAppWidgetIds(new ComponentName(this, SLRealtidWidgetSmall.class)), smallIds);
-
-    verifyWidgetIds(settings,
-        manager.getAppWidgetIds(new ComponentName(this, SLRealtidWidgetBall.class)), ballIds);
+    verifyWidgetIds(settings, getWidgets(SLRealtidWidget.class), allIds);
+    verifyWidgetIds(settings, getWidgets(SLRealtidWidgetSmall.class), smallIds);
+    verifyWidgetIds(settings, getWidgets(SLRealtidWidgetBall.class), ballIds);
 
     if (ballIds.size() > 0)
       BallGraphics.init();
@@ -360,9 +356,10 @@ public class UpdateService extends Service {
       // Bulk start by the OS, ignore.
       return;
     }
-    if (intent.getBooleanExtra("updateLauncher", false)) {
+    UpdatePolicy updatePolicy = this.updatePolicy;
+    if (updatePolicy != null && intent.getBooleanExtra("updateLauncher", false)) {
       SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getBaseContext());
-      String launcher = updatePolicy.getLauncherPkg();
+      String launcher =  updatePolicy.getAndSetLauncher();
       SharedPreferences.Editor edit = settings.edit();
       edit.putString("launcher", launcher);
       edit.commit();
@@ -481,20 +478,13 @@ public class UpdateService extends Service {
      manager.updateAppWidget(id, remoteViews);
   }
 
-  private void setLine1(WidgetConfiguration config, String line1) {
+  void setLine1(WidgetConfiguration config, String line1) {
     config.line1 = line1;
     if (!config.isBall()) {
       config.getRemoteViews().setTextViewText(R.id.widgetline1, config.line1);
     } else {
       config.getRemoteViews().setImageViewBitmap(R.id.widgetmain,
           BallGraphics.getStaleGraphics(config.line1, config.getTextColor()));
-    }
-  }
-
-  private void setLine2(WidgetConfiguration config, String line2) {
-    config.line2 = line2;
-    if (!config.isBall()) {
-      config.views.setTextViewText(R.id.widgettext, config.line2);
     }
   }
 
@@ -559,8 +549,6 @@ public class UpdateService extends Service {
     if (staleWidgets == widgetConfigurations.size()) {
       // Every widget is stale in manual mode, disable timer and go to sleep.
       disableTimer("Manual: Every widget stale");
-      setStaleMessages(getBaseContext().getResources().getText(R.string.manually),
-            getBaseContext().getResources().getText(R.string.clickToUpdate), true);
     }
   }
 
@@ -622,13 +610,8 @@ public class UpdateService extends Service {
   }
 
   private void prepareToUpdate(WidgetConfiguration config, long startTime) {
-    if (config.isStale(startTime)) {
-      setLine1(config, touchMsg[0]);
-      if (idleTextMessage != null)
-        setLine2(config, idleTextMessage);
-      appWidgetManager.updateAppWidget(config.getID(), config.views);
-    }
     // Check our location.
+    SLLocationListener locationListener = UpdateService.locationListener;
     if (locationListener != null && locationListener.isLocationEnabled() ){
       if (locationListener.isStale()) {
         locationListener.manualRefresh();
@@ -645,14 +628,22 @@ public class UpdateService extends Service {
     if (autoUpdateThread == null) {
       // Run in first thread.
       autoUpdateThread = new Thread() { public void run() {
-        if (performUpdate(c2, config, time)) {
+        if (config.isStale(time)) {
+          setLine1(config, touchMsg[0]);
+          appWidgetManager.updateAppWidget(config.getID(), config.views);
+        }
+        if (loadData(c2, config, time)) {
           appWidgetManager.updateAppWidget(config.getID(), config.getRemoteViews());
         }
         autoUpdateThread = null;
       }};
       autoUpdateThread.start();
     } else {
-      if (performUpdate(c, config, time)) {
+      if (config.isStale(time)) {
+        setLine1(config, touchMsg[0]);
+        appWidgetManager.updateAppWidget(config.getID(), config.views);
+      }
+      if (loadData(c, config, time)) {
         appWidgetManager.updateAppWidget(config.getID(), config.getRemoteViews());
       }
     }
@@ -669,7 +660,7 @@ public class UpdateService extends Service {
     edit.commit();
   }
 
-  public boolean performUpdate(ContentLoader c, WidgetConfiguration config, long start) {
+  public boolean loadData(ContentLoader c, WidgetConfiguration config, long start) {
 
     HashMap<String,String> params = new HashMap<String,String>();
     // Store our current stopindex.

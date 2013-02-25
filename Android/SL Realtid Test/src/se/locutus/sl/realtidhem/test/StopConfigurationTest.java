@@ -74,6 +74,7 @@ public class StopConfigurationTest extends ActivityInstrumentationTestCase2<Stop
     putBooleanSetting("showIntro", false);
     setUpDefault();
     assertTrue(solo.searchText("No activity"));
+    assertTrue(solo.searchText("Visit"));
     solo.clickOnButton("OK");
     assertTrue(solo.getCurrentActivity().isFinishing());
   }

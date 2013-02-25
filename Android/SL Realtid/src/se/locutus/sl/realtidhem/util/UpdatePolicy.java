@@ -34,7 +34,7 @@ public class UpdatePolicy extends BroadcastReceiver {
     }
   }
 
-  private final String launcherPkg;
+  private String launcherPkg;
   private final UpdateService service;
   private final ActivityManager am;
 
@@ -106,6 +106,10 @@ public class UpdatePolicy extends BroadcastReceiver {
     return UpdatePolicyResults.GO_AHEAD;
   }
 
+  public String getAndSetLauncher() {
+    launcherPkg = findLauncher();
+    return launcherPkg;
+  }
   private String findLauncher() {
     String thisPkg = getClass().getPackage().getName();
     ActivityManager am =

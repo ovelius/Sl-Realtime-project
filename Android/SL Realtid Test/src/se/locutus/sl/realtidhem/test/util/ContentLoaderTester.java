@@ -25,10 +25,14 @@ public class ContentLoaderTester extends ContentLoader {
   @Override
   public String loadUrl(String url) {
     if (data == null) {
-      throw new RuntimeException("Must mock data mockNextResponse(data) before requesting it");
+      throw new RuntimeException(
+          "Must mock data  with ContentLoaderTester.mockNextResponse(data) before requesting it");
     }
     String t = data;
     data = null;
     return t;
+  }
+  public void shutdown() {
+
   }
 }

@@ -37,7 +37,6 @@ public class WidgetConfiguration implements RPCLocal{
 
   protected static class LocationMapping {
     int sindex;
-    int windex;
     int type;
     String sid;
     String dep;
@@ -120,11 +119,10 @@ public class WidgetConfiguration implements RPCLocal{
     bestLocationIndex = 0;
     themeIndex = settings.getInt("theme"+id, 1);
     textColor = settings.getInt("textColor"+id, -1);
-    int stops = settings.getInt("stopCount"+id,1);
+    int stops = settings.getInt("stopCount"+id, 1);
     locations = new LocationMapping[stops];
     locations[0] = new LocationMapping();
     locations[0].sindex= settings.getInt("sindex"+id, 0);
-    locations[0].windex=  settings.getInt("windex"+id,0);
     locations[0].sid=  settings.getString("sid"+id,"");  
     locations[0].type = settings.getInt("ttype"+id, 0);
     locations[0].dep = settings.getString("dep"+id, "");
@@ -150,7 +148,6 @@ public class WidgetConfiguration implements RPCLocal{
       for( int i = 1; i< stops; i++) {
         locations[i] = new LocationMapping();
         locations[i].sindex= settings.getInt("sindex"+i+"_"+id, 0);
-        locations[i].windex=  settings.getInt("windex"+i+"_"+id,0);
         locations[i].sid=  settings.getString("sid"+i+"_"+id,"");  
         locations[i].type = settings.getInt("ttype"+i+"_"+id, 0);
         locations[i].dep = settings.getString("dep"+i+"_"+id, "");
@@ -174,6 +171,10 @@ public class WidgetConfiguration implements RPCLocal{
     }
     lastUpdate = 0;
     lastViewIndex = -1;
+  }
+
+  public String getKey(int stopIndex) {
+    return stopIndex == 0 ? String.valueOf(id) : stopIndex+"_"+id;
   }
 
   public boolean isBall() {
@@ -546,7 +547,6 @@ public class WidgetConfiguration implements RPCLocal{
     String key = index == 0 ? id : index+"_"+id;
 
     edit.putInt("sindex"+key, locations[index].sindex);
-    edit.putInt("windex"+key, locations[index].windex);
     edit.putString("sid"+key, locations[index].sid);
 
     edit.putInt("theme"+key, themeIndex);
