@@ -251,6 +251,7 @@ public class Departure implements Comparable<Departure>{
     }
   }
 
+  @Override
   public String toString() {
       return showText(false);
   }

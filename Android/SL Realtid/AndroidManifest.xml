@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
       package="se.locutus.sl.realtidhem"
       android:installLocation="internalOnly"
-      android:versionName="1.7.4" android:versionCode="43">
+      android:versionName="1.7.6" android:versionCode="45">
 
   <uses-sdk android:minSdkVersion="7" android:targetSdkVersion="7" />
 

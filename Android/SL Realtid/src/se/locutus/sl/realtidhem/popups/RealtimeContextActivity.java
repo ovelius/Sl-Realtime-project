@@ -7,9 +7,7 @@ import se.locutus.sl.realtidhem.R;
 import se.locutus.sl.realtidhem.activity.TabSettingsHost;
 import se.locutus.sl.realtidhem.config.WidgetConfiguration;
 import se.locutus.sl.realtidhem.service.UpdateService;
-import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.app.Dialog;
 import android.appwidget.AppWidgetManager;
 import android.content.Context;
 import android.content.Intent;
@@ -19,9 +17,6 @@ import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.util.Log;
 import android.view.View;
-import android.view.View.OnClickListener;
-import android.widget.Button;
-import android.widget.CheckBox;
 import android.widget.TextView;
 
 
@@ -58,7 +53,7 @@ public class RealtimeContextActivity extends Activity {
     locationName = intent.getStringExtra("locationName");
 
     if (intent.hasExtra("lat")) {
-      View closeToMeView = (View)findViewById(R.id.closetome);
+      View closeToMeView = findViewById(R.id.closetome);
       closeToMeView.setVisibility(View.VISIBLE);
       lat = intent.getDoubleExtra("lat", 0.0);
       lng = intent.getDoubleExtra("lng", 0.0);
@@ -87,7 +82,7 @@ public class RealtimeContextActivity extends Activity {
     }
 
     if (intent.getBooleanExtra("locked", false)) {
-      View closeToMeView = (View)findViewById(R.id.closetome);
+      View closeToMeView = findViewById(R.id.closetome);
       closeToMeView.setVisibility(View.VISIBLE);
       TextView tv = (TextView)findViewById(R.id.tempText);
       tv.setText(R.string.temporaryUnlock);

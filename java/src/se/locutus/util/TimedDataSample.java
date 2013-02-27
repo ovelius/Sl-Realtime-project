@@ -71,6 +71,7 @@ public class TimedDataSample {
     return samples.iterator();
   }
   
+  @Override
   public String toString() {
     Entry<Double> e = samples.size() > 0 ? samples.getFirst() : null;
     if (e != null) {

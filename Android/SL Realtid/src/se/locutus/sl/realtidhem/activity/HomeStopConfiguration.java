@@ -51,7 +51,8 @@ public class HomeStopConfiguration extends Activity  {
 	public static final int[] DEFAULTCOLORS = { 0xffff9900, -1, 0xffff9900 };
 
 	
-	public void onCreate(Bundle savedInstanceState) {
+	@Override
+  public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         Intent intent = getIntent();
         Bundle extras = intent.getExtras();
@@ -123,7 +124,8 @@ public class HomeStopConfiguration extends Activity  {
         
 	
         clickHandler = new View.OnClickListener() {
-        	public void onClick(View v) {
+        	@Override
+          public void onClick(View v) {
         		int theme = 1;
         		int img = -1;
         		switch(v.getId()) {
@@ -194,7 +196,8 @@ public class HomeStopConfiguration extends Activity  {
 		}	
 		
 		if( !this.wifi) {
-			Runnable r = new Runnable() { public void run() {onResume();}};
+			Runnable r = new Runnable() { @Override
+      public void run() {onResume();}};
 			cDialog = AlertBoxHelper.displayAlertBox(this, R.string.warning,  R.string.wifi,r);
 		}
 		
@@ -379,7 +382,8 @@ public class HomeStopConfiguration extends Activity  {
 		  
 		  Toast.makeText(this, getResources().getString(R.string.patience), Toast.LENGTH_LONG).show();
 		  
-		  Runnable r = new Runnable(){ public void run() {
+		  Runnable r = new Runnable(){ @Override
+      public void run() {
 			  		try {
 						Thread.sleep(25);
 					} catch (InterruptedException e) {
@@ -481,7 +485,8 @@ public class HomeStopConfiguration extends Activity  {
 	    final String version = pInfo.versionName;
 	   
         if( !version.equals(storedVersion) ) { 
-        	Runnable r = new Runnable() { public void run() { onResume() ; }};
+        	Runnable r = new Runnable() { @Override
+          public void run() { onResume() ; }};
         	cDialog = AlertBoxHelper.displayAlertBox(this, R.string.versionTitle, R.string.versionText, r);
         	edit.putString("version", version);
         	edit.commit();
@@ -499,7 +504,8 @@ public class HomeStopConfiguration extends Activity  {
 	 }
 	
 	 
-	 protected Dialog onCreateDialog(int id) {
+	 @Override
+  protected Dialog onCreateDialog(int id) {
 		 	
 		 	try { cDialog.dismiss(); } catch (Exception e) {};
 		 

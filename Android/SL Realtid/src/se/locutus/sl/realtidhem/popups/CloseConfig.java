@@ -22,9 +22,7 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemClickListener;
 import android.widget.ArrayAdapter;
-import android.widget.EditText;
 import android.widget.ListView;
-import android.widget.TextView;
 import android.widget.Toast;
 
 
@@ -97,6 +95,7 @@ public class CloseConfig extends Activity implements OnItemClickListener{
     final String url = UpdateService.URL + "P?lat=" + lat + "&lng=" + lng;
 
     new Thread() {
+      @Override
       public void run() {
         ContentLoader loader = ContentLoader.newContentLoader();
         String data = loader.loadUrl(url);
@@ -116,6 +115,7 @@ public class CloseConfig extends Activity implements OnItemClickListener{
         }
 
         CloseConfig.this.runOnUiThread(new Thread() {
+          @Override
           public void run() {
             if (names == null || names.length == 0) {
               Toast.makeText(CloseConfig.this, 
@@ -152,7 +152,7 @@ public class CloseConfig extends Activity implements OnItemClickListener{
     @Override
     public void onItemClick(AdapterView<?> arg0, View arg1, int index,
           long arg3) {
-      String d1 = android.net.Uri.encode((String)depNames[index]);
+      String d1 = android.net.Uri.encode(depNames[index]);
       Intent result = new Intent();
       result.putExtra("sid", selectedSid);
       result.putExtra("stationName", selectedName);
@@ -196,7 +196,8 @@ public class CloseConfig extends Activity implements OnItemClickListener{
       final String metroUrl = String.format("%sF?rt&sid=%s&t=%d", UpdateService.URL,
           selectedSid, ContentExtractors.METRO);
 
-      Thread loadAndDisplayData = new Thread() { public void run() {
+      Thread loadAndDisplayData = new Thread() { @Override
+      public void run() {
 
         ContentLoader loader = ContentLoader.newContentLoader();
         if (loadMetro) {
@@ -206,7 +207,8 @@ public class CloseConfig extends Activity implements OnItemClickListener{
         String departures = loader.loadUrl(departuresUrl);
         depNames = ContentExtractors.getArrayFromJSON(departures, "allDep");
 
-        CloseConfig.this.runOnUiThread(new Thread() { public void run() {
+        CloseConfig.this.runOnUiThread(new Thread() { @Override
+        public void run() {
           ListView metroList = (ListView)findViewById(R.id.listmetro);
           findViewById(R.id.progress).setVisibility(View.GONE);
           ListView depList = (ListView)findViewById(R.id.listdepartures);

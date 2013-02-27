@@ -15,7 +15,6 @@ import org.json.JSONObject;
 import se.locutus.sl.realtidhem.DeviationMessageFilter;
 import se.locutus.sl.realtidhem.R;
 import se.locutus.sl.realtidhem.SLLocationListener;
-import se.locutus.sl.realtidhem.config.ConfigurationManager;
 import se.locutus.sl.realtidhem.config.HomeWidgetConfiguration;
 import se.locutus.sl.realtidhem.config.WidgetConfiguration;
 import se.locutus.sl.realtidhem.util.BallGraphics;
@@ -395,6 +394,7 @@ public class UpdateService extends Service {
     }
   }
 
+  @Override
   public int onStartCommand(Intent intent, int flags, int startId) {
     handeOnStart(intent, startId);
     return Service.START_STICKY;
@@ -569,7 +569,7 @@ public class UpdateService extends Service {
     boolean autoUpdateTimeout = autoTimeOut(time);
 
     ContentLoader c = getNewContentLoader();
-    final ContentLoader c2 = getNewContentLoader();
+    ContentLoader c2 = getNewContentLoader();
 
     int staleWidgets = 0;
     for (Integer id : widgetConfigurations.keySet()) {
@@ -627,7 +627,8 @@ public class UpdateService extends Service {
       ContentLoader c, final ContentLoader c2) {
     if (autoUpdateThread == null) {
       // Run in first thread.
-      autoUpdateThread = new Thread() { public void run() {
+      autoUpdateThread = new Thread() { @Override
+      public void run() {
         if (config.isStale(time)) {
           setLine1(config, touchMsg[0]);
           appWidgetManager.updateAppWidget(config.getID(), config.views);
@@ -660,7 +661,7 @@ public class UpdateService extends Service {
     edit.commit();
   }
 
-  public boolean loadData(ContentLoader c, WidgetConfiguration config, long start) {
+  protected boolean loadData(ContentLoader c, WidgetConfiguration config, long start) {
 
     HashMap<String,String> params = new HashMap<String,String>();
     // Store our current stopindex.

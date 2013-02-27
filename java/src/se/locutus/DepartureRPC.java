@@ -11,7 +11,6 @@ import javax.servlet.http.HttpServletResponse;
 import se.locutus.connection.RPCRemote;
 import se.locutus.servlets.Fetcher;
 import se.locutus.util.Debug;
-import se.locutus.util.Stat;
 
 public class DepartureRPC implements RPCRemote {
 

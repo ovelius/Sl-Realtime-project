@@ -76,6 +76,7 @@ public class DepartureStatistics extends Thread {
     }
   }
 
+  @Override
   public void run() {
     if(flushItems != null) {
       Debug.print(getClass(), "Flushing departure statistics "+flushItems.size());
@@ -125,7 +126,8 @@ public class DepartureStatistics extends Thread {
       new DepartureStatistics(temp).start();
     }
     if(shutDownHook == null) {
-      shutDownHook = new Thread() { public void run() {
+      shutDownHook = new Thread() { @Override
+      public void run() {
         for(DeviationTemp dt : deviations.values()) {
           if(!dt.save()) {
             Debug.print(getClass(), "Unable to save statistic: "+dt);

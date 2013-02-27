@@ -15,7 +15,8 @@ public class Box {
 		String lng1,lng2,lat1,lat2;
 		private boolean small;
 		
-		public String toString() {
+		@Override
+    public String toString() {
 			StringBuilder b = new StringBuilder(lat1);
 			b.append("|");
 			b.append(lng1);
@@ -27,11 +28,13 @@ public class Box {
 		}
 		
 		
-		public boolean equals(Object o) {
+		@Override
+    public boolean equals(Object o) {
 			return ((Box)o).toKey().equals(toKey());
 		}
 		
-		public int hashCode() {
+		@Override
+    public int hashCode() {
 			return toKey().hashCode();
 		}
 		

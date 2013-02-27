@@ -81,6 +81,7 @@ public class CustomAutoComplete extends AutoCompleteTextView {
     showView(R.id.img2);
   }
 
+  @Override
   public boolean onKeyPreIme(int keyCode, KeyEvent event) {
     if (keyCode == KeyEvent.KEYCODE_BACK &&
         event.getAction() == KeyEvent.ACTION_UP) {
@@ -96,6 +97,7 @@ public class CustomAutoComplete extends AutoCompleteTextView {
                                  R.layout.textview, items);
 
     Runnable showDropDown = new Runnable() { 
+      @Override
       public void run() {
         setAdapter(adapter); 
         CustomAutoComplete.this.showDropDown();
@@ -112,6 +114,7 @@ public class CustomAutoComplete extends AutoCompleteTextView {
 
     progress.setVisibility(0);
     fetchThread = new Thread() {
+      @Override
       public void run() {
         try {
           ContentLoader c = ContentLoader.newContentLoader();

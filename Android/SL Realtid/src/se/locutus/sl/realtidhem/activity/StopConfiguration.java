@@ -53,6 +53,7 @@ public class StopConfiguration extends Activity  {
   private CustomAutoComplete autoText;
   private String[] TRAFFICTYPENAMES;
 
+  @Override
   public void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     wasCreated = true;
@@ -244,7 +245,8 @@ public class StopConfiguration extends Activity  {
     Toast.makeText(this, getResources().getString(R.string.patience),
                    Toast.LENGTH_LONG).show();
 
-    Runnable r = new Runnable(){ public void run() {
+    Runnable r = new Runnable(){ @Override
+    public void run() {
       try {
         Thread.sleep(50);
       } catch (InterruptedException e) {
@@ -379,6 +381,7 @@ public class StopConfiguration extends Activity  {
       alertbox.setMessage(R.string.errorStartHelper);
       alertbox.setTitle(R.string.errorStart);
       alertbox.setNegativeButton(getBaseContext().getResources().getText(R.string.ok),  new DialogInterface.OnClickListener() {
+        @Override
         public void onClick(DialogInterface arg0, int arg1) {
           arg0.dismiss();
           StopConfiguration.this.finish();
@@ -422,6 +425,7 @@ public class StopConfiguration extends Activity  {
     AlertDialog.Builder builder = new AlertDialog.Builder(StopConfiguration.this);
     builder.setTitle(R.string.choosetransport);
     builder.setItems(TRAFFICTYPENAMES, new DialogInterface.OnClickListener() {
+      @Override
       public void onClick(DialogInterface dialog, int item) {
         switch( item ) { 
           case 0: 
@@ -455,7 +459,8 @@ public class StopConfiguration extends Activity  {
      cDialog = ProgressDialog.show(StopConfiguration.this, StopConfiguration.this.getString(R.string.wait), StopConfiguration.this.getString(R.string.loading), true,false);
      cDialog.show();
      
-     (new Thread() { public void run() {
+     (new Thread() { @Override
+    public void run() {
        int trafficTypeIndex = settings.getInt("ttype"+getWidgetSuffix(),0);
        String nurl;
          if(trafficTypeIndex== ContentExtractors.COMBINED)
@@ -469,7 +474,8 @@ public class StopConfiguration extends Activity  {
         cDialog.dismiss();
         cDialog = null;
       }
-      StopConfiguration.this.runOnUiThread(new Runnable() { public void run() { StopConfiguration.this.selectLine(data); }});
+      StopConfiguration.this.runOnUiThread(new Runnable() { @Override
+      public void run() { StopConfiguration.this.selectLine(data); }});
 
      }}).start();
    }
@@ -513,7 +519,8 @@ public class StopConfiguration extends Activity  {
         AlertDialog.Builder builder = new AlertDialog.Builder(StopConfiguration.this);
         builder.setTitle(R.string.confirmTransport);
         builder.setItems(items,  new DialogInterface.OnClickListener() {
-         public void onClick(DialogInterface dialog, int item) {  
+         @Override
+        public void onClick(DialogInterface dialog, int item) {  
                 edit.putInt("sindex"+getWidgetSuffix(), item);
                 String sname = (String)items[item];
               TextView v = (TextView)StopConfiguration.this.findViewById(R.id.deps);
@@ -583,6 +590,7 @@ public class StopConfiguration extends Activity  {
 
     DialogInterface.OnClickListener onAbortClick =
         new DialogInterface.OnClickListener() {
+          @Override
           public void onClick(DialogInterface arg0, int arg1) {
             arg0.dismiss();
          }
@@ -590,6 +598,7 @@ public class StopConfiguration extends Activity  {
 
     DialogInterface.OnClickListener onOKClick = 
         new DialogInterface.OnClickListener() {
+          @Override
           public void onClick(DialogInterface arg0, int arg1) {
             HashSet<String> selectedDepartures = new HashSet<String>();
             for(int i = 0; i < itemChecked.length; i++) {

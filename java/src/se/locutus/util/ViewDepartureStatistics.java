@@ -3,13 +3,10 @@ package se.locutus.util;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.text.DecimalFormat;
 import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
-
-import org.apache.http.HttpRequest;
 
 import se.locutus.db.SQLWrapper;
 import se.locutus.departuredata.Departure;

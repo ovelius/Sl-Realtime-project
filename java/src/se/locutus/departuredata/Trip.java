@@ -72,6 +72,7 @@ public class Trip implements Comparable<Trip> {
       this.departure = start.getTime();
     }
 
+    @Override
     public String toString() {
       return origin;
     }
@@ -383,6 +384,7 @@ public class Trip implements Comparable<Trip> {
     return i; 
   }
 
+  @Override
   public String toString() {
     return PRINTSTAMP.format( this.startTime )+" "+this.allTransports;
   }

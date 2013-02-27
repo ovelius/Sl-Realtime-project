@@ -89,6 +89,7 @@ public class DeviationsRPC implements RPCRemote {
   }
 
   private class UpdateThread extends Thread{
+    @Override
     public void run() {
       try {
         Document doc = DocumentManager.getDocument(URI);

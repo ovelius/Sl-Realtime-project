@@ -112,6 +112,7 @@ public class MetroDepartures extends Departures {
   }
 
 
+  @Override
   public String toString() {
     return this.departures.toString();
   }

@@ -106,6 +106,7 @@ public class MetroDeparture extends Departure {
     return line;
   }
 
+  @Override
   public String getTTS(String lang, String min){
     try {
       int i = this.DisplayRow1.indexOf(" ");
@@ -200,6 +201,7 @@ public class MetroDeparture extends Departure {
     return DisplayRow2;
   }
 
+  @Override
   public String toString() {
     return this.DisplayRow1+"\n"+this.DisplayRow2;
   }

@@ -92,7 +92,8 @@ public class Deviation {
 		return details;
 	}
 	
-	public String toString() {
+	@Override
+  public String toString() {
 		return "<" + lineScope.toString() + "> : ("+from+"-"+to+")" + details; 
 	}
 }

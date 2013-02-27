@@ -307,7 +307,8 @@ public class MessageTemp implements Comparable<MessageTemp> {
 	}
 
 
-	public String toString() {
+	@Override
+  public String toString() {
 		String s = PRINTSTAMP.format(new Date(this.start));
 		String st = PRINTSTAMP.format(new Date(this.stop));
 		return nr+":"+text+" ("+s+" - "+st+") valid:"+initialized;

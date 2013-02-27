@@ -25,6 +25,7 @@ public class ServiceThreads {
       this.service = service;
     }
 
+    @Override
     public void run() {
       RemoteViews v = config.getNewRemoteViews();
       int id = config.getID();
@@ -78,6 +79,7 @@ public class ServiceThreads {
       this.counter = counter;
       this.service = service;
     }
+    @Override
     public void run() {
       RemoteViews v = config.getNewRemoteViews();
       int id = config.getID();
@@ -121,6 +123,7 @@ public class ServiceThreads {
       this.service = service;
     }
 
+    @Override
     public void run() {
       long start = config.runUpdate;
       if (config.isStale(start)) {

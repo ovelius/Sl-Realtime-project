@@ -180,7 +180,8 @@ public class Message {
 		return new Message(api);
 	}
 	
-	public String toString() {
+	@Override
+  public String toString() {
 		return api+" "+longMessage+" "+url;
 	}
 	public boolean expired() {

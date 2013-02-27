@@ -53,7 +53,8 @@ public class ConnectionManager implements RPCStat {
 		}
 	}
 	
-	public void getStatistics(Map<String, String> map,
+	@Override
+  public void getStatistics(Map<String, String> map,
 			HttpServletRequest request, boolean write) {
 		
 		DecimalFormat df = new DecimalFormat("##.#");

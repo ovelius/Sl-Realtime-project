@@ -3,6 +3,8 @@ package se.locutus.sl.realtidhem.test.util;
 import java.util.HashMap;
 import java.util.Map;
 
+import android.content.Intent;
+
 import se.locutus.sl.realtidhem.config.WidgetConfiguration;
 import se.locutus.sl.realtidhem.util.ContentLoader;
 import se.locutus.sl.realtidhem.util.UpdatePolicy;
@@ -36,5 +38,11 @@ public class UpdateServiceTester extends se.locutus.sl.realtidhem.service.Update
   }
   public UpdatePolicy getUpdatePolicy() {
     return updatePolicy;
+  }
+  public boolean loadData(ContentLoader c, WidgetConfiguration config, long start) {
+    return super.loadData(c, config, start);
+  }
+  public void sendUpdatePolicyIntent(Intent intent) {
+    updatePolicy.onReceive(this, intent);
   }
 }

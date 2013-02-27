@@ -48,6 +48,7 @@ public class AlertBoxHelper {
     }
     alertbox.setNeutralButton(context.getResources().getText(R.string.ok),
       new DialogInterface.OnClickListener() {
+        @Override
         public void onClick(DialogInterface arg0, int arg1) {
           arg0.dismiss();
           if(cont != null)

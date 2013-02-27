@@ -23,7 +23,7 @@ public class BallGraphics {
     paint.setStyle(Paint.Style.FILL);
   }
 
-  public static void initDraw() {    
+  public static void initDraw() {
     image = Bitmap.createBitmap(WIDTH_HEIGHT, WIDTH_HEIGHT,
                               Bitmap.Config.ARGB_8888);
     canvas = new Canvas(image);

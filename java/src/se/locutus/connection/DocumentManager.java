@@ -4,11 +4,9 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.StringReader;
-import java.util.HashMap;
 import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
-import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
 
@@ -16,7 +14,6 @@ import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
-import se.locutus.departuredata.Departures;
 import se.locutus.util.Constants;
 import se.locutus.util.Debug;
 import se.locutus.util.Entry;
@@ -181,6 +178,7 @@ public class DocumentManager implements RPCStat {
 
   public static void fetchInNewThread(final String uri, final long delay) {
     new Thread() {
+      @Override
       public void run() {
         try {
           sleep(delay);

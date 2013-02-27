@@ -91,6 +91,7 @@ public class HomeWidgetConfiguration extends WidgetConfiguration{
     }
   }
 
+  @Override
   public String getName() {
     if (infoText != null)
       return infoText;
@@ -184,6 +185,7 @@ public class HomeWidgetConfiguration extends WidgetConfiguration{
     return stopLng;
   }
 
+  @Override
   public boolean isBall() {
     return false;
   }
@@ -200,6 +202,7 @@ public class HomeWidgetConfiguration extends WidgetConfiguration{
      return this.accuracy > MIN_ACCURACY;
   }
 
+  @Override
   public boolean clicked(long time) {
     if( this.manualFrom==0 && !this.lock && this.badAccuracy()) {
       Intent i = new Intent(ctx, CloseConfig.class); // Configuration.class
@@ -216,26 +219,32 @@ public class HomeWidgetConfiguration extends WidgetConfiguration{
     return true;
   }
 
+  @Override
   public boolean hasMultipleLocations() {
     return true;
   }
   
+  @Override
   public boolean isAutomatiSelection() {
     return true;
   }
   
+  @Override
   public boolean isRightSelect() {
     return false;
   }
 
+  @Override
   public boolean isLeftSelect() {
     return false;
   }
 
+  @Override
   public boolean needUpdate(long time) {
      return lock && (time-lastUpdate > (UpdateService.UPDATE_TIMEOUT-dataAge));
   }
 
+  @Override
   public void feedPostion(double la, double ln,float accuracy, long time) {
     this.lat = la;
     this.lng = ln;

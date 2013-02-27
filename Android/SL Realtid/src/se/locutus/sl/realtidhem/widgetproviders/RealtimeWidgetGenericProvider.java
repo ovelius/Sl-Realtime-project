@@ -86,6 +86,7 @@ public class RealtimeWidgetGenericProvider extends AppWidgetProvider {
     }
   }
 
+  @Override
   public void onUpdate(Context context, AppWidgetManager appWidgetManager,
                        int[] widgetIds) {
     UpdateService service = UpdateService.getInstance();

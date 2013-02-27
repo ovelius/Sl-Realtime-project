@@ -49,7 +49,7 @@ public class UpdatePolicy extends BroadcastReceiver {
   public UpdatePolicy(UpdateService service, String launcherPkg) {
     am = (ActivityManager)service.getSystemService(Context.ACTIVITY_SERVICE);
     this.service = service;
-    if (launcherPkg == null) {
+    if (launcherPkg == null || !launcherPkg.startsWith("se.locutus.sl.realtidhem")) {
       this.launcherPkg = findLauncher();
     } else {
       this.launcherPkg = launcherPkg;
@@ -110,8 +110,8 @@ public class UpdatePolicy extends BroadcastReceiver {
     launcherPkg = findLauncher();
     return launcherPkg;
   }
+
   private String findLauncher() {
-    String thisPkg = getClass().getPackage().getName();
     ActivityManager am =
         (ActivityManager)service.getSystemService(Context.ACTIVITY_SERVICE);
 
@@ -122,7 +122,7 @@ public class UpdatePolicy extends BroadcastReceiver {
         if (cn == null) continue;
         String pkg = cn.getPackageName();
 
-        if (!pkg.equals(thisPkg))
+        if (!pkg.startsWith("se.locutus.sl.realtidhem"))
           return pkg;
       }
     }
@@ -198,9 +198,9 @@ public class UpdatePolicy extends BroadcastReceiver {
         }
       }
     } else if (action.equals(Intent.ACTION_BATTERY_LOW)) {
-      this.batteryOk = true;
-    } else if (action.equals(Intent.ACTION_BATTERY_OKAY)) {
       this.batteryOk = false;
+    } else if (action.equals(Intent.ACTION_BATTERY_OKAY)) {
+      this.batteryOk = true;
     }
   }
 }

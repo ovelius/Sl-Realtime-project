@@ -8,7 +8,6 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import se.locutus.connection.RPCRemote;
-import se.locutus.util.Debug;
 
 public class MetroRPC implements RPCRemote {
 

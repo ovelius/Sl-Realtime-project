@@ -184,10 +184,10 @@ public class SyncrhonousDataFetcher {
         try {
           o.wait(5000);
         } catch (InterruptedException e) {
-          locks.remove(siteId); //self corrected
           return null;
         }
       }
+      locks.remove(siteId); // Make sure lock is not persisted.
       return cache.get(siteId);
     }
   }

@@ -1,21 +1,11 @@
 package se.locutus.connection;
 
 import java.io.BufferedInputStream;
-import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
-import java.io.PrintStream;
-import java.io.Writer;
 import java.net.UnknownHostException;
-import java.security.Security;
-import java.text.DecimalFormat;
-import java.util.ArrayList;
 import java.util.Map;
-import java.util.Scanner;
-
-import javax.net.ssl.SSLSession;
 import javax.net.ssl.SSLSocket;
 import javax.net.ssl.SSLSocketFactory;
 import javax.servlet.http.HttpServletRequest;
@@ -121,6 +111,7 @@ public class HTTPSConnection extends Thread {
     this.requestData = data;
   }
 
+  @Override
   public void run() {
     String line = null;
     try {
@@ -222,7 +213,8 @@ public class HTTPSConnection extends Thread {
    
 
    
-   public String toString() {
+   @Override
+  public String toString() {
      return "https://"+this.host+" (Last used ms ago:"+(System.currentTimeMillis()-this.lastUsed)+", response time:"+lastResponseTime+")";
    }
    

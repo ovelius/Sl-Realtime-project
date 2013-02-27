@@ -2,15 +2,12 @@ package se.locutus.util;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.io.RandomAccessFile;
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.Map;
-import java.util.Scanner;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -122,6 +119,7 @@ public class Stat implements RPCStat  {
     }
   }
 
+  @Override
   public void getStatistics(Map<String, String> map,
       HttpServletRequest request, boolean write) {
 

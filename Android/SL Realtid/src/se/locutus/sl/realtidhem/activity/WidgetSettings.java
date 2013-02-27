@@ -92,6 +92,7 @@ public class WidgetSettings extends Activity {
 
   public final int MY_DATA_CHECK_CODE = 0x11;
 
+  @Override
   protected void onActivityResult(int requestCode, int resultCode,
                                   Intent data) {
     if (requestCode == MY_DATA_CHECK_CODE) {
@@ -155,6 +156,7 @@ public class WidgetSettings extends Activity {
     }
 
     clickHandler = new View.OnClickListener() {
+      @Override
       public void onClick(View v) {
         int theme = 1;
         int img = -1;
@@ -217,6 +219,7 @@ public class WidgetSettings extends Activity {
     showDialog(THEMEDIALOG);
   }
 
+  @Override
   protected Dialog onCreateDialog(int id) {
     try { cDialog.dismiss(); } catch (Exception e) {};
 

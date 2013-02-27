@@ -219,6 +219,7 @@ public class Departures {
     return departures;
   }
 
+  @Override
   public String toString() {
     return this.departures.toString();
   }

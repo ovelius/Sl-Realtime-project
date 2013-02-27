@@ -38,6 +38,7 @@ public class SQLWrapper extends Thread {
     }
   }
 
+  @Override
   public void run() {
     Debug.print(SQLWrapper.class,"Shutting down DB-connection");
     if( con != null) {

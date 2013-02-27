@@ -3,8 +3,6 @@ package se.locutus.sl.realtidhem.activity;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Locale;
-import java.util.Set;
-
 import se.locutus.sl.realtidhem.R;
 import se.locutus.sl.realtidhem.StopAdapter;
 import se.locutus.sl.realtidhem.config.ConfigurationManager;
@@ -68,6 +66,7 @@ public class ListStops extends ListActivity {
 
     ListView lv = getListView();
     lv.setOnItemClickListener(new OnItemClickListener() {
+      @Override
       public void onItemClick(AdapterView<?> parent, View view,
           int position, long id) {
         if (launchTime+600 < System.currentTimeMillis() && TabSettingsHost.hasConfig()) {
@@ -150,7 +149,8 @@ public class ListStops extends ListActivity {
   }
 
   private void reconfigureAndRefreshList() {
-    new Thread() { public void run() {
+    new Thread() { @Override
+    public void run() {
       try {
         Thread.sleep(200);
       } catch (InterruptedException e) {
@@ -159,7 +159,8 @@ public class ListStops extends ListActivity {
       SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getBaseContext());
       WidgetConfiguration config = TabSettingsHost.getConfig();
       config.reconfigure(settings);
-      runOnUiThread(new Runnable() { public void run(){ refreshList(); }});
+      runOnUiThread(new Runnable() { @Override
+      public void run(){ refreshList(); }});
     }}.start();
   }
 
@@ -193,6 +194,7 @@ public class ListStops extends ListActivity {
       .setIcon(android.R.drawable.ic_dialog_alert)
       .setTitle(R.string.like).setMessage(R.string.rate)
       .setPositiveButton(R.string.giverating, new DialogInterface.OnClickListener() {
+      @Override
       public void onClick(DialogInterface dialog, int whichButton) {
         String pname = this.getClass().getPackage().getName();
         Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id="+pname));
@@ -214,6 +216,7 @@ public class ListStops extends ListActivity {
         }
       })
       .setNegativeButton(R.string.ratelater, new DialogInterface.OnClickListener() {
+        @Override
         public void onClick(DialogInterface dialog, int whichButton) {
           edit.putInt("nextRate", created+20);
           edit.commit();
@@ -403,6 +406,7 @@ public class ListStops extends ListActivity {
     builder.setTitle("Välj en sparad konfiguration"); 
     builder.setAdapter(new ArrayAdapter<String>(this, R.layout.textview, files),
                        new DialogInterface.OnClickListener() {
+      @Override
       public void onClick(DialogInterface dialog, int which) {
         FileSettings n = new FileSettings(baseDir+files.get(which));
         n.setId(mAppWidgetId);
@@ -425,6 +429,7 @@ public class ListStops extends ListActivity {
       }
     });
     builder.setNegativeButton(R.string.abort,  new DialogInterface.OnClickListener() {
+      @Override
       public void onClick(DialogInterface arg0, int arg1) {
         arg0.dismiss();
       }
@@ -444,6 +449,7 @@ public class ListStops extends ListActivity {
     input.setText("config");
 
     alert.setPositiveButton("Spara", new DialogInterface.OnClickListener() {
+    @Override
     public void onClick(DialogInterface dialog, int whichButton) {
       String value = input.getText().toString();
 
@@ -461,6 +467,7 @@ public class ListStops extends ListActivity {
       }
     });
     alert.setNegativeButton(R.string.abort, new DialogInterface.OnClickListener() {
+      @Override
       public void onClick(DialogInterface dialog, int whichButton) {
         dialog.dismiss();
       }
@@ -504,6 +511,7 @@ public class ListStops extends ListActivity {
     builder.setTitle("Välj en widget"); 
     builder.setAdapter(new ArrayAdapter<String>(this, R.layout.textview, values),
                        new DialogInterface.OnClickListener() {
+      @Override
       public void onClick(DialogInterface dialog, int which) {
 
         int selectedId = ids[which];
@@ -514,6 +522,7 @@ public class ListStops extends ListActivity {
       }
     });
     builder.setNegativeButton(R.string.abort,  new DialogInterface.OnClickListener() {
+      @Override
       public void onClick(DialogInterface arg0, int arg1) {
         arg0.dismiss();
       }
@@ -548,7 +557,8 @@ public class ListStops extends ListActivity {
   public void AddClick(View target) {
     if (launchTime+600 < System.currentTimeMillis()) {
       if(getListAdapter() != null &&  getListAdapter().getCount() > 0) {
-        Runnable r = new Runnable(){ public void run(){ addLocation(); } };
+        Runnable r = new Runnable(){ @Override
+        public void run(){ addLocation(); } };
         AlertBoxHelper.displayOnTimeAlertBox(this,R.string.locationTitle, R.string.locationTooltip, r);
       } else {
         addLocation();

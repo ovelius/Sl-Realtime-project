@@ -61,7 +61,7 @@ public class WidgetConfiguration implements RPCLocal{
   private boolean automaticSelection = true;
   private boolean rightSelect = true;
   private boolean leftSelect = true;
-  protected boolean tts = false;
+  protected String ttsLocale = null;
 
   private boolean minimizeText = false;
   private int themeIndex = 1;
@@ -103,7 +103,9 @@ public class WidgetConfiguration implements RPCLocal{
     this.automaticSelection = locations.length > 1 &&  settings.getBoolean("autoselect"+id, true);
     this.leftSelect = settings.getBoolean("leftselect"+id, true);
     this.rightSelect = settings.getBoolean("rightselect"+id, true);
-    this.tts = settings.getBoolean("tts"+id, false);
+    if(settings.getBoolean("tts"+id, false)) {
+      this.ttsLocale = settings.getString("locale", "sv");
+    }
     this.widgetSize = settings.getInt("widgetSize"+id, WIDGET_SIZE_NORMAL);
     this.minimizeText = settings.getBoolean("minlength"+id, isSmallFormat());
 
@@ -304,6 +306,7 @@ public class WidgetConfiguration implements RPCLocal{
     this.tempName = name;
   }
 
+  @Override
   public void sendMessage(HashMap<String, String> params, int widgetId, int stopIndex) {
 
     if (tempName != null && (lastUpdate > this.tempExpires || lastClick > this.tempExpires)) {
@@ -340,8 +343,8 @@ public class WidgetConfiguration implements RPCLocal{
     }
     params.put("a", String.valueOf(UpdateService.API_VERSION));
 
-    if (this.tts) {
-      params.put("tts", "service.getLocale()");
+    if (ttsLocale != null) {
+      params.put("tts", ttsLocale);
     }
   }
 
@@ -401,7 +404,7 @@ public class WidgetConfiguration implements RPCLocal{
     if (j.has("tts")) {
       TextToSpeech tts = service.getTtsengine();
       if (tts != null ) {
-        if (this.tts)
+        if (this.ttsLocale != null)
           tts.speak(j.getString("tts"), TextToSpeech.QUEUE_FLUSH, null);
       }
     }
@@ -474,11 +477,7 @@ public class WidgetConfiguration implements RPCLocal{
   public boolean useSeconds() {
     return this.useSeconds > 0;
   }
-  
-  public boolean isTTS() {
-    return this.tts;
-  }
-  
+
   public boolean isSmallFormat() {
     return this.widgetSize > 0;
   }
@@ -568,7 +567,6 @@ public class WidgetConfiguration implements RPCLocal{
     edit.putBoolean("autoselect"+id, this.automaticSelection);
     edit.putBoolean("leftselect"+id, this.leftSelect);
     edit.putBoolean("rightselect"+id, this.rightSelect);
-    edit.putBoolean("tts"+id, this.tts);
     edit.putInt("widgetSize"+id, this.widgetSize);
     edit.putBoolean("minlength"+id, this.minimizeText);
     edit.putInt("stopCount"+id, this.locations.length);

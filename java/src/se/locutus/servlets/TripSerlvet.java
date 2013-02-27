@@ -12,7 +12,6 @@ import javax.servlet.http.HttpServletResponse;
 
 import se.locutus.MessageRPC;
 import se.locutus.SyncrhonousTripFetcher;
-import se.locutus.db.Message;
 import se.locutus.db.PosCalc;
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
@@ -41,6 +40,7 @@ public class TripSerlvet extends HttpServlet {
   /**
    * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
    */
+  @Override
   public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
     long time = System.currentTimeMillis();
@@ -113,6 +113,7 @@ public class TripSerlvet extends HttpServlet {
   /**
    * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
    */
+  @Override
   protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
     // TODO Auto-generated method stub
   }
