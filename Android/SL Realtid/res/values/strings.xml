@@ -9,20 +9,12 @@
 	<string name="deviationhelper">These are the current deviations for your selected connections. Dismiss them by touching them. You can view them later in the context menu.</string>
 	
 	<string name="versionTitle">New version!</string>
-	<string name="donateSMS">SMS Donation</string>
 	
 	<string name="giverating">Rate it</string>
 	
 	    <string name="saveConfig">Save to file</string>
 	    <string name="loadConfig">Load from file</string>
-	    
-   <string name="donateTitle">Donate/message users</string>
-   <string name="donateText">Sending a text message starting with "realtidsms" followed by any optional text you wish to 72550 will temporary set the idle message for all users of the app.
-        The message costs 10 SEK plus an operator charge, and will be considered a donation. 
-       </string>
-   	 <string name="donateText2">
-        Sending "realtidsms Feedback? ovelius@kth.se" will set the message as the picture shows. The message will be visible about half a day.</string>
-    
+	
     <string name="temporary">Temporary show information close to me</string>
     <string name="temporaryUnlock">Unlock temporary stop</string>
 	
@@ -43,14 +35,14 @@
 	<string name="showTrip">Show stop on map</string>
 	<string name="showDeviations">Show current deviations</string>
 	  
-	<string name="addStop">Tap "Add stop..."</string>
+	<string name="addStop">Tap "Add stop&#8230;"</string>
 	<string name="freeSearch">Search:</string>
 	<string name="chooseCloseBy">Choose a stop nearby:</string>
 	<string name="pressBack">Press the Back button when finished to save settings!</string>
 
   <string name="moveup">Move up in list</string>
   <string name="movedown">Move down in list</string>
-  <string name="movetoanother">Move to...</string>
+  <string name="movetoanother">Move to&#8230;</string>
 
 	<string name="minlength">Remove linenumber and shorten \'min\' to \'m\'</string>    
 	    
@@ -87,14 +79,11 @@
 	<string name="realtimeoptions">Widget-options</string>
 	
 	<string name="travelhelper">When you lock this widget to a trip,the realtime departures for all the connections will show as you travel</string>
-	
-	
-	<string name="donateMessage">Donate/message all users</string>    
-	    
+
 	<string name="help">Show help</string>
 	
 	
-	<string name="reload">Reloading stops...</string>
+	<string name="reload">Reloading stops&#8230;</string>
 	
 	<string name="patience">Type the name of your stop. Be patient! It could take a couple of seconds.</string>
 	
@@ -109,39 +98,27 @@
 	<string name="donotshow">Do not show this message again</string>
 	
 	<string name="reconfigure">Stops that will show:</string>
-	
-	<string name="oldVersion">Old version</string>
-	<string name="oldVersionHelper">Touch to update</string>
-	
-	<string name="configureMore">More stops?</string>
-	<string name="configureMoreHelper">Do you want to show more stops on the same widget? The departures will show for the stop that is closest to you. Please don\'t use stops too close to each other or this will not work!</string>
-	
-	<string name="finished">Finished!</string>
-	
-	
+
 	<string name="tooFar1">Too far away</string>
 	<string name="tooFar2">You are too far from the nearest configured stop.</string>
 	
 	
-	<string name="addOne">Add stop...</string>
-	<string name="addMore">Add additional stops?</string>
-	
-	
-	
+	<string name="addOne">Add stop&#8230;</string>
+
 	<string-array name="updateTryManual">
-        <item>Updating...</item>
+        <item>Updating&#8230;</item>
         <item>Doing it!</item>
-        <item>Trying...</item>
-        <item>You touching me..</item>
+        <item>Trying&#8230;</item>
+        <item>You touching me</item>
         <item>Does not make this faster?</item>
-        <item>Probably waiting...</item>
+        <item>Probably waiting&#8230;</item>
         <item>Actually, touching is</item>
         <item>offensive.</item>
         <item>That\'s it</item>
         <item>A pizza with depth a</item>
         <item>and radius z</item> 
         <item>has a volume of pi z z a.</item> 
-        <item>Have you heard the one...</item>    
+        <item>Have you heard the one&#8230;</item>    
 		<item >One more? Go on!</item>
 		<item>helium floats into a bar</item> 
 		<item>The bartender says:</item>
@@ -178,22 +155,13 @@
    	<string name="homeHelp1">With this widget-type you select your destination(or "home"). When updated the widget will scan for nearby stops and search for suitable travel arrangements from those stops. 
    	    The most suitable one will be displayed. Touch a widget twice to lock the widget to a trip. It will then show the departures for this trip in real-time as you travel. THIS IS A TEST FEATURE, PLEASE SEND ME FEEDBACK</string>
 	<string name="showMap">Show on map</string>
-	
-	<string name="buy">Buy now!</string>
-	
+
 	<string name="manually">Manual update</string>
 	<string name="batteryLow">Oops! Battery low!</string>
 	<string name="clickToUpdate">Touch me to update</string>
-	<string name="clickToConfigure">Tap twice for settings</string>
-	
-	<string name="updateSoon">Updating within 15 seconds</string>
-	<string name="updateVerySoon">Updating within 4 seconds</string>
-	<string name="clickToUpdateDirty">Touch me if you can\'t wait</string>
-	
-	
+	<string name="updateVerySoon">Updating within %1$d seconds</string>
 	<string name="introDialog">The basics</string>
-	
-	    
+
 	<string name="clickableHelp">Depending on where you touch, different things will happen: </string>
 	<string name="clickableA">A - touching this area allows you to quickly change the stop that the widget shows. You can activate/deactive them individually.</string>
 	<string name="clickableB">B - Touching this area will update the information on the widget. Touch multiple times to reconfigure a widget</string>
@@ -215,13 +183,11 @@
         <string name="commonsettings">General settings</string>
         
     <string name="wait">Wait..</string>
-    <string name="theme">Choose appearence</string>
+    <string name="theme">Choose appearance</string>
     <string name="departures">Choose departures</string>
     
     
-    <string name="loading">Fetching data...</string>
-    <string name="continuemsg">continue</string>
-    <string name="welcome">Welcome!</string>
+    <string name="loading">Fetching data&#8230;</string>
 
         <string name="shortNames">Short names</string>
         <string name="shortNamesHelper">Try to shorten long names</string>
@@ -234,19 +200,13 @@
         
     <string name="departureError">No departures found. This means there are no stored departures for this stop. Try again when you know there\'s traffic departing this stop within an hour. Found departures will be stored permanently. </string>
     <string name="dataLoadError">Could not fetch data. Please report this to erik.ovelius@gmail.com if you think this is an error.</string>
-    <string name="trafficConnectionError">This stop has no connection with the traffic type you have choosen, or there is currently no traffic here. Try again later.</string>
-    
-    <string name="errorExplain">An error occurred: </string>
+    <string name="trafficConnectionError">This stop has no connection with the traffic type you have chosen, or there is currently no traffic here. Try again later.</string>
+
     <string name="error">An error occurred</string>
-    
     <string name="offline">Offline</string>
     <string name="offlineMsg">Could not fetch data. Are you connected to the Internet?</string>
     
     <string name="confirmTransport">Confirm your transport</string>
-    <string name="confirmDirection">Which way do you want to go?</string>
-    <string name="directionHelper">If this information appears to be wrong, try again in a couple of seconds.</string>
-    
-    <string name="finishedHelper">Your widget is created! It could take a couple of extra seconds for it to get started.</string>
     <string name="ok">OK</string>
     <string name="abort">Abort</string>
     <string name="takeHome">Closest way home(beta)</string>
@@ -285,13 +245,9 @@
     <string name="setStop">Stop:</string>
     <string name="setType">Traffic type:</string>
     <string name="setDepartures">Departures:</string>
-    <string name="setDirection">Direction:</string>
     <string name="setLooks">Looks:</string>
     <string name="setColor">Text color:</string>
-     <string name="bgColor">Background color:</string>
-   
-    
-    
+
     <string name="report">Visit community support page(Google+)</string>
     <string name="reportMail">Report problem via mail</string>
     
@@ -336,40 +292,18 @@
     
     <string name="showTime">Will only show this stop for 10 minutes.</string>
     
-    <string name="limit">Limit</string>
-    <string name="limitText">Sorry! The free version of this app only allows you to manage two stops on two widgets, or three stops on one widget. Buy the full version to add as many as you like =)</string>
-    <string name="limitText2">Sorry! The free version of this app only allows you to manage two stops on two widgets, or three stops on one widget. Buy the full version to add as many as you like =)</string>
-   	<string name="limitTextHome">Sorry! This function uses a lot of capacity on my server and is therfore not available in the free version of this app. Buy the full version to use this app to its fullest potential =)</string>
-  
-         
-         
-    <string name="setup">Settings</string>
-    <string name="useMenu">Use the menu button to change settings</string>
- 
-    <string name="noInfo">No information available</string>
-    <string name="noInfoHelper">could be loaded. Try again later.</string>
-    
-    <string name="backgroundDataError">Background data missing</string>
-    <string name="backgroundDataErrorHelper">Activate background data access!</string>
-    
     <string name="netError">No network</string>
     <string name="netErrorHelper">Could not find an active network</string>
     
     
     <string name="locationTitle">More stops</string>
     <string name="locationTooltip">When you add more stops, the widget will display two options for changing the stop: Tapping right or left on the widget and/or automatic selection using your geographic position.</string>
-    
-    <string name="locationHelper">Location not activated. You cannot add more stops without enabling location. Change your settings and try again.</string>
-    
+
     <string name="locationError">No location</string>
     <string name="locationErrorHelper">Activate location in settings</string>
-    
-    <string name="locationNotFound">Stop error</string>
-    <string name="locationNotFoundHelper">Stop position not available. Try recreating this widget.</string>    
-    
+
     <string name="chooseStop">Choose a stop</string>
     <string name="chooseDeps">Choose departures</string>
-    <string name="chooseDir">Choose a way</string>
     <string name="chooseOne">Choose one</string>
     
 </resources>

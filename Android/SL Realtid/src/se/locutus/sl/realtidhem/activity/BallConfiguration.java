@@ -1,5 +1,6 @@
 package se.locutus.sl.realtidhem.activity;
 
+import se.locutus.sl.realtidhem.R;
 import se.locutus.sl.realtidhem.config.WidgetConfiguration;
 import android.app.Activity;
 import android.appwidget.AppWidgetManager;

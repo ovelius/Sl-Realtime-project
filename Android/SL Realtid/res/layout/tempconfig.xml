@@ -1,98 +1,104 @@
 <?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:orientation="vertical" >
 
+    <ProgressBar
+        android:id="@+id/progress"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center"
+        android:indeterminate="true"
+        android:minHeight="48dp" />
 
-  <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-      android:layout_width="fill_parent"
-      android:layout_height="fill_parent"
-      android:orientation="vertical">
-    <ProgressBar android:indeterminate="true"
-                 android:layout_width="48dp"  
-                 android:layout_height="48dp"
-                 android:layout_gravity="center"
-                 android:minHeight="48dp" 
-                 android:id="@+id/progress" />
-
-    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-                  android:layout_width="fill_parent"
-                  android:layout_height="wrap_content" 
-                  android:orientation="vertical"
-                  android:visibility="invisible"
-                  android:id="@+id/chooseStop">
-      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  
-                android:text="@string/freeSearch"
-                android:textAppearance="?android:attr/textAppearanceMedium" />
-      <FrameLayout    xmlns:android="http://schemas.android.com/apk/res/android"
-          android:layout_width="fill_parent"
-          android:layout_gravity="right"
-          android:layout_height="75dip">
-        <se.locutus.sl.realtidhem.CustomAutoComplete 
-            android:id="@+id/autocomplete_station"
-            android:layout_height="wrap_content"
-            android:layout_width="fill_parent"
-            android:completionThreshold="3"
-            android:layout_gravity="bottom"
-            android:layout_marginLeft="10dp" android:layout_marginRight="14dp">
-        </se.locutus.sl.realtidhem.CustomAutoComplete>
-        <ProgressBar android:id="@+id/searching" 
-                     android:indeterminateOnly="true" 
-                     android:layout_width="26dp"  
-                     android:layout_marginRight="18dip"
-                     android:layout_marginBottom="14dip"
-                     android:layout_gravity="right|bottom" 
-                     android:layout_height="26dp" 
-                     android:visibility="gone" android:minHeight="20dip" />
-      </FrameLayout>
-      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  
-                android:text="@string/chooseCloseBy"
-                android:textAppearance="?android:attr/textAppearanceMedium" />
-      <ListView android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:id="@+id/liststops"></ListView>
-    </LinearLayout>
-    
-    <LinearLayout    xmlns:android="http://schemas.android.com/apk/res/android"
-    			android:layout_width="wrap_content"
-    			android:layout_height="fill_parent"
-  				android:orientation="vertical"
-  				
-  				>
-  				
-         <TextView
-       android:id="@+id/metroText"
-       android:layout_width="wrap_content"
-       android:layout_height="wrap_content"
-       android:text="Tunnelbana"
-       android:visibility="invisible"
-       android:textAppearance="?android:attr/textAppearanceMedium" />
-
-    <ListView 
-       android:visibility="invisible"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:id="@+id/chooseStop"
+        android:layout_width="fill_parent"
         android:layout_height="wrap_content"
-        android:id="@+id/listmetro">       
-   </ListView>
+        android:orientation="vertical"
+        android:visibility="invisible" >
 
-                  <TextView
-       android:id="@+id/depTextHour"
-       android:layout_width="wrap_content"
-       android:visibility="invisible"
-       android:layout_height="wrap_content"
-       android:text="Övriga avgångar inom en timme"
-       android:textAppearance="?android:attr/textAppearanceMedium" />
-  
-         
-   <ListView 
-       android:visibility="invisible"
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/freeSearch"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+
+        <FrameLayout
+            android:layout_width="fill_parent"
+            android:layout_height="75dip"
+            android:layout_gravity="right" >
+
+            <se.locutus.sl.realtidhem.CustomAutoComplete
+                android:id="@+id/autocomplete_station"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="14dp"
+                android:completionThreshold="3" >
+            </se.locutus.sl.realtidhem.CustomAutoComplete>
+
+            <ProgressBar
+                android:id="@+id/searching"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_gravity="right|bottom"
+                android:layout_marginBottom="14dip"
+                android:layout_marginRight="18dip"
+                android:indeterminateOnly="true"
+                android:minHeight="20dip"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/chooseCloseBy"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+
+        <ListView
+            android:id="@+id/liststops"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content" >
+        </ListView>
+    </LinearLayout>
+
+    <LinearLayout
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content" 
-        android:id="@+id/listdepartures">       
-   </ListView>
+        android:layout_height="fill_parent"
+        android:orientation="vertical" >
 
-      
+        <TextView
+            android:id="@+id/metroText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tunnelbana"
+            android:textAppearance="?android:attr/textAppearanceMedium"
+            android:visibility="invisible" />
 
+        <ListView
+            android:id="@+id/listmetro"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="invisible" >
+        </ListView>
 
+        <TextView
+            android:id="@+id/depTextHour"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Övriga avgångar inom en timme"
+            android:textAppearance="?android:attr/textAppearanceMedium"
+            android:visibility="invisible" />
 
-   </LinearLayout>
+        <ListView
+            android:id="@+id/listdepartures"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="invisible" >
+        </ListView>
+    </LinearLayout>
 
 </LinearLayout>
-

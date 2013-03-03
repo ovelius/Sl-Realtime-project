@@ -39,13 +39,6 @@ public class ConfigurationManagerTest extends AndroidTestCase {
     editor.commit();
   }
 
-  private void putBooleanSetting(String key, boolean value) {
-    SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getContext());
-    Editor editor = settings.edit();
-    editor.putBoolean(key, value);
-    editor.commit();
-  }
-
   private void addDummyConfiguration(int dummyId) {
     addDummyConfiguration(dummyId, 2);
   }

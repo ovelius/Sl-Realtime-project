@@ -6,8 +6,8 @@ import java.util.Map;
 import android.content.Intent;
 
 import se.locutus.sl.realtidhem.config.WidgetConfiguration;
+import se.locutus.sl.realtidhem.service.UpdatePolicy;
 import se.locutus.sl.realtidhem.util.ContentLoader;
-import se.locutus.sl.realtidhem.util.UpdatePolicy;
 
 public class UpdateServiceTester extends se.locutus.sl.realtidhem.service.UpdateService {
 

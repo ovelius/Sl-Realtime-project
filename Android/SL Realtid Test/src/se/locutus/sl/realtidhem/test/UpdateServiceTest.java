@@ -26,6 +26,9 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
   protected void setUp() throws Exception {
     super.setUp();
     SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getContext());
+    Editor editor = settings.edit();
+    editor.clear();
+    editor.commit();
     WidgetConfigurationTester config = new WidgetConfigurationTester(settings, DUMMY_ID, getContext());
     config.addDepartureStop().addSubWayStop();
     config.saveTo(settings, false);
@@ -63,6 +66,8 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     assertEquals(config.line1, "Test1");
     assertEquals(config.line2, "Test2");
     assertEquals(config.minLine, "");
+    assertEquals("http://anka.locutus.se/F?sid=9999&d=178 Kista,176 Hammarby Sjöstad&t=3&dev=y&a=" +
+        UpdateService.getAPIVersion(), ContentLoaderTester.getLastUrl());
   }
   public void testLoadBadData() {
     createService();
@@ -133,6 +138,8 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     assertEquals(config.line1, "Test1");
     assertEquals(config.line2, "Test2");
     assertEquals(config.minLine, "");
+    assertEquals("http://anka.locutus.se/F?sid=9999&d=178 Kista,176 Hammarby Sjöstad&t=3&dev=y&a=" +
+        UpdateService.getAPIVersion(), ContentLoaderTester.getLastUrl());
   }
 
   public void testUpdatePolicyStaleMessageOnManualScreenTurnOn() throws InterruptedException {

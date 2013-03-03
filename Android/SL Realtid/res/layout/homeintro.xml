@@ -1,41 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
- android:layout_width="wrap_content" android:layout_height="wrap_content">
- 
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content" >
 
- 
- <ScrollView android:id="@+id/ScrollView01"
- android:layout_width="wrap_content" android:layout_below="@+id/ImageView01"
- android:layout_height="wrap_content">
+    <ScrollView
+        android:id="@+id/ScrollView01"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" >
 
-<LinearLayout 
-    			android:layout_width="fill_parent"
-    			android:layout_height="fill_parent"
-  				android:orientation="vertical">
- 
-  <TextView  
- android:layout_width="wrap_content" android:textStyle="bold" android:textSize="16.5sp" android:layout_height="wrap_content"  android:text="@string/takeHome"  />
- <TextView  
- android:layout_width="wrap_content" android:layout_height="wrap_content"  android:text="@string/homeHelp1"  />
- 
-</LinearLayout>
- 
- </ScrollView>
+        <LinearLayout
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" >
 
- <Button
-     android:id="@+id/Button01"
-     android:layout_width="100sp"
-     android:layout_height="wrap_content"
-     android:layout_alignParentBottom="true"
-     android:layout_centerHorizontal="true"
-     android:text="OK" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/takeHome"
+                android:textSize="16.5sp"
+                android:textStyle="bold" />
 
- <CheckBox
-     android:id="@+id/notagainhome"
-     android:layout_width="wrap_content"
-     android:layout_height="wrap_content"
-     android:layout_above="@+id/Button01"
-     android:layout_alignParentLeft="true"
-     android:text="@string/donotshow" />
- 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/homeHelp1" />
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/Button01"
+        android:layout_width="100sp"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:text="@string/ok" />
+
+    <CheckBox
+        android:id="@+id/notagainhome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/Button01"
+        android:layout_alignParentLeft="true"
+        android:text="@string/donotshow" />
+
 </RelativeLayout>

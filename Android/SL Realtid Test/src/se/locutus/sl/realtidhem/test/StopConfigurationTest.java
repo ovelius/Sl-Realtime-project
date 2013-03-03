@@ -60,6 +60,7 @@ public class StopConfigurationTest extends ActivityInstrumentationTestCase2<Stop
     SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getActivity());
     return settings.getString(key, null);
   }
+
   private int getIntSetting(String key) {
     SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getActivity());
     return settings.getInt(key, -1);

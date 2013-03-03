@@ -1,7 +1,5 @@
 package se.locutus.sl.realtidhem.popups;
 
-import java.util.HashMap;
-
 import se.locutus.sl.realtidhem.DeviationMessageFilter;
 import se.locutus.sl.realtidhem.R;
 import se.locutus.sl.realtidhem.activity.TabSettingsHost;
@@ -164,6 +162,7 @@ public class RealtimeContextActivity extends Activity {
     }
   }
 
+  /*
   private void mailProblem() {
     Intent i = new Intent(Intent.ACTION_SEND);
     i.setType("message/rfc822");
@@ -184,7 +183,7 @@ public class RealtimeContextActivity extends Activity {
     b.append("\nBeskriv ditt problem:\n\n");
     i.putExtra(Intent.EXTRA_TEXT,b.toString());  
     startActivity(Intent.createChooser(i, ""));      
-  }
+  } */
 
   public void showOnMap(View target) {
     if (isTime()) {

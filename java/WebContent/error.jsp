@@ -1,10 +1,24 @@
-<%@ page isErrorPage="true" import="java.io.*, se.locutus.util.Stat" contentType="application/json"%>
+<%@ page isErrorPage="true" import="java.io.*, java.util.Map, se.locutus.util.Stat" contentType="application/json"%>
 
 <% 
 Stat.execption(exception);
 StackTraceElement[] trace =  exception.getStackTrace();
+Map<String, String[]> parameters = request.getParameterMap();
+System.err.println("Ooga booga error at /" + request.getRequestURI());
+System.err.println("  Parameters:");
+for (String key : parameters.keySet()) {
+  String[] value = parameters.get(key);
+  if (value != null && value.length > 0)
+    System.err.println("  " + key + "=" + value[0]);
+  else
+    System.err.println("  " + key + "=<not set>");
+}
 exception.printStackTrace(System.err);
 int i = 4;
+
+
+
+
 %>
 
 {'min':'','dataAge':'50','line1':'FEL:<%=exception.toString()%>',

@@ -18,7 +18,6 @@ import se.locutus.sl.realtidhem.SLLocationListener;
 import se.locutus.sl.realtidhem.config.HomeWidgetConfiguration;
 import se.locutus.sl.realtidhem.config.WidgetConfiguration;
 import se.locutus.sl.realtidhem.util.BallGraphics;
-import se.locutus.sl.realtidhem.util.UpdatePolicy;
 import se.locutus.sl.realtidhem.util.ContentExtractors;
 import se.locutus.sl.realtidhem.util.ContentLoader;
 import se.locutus.sl.realtidhem.widgetproviders.RealtimeWidgetGenericProvider;
@@ -47,28 +46,22 @@ import android.widget.RemoteViews;
 public class UpdateService extends Service {
   public static final boolean ENABLE_LOG = true;
   public static final String URL = "http://anka.locutus.se/";
+
   private static final String LOGTAG = UpdateService.class.getSimpleName();
   public static final int STALE_TIMEOUT = 51000;
   public static final int STALE_SECONDS = 30000;
 
   public static final long UPDATE_TIMEOUT =28000;
-  public static final int UPDATE_METHOD_AUTOMATIC = 0;
-  public static final int UPDATE_METHOD_MANUAL = 1;
-
-  public static final int ONCLICK_DELAY = 3000;
+  private static final int UPDATE_METHOD_AUTOMATIC = 0;
 
   public static final int STANDARD_REFRESH_DELAY = 35000;
-  public static final int BACKGROUND_REFRESH_DELAY = 15000;
-  public static final int WAKE_START_DELAY = 4500;
-  public static final int STANDARD_START_DELAY = 1000;
-
-  public static final int UPDATE_TRY_AGAIN = 14000;
-
+  private int BACKGROUND_REFRESH_DELAY = 15000;
+  public int WAKE_START_DELAY;
+  private static final int STANDARD_START_DELAY = 1000;
+  private static final int UPDATE_TRY_AGAIN = 14000;
   public static final int CLICK_DELAY = 1000;
-  public static final int CONFIG_CHANGE_DELAY = 500;
 
-
-  public static final int AUTOUPDATE_TIMEOUT = 5*60*1000;
+  private static final int AUTOUPDATE_TIMEOUT = 5*60*1000;
 
   public static int API_VERSION = -1;
 
@@ -127,6 +120,9 @@ public class UpdateService extends Service {
     SharedPreferences settings = 
         PreferenceManager.getDefaultSharedPreferences(getBaseContext());
 
+    WAKE_START_DELAY = (int)(getAndVerifyFloatFromSettings(settings,"unlockUpdateDelay", 4.4f)* 1000);
+    BACKGROUND_REFRESH_DELAY = (int)(getAndVerifyFloatFromSettings(settings,"backgroundUpdateCheck", 15f)* 1000);
+
     idleTextMessage = settings.getString("msg", null);
     openURL = settings.getString("url", null);
 
@@ -145,40 +141,12 @@ public class UpdateService extends Service {
       locale = new Locale(this.locale);
     }
 
-    try {
-      this.ballScale = Integer.parseInt(settings.getString("ballScale", "60"));
-    } catch (Exception e) {
-      SharedPreferences.Editor edit  = settings.edit();
-      edit.remove("ballScale");
-      edit.putString("ballScale",""+60);
-      edit.commit();
-    }
-    this.ballAutoScale = settings.getBoolean("ballAutoScale", false);
-    try {
-      this.minDistance = 1000*(Integer.parseInt(settings.getString("minDistance", "5")));
-    } catch (Exception e) {
-      SharedPreferences.Editor edit  = settings.edit();
-      edit.remove("minDistance");
-      edit.putString("minDistance",""+5);
-      edit.commit();
-    }
-
-    int method;
-    try {
-      method = Integer.parseInt(settings.getString("updateMethod","1"));
-    }catch (Exception e) {
-      method = settings.getInt("updateMethod",0);
-      SharedPreferences.Editor edit  = settings.edit();
-      edit.remove("updateMethod");
-      edit.putString("updateMethod",""+method);
-      edit.commit();
-    }
-
-    try {
-      scrollSpeed = Integer.parseInt(settings.getString("scrollSpeed","100"));
-    } catch (Exception e) {
-      Log("Unable to parse property 'scrollSpeed' from settings");
-    }
+    ballScale = getAndVerifyIntFromSettings(settings, "ballScale", 60);
+    ballAutoScale = settings.getBoolean("ballAutoScale", false);
+    minDistance = 1000 * getAndVerifyIntFromSettings(settings, "minDistance", 5);
+    int method = getAndVerifyIntFromSettings(settings, "updateMethod", 1);
+    automaticUpdate = (method == UPDATE_METHOD_AUTOMATIC);
+    scrollSpeed = getAndVerifyIntFromSettings(settings, "scrollSpeed", 100);
 
     PackageInfo pInfo = null;
     try {
@@ -188,7 +156,6 @@ public class UpdateService extends Service {
     }
     API_VERSION = pInfo.versionCode;
 
-    automaticUpdate = (method == UPDATE_METHOD_AUTOMATIC);
     countWidgets(settings);
     deviations = new DeviationMessageFilter(this,settings);
 
@@ -210,7 +177,7 @@ public class UpdateService extends Service {
 
     unregisterReceiver();
     String launcher = settings.getString("launcher", null);
-    updatePolicy = new UpdatePolicy(this, launcher);
+    updatePolicy = new UpdatePolicy(this, launcher, WAKE_START_DELAY, BACKGROUND_REFRESH_DELAY);
 
     if (automaticUpdate) {
       registerReceiver(updatePolicy, new IntentFilter(Intent.ACTION_BATTERY_LOW));
@@ -222,7 +189,7 @@ public class UpdateService extends Service {
 
     locationListener = new SLLocationListener();
     if (needsLocation)
-       locationListener.start(this);
+       locationListener.start(this); 
   }
 
   private class MyTask extends TimerTask {
@@ -238,6 +205,30 @@ public class UpdateService extends Service {
         e.printStackTrace();
       }
     }
+  }
+
+  private int getAndVerifyIntFromSettings(SharedPreferences settings, String key, int defaultValue) {
+    int value = defaultValue;
+    try {
+      value = Integer.parseInt(settings.getString(key, String.valueOf(defaultValue)));
+    }catch (Exception e) {
+      SharedPreferences.Editor edit  = settings.edit();
+      edit.remove(key);
+      edit.commit();
+    }
+    return value;
+  }
+
+  private float getAndVerifyFloatFromSettings(SharedPreferences settings, String key, float defaultValue) {
+    float value = defaultValue;
+    try {
+      value = Float.parseFloat(settings.getString(key, String.valueOf(defaultValue)));
+    }catch (Exception e) {
+      SharedPreferences.Editor edit  = settings.edit();
+      edit.remove(key);
+      edit.commit();
+    }
+    return value;
   }
  /* public void linkTouch(int widgetId) {
     WidgetConfiguration config = widgetConfigurations.get(widgetId);
@@ -526,7 +517,7 @@ public class UpdateService extends Service {
       if (policyCheck.error) {
         this.setErrorMessages(config, message[0], message[1]);
       } else if (isStale && !config.staleMessageSet) {
-        this.setStaleMessages(config, message[0], message[1], true);
+        this.setStaleMessages(config, message[0], message[1], policyCheck.finalStale);
       }
       Log("Not running automatic update because: " + policyCheck);
       return false;
@@ -598,7 +589,7 @@ public class UpdateService extends Service {
       isInBackgroundMode = true;
       disableTimer("Automatic: Every widget stale");
       if (updatePolicy.shouldUpdateNow(null) == UpdatePolicy.UpdatePolicyResults.ACTIVIY_ERROR) {
-        initTimer(UpdateService.BACKGROUND_REFRESH_DELAY, UpdateService.BACKGROUND_REFRESH_DELAY);
+        initTimer(BACKGROUND_REFRESH_DELAY, BACKGROUND_REFRESH_DELAY);
       }
     }
 

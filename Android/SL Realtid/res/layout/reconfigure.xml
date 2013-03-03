@@ -1,40 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-  xmlns:android="http://schemas.android.com/apk/res/android"
-  android:layout_width="fill_parent"
-  android:layout_height="fill_parent"
-  android:orientation="vertical">
-  
-   <ListView 
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:orientation="vertical" >
+
+    <ListView
+        android:id="@android:id/list"
+        android:layout_width="fill_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" >
+    </ListView>
+
+    <LinearLayout
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1" 
-        android:id="@android:id/list"></ListView>
-
-
-   
-
-        
-        
-        <LinearLayout
-  xmlns:android="http://schemas.android.com/apk/res/android"
-  android:layout_width="fill_parent"
-  android:layout_height="wrap_content"
-  android:layout_gravity="center_horizontal"
-  android:weightSum="10"
-  >
-
-    <Button 
-        android:layout_width="fill_parent" 
-        android:layout_height="wrap_content" 
         android:layout_gravity="center_horizontal"
-        android:text="@string/addOne" 
-        android:layout_weight="10"
-        android:onClick="AddClick"
-        android:id="@+id/addButton"></Button>
-     
-        
-        </LinearLayout>
-        
-  
+        android:weightSum="10" >
+
+        <Button
+            android:id="@+id/addButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_weight="10"
+            android:onClick="AddClick"
+            android:text="@string/addOne" >
+        </Button>
+    </LinearLayout>
+
 </LinearLayout>

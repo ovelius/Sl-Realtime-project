@@ -1,4 +1,4 @@
-package se.locutus.sl.realtidhem.util;
+package se.locutus.sl.realtidhem.service;
 
 import java.util.HashMap;
 import java.util.List;
@@ -6,7 +6,6 @@ import java.util.List;
 import se.locutus.sl.realtidhem.R;
 import se.locutus.sl.realtidhem.config.HomeWidgetConfiguration;
 import se.locutus.sl.realtidhem.config.WidgetConfiguration;
-import se.locutus.sl.realtidhem.service.UpdateService;
 
 import android.app.ActivityManager;
 import android.app.ActivityManager.RunningTaskInfo;
@@ -16,21 +15,24 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
+import android.os.PowerManager;
 
 public class UpdatePolicy extends BroadcastReceiver {
 
   public static enum UpdatePolicyResults {
-    GO_AHEAD(false),
-    ACTIVIY_ERROR(false),
-    SCREEN_OFF(false),
-    BATTERY_LOW(false),
-    NO_NETWORK_INFO(true),
-    LOCATION_TOO_FAR(false),
-    LOCATION_ERROR(true);
+    GO_AHEAD(false, false),
+    ACTIVIY_ERROR(false, false),
+    SCREEN_OFF(false, true),
+    BATTERY_LOW(false, true),
+    NO_NETWORK_INFO(true, true),
+    LOCATION_TOO_FAR(false, false),
+    LOCATION_ERROR(true, true);
 
     public boolean error;
-    private UpdatePolicyResults(boolean error) {
+    public boolean finalStale;
+    private UpdatePolicyResults(boolean error, boolean finalStale) {
       this.error = error;
+      this.finalStale = finalStale;
     }
   }
 
@@ -46,7 +48,8 @@ public class UpdatePolicy extends BroadcastReceiver {
   private HashMap<UpdatePolicyResults, CharSequence[]> messages = 
       new HashMap<UpdatePolicyResults, CharSequence[]>();
 
-  public UpdatePolicy(UpdateService service, String launcherPkg) {
+  public UpdatePolicy(UpdateService service, String launcherPkg,
+      int unlockUpdateDelay, int backgroundUpdateCheck) {
     am = (ActivityManager)service.getSystemService(Context.ACTIVITY_SERVICE);
     this.service = service;
     if (launcherPkg == null || !launcherPkg.startsWith("se.locutus.sl.realtidhem")) {
@@ -54,6 +57,9 @@ public class UpdatePolicy extends BroadcastReceiver {
     } else {
       this.launcherPkg = launcherPkg;
     }
+
+    PowerManager pm = (PowerManager) service.getSystemService(Context.POWER_SERVICE);
+    screenOn = pm.isScreenOn();
 
     messages.put(UpdatePolicyResults.BATTERY_LOW, new CharSequence[] {
         service.getResources().getText(R.string.batteryLow),
@@ -64,11 +70,11 @@ public class UpdatePolicy extends BroadcastReceiver {
         service.getResources().getText(R.string.netErrorHelper)
     });
     messages.put(UpdatePolicyResults.SCREEN_OFF, new CharSequence[] {
-        service.getResources().getText(R.string.updateVerySoon),
+        service.getResources().getString(R.string.updateVerySoon, unlockUpdateDelay/1000),
         service.getResources().getText(R.string.clickToUpdate)
     });
     messages.put(UpdatePolicyResults.ACTIVIY_ERROR, new CharSequence[] {
-        service.getResources().getText(R.string.updateSoon),
+        service.getResources().getString(R.string.updateVerySoon, backgroundUpdateCheck/1000),
         service.getResources().getText(R.string.clickToUpdate)
     });
     messages.put(UpdatePolicyResults.LOCATION_ERROR, new CharSequence[] {
@@ -189,9 +195,9 @@ public class UpdatePolicy extends BroadcastReceiver {
       this.screenOn = true;
       if (service.allWidgetsAreStale()) {
         if (service.isAutomatic()) {
-          service.initTimer(UpdateService.WAKE_START_DELAY, UpdateService.STANDARD_REFRESH_DELAY);
-          service.setStaleMessages(context.getResources().getText(R.string.updateVerySoon), 
-              context.getResources().getText(R.string.clickToUpdate),false);
+          CharSequence[] staleMessages = messages.get(UpdatePolicyResults.SCREEN_OFF);
+          service.initTimer(service.WAKE_START_DELAY, UpdateService.STANDARD_REFRESH_DELAY);
+          service.setStaleMessages(staleMessages[0], staleMessages[1], false);
         } else {
           service.setStaleMessages(context.getResources().getText(R.string.manually), 
               context.getResources().getText(R.string.clickToUpdate), true);

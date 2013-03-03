@@ -3,15 +3,16 @@
     android:layout_width="fill_parent"
     android:layout_height="fill_parent"
     android:orientation="vertical" >
- 	<LinearLayout
+
+    <LinearLayout
         android:id="@+id/urlbar"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bgconfig"
         android:gravity="center_vertical"
+        android:onClick="openURL"
         android:paddingBottom="16dip"
-        android:visibility="gone"
-        android:onClick="openURL" >
+        android:visibility="gone" >
 
         <ImageView
             android:id="@+id/imageView1"
@@ -26,17 +27,17 @@
             android:text="@string/urlopen"
             android:textAppearance="?android:attr/textAppearanceLarge" />
     </LinearLayout>
-    
-    
+
     <LinearLayout
         android:id="@+id/mapshowrow"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bgconfig"
         android:gravity="center_vertical"
+        android:onClick="showOnMap"
         android:paddingBottom="16dip"
-        android:visibility="gone"
-        android:onClick="showOnMap" >
+        android:visibility="gone" >
+
         <ImageView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -49,21 +50,22 @@
             android:text="@string/showTrip"
             android:textAppearance="?android:attr/textAppearanceLarge" />
     </LinearLayout>
-    
-        
+
     <LinearLayout
         android:id="@+id/deviationsRow"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bgconfig"
         android:gravity="center_vertical"
+        android:onClick="showDeviations"
         android:paddingBottom="16dip"
-        android:visibility="gone"
-        android:onClick="showDeviations" >
+        android:visibility="gone" >
+
         <ImageView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:src="@android:drawable/ic_dialog_alert" />
+
         <TextView
             android:id="@+id/devTxtId"
             android:layout_width="wrap_content"
@@ -71,14 +73,14 @@
             android:text="@string/showDeviations"
             android:textAppearance="?android:attr/textAppearanceLarge" />
     </LinearLayout>
-    
+
     <LinearLayout
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bgconfig"
         android:gravity="center_vertical"
-        android:paddingBottom="16dip"
-        android:onClick="showSettings" >
+        android:onClick="showSettings"
+        android:paddingBottom="16dip" >
 
         <ImageView
             android:layout_width="wrap_content"
@@ -91,16 +93,16 @@
             android:text="@string/widgetsettings"
             android:textAppearance="?android:attr/textAppearanceLarge" />
     </LinearLayout>
-    
+
     <LinearLayout
         android:id="@+id/closetome"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bgconfig"
         android:gravity="center_vertical"
+        android:onClick="closeToMeClick"
         android:paddingBottom="16dip"
-        android:visibility="gone"
-        android:onClick="closeToMeClick" >
+        android:visibility="gone" >
 
         <ImageView
             android:layout_width="wrap_content"
@@ -114,7 +116,8 @@
             android:text="@string/temporary"
             android:textAppearance="?android:attr/textAppearanceLarge" />
     </LinearLayout>
-        <LinearLayout
+
+    <LinearLayout
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bgconfig"
@@ -122,19 +125,16 @@
         android:onClick="reportProblem"
         android:paddingBottom="16dip" >
 
-            <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" android:src="@android:drawable/ic_menu_add" />
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@android:drawable/ic_menu_add" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/report"
             android:textAppearance="?android:attr/textAppearanceLarge" />
-
     </LinearLayout>
-        
-
-
 
 </LinearLayout>

@@ -3,6 +3,7 @@ package se.locutus.sl.realtidhem.config;
 import java.util.HashMap;
 import java.util.Map;
 
+import se.locutus.sl.realtidhem.R;
 import se.locutus.sl.realtidhem.service.UpdateService;
 import android.content.Context;
 import android.content.SharedPreferences;

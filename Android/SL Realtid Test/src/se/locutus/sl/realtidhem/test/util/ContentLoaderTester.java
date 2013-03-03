@@ -8,13 +8,13 @@ public class ContentLoaderTester extends ContentLoader {
 
   private static String data = null;
   private static long responseTime = 0;
-  private static String nextUrl = null;
+  private static String lastUrl = null;
 
   public static void mockNextResponse(String response) {
     data = response;
   }
-  public static void assertNextUrl(String url) {
-    nextUrl = url;
+  public static String getLastUrl() {
+    return lastUrl;
   }
   public static void setResponseTime(long time) {
     responseTime = time;
@@ -24,20 +24,16 @@ public class ContentLoaderTester extends ContentLoader {
     try {
       Thread.sleep(responseTime);
     } catch (InterruptedException e) {
-      // TODO Auto-generated catch block
       e.printStackTrace();
     }
   }
 
   @Override
   public String postToUrl(String url, Map<String, String> parameters) {
-    if (nextUrl != null && !nextUrl.equals(url)) {
-      throw new RuntimeException(
-          "Next url was "+url+" expected "+nextUrl);
-    }
     if (data == null) {
       throw new RuntimeException("Must mock data mockNextResponse(data) before requesting it");
     }
+    lastUrl = url;
     sleep();
     String t = data;
     data = null;
@@ -46,14 +42,11 @@ public class ContentLoaderTester extends ContentLoader {
 
   @Override
   public String loadUrl(String url) {
-    if (nextUrl != null && !nextUrl.equals(url)) {
-      throw new RuntimeException(
-          "Next url was "+url+" expected "+nextUrl);
-    }
     if (data == null) {
       throw new RuntimeException(
           "Must mock data  with ContentLoaderTester.mockNextResponse(data) before requesting it");
     }
+    lastUrl = url;
     sleep();
     String t = data;
     data = null;

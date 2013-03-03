@@ -31,7 +31,6 @@ public class PositionsServlet extends HttpServlet {
      */
     public PositionsServlet() {
         super();
-        // TODO Auto-generated constructor stub
     }
 
 	/**

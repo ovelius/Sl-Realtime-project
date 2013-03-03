@@ -8,6 +8,7 @@ import java.util.TreeSet;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+import se.locutus.sl.realtidhem.R;
 
 public class ContentExtractors {
 

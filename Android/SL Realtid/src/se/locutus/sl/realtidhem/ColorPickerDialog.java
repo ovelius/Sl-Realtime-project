@@ -38,9 +38,11 @@ public class ColorPickerDialog extends Dialog {
         private Paint mCenterPaint;
         private final int[] mColors;
         private OnColorChangedListener mListener;
+        private RectF rect;
 
         ColorPickerView(Context c, OnColorChangedListener l, int color) {
             super(c);
+            rect = new RectF();
             mListener = l;
             mColors = new int[] {
                 0xFFFF0000, 0xFFFF00FF, 0xFF0000FF,  0xFF00FF00,
@@ -64,10 +66,14 @@ public class ColorPickerDialog extends Dialog {
         @Override
         protected void onDraw(Canvas canvas) {
             float r = CENTER_X - mPaint.getStrokeWidth()*0.5f;
+            rect.left = -r;
+            rect.top = -r;
+            rect.right = r;
+            rect.bottom = r;
 
             canvas.translate(CENTER_X, CENTER_X);
 
-            canvas.drawOval(new RectF(-r, -r, r, r), mPaint);
+            canvas.drawOval(rect, mPaint);
             canvas.drawCircle(0, 0, CENTER_RADIUS, mCenterPaint);
 
             if (mTrackingCenter) {

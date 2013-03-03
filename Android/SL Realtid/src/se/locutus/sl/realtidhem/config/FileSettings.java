@@ -8,6 +8,7 @@ import java.io.PrintWriter;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import se.locutus.sl.realtidhem.R;
 
 import android.content.SharedPreferences;
 

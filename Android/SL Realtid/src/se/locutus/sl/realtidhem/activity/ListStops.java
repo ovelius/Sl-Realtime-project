@@ -69,7 +69,7 @@ public class ListStops extends ListActivity {
       @Override
       public void onItemClick(AdapterView<?> parent, View view,
           int position, long id) {
-        if (launchTime+600 < System.currentTimeMillis() && TabSettingsHost.hasConfig()) {
+        if (TabSettingsHost.hasConfig()) {
           index = position;
           parent.showContextMenu();
         }
@@ -196,8 +196,8 @@ public class ListStops extends ListActivity {
       .setPositiveButton(R.string.giverating, new DialogInterface.OnClickListener() {
       @Override
       public void onClick(DialogInterface dialog, int whichButton) {
-        String pname = this.getClass().getPackage().getName();
-        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id="+pname));
+        Intent i = new Intent(Intent.ACTION_VIEW,
+            Uri.parse("market://details?id=se.locutus.sl.realtidhem"));
         i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         edit.putInt("nextRate", created+15);
         edit.commit();
@@ -209,10 +209,9 @@ public class ListStops extends ListActivity {
         @Override
         public void onClick(DialogInterface dialog, int arg1) {
           RealtimeContextActivity.toCommunityPage(ListStops.this);
-          /*edit.putInt("nextRate", created+20);
+          edit.putInt("nextRate", created + 20);
           edit.commit();
-          RealtimeContextActivity.donateWindow(settings, );
-          dialog.dismiss();*/
+          dialog.dismiss();
         }
       })
       .setNegativeButton(R.string.ratelater, new DialogInterface.OnClickListener() {
