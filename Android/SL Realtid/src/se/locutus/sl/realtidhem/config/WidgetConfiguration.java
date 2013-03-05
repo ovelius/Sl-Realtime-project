@@ -258,7 +258,7 @@ public class WidgetConfiguration implements RPCLocal{
 
   public void setLocationToIndex(int index, double la, double ln) {
     this.bestLocationIndex = index;
-    lastLocationUpdate = System.currentTimeMillis() + SLLocationListener.SHOWTIME;
+    lastLocationUpdate = System.currentTimeMillis() + UpdateService.TEMPORARY_LOCK_TIME;
 
     if (la != 0.0) {
       float[] f = new float[1];

@@ -13,5 +13,6 @@ public class GlobalSettings extends  PreferenceActivity{
     super.onCreate(savedInstanceState);
     setContentView(R.layout.settings);
     addPreferencesFromResource(R.layout.perf);
+    this.getPreferenceScreen().getPreference(0);
   }
 }

@@ -52,7 +52,7 @@ public class UpdatePolicy extends BroadcastReceiver {
       int unlockUpdateDelay, int backgroundUpdateCheck) {
     am = (ActivityManager)service.getSystemService(Context.ACTIVITY_SERVICE);
     this.service = service;
-    if (launcherPkg == null || !launcherPkg.startsWith("se.locutus.sl.realtidhem")) {
+    if (launcherPkg == null || launcherPkg.startsWith("se.locutus.sl.realtidhem")) {
       this.launcherPkg = findLauncher();
     } else {
       this.launcherPkg = launcherPkg;
@@ -196,7 +196,8 @@ public class UpdatePolicy extends BroadcastReceiver {
       if (service.allWidgetsAreStale()) {
         if (service.isAutomatic()) {
           CharSequence[] staleMessages = messages.get(UpdatePolicyResults.SCREEN_OFF);
-          service.initTimer(service.WAKE_START_DELAY, UpdateService.STANDARD_REFRESH_DELAY);
+          service.initTimer(service.WAKE_START_DELAY, service.isBackgroundMode() ?
+              service.BACKGROUND_REFRESH_DELAY : UpdateService.STANDARD_REFRESH_DELAY);
           service.setStaleMessages(staleMessages[0], staleMessages[1], false);
         } else {
           service.setStaleMessages(context.getResources().getText(R.string.manually), 

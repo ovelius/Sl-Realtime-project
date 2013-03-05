@@ -94,6 +94,15 @@
             android:summary="@string/scrollSum"
             android:title="@string/scrollSpeed" />
 
+        <EditTextPreference
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:defaultValue="5.0"
+            android:inputType="numberDecimal"
+            android:key="tempLockTime"
+            android:summary=""
+            android:title="Behall temporar konfiguration" />
+
         <CheckBoxPreference
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -133,6 +142,20 @@
             android:maxLength="2"
             android:summary="@string/clockScaleHelper"
             android:title="@string/clockScale" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:title="Debug" >
+
+        <CheckBoxPreference
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:defaultValue="false"
+            android:key="debugMode"
+            android:summary="Print debug messages"
+            android:title="Debug" />
     </PreferenceCategory>
 
 </PreferenceScreen>

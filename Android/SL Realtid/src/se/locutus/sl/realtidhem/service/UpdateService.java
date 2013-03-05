@@ -42,9 +42,10 @@ import android.preference.PreferenceManager;
 import android.speech.tts.TextToSpeech;
 import android.util.Log;
 import android.widget.RemoteViews;
+import android.widget.Toast;
 
 public class UpdateService extends Service {
-  public static final boolean ENABLE_LOG = true;
+  public static boolean ENABLE_LOG = false;
   public static final String URL = "http://anka.locutus.se/";
 
   private static final String LOGTAG = UpdateService.class.getSimpleName();
@@ -55,8 +56,9 @@ public class UpdateService extends Service {
   private static final int UPDATE_METHOD_AUTOMATIC = 0;
 
   public static final int STANDARD_REFRESH_DELAY = 35000;
-  private int BACKGROUND_REFRESH_DELAY = 15000;
+  public int BACKGROUND_REFRESH_DELAY = 15000;
   public int WAKE_START_DELAY;
+  public static int TEMPORARY_LOCK_TIME = 5*60*100;
   private static final int STANDARD_START_DELAY = 1000;
   private static final int UPDATE_TRY_AGAIN = 14000;
   public static final int CLICK_DELAY = 1000;
@@ -106,7 +108,6 @@ public class UpdateService extends Service {
   @Override
   public void onCreate() {
     super.onCreate();
-
     BallGraphics.init();
 
     if (mInstance != null)
@@ -117,11 +118,12 @@ public class UpdateService extends Service {
     usedURL = URL+"F?sid=";
     appWidgetManager =  AppWidgetManager.getInstance(this);
 
-    SharedPreferences settings = 
-        PreferenceManager.getDefaultSharedPreferences(getBaseContext());
+    SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getBaseContext());
 
     WAKE_START_DELAY = (int)(getAndVerifyFloatFromSettings(settings,"unlockUpdateDelay", 4.4f)* 1000);
     BACKGROUND_REFRESH_DELAY = (int)(getAndVerifyFloatFromSettings(settings,"backgroundUpdateCheck", 15f)* 1000);
+    TEMPORARY_LOCK_TIME = (int)(getAndVerifyFloatFromSettings(settings,"tempLockTime", 5.0f)* 60*1000);
+    ENABLE_LOG = settings.getBoolean("debugMode", false);
 
     idleTextMessage = settings.getString("msg", null);
     openURL = settings.getString("url", null);
@@ -177,6 +179,7 @@ public class UpdateService extends Service {
 
     unregisterReceiver();
     String launcher = settings.getString("launcher", null);
+    Log("Service created lLoaded launcher: " + launcher);
     updatePolicy = new UpdatePolicy(this, launcher, WAKE_START_DELAY, BACKGROUND_REFRESH_DELAY);
 
     if (automaticUpdate) {
@@ -196,6 +199,7 @@ public class UpdateService extends Service {
     @Override
     public void run() {
       try {
+        Log("Timer triggered in " + automaticUpdate);
         if (automaticUpdate)
           runAutomaticUpdate();
         else 
@@ -219,7 +223,8 @@ public class UpdateService extends Service {
     return value;
   }
 
-  private float getAndVerifyFloatFromSettings(SharedPreferences settings, String key, float defaultValue) {
+  public static float getAndVerifyFloatFromSettings(SharedPreferences settings, String key,
+      float defaultValue) {
     float value = defaultValue;
     try {
       value = Float.parseFloat(settings.getString(key, String.valueOf(defaultValue)));
@@ -540,6 +545,7 @@ public class UpdateService extends Service {
     if (staleWidgets == widgetConfigurations.size()) {
       // Every widget is stale in manual mode, disable timer and go to sleep.
       disableTimer("Manual: Every widget stale");
+      if (this.automaticUpdate) throw new RuntimeException("Should not happend");
     }
   }
 
@@ -568,16 +574,16 @@ public class UpdateService extends Service {
       boolean isStale = config.isStale(time);
       if (isStale) staleWidgets++;
 
-      if (autoUpdateTimeout) {
+      prepareToUpdate(config, time);
+      UpdatePolicy.UpdatePolicyResults policyCheck = updatePolicy.shouldUpdateNow(config);
+
+      if (autoUpdateTimeout && policyCheck == UpdatePolicy.UpdatePolicyResults.GO_AHEAD) {
         if (isStale) {
           setStaleMessages(config, getBaseContext().getResources().getText(R.string.manually),
               getBaseContext().getResources().getText(R.string.clickToUpdate), true);
         }
         continue;
       }
-
-      prepareToUpdate(config, time);
-      UpdatePolicy.UpdatePolicyResults policyCheck = updatePolicy.shouldUpdateNow(config);
 
       if (continueWithAutomaticUpdate(config, time, isStale, policyCheck)) {
         executeMultithreadUpdate(config, time, c, c2);
@@ -958,4 +964,7 @@ public class UpdateService extends Service {
     return minDistance;
   }
 
+  public boolean isBackgroundMode() {
+    return isInBackgroundMode;
+  }
 }

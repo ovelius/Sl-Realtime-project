@@ -5,7 +5,6 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.RectF;
-import se.locutus.sl.realtidhem.R;
 
 
 public class BallGraphics {

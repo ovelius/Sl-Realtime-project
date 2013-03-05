@@ -1,156 +1,113 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-<string name="versionText">Tack Thomas! Komplett omskriving av widgeterna, inga fler låsningar. Några mindre nya funktion baserat på inskickade förslag.
+    <string name="versionText">Tack Thomas! Komplett omskriving av widgeterna, inga fler låsningar. Några mindre nya funktion baserat på inskickade förslag.
     Hör av er till ovelius@kth.se med feedback.</string>
+    <string name="community">Till community sidan!</string>
+    <string name="versionTitle">Ny version!</string>
+    <string name="giverating">Lämna omdöme</string>
+    <string name="takeHome">Närmaste vägen hem(beta)</string>
+    <string name="deviationmessage">Aktuella meddelanden</string>
+    <string name="deviationhelper">Detta är aktuella trafikmeddelanden för dina anslutningar. Ta bort dem genom att peta på dem. Du kan visa dem igen via Context-menyn.</string>
+    <string name="deviations">Avvikelser</string>
+    <string name="showdeviations">Visa avvikelser</string>
+    <string name="showdeviationsdesc">Hur ska programmet visa dig trafikavvikelser?</string>
 
-<string name="community">Till community sidan!</string>
-
-<string name="versionTitle">Ny version!</string>
-<string name="giverating">Lämna omdöme</string>
-
-  <string name="takeHome">Närmaste vägen hem(beta)</string>
-  
-  <string name="deviationmessage">Aktuella meddelanden</string>
-  <string name="deviationhelper">Detta är aktuella trafikmeddelanden för dina anslutningar. Ta bort dem genom att peta på dem. Du kan visa dem igen via Context-menyn.</string>
-  
-  
-<string name="deviations">Avvikelser</string>
-<string name="showdeviations">Visa avvikelser</string>
-<string name="showdeviationsdesc">Hur ska programmet visa dig trafikavvikelser?</string>
-  <string-array name="devaction">
+    <string-array name="devaction">
         <item>Visa och hantera trafikmeddelanden</item>
         <item>Ignorerare trafik-meddelanden</item>
-      </string-array>
+    </string-array>
     <string-array name="devactionIndex">
         <item>0</item>
         <item>1</item>
     </string-array>
-  
-   <string name="destination">Resmål</string>
-   <string name="home">Hem</string>        
-        <string name="temporary">Visa tillfälligt information från hållplats nära</string>
-        <string name="temporaryUnlock">Återgå till konfigurerade hållplatser</string>
-     
-    <string name="addStop">Klicka på "Lägg till hållplats&#8230;"</string>
 
+    <string name="destination">Resmål</string>
+    <string name="home">Hem</string>
+    <string name="temporary">Visa tillfälligt information från hållplats nära</string>
+    <string name="temporaryUnlock">Återgå till konfigurerade hållplatser</string>
+    <string name="addStop">Klicka på "Lägg till hållplats&#8230;"</string>
     <string name="saveConfig">Spara till fil</string>
     <string name="loadConfig">Ladda från fil</string>
-
-
-            <string name="stopname">Ändra visningsnamn</string>
-        
-                 <string name="nonear">Inga hållplatser nära</string>
-                 <string name="nodep">Inga avgångar närmaste timmen</string>
-<string name="donateMessage">Donera/meddela användare</string>
-  <string name="urlopen">Öppna URL från meddelande</string>
-    
-     <string name="warning">Vänligen notera</string>
-     <string name="wifi">Aktivera wifi för att öka precisionen i din position!</string>
-  
-     <string name="minlength">Visa inte linjenummer och korta \'min\' till \'m\' </string>
-    
+    <string name="stopname">Ändra visningsnamn</string>
+    <string name="nonear">Inga hållplatser nära</string>
+    <string name="nodep">Inga avgångar närmaste timmen</string>
+    <string name="donateMessage">Donera/meddela användare</string>
+    <string name="urlopen">Öppna URL från meddelande</string>
+    <string name="warning">Vänligen notera</string>
+    <string name="wifi">Aktivera wifi för att öka precisionen i din position!</string>
+    <string name="minlength">Visa inte linjenummer och korta \'min\' till \'m\' </string>
     <string name="like">Hjälp!</string>
-<string name="rate">Den här appen utvecklas efter önskemål.
+    <string name="rate">Den här appen utvecklas efter önskemål.
     Ge den ett omdöme på android market eller gå till community sidan för att berätta vad du vill se härnäst!</string>
-
-<string name="ratenow">Lämna omdöme nu</string>
-<string name="ratelater">Inte just nu</string>
+    <string name="ratenow">Lämna omdöme nu</string>
+    <string name="ratelater">Inte just nu</string>
     <string name="pressBack">Tryck på bakåtknappen för att spara!</string>
-    
     <string name="realtimeoptions">Widget-alternativ</string>
-    
-<string name="app_name">SL Realtidsinfo</string>
-<string name="freeSearch">Frisökning:</string>
-  <string name="chooseCloseBy">Välj en hållplats nära:</string>
-
-  <string name="moveup">Flytta upp</string>
-  <string name="movedown">Flytta ned</string>
-  <string name="movetoanother">Flytta till&#8230;</string>
-
-<string name="configError">Konfigurationen är inte färdig!</string>
-<string name="lockTrip">Följ resan som avgår ifrån</string>
-<string name="showTrip">Visa hållplats på karta</string>
-<string name="showDeviations">Visa trafikmeddelanden</string>
-
-<string name="traveloptions">Alternativ för resa</string>
-<string name="travelhelper">När du låser widgeten på den här resan kommer den visa tiderna för dina byten i realtid medan du reser</string>
-    
-
-<string name="homeparameters">Avståndsinställningar</string>
-    
-    
+    <string name="app_name">SL Realtidsinfo</string>
+    <string name="freeSearch">Frisökning:</string>
+    <string name="chooseCloseBy">Välj en hållplats nära:</string>
+    <string name="moveup">Flytta upp</string>
+    <string name="movedown">Flytta ned</string>
+    <string name="movetoanother">Flytta till&#8230;</string>
+    <string name="configError">Konfigurationen är inte färdig!</string>
+    <string name="lockTrip">Följ resan som avgår ifrån</string>
+    <string name="showTrip">Visa hållplats på karta</string>
+    <string name="showDeviations">Visa trafikmeddelanden</string>
+    <string name="traveloptions">Alternativ för resa</string>
+    <string name="travelhelper">När du låser widgeten på den här resan kommer den visa tiderna för dina byten i realtid medan du reser</string>
+    <string name="homeparameters">Avståndsinställningar</string>
     <string name="realtidBoll">SL realtid boll(1x1)</string>
-<string name="realtidPytt">SL realtid mini(3x1)</string>
-<string name="realtidNorm">SL realtid normal(4x1)</string>
-<string name="realtidHome">SL Närmaste vägen hem(beta)</string>
-
-<string name="help">Visa hjälp</string>
-
-
-<string name="reload">Laddar om hållplatser..</string>
-
-<string name="patience">Skriv in din hållplats. Ha tålamod! Det kan ta några sekunder att söka.</string>
-
-
-<string name="showDistance">Visa avstånd</string>
+    <string name="realtidPytt">SL realtid mini(3x1)</string>
+    <string name="realtidNorm">SL realtid normal(4x1)</string>
+    <string name="realtidHome">SL Närmaste vägen hem(beta)</string>
+    <string name="help">Visa hjälp</string>
+    <string name="reload">Laddar om hållplatser..</string>
+    <string name="patience">Skriv in din hållplats. Ha tålamod! Det kan ta några sekunder att söka.</string>
+    <string name="showDistance">Visa avstånd</string>
     <string name="showDistanceHelp">Visa telefonens uppskattade avstånd till hållplatser? (Fungerar endast när widgeten byter station automatiskt)</string>
-    
     <string name="minDistance">Minsta avstånd</string>
     <string name="minDistanceHelper">Uppdatera endast om du befinner dig minst såhär nära hållplatserna(i km). Bör vara minst 2 km.</string>
-    
     <string name="viewing">Visning</string>
+    <string name="donotshow">Visa inte det här meddelandet igen</string>
+    <string name="informationLoad">Uppdatering av widgetar</string>
+    <string name="scrollSpeed">Scrollhastighet</string>
+    <string name="scrollSum">Hur fort ska texten scrolla?</string>
+    <string name="language">Språk</string>
 
-
-
-<string name="donotshow">Visa inte det här meddelandet igen</string>
-<string name="informationLoad">Uppdatering av widgetar</string>
-<string name="scrollSpeed">Scrollhastighet</string>
-  <string name="scrollSum">Hur fort ska texten scrolla?</string>
- <string name="language">Språk</string>
-   <string-array name="languageKeys">
+    <string-array name="languageKeys">
         <item>sv</item>
         <item>en</item>
     </string-array>
-     <string-array name="languageList">
+    <string-array name="languageList">
         <item>Svenska</item>
         <item>English</item>
     </string-array>
 
-<string name="contextMenu">Alternativ</string>
-
-<string name="activate">Visa tillfälligt oavsett plats</string>
-<string name="edit">Redigera hållplats</string>
-<string name="delete">Ta bort</string>
-<string name="deleteHelper">Du kan inte ta bort den sista hållplatsen, ta bort widgeten istället</string>
-
-<string name="reconfigure">Hållplatser som visas:</string>
-
-<string name="tooFar1">För långt till hållplats</string>
-<string name="tooFar2">Du är för långt från närmaste hållplats.</string>
-
-
-<string name="addOne">Lägg till hållplats&#8230;</string>
-<string name="addMore">Lägga till flera hållplatser?</string>
-
-
-
+    <string name="contextMenu">Alternativ</string>
+    <string name="activate">Visa tillfälligt oavsett plats</string>
+    <string name="edit">Redigera hållplats</string>
+    <string name="delete">Ta bort</string>
+    <string name="deleteHelper">Du kan inte ta bort den sista hållplatsen, ta bort widgeten istället</string>
+    <string name="reconfigure">Hållplatser som visas:</string>
+    <string name="tooFar1">För långt till hållplats</string>
+    <string name="tooFar2">Du är för långt från närmaste hållplats.</string>
+    <string name="addOne">Lägg till hållplats&#8230;</string>
+    <string name="addMore">Lägga till flera hållplatser?</string>
     <string name="setStop">Hållplats:</string>
     <string name="setType">Trafiktyp:</string>
     <string name="setDepartures">Avgång(ar):</string>
     <string name="setLooks">Utseende:</string>
     <string name="setColor">Textfärg:</string>
-
     <string name="report">Få hjälp via community (Google+)</string>
     <string name="reportMail">Rapportera problem via mail</string>
-
     <string name="rightcheck">Peta till höger på widget för att byta hållplats</string>
     <string name="leftcheck">Peta till vänster på widget för att byta hållplats</string>
-    <string name="seccheck">Visa tiden i sekunder när mindre än två minuter återstår(beta)</string>
+    <string name="seccheck">Visa tiden i sekunder när mindre än två minuter återstår</string>
     <string name="poscheck">Visa automatiskt närmaste station</string>
     <string name="ttscheck">Använd text till tal(TTS) annonseringar</string>
-  
-<string-array name="updateTryManual">
+
+    <string-array name="updateTryManual">
         <item>Uppdaterar&#8230;</item>
         <item>Jobbar!</item>
         <item>Trying&#8230;</item>
@@ -161,15 +118,15 @@
         <item>offensive.</item>
         <item>That\'s it</item>
         <item>A pizza with depth a</item>
-        <item>and radius z</item> 
-        <item>has a volume of pi z z a.</item> 
-        <item>Have you heard the one&#8230;</item>    
-<item >One more? Go on!</item>
-<item>helium floats into a bar</item> 
-<item>The bartender says:</item>
-<item>We don\'t serve noble gases here</item>
-<item>helium doesn\'t react.</item>  
-<item >Ready?</item>    
+        <item>and radius z</item>
+        <item>has a volume of pi z z a.</item>
+        <item>Have you heard the one&#8230;</item>
+        <item>One more? Go on!</item>
+        <item>helium floats into a bar</item>
+        <item>The bartender says:</item>
+        <item>We don\'t serve noble gases here</item>
+        <item>helium doesn\'t react.</item>
+        <item>Ready?</item>
         <item>Work It</item>
         <item>Make It</item>
         <item>Do It</item>
@@ -178,146 +135,106 @@
         <item>Better</item>
         <item>Faster</item>
         <item>Stronger</item>
-        <item>More Than</item>    
-    <item>Hour</item>
-   <item>Our</item>
-   <item>Never</item>
-   <item>Ever</item>
-  <item>After</item>
-   <item>Work is</item>
-   <item>Over</item>  
+        <item>More Than</item>
+        <item>Hour</item>
+        <item>Our</item>
+        <item>Never</item>
+        <item>Ever</item>
+        <item>After</item>
+        <item>Work is</item>
+        <item>Over</item>
     </string-array>
 
-
-<string name="manually">Manuell uppdatering</string>
-<string name="batteryLow">Ajaj dåligt batteri</string>
-<string name="clickToUpdate">Rör mig för att uppdatera</string>
-
-<string name="updateSoon">Uppdaterar inom %1$d sekunder</string>
-<string name="updateVerySoon">Uppdaterar inom %1$d sekunder</string>
-<string name="clickToUpdateDirty">Ta på mig om du är otålig</string>
-
-<string name="introDialog">Komma igång</string>
-
-
-<string name="clickableHelp">Beroende på vart du petar på widgeten sker olika saker: </string>
-<string name="clickableA">A - genom att peta i dessa områden kan du snabbt byta station, antigen stega frammåt eller bakåt. Du kan deaktivera  dessa områden individuellt i inställningarna för widgeten om du tycker de är ivägen.</string>
-<string name="clickableB">B - genom att peta i detta området kommer widgeten försöka uppdatera sigsjälv. Petar du flera gånger dyker inställningsvyn för widgeten upp</string>
-<string name="clickableC">C - när den nedre texten visar ett meddelande, kan du peta på den för att öppna en länk relaterad till meddelandet. Om texten visar information om avgångar fungerar den som B området</string>
-
-<string name="modesHead">En widget kan visa följande typer av information:</string>
-<string name="modesHelp2">Tunnelbana från valfri perrong,exakt den information som står på skyltarna vid perrongen</string>
-<string name="modesHelp4">Övriga avgångar. Här kan du välja exakt vilka avgångar du vill se. Tyvärr går det inte att välja tunnelbana här just nu. </string>
-
-
-
-
-
+    <string name="manually">Manuell uppdatering</string>
+    <string name="batteryLow">Ajaj dåligt batteri</string>
+    <string name="clickToUpdate">Rör mig för att uppdatera</string>
+    <string name="updateSoon">Uppdaterar inom %1$d sekunder</string>
+    <string name="updateVerySoon">Uppdaterar inom %1$d sekunder</string>
+    <string name="clickToUpdateDirty">Ta på mig om du är otålig</string>
+    <string name="introDialog">Komma igång</string>
+    <string name="clickableHelp">Beroende på vart du petar på widgeten sker olika saker: </string>
+    <string name="clickableA">A - genom att peta i dessa områden kan du snabbt byta station, antigen stega frammåt eller bakåt. Du kan deaktivera  dessa områden individuellt i inställningarna för widgeten om du tycker de är ivägen.</string>
+    <string name="clickableB">B - genom att peta i detta området kommer widgeten försöka uppdatera sigsjälv. Petar du flera gånger dyker inställningsvyn för widgeten upp</string>
+    <string name="clickableC">C - när den nedre texten visar ett meddelande, kan du peta på den för att öppna en länk relaterad till meddelandet. Om texten visar information om avgångar fungerar den som B området</string>
+    <string name="modesHead">En widget kan visa följande typer av information:</string>
+    <string name="modesHelp2">Tunnelbana från valfri perrong,exakt den information som står på skyltarna vid perrongen</string>
+    <string name="modesHelp4">Övriga avgångar. Här kan du välja exakt vilka avgångar du vill se. Tyvärr går det inte att välja tunnelbana här just nu. </string>
     <string name="choosetransport">Välj trafikslag för hållplatsen</string>
     <string name="departureshelper">Om du inte ser just din avgång så se till att du söker en timme inom när avgången faktiskt går. Du kan du lägga till dem senare genom att peta flera gånger på widgeten</string>
-    
     <string name="feedback">Ge feedback om den här funktionen</string>
-        
-        <string name="stops">Hållplatser</string>
-        <string name="widgetsettings">Widget-inställningar</string>
-        <string name="commonsettings">Allmänna inställningar</string>
-        
-            <string name="shortNames">Korta namn</string>
-        <string name="shortNamesHelper">Försökt göra lång hållplatsnamn kortare</string>
-        
-            <string name="clockScaleAuto">Autoskala klockor</string>
+    <string name="stops">Hållplatser</string>
+    <string name="widgetsettings">Widget-inställningar</string>
+    <string name="commonsettings">Allmänna inställningar</string>
+    <string name="shortNames">Korta namn</string>
+    <string name="shortNamesHelper">Försökt göra lång hållplatsnamn kortare</string>
+    <string name="clockScaleAuto">Autoskala klockor</string>
     <string name="clockScaleAutoHelper">Om du väljer detta kommer klockan få lika många steg som hur ofta valda avgångar avgår</string>
     <string name="clockScale">Manuel skala på klockan</string>
-    <string name="clockScaleHelper">Välj hur många minuter en klocka ska vara. Standard är 60 minuter. </string> 
-   
-        
+    <string name="clockScaleHelper">Välj hur många minuter en klocka ska vara. Standard är 60 minuter. </string>
     <string name="wait">Vänta..</string>
     <string name="theme">Välj utseende</string>
     <string name="departures">Välj avgångar</string>
-    
-    
     <string name="loading">Hämtar data&#8230;</string>
-    
-    <string name="departureError">Inga avgångar kunde hämtas. Det beror antagligen på att du är först med att använda den här hållplatsen, och att inga avgångar finns sparade för den. Prova igen inom en timme från det att du vet att det går trafik, så kommer du se avgångar och de kommer sparas för framtida användning</string>    
-        
-    <string name="dataLoadError">Ingen data kunde hämtas. Vänliga rapportera det här felet till erik.ovelius@gmail.com </string> 
+    <string name="departureError">Inga avgångar kunde hämtas. Det beror antagligen på att du är först med att använda den här hållplatsen, och att inga avgångar finns sparade för den. Prova igen inom en timme från det att du vet att det går trafik, så kommer du se avgångar och de kommer sparas för framtida användning</string>
+    <string name="dataLoadError">Ingen data kunde hämtas. Vänliga rapportera det här felet till erik.ovelius@gmail.com </string>
     <string name="trafficConnectionError">Den här hållplatsen/stationen har ingen anslutning med den trafiktyp du valt (Tunnelbanan går exempelvis inte till Märsta), eller också söker du under en tidpunkt då det inte finns någon trafik just här. Försök igen senare och verifera med sl.se att det finns trafik av det slaget du efterfrågar på den här hållplatsen.</string>
     <string name="error">Ett fel uppstod</string>
-    
     <string name="offline">Offline</string>
     <string name="offlineMsg">Kunde inte hämta data. Är du ansluten till Internet?</string>
-    
     <string name="confirmTransport">Bekräfta trafikval</string>
-
     <string name="ok">OK</string>
     <string name="abort">Avbryt</string>
-    
-    
     <string name="all_settings">Inställningar för alla widgetar</string>
-    
     <string name="errorStart">Ingen aktivitet</string>
     <string name="errorStartHelper">Du använder det här programmet som en widget från din hemmaskärm. 
     Gå tillbaka till din hemmaskärm för att lägga till widgets. Tryck tre gångar snabbt på en widget för att ändra inställningar</string>
-
     <string name="updateMethod">Hur vill du att informationen uppdateras? Automatisk uppdatering drar mer batteri.</string>
 
     <string-array name="updateMethodList">
         <item>Automatiskt</item>
         <item>Manuellt</item>
     </string-array>
-    
     <string-array name="updateMethodIndex">
         <item>0</item>
         <item>1</item>
     </string-array>
-    
-    
     <string-array name="scrollSpeed">
         <item>Sakta</item>
         <item>Medium</item>
         <item>Snabbt</item>
     </string-array>
-    
     <string-array name="scrollSpeedIndex">
         <item>150</item>
         <item>100</item>
         <item>70</item>
     </string-array>
-    
-    
+
     <string name="type1">Tunnelbana</string>
     <string name="type3">Pendeltåg, buss eller lokalbana</string>
-    <string-array name="trafficTypes">
-  
-        <item>@string/type1</item>
 
+    <string-array name="trafficTypes">
+        <item>@string/type1</item>
         <item>@string/type3</item>
     </string-array>
-    
-        
+
     <string name="homeHelp1">OBS: TESTFUNKTION SKICKA MIG GÄRNA FEEDBACK erik.ovelius@gmail.com. Med den här widgeten väljer du din destination, eller ditt "hem". Vid uppdatering används hållplatser i närheten av din position för att hitta en resa till din valda destination.
          Den mest lämpliga resan visas sedan för dig. För att låsa widgeten till en resa och visa byten i realtid, peta på den flera gånger för att få upp alternativ.</string>
-<string name="showMap">Visa på karta</string>
-        
-<string-array name="transportTypes">
-        <item>Tunnelbana</item>      
+    <string name="showMap">Visa på karta</string>
+
+    <string-array name="transportTypes">
+        <item>Tunnelbana</item>
         <item>Valda avgångar</item>
     </string-array>
-    
-    <string name="showTime">Visar endast denna hållplats i 10 minuter.</string>
 
+    <string name="showTime">Visar endast denna hållplats i 10 minuter.</string>
     <string name="netError">Inget nät</string>
     <string name="netErrorHelper">Hittade ingen aktiv Internetanslutning</string>
-    
-    
     <string name="locationTitle">Flera hållplatser</string>
     <string name="locationTooltip">När du lägger till flera hållplatser kan du välja vilken som visas: genom att peta vänster eller höger på widgeten och/eller låta widgeten välja autmatiskt baserat på din position. </string>
-    
     <string name="locationError">Ingen plats</string>
     <string name="locationErrorHelper">Aktivera platssökning i inställningar</string>
-
     <string name="chooseStop">Välj en hållplats</string>
     <string name="chooseDeps">Välj avgångar</string>
     <string name="chooseOne">Ingen vald</string>
-    
+
 </resources>

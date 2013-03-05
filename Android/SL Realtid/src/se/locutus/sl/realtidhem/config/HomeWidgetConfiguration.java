@@ -5,7 +5,6 @@ import java.util.HashMap;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import se.locutus.sl.realtidhem.R;
 import se.locutus.sl.realtidhem.popups.CloseConfig;
 import se.locutus.sl.realtidhem.popups.HomeContextActivity;
 import se.locutus.sl.realtidhem.service.UpdateService;

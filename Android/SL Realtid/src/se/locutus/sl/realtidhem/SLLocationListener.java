@@ -18,7 +18,6 @@ public class SLLocationListener implements LocationListener {
   public static final int MIN_LOCATION_TIME = 3600*12;
   public static final float STALEMIN = 1.5f;
   public static final int STALETIME = (int)(STALEMIN*60*1000); //3600000/4;
-  public static final int SHOWTIME = (10*60*1000); //3600000/4;
   public static final int MIN_DISTANCE = 2000;
 
   private boolean registered;

@@ -1,63 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	
-	<string name="versionText">Thank you Thomas! Complete rewrite of the widget framework, no more lockups :) Some minor new features added.
-	    Please send feedback to ovelius@kth.se. </string>	
-	
-	<string name="community">To the community!</string>
-  <string name="deviationmessage">Current deviations</string>
-	<string name="deviationhelper">These are the current deviations for your selected connections. Dismiss them by touching them. You can view them later in the context menu.</string>
-	
-	<string name="versionTitle">New version!</string>
-	
-	<string name="giverating">Rate it</string>
-	
-	    <string name="saveConfig">Save to file</string>
-	    <string name="loadConfig">Load from file</string>
-	
+
+    <string name="versionText">Thank you Thomas! Complete rewrite of the widget framework, no more lockups :) Some minor new features added.
+	    Please send feedback to ovelius@kth.se. </string>
+    <string name="community">To the community!</string>
+    <string name="deviationmessage">Current deviations</string>
+    <string name="deviationhelper">These are the current deviations for your selected connections. Dismiss them by touching them. You can view them later in the context menu.</string>
+    <string name="versionTitle">New version!</string>
+    <string name="giverating">Rate it</string>
+    <string name="saveConfig">Save to file</string>
+    <string name="loadConfig">Load from file</string>
     <string name="temporary">Temporary show information close to me</string>
     <string name="temporaryUnlock">Unlock temporary stop</string>
-	
     <string name="nonear">No stops near your location</string>
-    
-           <string name="urlopen">Open message url</string>
-        
-     <string name="warning">Be advised</string>
-     <string name="wifi">Enabling your wifi will greatly improve the accuracy of your position</string>
-        
+    <string name="urlopen">Open message url</string>
+    <string name="warning">Be advised</string>
+    <string name="wifi">Enabling your wifi will greatly improve the accuracy of your position</string>
     <string name="nodep">No departures found within the hour</string>
-        
     <string name="stopname">Custom name</string>
-        
-	<string name="app_name">SL Realtidsinfo</string>
-	
-	<string name="lockTrip">Follow the trip that departs from</string>
-	<string name="showTrip">Show stop on map</string>
-	<string name="showDeviations">Show current deviations</string>
-	  
-	<string name="addStop">Tap "Add stop&#8230;"</string>
-	<string name="freeSearch">Search:</string>
-	<string name="chooseCloseBy">Choose a stop nearby:</string>
-	<string name="pressBack">Press the Back button when finished to save settings!</string>
+    <string name="app_name">SL Realtidsinfo</string>
+    <string name="lockTrip">Follow the trip that departs from</string>
+    <string name="showTrip">Show stop on map</string>
+    <string name="showDeviations">Show current deviations</string>
+    <string name="addStop">Tap "Add stop&#8230;"</string>
+    <string name="freeSearch">Search:</string>
+    <string name="chooseCloseBy">Choose a stop nearby:</string>
+    <string name="pressBack">Press the Back button when finished to save settings!</string>
+    <string name="moveup">Move up in list</string>
+    <string name="movedown">Move down in list</string>
+    <string name="movetoanother">Move to&#8230;</string>
+    <string name="minlength">Remove linenumber and shorten \'min\' to \'m\'</string>
+    <string name="home">Home</string>
+    <string name="like">Help!</string>
+    <string name="rate">I depend on your feedback. Rate the app on Google Play or contribute to the community page and decide where we got next!</string>
+    <string name="ratenow">Rate it now</string>
+    <string name="ratelater">Rate it later</string>
+    <string name="deviations">Traffic deviations</string>
+    <string name="showdeviations">Show deviations</string>
+    <string name="showdeviationsdesc">How do you want the app to show traffic deviations</string>
 
-  <string name="moveup">Move up in list</string>
-  <string name="movedown">Move down in list</string>
-  <string name="movetoanother">Move to&#8230;</string>
-
-	<string name="minlength">Remove linenumber and shorten \'min\' to \'m\'</string>    
-	    
-	<string name="home">Home</string>    
-	
-	<string name="like">Help!</string>
-	<string name="rate">I depend on your feedback. Rate the app on Google Play or contribute to the community page and decide where we got next!</string>
-	
-	<string name="ratenow">Rate it now</string>
-	<string name="ratelater">Rate it later</string>
-
-	<string name="deviations">Traffic deviations</string>
-	<string name="showdeviations">Show deviations</string>
-	<string name="showdeviationsdesc">How do you want the app to show traffic deviations</string>
-	<string-array name="devaction">
+    <string-array name="devaction">
         <item>Handle deviations</item>
         <item>Ignore deviations</item>
     </string-array>
@@ -66,46 +48,30 @@
         <item>1</item>
     </string-array>
 
-	<string name="configError">The configuration is not yet completed.</string>  
-  
-	<string name="homeparameters">Distance parameters</string>
-	    
+    <string name="configError">The configuration is not yet completed.</string>
+    <string name="homeparameters">Distance parameters</string>
     <string name="realtidBoll">SL realtid boll(1x1)</string>
-	<string name="realtidPytt">SL realtid mini(3x1)</string>
-	<string name="realtidNorm">SL realtid normal(4x1)</string>
-	<string name="realtidHome">SL Fastest way home(beta)</string>
-	
-	<string name="traveloptions">Trip options</string>
-	<string name="realtimeoptions">Widget-options</string>
-	
-	<string name="travelhelper">When you lock this widget to a trip,the realtime departures for all the connections will show as you travel</string>
+    <string name="realtidPytt">SL realtid mini(3x1)</string>
+    <string name="realtidNorm">SL realtid normal(4x1)</string>
+    <string name="realtidHome">SL Fastest way home(beta)</string>
+    <string name="traveloptions">Trip options</string>
+    <string name="realtimeoptions">Widget-options</string>
+    <string name="travelhelper">When you lock this widget to a trip,the realtime departures for all the connections will show as you travel</string>
+    <string name="help">Show help</string>
+    <string name="reload">Reloading stops&#8230;</string>
+    <string name="patience">Type the name of your stop. Be patient! It could take a couple of seconds.</string>
+    <string name="contextMenu">Options</string>
+    <string name="activate">Show temporary</string>
+    <string name="edit">Edit stop</string>
+    <string name="delete">Delete stop</string>
+    <string name="deleteHelper">You cannot remove this stop, delete the widget instead</string>
+    <string name="donotshow">Do not show this message again</string>
+    <string name="reconfigure">Stops that will show:</string>
+    <string name="tooFar1">Too far away</string>
+    <string name="tooFar2">You are too far from the nearest configured stop.</string>
+    <string name="addOne">Add stop&#8230;</string>
 
-	<string name="help">Show help</string>
-	
-	
-	<string name="reload">Reloading stops&#8230;</string>
-	
-	<string name="patience">Type the name of your stop. Be patient! It could take a couple of seconds.</string>
-	
-	
-	<string name="contextMenu">Options</string>
-	
-	<string name="activate">Show temporary</string>
-	<string name="edit">Edit stop</string>
-	<string name="delete">Delete stop</string>
-	<string name="deleteHelper">You cannot remove this stop, delete the widget instead</string>
-	
-	<string name="donotshow">Do not show this message again</string>
-	
-	<string name="reconfigure">Stops that will show:</string>
-
-	<string name="tooFar1">Too far away</string>
-	<string name="tooFar2">You are too far from the nearest configured stop.</string>
-	
-	
-	<string name="addOne">Add stop&#8230;</string>
-
-	<string-array name="updateTryManual">
+    <string-array name="updateTryManual">
         <item>Updating&#8230;</item>
         <item>Doing it!</item>
         <item>Trying&#8230;</item>
@@ -116,15 +82,15 @@
         <item>offensive.</item>
         <item>That\'s it</item>
         <item>A pizza with depth a</item>
-        <item>and radius z</item> 
-        <item>has a volume of pi z z a.</item> 
-        <item>Have you heard the one&#8230;</item>    
-		<item >One more? Go on!</item>
-		<item>helium floats into a bar</item> 
-		<item>The bartender says:</item>
-		<item>We don\'t serve noble gases here </item>
-		<item>helium doesn\'t react.</item>  
-		<item >Ready?</item>    
+        <item>and radius z</item>
+        <item>has a volume of pi z z a.</item>
+        <item>Have you heard the one&#8230;</item>
+        <item>One more? Go on!</item>
+        <item>helium floats into a bar</item>
+        <item>The bartender says:</item>
+        <item>We don\'t serve noble gases here </item>
+        <item>helium doesn\'t react.</item>
+        <item>Ready?</item>
         <item>Work It</item>
         <item>Make It</item>
         <item>Do It</item>
@@ -133,177 +99,134 @@
         <item>Better</item>
         <item>Faster</item>
         <item>Stronger</item>
-        <item>More Than</item>    
-    	<item>Hour</item>
-   		<item>Our</item>
-   		<item>Never</item>
-   		<item>Ever</item>
-  		<item>After</item>
-   		<item>Work is</item>
-   		<item>Over</item>  
+        <item>More Than</item>
+        <item>Hour</item>
+        <item>Our</item>
+        <item>Never</item>
+        <item>Ever</item>
+        <item>After</item>
+        <item>Work is</item>
+        <item>Over</item>
     </string-array>
-	
-	
+
     <string name="type1">Metro</string>
     <string name="type3">Trains or buses</string>
-	
-	<string-array name="transportTypes">
+
+    <string-array name="transportTypes">
         <item>Metro</item>
         <item>Specific departures</item>
     </string-array>
-	
-   	<string name="homeHelp1">With this widget-type you select your destination(or "home"). When updated the widget will scan for nearby stops and search for suitable travel arrangements from those stops. 
+
+    <string name="homeHelp1">With this widget-type you select your destination(or "home"). When updated the widget will scan for nearby stops and search for suitable travel arrangements from those stops. 
    	    The most suitable one will be displayed. Touch a widget twice to lock the widget to a trip. It will then show the departures for this trip in real-time as you travel. THIS IS A TEST FEATURE, PLEASE SEND ME FEEDBACK</string>
-	<string name="showMap">Show on map</string>
-
-	<string name="manually">Manual update</string>
-	<string name="batteryLow">Oops! Battery low!</string>
-	<string name="clickToUpdate">Touch me to update</string>
-	<string name="updateVerySoon">Updating within %1$d seconds</string>
-	<string name="introDialog">The basics</string>
-
-	<string name="clickableHelp">Depending on where you touch, different things will happen: </string>
-	<string name="clickableA">A - touching this area allows you to quickly change the stop that the widget shows. You can activate/deactive them individually.</string>
-	<string name="clickableB">B - Touching this area will update the information on the widget. Touch multiple times to reconfigure a widget</string>
-	<string name="clickableC">C - When this part of the widget shows a message, you may touch it to open an associated URL. If there is no message and departure information is shown, this area works just like the B area.</string>
-	
-	<string name="modesHead">A widget can be configured to show the following types of information:</string>
-	<string name="modesHelp2">Subway traffic, the exact information that appears on the signs in the subway.</string>
-	<string name="modesHelp4">Other departures. You choose from a list of departures, to create your own widget. It is currently not possible to select subway departures here.</string>
-	
-	    
-	
+    <string name="showMap">Show on map</string>
+    <string name="manually">Manual update</string>
+    <string name="batteryLow">Oops! Battery low!</string>
+    <string name="clickToUpdate">Touch me to update</string>
+    <string name="updateVerySoon">Updating within %1$d seconds</string>
+    <string name="introDialog">The basics</string>
+    <string name="clickableHelp">Depending on where you touch, different things will happen: </string>
+    <string name="clickableA">A - touching this area allows you to quickly change the stop that the widget shows. You can activate/deactive them individually.</string>
+    <string name="clickableB">B - Touching this area will update the information on the widget. Touch multiple times to reconfigure a widget</string>
+    <string name="clickableC">C - When this part of the widget shows a message, you may touch it to open an associated URL. If there is no message and departure information is shown, this area works just like the B area.</string>
+    <string name="modesHead">A widget can be configured to show the following types of information:</string>
+    <string name="modesHelp2">Subway traffic, the exact information that appears on the signs in the subway.</string>
+    <string name="modesHelp4">Other departures. You choose from a list of departures, to create your own widget. It is currently not possible to select subway departures here.</string>
     <string name="choosetransport">Choose transport type for this stop</string>
     <string name="departureshelper">If you don\'t see a specific departure now, make sure it departs within one hour and it will be permanently stored. You can add it later by reconfiguring the widget</string>
-    
     <string name="feedback">Give feedback about this function</string>
-    
-        <string name="stops">Stops</string>
-        <string name="widgetsettings">Widget settings</string>
-        <string name="commonsettings">General settings</string>
-        
+    <string name="stops">Stops</string>
+    <string name="widgetsettings">Widget settings</string>
+    <string name="commonsettings">General settings</string>
     <string name="wait">Wait..</string>
     <string name="theme">Choose appearance</string>
     <string name="departures">Choose departures</string>
-    
-    
     <string name="loading">Fetching data&#8230;</string>
-
-        <string name="shortNames">Short names</string>
-        <string name="shortNamesHelper">Try to shorten long names</string>
-        
+    <string name="shortNames">Short names</string>
+    <string name="shortNamesHelper">Try to shorten long names</string>
     <string name="clockScaleAuto">Autoscale clock</string>
     <string name="clockScaleAutoHelper">Select this option to resize the clocks you create according to how often the selected departures depart.</string>
     <string name="clockScale">Manual scale </string>
-    <string name="clockScaleHelper">Choose how big the clocks should be. Default is 60 minutes.</string> 
-        
-        
+    <string name="clockScaleHelper">Choose how big the clocks should be. Default is 60 minutes.</string>
     <string name="departureError">No departures found. This means there are no stored departures for this stop. Try again when you know there\'s traffic departing this stop within an hour. Found departures will be stored permanently. </string>
     <string name="dataLoadError">Could not fetch data. Please report this to erik.ovelius@gmail.com if you think this is an error.</string>
     <string name="trafficConnectionError">This stop has no connection with the traffic type you have chosen, or there is currently no traffic here. Try again later.</string>
-
     <string name="error">An error occurred</string>
     <string name="offline">Offline</string>
     <string name="offlineMsg">Could not fetch data. Are you connected to the Internet?</string>
-    
     <string name="confirmTransport">Confirm your transport</string>
     <string name="ok">OK</string>
     <string name="abort">Abort</string>
     <string name="takeHome">Closest way home(beta)</string>
-    
-   <string name="destination">Destination</string>     
-        
+    <string name="destination">Destination</string>
     <string name="all_settings">Settings for all widgets</string>
-    
     <string name="errorStart">No activity</string>
     <string name="errorStartHelper">To use this app, go back to your homescreen and add a SLRealtidsinfo widgets</string>
-    
-    
     <string name="informationLoad">Updating widgets</string>
     <string name="scrollSpeed">Scroll speed</string>
     <string name="scrollSum">How fast should the text scroll?</string>
-    
     <string name="showDistance">Show distance</string>
     <string name="showDistanceHelp">Show approximate distance to stops? (Only works when the widget is configured to switch stops automatically)</string>
-    
-    
     <string name="minDistance">Shortest distance</string>
     <string name="minDistanceHelper">Only update if you are this close to a stop. Should be at least two (km)</string>
     <string name="viewing">View</string>
-    
     <string name="language">Language</string>
-     <string-array name="languageKeys">
+
+    <string-array name="languageKeys">
         <item>sv</item>
         <item>en</item>
     </string-array>
-     <string-array name="languageList">
+    <string-array name="languageList">
         <item>Svenska</item>
         <item>English</item>
     </string-array>
-    
-    
+
     <string name="setStop">Stop:</string>
     <string name="setType">Traffic type:</string>
     <string name="setDepartures">Departures:</string>
     <string name="setLooks">Looks:</string>
     <string name="setColor">Text color:</string>
-
     <string name="report">Visit community support page(Google+)</string>
     <string name="reportMail">Report problem via mail</string>
-    
     <string name="rightcheck">Touch the right side of widget to change station</string>
     <string name="leftcheck">Touch the left side of the widget to change station</string>
-    <string name="seccheck">Show time in seconds when less than 2 minutes remain(beta)</string>
+    <string name="seccheck">Show time in seconds when less than 2 minutes remain</string>
     <string name="poscheck">Automatically show nearest station</string>
     <string name="ttscheck">Use TTS to announce departures</string>
-    
-
     <string name="updateMethod">How do you want information to be updated? Automatic method uses slightly more battery.</string>
-    
+
     <string-array name="updateMethodList">
         <item>Automatic</item>
         <item>Manually</item>
     </string-array>
-    
     <string-array name="updateMethodIndex">
         <item>0</item>
         <item>1</item>
     </string-array>
-    
-    
     <string-array name="scrollSpeed">
         <item>Slow</item>
         <item>Medium</item>
         <item>Fast</item>
     </string-array>
-    
     <string-array name="scrollSpeedIndex">
         <item>150</item>
         <item>100</item>
         <item>70</item>
     </string-array>
-    
-    
-   
     <string-array name="trafficTypes">
         <item>@string/type1</item>
         <item>@string/type3</item>
     </string-array>
-    
+
     <string name="showTime">Will only show this stop for 10 minutes.</string>
-    
     <string name="netError">No network</string>
     <string name="netErrorHelper">Could not find an active network</string>
-    
-    
     <string name="locationTitle">More stops</string>
     <string name="locationTooltip">When you add more stops, the widget will display two options for changing the stop: Tapping right or left on the widget and/or automatic selection using your geographic position.</string>
-
     <string name="locationError">No location</string>
     <string name="locationErrorHelper">Activate location in settings</string>
-
     <string name="chooseStop">Choose a stop</string>
     <string name="chooseDeps">Choose departures</string>
     <string name="chooseOne">Choose one</string>
-    
+
 </resources>
