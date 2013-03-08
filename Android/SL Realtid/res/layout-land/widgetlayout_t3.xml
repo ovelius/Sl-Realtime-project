@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/widgetmain"
     android:layout_width="fill_parent"
     android:layout_height="fill_parent"
@@ -10,115 +11,112 @@
     android:maxHeight="72dip"
     android:maxWidth="294dip"
     android:minHeight="72dip"
-    android:minWidth="294dip"
-    android:orientation="horizontal" >
+    android:minWidth="294dip" >
 
-    <FrameLayout
+    <ImageView
+        android:id="@+id/larrow"
+        android:layout_width="wrap_content"
+        android:layout_height="fill_parent"
+        android:layout_gravity="left"
+        android:clickable="true"
+        android:focusable="true"
+        android:maxHeight="72dip"
+        android:maxWidth="82dip"
+        android:minHeight="72dip"
+        android:minWidth="82dip"
+        android:src="@drawable/larrow"
+        tools:ignore="ContentDescription" >
+    </ImageView>
+
+    <ImageView
+        android:id="@+id/rarrow"
+        android:layout_width="wrap_content"
+        android:layout_height="fill_parent"
+        android:layout_gravity="right"
+        android:clickable="true"
+        android:focusable="true"
+        android:maxHeight="72dip"
+        android:maxWidth="82dip"
+        android:minHeight="72dip"
+        android:minWidth="82dip"
+        android:src="@drawable/rarrow"
+        tools:ignore="ContentDescription" >
+
+    </ImageView>
+
+    <LinearLayout
         android:layout_width="fill_parent"
-        android:layout_height="fill_parent" >
+        android:layout_height="wrap_content"
+        android:orientation="vertical" >
 
-        <ImageView
-            android:id="@+id/larrow"
+        <TextView
+            android:id="@+id/widgettag"
             android:layout_width="wrap_content"
-            android:layout_height="fill_parent"
-            android:layout_gravity="left"
-            android:clickable="true"
-            android:focusable="true"
-            android:maxHeight="72dip"
-            android:maxWidth="82dip"
-            android:minHeight="72dip"
-            android:minWidth="82dip"
-            android:src="@drawable/larrow" >
-        </ImageView>
-
-        <ImageView
-            android:id="@+id/rarrow"
-            android:layout_width="wrap_content"
-            android:layout_height="fill_parent"
-            android:layout_gravity="right"
-            android:clickable="true"
-            android:focusable="true"
-            android:maxHeight="72dip"
-            android:maxWidth="82dip"
-            android:minHeight="72dip"
-            android:minWidth="82dip"
-            android:src="@drawable/rarrow" >
-        </ImageView>
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:ellipsize="marquee"
+            android:paddingTop="6dip"
+            android:singleLine="true"
+            android:text="Information"
+            android:textColor="#ffffff"
+            android:textSize="11dip"
+            android:textStyle="bold"
+            android:typeface="monospace" />
 
         <LinearLayout
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical" >
+            android:orientation="horizontal" >
 
             <TextView
-                android:id="@+id/widgettag"
+                android:id="@+id/widgetline1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:ellipsize="marquee"
-                android:paddingTop="6dip"
-                android:singleLine="true"
-                android:text="Information"
-                android:textColor="#ffffff"
-                android:textSize="11dip"
-                android:textStyle="bold"
-                android:typeface="monospace" />
-
-            <LinearLayout
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal" >
-
-                <TextView
-                    android:id="@+id/widgetline1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:maxLines="1"
-                    android:paddingLeft="18dip"
-                    android:paddingTop="6dip"
-                    android:text="Vänta..."
-                    android:textColor="#ff9900"
-                    android:textSize="14dip"
-                    android:typeface="monospace" />
-
-                <TextView
-                    android:id="@+id/widgetmin"
-                    android:layout_width="fill_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="right"
-                    android:maxLines="1"
-                    android:paddingRight="18dip"
-                    android:paddingTop="6dip"
-                    android:text=""
-                    android:textColor="#ff9900"
-                    android:textSize="14dip"
-                    android:typeface="monospace" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/widgettext"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:clickable="true"
-                android:ellipsize="marquee"
-                android:focusable="true"
-                android:gravity="left"
-                android:marqueeRepeatLimit="marquee_forever"
                 android:maxLines="1"
                 android:paddingLeft="18dip"
-                android:paddingRight="15dip"
-                android:paddingTop="0dip"
-                android:singleLine="true"
-                android:text="Om inget händer, tryck här"
+                android:paddingTop="6dip"
+                android:text="@string/wait"
                 android:textColor="#ff9900"
-                android:textColorHighlight="#ff9900"
                 android:textSize="14dip"
-                android:typeface="monospace" >
+                android:typeface="monospace" />
 
-                <requestFocus />
-            </TextView>
+            <TextView
+                android:id="@+id/widgetmin"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:gravity="right"
+                android:maxLines="1"
+                android:paddingRight="18dip"
+                android:paddingTop="6dip"
+                android:text=""
+                android:textColor="#ff9900"
+                android:textSize="14dip"
+                android:typeface="monospace" />
         </LinearLayout>
-    </FrameLayout>
 
-</LinearLayout>
+        <TextView
+            android:id="@+id/widgettext"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:clickable="true"
+            android:ellipsize="marquee"
+            android:focusable="true"
+            android:gravity="left"
+            android:marqueeRepeatLimit="marquee_forever"
+            android:maxLines="1"
+            android:paddingLeft="18dip"
+            android:paddingRight="15dip"
+            android:paddingTop="0dip"
+            android:singleLine="true"
+            android:text="@string/nothingHappends"
+            android:textColor="#ff9900"
+            android:textColorHighlight="#ff9900"
+            android:textSize="14dip"
+            android:typeface="monospace" >
+
+            <requestFocus />
+        </TextView>
+    </LinearLayout>
+
+</FrameLayout>

@@ -22,7 +22,7 @@
     <PreferenceCategory
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:title="AutomaticSettings" >
+        android:title="@string/automaticSettings" >
 
         <EditTextPreference
             android:layout_width="wrap_content"
@@ -40,8 +40,8 @@
             android:defaultValue="4.5"
             android:inputType="numberDecimal"
             android:key="unlockUpdateDelay"
-            android:summary=""
-            android:title="uppdatera vid upplasning" />
+            android:title="@string/unlockUpdateDelay"
+            android:summary="@string/unlockUpdateDelayHelper" />
 
         <EditTextPreference
             android:layout_width="wrap_content"
@@ -50,8 +50,8 @@
             android:inputType="numberDecimal"
             android:key="backgroundUpdateCheck"
             android:maxLength="2"
-            android:summary=""
-            android:title="bakgrundstimer" />
+            android:title="@string/backgroundUpdateCheck"
+            android:summary="@string/backgroundUpdateCheckHelper" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -100,8 +100,8 @@
             android:defaultValue="5.0"
             android:inputType="numberDecimal"
             android:key="tempLockTime"
-            android:summary=""
-            android:title="Behall temporar konfiguration" />
+            android:summary="@string/tempLockTimeHelper"
+            android:title="@string/tempLockTime" />
 
         <CheckBoxPreference
             android:layout_width="wrap_content"
@@ -147,15 +147,15 @@
     <PreferenceCategory
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:title="Debug" >
+        android:title="@string/debug" >
 
         <CheckBoxPreference
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:defaultValue="false"
             android:key="debugMode"
-            android:summary="Print debug messages"
-            android:title="Debug" />
+            android:summary=""
+            android:title="@string/debug" />
     </PreferenceCategory>
 
 </PreferenceScreen>

@@ -17,6 +17,7 @@ import se.locutus.sl.realtidhem.R;
 import se.locutus.sl.realtidhem.SLLocationListener;
 import se.locutus.sl.realtidhem.config.HomeWidgetConfiguration;
 import se.locutus.sl.realtidhem.config.WidgetConfiguration;
+import se.locutus.sl.realtidhem.service.ServiceThreads.SecThread;
 import se.locutus.sl.realtidhem.util.BallGraphics;
 import se.locutus.sl.realtidhem.util.ContentExtractors;
 import se.locutus.sl.realtidhem.util.ContentLoader;
@@ -42,7 +43,6 @@ import android.preference.PreferenceManager;
 import android.speech.tts.TextToSpeech;
 import android.util.Log;
 import android.widget.RemoteViews;
-import android.widget.Toast;
 
 public class UpdateService extends Service {
   public static boolean ENABLE_LOG = false;
@@ -196,11 +196,15 @@ public class UpdateService extends Service {
   }
 
   private class MyTask extends TimerTask {
+    private final boolean automaticUpdate;
+    public MyTask(boolean automaticUpdate) {
+      this.automaticUpdate = automaticUpdate;
+    }
     @Override
     public void run() {
       try {
         Log("Timer triggered in " + automaticUpdate);
-        if (automaticUpdate)
+        if (this.automaticUpdate)
           runAutomaticUpdate();
         else 
           runManualUpdate();
@@ -235,18 +239,6 @@ public class UpdateService extends Service {
     }
     return value;
   }
- /* public void linkTouch(int widgetId) {
-    WidgetConfiguration config = widgetConfigurations.get(widgetId);
-    if (config.isStale(System.currentTimeMillis()) && idleTextMessage != null &&
-        idleTextMessage.equals(config.line2) && openURL != null  
-        && openURL.startsWith("http://anka.locutus.se/")) {
-      Intent browserIntent = new Intent("android.intent.action.VIEW", Uri.parse(openURL));
-      browserIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-      startActivity(browserIntent);
-    } else {
-      widgetTouchedEvent(widgetId);
-    }
-  }*/
 
   public void initTimer() {
     initTimer(STANDARD_START_DELAY, STANDARD_REFRESH_DELAY);
@@ -257,7 +249,7 @@ public class UpdateService extends Service {
       disableTimer("Reinit");
     }
     updateTimer = new Timer();
-    updateTask = new MyTask();
+    updateTask = new MyTask(automaticUpdate);
     updateTimer.scheduleAtFixedRate(updateTask, startDelay, triggerDelay);
     lastTouched = System.currentTimeMillis();
     stopAllThreads();
@@ -531,6 +523,7 @@ public class UpdateService extends Service {
   }
 
   protected void runManualUpdate() {
+    // FIXME: We might trigger this even in automatic mode :(
     final long time = System.currentTimeMillis();
     int staleWidgets = 0;
 
@@ -545,7 +538,6 @@ public class UpdateService extends Service {
     if (staleWidgets == widgetConfigurations.size()) {
       // Every widget is stale in manual mode, disable timer and go to sleep.
       disableTimer("Manual: Every widget stale");
-      if (this.automaticUpdate) throw new RuntimeException("Should not happend");
     }
   }
 
@@ -776,6 +768,11 @@ public class UpdateService extends Service {
           config.translateLocationIndexByOffset(translate, locationListener.getLat(), locationListener.getLng());
         else
           config.translateLocationIndexByOffset(translate, 0.0, 0.0);
+        SecThread secThread = config.counter;
+        if (secThread != null) {
+          secThread.setRunning(false);
+          config.counter = null;
+        }
       }
     }
     widgetTouchedEvent(widgetId);

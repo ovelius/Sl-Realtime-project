@@ -107,7 +107,7 @@ public class ListStopsTest extends ActivityInstrumentationTestCase2<ListStops> {
     disableVersionDialog();
     createSolo();
     assertTrue(solo.searchText(getLocalizedString(R.string.addStop)));
-    solo.clickOnText("Add stop...");
+    solo.clickOnText(getLocalizedString(R.string.addOne));
     StopConfigurationTest.configureSubway(solo);
     Thread.sleep(2000);
     solo.goBack();
@@ -135,7 +135,7 @@ public class ListStopsTest extends ActivityInstrumentationTestCase2<ListStops> {
     solo.clickInList(0);
     solo.goBack();
 
-    solo.clickOnText("Add stop...");
+    solo.clickOnText(getLocalizedString(R.string.addOne));
 
     assertTrue(solo.searchText(getLocalizedString(R.string.locationTitle)));
     solo.clickOnText("OK");

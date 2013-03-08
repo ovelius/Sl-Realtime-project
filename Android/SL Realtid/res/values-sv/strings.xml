@@ -32,7 +32,6 @@
     <string name="stopname">Ändra visningsnamn</string>
     <string name="nonear">Inga hållplatser nära</string>
     <string name="nodep">Inga avgångar närmaste timmen</string>
-    <string name="donateMessage">Donera/meddela användare</string>
     <string name="urlopen">Öppna URL från meddelande</string>
     <string name="warning">Vänligen notera</string>
     <string name="wifi">Aktivera wifi för att öka precisionen i din position!</string>
@@ -74,6 +73,13 @@
     <string name="scrollSpeed">Scrollhastighet</string>
     <string name="scrollSum">Hur fort ska texten scrolla?</string>
     <string name="language">Språk</string>
+    <string name="automaticSettings">Automatic update settings</string>
+
+    <string name="unlockUpdateDelay">Uppdatera vid upplåsning</string>
+    <string name="unlockUpdateDelayHelper">Hur lång tid efter telefonen har vaknat tills widgets uppdateras</string>
+    <string name="backgroundUpdateCheck">Kontrollera att hemmaskärmen syns</string>
+    <string name="backgroundUpdateCheckHelper">Hur ofta appen ska kontrollera om du har widgeterna synliga och uppdatera dem</string>
+    <string name="debug">Debug</string>
 
     <string-array name="languageKeys">
         <item>sv</item>
@@ -93,7 +99,6 @@
     <string name="tooFar1">För långt till hållplats</string>
     <string name="tooFar2">Du är för långt från närmaste hållplats.</string>
     <string name="addOne">Lägg till hållplats&#8230;</string>
-    <string name="addMore">Lägga till flera hållplatser?</string>
     <string name="setStop">Hållplats:</string>
     <string name="setType">Trafiktyp:</string>
     <string name="setDepartures">Avgång(ar):</string>
@@ -148,9 +153,7 @@
     <string name="manually">Manuell uppdatering</string>
     <string name="batteryLow">Ajaj dåligt batteri</string>
     <string name="clickToUpdate">Rör mig för att uppdatera</string>
-    <string name="updateSoon">Uppdaterar inom %1$d sekunder</string>
     <string name="updateVerySoon">Uppdaterar inom %1$d sekunder</string>
-    <string name="clickToUpdateDirty">Ta på mig om du är otålig</string>
     <string name="introDialog">Komma igång</string>
     <string name="clickableHelp">Beroende på vart du petar på widgeten sker olika saker: </string>
     <string name="clickableA">A - genom att peta i dessa områden kan du snabbt byta station, antigen stega frammåt eller bakåt. Du kan deaktivera  dessa områden individuellt i inställningarna för widgeten om du tycker de är ivägen.</string>
@@ -236,5 +239,8 @@
     <string name="chooseStop">Välj en hållplats</string>
     <string name="chooseDeps">Välj avgångar</string>
     <string name="chooseOne">Ingen vald</string>
+    <string name="nothingHappends">Om inget händer, peta här</string>
+    <string name="tempLockTime">Behåll temporär konfiguration</string>
+    <string name="tempLockTimeHelper">Hur länga en tillfällig ändring av hållplats gäller, exmpelvis om hållplats väljs manuellt.</string>
 
 </resources>

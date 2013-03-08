@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="fill_parent"
     android:layout_height="wrap_content" >
 
@@ -23,19 +24,22 @@
             android:id="@+id/subImg"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:src="@drawable/sub" />
+            android:src="@drawable/sub"
+            tools:ignore="ContentDescription" />
 
         <ImageView
             android:id="@+id/trainImg"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:src="@drawable/train" />
+            android:src="@drawable/train"
+            tools:ignore="ContentDescription" />
 
         <ImageView
             android:id="@+id/tramImg"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:src="@drawable/ltrain" />
+            android:src="@drawable/ltrain"
+            tools:ignore="ContentDescription" />
     </LinearLayout>
 
 </FrameLayout>

@@ -39,6 +39,10 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     return updateService.getResources().getString(id);
   }
 
+  private String getLocalizedString(int id, Object ... params) {
+    return updateService.getResources().getString(id, params);
+  }
+
   private void putStringSetting(String key, String value) {
     SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getContext());
     Editor editor = settings.edit();
@@ -92,11 +96,12 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
 
   public void testBlockAutomaticUpdateScreenOff() {
     putStringSetting("updateMethod", "0");
+    putStringSetting("unlockUpdateDelay", "4.1");
     createService();
     updateService.sendUpdatePolicyIntent(new Intent(Intent.ACTION_SCREEN_OFF));
     updateService.runAutomaticUpdate();
     WidgetConfiguration config = updateService.getWidgetConfiguration(DUMMY_ID);
-    assertEquals(config.line1, this.getLocalizedString(R.string.updateVerySoon));
+    assertEquals(config.line1, this.getLocalizedString(R.string.updateVerySoon, 4));
     assertEquals(config.line2, this.getLocalizedString(R.string.clickToUpdate));
     assertEquals(config.minLine, "");
   }
@@ -123,12 +128,13 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
   public void testUpdatePolicyStaleMessageOnAutomaticScreenTurnOn() throws InterruptedException {
     ContentLoaderTester.mockNextResponse("{'line1':'Test1','line2':'Test2','min':'','dataAge':1}");
     putStringSetting("updateMethod", "0");
+    putStringSetting("unlockUpdateDelay", "4.1");
     createService();
     WidgetConfiguration config = updateService.getWidgetConfiguration(DUMMY_ID);
 
     updateService.sendUpdatePolicyIntent(new Intent(Intent.ACTION_SCREEN_OFF));
     updateService.sendUpdatePolicyIntent(new Intent(Intent.ACTION_SCREEN_ON));
-    assertEquals(config.line1, this.getLocalizedString(R.string.updateVerySoon));
+    assertEquals(config.line1, this.getLocalizedString(R.string.updateVerySoon, 4));
     assertEquals(config.line2, this.getLocalizedString(R.string.clickToUpdate));
     assertEquals(config.minLine, "");
 

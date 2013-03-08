@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/widgetmain"
     android:layout_width="fill_parent"
     android:layout_height="fill_parent"
@@ -22,7 +23,8 @@
         android:maxWidth="82dip"
         android:minHeight="72dip"
         android:minWidth="82dip"
-        android:src="@drawable/larrow" >
+        android:src="@drawable/larrow"
+        tools:ignore="ContentDescription" >
     </ImageView>
 
     <ImageView
@@ -35,7 +37,9 @@
         android:maxWidth="82dip"
         android:minHeight="72dip"
         android:minWidth="82dip"
-        android:src="@drawable/rarrow" >
+        android:src="@drawable/rarrow"
+        tools:ignore="ContentDescription" >
+
     </ImageView>
 
     <LinearLayout
@@ -68,7 +72,7 @@
                 android:maxLines="1"
                 android:paddingLeft="15dip"
                 android:paddingTop="5dip"
-                android:text="Vänta..."
+                android:text="@string/wait"
                 android:textColor="#FFFFFF"
                 android:textSize="18dip"
                 android:typeface="monospace" />

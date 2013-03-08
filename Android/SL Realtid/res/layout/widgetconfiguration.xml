@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="fill_parent"
     android:layout_height="wrap_content" >
 
@@ -42,7 +43,9 @@
                 android:layout_gravity="bottom"
                 android:focusable="true"
                 android:src="@drawable/sl_tavla_t1"
-                android:textColor="#FFFFFF" >
+                android:textColor="#FFFFFF"
+                tools:ignore="ContentDescription" >
+
             </ImageView>
 
             <ImageView
@@ -50,7 +53,8 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="right|center_vertical"
                 android:layout_marginRight="14dip"
-                android:src="@android:drawable/ic_menu_more" />
+                android:src="@android:drawable/ic_menu_more"
+                tools:ignore="ContentDescription" />
         </FrameLayout>
 
         <View
@@ -89,7 +93,9 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="right|center_vertical"
                 android:layout_marginRight="14dip"
-                android:src="@android:drawable/ic_menu_more" />
+                android:src="@android:drawable/ic_menu_more"
+                tools:ignore="ContentDescription" />
+
         </FrameLayout>
 
         <View

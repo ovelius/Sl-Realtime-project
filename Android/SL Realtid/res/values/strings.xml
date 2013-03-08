@@ -138,7 +138,7 @@
     <string name="stops">Stops</string>
     <string name="widgetsettings">Widget settings</string>
     <string name="commonsettings">General settings</string>
-    <string name="wait">Wait..</string>
+    <string name="wait">Wait&#8230;</string>
     <string name="theme">Choose appearance</string>
     <string name="departures">Choose departures</string>
     <string name="loading">Fetching data&#8230;</string>
@@ -171,6 +171,13 @@
     <string name="minDistanceHelper">Only update if you are this close to a stop. Should be at least two (km)</string>
     <string name="viewing">View</string>
     <string name="language">Language</string>
+
+    <string name="automaticSettings">Automatic update settings</string>
+    <string name="unlockUpdateDelay">Update on phone unlock</string>
+    <string name="unlockUpdateDelayHelper">When you unlock you phone the widgets will update after this many seconds</string>
+    <string name="backgroundUpdateCheck">Check for homescreen interval</string>
+    <string name="backgroundUpdateCheckHelper">The app will check if you are at the homescreen at this interval, and update the widgets if you are</string>
+    <string name="debug">Debug</string>
 
     <string-array name="languageKeys">
         <item>sv</item>
@@ -228,5 +235,8 @@
     <string name="chooseStop">Choose a stop</string>
     <string name="chooseDeps">Choose departures</string>
     <string name="chooseOne">Choose one</string>
+    <string name="nothingHappends">If nothing happens, touch here</string>
+    <string name="tempLockTime">Keep temporary configuration</string>
+    <string name="tempLockTimeHelper">How along a temporary configuration should be kept, for instance when manually changing the displayed stop</string>
 
 </resources>
