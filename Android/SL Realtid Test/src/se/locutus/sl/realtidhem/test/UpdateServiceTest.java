@@ -59,7 +59,7 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     putStringSetting("updateMethod", "0");
     createService();
     assertTrue(updateService.isAutomatic());
-    assertEquals(45, UpdateService.getAPIVersion());
+    assertEquals(46, UpdateService.getAPIVersion());
   }
 
   public void testLoadGoodData() {

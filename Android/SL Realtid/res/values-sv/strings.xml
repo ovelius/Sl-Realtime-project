@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="versionText">Tack Thomas! Komplett omskriving av widgeterna, inga fler låsningar. Några mindre nya funktion baserat på inskickade förslag.
-    Hör av er till ovelius@kth.se med feedback.</string>
+    <string name="versionText">Mindre fix som låter dig ställa in hur automatiska uppdateringar genomförs.</string>
     <string name="community">Till community sidan!</string>
     <string name="versionTitle">Ny version!</string>
     <string name="giverating">Lämna omdöme</string>
@@ -73,7 +72,7 @@
     <string name="scrollSpeed">Scrollhastighet</string>
     <string name="scrollSum">Hur fort ska texten scrolla?</string>
     <string name="language">Språk</string>
-    <string name="automaticSettings">Automatic update settings</string>
+    <string name="automaticSettings">Inställningar för automatisk uppdatering</string>
 
     <string name="unlockUpdateDelay">Uppdatera vid upplåsning</string>
     <string name="unlockUpdateDelayHelper">Hur lång tid efter telefonen har vaknat tills widgets uppdateras</string>

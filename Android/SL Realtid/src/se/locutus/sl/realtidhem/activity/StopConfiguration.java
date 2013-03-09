@@ -91,9 +91,10 @@ public class StopConfiguration extends Activity  {
 
     autoText.setOnItemClickListener(new AdapterView.OnItemClickListener(){
       @Override
-      public void onItemClick(AdapterView<?> arg0, View arg1,
+      public void onItemClick(AdapterView<?> adapter, View arg1,
           int index, long arg3) {
-        String name = arg0.getAdapter().getItem(index).toString();
+        // java.lang.NullPointerException
+        String name = adapter.getAdapter().getItem(index).toString();
         String sid = autoText.getSid(name);
         if (sid != null) {
           setText(R.id.station, name);
@@ -146,11 +147,7 @@ public class StopConfiguration extends Activity  {
            });
            dialog.show();
     }
-
-
-
   }
-
 
   @Override
   protected void onPause() {
