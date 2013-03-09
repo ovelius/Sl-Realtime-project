@@ -35,7 +35,7 @@ public class MetroDeparture extends Departure {
     feedMatch(DisplayRow1 , true);
     feedMatch(DisplayRow2 , false);
 
-    line1 = DisplayRow1.replaceAll("\\d+ min\\.?", "").replaceAll("\\d\\d:\\d\\d", "").trim();
+    line1 = DisplayRow1.replaceAll("Kort tåg", "").replaceAll("\\d+ min\\.?", "").replaceAll("\\d\\d:\\d\\d", "").trim();
 
     if (minutes < Integer.MAX_VALUE) {
       expireTime = System.currentTimeMillis() +  (minutes > 3 ? (minutes*60*1000)/2 : 30000); 

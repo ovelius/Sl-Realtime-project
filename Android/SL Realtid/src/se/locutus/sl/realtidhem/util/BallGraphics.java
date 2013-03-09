@@ -13,7 +13,7 @@ public class BallGraphics {
   private static final int BGCOLORRED = Color.argb(200, 200, 50, 50);
   private static final int TEXTCOLOR = Color.argb(255, 255, 255, 255);
 
-  private static RectF rect = new RectF(0,0,WIDTH_HEIGHT,WIDTH_HEIGHT);
+  private static RectF rect;
   private static Bitmap image;
   private static Canvas canvas;
   private static Paint paint;
@@ -21,12 +21,18 @@ public class BallGraphics {
   public static void init() {
     paint = new Paint();
     paint.setStyle(Paint.Style.FILL);
+    image = Bitmap.createBitmap(WIDTH_HEIGHT, WIDTH_HEIGHT,
+        Bitmap.Config.ARGB_8888);
+    canvas = new Canvas(image);
+    rect = new RectF(0, 0, WIDTH_HEIGHT, WIDTH_HEIGHT);
   }
 
   public static void initDraw() {
-    image = Bitmap.createBitmap(WIDTH_HEIGHT, WIDTH_HEIGHT,
-                              Bitmap.Config.ARGB_8888);
-    canvas = new Canvas(image);
+    if (paint == null) {
+      init();
+    }
+    paint.setColor(Color.TRANSPARENT);
+    canvas.drawRect(rect, paint);
   }
 
   public static Bitmap getErrorGraphics(String msg){

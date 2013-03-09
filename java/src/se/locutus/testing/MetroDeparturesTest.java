@@ -12,6 +12,7 @@ import se.locutus.connection.DocumentManager;
 import se.locutus.db.SQLWrapper;
 import se.locutus.db.PositionCache;
 import se.locutus.departuredata.Departure;
+import se.locutus.departuredata.Departures;
 import se.locutus.departuredata.MetroDeparture;
 import se.locutus.departuredata.MetroDepartures;
 import se.locutus.util.Debug;
@@ -32,17 +33,21 @@ public class MetroDeparturesTest {
     assertTrue(sourceData.exists());
     DocumentManager.mockNextDocumentWith(sourceData);
   }
+  
+  private void printDeparture(Departures dp) {
+    for (Departure d : dp.getDepartures()) {
+      MetroDeparture dd = (MetroDeparture)d;
+      System.out.println(d.toString());
+      dd.toJSON(dp.getCreateTime(), false, data);
+      System.out.println(data + "\n");
+    }
+  }
 
   @Test
   public void testMetroBasics() {
     mockNextDocumentFromFile("./testdata/metro.XML");
     MetroDepartures md = new MetroDepartures("9999");
-    for (Departure d : md.getDepartures()) {
-        MetroDeparture dd = (MetroDeparture)d;
-      System.out.println(d.toString());
-      dd.toJSON(md.getCreateTime(), false, data);
-      System.out.println(data + "\n");
-    }
+    printDeparture(md);
     assertEquals(4, md.getDepartures().size());
     MetroDeparture md1 = (MetroDeparture) md.getDepartures().get(0);
 
@@ -71,12 +76,7 @@ public class MetroDeparturesTest {
   public void testMetroTimes() {
     mockNextDocumentFromFile("./testdata/metro2.XML");
     MetroDepartures md = new MetroDepartures("9999");
-    for (Departure d : md.getDepartures()) {
-        MetroDeparture dd = (MetroDeparture)d;
-      System.out.println(d.toString());
-      dd.toJSON(md.getCreateTime(), false, data);
-      System.out.println(data + "\n");
-    }
+    printDeparture(md);
     assertEquals(2, md.getDepartures().size());
     MetroDeparture md1 = (MetroDeparture) md.getDepartures().get(0);
 
@@ -91,4 +91,24 @@ public class MetroDeparturesTest {
     assertEquals("Hagsätra  05:30,    Farsta strand  05:45", data.get("line2"));
   }
 
+  @Test
+  public void testMetroShortTrain() {
+    mockNextDocumentFromFile("./testdata/metro3.XML");
+    MetroDepartures md = new MetroDepartures("9999");
+    printDeparture(md);
+    assertEquals(2, md.getDepartures().size());
+    MetroDeparture md1 = (MetroDeparture) md.getDepartures().get(0);
+
+    md1.toJSON(md.getCreateTime(), false, data);
+    assertEquals("", data.get("min"));
+    assertEquals("11  Kungsträdg.", data.get("line1"));
+    assertEquals("Korta tåg, vänligen gå mot mitten av plattformen. Short trains, please continue to the middle of the platform.",
+        data.get("line2"));
+
+    md1.toJSON(md.getCreateTime(), true, data);
+    assertEquals("", data.get("min"));
+    assertEquals("Kungsträdg.", data.get("line1"));
+    assertEquals("Korta tåg, vänligen gå mot mitten av plattformen. Short trains, please continue to the middle of the platform.",
+        data.get("line2"));
+  }
 }

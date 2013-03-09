@@ -26,7 +26,7 @@ public class SyncrhonousDataFetcher {
 
   public void getMetroJSON(HashMap<String, Object> map, String siteId,
                          int index, boolean small, String tts) {
-    MetroDepartures deps = (MetroDepartures)get(siteId, index);
+    MetroDepartures deps = (MetroDepartures)getSubwayDeparture(siteId, index);
     if (deps == null)
       Content.errorMessage(map,"Inga avgångar för tunnelbanan kunde laddas (==null)");
     else
@@ -86,7 +86,7 @@ public class SyncrhonousDataFetcher {
 
   public void getDeparturesMap(HashMap<String, Object> map, String siteId,
       String[] dep, boolean small, int minsec, String tts) {
-    Departures deps = get(siteId, dep);
+    Departures deps = getDepartures(siteId, dep);
     if (deps == null)
       Content.errorMessage(map,
           "Inga avgångar kunde laddas för hållplatsen(==null)");
@@ -103,21 +103,21 @@ public class SyncrhonousDataFetcher {
   private Departures get(String siteId) {
     return get(siteId, null, -1);
   }
-  private Departures get(String siteId, String[] dep) {
+  private Departures getDepartures(String siteId, String[] dep) {
     return get(siteId, dep, -1);
   }
-  private Departures get(String siteId, int index) {
+  private Departures getSubwayDeparture(String siteId, int index) {
     return get(siteId, null, index);
   }
   private Departures get(String siteId, String[] dep, int index) {
     Departures deps = cache.get(siteId);
     if (deps == null) {
       Stat.miss();
-      return fetch(siteId);
+      return fetchFromRemoteServer(siteId);
     } else if (metro && ((MetroDepartures)deps).hasExpired(index) ||
               (!metro && deps.hasExpired(dep))) {
       Stat.miss();
-      return fetch(siteId);
+      return fetchFromRemoteServer(siteId);
     } else {
       Stat.hit();
       return deps;
@@ -128,30 +128,12 @@ public class SyncrhonousDataFetcher {
     cache.clear();
   }
 
-  private Departures evaluateCacheInformation(String siteID, 
-                                              Departures newDep) {
-    // Special handling of situation where no data is received.
-    // In this case we try to keep the data in cache.
-    Departures inCache = cache.get(siteID);
-    /*if (!metro && inCache != null && inCache.getDepartures().size() > 1 && 
-        newDep.getDepartures().size() == 0) {
-      int cacheCount = inCache.getDepartures().size();
-      if (!inCache.getDepartures().get(cacheCount - 1)
-          .hasExpired(System.currentTimeMillis())) {
-        Debug.print(SyncrhonousDataFetcher.class,
-            "Did not replace content in cache.");
-        return inCache;
-      }
-    }*/
-    return newDep;
-  }
-
-  private Departures fetch(String siteId) {
+  private Departures fetchFromRemoteServer(String siteId) {
     Debug.print(SyncrhonousDataFetcher.class, "Getting lock...");
-    Object o = locks.get(siteId);
-    if (o == null) {
-      o = new Object();
-      locks.put(siteId, o);
+    Object siteLock = locks.get(siteId);
+    if (siteLock == null) {
+      siteLock = new Object();
+      locks.put(siteId, siteLock);
 
       Departures deps = null;
       try {
@@ -166,23 +148,19 @@ public class SyncrhonousDataFetcher {
       }
       requestCounter++;
 
-      // See if the information in cache i better than
-      // the information that we got.
-      deps = evaluateCacheInformation(siteId, deps);
-
       cache.put(siteId, deps);
       locks.remove(siteId);
 
-      synchronized(o) {
-        o.notifyAll();
+      synchronized(siteLock) {
+        siteLock.notifyAll();
       }
       Debug.print(SyncrhonousDataFetcher.class, "Finished.");
       return deps;
     } else {
       Stat.thread();
-      synchronized(o) {
+      synchronized(siteLock) {
         try {
-          o.wait(5000);
+          siteLock.wait(5000);
         } catch (InterruptedException e) {
           return null;
         }
