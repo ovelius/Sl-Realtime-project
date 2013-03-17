@@ -74,7 +74,7 @@ public class HTTPSConnection extends Thread {
      lastResponseTime = expectedResponseTime;
      try {
        socket = (SSLSocket) f.createSocket(host, port);
-         out = new BufferedWriter(new OutputStreamWriter( socket.getOutputStream()));
+       out = new BufferedWriter(new OutputStreamWriter( socket.getOutputStream()));
        in = new BufferedInputStream( socket.getInputStream() );
        this.host = host;
        closed = false;

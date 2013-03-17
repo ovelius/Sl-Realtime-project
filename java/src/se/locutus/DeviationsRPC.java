@@ -14,6 +14,8 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 import se.locutus.connection.DocumentManager;
+import se.locutus.proto.Messages.RequestData;
+import se.locutus.proto.Messages.ResponseData.Builder;
 import se.locutus.util.Debug;
 import se.locutus.connection.RPCRemote;
 import se.locutus.departuredata.Departure;
@@ -124,5 +126,10 @@ public class DeviationsRPC implements RPCRemote {
       }
     }
     map.put(" DeviationCount(sample)", ""+ids.size());
+  }
+
+  @Override
+  public void respondToProtoMessage(RequestData input, Builder output) {
+   // throw new RuntimeException("Fixme");
   }
 }

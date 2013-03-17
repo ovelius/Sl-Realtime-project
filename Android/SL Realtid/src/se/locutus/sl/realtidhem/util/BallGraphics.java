@@ -35,7 +35,7 @@ public class BallGraphics {
     canvas.drawRect(rect, paint);
   }
 
-  public static Bitmap getErrorGraphics(String msg){
+  public synchronized static Bitmap getErrorGraphics(String msg){
     initDraw();
     paint.setColor(BGCOLORRED);
     paint.setAntiAlias(true);
@@ -57,7 +57,7 @@ public class BallGraphics {
     return image;
   }
 
-  public static Bitmap getStaleGraphics(String msg, int textColor){
+  public synchronized static Bitmap getStaleGraphics(String msg, int textColor){
     initDraw();
 
     paint.setColor(DEFAULTBGCOLOR);
@@ -82,7 +82,7 @@ public class BallGraphics {
     return image;
   }
 
-  public static Bitmap drawGraphics(String m, String line1,int minScale, int textColor){
+  public synchronized static Bitmap drawGraphics(String m, String line1,int minScale, int textColor){
     int min =0;
     if (m.contains("m")) {
       m = m.substring(0,m.indexOf("m"));

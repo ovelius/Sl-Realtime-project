@@ -1,5 +1,7 @@
 package se.locutus.sl.realtidhem.service;
 
+import java.net.SocketException;
+import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -12,6 +14,8 @@ import java.util.TimerTask;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import se.locutus.proto.Messages.RequestData;
+import se.locutus.proto.Messages.ResponseData;
 import se.locutus.sl.realtidhem.DeviationMessageFilter;
 import se.locutus.sl.realtidhem.R;
 import se.locutus.sl.realtidhem.SLLocationListener;
@@ -46,7 +50,9 @@ import android.widget.RemoteViews;
 
 public class UpdateService extends Service {
   public static boolean ENABLE_LOG = false;
-  public static final String URL = "http://anka.locutus.se/";
+  public static final String REMOTE_HOST = "anka.locutus.se";
+  public static final String URL = "http://" + REMOTE_HOST + "/";
+  public static final int REMOTE_UDP_PORT = 1194;
 
   private static final String LOGTAG = UpdateService.class.getSimpleName();
   public static final int STALE_TIMEOUT = 51000;
@@ -99,6 +105,7 @@ public class UpdateService extends Service {
   private AppWidgetManager appWidgetManager;
   private Thread autoUpdateThread;
   private ServiceThreads.ScrollThread scrollThread;
+  private UdpProtoSocket udpProtoSocket;
   protected UpdatePolicy updatePolicy;
 
   @SuppressLint("UseSparseArrays")
@@ -192,7 +199,21 @@ public class UpdateService extends Service {
 
     locationListener = new SLLocationListener();
     if (needsLocation)
-       locationListener.start(this); 
+       locationListener.start(this);
+
+    if (settings.getBoolean("udpMode", false)) {
+      try {
+        udpProtoSocket = new UdpProtoSocket(REMOTE_HOST, REMOTE_UDP_PORT);
+      } catch (SocketException e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+        udpProtoSocket = null;
+      } catch (UnknownHostException e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+        udpProtoSocket = null;
+      }
+    }
   }
 
   private class MyTask extends TimerTask {
@@ -651,10 +672,61 @@ public class UpdateService extends Service {
   }
 
   protected boolean loadData(ContentLoader c, WidgetConfiguration config, long start) {
+    if (this.udpProtoSocket != null) {
+      return loadDataWithUdp(config, start);
+    } else {
+      return loadDataWithHttp(c, config, start);
+    }
+  }
 
+  protected boolean loadDataWithUdp(WidgetConfiguration config, long start) {
+    RequestData.Builder builder = RequestData.newBuilder()
+        .setApi(API_VERSION)
+        .setId(config.getID());
+    // Store our current stopindex.
+    int lookupStopIndex = config.getLocationIndex();
+
+    config.sendMessage(builder, config.getID(), config.getLocationIndex());
+    deviations.sendMessage(builder, config.getID(), config.getLocationIndex());
+
+    ResponseData data = udpProtoSocket.sendRequest(builder.build(), 7000);
+    // In case we are succeeded by another request, abort here.
+    if (lookupStopIndex != config.getLocationIndex()) return false;
+    if (start < config.runUpdate) return false; 
+
+    // Data successfully loaded.
+    boolean success = false;
+    if (data != null) {
+      if (data.hasUrl()) {
+        openURL = data.getUrl();
+      } else {
+        openURL = null;
+      }
+
+      if (data.hasIdleMessage()) {
+        idleTextMessage = data.getIdleMessage();
+        if (messageFromConfig) {
+          saveMessageToConfig(this.idleTextMessage, openURL);
+          messageFromConfig = false;
+        }
+      } else {
+        idleTextMessage = null;
+      }
+
+      deviations.parseMessage(data, config.getLocationIndex(), this);
+      config.parseMessage(data, config.getLocationIndex(), this);
+      config.updated();
+      success = true;
+    }
+    postUpdateOperations(config, success);
+    return true;
+  }
+
+  protected boolean loadDataWithHttp(ContentLoader c, WidgetConfiguration config, long start) {
     HashMap<String,String> params = new HashMap<String,String>();
     // Store our current stopindex.
     int lookupStopIndex = config.getLocationIndex();
+
     config.sendMessage(params, config.getID(), config.getLocationIndex());
     deviations.sendMessage(params, config.getID(), config.getLocationIndex());
 
@@ -709,7 +781,11 @@ public class UpdateService extends Service {
         Log(e.toString());
       }
     }
+    postUpdateOperations(config, success);
+    return true;
+  }
 
+  private void postUpdateOperations(WidgetConfiguration config, boolean success) {
     if(!success && !config.errorMessageSet) {
       config.line1 = (String)getResources().getText(R.string.offline);
       config.minLine = "";
@@ -741,14 +817,11 @@ public class UpdateService extends Service {
           config.counter.start();
       }
     } catch(Exception e){}
-
-    return true;
   }
 
   public TextToSpeech getTtsengine() {
     return ttsengine;
   }
-
 
   public void stopAllThreads() {
     if (scrollThread != null)
@@ -934,7 +1007,7 @@ public class UpdateService extends Service {
   public int getScrollSpeed() {
     return scrollSpeed;
   }
-  private static void Log(String str) {
+  public static void Log(String str) {
     if (ENABLE_LOG) {
       Log.i(LOGTAG, str);
     }

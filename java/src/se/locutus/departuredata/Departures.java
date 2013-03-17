@@ -20,6 +20,7 @@ import se.locutus.util.Debug;
 
 public class Departures {
 
+  public static boolean FILTER_EXPIRED_DEPARTURES = true;
   protected ArrayList<Departure> departures = new ArrayList<Departure>();
   protected long createTime;
   protected long sid;
@@ -98,7 +99,6 @@ public class Departures {
     ls.addAll(toMap);
     map.put("allDep", ls);
   }
-  public static boolean FILTER_EXPIRED_DEPARTURES = true;
   /**
    * Return JSON data for the widget. 
    * @param departures an array of string on the format "94 Frihamnen"

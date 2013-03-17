@@ -13,14 +13,26 @@ import se.locutus.util.Content;
 import se.locutus.util.Debug;
 import se.locutus.util.Stat;
 
-public class SyncrhonousDataFetcher {
+public class SynchronousDataFetcher {
+
+  // Singleton instances.
+  private static SynchronousDataFetcher departureFetcher = new SynchronousDataFetcher(false);
+  private static SynchronousDataFetcher metroFetcher = new SynchronousDataFetcher(true);
+
+  public static SynchronousDataFetcher getDepartureInstance() {
+    return departureFetcher;
+  }
+
+  public static SynchronousDataFetcher getMetroInstance() {
+    return metroFetcher;
+  }
 
   private HashMap<String, Object>  locks = new HashMap<String, Object>();
   private HashMap<String, Departures> cache = new HashMap<String, Departures>();
   private int requestCounter = 0;
   private boolean metro = false;
 
-  public SyncrhonousDataFetcher(boolean metro) {
+  private SynchronousDataFetcher(boolean metro) {
     this.metro = metro;
   }
 
@@ -94,8 +106,7 @@ public class SyncrhonousDataFetcher {
       deps.getJSON(dep,small, map, minsec, tts);
 
     if (dep == null || dep.length== 0) {
-      PositionMapping m =
-          PositionCache.getAndVerifyMapping(Long.valueOf(siteId));
+      PositionMapping m = PositionCache.getAndVerifyMapping(Long.valueOf(siteId));
       m.addToMap(map);
     }
   }
@@ -129,7 +140,7 @@ public class SyncrhonousDataFetcher {
   }
 
   private Departures fetchFromRemoteServer(String siteId) {
-    Debug.print(SyncrhonousDataFetcher.class, "Getting lock...");
+    Debug.print(SynchronousDataFetcher.class, "Getting lock...");
     Object siteLock = locks.get(siteId);
     if (siteLock == null) {
       siteLock = new Object();
@@ -142,7 +153,7 @@ public class SyncrhonousDataFetcher {
         else 
           deps = new Departures(siteId);
       } catch(Exception e) {
-        Debug.print(SyncrhonousDataFetcher.class,
+        Debug.print(SynchronousDataFetcher.class,
             "Error fetching data:"+e.toString());
         e.printStackTrace();
       }
@@ -154,7 +165,7 @@ public class SyncrhonousDataFetcher {
       synchronized(siteLock) {
         siteLock.notifyAll();
       }
-      Debug.print(SyncrhonousDataFetcher.class, "Finished.");
+      Debug.print(SynchronousDataFetcher.class, "Finished.");
       return deps;
     } else {
       Stat.thread();

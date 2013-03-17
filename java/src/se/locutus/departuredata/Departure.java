@@ -224,7 +224,7 @@ public class Departure implements Comparable<Departure>{
 
     map.put("min", getMinutes(createTime,small));
 
-    if( tts != null)
+    if (tts != null)
       map.put("tts", this.getTTS(tts, map.get("min").toString()));
 
     String linenr = getLineNumber();

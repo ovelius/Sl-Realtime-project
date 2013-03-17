@@ -1,6 +1,7 @@
 package se.locutus.servlets;
 
 import java.io.IOException;
+import java.net.SocketException;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -17,6 +18,7 @@ import se.locutus.MetroRPC;
 import se.locutus.PositionRPC;
 import se.locutus.connection.RPCRemote;
 import se.locutus.db.SQLWrapper;
+import se.locutus.udp.UdpTransportMain;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
 import se.locutus.util.Stat;
@@ -24,13 +26,11 @@ import se.locutus.util.Stat;
 /**
  * Servlet implementation class Fetcher
  */
-@WebServlet("/F")
+@WebServlet(urlPatterns = {"/F"}, loadOnStartup=1)
 public class Fetcher extends HttpServlet {
   private static final long serialVersionUID = 1L;
-
-  public static final int METRO = 1;
-  public static final int COMBINED = 3;
   private static Fetcher mInstance;
+  private static UdpTransportMain udpTransport;
 
   private ArrayList<RPCRemote> rpcs = new ArrayList<RPCRemote>();
   public static ArrayList<RPCRemote> getRPCs() {
@@ -49,6 +49,17 @@ public class Fetcher extends HttpServlet {
     rpcs.add(new DepartureRPC());
     for (RPCRemote r : rpcs) {
       Debug.addStat(r);
+    }
+    if (udpTransport != null) {
+      udpTransport.stop();
+    }
+    try {
+      udpTransport = new UdpTransportMain();
+      RPCRemote rpcsArray[] = new RPCRemote[rpcs.size()]; 
+      udpTransport.registerHandlersAndStart(rpcsArray);
+    } catch (SocketException e) {
+      System.err.println("Failed to load UDP transport");
+      e.printStackTrace();
     }
   }
 

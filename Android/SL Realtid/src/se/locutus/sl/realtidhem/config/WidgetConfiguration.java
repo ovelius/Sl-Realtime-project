@@ -5,6 +5,9 @@ import java.util.HashMap;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import se.locutus.proto.Messages.RequestData.Builder;
+import se.locutus.proto.Messages.RequestType;
+import se.locutus.proto.Messages.ResponseData;
 import se.locutus.sl.realtidhem.DeviationMessageFilter;
 import se.locutus.sl.realtidhem.R;
 import se.locutus.sl.realtidhem.RPCLocal;
@@ -307,6 +310,43 @@ public class WidgetConfiguration implements RPCLocal{
   }
 
   @Override
+  public void sendMessage(Builder builder, int widgetId, int stopIndex) {
+    if (tempName != null && (lastUpdate > this.tempExpires || lastClick > this.tempExpires)) {
+      this.tempName = null;
+    }
+
+    if (tempName == null) {
+      builder.setSiteId(Long.parseLong(locations[stopIndex].sid));
+      if (locations[stopIndex].type != ContentExtractors.COMBINED) {
+        builder.setRequestType(RequestType.METRO);
+        builder.setMetroIndex(locations[stopIndex].sindex);
+      } else {
+        builder.setRequestType(RequestType.DEPARTURES);
+        builder.setDepartures(locations[stopIndex].dep);
+      }
+    } else {
+      builder.setSiteId(Long.parseLong(tempSid));
+      if (tempDep != null) {
+        builder.setRequestType(RequestType.DEPARTURES);
+        builder.setDepartures(tempDep);
+      } else {
+        builder.setRequestType(RequestType.METRO);
+        builder.setMetroIndex(tempSubIndex);
+      }
+    }
+
+    if(minimizeText) {
+      builder.setShortFormat(true);
+    }
+    if (useSeconds > 0) {
+      builder.setSecondsCutoff(useSeconds);
+    }
+    if (ttsLocale != null) {
+      builder.setTextToSpeachLanguage(ttsLocale);
+    }
+  }
+
+  @Override
   public void sendMessage(HashMap<String, String> params, int widgetId, int stopIndex) {
 
     if (tempName != null && (lastUpdate > this.tempExpires || lastClick > this.tempExpires)) {
@@ -346,6 +386,40 @@ public class WidgetConfiguration implements RPCLocal{
     if (ttsLocale != null) {
       params.put("tts", ttsLocale);
     }
+  }
+
+
+  @Override
+  public void parseMessage(JSONObject j, int widgetId,int stopIndex, UpdateService service)
+      throws JSONException {
+    if (j.has("tts")) {
+      TextToSpeech tts = service.getTtsengine();
+      if (tts != null ) {
+        if (this.ttsLocale != null)
+          tts.speak(j.getString("tts"), TextToSpeech.QUEUE_FLUSH, null);
+      }
+    }
+    dataAge =  (int) (j.getDouble("dataAge")*1000);
+    line1 = j.getString("line1");
+    line2 = j.getString("line2");
+    minLine = j.getString("min");
+    if (j.has("secs") && useSeconds()) {
+      minLine = j.getString("secs");
+      if (counter!= null)
+        counter.setRunning(false);
+    } else {
+      minLine = j.getString("min");
+    }
+  }
+
+  @Override
+  public void parseMessage(ResponseData response, int stopIndex,
+      UpdateService service) {
+    minLine = response.getMinutes();
+    line1 = response.getLine1();
+    line2 = response.getLine2();
+    dataAge = 0;
+    // FIXME add support for all fields.
   }
 
   public RemoteViews getNewRemoteViews() {
@@ -396,29 +470,6 @@ public class WidgetConfiguration implements RPCLocal{
       i.putExtra("locationLng", locations[locationIndex].lng);
     }
     return i;
-  }
-
-  @Override
-  public void parseMessage(JSONObject j, int widgetId,int stopIndex, UpdateService service)
-      throws JSONException {
-    if (j.has("tts")) {
-      TextToSpeech tts = service.getTtsengine();
-      if (tts != null ) {
-        if (this.ttsLocale != null)
-          tts.speak(j.getString("tts"), TextToSpeech.QUEUE_FLUSH, null);
-      }
-    }
-    dataAge =  (int) (j.getDouble("dataAge")*1000);
-    line1 = j.getString("line1");
-    line2 = j.getString("line2");
-    minLine = j.getString("min");
-    if (j.has("secs") && useSeconds()) {
-      minLine = j.getString("secs");
-      if (counter!= null)
-        counter.setRunning(false);
-    } else {
-      minLine = j.getString("min");
-    }
   }
 
   public int locationCount() {
@@ -533,7 +584,7 @@ public class WidgetConfiguration implements RPCLocal{
     //FIXME
     //ctx.setStaleMessages(this,(String)ctx.getResources().getText(R.string.clickToUpdate), (String)ctx.getResources().getText(R.string.clickToUpdate),true);
   }
-  
+
   public void setWidgetSize(int widgetSize, SharedPreferences settings) {
     this.widgetSize = widgetSize;
     if (widgetSize == WIDGET_SIZE_SMALL)
@@ -579,4 +630,5 @@ public class WidgetConfiguration implements RPCLocal{
     edit.putBoolean("configurationOK"+id, true);  
     edit.commit();
   }
+
 }

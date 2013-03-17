@@ -8,6 +8,8 @@ import java.util.TreeSet;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import se.locutus.proto.Messages.RequestData.Builder;
+import se.locutus.proto.Messages.ResponseData;
 import se.locutus.sl.realtidhem.popups.DeviationContext;
 import se.locutus.sl.realtidhem.service.UpdateService;
 import android.content.Context;
@@ -167,5 +169,21 @@ public class DeviationMessageFilter implements RPCLocal{
       messages.put("dev", "y");
       lastDeviationCheck.put(widgetKey, System.currentTimeMillis() + UPDATE_INTERVAL);
     } 
+  }
+
+  @Override
+  public void sendMessage(Builder builder, int widgetId, int stopIndex) {
+    String widgetKey = widgetId+"_"+stopIndex; 
+    if (lastDeviationCheck.get(widgetKey) == null  || 
+        lastDeviationCheck.get(widgetKey) < System.currentTimeMillis()) {
+      // FIXME support this.
+      lastDeviationCheck.put(widgetKey, System.currentTimeMillis() + UPDATE_INTERVAL);
+    } 
+  }
+
+  @Override
+  public void parseMessage(ResponseData response, int stopIndex,
+      UpdateService service) {
+    // FIXME support this.
   }
 }

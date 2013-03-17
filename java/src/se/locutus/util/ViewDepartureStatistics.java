@@ -161,7 +161,7 @@ public class ViewDepartureStatistics {
 		Debug.print(ViewDepartureStatistics.class, "Data computed in "+time+" ms");
 	}
 	public static void main(String[] s) throws SQLException {
-		long h24 = 1000*60*60*24;
+		//long h24 = 1000*60*60*24;
 		//ViewDepartureStatistics stat = new 
 		//System.out.println(stat.computeData());
 	}

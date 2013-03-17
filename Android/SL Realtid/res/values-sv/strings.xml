@@ -79,6 +79,7 @@
     <string name="backgroundUpdateCheck">Kontrollera att hemmaskärmen syns</string>
     <string name="backgroundUpdateCheckHelper">Hur ofta appen ska kontrollera om du har widgeterna synliga och uppdatera dem</string>
     <string name="debug">Debug</string>
+    <string name="udp">Använd UDP</string>
 
     <string-array name="languageKeys">
         <item>sv</item>

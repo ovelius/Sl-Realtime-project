@@ -9,6 +9,8 @@ import javax.servlet.http.HttpServletResponse;
 
 import se.locutus.connection.RPCRemote;
 import se.locutus.db.PositionCache;
+import se.locutus.proto.Messages.RequestData;
+import se.locutus.proto.Messages.ResponseData.Builder;
 
 public class PositionRPC implements RPCRemote {
 
@@ -17,17 +19,6 @@ public class PositionRPC implements RPCRemote {
       HttpServletResponse response, HashMap<String, Object> messages)
       throws IOException {
 
-    if(request.getParameter("lat")!= null && request.getParameter("lng")!= null) {
-      /*double lat = Double.parseDouble(request.getParameter("lat"));
-      double lng = Double.parseDouble(request.getParameter("lng"));
-      if( lat != 0.0) {
-        try {
-        PositionCache.boxPopularity(lat, lng);
-        }catch(Exception e) {
-        e.printStackTrace(System.err);
-        }
-      }*/
-    }
     if(request.getParameter("sid") != null) {
       long sid = Long.parseLong(request.getParameter("sid"));
       try {
@@ -39,6 +30,11 @@ public class PositionRPC implements RPCRemote {
 
   @Override
   public void getStatistics(Map<String, String> map,HttpServletRequest request, boolean write) {
+  }
+
+  @Override
+  public void respondToProtoMessage(RequestData input, Builder output) {
+    PositionCache.getAndVerifyMapping(input.getSiteId());
   }
 
 }

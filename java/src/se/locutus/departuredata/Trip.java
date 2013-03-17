@@ -5,6 +5,7 @@ import org.w3c.dom.NodeList;
 
 import se.locutus.DepartureRPC;
 import se.locutus.MetroRPC;
+import se.locutus.SynchronousDataFetcher;
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
 import se.locutus.util.Debug;
@@ -86,10 +87,10 @@ public class Trip implements Comparable<Trip> {
       if( from != null) {
         if( this.metro) {
           //FIXME test this
-          MetroDeparture d = MetroRPC.getMetroFetcher().getMatchingMetro(""+from.getSid(), this.destination, map,tts);
+          MetroDeparture d = SynchronousDataFetcher.getMetroInstance().getMatchingMetro(""+from.getSid(), this.destination, map,tts);
           return d;
         } else {
-          Departure d = DepartureRPC.getDepartureFetcher().getFirst(""+from.getSid(), dep, false, 0, tts,map);
+          Departure d = SynchronousDataFetcher.getDepartureInstance().getFirst(""+from.getSid(), dep, false, 0, tts,map);
           return d;
         }
       } else {

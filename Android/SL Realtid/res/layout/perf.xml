@@ -156,6 +156,13 @@
             android:key="debugMode"
             android:summary=""
             android:title="@string/debug" />
+        <CheckBoxPreference
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:defaultValue="false"
+            android:key="udpMode"
+            android:summary=""
+            android:title="@string/udp" />
     </PreferenceCategory>
 
 </PreferenceScreen>
