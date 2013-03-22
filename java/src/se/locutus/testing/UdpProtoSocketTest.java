@@ -47,20 +47,6 @@ public abstract class UdpProtoSocketTest {
     Debug.disable();
   }
 
-  private void setTwoBytesToSize(int size, byte[] bytes) {
-    bytes[0] = (byte)((size & 0xff00) >> 8);
-    bytes[1] = (byte)(size & 0xff);
-  }
-
-  protected byte[] protoToByteBuffer(RequestData proto) {
-    byte[] data = proto.toByteArray();
-    byte[] complete = new byte[data.length + 2];
-
-    setTwoBytesToSize(data.length, complete);
-    System.arraycopy(data, 0, complete, 2, data.length);
-    return complete;
-  }
-
   protected RequestDataWrapper buildRequestWrapper(byte[] sourceAdress, RequestData data) {
     return RequestDataWrapper.newBuilder()
         .setRequestData(data)
@@ -83,11 +69,11 @@ public abstract class UdpProtoSocketTest {
     byte buffer[] = new byte[1024];
     DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
     socket.receive(packet);
-    return UdpProtoSocket.byteArrayToResponseData(buffer);
+    return ResponseData.parseFrom(buffer);
   }
 
   protected void sendProtoToServer(RequestData data) throws IOException {
-    byte[] dataBytes = protoToByteBuffer(data);
+    byte[] dataBytes = data.toByteArray();
     DatagramPacket packet = new DatagramPacket(
         dataBytes, dataBytes.length, localhost, UdpTransportMain.LISTEN_PORT);
     socket.send(packet);

@@ -35,7 +35,7 @@ public class UdpProtoSocket extends Thread {
       remotePort = port;
       remoteHost = InetAddress.getByName(address);
       socket = new DatagramSocket();
-      packetBuffer = new byte[1024];
+      packetBuffer = new byte[2048];
       packet = new DatagramPacket(packetBuffer, packetBuffer.length);
       Log("Created DatagramSocket at " + socket.getLocalAddress() + ":" + socket.getLocalPort());
       pendingRequests = new SparseArray<Thread>();
@@ -92,14 +92,14 @@ public class UdpProtoSocket extends Thread {
   }
 
   public static RequestData byteArrayToRequestData(byte[] array) throws InvalidProtocolBufferException {
-    int size = (array[0] << 8) + array[1];
+    int size = (array[0] << 8) +  (0xff & array[1]);
     byte[] buffer = new byte[size];
     System.arraycopy(array, 2, buffer, 0, size);
     return Messages.RequestData.parseFrom(buffer);
   }
 
   public static ResponseData byteArrayToResponseData(byte[] array) throws InvalidProtocolBufferException {
-    int size = (array[0] << 8) + array[1];
+    int size = (array[0] << 8) +  (0xff & array[1]);
     byte[] buffer = new byte[size];
     System.arraycopy(array, 2, buffer, 0, size);
     return Messages.ResponseData.parseFrom(buffer);
@@ -115,8 +115,7 @@ public class UdpProtoSocket extends Thread {
     while (open) {
       try {
         socket.receive(packet);
-        byte[] packetBuffer = packet.getData();
-        ResponseData responseData =  byteArrayToResponseData(packetBuffer);
+        ResponseData responseData = byteArrayToResponseData(packet.getData());
         if (DEBUG_TO_STDERR) {
           System.err.println("Read: \n " + responseData.toString());
         }

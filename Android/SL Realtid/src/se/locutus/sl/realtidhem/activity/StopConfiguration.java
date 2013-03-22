@@ -558,7 +558,7 @@ public class StopConfiguration extends Activity  {
 
     if (storedDepartures != null) {
       for( String e: storedDepartures) {
-        String v =  android.net.Uri.decode(e); 
+        String v = android.net.Uri.decode(e); 
         currentSelected.add(v);
         allDepartures.add(v);
       }

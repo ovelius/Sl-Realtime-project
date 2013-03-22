@@ -14,7 +14,7 @@ public class UdpProtoSocketTestProtoParsing extends UdpProtoSocketTest {
   @Test
   public void testBasic() throws IOException {
     RequestData data = buildStandardRequest().build();
-    byte[] dataBytes = protoToByteBuffer(data);
+    byte[] dataBytes = data.toByteArray();
     DatagramPacket packet = new DatagramPacket(dataBytes, dataBytes.length, localhost, TEST_PORT);
     socket.send(packet);
 
@@ -24,11 +24,14 @@ public class UdpProtoSocketTestProtoParsing extends UdpProtoSocketTest {
 
   @Test
   public void testAddFields() throws IOException {
+    String dep = "ooga booga dooga";
+    String longDep = dep + dep + dep;
+    String actualDep = longDep + longDep + longDep +longDep +longDep +longDep;
     RequestData data = buildStandardRequest()
-        .setDepartures("ooga booga dooga")
+        .setDepartures(actualDep)
         .setSiteId(9002)
         .build();
-    byte[] dataBytes = protoToByteBuffer(data);
+    byte[] dataBytes = data.toByteArray();
     DatagramPacket packet = new DatagramPacket(dataBytes, dataBytes.length, localhost, TEST_PORT);
     socket.send(packet);
 

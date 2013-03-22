@@ -322,7 +322,7 @@ public class WidgetConfiguration implements RPCLocal{
         builder.setMetroIndex(locations[stopIndex].sindex);
       } else {
         builder.setRequestType(RequestType.DEPARTURES);
-        builder.setDepartures(locations[stopIndex].dep);
+        builder.setDepartures(android.net.Uri.decode(locations[stopIndex].dep));
       }
     } else {
       builder.setSiteId(Long.parseLong(tempSid));

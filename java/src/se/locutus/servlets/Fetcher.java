@@ -55,7 +55,8 @@ public class Fetcher extends HttpServlet {
     }
     try {
       udpTransport = new UdpTransportMain();
-      RPCRemote rpcsArray[] = new RPCRemote[rpcs.size()]; 
+      RPCRemote rpcsArray[] = new RPCRemote[rpcs.size()];
+      rpcs.toArray(rpcsArray);
       udpTransport.registerHandlersAndStart(rpcsArray);
     } catch (SocketException e) {
       System.err.println("Failed to load UDP transport");

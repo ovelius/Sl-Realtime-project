@@ -10,10 +10,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
 import com.google.protobuf.ByteString;
-import com.google.protobuf.InvalidProtocolBufferException;
 
 import se.locutus.proto.Messages;
-import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.RequestDataWrapper;
 import se.locutus.proto.Messages.RequestHeader;
 import se.locutus.proto.Messages.ResponseData;
@@ -62,18 +60,15 @@ public class UdpProtoSocket {
     }
   }
 
+
   public void sendResponse(RequestHeader destination, ResponseData response) {
     try {
       byte[] data = response.toByteArray();
-      byte[] dataWithSize = new byte[data.length + 2];
-      dataWithSize[0] = (byte)((data.length & 0xff00) >> 8);
-      dataWithSize[1] = (byte)(data.length & 0xff);
-      System.arraycopy(data, 0, dataWithSize, 2, data.length);
       socket.send(new DatagramPacket(
-          dataWithSize, dataWithSize.length, 
+          data, data.length, 
           InetAddress.getByAddress(destination.getSourceAddress().toByteArray()), 
           destination.getSourcePort()));
-      txBytes.addAndGet(dataWithSize.length);
+      txBytes.addAndGet(data.length);
       tx.incrementAndGet();
     } catch (java.net.SocketException e) {
 
@@ -86,20 +81,6 @@ public class UdpProtoSocket {
     }
   }
 
-  public static RequestData byteArrayToRequestData(byte[] array) throws InvalidProtocolBufferException {
-    int size = (array[0] << 8) + array[1];
-    byte[] buffer = new byte[size];
-    System.arraycopy(array, 2, buffer, 0, size);
-    return Messages.RequestData.parseFrom(buffer);
-  }
-
-  public static ResponseData byteArrayToResponseData(byte[] array) throws InvalidProtocolBufferException {
-    int size = (array[0] << 8) + array[1];
-    byte[] buffer = new byte[size];
-    System.arraycopy(array, 2, buffer, 0, size);
-    return Messages.ResponseData.parseFrom(buffer);
-  }
-
   public synchronized RequestDataWrapper getNextRequest() {
     try {
       socket.receive(packet);
@@ -109,7 +90,7 @@ public class UdpProtoSocket {
               .setSourcePort(packet.getPort())
               .setSourceAddress(ByteString.copyFrom(packet.getAddress().getAddress()))
               .build())
-          .setRequestData(byteArrayToRequestData(packetBuffer))
+          .setRequestData(Messages.RequestData.parseFrom(packetBuffer))
           .build();
       rxBytes.addAndGet(packet.getLength());
       rx.getAndIncrement();
