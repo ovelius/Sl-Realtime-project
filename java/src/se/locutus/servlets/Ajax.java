@@ -47,7 +47,7 @@ public class Ajax extends HttpServlet {
 
         HashMap<String,Object> map = new HashMap<String,Object>();
         searcher.buildSuggestions(q.toLowerCase(), map, 0);
-      
+
         ArrayList<String> suggestions = (ArrayList<String>)map.get("suggestions");
         String data = suggestions.toString().replace('\'', '"');
         response.getOutputStream().write( data.getBytes()); 

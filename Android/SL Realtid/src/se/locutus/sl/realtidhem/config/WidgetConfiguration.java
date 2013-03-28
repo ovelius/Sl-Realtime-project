@@ -413,7 +413,7 @@ public class WidgetConfiguration implements RPCLocal{
   }
 
   @Override
-  public void parseMessage(ResponseData response, int stopIndex,
+  public void parseMessage(ResponseData response, int widgetId, int stopIndex,
       UpdateService service) {
     minLine = response.getMinutes();
     line1 = response.getLine1();

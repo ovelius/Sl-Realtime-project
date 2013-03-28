@@ -29,6 +29,8 @@ message RequestData {
   optional int32 metroIndex = 9;
 
   optional string departures = 10;
+
+  optional bool deviatons = 11;
 }
 
 message Deviation {

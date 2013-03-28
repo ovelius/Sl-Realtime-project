@@ -14,7 +14,9 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 import se.locutus.connection.DocumentManager;
+import se.locutus.proto.Messages;
 import se.locutus.proto.Messages.RequestData;
+import se.locutus.proto.Messages.RequestType;
 import se.locutus.proto.Messages.ResponseData.Builder;
 import se.locutus.util.Debug;
 import se.locutus.connection.RPCRemote;
@@ -23,11 +25,52 @@ import se.locutus.departuredata.Deviation;
 
 public class DeviationsRPC implements RPCRemote {
 
-  public static String URI = "/sl/storningsinfo/GetAllDeviations?key=b52db5ccd8492ad02d646693881be0ae";
-  public static final long UPDATE_INTERVAL = 60*1000*15;
+  private static String URI = "/sl/storningsinfo/GetAllDeviations?key=b52db5ccd8492ad02d646693881be0ae";
+  private static final long UPDATE_INTERVAL = 60*1000*15;
+  private static String[] METRO_KEY = {"subwayy d"};
   private long lastUpdate;
   private HashMap<String, ArrayList<Deviation>> deviations = 
       new HashMap<String, ArrayList<Deviation>>(); 
+
+  private void checkIfRefreshNeeded() {
+    long t = System.currentTimeMillis();
+    if(t - lastUpdate > UPDATE_INTERVAL) {
+      new UpdateThread().start();
+      lastUpdate = t;
+    }
+  }
+
+  private String[] getDeparturesFrom(HttpServletRequest request) {
+    String[] departures;
+    if ("1".equals(request.getParameter("t"))) {
+      return METRO_KEY;
+    } else {
+      departures = DepartureRPC.getDeparturesFromRequest(request);
+    }
+    return departures;
+  }
+
+  private String[] getDeparturesFrom(RequestData input) {
+    if (input.getRequestType() == RequestType.METRO) {
+      return METRO_KEY;
+    }
+    return input.getDepartures().split(",");
+  }
+
+  private HashSet<String> getDepartureKeys(String[] departures) {
+    HashSet<String> keys = new HashSet<String>();
+    if (departures != null) {
+      for (String dep : departures) {
+        if (dep.startsWith(" ") || dep.length() < 2) continue;
+        String key = dep.substring(0,dep.indexOf(" "));
+        if (key.length() < 1) continue;
+        if (!Character.isDigit(key.charAt(key.length()-1))) {
+          key = key.substring(0,key.length()-1);
+        }
+      }
+    }
+    return keys;
+  }
 
   @Override
   public boolean parseMessage(HttpServletRequest request,
@@ -37,53 +80,27 @@ public class DeviationsRPC implements RPCRemote {
     if (request.getParameter("dev") == null) {
       return false;
     }
+    checkIfRefreshNeeded();
 
+    String departures[] = getDeparturesFrom(request);
+    HashSet<String> departureKeys = getDepartureKeys(departures);
     long t = System.currentTimeMillis();
-    if(t - lastUpdate > UPDATE_INTERVAL) {
-      new UpdateThread().start();
-      lastUpdate = t;
-    }
 
-    HashSet<String> ignoreDeviations = new HashSet<String>();
-    String[] rs = request.getParameterValues("r");
-    if(rs != null) {
-      for(String k : rs ) {
-        ignoreDeviations.add(k);
-      }
-    }
+    for (String key : departureKeys) {
+      ArrayList<Deviation> list = deviations.get(key);
 
-    String[] departures;
-
-    if ("1".equals(request.getParameter("t"))) {
-      departures = new String[1];
-      departures[0] = "subwayy d";
-    } else {
-      departures = DepartureRPC.getDeparturesFromRequest(request);
-    }
-    if (departures != null) {
-      for (String dep : departures) {
-        if(dep.startsWith(" ") || dep.length() < 2) continue;
-        String key = dep.substring(0,dep.indexOf(" "));
-        if(key.length()<1) continue;
-        if(!Character.isDigit(key.charAt(key.length()-1))){
-          key = key.substring(0,key.length()-1);
-        }
-        ArrayList<Deviation> list = deviations.get(key);
-
-        if (list != null) {
-          for(int i =0; i<list.size(); i++) {
-            Deviation d = list.get(i);
-            if(!d.valid(t)) {
-              Debug.print(DeviationsRPC.class, "Dropping old deviation:"+d);
-              list.remove(i);
-              continue;
-            }
-            String devkey = "d-"+d.getId();
-            if(ignoreDeviations.contains(devkey)) continue;
-            map.put(devkey, d.getDetails());
-            map.put("expires"+d.getId(), d.expiresTimestamp());
-            map.put("dev", "true");
+      if (list != null) {
+        for(int i =0; i<list.size(); i++) {
+          Deviation d = list.get(i);
+          if(!d.valid(t)) {
+            Debug.print(DeviationsRPC.class, "Dropping old deviation:"+d);
+            list.remove(i);
+            continue;
           }
+          String devkey = "d-"+d.getId();
+          map.put(devkey, d.getDetails());
+          map.put("expires"+d.getId(), d.expiresTimestamp());
+          map.put("dev", "true");
         }
       }
     }
@@ -130,6 +147,32 @@ public class DeviationsRPC implements RPCRemote {
 
   @Override
   public void respondToProtoMessage(RequestData input, Builder output) {
-   // throw new RuntimeException("Fixme");
+    if (!input.getDeviatons()) {
+      return;
+    }
+    checkIfRefreshNeeded();
+
+    String departures[] = getDeparturesFrom(input);
+    HashSet<String> departureKeys = getDepartureKeys(departures);
+    long t = System.currentTimeMillis();
+
+    for (String key : departureKeys) {
+      ArrayList<Deviation> list = deviations.get(key);
+
+      if (list != null) {
+        for(int i =0; i<list.size(); i++) {
+          Deviation d = list.get(i);
+          if(!d.valid(t)) {
+            Debug.print(DeviationsRPC.class, "Dropping old deviation:"+d);
+            list.remove(i);
+            continue;
+          }
+          output.addDeviations(Messages.Deviation.newBuilder()
+              .setKey(d.getId())
+              .setMessage(d.getDetails())
+              .setExpires(d.expiresTimestamp()));
+        }
+      }
+    }
   }
 }

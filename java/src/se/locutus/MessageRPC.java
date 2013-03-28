@@ -84,7 +84,7 @@ public class MessageRPC implements RPCRemote {
       if (m.getUrl() != null && !"".equals(m.getUrl())) {
         output.setUrl("http://anka.locutus.se/F?msg=" + api);
       }
-    } else if( t != null ) {
+    } else if (t != null) {
       output.setIdleMessage(t.getText());
     }
   }

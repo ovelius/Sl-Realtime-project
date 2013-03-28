@@ -69,7 +69,9 @@ public abstract class UdpProtoSocketTest {
     byte buffer[] = new byte[1024];
     DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
     socket.receive(packet);
-    return ResponseData.parseFrom(buffer);
+    byte[] actual = new byte[packet.getLength()];
+    System.arraycopy(buffer, 0, actual, 0, actual.length);
+    return ResponseData.parseFrom(actual);
   }
 
   protected void sendProtoToServer(RequestData data) throws IOException {

@@ -14,5 +14,5 @@ public interface RPCLocal {
   public void sendMessage(HashMap<String,String> messages, int widgetId, int stopIndex);
 
   public void sendMessage(RequestData.Builder builder, int widgetId, int stopIndex);
-  public void parseMessage(ResponseData response, int stopIndex, UpdateService service);
+  public void parseMessage(ResponseData response, int widgetId, int stopIndex, UpdateService service);
 }

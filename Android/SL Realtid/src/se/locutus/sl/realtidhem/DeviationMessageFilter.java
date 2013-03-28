@@ -8,6 +8,7 @@ import java.util.TreeSet;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import se.locutus.proto.Messages;
 import se.locutus.proto.Messages.RequestData.Builder;
 import se.locutus.proto.Messages.ResponseData;
 import se.locutus.sl.realtidhem.popups.DeviationContext;
@@ -176,14 +177,40 @@ public class DeviationMessageFilter implements RPCLocal{
     String widgetKey = widgetId+"_"+stopIndex; 
     if (lastDeviationCheck.get(widgetKey) == null  || 
         lastDeviationCheck.get(widgetKey) < System.currentTimeMillis()) {
-      // FIXME support this.
       lastDeviationCheck.put(widgetKey, System.currentTimeMillis() + UPDATE_INTERVAL);
+      builder.setDeviatons(true);
     } 
   }
 
   @Override
-  public void parseMessage(ResponseData response, int stopIndex,
+  public void parseMessage(ResponseData response, int widgetId, int stopIndex,
       UpdateService service) {
-    // FIXME support this.
+    if(this.DEVIATION_ACTION == IGNORE) return;
+    if(response.getDeviationsCount() == 0) return;
+    String widgetKey = widgetId+"_"+stopIndex; 
+    boolean launch = false;
+    Intent i = new Intent(context, DeviationContext.class);
+
+    for (Messages.Deviation deviation: response.getDeviationsList()) {
+      String id = deviation.getKey();
+      Deviation d = new Deviation(id, deviation.getMessage(),
+          deviation.getExpires());
+      allDeviations.put(id,  d);
+      HashSet<String> widgetDev = widgetDeviations.get(widgetKey);
+      if (widgetDev == null) {
+        widgetDev = new HashSet<String>();
+        widgetDeviations.put(widgetKey, widgetDev);
+      }
+      widgetDev.add(deviation.getKey());
+      d.saveToSettings(PreferenceManager.getDefaultSharedPreferences(context));
+      if(!dismissedDeviations.contains(id)) {
+        i.putExtra(id, deviation.getMessage());
+        launch = true;
+      }
+    }
+    if(launch) {
+      i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+      context.startActivity(i);
+    }
   }
 }

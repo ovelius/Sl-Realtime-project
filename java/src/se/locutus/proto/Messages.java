@@ -536,6 +536,10 @@ public final class Messages {
     // optional string departures = 10;
     boolean hasDepartures();
     String getDepartures();
+    
+    // optional bool deviatons = 11;
+    boolean hasDeviatons();
+    boolean getDeviatons();
   }
   public static final class RequestData extends
       com.google.protobuf.GeneratedMessage
@@ -710,6 +714,16 @@ public final class Messages {
       }
     }
     
+    // optional bool deviatons = 11;
+    public static final int DEVIATONS_FIELD_NUMBER = 11;
+    private boolean deviatons_;
+    public boolean hasDeviatons() {
+      return ((bitField0_ & 0x00000400) == 0x00000400);
+    }
+    public boolean getDeviatons() {
+      return deviatons_;
+    }
+    
     private void initFields() {
       api_ = 0;
       id_ = 0;
@@ -721,6 +735,7 @@ public final class Messages {
       secondsCutoff_ = 0;
       metroIndex_ = 0;
       departures_ = "";
+      deviatons_ = false;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -776,6 +791,9 @@ public final class Messages {
       if (((bitField0_ & 0x00000200) == 0x00000200)) {
         output.writeBytes(10, getDeparturesBytes());
       }
+      if (((bitField0_ & 0x00000400) == 0x00000400)) {
+        output.writeBool(11, deviatons_);
+      }
       getUnknownFields().writeTo(output);
     }
     
@@ -824,6 +842,10 @@ public final class Messages {
       if (((bitField0_ & 0x00000200) == 0x00000200)) {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(10, getDeparturesBytes());
+      }
+      if (((bitField0_ & 0x00000400) == 0x00000400)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(11, deviatons_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -969,6 +991,8 @@ public final class Messages {
         bitField0_ = (bitField0_ & ~0x00000100);
         departures_ = "";
         bitField0_ = (bitField0_ & ~0x00000200);
+        deviatons_ = false;
+        bitField0_ = (bitField0_ & ~0x00000400);
         return this;
       }
       
@@ -1047,6 +1071,10 @@ public final class Messages {
           to_bitField0_ |= 0x00000200;
         }
         result.departures_ = departures_;
+        if (((from_bitField0_ & 0x00000400) == 0x00000400)) {
+          to_bitField0_ |= 0x00000400;
+        }
+        result.deviatons_ = deviatons_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -1092,6 +1120,9 @@ public final class Messages {
         }
         if (other.hasDepartures()) {
           setDepartures(other.getDepartures());
+        }
+        if (other.hasDeviatons()) {
+          setDeviatons(other.getDeviatons());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -1190,6 +1221,11 @@ public final class Messages {
             case 82: {
               bitField0_ |= 0x00000200;
               departures_ = input.readBytes();
+              break;
+            }
+            case 88: {
+              bitField0_ |= 0x00000400;
+              deviatons_ = input.readBool();
               break;
             }
           }
@@ -1439,6 +1475,27 @@ public final class Messages {
         bitField0_ |= 0x00000200;
         departures_ = value;
         onChanged();
+      }
+      
+      // optional bool deviatons = 11;
+      private boolean deviatons_ ;
+      public boolean hasDeviatons() {
+        return ((bitField0_ & 0x00000400) == 0x00000400);
+      }
+      public boolean getDeviatons() {
+        return deviatons_;
+      }
+      public Builder setDeviatons(boolean value) {
+        bitField0_ |= 0x00000400;
+        deviatons_ = value;
+        onChanged();
+        return this;
+      }
+      public Builder clearDeviatons() {
+        bitField0_ = (bitField0_ & ~0x00000400);
+        deviatons_ = false;
+        onChanged();
+        return this;
       }
       
       // @@protoc_insertion_point(builder_scope:RequestData)
@@ -3849,22 +3906,23 @@ public final class Messages {
     java.lang.String[] descriptorData = {
       "\n\025requestResponse.proto\":\n\rRequestHeader" +
       "\022\025\n\rsourceAddress\030\001 \002(\014\022\022\n\nsourcePort\030\002 " +
-      "\002(\005\"\353\001\n\013RequestData\022\013\n\003api\030\001 \002(\005\022\n\n\002id\030\002" +
+      "\002(\005\"\376\001\n\013RequestData\022\013\n\003api\030\001 \002(\005\022\n\n\002id\030\002" +
       " \002(\005\022!\n\013requestType\030\003 \002(\0162\014.RequestType\022" +
       "\016\n\006siteId\030\004 \001(\003\022\023\n\013shortFormat\030\005 \001(\010\022\036\n\026" +
       "realtimeDeparturesOnly\030\006 \001(\010\022\034\n\024textToSp" +
       "eachLanguage\030\007 \001(\t\022\025\n\rsecondsCutoff\030\010 \001(" +
       "\005\022\022\n\nmetroIndex\030\t \001(\005\022\022\n\ndepartures\030\n \001(" +
-      "\t\":\n\tDeviation\022\013\n\003key\030\001 \002(\t\022\017\n\007message\030\002" +
-      " \002(\t\022\017\n\007expires\030\003 \002(\006\"\237\001\n\014ResponseData\022\n",
-      "\n\002id\030\001 \002(\005\022\r\n\005line1\030\002 \001(\t\022\r\n\005line2\030\003 \001(\t" +
-      "\022\017\n\007minutes\030\004 \001(\t\022\023\n\013idleMessage\030\005 \001(\t\022\013" +
-      "\n\003url\030\006 \001(\t\022\022\n\ndepartures\030\007 \003(\t\022\036\n\ndevia" +
-      "tions\030\010 \003(\0132\n.Deviation\"W\n\022RequestDataWr" +
-      "apper\022\036\n\006header\030\001 \002(\0132\016.RequestHeader\022!\n" +
-      "\013requestData\030\002 \002(\0132\014.RequestData*2\n\013Requ" +
-      "estType\022\016\n\nDEPARTURES\020\001\022\t\n\005METRO\020\002\022\010\n\004PI" +
-      "NG\020\003B\034\n\020se.locutus.protoB\010Messages"
+      "\t\022\021\n\tdeviatons\030\013 \001(\010\":\n\tDeviation\022\013\n\003key" +
+      "\030\001 \002(\t\022\017\n\007message\030\002 \002(\t\022\017\n\007expires\030\003 \002(\006",
+      "\"\237\001\n\014ResponseData\022\n\n\002id\030\001 \002(\005\022\r\n\005line1\030\002" +
+      " \001(\t\022\r\n\005line2\030\003 \001(\t\022\017\n\007minutes\030\004 \001(\t\022\023\n\013" +
+      "idleMessage\030\005 \001(\t\022\013\n\003url\030\006 \001(\t\022\022\n\ndepart" +
+      "ures\030\007 \003(\t\022\036\n\ndeviations\030\010 \003(\0132\n.Deviati" +
+      "on\"W\n\022RequestDataWrapper\022\036\n\006header\030\001 \002(\013" +
+      "2\016.RequestHeader\022!\n\013requestData\030\002 \002(\0132\014." +
+      "RequestData*2\n\013RequestType\022\016\n\nDEPARTURES" +
+      "\020\001\022\t\n\005METRO\020\002\022\010\n\004PING\020\003B\034\n\020se.locutus.pr" +
+      "otoB\010Messages"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
@@ -3884,7 +3942,7 @@ public final class Messages {
           internal_static_RequestData_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_RequestData_descriptor,
-              new java.lang.String[] { "Api", "Id", "RequestType", "SiteId", "ShortFormat", "RealtimeDeparturesOnly", "TextToSpeachLanguage", "SecondsCutoff", "MetroIndex", "Departures", },
+              new java.lang.String[] { "Api", "Id", "RequestType", "SiteId", "ShortFormat", "RealtimeDeparturesOnly", "TextToSpeachLanguage", "SecondsCutoff", "MetroIndex", "Departures", "Deviatons", },
               se.locutus.proto.Messages.RequestData.class,
               se.locutus.proto.Messages.RequestData.Builder.class);
           internal_static_Deviation_descriptor =

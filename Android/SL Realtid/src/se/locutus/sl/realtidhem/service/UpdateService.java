@@ -15,7 +15,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import se.locutus.proto.Messages.RequestData;
-import se.locutus.proto.Messages.RequestType;
 import se.locutus.proto.Messages.ResponseData;
 import se.locutus.sl.realtidhem.DeviationMessageFilter;
 import se.locutus.sl.realtidhem.R;
@@ -48,7 +47,6 @@ import android.preference.PreferenceManager;
 import android.speech.tts.TextToSpeech;
 import android.util.Log;
 import android.widget.RemoteViews;
-import android.widget.Toast;
 
 public class UpdateService extends Service {
   public static boolean ENABLE_LOG = false;
@@ -691,7 +689,7 @@ public class UpdateService extends Service {
     config.sendMessage(builder, config.getID(), config.getLocationIndex());
     deviations.sendMessage(builder, config.getID(), config.getLocationIndex());
 
-    ResponseData data = udpProtoSocket.sendRequest(builder.build(), 7000);
+    ResponseData data = udpProtoSocket.sendRequest(builder.build(), 5000);
     // In case we are succeeded by another request, abort here.
     if (lookupStopIndex != config.getLocationIndex()) return false;
     if (start < config.runUpdate) return false; 
@@ -715,8 +713,8 @@ public class UpdateService extends Service {
         idleTextMessage = null;
       }
 
-      deviations.parseMessage(data, config.getLocationIndex(), this);
-      config.parseMessage(data, config.getLocationIndex(), this);
+      deviations.parseMessage(data, config.getID(), config.getLocationIndex(), this);
+      config.parseMessage(data, config.getID(), config.getLocationIndex(), this);
       config.updated();
       success = true;
     }
@@ -867,17 +865,6 @@ public class UpdateService extends Service {
     }
   }
 
-  private void toastResponseTime() {
-    RequestData.Builder builder = RequestData.newBuilder()
-        .setApi(API_VERSION)
-        .setId(-1)
-        .setRequestType(RequestType.PING);
-
-    long now = System.currentTimeMillis();
-    ResponseData data = udpProtoSocket.sendRequest(builder.build(), 5000);
-    Toast.makeText(this, "Response in " + (System.currentTimeMillis() - now) + " ms", Toast.LENGTH_SHORT).show();
-  }
-
   public void widgetTouchedEvent(final int widgetId) {
     if (widgetConfigurations.get(widgetId) == null) {
       stopSelf();
@@ -957,8 +944,6 @@ public class UpdateService extends Service {
     if (!startConfigure && config.getWidgetSize() != WidgetConfiguration.WIDGET_SIZE_BALL) {
       scrollThread = new ServiceThreads.ScrollThread(manager, config, UpdateService.this);
       scrollThread.start();
-      if (ENABLE_LOG)
-        toastResponseTime();
     } 
   }
 
