@@ -25,12 +25,17 @@ import se.locutus.departuredata.Deviation;
 
 public class DeviationsRPC implements RPCRemote {
 
+  public static boolean DROP_EXPIRED = true;
   private static String URI = "/sl/storningsinfo/GetAllDeviations?key=b52db5ccd8492ad02d646693881be0ae";
   private static final long UPDATE_INTERVAL = 60*1000*15;
   private static String[] METRO_KEY = {"subwayy d"};
   private long lastUpdate;
   private HashMap<String, ArrayList<Deviation>> deviations = 
       new HashMap<String, ArrayList<Deviation>>(); 
+
+  public ArrayList<Deviation> getDeviationsByKey(String key) {
+    return deviations.get(key);
+  }
 
   private void checkIfRefreshNeeded() {
     long t = System.currentTimeMillis();
@@ -67,6 +72,7 @@ public class DeviationsRPC implements RPCRemote {
         if (!Character.isDigit(key.charAt(key.length()-1))) {
           key = key.substring(0,key.length()-1);
         }
+        keys.add(key);
       }
     }
     return keys;
@@ -92,7 +98,7 @@ public class DeviationsRPC implements RPCRemote {
       if (list != null) {
         for(int i =0; i<list.size(); i++) {
           Deviation d = list.get(i);
-          if(!d.valid(t)) {
+          if(!d.valid(t) && DROP_EXPIRED) {
             Debug.print(DeviationsRPC.class, "Dropping old deviation:"+d);
             list.remove(i);
             continue;
@@ -162,7 +168,7 @@ public class DeviationsRPC implements RPCRemote {
       if (list != null) {
         for(int i =0; i<list.size(); i++) {
           Deviation d = list.get(i);
-          if(!d.valid(t)) {
+          if(!d.valid(t) && DROP_EXPIRED) {
             Debug.print(DeviationsRPC.class, "Dropping old deviation:"+d);
             list.remove(i);
             continue;
