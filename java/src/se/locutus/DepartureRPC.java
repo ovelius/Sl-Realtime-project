@@ -85,6 +85,9 @@ public class DepartureRPC implements RPCRemote {
       output.setLine1(returnValues.get("line1").toString());
       output.setLine2(returnValues.get("line2").toString());
       output.setMinutes(returnValues.get("min").toString());
+      if (returnValues.containsKey("s")) {
+        output.setSeconds((Integer)returnValues.get("s"));
+      }
     }
   }
 }

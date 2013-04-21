@@ -50,6 +50,11 @@ public class UdpProtoSocket extends Thread {
       if (DEBUG_TO_STDERR) {
         System.err.println("Sending: \n " + request.toString());
       }
+      if (testReponseData != null) {
+        ResponseData temp = testReponseData; 
+        testReponseData = null;
+        return temp;
+      }
       byte[] data = request.toByteArray();
 
       int id = request.getId();
@@ -60,8 +65,7 @@ public class UdpProtoSocket extends Thread {
       }
       pendingRequests.put(id, Thread.currentThread());
 
-      socket.send(new DatagramPacket(data, 
-          data.length, remoteHost, remotePort));
+      socket.send(new DatagramPacket(data, data.length, remoteHost, remotePort));
       return waitForResponse(id, timeoutMillis);
     } catch (java.net.SocketException e) {
 
@@ -112,5 +116,10 @@ public class UdpProtoSocket extends Thread {
         e.printStackTrace();
       }
     }
+  }
+
+  private static ResponseData testReponseData;
+  public static void addResponseForTest(ResponseData responseData) {
+    testReponseData = responseData;
   }
 }

@@ -51,6 +51,8 @@ message ResponseData {
   repeated string departures = 7;
 
   repeated Deviation deviations = 8;
+
+  optional int32 seconds = 9;
 }
 
 message RequestDataWrapper {

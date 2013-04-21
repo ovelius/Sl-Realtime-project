@@ -63,13 +63,12 @@ public class UpdateService extends Service {
 
   public static final int STANDARD_REFRESH_DELAY = 35000;
   public int BACKGROUND_REFRESH_DELAY = 15000;
-  public int WAKE_START_DELAY;
+  public int WAKE_START_DELAY = 4 * 1000;
+  private int AUTOMATIC_UPDATE_TIMEOUT = 5*60*1000;
   public static int TEMPORARY_LOCK_TIME = 5*60*100;
   private static final int STANDARD_START_DELAY = 1000;
   private static final int UPDATE_TRY_AGAIN = 14000;
   public static final int CLICK_DELAY = 1000;
-
-  private static final int AUTOUPDATE_TIMEOUT = 5*60*1000;
 
   public static int API_VERSION = -1;
 
@@ -82,7 +81,7 @@ public class UpdateService extends Service {
   private String locale;
   private String openURL;
 
-  private boolean automaticUpdate = false;
+  protected boolean automaticUpdate = false;
   private boolean needsLocation = false;
   private boolean ballAutoScale = true;
   private boolean isInBackgroundMode = false;
@@ -130,6 +129,8 @@ public class UpdateService extends Service {
     WAKE_START_DELAY = (int)(getAndVerifyFloatFromSettings(settings,"unlockUpdateDelay", 4.4f)* 1000);
     BACKGROUND_REFRESH_DELAY = (int)(getAndVerifyFloatFromSettings(settings,"backgroundUpdateCheck", 15f)* 1000);
     TEMPORARY_LOCK_TIME = (int)(getAndVerifyFloatFromSettings(settings,"tempLockTime", 5.0f)* 60*1000);
+    AUTOMATIC_UPDATE_TIMEOUT = (int)(getAndVerifyFloatFromSettings(settings, "automaticUpdateTimeout", 5.0f)* 60*1000);
+
     ENABLE_LOG = settings.getBoolean("debugMode", false);
 
     idleTextMessage = settings.getString("msg", null);
@@ -140,8 +141,7 @@ public class UpdateService extends Service {
       this.locale = settings.getString("locale", "sv");
       locale = new Locale(this.locale);
       Locale.setDefault(locale);
-      android.content.res.Configuration config = 
-          new android.content.res.Configuration();
+      android.content.res.Configuration config = new android.content.res.Configuration();
       config.locale = locale;
       getBaseContext().getResources().updateConfiguration(config,
             getBaseContext().getResources().getDisplayMetrics());
@@ -156,6 +156,7 @@ public class UpdateService extends Service {
     int method = getAndVerifyIntFromSettings(settings, "updateMethod", 1);
     automaticUpdate = (method == UPDATE_METHOD_AUTOMATIC);
     scrollSpeed = getAndVerifyIntFromSettings(settings, "scrollSpeed", 100);
+    lastTouched = System.currentTimeMillis();
 
     PackageInfo pInfo = null;
     try {
@@ -205,11 +206,9 @@ public class UpdateService extends Service {
       try {
         udpProtoSocket = new UdpProtoSocket(REMOTE_HOST, REMOTE_UDP_PORT);
       } catch (SocketException e) {
-        // TODO Auto-generated catch block
         e.printStackTrace();
         udpProtoSocket = null;
       } catch (UnknownHostException e) {
-        // TODO Auto-generated catch block
         e.printStackTrace();
         udpProtoSocket = null;
       }
@@ -240,7 +239,7 @@ public class UpdateService extends Service {
     int value = defaultValue;
     try {
       value = Integer.parseInt(settings.getString(key, String.valueOf(defaultValue)));
-    }catch (Exception e) {
+    } catch (Exception e) {
       SharedPreferences.Editor edit  = settings.edit();
       edit.remove(key);
       edit.commit();
@@ -261,6 +260,10 @@ public class UpdateService extends Service {
     return value;
   }
 
+  public boolean useAutomaticUpdate() {
+    return automaticUpdate && !autoTimeOut(System.currentTimeMillis());
+  }
+
   public void initTimer() {
     initTimer(STANDARD_START_DELAY, STANDARD_REFRESH_DELAY);
   }
@@ -270,9 +273,8 @@ public class UpdateService extends Service {
       disableTimer("Reinit");
     }
     updateTimer = new Timer();
-    updateTask = new MyTask(automaticUpdate);
+    updateTask = new MyTask(useAutomaticUpdate());
     updateTimer.scheduleAtFixedRate(updateTask, startDelay, triggerDelay);
-    lastTouched = System.currentTimeMillis();
     stopAllThreads();
     Log("Timer started");
   }
@@ -723,7 +725,7 @@ public class UpdateService extends Service {
   }
 
   protected boolean loadDataWithHttp(ContentLoader c, WidgetConfiguration config, long start) {
-    HashMap<String,String> params = new HashMap<String,String>();
+    HashMap<String, String> params = new HashMap<String, String>();
     // Store our current stopindex.
     int lookupStopIndex = config.getLocationIndex();
 
@@ -770,11 +772,6 @@ public class UpdateService extends Service {
 
         deviations.parseMessage(j,config.getID(),config.getLocationIndex(), this);
         config.parseMessage(j, config.getID(),config.getLocationIndex(), this);
-
-        if (j.has("secs") && config.useSeconds()) {
-          int secs = ContentExtractors.toSeconds(config.minLine);
-          config.counter = new ServiceThreads.SecThread(appWidgetManager, config, secs, this);
-        }
         config.updated();
         success = true;
       } catch (JSONException e) {
@@ -1014,12 +1011,13 @@ public class UpdateService extends Service {
   }
 
   private boolean autoTimeOut(long time) {
-    return (time-lastTouched) > AUTOUPDATE_TIMEOUT;
+    if (AUTOMATIC_UPDATE_TIMEOUT <= 0) return false;
+    return (time-lastTouched) > AUTOMATIC_UPDATE_TIMEOUT;
   }
 
-  public boolean isAutomatic() {
+  /*public boolean isAutomatic() {
     return this.automaticUpdate;
-  }
+  }*/
 
   //testing only.
   public static void setInstance(UpdateService service) {
@@ -1036,5 +1034,9 @@ public class UpdateService extends Service {
 
   public boolean isBackgroundMode() {
     return isInBackgroundMode;
+  }
+
+  public AppWidgetManager getAppWidgetManager() {
+    return appWidgetManager;
   }
 }

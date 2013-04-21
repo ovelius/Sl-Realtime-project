@@ -38,7 +38,7 @@ public class WidgetConfigurationTester extends WidgetConfiguration {
     SharedPreferences.Editor edit = settings.edit();
     edit.putInt("stopCount" + id, locationCount + 1);
     edit.putString("sid" + getKey(locationCount), sid);
-    edit.putString("dep" + getKey(locationCount), dep);
+    edit.putString("dep" + getKey(locationCount), android.net.Uri.encode(dep));
     edit.putInt("ttype" + getKey(locationCount), ContentExtractors.COMBINED);
     edit.putString("stationName" + getKey(locationCount), name);
     edit.commit();

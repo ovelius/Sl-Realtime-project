@@ -6,8 +6,12 @@ import se.locutus.sl.realtidhem.service.UpdateService;
 import se.locutus.sl.realtidhem.test.util.ContentLoaderTester;
 import se.locutus.sl.realtidhem.test.util.UpdateServiceTester;
 import se.locutus.sl.realtidhem.test.util.WidgetConfigurationTester;
+import se.locutus.sl.realtidhem.widgetproviders.RealtimeWidgetGenericProvider;
 import se.locutus.sl.realtidhem.widgetproviders.SLRealtidWidget;
 import android.content.Intent;
+import java.lang.annotation.*;
+
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
 import android.preference.PreferenceManager;
@@ -15,8 +19,13 @@ import android.test.ServiceTestCase;
 
 public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
 
+  @Retention(RetentionPolicy.RUNTIME)
+  @Target(ElementType.METHOD)
+  public @interface AlsoRunAsUdpProtoTest { };
+
   private static final int DUMMY_ID = 99;
   private UpdateServiceTester updateService;
+  private Context context;
 
   public UpdateServiceTest() {
     super(UpdateServiceTester.class);
@@ -24,10 +33,15 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
 
   @Override
   protected void setUp() throws Exception {
-    super.setUp();
-    SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getContext());
+    internalSetUp(getContext());
+  }
+
+  protected void internalSetUp(Context context) throws Exception {
+    this.context = context;
+    SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(context);
     Editor editor = settings.edit();
     editor.clear();
+    editor.putBoolean("debugMode", true);
     editor.commit();
     WidgetConfigurationTester config = new WidgetConfigurationTester(settings, DUMMY_ID, getContext());
     config.addDepartureStop().addSubWayStop();
@@ -44,24 +58,46 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
   }
 
   private void putStringSetting(String key, String value) {
-    SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(getContext());
+    SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(context);
     Editor editor = settings.edit();
     editor.putString(key, value);
     editor.commit();
   }
 
   private void createService() {
-    startService(null);
-    updateService = this.getService();
+    createService(this);
   }
 
+  private void createService(ServiceTestCase<UpdateServiceTester> testCase) {
+    UpdateServiceTest self = (UpdateServiceTest)testCase;
+    self.startService(null);
+    updateService = self.getService();
+  }
+
+  @AlsoRunAsUdpProtoTest
   public void testBasic() throws Exception {
     putStringSetting("updateMethod", "0");
     createService();
-    assertTrue(updateService.isAutomatic());
+    assertTrue(updateService.isAutomaticUpdate());
     assertEquals(46, UpdateService.getAPIVersion());
   }
 
+  @AlsoRunAsUdpProtoTest
+  public void testWidgetTouch() throws InterruptedException {
+    putStringSetting("updateMethod", "1");
+    createService();
+    WidgetConfiguration config = updateService.getWidgetConfiguration(DUMMY_ID);
+
+    ContentLoaderTester.mockNextResponse("{'line1':'Test1','line2':'Test2','min':'','dataAge':1}");
+    updateService.sendStartServiceIntent(RealtimeWidgetGenericProvider.ACTION_WIDGET_TOUCH,
+        DUMMY_ID);
+    Thread.sleep(2000);
+    assertEquals(config.line1, "Test1");
+    assertEquals(config.line2, "Test2");
+    assertEquals(config.minLine, "");
+  }
+
+  @AlsoRunAsUdpProtoTest
   public void testLoadGoodData() {
     createService();
     ContentLoaderTester.mockNextResponse("{'line1':'Test1','line2':'Test2','min':'','dataAge':1}");
@@ -70,9 +106,14 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     assertEquals(config.line1, "Test1");
     assertEquals(config.line2, "Test2");
     assertEquals(config.minLine, "");
-    assertEquals("http://anka.locutus.se/F?sid=9999&d=178 Kista,176 Hammarby Sjöstad&t=3&dev=y&a=" +
-        UpdateService.getAPIVersion(), ContentLoaderTester.getLastUrl());
+    String expectedURL = "http://anka.locutus.se/F?sid=9999&d=" +
+        android.net.Uri.encode("178 Kista,176 Hammarby Sjöstad") +
+        "&t=3&dev=y&a=" +
+        UpdateService.getAPIVersion();
+    assertEquals(expectedURL, ContentLoaderTester.getLastUrl());
   }
+
+  @AlsoRunAsUdpProtoTest
   public void testLoadBadData() {
     createService();
     ContentLoaderTester.mockNextResponse("{'bad':'json'}");
@@ -83,6 +124,7 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     assertEquals(config.minLine, "");
   }
 
+  @AlsoRunAsUdpProtoTest
   public void testAutomaticUpdate() {
     putStringSetting("updateMethod", "0");
     createService();
@@ -94,6 +136,29 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     assertEquals(config.minLine, "");
   }
 
+  public void testAutomaticUpdateSwitchToManualAndBack() throws InterruptedException {
+    ContentLoaderTester.mockNextResponse("{'line1':'Test1','line2':'Test2','min':'','dataAge':1}");
+    putStringSetting("updateMethod", "0");
+    putStringSetting("unlockUpdateDelay", "4.1");
+    putStringSetting("automaticUpdateTimeout", "0.1");
+    createService();
+    WidgetConfiguration config = updateService.getWidgetConfiguration(DUMMY_ID);
+
+    updateService.sendUpdatePolicyIntent(new Intent(Intent.ACTION_SCREEN_OFF));
+    Thread.sleep(7000);
+    updateService.sendUpdatePolicyIntent(new Intent(Intent.ACTION_SCREEN_ON));
+    assertEquals(config.line1, getLocalizedString(R.string.manually));
+    assertEquals(config.line2, getLocalizedString(R.string.clickToUpdate));
+    assertEquals(config.minLine, "");
+
+    updateService.sendStartServiceIntent(RealtimeWidgetGenericProvider.ACTION_WIDGET_TOUCH,
+        DUMMY_ID);
+    Thread.sleep(1000);
+    assertEquals(config.line1, "Test1");
+    assertEquals(config.line2, "Test2");
+    assertEquals(config.minLine, "");
+  }
+
   public void testBlockAutomaticUpdateScreenOff() {
     putStringSetting("updateMethod", "0");
     putStringSetting("unlockUpdateDelay", "4.1");
@@ -101,8 +166,8 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     updateService.sendUpdatePolicyIntent(new Intent(Intent.ACTION_SCREEN_OFF));
     updateService.runAutomaticUpdate();
     WidgetConfiguration config = updateService.getWidgetConfiguration(DUMMY_ID);
-    assertEquals(config.line1, this.getLocalizedString(R.string.updateVerySoon, 4));
-    assertEquals(config.line2, this.getLocalizedString(R.string.clickToUpdate));
+    assertEquals(config.line1, getLocalizedString(R.string.updateVerySoon, 4));
+    assertEquals(config.line2, getLocalizedString(R.string.clickToUpdate));
     assertEquals(config.minLine, "");
   }
 
@@ -144,8 +209,11 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     assertEquals(config.line1, "Test1");
     assertEquals(config.line2, "Test2");
     assertEquals(config.minLine, "");
-    assertEquals("http://anka.locutus.se/F?sid=9999&d=178 Kista,176 Hammarby Sjöstad&t=3&dev=y&a=" +
-        UpdateService.getAPIVersion(), ContentLoaderTester.getLastUrl());
+    String expectedURL = "http://anka.locutus.se/F?sid=9999&d=" +
+        android.net.Uri.encode("178 Kista,176 Hammarby Sjöstad") +
+        "&t=3&dev=y&a=" +
+        UpdateService.getAPIVersion();
+    assertEquals(expectedURL, ContentLoaderTester.getLastUrl());
   }
 
   public void testUpdatePolicyStaleMessageOnManualScreenTurnOn() throws InterruptedException {

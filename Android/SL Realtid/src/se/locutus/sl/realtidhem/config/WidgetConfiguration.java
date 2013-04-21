@@ -328,7 +328,7 @@ public class WidgetConfiguration implements RPCLocal{
       builder.setSiteId(Long.parseLong(tempSid));
       if (tempDep != null) {
         builder.setRequestType(RequestType.DEPARTURES);
-        builder.setDepartures(tempDep);
+        builder.setDepartures(android.net.Uri.decode(tempDep));
       } else {
         builder.setRequestType(RequestType.METRO);
         builder.setMetroIndex(tempSubIndex);
@@ -404,9 +404,12 @@ public class WidgetConfiguration implements RPCLocal{
     line2 = j.getString("line2");
     minLine = j.getString("min");
     if (j.has("secs") && useSeconds()) {
-      minLine = j.getString("secs");
-      if (counter!= null)
+      ServiceThreads.SecThread currentCounter = counter;
+      if (currentCounter != null) { 
         counter.setRunning(false);
+      }
+      int secs = ContentExtractors.toSeconds(j.getString("secs"));
+      counter = new ServiceThreads.SecThread(service.getAppWidgetManager(), this, secs, service);
     } else {
       minLine = j.getString("min");
     }
@@ -419,6 +422,14 @@ public class WidgetConfiguration implements RPCLocal{
     line1 = response.getLine1();
     line2 = response.getLine2();
     dataAge = 0;
+    if (response.hasSeconds() && useSeconds()) {
+      ServiceThreads.SecThread currentCounter = counter;
+      if (currentCounter != null) { 
+        counter.setRunning(false);
+      }
+      counter = new ServiceThreads.SecThread(service.getAppWidgetManager(), 
+          this, response.getSeconds(), service);
+    }
     // FIXME add support for all fields.
   }
 

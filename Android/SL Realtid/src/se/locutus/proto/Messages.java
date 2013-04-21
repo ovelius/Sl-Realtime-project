@@ -2100,6 +2100,10 @@ public final class Messages {
         getDeviationsOrBuilderList();
     se.locutus.proto.Messages.DeviationOrBuilder getDeviationsOrBuilder(
         int index);
+    
+    // optional int32 seconds = 9;
+    boolean hasSeconds();
+    int getSeconds();
   }
   public static final class ResponseData extends
       com.google.protobuf.GeneratedMessage
@@ -2335,6 +2339,16 @@ public final class Messages {
       return deviations_.get(index);
     }
     
+    // optional int32 seconds = 9;
+    public static final int SECONDS_FIELD_NUMBER = 9;
+    private int seconds_;
+    public boolean hasSeconds() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    public int getSeconds() {
+      return seconds_;
+    }
+    
     private void initFields() {
       id_ = 0;
       line1_ = "";
@@ -2344,6 +2358,7 @@ public final class Messages {
       url_ = "";
       departures_ = com.google.protobuf.LazyStringArrayList.EMPTY;
       deviations_ = java.util.Collections.emptyList();
+      seconds_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -2391,6 +2406,9 @@ public final class Messages {
       for (int i = 0; i < deviations_.size(); i++) {
         output.writeMessage(8, deviations_.get(i));
       }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        output.writeInt32(9, seconds_);
+      }
       getUnknownFields().writeTo(output);
     }
     
@@ -2436,6 +2454,10 @@ public final class Messages {
       for (int i = 0; i < deviations_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(8, deviations_.get(i));
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(9, seconds_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -2582,6 +2604,8 @@ public final class Messages {
         } else {
           deviationsBuilder_.clear();
         }
+        seconds_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000100);
         return this;
       }
       
@@ -2659,6 +2683,10 @@ public final class Messages {
         } else {
           result.deviations_ = deviationsBuilder_.build();
         }
+        if (((from_bitField0_ & 0x00000100) == 0x00000100)) {
+          to_bitField0_ |= 0x00000040;
+        }
+        result.seconds_ = seconds_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -2728,6 +2756,9 @@ public final class Messages {
               deviationsBuilder_.addAllMessages(other.deviations_);
             }
           }
+        }
+        if (other.hasSeconds()) {
+          setSeconds(other.getSeconds());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -2809,6 +2840,11 @@ public final class Messages {
               se.locutus.proto.Messages.Deviation.Builder subBuilder = se.locutus.proto.Messages.Deviation.newBuilder();
               input.readMessage(subBuilder, extensionRegistry);
               addDeviations(subBuilder.buildPartial());
+              break;
+            }
+            case 72: {
+              bitField0_ |= 0x00000100;
+              seconds_ = input.readInt32();
               break;
             }
           }
@@ -3258,6 +3294,27 @@ public final class Messages {
           deviations_ = null;
         }
         return deviationsBuilder_;
+      }
+      
+      // optional int32 seconds = 9;
+      private int seconds_ ;
+      public boolean hasSeconds() {
+        return ((bitField0_ & 0x00000100) == 0x00000100);
+      }
+      public int getSeconds() {
+        return seconds_;
+      }
+      public Builder setSeconds(int value) {
+        bitField0_ |= 0x00000100;
+        seconds_ = value;
+        onChanged();
+        return this;
+      }
+      public Builder clearSeconds() {
+        bitField0_ = (bitField0_ & ~0x00000100);
+        seconds_ = 0;
+        onChanged();
+        return this;
       }
       
       // @@protoc_insertion_point(builder_scope:ResponseData)
@@ -3914,15 +3971,15 @@ public final class Messages {
       "\005\022\022\n\nmetroIndex\030\t \001(\005\022\022\n\ndepartures\030\n \001(" +
       "\t\022\021\n\tdeviatons\030\013 \001(\010\":\n\tDeviation\022\013\n\003key" +
       "\030\001 \002(\t\022\017\n\007message\030\002 \002(\t\022\017\n\007expires\030\003 \002(\006",
-      "\"\237\001\n\014ResponseData\022\n\n\002id\030\001 \002(\005\022\r\n\005line1\030\002" +
+      "\"\260\001\n\014ResponseData\022\n\n\002id\030\001 \002(\005\022\r\n\005line1\030\002" +
       " \001(\t\022\r\n\005line2\030\003 \001(\t\022\017\n\007minutes\030\004 \001(\t\022\023\n\013" +
       "idleMessage\030\005 \001(\t\022\013\n\003url\030\006 \001(\t\022\022\n\ndepart" +
       "ures\030\007 \003(\t\022\036\n\ndeviations\030\010 \003(\0132\n.Deviati" +
-      "on\"W\n\022RequestDataWrapper\022\036\n\006header\030\001 \002(\013" +
-      "2\016.RequestHeader\022!\n\013requestData\030\002 \002(\0132\014." +
-      "RequestData*2\n\013RequestType\022\016\n\nDEPARTURES" +
-      "\020\001\022\t\n\005METRO\020\002\022\010\n\004PING\020\003B\034\n\020se.locutus.pr" +
-      "otoB\010Messages"
+      "on\022\017\n\007seconds\030\t \001(\005\"W\n\022RequestDataWrappe" +
+      "r\022\036\n\006header\030\001 \002(\0132\016.RequestHeader\022!\n\013req" +
+      "uestData\030\002 \002(\0132\014.RequestData*2\n\013RequestT" +
+      "ype\022\016\n\nDEPARTURES\020\001\022\t\n\005METRO\020\002\022\010\n\004PING\020\003" +
+      "B\034\n\020se.locutus.protoB\010Messages"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
@@ -3958,7 +4015,7 @@ public final class Messages {
           internal_static_ResponseData_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_ResponseData_descriptor,
-              new java.lang.String[] { "Id", "Line1", "Line2", "Minutes", "IdleMessage", "Url", "Departures", "Deviations", },
+              new java.lang.String[] { "Id", "Line1", "Line2", "Minutes", "IdleMessage", "Url", "Departures", "Deviations", "Seconds", },
               se.locutus.proto.Messages.ResponseData.class,
               se.locutus.proto.Messages.ResponseData.Builder.class);
           internal_static_RequestDataWrapper_descriptor =

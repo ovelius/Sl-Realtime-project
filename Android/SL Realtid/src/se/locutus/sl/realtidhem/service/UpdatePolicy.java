@@ -102,7 +102,7 @@ public class UpdatePolicy extends BroadcastReceiver {
     }
   }
 
-  private  UpdatePolicyResults proceedAfterLocationChecks(WidgetConfiguration config) {
+  private UpdatePolicyResults proceedAfterLocationChecks(WidgetConfiguration config) {
     if (config.isFurtherThan(service.getMinDistance())) {
       return UpdatePolicyResults.LOCATION_TOO_FAR;
     }
@@ -194,7 +194,7 @@ public class UpdatePolicy extends BroadcastReceiver {
     } else if (action.equals(Intent.ACTION_SCREEN_ON)) {
       this.screenOn = true;
       if (service.allWidgetsAreStale()) {
-        if (service.isAutomatic()) {
+        if (service.useAutomaticUpdate()) {
           CharSequence[] staleMessages = messages.get(UpdatePolicyResults.SCREEN_OFF);
           service.initTimer(service.WAKE_START_DELAY, service.isBackgroundMode() ?
               service.BACKGROUND_REFRESH_DELAY : UpdateService.STANDARD_REFRESH_DELAY);

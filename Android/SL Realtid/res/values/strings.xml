@@ -166,17 +166,18 @@
     <string name="scrollSum">How fast should the text scroll?</string>
     <string name="showDistance">Show distance</string>
     <string name="showDistanceHelp">Show approximate distance to stops? (Only works when the widget is configured to switch stops automatically)</string>
-    <string name="minDistance">Shortest distance</string>
-    <string name="minDistanceHelper">Only update if you are this close to a stop. Should be at least two (km)</string>
+    <string name="minDistance">Shortest distance (km)</string>
+    <string name="minDistanceHelper">Only update if you are this close to a stop. Should be at least two</string>
     <string name="viewing">View</string>
     <string name="language">Language</string>
 
     <string name="automaticSettings">Automatic update settings</string>
-    <string name="unlockUpdateDelay">Update on phone unlock</string>
+    <string name="unlockUpdateDelay">Update on phone unlock (s)</string>
     <string name="unlockUpdateDelayHelper">When you unlock you phone the widgets will update after this many seconds</string>
-    <string name="backgroundUpdateCheck">Check for homescreen interval</string>
+    <string name="backgroundUpdateCheck">Check for homescreen interval (s)</string>
     <string name="backgroundUpdateCheckHelper">The app will check if you are at the homescreen at this interval, and update the widgets if you are</string>
     <string name="udp">Use UDP transport</string>
+    <string name="udpHelper">Fetch data using protobufs and UDP rather than HTTP, much faster but experimental</string>
     <string name="debug">Debug</string>
 
     <string-array name="languageKeys">
@@ -236,7 +237,9 @@
     <string name="chooseDeps">Choose departures</string>
     <string name="chooseOne">Choose one</string>
     <string name="nothingHappends">If nothing happens, touch here</string>
-    <string name="tempLockTime">Keep temporary configuration</string>
+    <string name="tempLockTime">Keep temporary configuration (min)</string>
     <string name="tempLockTimeHelper">How along a temporary configuration should be kept, for instance when manually changing the displayed stop</string>
+    <string name="automaticUpdateTimeout">Automatic duration (min)</string>
+    <string name="automaticUpdateTimeoutHelper">How long the widget will stay automatic update mode, 0 to stay forever</string>
 
 </resources>

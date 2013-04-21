@@ -2,7 +2,6 @@ package se.locutus.sl.realtidhem.service;
 
 import se.locutus.sl.realtidhem.R;
 import se.locutus.sl.realtidhem.config.WidgetConfiguration;
-import se.locutus.sl.realtidhem.util.ContentLoader;
 import se.locutus.sl.realtidhem.widgetproviders.RealtimeWidgetGenericProvider;
 
 import android.appwidget.AppWidgetManager;
@@ -130,7 +129,7 @@ public class ServiceThreads {
         service.setLine1(config, UpdateService.touchMsg[0]);
         manager.updateAppWidget(config.getID(), config.views);
       }
-      if (service.loadData(ContentLoader.newContentLoader(), config,start)) {
+      if (service.loadData(service.getNewContentLoader(), config,start)) {
         manager.updateAppWidget(config.getID(), config.getRemoteViews());
       }
       if (start >= config.runUpdate)

@@ -74,12 +74,13 @@
     <string name="language">Språk</string>
     <string name="automaticSettings">Inställningar för automatisk uppdatering</string>
 
-    <string name="unlockUpdateDelay">Uppdatera vid upplåsning</string>
+    <string name="unlockUpdateDelay">Uppdatera vid upplåsning (s)</string>
     <string name="unlockUpdateDelayHelper">Hur lång tid efter telefonen har vaknat tills widgets uppdateras</string>
-    <string name="backgroundUpdateCheck">Kontrollera att hemmaskärmen syns</string>
+    <string name="backgroundUpdateCheck">Kontrollera att hemmaskärmen syns (s)</string>
     <string name="backgroundUpdateCheckHelper">Hur ofta appen ska kontrollera om du har widgeterna synliga och uppdatera dem</string>
-    <string name="debug">Debug</string>
     <string name="udp">Använd UDP</string>
+    <string name="udpHelper">Hämta data med protobufs över UDP istället för HTTP, mycket snabbare men experimentellt</string>
+    <string name="debug">Debug</string>
 
     <string-array name="languageKeys">
         <item>sv</item>
@@ -240,7 +241,8 @@
     <string name="chooseDeps">Välj avgångar</string>
     <string name="chooseOne">Ingen vald</string>
     <string name="nothingHappends">Om inget händer, peta här</string>
-    <string name="tempLockTime">Behåll temporär konfiguration</string>
+    <string name="tempLockTime">Behåll temporär konfiguration (min)</string>
     <string name="tempLockTimeHelper">Hur länga en tillfällig ändring av hållplats gäller, exmpelvis om hållplats väljs manuellt.</string>
-
+    <string name="automaticUpdateTimeout">Automatiskt varaktighet (min)</string>
+    <string name="automaticUpdateTimeoutHelper">Hur länge en widget är i automatiskt läge tills du måste röra den igen, 0 är för alltid</string>
 </resources>
