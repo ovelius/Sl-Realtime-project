@@ -80,9 +80,11 @@ public class MessageRPC implements RPCRemote {
     MessageTemp t = MessageTemp.getCurrentMessage();  
     Message m = getMessage(api);
     if( t == null  || !t.isInitialized() || m.isForceUpdate()) {
-      output.setIdleMessage(m.getLongMessage());
-      if (m.getUrl() != null && !"".equals(m.getUrl())) {
-        output.setUrl("http://anka.locutus.se/F?msg=" + api);
+      if (m != null) {
+        output.setIdleMessage(m.getLongMessage());
+        if (m.getUrl() != null && !"".equals(m.getUrl())) {
+          output.setUrl("http://anka.locutus.se/F?msg=" + api);
+        }
       }
     } else if (t != null) {
       output.setIdleMessage(t.getText());

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="versionText">Minor fix allowing you to finetune automatic update settings.</string>
+    <string name="versionText">Introducing a setting for time-limited automatic update, support for new faster data fetching in experimental UDP-mode, minor bugfixes</string>
     <string name="community">To the community!</string>
     <string name="deviationmessage">Current deviations</string>
     <string name="deviationhelper">These are the current deviations for your selected connections. Dismiss them by touching them. You can view them later in the context menu.</string>

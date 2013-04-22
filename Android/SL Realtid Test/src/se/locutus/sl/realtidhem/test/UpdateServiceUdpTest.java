@@ -22,7 +22,8 @@ public class UpdateServiceUdpTest extends ServiceTestCase<UpdateServiceTester>  
          try {
          m.invoke(test);
          } catch (InvocationTargetException e) {
-           e.printStackTrace();
+           //e.printStackTrace();
+           e.getCause().printStackTrace();
            fail("Invocation failed");
          }
       }

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="versionText">Mindre fix som låter dig ställa in hur automatiska uppdateringar genomförs.</string>
+    <string name="versionText">Ny inställning för tidsbegränsad automatiskt uppdatering, nytt snabbare läge för datahämtning med UDP, mindre bugfixar</string>
     <string name="community">Till community sidan!</string>
     <string name="versionTitle">Ny version!</string>
     <string name="giverating">Lämna omdöme</string>
