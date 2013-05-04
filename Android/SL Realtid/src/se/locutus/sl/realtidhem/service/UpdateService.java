@@ -15,6 +15,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import se.locutus.proto.Messages.RequestData;
+import se.locutus.proto.Messages.RequestType;
 import se.locutus.proto.Messages.ResponseData;
 import se.locutus.sl.realtidhem.DeviationMessageFilter;
 import se.locutus.sl.realtidhem.R;
@@ -58,7 +59,7 @@ public class UpdateService extends Service {
   public static final int STALE_TIMEOUT = 51000;
   public static final int STALE_SECONDS = 30000;
 
-  public static final long UPDATE_TIMEOUT =28000;
+  public static final long UPDATE_TIMEOUT = 28000;
   private static final int UPDATE_METHOD_AUTOMATIC = 0;
 
   public static final int STANDARD_REFRESH_DELAY = 35000;
@@ -674,13 +675,30 @@ public class UpdateService extends Service {
   }
 
   protected boolean loadData(ContentLoader c, WidgetConfiguration config, long start) {
-    if (this.udpProtoSocket != null) {
+    if (udpProtoSocket != null) {
       return loadDataWithUdp(config, start);
     } else {
       return loadDataWithHttp(c, config, start);
     }
   }
-
+  private ResponseData tryUdpFetchWithRetries(RequestData request, long timeout, int retries) {
+    for (int i = 0; i < retries + 1; i++) {
+      ResponseData data = udpProtoSocket.sendRequest(request, timeout);
+      if (data == null) {
+        RequestData pingRequest = RequestData.newBuilder()
+            .setApi(API_VERSION)
+            .setRequestType(RequestType.PING)
+            .setId(Integer.MAX_VALUE)
+            .build();
+        if (udpProtoSocket.sendRequest(pingRequest, timeout) == null) {
+          return null;
+        }
+      } else {
+        return data;
+      }
+    }
+    return null;
+  }
   protected boolean loadDataWithUdp(WidgetConfiguration config, long start) {
     RequestData.Builder builder = RequestData.newBuilder()
         .setApi(API_VERSION)
@@ -691,7 +709,7 @@ public class UpdateService extends Service {
     config.sendMessage(builder, config.getID(), config.getLocationIndex());
     deviations.sendMessage(builder, config.getID(), config.getLocationIndex());
 
-    ResponseData data = udpProtoSocket.sendRequest(builder.build(), 5000);
+    ResponseData data = tryUdpFetchWithRetries(builder.build(), 2500, 1);
     // In case we are succeeded by another request, abort here.
     if (lookupStopIndex != config.getLocationIndex()) return false;
     if (start < config.runUpdate) return false; 

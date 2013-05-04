@@ -57,7 +57,7 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     return updateService.getResources().getString(id, params);
   }
 
-  private void putStringSetting(String key, String value) {
+  protected void putStringSetting(String key, String value) {
     SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(context);
     Editor editor = settings.edit();
     editor.putString(key, value);
@@ -74,12 +74,11 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     updateService = self.getService();
   }
 
-  @AlsoRunAsUdpProtoTest
   public void testBasic() throws Exception {
     putStringSetting("updateMethod", "0");
     createService();
     assertTrue(updateService.isAutomaticUpdate());
-    assertEquals(46, UpdateService.getAPIVersion());
+    assertEquals(47, UpdateService.getAPIVersion());
   }
 
   @AlsoRunAsUdpProtoTest
@@ -97,7 +96,7 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     assertEquals(config.minLine, "");
   }
 
-  @AlsoRunAsUdpProtoTest
+  //@AlsoRunAsUdpProtoTest
   public void testLoadGoodData() {
     createService();
     ContentLoaderTester.mockNextResponse("{'line1':'Test1','line2':'Test2','min':'','dataAge':1}");
@@ -113,7 +112,7 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     assertEquals(expectedURL, ContentLoaderTester.getLastUrl());
   }
 
-  @AlsoRunAsUdpProtoTest
+  //@AlsoRunAsUdpProtoTest
   public void testLoadBadData() {
     createService();
     ContentLoaderTester.mockNextResponse("{'bad':'json'}");
@@ -124,7 +123,7 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     assertEquals(config.minLine, "");
   }
 
-  @AlsoRunAsUdpProtoTest
+///  @AlsoRunAsUdpProtoTest
   public void testAutomaticUpdate() {
     putStringSetting("updateMethod", "0");
     createService();

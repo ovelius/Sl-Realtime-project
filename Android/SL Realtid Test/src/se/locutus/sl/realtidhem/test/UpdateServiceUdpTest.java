@@ -18,11 +18,12 @@ public class UpdateServiceUdpTest extends ServiceTestCase<UpdateServiceTester>  
       if (m.isAnnotationPresent(UpdateServiceTest.AlsoRunAsUdpProtoTest.class)) {
          System.err.println("Running " + m + " as UdpTest");
          UpdateServiceTest test = new UpdateServiceTest();
-         test.internalSetUp(getContext());
+         test.setContext(getContext());
+         test.setUp();
+         test.putStringSetting("ooga", "ggo");
          try {
-         m.invoke(test);
+           m.invoke(test);
          } catch (InvocationTargetException e) {
-           //e.printStackTrace();
            e.getCause().printStackTrace();
            fail("Invocation failed");
          }

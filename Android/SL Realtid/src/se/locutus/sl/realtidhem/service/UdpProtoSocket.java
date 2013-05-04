@@ -12,6 +12,7 @@ import java.net.UnknownHostException;
 import android.util.SparseArray;
 
 import se.locutus.proto.Messages.RequestData;
+import se.locutus.proto.Messages.RequestType;
 import se.locutus.proto.Messages.ResponseData;
 
 public class UdpProtoSocket extends Thread {
