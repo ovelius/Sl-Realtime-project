@@ -15,7 +15,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import se.locutus.proto.Messages.RequestData;
-import se.locutus.proto.Messages.RequestType;
 import se.locutus.proto.Messages.ResponseData;
 import se.locutus.sl.realtidhem.DeviationMessageFilter;
 import se.locutus.sl.realtidhem.R;
@@ -675,30 +674,21 @@ public class UpdateService extends Service {
   }
 
   protected boolean loadData(ContentLoader c, WidgetConfiguration config, long start) {
-    if (udpProtoSocket != null) {
-      return loadDataWithUdp(config, start);
+    if (udpProtoSocket != null && udpProtoSocket.isResponsive()) {
+      boolean success = loadDataWithUdp(config, start);
+      if (success == false) {
+        return loadDataWithHttp(c, config, start);
+      }
+      return success;
     } else {
+      if (udpProtoSocket != null) {
+        // We are in fallback mode, try to revive the UDP socket.
+        udpProtoSocket.sendPing(API_VERSION);
+      }
       return loadDataWithHttp(c, config, start);
     }
   }
-  private ResponseData tryUdpFetchWithRetries(RequestData request, long timeout, int retries) {
-    for (int i = 0; i < retries + 1; i++) {
-      ResponseData data = udpProtoSocket.sendRequest(request, timeout);
-      if (data == null) {
-        RequestData pingRequest = RequestData.newBuilder()
-            .setApi(API_VERSION)
-            .setRequestType(RequestType.PING)
-            .setId(Integer.MAX_VALUE)
-            .build();
-        if (udpProtoSocket.sendRequest(pingRequest, timeout) == null) {
-          return null;
-        }
-      } else {
-        return data;
-      }
-    }
-    return null;
-  }
+
   protected boolean loadDataWithUdp(WidgetConfiguration config, long start) {
     RequestData.Builder builder = RequestData.newBuilder()
         .setApi(API_VERSION)
@@ -709,7 +699,9 @@ public class UpdateService extends Service {
     config.sendMessage(builder, config.getID(), config.getLocationIndex());
     deviations.sendMessage(builder, config.getID(), config.getLocationIndex());
 
-    ResponseData data = tryUdpFetchWithRetries(builder.build(), 2500, 1);
+    ResponseData data = udpProtoSocket.sendRequest(builder.build(), 2500);
+    // We failed, do a fallback.
+    if (data == null) return false;
     // In case we are succeeded by another request, abort here.
     if (lookupStopIndex != config.getLocationIndex()) return false;
     if (start < config.runUpdate) return false; 
@@ -889,77 +881,85 @@ public class UpdateService extends Service {
     }
 
     final AppWidgetManager manager = AppWidgetManager.getInstance(this);
-
     lastTouched = System.currentTimeMillis();
-    if (!automaticUpdate && this.updateTimer == null)
+    if (!automaticUpdate && this.updateTimer == null) {
       initTimer(STANDARD_REFRESH_DELAY, STANDARD_REFRESH_DELAY);
+    }
 
     boolean startConfigure = false;
-
     WidgetConfiguration config = widgetConfigurations.get(widgetId);
-    final int id = config.getID();
 
     if (scrollThread != null)
       scrollThread.setRunning(false);
 
     boolean isStale = config.isStale(lastTouched);
-    RemoteViews remoteViews = config.getRemoteViews();
 
     if (isStale) {
-      if (config.clicked(lastTouched) && config.runUpdate == 0 || 
-          (lastTouched-config.runUpdate) > UpdateService.UPDATE_TRY_AGAIN) {
-        config.runUpdate = lastTouched;
-        config.touchCount = 1;
-        config.line1 = UpdateService.touchMsg[0];
-        if (!config.isBall()) {
-          config.views.setTextViewText(R.id.widgettag, config.getName());
-          config.views.setTextViewText(R.id.widgetline1, config.line1);
-        } else {
-          config.views.setImageViewBitmap(R.id.widgetmain,
-              BallGraphics.getStaleGraphics(config.line1, config.getTextColor()));
-        }
-        manager.updateAppWidget(config.getID(), config.getRemoteViews());
-        prepareToUpdate(config, lastTouched);
-        ServiceThreads.UpdateThread u = new ServiceThreads.UpdateThread(config, manager, this);
-        u.start();
-      } else {
-        config.touchCount++;
-        String msg = touchMsg[config.touchCount % touchMsg.length];
-
-        if( config.touchCount > 18 && this.ttsengine != null) {
-          ttsengine.speak(msg, TextToSpeech.QUEUE_FLUSH, null);
-        }
-        config.line1 = msg;
-        if (!config.isBall()) {
-          config.views.setTextViewText(R.id.widgetline1, config.line1);
-        } else {
-          config.views.setImageViewBitmap(R.id.widgetmain,
-              BallGraphics.getStaleGraphics(config.line1, config.getTextColor()));
-        }
-        manager.updateAppWidget(id, remoteViews);
-      }
+      handleStaleWidgetTouch(config, manager);
     } else { /*Widget is not stale!*/
-      if (config.isFastClick(lastTouched) ) {
-        config.touchCount++;
-        if (config.touchCount >= 2) {
-          this.stopAllThreads();
-          startConfigure = true;
-          config.touchCount =0;
-          Intent configIntent = config.getConfigurationIntent(this);
-          configIntent.putExtra("title", idleTextMessage);
-          configIntent.putExtra("url", openURL);
-          startActivity(configIntent);
-        }
-      } else {
-        config.touchCount =0;
-      }
-      config.clicked(lastTouched);
+      startConfigure = handleFreshWidgetTouch(config, manager);
     }
 
     if (!startConfigure && config.getWidgetSize() != WidgetConfiguration.WIDGET_SIZE_BALL) {
       scrollThread = new ServiceThreads.ScrollThread(manager, config, UpdateService.this);
       scrollThread.start();
     } 
+  }
+
+  private void handleStaleWidgetTouch(WidgetConfiguration config, AppWidgetManager manager) {
+    final int id = config.getID();
+    RemoteViews remoteViews = config.getRemoteViews();
+    if (config.clicked(lastTouched) && config.runUpdate == 0 || 
+        (lastTouched-config.runUpdate) > UpdateService.UPDATE_TRY_AGAIN) {
+      config.runUpdate = lastTouched;
+      config.touchCount = 1;
+      config.line1 = UpdateService.touchMsg[0];
+      if (!config.isBall()) {
+        config.views.setTextViewText(R.id.widgettag, config.getName());
+        config.views.setTextViewText(R.id.widgetline1, config.line1);
+      } else {
+        config.views.setImageViewBitmap(R.id.widgetmain,
+            BallGraphics.getStaleGraphics(config.line1, config.getTextColor()));
+      }
+      manager.updateAppWidget(config.getID(), config.getRemoteViews());
+      prepareToUpdate(config, lastTouched);
+      ServiceThreads.UpdateThread u = new ServiceThreads.UpdateThread(config, manager, this);
+      u.start();
+    } else {
+      config.touchCount++;
+      String msg = touchMsg[config.touchCount % touchMsg.length];
+
+      if( config.touchCount > 18 && this.ttsengine != null) {
+        ttsengine.speak(msg, TextToSpeech.QUEUE_FLUSH, null);
+      }
+      config.line1 = msg;
+      if (!config.isBall()) {
+        config.views.setTextViewText(R.id.widgetline1, config.line1);
+      } else {
+        config.views.setImageViewBitmap(R.id.widgetmain,
+            BallGraphics.getStaleGraphics(config.line1, config.getTextColor()));
+      }
+      manager.updateAppWidget(id, remoteViews);
+    }
+  }
+
+  private boolean handleFreshWidgetTouch(WidgetConfiguration config, AppWidgetManager manager) {
+    if (config.isFastClick(lastTouched) ) {
+      config.touchCount++;
+      if (config.touchCount >= 2) {
+        stopAllThreads();
+        config.touchCount = 0;
+        Intent configIntent = config.getConfigurationIntent(this);
+        configIntent.putExtra("title", idleTextMessage);
+        configIntent.putExtra("url", openURL);
+        startActivity(configIntent);
+        return true;
+      }
+    } else {
+      config.touchCount = 0;
+    }
+    config.clicked(lastTouched);
+    return false;
   }
 
   protected ContentLoader getNewContentLoader() {
@@ -1032,10 +1032,6 @@ public class UpdateService extends Service {
     if (AUTOMATIC_UPDATE_TIMEOUT <= 0) return false;
     return (time-lastTouched) > AUTOMATIC_UPDATE_TIMEOUT;
   }
-
-  /*public boolean isAutomatic() {
-    return this.automaticUpdate;
-  }*/
 
   //testing only.
   public static void setInstance(UpdateService service) {

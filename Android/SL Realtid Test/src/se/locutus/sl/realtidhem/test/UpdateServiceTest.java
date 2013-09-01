@@ -2,6 +2,7 @@ package se.locutus.sl.realtidhem.test;
 
 import se.locutus.sl.realtidhem.R;
 import se.locutus.sl.realtidhem.config.WidgetConfiguration;
+import se.locutus.sl.realtidhem.service.UdpProtoSocket;
 import se.locutus.sl.realtidhem.service.UpdateService;
 import se.locutus.sl.realtidhem.test.util.ContentLoaderTester;
 import se.locutus.sl.realtidhem.test.util.UpdateServiceTester;
@@ -64,6 +65,20 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     editor.commit();
   }
 
+  protected void putBooleanSetting(String key, Boolean value) {
+    SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(context);
+    Editor editor = settings.edit();
+    editor.putBoolean(key, value);
+    editor.commit();
+  }
+
+  protected void clearAllSettings() {
+    SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(context);
+    Editor editor = settings.edit();
+    editor.clear();
+    editor.commit();
+  }
+
   private void createService() {
     createService(this);
   }
@@ -96,7 +111,7 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     assertEquals(config.minLine, "");
   }
 
-  //@AlsoRunAsUdpProtoTest
+  @AlsoRunAsUdpProtoTest
   public void testLoadGoodData() {
     createService();
     ContentLoaderTester.mockNextResponse("{'line1':'Test1','line2':'Test2','min':'','dataAge':1}");
@@ -112,7 +127,7 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     assertEquals(expectedURL, ContentLoaderTester.getLastUrl());
   }
 
-  //@AlsoRunAsUdpProtoTest
+ // @AlsoRunAsUdpProtoTest
   public void testLoadBadData() {
     createService();
     ContentLoaderTester.mockNextResponse("{'bad':'json'}");
@@ -123,7 +138,7 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     assertEquals(config.minLine, "");
   }
 
-///  @AlsoRunAsUdpProtoTest
+  // @AlsoRunAsUdpProtoTest Why doesn't this work?
   public void testAutomaticUpdate() {
     putStringSetting("updateMethod", "0");
     createService();
@@ -135,6 +150,7 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     assertEquals(config.minLine, "");
   }
 
+  @AlsoRunAsUdpProtoTest
   public void testAutomaticUpdateSwitchToManualAndBack() throws InterruptedException {
     ContentLoaderTester.mockNextResponse("{'line1':'Test1','line2':'Test2','min':'','dataAge':1}");
     putStringSetting("updateMethod", "0");
@@ -158,6 +174,7 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     assertEquals(config.minLine, "");
   }
 
+  @AlsoRunAsUdpProtoTest
   public void testBlockAutomaticUpdateScreenOff() {
     putStringSetting("updateMethod", "0");
     putStringSetting("unlockUpdateDelay", "4.1");
@@ -170,6 +187,7 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     assertEquals(config.minLine, "");
   }
 
+  //@AlsoRunAsUdpProtoTest
   public void testBlockAutomaticUpdateBatteryLow() {
     putStringSetting("updateMethod", "0");
     createService();
@@ -189,6 +207,7 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     assertEquals(config.minLine, "");
   }
 
+  @AlsoRunAsUdpProtoTest
   public void testUpdatePolicyStaleMessageOnAutomaticScreenTurnOn() throws InterruptedException {
     ContentLoaderTester.mockNextResponse("{'line1':'Test1','line2':'Test2','min':'','dataAge':1}");
     putStringSetting("updateMethod", "0");
@@ -215,6 +234,7 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     assertEquals(expectedURL, ContentLoaderTester.getLastUrl());
   }
 
+  @AlsoRunAsUdpProtoTest
   public void testUpdatePolicyStaleMessageOnManualScreenTurnOn() throws InterruptedException {
     ContentLoaderTester.mockNextResponse("{'line1':'Test1','line2':'Test2','min':'','dataAge':1}");
     putStringSetting("updateMethod", "1");
@@ -227,4 +247,20 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     assertEquals(config.minLine, "");
   }
 
+  public void testUdpFailover() {
+    putBooleanSetting("udpMode", true);
+    createService();
+    ContentLoaderTester.mockNextResponse("{'line1':'Test1','line2':'Test2','min':'','dataAge':1}");
+    UdpProtoSocket.failNextRequestForTest();
+
+    updateService.runAutomaticUpdate();
+    WidgetConfiguration config = updateService.getWidgetConfiguration(DUMMY_ID);
+    assertEquals(config.line1, "Test1");
+    assertEquals(config.line2, "Test2");
+    assertEquals(config.minLine, "");
+    String expectedURL = "http://anka.locutus.se/F?sid=9999&d=" +
+        android.net.Uri.encode("178 Kista,176 Hammarby Sjöstad") +
+        "&a=" + UpdateService.getAPIVersion()+ "&t=3";
+    assertEquals(expectedURL, ContentLoaderTester.getLastUrl());
+  }
 }

@@ -113,4 +113,11 @@ public class Autocomplete {
     else
       return null;
   }
+
+  public static void main(String[] s) {
+    Autocomplete a = new Autocomplete();
+    HashMap<String, Object> m = new HashMap<String, Object>();
+    a.buildSuggestions("Kista", m, 3);
+    System.err.println(m.toString());
+  }
 }

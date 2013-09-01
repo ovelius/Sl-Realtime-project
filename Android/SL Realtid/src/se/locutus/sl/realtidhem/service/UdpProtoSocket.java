@@ -28,6 +28,7 @@ public class UdpProtoSocket extends Thread {
   private byte[] packetBuffer;
   private final DatagramSocket socket;
   private boolean open;
+  private boolean responsive = true;
 
   public UdpProtoSocket(String address, int port) throws SocketException, UnknownHostException {
     try {
@@ -54,7 +55,11 @@ public class UdpProtoSocket extends Thread {
       if (testReponseData != null) {
         ResponseData temp = testReponseData; 
         testReponseData = null;
-        return temp;
+        if (temp.getId() == -1) {
+          return null;
+        } else {
+          return temp;
+        }
       }
       byte[] data = request.toByteArray();
 
@@ -78,15 +83,32 @@ public class UdpProtoSocket extends Thread {
     return null;
   }
 
+  public void sendPing(final int api) {
+    new Thread() {
+      public void run() {
+        RequestData pingRequest = RequestData.newBuilder()
+            .setApi(api)
+            .setRequestType(RequestType.PING)
+            .setId(Integer.MAX_VALUE)
+            .build();
+        sendRequest(pingRequest, 2000);
+      }
+    }.start();
+  }
+
   private ResponseData waitForResponse(Integer id, long timeoutMillis) {
     try {
       synchronized (pendingRequests) {
         pendingRequests.wait(timeoutMillis);
       }
     } catch (InterruptedException e) {
-      return pendingResponses.get(id);
+      ResponseData data = pendingResponses.get(id);
+      responsive = data != null;
+      return data;
     }
     pendingRequests.remove(id);
+    // Timeout, mark socket as non responsive.
+    responsive = false;
     return null;
   }
 
@@ -122,5 +144,12 @@ public class UdpProtoSocket extends Thread {
   private static ResponseData testReponseData;
   public static void addResponseForTest(ResponseData responseData) {
     testReponseData = responseData;
+  }
+  public static void failNextRequestForTest()  {
+    testReponseData = ResponseData.newBuilder().setId(-1).build();
+  }
+
+  public boolean isResponsive() {
+    return responsive;
   }
 }

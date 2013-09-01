@@ -39,6 +39,9 @@ public class ContentLoaderTester extends ContentLoader {
   public static String getLastUrl() {
     return lastUrl;
   }
+  public static void clearNextResponseForTest() {
+    data = null;
+  }
   public static void setResponseTime(long time) {
     responseTime = time;
   }

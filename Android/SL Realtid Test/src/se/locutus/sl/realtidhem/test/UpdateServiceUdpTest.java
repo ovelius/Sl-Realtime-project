@@ -5,7 +5,6 @@ import java.lang.reflect.Method;
 
 import se.locutus.sl.realtidhem.test.util.UpdateServiceTester;
 
-import android.test.AndroidTestCase;
 import android.test.ServiceTestCase;
 
 public class UpdateServiceUdpTest extends ServiceTestCase<UpdateServiceTester>  {
@@ -13,6 +12,7 @@ public class UpdateServiceUdpTest extends ServiceTestCase<UpdateServiceTester>  
   public UpdateServiceUdpTest() {
     super(UpdateServiceTester.class);
   }
+
   public void testAllMethodsWithUdpTransport() throws Exception {
     for (Method m : UpdateServiceTest.class.getMethods()) {
       if (m.isAnnotationPresent(UpdateServiceTest.AlsoRunAsUdpProtoTest.class)) {
@@ -20,13 +20,14 @@ public class UpdateServiceUdpTest extends ServiceTestCase<UpdateServiceTester>  
          UpdateServiceTest test = new UpdateServiceTest();
          test.setContext(getContext());
          test.setUp();
-         test.putStringSetting("ooga", "ggo");
+         test.putBooleanSetting("udpMode", true);
          try {
            m.invoke(test);
          } catch (InvocationTargetException e) {
            e.getCause().printStackTrace();
-           fail("Invocation failed");
+           fail("Invocation failed " + m + " \n Exception:  " + e);
          }
+         //test.tea
       }
    }
   }
