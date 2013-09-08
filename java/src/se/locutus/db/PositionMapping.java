@@ -6,6 +6,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.Map;
 
 import se.locutus.util.Debug;
@@ -65,7 +66,6 @@ public class PositionMapping {
   }
 
   public static ArrayList<PositionMapping> findByBoxQuery(Box[] boxes, boolean small) {
-
     PreparedStatement q = null;
 
     if( small )
@@ -100,8 +100,6 @@ public class PositionMapping {
 
   }
 
-
-
   public int getTrafficTypes() {
     return trafficTypes;
   }
@@ -116,7 +114,6 @@ public class PositionMapping {
     this.largebox = rs.getString("largebox");
     this.trafficTypes = rs.getInt("trafficTypes");
   }
-
 
   public  ArrayList<String> getDepartures() {
     ArrayList<String>  dep = new ArrayList<String>();
@@ -173,11 +170,9 @@ public class PositionMapping {
         dep = dep.replace("'", "\\'");
         Statement st = SQLWrapper.createStatement();
         String sql = "INSERT INTO departures (sid,name) VALUES("+sid+", '"+dep+"');";
-        //System.out.println(sql);
         st.executeUpdate(sql);
 
       } catch(Exception e){
-        //e.printStackTrace();
       }
     }
   }
@@ -204,7 +199,6 @@ public class PositionMapping {
 
       this.trafficTypes = type | this.trafficTypes;
       sql = "UPDATE position SET trafficTypes = "+this.trafficTypes+" WHERE sid="+this.sid;
-      //System.out.println(sql);
       st.executeUpdate(sql);
     } catch(Exception e){
       e.printStackTrace();
@@ -439,5 +433,15 @@ public class PositionMapping {
   @Override
   public String toString() {
     return this.specificName+"("+sid+")";
+  }
+
+  public Map<String, String> toMap() {
+    HashMap<String, String> asMap = new HashMap<String, String>();
+    asMap.put("lng", String.valueOf(lng));
+    asMap.put("lat", String.valueOf(lat));
+    asMap.put("name", name);
+    asMap.put("specificName", specificName);
+    asMap.put("sid", String.valueOf(sid));
+    return asMap;
   }
 }

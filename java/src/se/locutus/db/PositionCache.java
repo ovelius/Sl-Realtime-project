@@ -9,6 +9,8 @@ import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
 
+import com.google.gson.Gson;
+
 import se.locutus.Autocomplete;
 import se.locutus.connection.RPCStat;
 import se.locutus.util.Debug;
@@ -88,7 +90,6 @@ public class PositionCache implements RPCStat {
   public static ArrayList<String> getAllStops(int limit, String search) {
     ArrayList<String> stops = new ArrayList<String>();
     Statement st = SQLWrapper.createStatement();
-
     String sql = "SELECT * FROM sl.position LIMIT "+limit+";";
 
     if( search != null) {
@@ -109,7 +110,40 @@ public class PositionCache implements RPCStat {
       // TODO Auto-generated catch block
       e.printStackTrace();
     }
+    return stops;
+  }
 
+  private static final long THIRTY_MINUTES = 30*60*1000;
+  private static final long THREE_MINUTES = 3*60*1000;
+  private static ArrayList<String> cachedMarkerMap = new ArrayList<String>();
+  private static long lastCacheTime;
+  public static synchronized ArrayList<String> getDeviationMarkerMap() {
+    if ((System.currentTimeMillis() -  lastCacheTime) >  THREE_MINUTES) {
+      cachedMarkerMap = createNewMarkerMap();
+      lastCacheTime = System.currentTimeMillis();
+    }
+    return cachedMarkerMap;
+  }
+
+  private static ArrayList<String> createNewMarkerMap() {
+    ArrayList<String> stops = new ArrayList<String>();
+    Statement st = SQLWrapper.createStatement();
+    String sql = "SELECT sid,avg(absdiff),ts FROM sl.statistics where ts > " + (System.currentTimeMillis() - THIRTY_MINUTES)+ " group by sid;";
+    ResultSet rs;
+    try {
+      rs = st.executeQuery(sql);
+        while (rs.next()) {
+          PositionMapping mapping = PositionCache.getAndVerifyMapping(rs.getLong("sid"));
+          if (mapping != null) {
+            Map<String, String> asMap = mapping.toMap();
+            asMap.put("deviation", String.valueOf(rs.getDouble(2)));
+            asMap.put("timestamp", String.valueOf(rs.getDouble(3)));
+            stops.add(new Gson().toJson(asMap));
+          }
+        }
+    } catch (SQLException e) {
+      e.printStackTrace();
+    }
     return stops;
   }
 

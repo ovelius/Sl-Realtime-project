@@ -101,7 +101,7 @@ public class DepartureStatistics extends Thread {
     this.flushItems = flushItems;
   }
 
-  public static final int FLUSH_SIZE = 250;
+  public static final int FLUSH_SIZE = 50;
   private static Thread shutDownHook;
 
   public static void registerDeparture(long siteId,String lineDef,
@@ -121,9 +121,7 @@ public class DepartureStatistics extends Thread {
     DeviationTemp dt = new DeviationTemp(siteId, lineDef,scheduledTime, absdiff);
     deviations.put(siteId+"_"+lineDef+"_"+expected, dt);
     if(deviations.size() > FLUSH_SIZE) {
-      HashMap<String, DeviationTemp> temp = deviations;
-      deviations = new HashMap<String,DeviationTemp>();
-      new DepartureStatistics(temp).start();
+      maybeFlush();
     }
     if(shutDownHook == null) {
       shutDownHook = new Thread() { @Override
@@ -138,6 +136,13 @@ public class DepartureStatistics extends Thread {
     }
   }
 
+  private static synchronized void maybeFlush() {
+    if(deviations.size() > FLUSH_SIZE) {
+      HashMap<String, DeviationTemp> temp = deviations;
+      deviations = new HashMap<String, DeviationTemp>();
+      new DepartureStatistics(temp).start();
+    }
+  }
   /**
    * @param args
    */
