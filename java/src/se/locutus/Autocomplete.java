@@ -6,6 +6,7 @@ import java.util.Map;
 
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
+import se.locutus.db.TrafficTypes;
 import se.locutus.util.ContentLoader;
 
 import com.google.gson.Gson;
@@ -76,7 +77,7 @@ public class Autocomplete {
       }
 
       if( trafficType == 1 && pos != null) {
-        if( pos.hasMetro()) {
+        if(pos.hasTrafficType(TrafficTypes.TrafficType.METRO) || !pos.isTrafficSet()) {
           suggestions.add(b.toString());
         }
       } else {

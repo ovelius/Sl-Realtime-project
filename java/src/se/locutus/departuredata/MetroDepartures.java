@@ -11,6 +11,7 @@ import org.w3c.dom.NodeList;
 import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
+import se.locutus.db.TrafficTypes;
 import se.locutus.util.Constants;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
@@ -30,28 +31,33 @@ public class MetroDepartures extends Departures {
       NodeList nodes = doc.getElementsByTagName("Departure"); // Root element.
       Node main = nodes.item(0); //"Metros" node
 
-      nodes = main.getChildNodes();
-      for (int i = 0; i< nodes.getLength(); i++) {
-        if (nodes.item(i).getNodeName().equals("Metros")) {
-          main = nodes.item(i);
-          break;
+      if (main != null) {
+        nodes = main.getChildNodes();
+        for (int i = 0; i< nodes.getLength(); i++) {
+          if (nodes.item(i).getNodeName().equals("Metros")) {
+            main = nodes.item(i);
+            break;
+          }
         }
-      }
-      nodes = main.getChildNodes(); // the "Metro" nodes
+        nodes = main.getChildNodes(); // the "Metro" nodes
 
-      for (int i =0; i<nodes.getLength(); i++) {  
-        if( nodes.item(i).getNodeName().equals("Metro"))
-          departures.add(new MetroDeparture(nodes.item(i)));
+        for (int i =0; i<nodes.getLength(); i++) {  
+          if( nodes.item(i).getNodeName().equals("Metro"))
+            departures.add(new MetroDeparture(nodes.item(i)));
+        }
       }
 
       PositionMapping m =
           PositionCache.getAndVerifyMapping(Long.parseLong(siteId));
       if (m != null) {
-        if (!m.isTrafficSet() && departures.size() > 0) {
-          m.setTrafficType(PositionMapping.TRAFFICTYPE_METRO+1);
+        boolean hasMetro = departures.size() > 0;
+        // This stop has metro.
+        if (hasMetro && !m.hasTrafficType(TrafficTypes.TrafficType.METRO)) {
+          m.setTrafficTypeWriteThrough(TrafficTypes.TrafficType.METRO.mask + 1, true);
         }
-        if (!m.hasMetro() && departures.size() > 0) {
-          m.setTrafficType(PositionMapping.TRAFFICTYPE_METRO+1);
+        // This stop has been checked for metro, there was none.
+        if (!hasMetro && !m.isTrafficSet()) {
+          m.setTrafficTypeWriteThrough(1, true);
         }
       }
     } catch (Exception e) {

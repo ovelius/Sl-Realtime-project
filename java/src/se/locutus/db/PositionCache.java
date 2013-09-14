@@ -13,6 +13,7 @@ import com.google.gson.Gson;
 
 import se.locutus.Autocomplete;
 import se.locutus.connection.RPCStat;
+import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.Debug;
 
 public class PositionCache implements RPCStat {
@@ -115,9 +116,9 @@ public class PositionCache implements RPCStat {
 
   private static final long THIRTY_MINUTES = 30*60*1000;
   private static final long THREE_MINUTES = 3*60*1000;
-  private static ArrayList<String> cachedMarkerMap = new ArrayList<String>();
+  private static HashMap<TrafficType, ArrayList<String>> cachedMarkerMap = new HashMap<TrafficType, ArrayList<String>>();
   private static long lastCacheTime;
-  public static synchronized ArrayList<String> getDeviationMarkerMap() {
+  public static synchronized HashMap<TrafficType, ArrayList<String>> getDeviationMarkerMap() {
     if ((System.currentTimeMillis() -  lastCacheTime) >  THREE_MINUTES) {
       cachedMarkerMap = createNewMarkerMap();
       lastCacheTime = System.currentTimeMillis();
@@ -125,10 +126,18 @@ public class PositionCache implements RPCStat {
     return cachedMarkerMap;
   }
 
-  private static ArrayList<String> createNewMarkerMap() {
+  private static HashMap<TrafficType, ArrayList<String>> createNewMarkerMap() {
+    HashMap<TrafficType, ArrayList<String>> markerMap = new HashMap<TrafficType, ArrayList<String>>();
+    markerMap.put(TrafficType.BUS, createNewMarkerMap(TrafficType.BUS));
+    markerMap.put(TrafficType.TRAIN, createNewMarkerMap(TrafficType.TRAIN));
+    markerMap.put(TrafficType.TRAM, createNewMarkerMap(TrafficType.TRAM));
+    return markerMap;
+  }
+
+  private static ArrayList<String> createNewMarkerMap(TrafficType type) {
     ArrayList<String> stops = new ArrayList<String>();
     Statement st = SQLWrapper.createStatement();
-    String sql = "SELECT sid,avg(absdiff),ts FROM sl.statistics where ts > " + (System.currentTimeMillis() - THIRTY_MINUTES)+ " group by sid;";
+    String sql = "SELECT sid,avg(absdiff),max(ts) FROM sl.statistics where trafficType = " + type.mask + " AND ts > " + (System.currentTimeMillis() - THIRTY_MINUTES)+ " group by sid;";
     ResultSet rs;
     try {
       rs = st.executeQuery(sql);
@@ -138,7 +147,7 @@ public class PositionCache implements RPCStat {
             Map<String, String> asMap = mapping.toMap();
             asMap.put("deviation", String.valueOf(rs.getDouble(2)));
             asMap.put("timestamp", String.valueOf(rs.getDouble(3)));
-            stops.add(new Gson().toJson(asMap));
+            stops.add(new Gson().toJson(asMap)); 
           }
         }
     } catch (SQLException e) {

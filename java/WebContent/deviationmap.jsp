@@ -1,8 +1,7 @@
 <%@ page language="java" contentType="text/html; UTF-8" import="se.locutus.db.*, java.util.*, com.google.gson.Gson;"
     pageEncoding="UTF-8"%>
 <% 
-ArrayList<String> stops = PositionCache.getDeviationMarkerMap();
-Gson gson = new Gson();
+HashMap<TrafficTypes.TrafficType, ArrayList<String>> stops = PositionCache.getDeviationMarkerMap();
 %>
 <!DOCTYPE>
 <html>
@@ -22,8 +21,11 @@ Gson gson = new Gson();
       var warningIcon = "http://maps.google.com/mapfiles/kml/paddle/ylw-circle.png";
       var map;
       var infowindow = new google.maps.InfoWindow();
-      var data = <%= stops.toString() %>;
+      <% for (Map.Entry<TrafficTypes.TrafficType, ArrayList<String>> entry : stops.entrySet()) { %>
+      var data<%=entry.getKey()%> = <%= entry.getValue() %>;
+      <% } %>
       var systemTime = <%= System.currentTimeMillis() %>.0;
+      var markers = {};
 
       function init() {
         map = new google.maps.Map(document.getElementById('map'), {
@@ -31,17 +33,22 @@ Gson gson = new Gson();
           'center': new google.maps.LatLng(59.327585, 18.064957),
           'mapTypeId': google.maps.MapTypeId.ROADMAP
         });
-        for (var i = 0; i < data.length; ++i) {
-          markerForItem(data[i]);
+        if (dataBUS) {
+          for (var i = 0; i < dataBUS.length; ++i) {
+            markerForItem(dataBUS[i]);
+          }
         }
       }
 
       function markerForItem(item) {
-        marker = new google.maps.Marker({
-            map: map,
-            position: new google.maps.LatLng(item.lat, item.lng),
-            icon: friendlyFormatIcon(item.deviation)
-        });
+        marker = markers[item.sid];
+        if (!marker) {
+          marker = new google.maps.Marker({
+              map: map,
+              position: new google.maps.LatLng(item.lat, item.lng),
+              icon: friendlyFormatIcon(item.deviation)
+          });
+        }
         markerInfoTip(item, marker);
       }
 

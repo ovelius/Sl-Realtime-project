@@ -45,7 +45,7 @@ public class Departures {
     Collections.sort(departures);
   }
 
-  public Departures() {
+  protected Departures() {
   }
 
   private void parseDep(NodeList list) {

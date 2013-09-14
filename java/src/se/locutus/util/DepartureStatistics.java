@@ -9,6 +9,7 @@ import java.util.Map;
 import javax.servlet.http.HttpServletRequest;
 
 import se.locutus.db.SQLWrapper;
+import se.locutus.db.TrafficTypes;
 
 public class DepartureStatistics extends Thread {
 
@@ -44,15 +45,16 @@ public class DepartureStatistics extends Thread {
 
     boolean save() {
       try {
-        PreparedStatement p = SQLWrapper.createPreparedStatement("INSERT INTO `statistics` (sid,departureName,scheduleTime,absdiff,ts) VALUES (?,?,?,?,?) ON DUPLICATE KEY UPDATE "+
-         "sid = VALUES(sid), departureName = VALUES(departureName), scheduleTime=VALUES(scheduleTime),absdiff= VALUES(absdiff),  ts=VALUES(ts)");
+        PreparedStatement p = SQLWrapper.createPreparedStatement("INSERT INTO `statistics` (sid,departureName,scheduleTime,absdiff,ts,trafficType) VALUES (?,?,?,?,?,?) ON DUPLICATE KEY UPDATE "+
+         "sid = VALUES(sid), departureName = VALUES(departureName), scheduleTime=VALUES(scheduleTime),absdiff= VALUES(absdiff),  ts=VALUES(ts), trafficType=VALUES(trafficType)");
 
         p.setLong(1, sid);
         p.setString(2, departureName);
         p.setLong(3, scheduleTime);
         p.setLong(4,absdiff);
         p.setLong(5, ts);
-
+        p.setInt(6, TrafficTypes.trafficTypeFromDepartureName(departureName).mask);
+ 
       return p.executeUpdate() == 1;
       } catch (SQLException e) {
         e.printStackTrace();
@@ -68,8 +70,9 @@ public class DepartureStatistics extends Thread {
            "departureName VARCHAR(100) NOT NULL," +
            "scheduleTime BIGINT NOT NULL," +
            "absdiff BIGINT NOT NULL," +
-           "PRIMARY KEY(sid,scheduleTime,departureName)," +
-           "ts BIGINT NOT NULL" +
+           "ts BIGINT NOT NULL," +
+           "trafficType INT DEFAULT 0," +
+           "PRIMARY KEY(sid,scheduleTime,departureName)" +
            ")");
     } catch (SQLException e) {
       e.printStackTrace();
@@ -138,9 +141,24 @@ public class DepartureStatistics extends Thread {
 
   private static synchronized void maybeFlush() {
     if(deviations.size() > FLUSH_SIZE) {
-      HashMap<String, DeviationTemp> temp = deviations;
-      deviations = new HashMap<String, DeviationTemp>();
-      new DepartureStatistics(temp).start();
+      flush();
+    }
+  }
+
+  private static void flush() {
+    HashMap<String, DeviationTemp> temp = deviations;
+    deviations = new HashMap<String, DeviationTemp>();
+    new DepartureStatistics(temp).start();
+  }
+
+  public static void forceFlushForTest() {
+    flush();
+  }
+  public static void clearAllForTest() {
+    try {
+      SQLWrapper.createStatement().executeUpdate("DELETE FROM `statistics`;");
+    } catch (SQLException e) {
+      e.printStackTrace();
     }
   }
   /**

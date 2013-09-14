@@ -9,6 +9,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
+import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.Debug;
 import se.locutus.util.Distance;
 
@@ -133,35 +134,11 @@ public class PositionMapping {
     return dep;
   }
 
-  public static int TRAFFICTYPE_METRO = 0x2;
-  public static int TRAFFICTYPE_PENDEL = 0x4;
-  public static int TRAFFICTYPE_LOKALBANA = 0x8;
-
-  public static String[] PENDEL = {"'34 ", "'35 ", "'36 ","'37 ", "'38 "};
-  public static String[] LOKALBANA = {"'22 ","'27 ","'28 ","'29 "};
-
   public void checkTrains(String name) {
-    if (name.charAt(1) == PENDEL[0].charAt(1) &&
-        !confirmedHasTrafficType(TRAFFICTYPE_PENDEL)){
-
-      for (int i = 0; i<PENDEL.length; i++) {
-        if (name.startsWith(PENDEL[i])) {
-          setTrafficType(TRAFFICTYPE_PENDEL);
-          break;
-        }
-      }
-    } else if(name.charAt(1) == LOKALBANA[0].charAt(1) &&
-              confirmedHasTrafficType(TRAFFICTYPE_LOKALBANA)) {
-      for( int i = 0; i<LOKALBANA.length; i++) {
-        if( name.startsWith(LOKALBANA[i])){
-
-        setTrafficType(TRAFFICTYPE_LOKALBANA);
-
-        break;
-        }
-      }
+    TrafficType trafficType = TrafficTypes.trafficTypeFromDepartureName(name);
+    if (!confirmedHasTrafficType(trafficType)) {
+      setTrafficTypeWriteThrough(trafficType);
     }
-
   }
 
   public void storeDepartures(Collection<String> list) {
@@ -181,23 +158,28 @@ public class PositionMapping {
     return this.trafficTypes != 0;
   }
 
-  public boolean hasMetro() {
-    if (this.trafficTypes == 0)
-      return true;
-
-    return (this.trafficTypes & 3) == 3;
+  public boolean hasTrafficType(TrafficType type) {
+    return (trafficTypes & type.mask) == type.mask;
   }
 
-  public boolean confirmedHasTrafficType(int type) {
-    return (this.trafficTypes & type) == type;
+  public boolean confirmedHasTrafficType(TrafficType type) {
+    return (this.trafficTypes & type.mask) == type.mask;
   }
 
-  public void setTrafficType(int type) {
+  public void setTrafficTypeWriteThrough(TrafficType type) {
+    setTrafficTypeWriteThrough(type.mask, true);
+  }
+
+  public void setTrafficTypeWriteThrough(int trafficTypes, boolean mask) {
     try{
       Statement st = SQLWrapper.createStatement();
       String sql = null;
 
-      this.trafficTypes = type | this.trafficTypes;
+      if (mask) {
+        this.trafficTypes = trafficTypes | this.trafficTypes;
+      } else {
+        this.trafficTypes = trafficTypes;
+      }
       sql = "UPDATE position SET trafficTypes = "+this.trafficTypes+" WHERE sid="+this.sid;
       st.executeUpdate(sql);
     } catch(Exception e){

@@ -33,7 +33,7 @@ public class MetroDeparturesTest {
     assertTrue(sourceData.exists());
     DocumentManager.mockNextDocumentWith(sourceData);
   }
-  
+
   private void printDeparture(Departures dp) {
     for (Departure d : dp.getDepartures()) {
       MetroDeparture dd = (MetroDeparture)d;
