@@ -78,8 +78,8 @@
     <string name="unlockUpdateDelayHelper">Hur lång tid efter telefonen har vaknat tills widgets uppdateras</string>
     <string name="backgroundUpdateCheck">Kontrollera att hemmaskärmen syns (s)</string>
     <string name="backgroundUpdateCheckHelper">Hur ofta appen ska kontrollera om du har widgeterna synliga och uppdatera dem</string>
-    <string name="udp">Använd UDP</string>
-    <string name="udpHelper">Hämta data med protobufs över UDP istället för HTTP, mycket snabbare men experimentellt</string>
+    <string name="udp">Använd UDP med HTTP fallback</string>
+    <string name="udpHelper">Hämta data med UDP istället för HTTP, mycket snabbare</string>
     <string name="debug">Debug</string>
 
     <string-array name="languageKeys">

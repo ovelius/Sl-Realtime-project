@@ -93,7 +93,7 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     putStringSetting("updateMethod", "0");
     createService();
     assertTrue(updateService.isAutomaticUpdate());
-    assertEquals(47, UpdateService.getAPIVersion());
+    assertEquals(48, UpdateService.getAPIVersion());
   }
 
   @AlsoRunAsUdpProtoTest
@@ -113,6 +113,7 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
 
   @AlsoRunAsUdpProtoTest
   public void testLoadGoodData() {
+    putBooleanSetting("udpMode", false);
     createService();
     ContentLoaderTester.mockNextResponse("{'line1':'Test1','line2':'Test2','min':'','dataAge':1}");
     updateService.runAutomaticUpdate();
@@ -212,6 +213,7 @@ public class UpdateServiceTest extends ServiceTestCase<UpdateServiceTester> {
     ContentLoaderTester.mockNextResponse("{'line1':'Test1','line2':'Test2','min':'','dataAge':1}");
     putStringSetting("updateMethod", "0");
     putStringSetting("unlockUpdateDelay", "4.1");
+    putBooleanSetting("udpMode", false);
     createService();
     WidgetConfiguration config = updateService.getWidgetConfiguration(DUMMY_ID);
 

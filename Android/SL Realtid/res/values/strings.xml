@@ -176,8 +176,8 @@
     <string name="unlockUpdateDelayHelper">When you unlock you phone the widgets will update after this many seconds</string>
     <string name="backgroundUpdateCheck">Check for homescreen interval (s)</string>
     <string name="backgroundUpdateCheckHelper">The app will check if you are at the homescreen at this interval, and update the widgets if you are</string>
-    <string name="udp">Use UDP transport</string>
-    <string name="udpHelper">Fetch data using protobufs and UDP rather than HTTP, much faster but experimental</string>
+    <string name="udp">Use UDP with HTTP fallback</string>
+    <string name="udpHelper">Try fetching data using protobufs and UDP rather than HTTP, much faster</string>
     <string name="debug">Debug</string>
 
     <string-array name="languageKeys">

@@ -202,7 +202,7 @@ public class UpdateService extends Service {
     if (needsLocation)
        locationListener.start(this);
 
-    if (settings.getBoolean("udpMode", false)) {
+    if (settings.getBoolean("udpMode", true)) {
       try {
         udpProtoSocket = new UdpProtoSocket(REMOTE_HOST, REMOTE_UDP_PORT);
       } catch (SocketException e) {
