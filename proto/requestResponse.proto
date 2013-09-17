@@ -59,3 +59,84 @@ message RequestDataWrapper {
   required RequestHeader header = 1;
   required RequestData requestData = 2;
 }
+
+/**
+ * API for version 2.0 below
+ */
+
+// Every request the client sends needs to contain this data.
+message SmartRequestHeader {
+  // Application version.
+  optional int32 api = 1;
+  // Unique identifier for the request.
+  optional int32 id = 2;
+}
+
+// A selector for a piece of data.
+message DataSelector {
+  // The stopId, e.g. 1002 for Centralen.
+  optional int64 sid = 1;
+  // Hash for the resource at this stop. Might be "42 Reimersholme" hashed
+  // with Javas standard hash algorithm or just a simple index for metro departures.
+  optional int32 resourceHash = 2;
+  // Data selectors for metro needs this flag set.
+  optional bool metro = 3;
+}
+
+// The SelectionDeviceData is collected from the device and outside the users control.
+message SelectionDeviceData {
+  message Position {
+    required double lat = 1;
+    required double lng = 2;
+  }
+  optional Position position = 1;
+}
+
+// Every SmartSelectionUserData corresponds to some user actions, e.g. favorite or swipe away.
+message SelectionUserData {
+  // The identifier for the stop and the departure.
+  optional DataSelector dataSelector = 1;
+  enum SelectionType {
+    SUPPRESS = 1; // Suppress somewhat.
+    PROMOTE = 2; // Promote somewhat
+    BINARY_SUPPRESS = 3; // Never show.
+    BINARY_PROMOTE = 4; // Always show.
+  }
+  // The type of selector.
+  optional SelectionType selectionType = 2;
+}
+
+message SmartResponseHeader {
+  optional int32 id = 1;
+}
+
+// Items the can be shown in a list for the user.
+message ListItem {
+  optional string departureTime = 1;
+  optional string departureName = 2;
+}
+
+message SmartListData {
+  // Described how the user can create a selector for this data.
+  optional DataSelector selector = 1;
+  // Described how the item can be shown in the UI.
+  optional ListItem displayItem = 2;
+}
+
+// Clients send a SmartRequest object.
+message SmartRequest {
+  // Data required by the delivery system.
+  optional SmartRequestHeader requestHeader = 1;
+  // Data collected from the users device, such as the users position.
+  optional SelectionDeviceData deviceData = 2;
+  // Selection data based on user actions, e.g. removed departures or favorites.
+  repeated SelectionUserData userSelection = 3;
+}
+
+// Server responds with a SmartResponse object.
+message SmartResponse {
+  // Data required by the delivery system.
+  optional SmartResponseHeader requestHeader = 1;
+  // Data to be displayed to the user.
+  repeated SmartListData listData = 2;
+}
