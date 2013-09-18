@@ -139,7 +139,7 @@ public class SynchronousDataFetcher {
     cache.clear();
   }
 
-  private Departures fetchFromRemoteServer(String siteId) {
+  public Departures fetchFromRemoteServer(String siteId) {
     Debug.print(SynchronousDataFetcher.class, "Getting lock...");
     Object siteLock = locks.get(siteId);
     if (siteLock == null) {

@@ -1,0 +1,51 @@
+package se.poochoo;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import se.locutus.SynchronousDataFetcher;
+import se.locutus.db.PositionCache;
+import se.locutus.db.PositionMapping;
+import se.locutus.db.TrafficTypes.TrafficType;
+import se.locutus.departuredata.Departures;
+import se.locutus.departuredata.MetroDepartures;
+
+public class DepartureFetcher {
+
+  public static class StopDepartures {
+    private final Departures departures;
+    private final MetroDepartures metroDepartures;
+    public StopDepartures(Departures departures, MetroDepartures metroDepartures) {
+      this.departures = departures;
+      this.metroDepartures = metroDepartures;
+    }
+    public Departures getDepartures() {
+      return departures;
+    }
+    public MetroDepartures getMetroDepartures() {
+      return metroDepartures;
+    }
+  }
+
+  private StopDepartures forSingleStop(long sid) {
+    PositionMapping mapping = PositionCache.getAndVerifyMapping(sid);
+    MetroDepartures metroDepartures = null;
+    Departures departures =
+        SynchronousDataFetcher.getDepartureInstance().fetchFromRemoteServer(String.valueOf(sid));
+    if (!mapping.isTrafficSet() || mapping.hasTrafficType(TrafficType.METRO)) {
+      metroDepartures = (MetroDepartures) SynchronousDataFetcher.getMetroInstance()
+          .fetchFromRemoteServer(String.valueOf(sid));
+    }
+    return new StopDepartures(departures, metroDepartures);
+  }
+
+  public Map<Long, StopDepartures> getDeparturesFor(List<Long> stopIds) {
+    HashMap<Long, StopDepartures> resultMap = new HashMap<Long, StopDepartures>();
+    // TODO: Return early instead of loading all the data.
+    for (Long sid : stopIds) {
+      resultMap.put(sid, forSingleStop(sid));
+    }
+    return resultMap;
+  }
+}

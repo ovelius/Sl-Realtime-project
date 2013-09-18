@@ -10,6 +10,7 @@ import java.net.UnknownHostException;
 import org.junit.After;
 import org.junit.Before;
 
+import com.google.protobuf.AbstractMessageLite;
 import com.google.protobuf.ByteString;
 
 import se.locutus.db.SQLWrapper;
@@ -22,6 +23,8 @@ import se.locutus.udp.UdpProtoSocket;
 import se.locutus.udp.UdpTransportMain;
 import se.locutus.util.Debug;
 import se.poochoo.proto.Messages.SmartRequest;
+import se.poochoo.proto.Messages.SmartRequestHeader;
+import se.poochoo.proto.Messages.SmartResponse;
 
 public abstract class UdpProtoSocketTest {
 
@@ -76,7 +79,24 @@ public abstract class UdpProtoSocketTest {
     return builder;
   }
 
-  protected ResponseData getResponseData() throws IOException {
+  protected SmartRequest.Builder buildStandardSmartRequest() {
+    SmartRequest.Builder builder = SmartRequest.newBuilder()
+        .setRequestHeader(SmartRequestHeader.newBuilder()
+            .setApi(999)
+            .setId(id++));
+    return builder;
+  }
+
+  protected  SmartResponse getSmartResponseData() throws IOException {
+    byte buffer[] = new byte[1024];
+    DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
+    socket.receive(packet);
+    byte[] actual = new byte[packet.getLength()];
+    System.arraycopy(buffer, 0, actual, 0, actual.length);
+    return SmartResponse.parseFrom(actual);
+  }
+
+  protected  ResponseData getResponseData() throws IOException {
     byte buffer[] = new byte[1024];
     DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
     socket.receive(packet);
@@ -85,10 +105,14 @@ public abstract class UdpProtoSocketTest {
     return ResponseData.parseFrom(actual);
   }
 
-  protected void sendProtoToServer(RequestData data) throws IOException {
+  protected  <T extends AbstractMessageLite> void sendProtoToServer(T data) throws IOException {
     byte[] dataBytes = data.toByteArray();
     DatagramPacket packet = new DatagramPacket(
         dataBytes, dataBytes.length, localhost, UdpTransportMain.LISTEN_PORT);
     socket.send(packet);
+  }
+
+  protected int getLastId() {
+    return id - 1;
   }
 }

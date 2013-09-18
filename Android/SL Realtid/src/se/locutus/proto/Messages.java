@@ -77,7 +77,7 @@ public final class Messages {
       this.value = value;
     }
     
-    // @@protoc_insertion_point(enum_scope:RequestType)
+    // @@protoc_insertion_point(enum_scope:locutus.RequestType)
   }
   
   public interface RequestHeaderOrBuilder
@@ -111,12 +111,12 @@ public final class Messages {
     
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return se.locutus.proto.Messages.internal_static_RequestHeader_descriptor;
+      return se.locutus.proto.Messages.internal_static_locutus_RequestHeader_descriptor;
     }
     
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return se.locutus.proto.Messages.internal_static_RequestHeader_fieldAccessorTable;
+      return se.locutus.proto.Messages.internal_static_locutus_RequestHeader_fieldAccessorTable;
     }
     
     private int bitField0_;
@@ -284,12 +284,12 @@ public final class Messages {
        implements se.locutus.proto.Messages.RequestHeaderOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return se.locutus.proto.Messages.internal_static_RequestHeader_descriptor;
+        return se.locutus.proto.Messages.internal_static_locutus_RequestHeader_descriptor;
       }
       
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return se.locutus.proto.Messages.internal_static_RequestHeader_fieldAccessorTable;
+        return se.locutus.proto.Messages.internal_static_locutus_RequestHeader_fieldAccessorTable;
       }
       
       // Construct using se.locutus.proto.Messages.RequestHeader.newBuilder()
@@ -483,7 +483,7 @@ public final class Messages {
         return this;
       }
       
-      // @@protoc_insertion_point(builder_scope:RequestHeader)
+      // @@protoc_insertion_point(builder_scope:locutus.RequestHeader)
     }
     
     static {
@@ -491,7 +491,7 @@ public final class Messages {
       defaultInstance.initFields();
     }
     
-    // @@protoc_insertion_point(class_scope:RequestHeader)
+    // @@protoc_insertion_point(class_scope:locutus.RequestHeader)
   }
   
   public interface RequestDataOrBuilder
@@ -505,7 +505,7 @@ public final class Messages {
     boolean hasId();
     int getId();
     
-    // required .RequestType requestType = 3;
+    // required .locutus.RequestType requestType = 3;
     boolean hasRequestType();
     se.locutus.proto.Messages.RequestType getRequestType();
     
@@ -561,12 +561,12 @@ public final class Messages {
     
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return se.locutus.proto.Messages.internal_static_RequestData_descriptor;
+      return se.locutus.proto.Messages.internal_static_locutus_RequestData_descriptor;
     }
     
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return se.locutus.proto.Messages.internal_static_RequestData_fieldAccessorTable;
+      return se.locutus.proto.Messages.internal_static_locutus_RequestData_fieldAccessorTable;
     }
     
     private int bitField0_;
@@ -590,7 +590,7 @@ public final class Messages {
       return id_;
     }
     
-    // required .RequestType requestType = 3;
+    // required .locutus.RequestType requestType = 3;
     public static final int REQUESTTYPE_FIELD_NUMBER = 3;
     private se.locutus.proto.Messages.RequestType requestType_;
     public boolean hasRequestType() {
@@ -944,12 +944,12 @@ public final class Messages {
        implements se.locutus.proto.Messages.RequestDataOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return se.locutus.proto.Messages.internal_static_RequestData_descriptor;
+        return se.locutus.proto.Messages.internal_static_locutus_RequestData_descriptor;
       }
       
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return se.locutus.proto.Messages.internal_static_RequestData_fieldAccessorTable;
+        return se.locutus.proto.Messages.internal_static_locutus_RequestData_fieldAccessorTable;
       }
       
       // Construct using se.locutus.proto.Messages.RequestData.newBuilder()
@@ -1276,7 +1276,7 @@ public final class Messages {
         return this;
       }
       
-      // required .RequestType requestType = 3;
+      // required .locutus.RequestType requestType = 3;
       private se.locutus.proto.Messages.RequestType requestType_ = se.locutus.proto.Messages.RequestType.DEPARTURES;
       public boolean hasRequestType() {
         return ((bitField0_ & 0x00000004) == 0x00000004);
@@ -1498,7 +1498,7 @@ public final class Messages {
         return this;
       }
       
-      // @@protoc_insertion_point(builder_scope:RequestData)
+      // @@protoc_insertion_point(builder_scope:locutus.RequestData)
     }
     
     static {
@@ -1506,7 +1506,7 @@ public final class Messages {
       defaultInstance.initFields();
     }
     
-    // @@protoc_insertion_point(class_scope:RequestData)
+    // @@protoc_insertion_point(class_scope:locutus.RequestData)
   }
   
   public interface DeviationOrBuilder
@@ -1544,12 +1544,12 @@ public final class Messages {
     
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return se.locutus.proto.Messages.internal_static_Deviation_descriptor;
+      return se.locutus.proto.Messages.internal_static_locutus_Deviation_descriptor;
     }
     
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return se.locutus.proto.Messages.internal_static_Deviation_fieldAccessorTable;
+      return se.locutus.proto.Messages.internal_static_locutus_Deviation_fieldAccessorTable;
     }
     
     private int bitField0_;
@@ -1783,12 +1783,12 @@ public final class Messages {
        implements se.locutus.proto.Messages.DeviationOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return se.locutus.proto.Messages.internal_static_Deviation_descriptor;
+        return se.locutus.proto.Messages.internal_static_locutus_Deviation_descriptor;
       }
       
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return se.locutus.proto.Messages.internal_static_Deviation_fieldAccessorTable;
+        return se.locutus.proto.Messages.internal_static_locutus_Deviation_fieldAccessorTable;
       }
       
       // Construct using se.locutus.proto.Messages.Deviation.newBuilder()
@@ -2048,7 +2048,7 @@ public final class Messages {
         return this;
       }
       
-      // @@protoc_insertion_point(builder_scope:Deviation)
+      // @@protoc_insertion_point(builder_scope:locutus.Deviation)
     }
     
     static {
@@ -2056,7 +2056,7 @@ public final class Messages {
       defaultInstance.initFields();
     }
     
-    // @@protoc_insertion_point(class_scope:Deviation)
+    // @@protoc_insertion_point(class_scope:locutus.Deviation)
   }
   
   public interface ResponseDataOrBuilder
@@ -2091,7 +2091,7 @@ public final class Messages {
     int getDeparturesCount();
     String getDepartures(int index);
     
-    // repeated .Deviation deviations = 8;
+    // repeated .locutus.Deviation deviations = 8;
     java.util.List<se.locutus.proto.Messages.Deviation> 
         getDeviationsList();
     se.locutus.proto.Messages.Deviation getDeviations(int index);
@@ -2125,12 +2125,12 @@ public final class Messages {
     
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return se.locutus.proto.Messages.internal_static_ResponseData_descriptor;
+      return se.locutus.proto.Messages.internal_static_locutus_ResponseData_descriptor;
     }
     
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return se.locutus.proto.Messages.internal_static_ResponseData_fieldAccessorTable;
+      return se.locutus.proto.Messages.internal_static_locutus_ResponseData_fieldAccessorTable;
     }
     
     private int bitField0_;
@@ -2318,7 +2318,7 @@ public final class Messages {
       return departures_.get(index);
     }
     
-    // repeated .Deviation deviations = 8;
+    // repeated .locutus.Deviation deviations = 8;
     public static final int DEVIATIONS_FIELD_NUMBER = 8;
     private java.util.List<se.locutus.proto.Messages.Deviation> deviations_;
     public java.util.List<se.locutus.proto.Messages.Deviation> getDeviationsList() {
@@ -2556,12 +2556,12 @@ public final class Messages {
        implements se.locutus.proto.Messages.ResponseDataOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return se.locutus.proto.Messages.internal_static_ResponseData_descriptor;
+        return se.locutus.proto.Messages.internal_static_locutus_ResponseData_descriptor;
       }
       
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return se.locutus.proto.Messages.internal_static_ResponseData_fieldAccessorTable;
+        return se.locutus.proto.Messages.internal_static_locutus_ResponseData_fieldAccessorTable;
       }
       
       // Construct using se.locutus.proto.Messages.ResponseData.newBuilder()
@@ -3110,7 +3110,7 @@ public final class Messages {
         onChanged();
       }
       
-      // repeated .Deviation deviations = 8;
+      // repeated .locutus.Deviation deviations = 8;
       private java.util.List<se.locutus.proto.Messages.Deviation> deviations_ =
         java.util.Collections.emptyList();
       private void ensureDeviationsIsMutable() {
@@ -3317,7 +3317,7 @@ public final class Messages {
         return this;
       }
       
-      // @@protoc_insertion_point(builder_scope:ResponseData)
+      // @@protoc_insertion_point(builder_scope:locutus.ResponseData)
     }
     
     static {
@@ -3325,21 +3325,26 @@ public final class Messages {
       defaultInstance.initFields();
     }
     
-    // @@protoc_insertion_point(class_scope:ResponseData)
+    // @@protoc_insertion_point(class_scope:locutus.ResponseData)
   }
   
   public interface RequestDataWrapperOrBuilder
       extends com.google.protobuf.MessageOrBuilder {
     
-    // required .RequestHeader header = 1;
+    // required .locutus.RequestHeader header = 1;
     boolean hasHeader();
     se.locutus.proto.Messages.RequestHeader getHeader();
     se.locutus.proto.Messages.RequestHeaderOrBuilder getHeaderOrBuilder();
     
-    // required .RequestData requestData = 2;
+    // optional .locutus.RequestData requestData = 2;
     boolean hasRequestData();
     se.locutus.proto.Messages.RequestData getRequestData();
     se.locutus.proto.Messages.RequestDataOrBuilder getRequestDataOrBuilder();
+    
+    // optional .poochoo.SmartRequest smartRequestData = 3;
+    boolean hasSmartRequestData();
+    se.poochoo.proto.Messages.SmartRequest getSmartRequestData();
+    se.poochoo.proto.Messages.SmartRequestOrBuilder getSmartRequestDataOrBuilder();
   }
   public static final class RequestDataWrapper extends
       com.google.protobuf.GeneratedMessage
@@ -3361,16 +3366,16 @@ public final class Messages {
     
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return se.locutus.proto.Messages.internal_static_RequestDataWrapper_descriptor;
+      return se.locutus.proto.Messages.internal_static_locutus_RequestDataWrapper_descriptor;
     }
     
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return se.locutus.proto.Messages.internal_static_RequestDataWrapper_fieldAccessorTable;
+      return se.locutus.proto.Messages.internal_static_locutus_RequestDataWrapper_fieldAccessorTable;
     }
     
     private int bitField0_;
-    // required .RequestHeader header = 1;
+    // required .locutus.RequestHeader header = 1;
     public static final int HEADER_FIELD_NUMBER = 1;
     private se.locutus.proto.Messages.RequestHeader header_;
     public boolean hasHeader() {
@@ -3383,7 +3388,7 @@ public final class Messages {
       return header_;
     }
     
-    // required .RequestData requestData = 2;
+    // optional .locutus.RequestData requestData = 2;
     public static final int REQUESTDATA_FIELD_NUMBER = 2;
     private se.locutus.proto.Messages.RequestData requestData_;
     public boolean hasRequestData() {
@@ -3396,9 +3401,23 @@ public final class Messages {
       return requestData_;
     }
     
+    // optional .poochoo.SmartRequest smartRequestData = 3;
+    public static final int SMARTREQUESTDATA_FIELD_NUMBER = 3;
+    private se.poochoo.proto.Messages.SmartRequest smartRequestData_;
+    public boolean hasSmartRequestData() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    public se.poochoo.proto.Messages.SmartRequest getSmartRequestData() {
+      return smartRequestData_;
+    }
+    public se.poochoo.proto.Messages.SmartRequestOrBuilder getSmartRequestDataOrBuilder() {
+      return smartRequestData_;
+    }
+    
     private void initFields() {
       header_ = se.locutus.proto.Messages.RequestHeader.getDefaultInstance();
       requestData_ = se.locutus.proto.Messages.RequestData.getDefaultInstance();
+      smartRequestData_ = se.poochoo.proto.Messages.SmartRequest.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -3409,17 +3428,21 @@ public final class Messages {
         memoizedIsInitialized = 0;
         return false;
       }
-      if (!hasRequestData()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
       if (!getHeader().isInitialized()) {
         memoizedIsInitialized = 0;
         return false;
       }
-      if (!getRequestData().isInitialized()) {
-        memoizedIsInitialized = 0;
-        return false;
+      if (hasRequestData()) {
+        if (!getRequestData().isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      if (hasSmartRequestData()) {
+        if (!getSmartRequestData().isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
       }
       memoizedIsInitialized = 1;
       return true;
@@ -3433,6 +3456,9 @@ public final class Messages {
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeMessage(2, requestData_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeMessage(3, smartRequestData_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -3450,6 +3476,10 @@ public final class Messages {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(2, requestData_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(3, smartRequestData_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -3548,12 +3578,12 @@ public final class Messages {
        implements se.locutus.proto.Messages.RequestDataWrapperOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return se.locutus.proto.Messages.internal_static_RequestDataWrapper_descriptor;
+        return se.locutus.proto.Messages.internal_static_locutus_RequestDataWrapper_descriptor;
       }
       
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return se.locutus.proto.Messages.internal_static_RequestDataWrapper_fieldAccessorTable;
+        return se.locutus.proto.Messages.internal_static_locutus_RequestDataWrapper_fieldAccessorTable;
       }
       
       // Construct using se.locutus.proto.Messages.RequestDataWrapper.newBuilder()
@@ -3569,6 +3599,7 @@ public final class Messages {
         if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
           getHeaderFieldBuilder();
           getRequestDataFieldBuilder();
+          getSmartRequestDataFieldBuilder();
         }
       }
       private static Builder create() {
@@ -3589,6 +3620,12 @@ public final class Messages {
           requestDataBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000002);
+        if (smartRequestDataBuilder_ == null) {
+          smartRequestData_ = se.poochoo.proto.Messages.SmartRequest.getDefaultInstance();
+        } else {
+          smartRequestDataBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
       
@@ -3643,6 +3680,14 @@ public final class Messages {
         } else {
           result.requestData_ = requestDataBuilder_.build();
         }
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        if (smartRequestDataBuilder_ == null) {
+          result.smartRequestData_ = smartRequestData_;
+        } else {
+          result.smartRequestData_ = smartRequestDataBuilder_.build();
+        }
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -3665,6 +3710,9 @@ public final class Messages {
         if (other.hasRequestData()) {
           mergeRequestData(other.getRequestData());
         }
+        if (other.hasSmartRequestData()) {
+          mergeSmartRequestData(other.getSmartRequestData());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
@@ -3674,17 +3722,21 @@ public final class Messages {
           
           return false;
         }
-        if (!hasRequestData()) {
-          
-          return false;
-        }
         if (!getHeader().isInitialized()) {
           
           return false;
         }
-        if (!getRequestData().isInitialized()) {
-          
-          return false;
+        if (hasRequestData()) {
+          if (!getRequestData().isInitialized()) {
+            
+            return false;
+          }
+        }
+        if (hasSmartRequestData()) {
+          if (!getSmartRequestData().isInitialized()) {
+            
+            return false;
+          }
         }
         return true;
       }
@@ -3730,13 +3782,22 @@ public final class Messages {
               setRequestData(subBuilder.buildPartial());
               break;
             }
+            case 26: {
+              se.poochoo.proto.Messages.SmartRequest.Builder subBuilder = se.poochoo.proto.Messages.SmartRequest.newBuilder();
+              if (hasSmartRequestData()) {
+                subBuilder.mergeFrom(getSmartRequestData());
+              }
+              input.readMessage(subBuilder, extensionRegistry);
+              setSmartRequestData(subBuilder.buildPartial());
+              break;
+            }
           }
         }
       }
       
       private int bitField0_;
       
-      // required .RequestHeader header = 1;
+      // required .locutus.RequestHeader header = 1;
       private se.locutus.proto.Messages.RequestHeader header_ = se.locutus.proto.Messages.RequestHeader.getDefaultInstance();
       private com.google.protobuf.SingleFieldBuilder<
           se.locutus.proto.Messages.RequestHeader, se.locutus.proto.Messages.RequestHeader.Builder, se.locutus.proto.Messages.RequestHeaderOrBuilder> headerBuilder_;
@@ -3826,7 +3887,7 @@ public final class Messages {
         return headerBuilder_;
       }
       
-      // required .RequestData requestData = 2;
+      // optional .locutus.RequestData requestData = 2;
       private se.locutus.proto.Messages.RequestData requestData_ = se.locutus.proto.Messages.RequestData.getDefaultInstance();
       private com.google.protobuf.SingleFieldBuilder<
           se.locutus.proto.Messages.RequestData, se.locutus.proto.Messages.RequestData.Builder, se.locutus.proto.Messages.RequestDataOrBuilder> requestDataBuilder_;
@@ -3916,7 +3977,97 @@ public final class Messages {
         return requestDataBuilder_;
       }
       
-      // @@protoc_insertion_point(builder_scope:RequestDataWrapper)
+      // optional .poochoo.SmartRequest smartRequestData = 3;
+      private se.poochoo.proto.Messages.SmartRequest smartRequestData_ = se.poochoo.proto.Messages.SmartRequest.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          se.poochoo.proto.Messages.SmartRequest, se.poochoo.proto.Messages.SmartRequest.Builder, se.poochoo.proto.Messages.SmartRequestOrBuilder> smartRequestDataBuilder_;
+      public boolean hasSmartRequestData() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      public se.poochoo.proto.Messages.SmartRequest getSmartRequestData() {
+        if (smartRequestDataBuilder_ == null) {
+          return smartRequestData_;
+        } else {
+          return smartRequestDataBuilder_.getMessage();
+        }
+      }
+      public Builder setSmartRequestData(se.poochoo.proto.Messages.SmartRequest value) {
+        if (smartRequestDataBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          smartRequestData_ = value;
+          onChanged();
+        } else {
+          smartRequestDataBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      public Builder setSmartRequestData(
+          se.poochoo.proto.Messages.SmartRequest.Builder builderForValue) {
+        if (smartRequestDataBuilder_ == null) {
+          smartRequestData_ = builderForValue.build();
+          onChanged();
+        } else {
+          smartRequestDataBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      public Builder mergeSmartRequestData(se.poochoo.proto.Messages.SmartRequest value) {
+        if (smartRequestDataBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) == 0x00000004) &&
+              smartRequestData_ != se.poochoo.proto.Messages.SmartRequest.getDefaultInstance()) {
+            smartRequestData_ =
+              se.poochoo.proto.Messages.SmartRequest.newBuilder(smartRequestData_).mergeFrom(value).buildPartial();
+          } else {
+            smartRequestData_ = value;
+          }
+          onChanged();
+        } else {
+          smartRequestDataBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      public Builder clearSmartRequestData() {
+        if (smartRequestDataBuilder_ == null) {
+          smartRequestData_ = se.poochoo.proto.Messages.SmartRequest.getDefaultInstance();
+          onChanged();
+        } else {
+          smartRequestDataBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+      public se.poochoo.proto.Messages.SmartRequest.Builder getSmartRequestDataBuilder() {
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return getSmartRequestDataFieldBuilder().getBuilder();
+      }
+      public se.poochoo.proto.Messages.SmartRequestOrBuilder getSmartRequestDataOrBuilder() {
+        if (smartRequestDataBuilder_ != null) {
+          return smartRequestDataBuilder_.getMessageOrBuilder();
+        } else {
+          return smartRequestData_;
+        }
+      }
+      private com.google.protobuf.SingleFieldBuilder<
+          se.poochoo.proto.Messages.SmartRequest, se.poochoo.proto.Messages.SmartRequest.Builder, se.poochoo.proto.Messages.SmartRequestOrBuilder> 
+          getSmartRequestDataFieldBuilder() {
+        if (smartRequestDataBuilder_ == null) {
+          smartRequestDataBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              se.poochoo.proto.Messages.SmartRequest, se.poochoo.proto.Messages.SmartRequest.Builder, se.poochoo.proto.Messages.SmartRequestOrBuilder>(
+                  smartRequestData_,
+                  getParentForChildren(),
+                  isClean());
+          smartRequestData_ = null;
+        }
+        return smartRequestDataBuilder_;
+      }
+      
+      // @@protoc_insertion_point(builder_scope:locutus.RequestDataWrapper)
     }
     
     static {
@@ -3924,34 +4075,34 @@ public final class Messages {
       defaultInstance.initFields();
     }
     
-    // @@protoc_insertion_point(class_scope:RequestDataWrapper)
+    // @@protoc_insertion_point(class_scope:locutus.RequestDataWrapper)
   }
   
   private static com.google.protobuf.Descriptors.Descriptor
-    internal_static_RequestHeader_descriptor;
+    internal_static_locutus_RequestHeader_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_RequestHeader_fieldAccessorTable;
+      internal_static_locutus_RequestHeader_fieldAccessorTable;
   private static com.google.protobuf.Descriptors.Descriptor
-    internal_static_RequestData_descriptor;
+    internal_static_locutus_RequestData_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_RequestData_fieldAccessorTable;
+      internal_static_locutus_RequestData_fieldAccessorTable;
   private static com.google.protobuf.Descriptors.Descriptor
-    internal_static_Deviation_descriptor;
+    internal_static_locutus_Deviation_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_Deviation_fieldAccessorTable;
+      internal_static_locutus_Deviation_fieldAccessorTable;
   private static com.google.protobuf.Descriptors.Descriptor
-    internal_static_ResponseData_descriptor;
+    internal_static_locutus_ResponseData_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_ResponseData_fieldAccessorTable;
+      internal_static_locutus_ResponseData_fieldAccessorTable;
   private static com.google.protobuf.Descriptors.Descriptor
-    internal_static_RequestDataWrapper_descriptor;
+    internal_static_locutus_RequestDataWrapper_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_RequestDataWrapper_fieldAccessorTable;
+      internal_static_locutus_RequestDataWrapper_fieldAccessorTable;
   
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -3961,69 +4112,72 @@ public final class Messages {
       descriptor;
   static {
     java.lang.String[] descriptorData = {
-      "\n\025requestResponse.proto\":\n\rRequestHeader" +
-      "\022\025\n\rsourceAddress\030\001 \002(\014\022\022\n\nsourcePort\030\002 " +
-      "\002(\005\"\376\001\n\013RequestData\022\013\n\003api\030\001 \002(\005\022\n\n\002id\030\002" +
-      " \002(\005\022!\n\013requestType\030\003 \002(\0162\014.RequestType\022" +
-      "\016\n\006siteId\030\004 \001(\003\022\023\n\013shortFormat\030\005 \001(\010\022\036\n\026" +
-      "realtimeDeparturesOnly\030\006 \001(\010\022\034\n\024textToSp" +
-      "eachLanguage\030\007 \001(\t\022\025\n\rsecondsCutoff\030\010 \001(" +
-      "\005\022\022\n\nmetroIndex\030\t \001(\005\022\022\n\ndepartures\030\n \001(" +
-      "\t\022\021\n\tdeviatons\030\013 \001(\010\":\n\tDeviation\022\013\n\003key" +
-      "\030\001 \002(\t\022\017\n\007message\030\002 \002(\t\022\017\n\007expires\030\003 \002(\006",
-      "\"\260\001\n\014ResponseData\022\n\n\002id\030\001 \002(\005\022\r\n\005line1\030\002" +
-      " \001(\t\022\r\n\005line2\030\003 \001(\t\022\017\n\007minutes\030\004 \001(\t\022\023\n\013" +
-      "idleMessage\030\005 \001(\t\022\013\n\003url\030\006 \001(\t\022\022\n\ndepart" +
-      "ures\030\007 \003(\t\022\036\n\ndeviations\030\010 \003(\0132\n.Deviati" +
-      "on\022\017\n\007seconds\030\t \001(\005\"W\n\022RequestDataWrappe" +
-      "r\022\036\n\006header\030\001 \002(\0132\016.RequestHeader\022!\n\013req" +
-      "uestData\030\002 \002(\0132\014.RequestData*2\n\013RequestT" +
-      "ype\022\016\n\nDEPARTURES\020\001\022\t\n\005METRO\020\002\022\010\n\004PING\020\003" +
-      "B\034\n\020se.locutus.protoB\010Messages"
+      "\n\025requestResponse.proto\022\007locutus\032\rpoocho" +
+      "o.proto\":\n\rRequestHeader\022\025\n\rsourceAddres" +
+      "s\030\001 \002(\014\022\022\n\nsourcePort\030\002 \002(\005\"\206\002\n\013RequestD" +
+      "ata\022\013\n\003api\030\001 \002(\005\022\n\n\002id\030\002 \002(\005\022)\n\013requestT" +
+      "ype\030\003 \002(\0162\024.locutus.RequestType\022\016\n\006siteI" +
+      "d\030\004 \001(\003\022\023\n\013shortFormat\030\005 \001(\010\022\036\n\026realtime" +
+      "DeparturesOnly\030\006 \001(\010\022\034\n\024textToSpeachLang" +
+      "uage\030\007 \001(\t\022\025\n\rsecondsCutoff\030\010 \001(\005\022\022\n\nmet" +
+      "roIndex\030\t \001(\005\022\022\n\ndepartures\030\n \001(\t\022\021\n\tdev" +
+      "iatons\030\013 \001(\010\":\n\tDeviation\022\013\n\003key\030\001 \002(\t\022\017",
+      "\n\007message\030\002 \002(\t\022\017\n\007expires\030\003 \002(\006\"\270\001\n\014Res" +
+      "ponseData\022\n\n\002id\030\001 \002(\005\022\r\n\005line1\030\002 \001(\t\022\r\n\005" +
+      "line2\030\003 \001(\t\022\017\n\007minutes\030\004 \001(\t\022\023\n\013idleMess" +
+      "age\030\005 \001(\t\022\013\n\003url\030\006 \001(\t\022\022\n\ndepartures\030\007 \003" +
+      "(\t\022&\n\ndeviations\030\010 \003(\0132\022.locutus.Deviati" +
+      "on\022\017\n\007seconds\030\t \001(\005\"\230\001\n\022RequestDataWrapp" +
+      "er\022&\n\006header\030\001 \002(\0132\026.locutus.RequestHead" +
+      "er\022)\n\013requestData\030\002 \001(\0132\024.locutus.Reques" +
+      "tData\022/\n\020smartRequestData\030\003 \001(\0132\025.poocho" +
+      "o.SmartRequest*2\n\013RequestType\022\016\n\nDEPARTU",
+      "RES\020\001\022\t\n\005METRO\020\002\022\010\n\004PING\020\003B\034\n\020se.locutus" +
+      ".protoB\010Messages"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
         public com.google.protobuf.ExtensionRegistry assignDescriptors(
             com.google.protobuf.Descriptors.FileDescriptor root) {
           descriptor = root;
-          internal_static_RequestHeader_descriptor =
+          internal_static_locutus_RequestHeader_descriptor =
             getDescriptor().getMessageTypes().get(0);
-          internal_static_RequestHeader_fieldAccessorTable = new
+          internal_static_locutus_RequestHeader_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-              internal_static_RequestHeader_descriptor,
+              internal_static_locutus_RequestHeader_descriptor,
               new java.lang.String[] { "SourceAddress", "SourcePort", },
               se.locutus.proto.Messages.RequestHeader.class,
               se.locutus.proto.Messages.RequestHeader.Builder.class);
-          internal_static_RequestData_descriptor =
+          internal_static_locutus_RequestData_descriptor =
             getDescriptor().getMessageTypes().get(1);
-          internal_static_RequestData_fieldAccessorTable = new
+          internal_static_locutus_RequestData_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-              internal_static_RequestData_descriptor,
+              internal_static_locutus_RequestData_descriptor,
               new java.lang.String[] { "Api", "Id", "RequestType", "SiteId", "ShortFormat", "RealtimeDeparturesOnly", "TextToSpeachLanguage", "SecondsCutoff", "MetroIndex", "Departures", "Deviatons", },
               se.locutus.proto.Messages.RequestData.class,
               se.locutus.proto.Messages.RequestData.Builder.class);
-          internal_static_Deviation_descriptor =
+          internal_static_locutus_Deviation_descriptor =
             getDescriptor().getMessageTypes().get(2);
-          internal_static_Deviation_fieldAccessorTable = new
+          internal_static_locutus_Deviation_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-              internal_static_Deviation_descriptor,
+              internal_static_locutus_Deviation_descriptor,
               new java.lang.String[] { "Key", "Message", "Expires", },
               se.locutus.proto.Messages.Deviation.class,
               se.locutus.proto.Messages.Deviation.Builder.class);
-          internal_static_ResponseData_descriptor =
+          internal_static_locutus_ResponseData_descriptor =
             getDescriptor().getMessageTypes().get(3);
-          internal_static_ResponseData_fieldAccessorTable = new
+          internal_static_locutus_ResponseData_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-              internal_static_ResponseData_descriptor,
+              internal_static_locutus_ResponseData_descriptor,
               new java.lang.String[] { "Id", "Line1", "Line2", "Minutes", "IdleMessage", "Url", "Departures", "Deviations", "Seconds", },
               se.locutus.proto.Messages.ResponseData.class,
               se.locutus.proto.Messages.ResponseData.Builder.class);
-          internal_static_RequestDataWrapper_descriptor =
+          internal_static_locutus_RequestDataWrapper_descriptor =
             getDescriptor().getMessageTypes().get(4);
-          internal_static_RequestDataWrapper_fieldAccessorTable = new
+          internal_static_locutus_RequestDataWrapper_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-              internal_static_RequestDataWrapper_descriptor,
-              new java.lang.String[] { "Header", "RequestData", },
+              internal_static_locutus_RequestDataWrapper_descriptor,
+              new java.lang.String[] { "Header", "RequestData", "SmartRequestData", },
               se.locutus.proto.Messages.RequestDataWrapper.class,
               se.locutus.proto.Messages.RequestDataWrapper.Builder.class);
           return null;
@@ -4032,6 +4186,7 @@ public final class Messages {
     com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
         new com.google.protobuf.Descriptors.FileDescriptor[] {
+          se.poochoo.proto.Messages.getDescriptor(),
         }, assigner);
   }
   

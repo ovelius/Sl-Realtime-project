@@ -227,7 +227,6 @@ public class PositionCache implements RPCStat {
       instance = new PositionCache();
     }
     ArrayList<PositionMapping> m = null;
-    //use maxD FIXME
     Debug.print(PositionCache.class,"find by coordinateds:"+lat+" "+lng+" with accuracy "+acc);
 
     //if( acc < Box.SMALL_EAST_WEST) { //FIXME

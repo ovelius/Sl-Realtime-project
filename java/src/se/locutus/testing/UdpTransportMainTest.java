@@ -25,6 +25,7 @@ public class UdpTransportMainTest extends UdpProtoSocketTest {
     super.setUp();
     udpTransportMain = new UdpTransportMain(20, UdpTransportMain.LISTEN_PORT);
     udpTransportMain.registerHandlersAndStart(new DepartureRPC());
+    UdpProtoSocket.resetCounters();
   }
 
   @After

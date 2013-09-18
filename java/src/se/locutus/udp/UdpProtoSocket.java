@@ -21,7 +21,6 @@ import se.locutus.proto.Messages;
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.RequestDataWrapper;
 import se.locutus.proto.Messages.RequestHeader;
-import se.locutus.proto.Messages.ResponseData;
 import se.locutus.util.Debug;
 import se.poochoo.proto.Messages.SmartRequest;
 
@@ -33,6 +32,14 @@ public class UdpProtoSocket implements RPCStat {
 
   private static AtomicLong rxBytes = new AtomicLong();
   private static AtomicLong txBytes = new AtomicLong();
+
+  public static void resetCounters() {
+    rx = new AtomicInteger();
+    tx = new AtomicInteger();
+    errors = new AtomicInteger();
+    rxBytes = new AtomicLong();
+    txBytes = new AtomicLong();
+  }
 
   public static int getReceiveCount() {
     return rx.get();

@@ -38,6 +38,8 @@ public class UdpTransportMain {
     for (RPCRemote handler : handlers) {
       registeredHandlers.add(handler);
     }
+    // TODO: Don't construct inline.
+    smartRequestHandler = new SmartRequestHandler();
     threadPool.start();
   }
 
