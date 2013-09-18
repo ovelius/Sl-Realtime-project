@@ -1,0 +1,46 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="se.poochoo"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk
+        android:minSdkVersion="14"
+        android:targetSdkVersion="16" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/poochoo_icon"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme" >
+
+        <activity
+            android:name="se.poochoo.MainActivity"
+            android:label="@string/app_name" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="se.poochoo.SettingsActivity"
+            android:label="@string/action_settings"
+            android:parentActivityName="se.poochoo.MainActivity"/>
+        <activity
+            android:name="se.poochoo.SearchActivity"
+            android:label="@string/action_search"
+            android:parentActivityName="se.poochoo.MainActivity"/>
+        <activity
+            android:name="se.poochoo.AboutActivity"
+            android:label="@string/action_about"
+            android:parentActivityName="se.poochoo.MainActivity"/>
+        <activity
+            android:name="se.poochoo.HelpActivity"
+            android:label="@string/action_help"
+            android:parentActivityName="se.poochoo.MainActivity"/>
+        <activity
+            android:name="se.poochoo.DialogActivity"/>
+    </application>
+
+</manifest>

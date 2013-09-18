@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:orientation="vertical"
+    android:padding="10dp"
+    >
+
+
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_title_application"
+        android:id="@+id/settings_title_application"
+        style="@android:style/TextAppearance.Large"
+        android:paddingBottom="10dp"/>
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_language_textview"
+        android:id="@+id/settings_language_textview"
+        style="@android:style/TextAppearance.Small"
+        android:paddingBottom="5dp"/>
+
+
+
+
+
+    <RadioButton
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_language_radiobutton1"
+        android:id="@+id/settings_language_radiobutton1"
+
+        />
+
+    <RadioButton
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_language_radiobutton2"
+        android:id="@+id/settings_language_radiobutton2"
+
+        />
+
+
+
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        style="@android:style/TextAppearance.Small"
+        android:text="@string/settings_theme_textview"
+        android:id="@+id/settings_theme_textview"
+        android:paddingBottom="5dp"
+        android:paddingTop="5dp"
+         />
+
+
+
+    <RadioButton
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_theme_radiobutton1"
+        android:id="@+id/settings_theme_radiobutton1" />
+
+    <RadioButton
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_theme_radiobutton2"
+        android:id="@+id/settings_theme_radiobutton2" />
+
+
+
+
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_title_widget"
+        android:id="@+id/settings_title_widget"
+        style="@android:style/TextAppearance.Large"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        />
+
+
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        style="@android:style/TextAppearance.Small"
+        android:text="@string/settings_transparency_textview"
+        android:id="@+id/settings_transparency_textview"
+        android:paddingBottom="5dp"
+        />
+
+    <SeekBar
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/settings_transparency_seekbar" />
+
+    <RelativeLayout
+        android:layout_height="wrap_content"
+        android:layout_width="fill_parent"
+        >
+
+        <ImageView
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:src="@drawable/settings_transparency_imageview_background"
+            />
+
+    <ImageView
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:id="@+id/settings_transparency_imageview"
+        android:src="@drawable/settings_transparency_imageview"
+        android:padding="20dp"
+        />
+    </RelativeLayout>
+
+
+</LinearLayout>
