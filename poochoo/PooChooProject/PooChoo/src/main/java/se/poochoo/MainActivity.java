@@ -15,6 +15,8 @@ import android.widget.Toast;
 import java.util.ArrayList;
 import java.util.List;
 
+import se.poochoo.proto.Messages;
+
 public class MainActivity extends Activity  implements
         OnItemClickListener {
 
@@ -54,6 +56,24 @@ public class MainActivity extends Activity  implements
         CustomBaseAdapter adapter = new CustomBaseAdapter(this, rowItems);
         listView.setAdapter(adapter);
         listView.setOnItemClickListener(this);
+
+
+
+
+
+        Messages.SmartResponse response = Messages.SmartResponse.getDefaultInstance(); // kommer senare komma från servern.
+        List<Messages.SmartListData> listData = response.getListDataList();
+
+
+
+        for (Messages.SmartListData listDataItem :  listData) {
+            Messages.ListItem listItem = listDataItem.getDisplayItem();
+
+            System.out.println(listItem.getDepartureName() + " avgår " + listItem.getDepartureTime());
+        }
+
+
+
     }
 
     @Override
