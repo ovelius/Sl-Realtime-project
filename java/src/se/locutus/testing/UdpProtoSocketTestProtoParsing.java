@@ -9,11 +9,23 @@ import org.junit.Test;
 
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.RequestDataWrapper;
+import se.poochoo.proto.Messages.SmartRequest;
 
 public class UdpProtoSocketTestProtoParsing extends UdpProtoSocketTest {
   @Test
   public void testBasic() throws IOException {
     RequestData data = buildStandardRequest().build();
+    byte[] dataBytes = data.toByteArray();
+    DatagramPacket packet = new DatagramPacket(dataBytes, dataBytes.length, localhost, TEST_PORT);
+    socket.send(packet);
+
+    RequestDataWrapper receivedData = udpTransport.getNextRequest();
+    assertEquals(buildRequestWrapper(packet.getAddress().getAddress(), data), receivedData);
+  }
+
+  @Test
+  public void testBasicPooChoo() throws IOException {
+    SmartRequest data = SmartRequest.getDefaultInstance();
     byte[] dataBytes = data.toByteArray();
     DatagramPacket packet = new DatagramPacket(dataBytes, dataBytes.length, localhost, TEST_PORT);
     socket.send(packet);

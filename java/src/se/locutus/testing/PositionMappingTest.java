@@ -47,6 +47,8 @@ public class PositionMappingTest {
     Debug.enable();
     PositionMapping m = new PositionMapping(1002);
     m.setTrafficTypeWriteThrough(0, false);
+    m = new PositionMapping(1002);
+    assertEquals(0, m.getTrafficTypes());
     assertFalse(m.isTrafficSet());
 
     mockNextDocumentFromFile("./testdata/deps.XML");

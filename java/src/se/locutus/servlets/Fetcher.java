@@ -17,7 +17,9 @@ import se.locutus.MessageRPC;
 import se.locutus.MetroRPC;
 import se.locutus.PositionRPC;
 import se.locutus.connection.RPCRemote;
-import se.locutus.db.SQLWrapper;
+import se.locutus.proto.Messages.RequestData;
+import se.locutus.proto.Messages.RequestType;
+import se.locutus.proto.Messages.ResponseData;
 import se.locutus.udp.UdpTransportMain;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
@@ -32,36 +34,45 @@ public class Fetcher extends HttpServlet {
   private static Fetcher mInstance;
   private static UdpTransportMain udpTransport;
 
-  private ArrayList<RPCRemote> rpcs = new ArrayList<RPCRemote>();
+  private RpcBundle rpcBundle;
   public static ArrayList<RPCRemote> getRPCs() {
     if (mInstance != null)
-      return mInstance.rpcs;
+      return mInstance.rpcBundle.getRpcs();
     else 
       return null;
   }
 
   public Fetcher() {
     mInstance = this;
-    rpcs.add(new DeviationsRPC());
-    rpcs.add(new PositionRPC());
-    rpcs.add(new MessageRPC());
-    rpcs.add(new MetroRPC());
-    rpcs.add(new DepartureRPC());
-    for (RPCRemote r : rpcs) {
+    rpcBundle = new RpcBundle(
+        new DeviationsRPC(),
+        new PositionRPC(),
+        new MessageRPC(),
+        new MetroRPC(),
+        new DepartureRPC());
+
+    for (RPCRemote r : rpcBundle.getRpcs()) {
       Debug.addStat(r);
     }
+
     if (udpTransport != null) {
       udpTransport.stop();
     }
+
     try {
       udpTransport = new UdpTransportMain();
-      RPCRemote rpcsArray[] = new RPCRemote[rpcs.size()];
-      rpcs.toArray(rpcsArray);
-      udpTransport.registerHandlersAndStart(rpcsArray);
+      udpTransport.registerHandlersAndStart(rpcBundle);
     } catch (SocketException e) {
       System.err.println("Failed to load UDP transport");
       e.printStackTrace();
     }
+    Runtime.getRuntime().addShutdownHook(new Thread() {
+      public void run() {
+        if (udpTransport != null) {
+          udpTransport.stop();
+        }
+      }
+    });
   }
 
   private void writeResponse(HttpServletRequest request, HttpServletResponse response, HashMap<String,Object> map, boolean small) throws IOException {
@@ -81,10 +92,8 @@ public class Fetcher extends HttpServlet {
     Debug.print(Fetcher.class,"Got request, working...");
     HashMap<String, Object> map = new HashMap<String,Object>();
 
-    for (RPCRemote rpc : this.rpcs) {
-      if(rpc.parseMessage(request, response, map)) {
-        return;
-      }
+    if(rpcBundle.parseMessage(request, response, map)) {
+      return;
     }
 
     if (map.size() == 0) {
@@ -98,18 +107,22 @@ public class Fetcher extends HttpServlet {
     writeResponse(request, response, map, small);  
   }
 
-  /**
-   * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
-   */
   @Override
   protected void doPost(HttpServletRequest request,
       HttpServletResponse response) throws ServletException, IOException {
-    Content.missing(response);
-  }
-
-  @Override
-  public void destroy() {
-    SQLWrapper.close();
+    String data = request.getParameter("data");
+    if (data == null) {
+      Content.missing(response);
+    }
+    RequestData requestData = RequestData.parseFrom(data.getBytes());
+    ResponseData.Builder responseBuilder = ResponseData.newBuilder();
+    responseBuilder.setId(requestData.getId());
+    if (requestData.getRequestType() != RequestType.PING) {
+      long time = System.currentTimeMillis();
+      rpcBundle.respondToProtoMessage(requestData, responseBuilder);
+      Stat.responseTime(System.currentTimeMillis() - time);
+    }
+    response.getOutputStream().write(responseBuilder.build().toByteArray());
   }
 
 }

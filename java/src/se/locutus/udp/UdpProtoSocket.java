@@ -12,14 +12,18 @@ import java.util.concurrent.atomic.AtomicLong;
 
 import javax.servlet.http.HttpServletRequest;
 
+import com.google.protobuf.AbstractMessageLite;
 import com.google.protobuf.ByteString;
+import com.google.protobuf.InvalidProtocolBufferException;
 
 import se.locutus.connection.RPCStat;
 import se.locutus.proto.Messages;
+import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.RequestDataWrapper;
 import se.locutus.proto.Messages.RequestHeader;
 import se.locutus.proto.Messages.ResponseData;
 import se.locutus.util.Debug;
+import se.poochoo.proto.Messages.SmartRequest;
 
 public class UdpProtoSocket implements RPCStat {
 
@@ -65,7 +69,7 @@ public class UdpProtoSocket implements RPCStat {
     }
   }
 
-  public void sendResponse(RequestHeader destination, ResponseData response) {
+  public <T extends AbstractMessageLite> void sendResponse(RequestHeader destination, T response) {
     try {
       byte[] data = response.toByteArray();
       socket.send(new DatagramPacket(
@@ -85,22 +89,35 @@ public class UdpProtoSocket implements RPCStat {
     }
   }
 
+  private void trySetRequestTypeFromData(RequestDataWrapper.Builder builder, byte[] data) {
+    try {
+      RequestData requestData =  Messages.RequestData.parseFrom(data);
+      builder.setRequestData(requestData);
+    } catch (InvalidProtocolBufferException e) {
+      SmartRequest smartRequest;
+      try {
+        smartRequest = SmartRequest.parseFrom(data);
+        builder.setSmartRequestData(smartRequest);
+      } catch (InvalidProtocolBufferException e1) {
+      }
+    }
+  }
+
   public synchronized RequestDataWrapper getNextRequest() {
     try {
       socket.receive(packet);
       byte[] actual = new byte[packet.getLength()];
       System.arraycopy(packetBuffer, 0, actual, 0, actual.length);
-      RequestDataWrapper request = RequestDataWrapper.newBuilder()
+      RequestDataWrapper.Builder request = RequestDataWrapper.newBuilder()
           .setHeader(RequestHeader.newBuilder()
               .setSourcePort(packet.getPort())
-              .setSourceAddress(ByteString.copyFrom(packet.getAddress().getAddress()))
-              .build())
-          .setRequestData(Messages.RequestData.parseFrom(actual))
-          .build();
+              .setSourceAddress(ByteString.copyFrom(packet.getAddress().getAddress())));
+      trySetRequestTypeFromData(request, actual);
       rxBytes.addAndGet(packet.getLength());
       rx.getAndIncrement();
-      return request;
+      return request.build();
     } catch (java.net.SocketException e) {
+      errors.getAndIncrement();
       return null;
     } catch (Exception e) {
       e.printStackTrace();

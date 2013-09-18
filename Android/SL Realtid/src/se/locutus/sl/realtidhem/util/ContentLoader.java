@@ -26,7 +26,7 @@ public class ContentLoader {
 
   private DefaultHttpClient httpclient; 
 
-  public String postToUrl(String url, Map<String,String> parameters){
+  public String postToUrl(String url, Map<String, String> parameters){
     try{
       HttpPost httpost = new HttpPost(url);
       List <NameValuePair> nvps = new ArrayList <NameValuePair>();

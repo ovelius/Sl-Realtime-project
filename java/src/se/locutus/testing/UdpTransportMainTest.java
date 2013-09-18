@@ -76,7 +76,7 @@ public class UdpTransportMainTest extends UdpProtoSocketTest {
         UdpProtoSocket.getErrorCount()));
     System.err.println(String.format("RxBytes: %d TxBytes: %d", 
         UdpProtoSocket.getRxBytes(), UdpProtoSocket.getTxBytes()));
-    assertEquals(UdpProtoSocket.getErrorCount(), 0);
+    assertEquals(0, UdpProtoSocket.getErrorCount());
   }
 
 }

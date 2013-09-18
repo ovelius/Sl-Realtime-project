@@ -12,6 +12,7 @@ import se.locutus.proto.Messages.RequestType;
 import se.locutus.proto.Messages.ResponseData;
 import se.locutus.util.Debug;
 import se.locutus.util.Stat;
+import se.poochoo.SmartRequestHandler;
 
 public class UdpTransportMain {
 
@@ -20,6 +21,7 @@ public class UdpTransportMain {
   private final TransportThreadPool threadPool;
   private final UdpProtoSocket udpTransport;
   private List<RPCRemote> registeredHandlers;
+  private SmartRequestHandler smartRequestHandler;
 
   public UdpTransportMain() throws SocketException {
     this(THREAD_COUNT, LISTEN_PORT);
@@ -49,19 +51,32 @@ public class UdpTransportMain {
     public Boolean call() {
       RequestDataWrapper request = udpTransport.getNextRequest();
       if (request != null) {
-        RequestData data = request.getRequestData();
-        ResponseData.Builder responseBuilder = ResponseData.newBuilder();
-        responseBuilder.setId(data.getId());
-        if (data.getRequestType() != RequestType.PING) {
-          long time = System.currentTimeMillis();
-          for (RPCRemote handler : registeredHandlers) {
-            handler.respondToProtoMessage(data, responseBuilder);
-          }
-          Stat.responseTime(System.currentTimeMillis() - time);
+        if (request.hasRequestData()) {
+          handleAsRegularRequest(request);
+        } else if (request.hasSmartRequestData()) {
+          handleAsSmartRequest(request);
         }
-        udpTransport.sendResponse(request.getHeader(), responseBuilder.build());
       }
       return false;
+    }
+
+    private void handleAsRegularRequest(RequestDataWrapper request) {
+      RequestData data = request.getRequestData();
+      ResponseData.Builder responseBuilder = ResponseData.newBuilder();
+      responseBuilder.setId(data.getId());
+      if (data.getRequestType() != RequestType.PING) {
+        long time = System.currentTimeMillis();
+        for (RPCRemote handler : registeredHandlers) {
+          handler.respondToProtoMessage(data, responseBuilder);
+        }
+        Stat.responseTime(System.currentTimeMillis() - time);
+      }
+      udpTransport.sendResponse(request.getHeader(), responseBuilder.build());
+    }
+
+    private void handleAsSmartRequest(RequestDataWrapper request) {
+      udpTransport.sendResponse(request.getHeader(),
+          smartRequestHandler.handle(request.getSmartRequestData()));
     }
   }
 }

@@ -29,7 +29,7 @@ HashMap<TrafficTypes.TrafficType, ArrayList<String>> stops = PositionCache.getDe
 
       function init() {
         map = new google.maps.Map(document.getElementById('map'), {
-          'zoom': 14,
+          'zoom': 11,
           'center': new google.maps.LatLng(59.327585, 18.064957),
           'mapTypeId': google.maps.MapTypeId.ROADMAP
         });

@@ -21,6 +21,7 @@ import se.locutus.proto.Messages.ResponseData;
 import se.locutus.udp.UdpProtoSocket;
 import se.locutus.udp.UdpTransportMain;
 import se.locutus.util.Debug;
+import se.poochoo.proto.Messages.SmartRequest;
 
 public abstract class UdpProtoSocketTest {
 
@@ -50,6 +51,16 @@ public abstract class UdpProtoSocketTest {
   protected RequestDataWrapper buildRequestWrapper(byte[] sourceAdress, RequestData data) {
     return RequestDataWrapper.newBuilder()
         .setRequestData(data)
+        .setHeader(RequestHeader.newBuilder()
+            .setSourceAddress(ByteString.copyFrom(sourceAdress))
+            .setSourcePort(socket.getLocalPort())
+            .build())
+        .build();
+  }
+
+  protected RequestDataWrapper buildRequestWrapper(byte[] sourceAdress, SmartRequest data) {
+    return RequestDataWrapper.newBuilder()
+        .setSmartRequestData(data)
         .setHeader(RequestHeader.newBuilder()
             .setSourceAddress(ByteString.copyFrom(sourceAdress))
             .setSourcePort(socket.getLocalPort())
