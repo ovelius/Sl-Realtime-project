@@ -1,6 +1,7 @@
 package se.poochoo;
 
 import java.util.HashMap;
+import java.util.Map;
 
 import se.poochoo.proto.Messages.ListItem;
 
@@ -10,17 +11,22 @@ import se.poochoo.proto.Messages.ListItem;
 public class RowItem {
     public static RowItem fromListItemProto(ListItem listItem) {
         return new RowItem(
-            TRAFFIC_TYPE_IMAGE_RESOURCES[0],
+            TRAFFIC_TYPE_TO_ICON.get(listItem.getTrafficType()),
             listItem.getDepartureTime(),
-            listItem.getDepartureName(),
+            listItem.getStopName(),
             listItem.getDepartureName(),
             "Not supported");
     }
 
-    // TODO: Theo: Add tram and train icons.
-    private static final Integer[] TRAFFIC_TYPE_IMAGE_RESOURCES = {
-            R.drawable.bus_icon, R.drawable.subway_icon,
-    };
+    private static Map<ListItem.TrafficType, Integer> TRAFFIC_TYPE_TO_ICON = new HashMap<ListItem.TrafficType, Integer>();
+    static {
+        TRAFFIC_TYPE_TO_ICON.put(ListItem.TrafficType.BUS, R.drawable.bus_icon);
+        TRAFFIC_TYPE_TO_ICON.put(ListItem.TrafficType.METRO, R.drawable.subway_icon);
+        // TODO: Theo: Add tram and train icons.
+        TRAFFIC_TYPE_TO_ICON.put(ListItem.TrafficType.TRAIN, R.drawable.subway_icon);
+        TRAFFIC_TYPE_TO_ICON.put(ListItem.TrafficType.TRAM, R.drawable.subway_icon);
+        TRAFFIC_TYPE_TO_ICON.put(ListItem.TrafficType.UNKOWN, R.drawable.subway_icon);
+    }
 
     private int typeImage;
     private String timeText;
