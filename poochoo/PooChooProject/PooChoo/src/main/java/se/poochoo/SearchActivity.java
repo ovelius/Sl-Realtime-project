@@ -78,7 +78,7 @@ public class SearchActivity extends Activity {
 
         MenuItem searchViewItem = searchmenu.findItem(R.id.action_search);
         SearchView searchView = (SearchView) searchViewItem.getActionView();
-
+        searchView.setQueryHint("Station name?");
         searchView.setIconifiedByDefault(false);
 
         return true;
