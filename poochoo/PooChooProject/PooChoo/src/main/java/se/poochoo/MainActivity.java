@@ -1,6 +1,9 @@
 package se.poochoo;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
@@ -19,6 +22,8 @@ import se.poochoo.proto.Messages;
 
 public class MainActivity extends Activity  implements
         OnItemClickListener {
+
+
 
     public static final String[] timeTexts = new String[] {
             "4min. ", "5min. ", "10min. ", "12min. " , "15min. " , "20min. " };
@@ -96,6 +101,17 @@ public class MainActivity extends Activity  implements
 
 
 
+
+
+
+
+
+
+
+
+
+
+
     }
 
 
@@ -155,6 +171,8 @@ public class MainActivity extends Activity  implements
                 Toast.makeText(this, "Action action_share_app selected", Toast.LENGTH_SHORT)
                         .show();
 
+
+
                 break;
 
             default:
@@ -163,6 +181,15 @@ public class MainActivity extends Activity  implements
 
         return true;
     }
+
+
+
+
+
+
+
+
+
 
 
 

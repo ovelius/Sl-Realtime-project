@@ -1,7 +1,10 @@
 package se.poochoo;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.Dialog;
+import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -9,15 +12,55 @@ import android.view.Window;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import static android.app.PendingIntent.getActivity;
+
 /**
  * Created by Theo on 2013-09-18.
  */
 public class DialogActivity extends Activity {
+
+    final Context context = this;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         // The activity is being created.
         //setContentView(R.layout.dialog);
+
+
+
+        AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(
+                context);
+
+        // set title
+        alertDialogBuilder.setTitle("Your Title");
+
+        // set dialog message
+        alertDialogBuilder
+                .setMessage("Click yes to exit!")
+                .setCancelable(true)
+                .setPositiveButton("Go to app",new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog,int id) {
+                        // if this button is clicked, close
+                        // current activity
+
+                        DialogActivity.this.finish();
+                    }
+                })
+                .setNegativeButton("Close",new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog,int id) {
+                        // if this button is clicked, just close
+                        // the dialog box and do nothing
+                        dialog.cancel();
+                    }
+                });
+
+        // create alert dialog
+        AlertDialog alertDialog = alertDialogBuilder.create();
+
+        // show it
+        alertDialog.show();
+
 
 
 
@@ -31,7 +74,7 @@ public class DialogActivity extends Activity {
 
 
 
-
+/*
         // custom dialog
         final Dialog dialog = new Dialog(this);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -44,16 +87,7 @@ public class DialogActivity extends Activity {
         TextView dialogMessageText = (TextView) dialog.findViewById(R.id.dialogMessageText);
         ImageView dialogTypeImage = (ImageView) dialog.findViewById(R.id.dialogTypeImage);
 
-       /* dialogStationText.setText(stationTexts[position]);
 
-        dialogDirectionText.setText(directionTexts[position]);
-
-        dialogTimeText.setText(timeTexts[position]);
-
-        dialogMessageText.setText(messageTexts[position]);
-
-        dialogTypeImage.setImageResource(typeImages[position]);
-*/
 
 
 
@@ -69,18 +103,17 @@ public class DialogActivity extends Activity {
 
 
 
-        TextView dialogButton = (TextView) dialog.findViewById(R.id.dialogButtonOK);
-        // if button is clicked, close the custom dialog
-        dialogButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
+
+        .setPositiveButton("hej", new DialogInterface.OnClickListener() {
+            public void onClick(DialogInterface dialog, int id) {
+
                 dialog.dismiss();
                 finish();
             }
         });
 
         dialog.show();
-
+*/
 
 
 
