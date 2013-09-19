@@ -1,7 +1,5 @@
 package se.poochoo.net;
 
-import static se.locutus.sl.realtidhem.service.UpdateService.Log;
-
 import java.io.IOException;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
@@ -55,9 +53,8 @@ public class UdpProtoSocket extends Thread {
             socket = new DatagramSocket();
             packetBuffer = new byte[BUFFER_SIZE];
             packet = new DatagramPacket(packetBuffer, packetBuffer.length);
-            Log("Created DatagramSocket at " + socket.getLocalAddress() + ":" + socket.getLocalPort());
             pendingRequests = new SparseArray<Thread>();
-            pendingResponses = new SparseArray<ResponseData>();
+            pendingResponses = new SparseArray<SmartResponse>();
             open = true;
             start();
         } catch (SocketException e) {
@@ -70,18 +67,8 @@ public class UdpProtoSocket extends Thread {
             if (DEBUG_TO_STDERR) {
                 System.err.println("Sending: \n " + request.toString());
             }
-            if (testReponseData != null) {
-                SmartResponse temp = testReponseData;
-                testReponseData = null;
-                if (temp.getId() == -1) {
-                    return null;
-                } else {
-                    return temp;
-                }
-            }
             byte[] data = request.toByteArray();
-
-            int id = request.getId();
+            int id = request.getRequestHeader().getId();
             Thread currentThread = pendingRequests.get(id);
             if (currentThread != null) {
                 currentThread.interrupt();
@@ -101,6 +88,7 @@ public class UdpProtoSocket extends Thread {
         return null;
     }
 
+    /* Not implemented
     public void sendPing(final int api) {
         new Thread() {
             public void run() {
@@ -112,7 +100,7 @@ public class UdpProtoSocket extends Thread {
                 sendRequest(pingRequest, 2000);
             }
         }.start();
-    }
+    }*/
 
     private SmartResponse waitForResponse(int id, long timeoutMillis) {
         try {
@@ -146,11 +134,11 @@ public class UdpProtoSocket extends Thread {
                 if (DEBUG_TO_STDERR) {
                     System.err.println("Read: \n " + responseData.toString());
                 }
-                Integer id = responseData.getId();
+                Integer id = responseData.getRequestHeader().getId();
                 Thread waitingThread = pendingRequests.get(id);
                 if (waitingThread != null) {
                     pendingRequests.remove(id);
-                    pendingResponses.put(responseData.getId(), responseData);
+                    pendingResponses.put(responseData.getRequestHeader().getId(), responseData);
                     waitingThread.interrupt();
                 }
             } catch (Exception e) {
