@@ -4,14 +4,19 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
+import java.io.File;
 import java.io.IOException;
+import java.net.InetAddress;
 import java.net.SocketException;
 import java.net.UnknownHostException;
+import java.util.List;
 
 import org.junit.After;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Test;
 
+import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionCache;
 import se.locutus.db.SQLWrapper;
 import se.locutus.departuredata.Departures;
@@ -19,6 +24,11 @@ import se.locutus.testing.UdpProtoSocketTest;
 import se.locutus.udp.UdpTransportMain;
 import se.locutus.util.DepartureStatistics;
 import se.poochoo.proto.Messages.SelectionDeviceData;
+import se.poochoo.proto.Messages.ListItem.TrafficType;
+import se.poochoo.proto.Messages.SelectionUserData.SelectionType;
+import se.poochoo.proto.Messages.DataSelector;
+import se.poochoo.proto.Messages.ListItem;
+import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.SmartResponseHeader;
@@ -29,10 +39,12 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
   private UdpTransportMain udpTransportMain;
   @Before
   public void setUp() throws SocketException, UnknownHostException {
+    // Test against the real server ?
+    // localhost = InetAddress.getByName("anka.locutus.se");
     super.setUp();
     Departures.FILTER_EXPIRED_DEPARTURES = false;
-    SQLWrapper.disable();
-    PositionCache.disable();
+    SQLWrapper.testModeOn();
+    //PositionCache.di
     DepartureStatistics.setEnabled(false);
     udpTransportMain = new UdpTransportMain(20, UdpTransportMain.LISTEN_PORT);
     udpTransportMain.registerHandlersAndStart();
@@ -44,13 +56,11 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
     udpTransportMain.stop();
   }
 
-
-  /*
   private void mockNextDocumentFromFile(String fileName) {
     File sourceData = new File(fileName);
     assertTrue(sourceData.exists());
     DocumentManager.mockNextDocumentWith(sourceData);
-  }*/
+  }
 
   @Test
   public void testEmptyRequest() throws IOException {
@@ -79,5 +89,56 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
     assertNotNull(response);
     System.err.println(response.toString());
     assertTrue(response.getListDataCount() > 0);
+  }
+
+  @Test
+  @Ignore // Test is meant to run against server.
+  public void testAgainstServerErrorRequest() throws IOException {
+    SmartRequest.Builder request = buildStandardSmartRequest();
+    request.setDeviceData(SelectionDeviceData.newBuilder()
+        .setPosition(Position.newBuilder()
+            .setLat(59.327585)
+            .setLng(18.064957)));
+    sendProtoToServer(request.build());
+    SmartResponse response = getSmartResponseData();
+    assertNotNull(response);
+    System.err.println(response.toString());
+    assertTrue(response.getListDataCount() > 0);
+  }
+
+  @Test
+  public void testDataSelectioNoPosition() throws IOException {
+    mockNextDocumentFromFile("./testdata/deps.XML");
+
+    SmartRequest.Builder request = buildStandardSmartRequest();
+       request.setDeviceData(SelectionDeviceData.getDefaultInstance())
+       .addUserSelectionBuilder()
+           .setSelectionType(SelectionType.PROMOTE)
+           .setDataSelector(DataSelector.newBuilder()
+               .setSid(1000));
+
+    sendProtoToServer(request.build());
+
+    SmartResponse response = getSmartResponseData();
+    assertNotNull(response);
+    System.err.println(response.toString());
+
+    List<SmartListData> responseItems = response.getListDataList();
+    assertEquals(
+        ListItem.newBuilder()
+            .setDepartureTime("0 min")
+            .setDepartureName("66 Sofia")
+            .setStopName("Medborgarplatsen")
+            .setTrafficType(TrafficType.BUS)
+            .build(),
+        responseItems.get(0).getDisplayItem());
+    assertEquals(
+        ListItem.newBuilder()
+            .setDepartureTime("13 min")
+            .setDepartureName("59 Norra Hammarbyhamnen")
+            .setStopName("Medborgarplatsen")
+            .setTrafficType(TrafficType.BUS)
+            .build(),
+        responseItems.get(1).getDisplayItem());
   }
 }

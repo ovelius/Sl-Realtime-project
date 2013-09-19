@@ -27,6 +27,7 @@ public class SmartRequestHandler {
     } catch (Exception exception) {
       // If there is an error return it.
       response.addAllListData(exceptionPrinter(exception));
+      exception.printStackTrace();
       return response.build();
     }
   }
@@ -54,13 +55,13 @@ public class SmartRequestHandler {
     printed.add(SmartListData.newBuilder()
         .setDisplayItem(ListItem.newBuilder()
             .setDepartureName("Server error")
-            .setDepartureTime(exception.getMessage()))
+            .setDepartureTime("" + exception.getMessage()))
         .build());
     for (StackTraceElement element: exception.getStackTrace()) {
       printed.add(SmartListData.newBuilder()
           .setDisplayItem(ListItem.newBuilder()
               .setDepartureTime(element.getLineNumber()+ ":" + element.getMethodName())
-              .setDepartureName(element.getFileName())).build());
+              .setDepartureName("" + element.getFileName())).build());
     }
     return printed;
   }

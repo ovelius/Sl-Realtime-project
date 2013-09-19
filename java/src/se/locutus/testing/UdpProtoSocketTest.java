@@ -40,7 +40,9 @@ public abstract class UdpProtoSocketTest {
     SQLWrapper.disable();
     udpTransport = new UdpProtoSocket(TEST_PORT);
     socket = new DatagramSocket();
-    localhost = InetAddress.getLocalHost();
+    if (localhost == null) {
+      localhost = InetAddress.getLocalHost();
+    }
     startTime = System.currentTimeMillis();
   }
 
@@ -88,7 +90,7 @@ public abstract class UdpProtoSocketTest {
   }
 
   protected  SmartResponse getSmartResponseData() throws IOException {
-    byte buffer[] = new byte[1024];
+    byte buffer[] = new byte[8096];
     DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
     socket.receive(packet);
     byte[] actual = new byte[packet.getLength()];

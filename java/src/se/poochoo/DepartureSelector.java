@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import se.locutus.db.TrafficTypes;
 import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.Departures;
 import se.locutus.departuredata.MetroDeparture;
@@ -11,6 +12,7 @@ import se.locutus.departuredata.MetroDepartures;
 import se.poochoo.DepartureFetcher.StopDepartures;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
+import se.poochoo.proto.Messages.ListItem.TrafficType;
 import se.poochoo.proto.Messages.SelectionUserData;
 import se.poochoo.proto.Messages.SmartListData;
 
@@ -23,12 +25,15 @@ public class DepartureSelector {
         .build();
   }
 
-  private SmartListData fromMetroDeparture(long sid, int hash, MetroDeparture departure) {
+  private SmartListData fromMetroDeparture(
+      long sid, int hash, String stopName, MetroDeparture departure) {
     return SmartListData.newBuilder()
         .setSelector(dataSelectorForMetroDeparture(sid, hash))
         .setDisplayItem(ListItem.newBuilder()
+            .setStopName(stopName)
             .setDepartureName(departure.getDisplayRow1())
-            .setDepartureTime(departure.getMinute() + " min"))
+            .setDepartureTime(departure.getMinute() + " min")
+            .setTrafficType(TrafficType.METRO))
         .build();
   }
 
@@ -40,11 +45,15 @@ public class DepartureSelector {
         .build();
   }
 
-  private SmartListData fromDeparture(long sid, Departure departure) {
+  private SmartListData fromDeparture(long sid, String stopName, Departure departure) {
+    TrafficTypes.TrafficType trafficType = TrafficTypes.trafficTypeFromDepartureName(
+        departure.getLineNumber());
     return SmartListData.newBuilder()
         .setSelector(dataSelectorForDeparture(sid, departure))
         .setDisplayItem(ListItem.newBuilder()
-            .setDepartureName(departure.getDestination())
+            .setStopName(stopName)
+            .setTrafficType(trafficType.trafficTypeProto)
+            .setDepartureName(departure.getLineNumber() + " " + departure.getDestination())
             .setDepartureTime(departure.getDisplayTime()))
         .build();
   }
@@ -56,14 +65,16 @@ public class DepartureSelector {
       ArrayList<Departure> metroDepartureList = metroDepartures.getDepartures();
       for (int i = 0; i < metroDepartureList.size(); i++) {
         // TODO: Fix this nasty cast.
-        SmartListData listData = fromMetroDeparture(sid, i, (MetroDeparture)metroDepartureList.get(i));
+        SmartListData listData = fromMetroDeparture(
+            sid, i, metroDepartures.getStopAreaName(),(MetroDeparture)metroDepartureList.get(i));
         list.add(listData);
       }
     }
     if (departures != null) {
       ArrayList<Departure> departureList = departures.getDepartures();
       for (int i = 0; i < departureList.size(); i++) {
-        SmartListData listData = fromDeparture(sid, departureList.get(i));
+        SmartListData listData = fromDeparture(
+            sid, departures.getStopAreaName(), departureList.get(i));
         list.add(listData);
       }
     }
