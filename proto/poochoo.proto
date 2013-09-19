@@ -57,6 +57,15 @@ message SmartResponseHeader {
 message ListItem {
   optional string departureTime = 1;
   optional string departureName = 2;
+  optional string stopName = 3;
+  enum TrafficType {
+    METRO = 1;
+    TRAIN = 2;
+    TRAM = 3;
+    BUS = 4;
+    UNKOWN = 5;
+  }
+  optional TrafficType trafficType = 4;
 }
 
 message SmartListData {

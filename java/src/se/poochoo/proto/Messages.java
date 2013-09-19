@@ -2615,6 +2615,14 @@ public final class Messages {
     // optional string departureName = 2;
     boolean hasDepartureName();
     String getDepartureName();
+    
+    // optional string stopName = 3;
+    boolean hasStopName();
+    String getStopName();
+    
+    // optional .poochoo.ListItem.TrafficType trafficType = 4;
+    boolean hasTrafficType();
+    se.poochoo.proto.Messages.ListItem.TrafficType getTrafficType();
   }
   public static final class ListItem extends
       com.google.protobuf.GeneratedMessage
@@ -2642,6 +2650,84 @@ public final class Messages {
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
       return se.poochoo.proto.Messages.internal_static_poochoo_ListItem_fieldAccessorTable;
+    }
+    
+    public enum TrafficType
+        implements com.google.protobuf.ProtocolMessageEnum {
+      METRO(0, 1),
+      TRAIN(1, 2),
+      TRAM(2, 3),
+      BUS(3, 4),
+      UNKOWN(4, 5),
+      ;
+      
+      public static final int METRO_VALUE = 1;
+      public static final int TRAIN_VALUE = 2;
+      public static final int TRAM_VALUE = 3;
+      public static final int BUS_VALUE = 4;
+      public static final int UNKOWN_VALUE = 5;
+      
+      
+      public final int getNumber() { return value; }
+      
+      public static TrafficType valueOf(int value) {
+        switch (value) {
+          case 1: return METRO;
+          case 2: return TRAIN;
+          case 3: return TRAM;
+          case 4: return BUS;
+          case 5: return UNKOWN;
+          default: return null;
+        }
+      }
+      
+      public static com.google.protobuf.Internal.EnumLiteMap<TrafficType>
+          internalGetValueMap() {
+        return internalValueMap;
+      }
+      private static com.google.protobuf.Internal.EnumLiteMap<TrafficType>
+          internalValueMap =
+            new com.google.protobuf.Internal.EnumLiteMap<TrafficType>() {
+              public TrafficType findValueByNumber(int number) {
+                return TrafficType.valueOf(number);
+              }
+            };
+      
+      public final com.google.protobuf.Descriptors.EnumValueDescriptor
+          getValueDescriptor() {
+        return getDescriptor().getValues().get(index);
+      }
+      public final com.google.protobuf.Descriptors.EnumDescriptor
+          getDescriptorForType() {
+        return getDescriptor();
+      }
+      public static final com.google.protobuf.Descriptors.EnumDescriptor
+          getDescriptor() {
+        return se.poochoo.proto.Messages.ListItem.getDescriptor().getEnumTypes().get(0);
+      }
+      
+      private static final TrafficType[] VALUES = {
+        METRO, TRAIN, TRAM, BUS, UNKOWN, 
+      };
+      
+      public static TrafficType valueOf(
+          com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
+        if (desc.getType() != getDescriptor()) {
+          throw new java.lang.IllegalArgumentException(
+            "EnumValueDescriptor is not for this type.");
+        }
+        return VALUES[desc.getIndex()];
+      }
+      
+      private final int index;
+      private final int value;
+      
+      private TrafficType(int index, int value) {
+        this.index = index;
+        this.value = value;
+      }
+      
+      // @@protoc_insertion_point(enum_scope:poochoo.ListItem.TrafficType)
     }
     
     private int bitField0_;
@@ -2709,9 +2795,53 @@ public final class Messages {
       }
     }
     
+    // optional string stopName = 3;
+    public static final int STOPNAME_FIELD_NUMBER = 3;
+    private java.lang.Object stopName_;
+    public boolean hasStopName() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    public String getStopName() {
+      java.lang.Object ref = stopName_;
+      if (ref instanceof String) {
+        return (String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        String s = bs.toStringUtf8();
+        if (com.google.protobuf.Internal.isValidUtf8(bs)) {
+          stopName_ = s;
+        }
+        return s;
+      }
+    }
+    private com.google.protobuf.ByteString getStopNameBytes() {
+      java.lang.Object ref = stopName_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8((String) ref);
+        stopName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+    
+    // optional .poochoo.ListItem.TrafficType trafficType = 4;
+    public static final int TRAFFICTYPE_FIELD_NUMBER = 4;
+    private se.poochoo.proto.Messages.ListItem.TrafficType trafficType_;
+    public boolean hasTrafficType() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    public se.poochoo.proto.Messages.ListItem.TrafficType getTrafficType() {
+      return trafficType_;
+    }
+    
     private void initFields() {
       departureTime_ = "";
       departureName_ = "";
+      stopName_ = "";
+      trafficType_ = se.poochoo.proto.Messages.ListItem.TrafficType.METRO;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -2731,6 +2861,12 @@ public final class Messages {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeBytes(2, getDepartureNameBytes());
       }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeBytes(3, getStopNameBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeEnum(4, trafficType_.getNumber());
+      }
       getUnknownFields().writeTo(output);
     }
     
@@ -2747,6 +2883,14 @@ public final class Messages {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(2, getDepartureNameBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(3, getStopNameBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(4, trafficType_.getNumber());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -2876,6 +3020,10 @@ public final class Messages {
         bitField0_ = (bitField0_ & ~0x00000001);
         departureName_ = "";
         bitField0_ = (bitField0_ & ~0x00000002);
+        stopName_ = "";
+        bitField0_ = (bitField0_ & ~0x00000004);
+        trafficType_ = se.poochoo.proto.Messages.ListItem.TrafficType.METRO;
+        bitField0_ = (bitField0_ & ~0x00000008);
         return this;
       }
       
@@ -2922,6 +3070,14 @@ public final class Messages {
           to_bitField0_ |= 0x00000002;
         }
         result.departureName_ = departureName_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.stopName_ = stopName_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.trafficType_ = trafficType_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -2943,6 +3099,12 @@ public final class Messages {
         }
         if (other.hasDepartureName()) {
           setDepartureName(other.getDepartureName());
+        }
+        if (other.hasStopName()) {
+          setStopName(other.getStopName());
+        }
+        if (other.hasTrafficType()) {
+          setTrafficType(other.getTrafficType());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -2983,6 +3145,22 @@ public final class Messages {
             case 18: {
               bitField0_ |= 0x00000002;
               departureName_ = input.readBytes();
+              break;
+            }
+            case 26: {
+              bitField0_ |= 0x00000004;
+              stopName_ = input.readBytes();
+              break;
+            }
+            case 32: {
+              int rawValue = input.readEnum();
+              se.poochoo.proto.Messages.ListItem.TrafficType value = se.poochoo.proto.Messages.ListItem.TrafficType.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(4, rawValue);
+              } else {
+                bitField0_ |= 0x00000008;
+                trafficType_ = value;
+              }
               break;
             }
           }
@@ -3061,6 +3239,66 @@ public final class Messages {
         bitField0_ |= 0x00000002;
         departureName_ = value;
         onChanged();
+      }
+      
+      // optional string stopName = 3;
+      private java.lang.Object stopName_ = "";
+      public boolean hasStopName() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      public String getStopName() {
+        java.lang.Object ref = stopName_;
+        if (!(ref instanceof String)) {
+          String s = ((com.google.protobuf.ByteString) ref).toStringUtf8();
+          stopName_ = s;
+          return s;
+        } else {
+          return (String) ref;
+        }
+      }
+      public Builder setStopName(String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        stopName_ = value;
+        onChanged();
+        return this;
+      }
+      public Builder clearStopName() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        stopName_ = getDefaultInstance().getStopName();
+        onChanged();
+        return this;
+      }
+      void setStopName(com.google.protobuf.ByteString value) {
+        bitField0_ |= 0x00000004;
+        stopName_ = value;
+        onChanged();
+      }
+      
+      // optional .poochoo.ListItem.TrafficType trafficType = 4;
+      private se.poochoo.proto.Messages.ListItem.TrafficType trafficType_ = se.poochoo.proto.Messages.ListItem.TrafficType.METRO;
+      public boolean hasTrafficType() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      public se.poochoo.proto.Messages.ListItem.TrafficType getTrafficType() {
+        return trafficType_;
+      }
+      public Builder setTrafficType(se.poochoo.proto.Messages.ListItem.TrafficType value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000008;
+        trafficType_ = value;
+        onChanged();
+        return this;
+      }
+      public Builder clearTrafficType() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        trafficType_ = se.poochoo.proto.Messages.ListItem.TrafficType.METRO;
+        onChanged();
+        return this;
       }
       
       // @@protoc_insertion_point(builder_scope:poochoo.ListItem)
@@ -5261,19 +5499,22 @@ public final class Messages {
       "ctionUserData.SelectionType\"S\n\rSelection",
       "Type\022\014\n\010SUPPRESS\020\001\022\013\n\007PROMOTE\020\002\022\023\n\017BINAR" +
       "Y_SUPPRESS\020\003\022\022\n\016BINARY_PROMOTE\020\004\"!\n\023Smar" +
-      "tResponseHeader\022\n\n\002id\030\001 \001(\005\"8\n\010ListItem\022" +
-      "\025\n\rdepartureTime\030\001 \001(\t\022\025\n\rdepartureName\030" +
-      "\002 \001(\t\"`\n\rSmartListData\022\'\n\010selector\030\001 \001(\013" +
-      "2\025.poochoo.DataSelector\022&\n\013displayItem\030\002" +
-      " \001(\0132\021.poochoo.ListItem\"\247\001\n\014SmartRequest" +
-      "\0222\n\rrequestHeader\030\001 \001(\0132\033.poochoo.SmartR" +
-      "equestHeader\0220\n\ndeviceData\030\002 \001(\0132\034.pooch" +
-      "oo.SelectionDeviceData\0221\n\ruserSelection\030",
-      "\003 \003(\0132\032.poochoo.SelectionUserData\"n\n\rSma" +
-      "rtResponse\0223\n\rrequestHeader\030\001 \001(\0132\034.pooc" +
-      "hoo.SmartResponseHeader\022(\n\010listData\030\002 \003(" +
-      "\0132\026.poochoo.SmartListDataB\034\n\020se.poochoo." +
-      "protoB\010Messages"
+      "tResponseHeader\022\n\n\002id\030\001 \001(\005\"\302\001\n\010ListItem" +
+      "\022\025\n\rdepartureTime\030\001 \001(\t\022\025\n\rdepartureName" +
+      "\030\002 \001(\t\022\020\n\010stopName\030\003 \001(\t\0222\n\013trafficType\030" +
+      "\004 \001(\0162\035.poochoo.ListItem.TrafficType\"B\n\013" +
+      "TrafficType\022\t\n\005METRO\020\001\022\t\n\005TRAIN\020\002\022\010\n\004TRA" +
+      "M\020\003\022\007\n\003BUS\020\004\022\n\n\006UNKOWN\020\005\"`\n\rSmartListDat" +
+      "a\022\'\n\010selector\030\001 \001(\0132\025.poochoo.DataSelect" +
+      "or\022&\n\013displayItem\030\002 \001(\0132\021.poochoo.ListIt",
+      "em\"\247\001\n\014SmartRequest\0222\n\rrequestHeader\030\001 \001" +
+      "(\0132\033.poochoo.SmartRequestHeader\0220\n\ndevic" +
+      "eData\030\002 \001(\0132\034.poochoo.SelectionDeviceDat" +
+      "a\0221\n\ruserSelection\030\003 \003(\0132\032.poochoo.Selec" +
+      "tionUserData\"n\n\rSmartResponse\0223\n\rrequest" +
+      "Header\030\001 \001(\0132\034.poochoo.SmartResponseHead" +
+      "er\022(\n\010listData\030\002 \003(\0132\026.poochoo.SmartList" +
+      "DataB\034\n\020se.poochoo.protoB\010Messages"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
@@ -5333,7 +5574,7 @@ public final class Messages {
           internal_static_poochoo_ListItem_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_poochoo_ListItem_descriptor,
-              new java.lang.String[] { "DepartureTime", "DepartureName", },
+              new java.lang.String[] { "DepartureTime", "DepartureName", "StopName", "TrafficType", },
               se.poochoo.proto.Messages.ListItem.class,
               se.poochoo.proto.Messages.ListItem.Builder.class);
           internal_static_poochoo_SmartListData_descriptor =
