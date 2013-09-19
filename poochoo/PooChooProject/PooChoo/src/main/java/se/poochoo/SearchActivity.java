@@ -1,7 +1,13 @@
 package se.poochoo;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
+import android.widget.SearchView;
+import android.widget.Toast;
 
 /**
  * Created by Theo on 2013-09-18.
@@ -41,4 +47,28 @@ public class SearchActivity extends Activity {
         super.onDestroy();
         // The activity is about to be destroyed.
     }
+
+
+
+
+    //NEW
+    @Override
+    public boolean onCreateOptionsMenu(Menu searchmenu) {
+        MenuInflater inflater = getMenuInflater();
+        inflater.inflate(R.menu.search, searchmenu);
+
+        MenuItem searchViewItem = searchmenu.findItem(R.id.action_search);
+        SearchView searchView = (SearchView) searchViewItem.getActionView();
+
+        searchView.setIconifiedByDefault(false);
+
+        return true;
+    }
+
+
+
+
+
+
+
 }

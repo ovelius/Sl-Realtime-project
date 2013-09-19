@@ -93,47 +93,7 @@ public class MainActivity extends Activity  implements
 
 
 
-/*
-        // custom dialog
-        final Dialog dialog = new Dialog(this);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog.setContentView(R.layout.dialog);
 
-        // set the custom dialog components - text, image and button
-        TextView dialogStationText = (TextView) dialog.findViewById(R.id.dialogStationText);
-        TextView dialogDirectionText = (TextView) dialog.findViewById(R.id.dialogDirectionText);
-        TextView dialogTimeText = (TextView) dialog.findViewById(R.id.dialogTimeText);
-        TextView dialogMessageText = (TextView) dialog.findViewById(R.id.dialogMessageText);
-        ImageView dialogTypeImage = (ImageView) dialog.findViewById(R.id.dialogTypeImage);
-
-        dialogStationText.setText(stationTexts[position]);
-
-        dialogDirectionText.setText(directionTexts[position]);
-
-        dialogTimeText.setText(timeTexts[position]);
-
-        dialogMessageText.setText(messageTexts[position]);
-
-        dialogTypeImage.setImageResource(typeImages[position]);
-
-
-
-
-        TextView dialogButton = (TextView) dialog.findViewById(R.id.dialogButtonOK);
-        // if button is clicked, close the custom dialog
-        dialogButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                dialog.dismiss();
-            }
-        });
-
-        dialog.show();
-
-
-
-
-*/
 
 
     }
