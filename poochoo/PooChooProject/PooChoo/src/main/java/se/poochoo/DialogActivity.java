@@ -11,6 +11,7 @@ import android.view.View;
 import android.view.Window;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import static android.app.PendingIntent.getActivity;
 
@@ -26,6 +27,12 @@ public class DialogActivity extends Activity {
         super.onCreate(savedInstanceState);
         // The activity is being created.
         //setContentView(R.layout.dialog);
+        Intent dialogintent = getIntent();
+        String stationTexts = dialogintent.getStringExtra("stationTexts");
+        String directionTexts = dialogintent.getStringExtra("directionTexts");
+        String timeTexts = dialogintent.getStringExtra("timeTexts");
+        String messageTexts = dialogintent.getStringExtra("messageTexts");
+        Integer typeImages = dialogintent.getIntExtra("typeImages",0);
 
 
 
@@ -33,25 +40,34 @@ public class DialogActivity extends Activity {
                 context);
 
         // set title
-        alertDialogBuilder.setTitle("Your Title");
+        alertDialogBuilder.setTitle(stationTexts + " for " + directionTexts);
 
         // set dialog message
         alertDialogBuilder
-                .setMessage("Click yes to exit!")
+                .setIcon(typeImages)
+                .setMessage(timeTexts + "\t" + messageTexts + "\n" + timeTexts + "\t" + messageTexts + "\n"  + timeTexts + "\t" + messageTexts)
                 .setCancelable(true)
-                .setPositiveButton("Go to app",new DialogInterface.OnClickListener() {
+                .setPositiveButton("OK",new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog,int id) {
                         // if this button is clicked, close
                         // current activity
-
                         DialogActivity.this.finish();
                     }
                 })
-                .setNegativeButton("Close",new DialogInterface.OnClickListener() {
+                .setNeutralButton("Share",new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog,int id) {
                         // if this button is clicked, just close
                         // the dialog box and do nothing
-                        dialog.cancel();
+                        Toast.makeText(context, "SHARE", Toast.LENGTH_SHORT)
+                                .show();
+                    }
+                })
+                .setNegativeButton("Go to app", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+                        // if this button is clicked, just close
+                        // the dialog box and do nothing
+                        DialogActivity.this.finish();
+
                     }
                 });
 
@@ -65,12 +81,6 @@ public class DialogActivity extends Activity {
 
 
 
-        Intent dialogintent = getIntent();
-        String stationTexts = dialogintent.getStringExtra("stationTexts");
-        String directionTexts = dialogintent.getStringExtra("directionTexts");
-        String timeTexts = dialogintent.getStringExtra("timeTexts");
-        String messageTexts = dialogintent.getStringExtra("messageTexts");
-        String typeImages = dialogintent.getStringExtra("typeImages");
 
 
 
