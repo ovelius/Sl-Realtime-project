@@ -21,12 +21,13 @@ public class Departure implements Comparable<Departure>{
   public static final SimpleDateFormat TIMESTAMP = 
       new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
 
-  protected  String Destination ="";
-  protected  String LineNumber ="";
-  protected  String DisplayTime ="";
+  protected String Destination = "";
+  protected String LineNumber = "";
+  protected String DisplayTime = "";
+  protected String StopAreaName = null;
 
   public Departure() {};
-  public Departure(Node node, long sid) {
+  public Departure(Node node, long sid, boolean extractStopArea) {
     NodeList nodes = node.getChildNodes();
 
     String TimeTabledDateTime = "";
@@ -35,7 +36,9 @@ public class Departure implements Comparable<Departure>{
     for (int i = 0; i < nodes.getLength(); i++) {
       Node n = nodes.item(i);
       String name = n.getNodeName();
-      if (name.equals("Destination")) {
+      if (name.equals("StopAreaName") && extractStopArea) {
+        StopAreaName = n.getTextContent();
+      } else if (name.equals("Destination")) {
         Destination = n.getTextContent();
       } else if (name.equals("LineNumber")) {
         LineNumber = n.getTextContent();
@@ -281,5 +284,11 @@ public class Departure implements Comparable<Departure>{
   }
   public long getTimeTableTime() {
     return timeTableTime;
+  }
+  public String getStopAreaName() {
+    return StopAreaName;
+  }
+  public boolean hasStopAreaName() {
+    return StopAreaName != null;
   }
 }

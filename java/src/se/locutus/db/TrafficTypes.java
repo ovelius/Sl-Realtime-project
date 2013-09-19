@@ -2,23 +2,27 @@ package se.locutus.db;
 
 import java.util.HashMap;
 
+import se.poochoo.proto.Messages.ListItem;
+
 public class TrafficTypes {
   public enum TrafficType {
-    METRO(0x2, new String[] {}),
-    TRAIN(0x4, new String[] {"34", "35", "36", "37", "38"}),
-    TRAM(0x8, new String[] {"22", "27", "28", "29"}),
-    BUS(0x16, new String[] {}),
-    UNKOWN(0x0, new String[] {});
+    METRO(ListItem.TrafficType.METRO,  0x2, new String[] {}),
+    TRAIN(ListItem.TrafficType.TRAIN, 0x4, new String[] {"34", "35", "36", "37", "38"}),
+    TRAM(ListItem.TrafficType.TRAM, 0x8, new String[] {"22", "27", "28", "29"}),
+    BUS(ListItem.TrafficType.BUS, 0x16, new String[] {}),
+    UNKOWN(ListItem.TrafficType.UNKOWN, 0x0, new String[] {});
 
-    public int mask;
-    public String[] lineNumbers; 
-    private TrafficType(int mask, String[] lineNumbers) {
+    public final int mask;
+    public final String[] lineNumbers;
+    public final ListItem.TrafficType trafficTypeProto;
+    private TrafficType(ListItem.TrafficType trafficTypeProto, int mask, String[] lineNumbers) {
+      this.trafficTypeProto = trafficTypeProto;
       this.mask = mask;
       this.lineNumbers = lineNumbers;
     }
   }
 
-  private static HashMap<String, TrafficType> trafficTypePrefixMap =
+  private final static HashMap<String, TrafficType> trafficTypePrefixMap =
       new HashMap<String, TrafficType>();
 
   static {
@@ -34,9 +38,6 @@ public class TrafficTypes {
       name = name.substring(1);
     }
     String[] departureSplit = name.split(" ");
-    if (departureSplit.length == 1) {
-      return TrafficType.UNKOWN;
-    }
     TrafficType type = trafficTypePrefixMap.get(departureSplit[0]);
     if (type != null) {
       return type;

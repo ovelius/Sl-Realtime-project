@@ -18,7 +18,7 @@ public class MetroDeparture extends Departure {
 
   private HashMap<String, Integer> minReplace = new HashMap<String,Integer>();
 
-  public MetroDeparture(Node node) {
+  public MetroDeparture(Node node, boolean extractStationName) {
     super();
     NodeList nodes = node.getChildNodes();
     realTime = true;
@@ -28,6 +28,8 @@ public class MetroDeparture extends Departure {
         DisplayRow1 = n.getTextContent();
       } else if( n.getNodeName().equals("DisplayRow2")) {
         DisplayRow2 = n.getTextContent();
+      } else if (extractStationName && n.getNodeName().equals("StationName")) {
+        StopAreaName = n.getTextContent();
       }
     }
 

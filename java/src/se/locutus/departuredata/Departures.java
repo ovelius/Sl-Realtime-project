@@ -24,6 +24,7 @@ public class Departures {
   protected ArrayList<Departure> departures = new ArrayList<Departure>();
   protected long createTime;
   protected long sid;
+  protected String stopAreaName;
 
   public Departures(String siteId) {
     String uri = buildURI(siteId);
@@ -37,7 +38,7 @@ public class Departures {
 
     for (int i =0; i<nodes.getLength(); i++) {
       if (nodes.item(i).getNodeName().equals("LatestUpdate")) {
-        // FIXME save update time
+        // TODO: Save update time?
       } else {
         parseDep(nodes.item(i).getChildNodes());
       }
@@ -49,15 +50,18 @@ public class Departures {
   }
 
   private void parseDep(NodeList list) {
-    int c = list.getLength();
-    for (int i = 0; i<c; i++) {
+    for (int i = 0; i < list.getLength(); i++) {
       Node n = list.item(i);
       if (!n.getNodeName().startsWith("#"))  {
         if( n.getNodeName().equals("fromErrorMessage")) {
           throw new RuntimeException(n.getTextContent()); 
         }
-        Departure d = new Departure(n,sid);
-        departures.add(d);
+        Departure departure = new Departure(n, sid, stopAreaName == null);
+        // Extract the StopareaName from a single departure.
+        if (departure.hasStopAreaName()) {
+          stopAreaName = departure.getStopAreaName();
+        }
+        departures.add(departure);
       }
     }
   }
@@ -164,13 +168,6 @@ public class Departures {
     return dep1;
   }
 
-  private static String buildURL(String siteId) {
-    StringBuilder b = new StringBuilder(Constants.URL_REALTIME);
-    b.append(siteId);
-    b.append("&timeWindow=60");
-    return b.toString();
-  }
-
   private static String buildURI(String siteId) {
     StringBuilder b = new StringBuilder(Constants.URI_REALTIME);
     b.append(siteId);
@@ -222,6 +219,10 @@ public class Departures {
   @Override
   public String toString() {
     return this.departures.toString();
+  }
+
+  public String getStopAreaName() {
+    return stopAreaName;
   }
 
 }

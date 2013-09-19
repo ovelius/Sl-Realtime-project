@@ -42,8 +42,13 @@ public class MetroDepartures extends Departures {
         nodes = main.getChildNodes(); // the "Metro" nodes
 
         for (int i =0; i<nodes.getLength(); i++) {  
-          if( nodes.item(i).getNodeName().equals("Metro"))
-            departures.add(new MetroDeparture(nodes.item(i)));
+          if (nodes.item(i).getNodeName().equals("Metro")) {
+            MetroDeparture metroDeparture = new MetroDeparture(nodes.item(i), stopAreaName == null);
+            if (metroDeparture.hasStopAreaName()) {
+              stopAreaName = metroDeparture.getStopAreaName();
+            }
+            departures.add(metroDeparture);
+          }
         }
       }
 
@@ -66,12 +71,6 @@ public class MetroDepartures extends Departures {
       e.printStackTrace();
       departures = null;
     };
-  }
-
-  private static String buildURL(String siteId) {
-    StringBuilder b = new StringBuilder(Constants.URI_METRO);
-    b.append(siteId);
-    return b.toString();
   }
 
   private static String buildURI(String siteId) {
