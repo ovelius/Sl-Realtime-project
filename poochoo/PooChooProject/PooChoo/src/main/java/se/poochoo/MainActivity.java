@@ -104,6 +104,7 @@ public class MainActivity extends Activity  implements
                         .setDeviceData(SelectionDeviceData.newBuilder()
                                 .setPosition(SelectionDeviceData.Position.newBuilder()
                                         // Static position in the middle of Stockholm.
+                                        //TODO: THEO: fix the stupid position asap. :-@
                                         .setLat(59.327585)
                                         .setLng(18.064957)));
                 // Wait 20s for a reply.
@@ -140,7 +141,7 @@ public class MainActivity extends Activity  implements
         listView.setOnItemClickListener(this);
         showToast("Loaded " + response.getListDataCount() + " items from server");
     }
-
+//TODO Theo: RowItem.fromListItemProto does something with rowitem insead of below
     private void populateWithMockData() {
         rowItems = new ArrayList<RowItem>();
         for (int i = 0; i < timeTexts.length; i++) {
@@ -148,6 +149,8 @@ public class MainActivity extends Activity  implements
                     typeImages[i], timeTexts[i], stationTexts[i], directionTexts[i], messageTexts[i]);
             rowItems.add(item);
         }
+
+
         listView = (ListView) findViewById(R.id.list);
         CustomBaseAdapter adapter = new CustomBaseAdapter(this, rowItems);
         listView.setAdapter(adapter);
