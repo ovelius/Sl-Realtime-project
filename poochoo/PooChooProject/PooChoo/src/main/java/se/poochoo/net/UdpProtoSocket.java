@@ -15,7 +15,7 @@ import se.poochoo.proto.Messages.SmartResponse;
 
 public class UdpProtoSocket extends Thread {
 
-    public static boolean DEBUG_TO_STDERR = false;
+    public static boolean DEBUG_TO_STDERR = true;
     private static final int BUFFER_SIZE = 8129;
     public static final String REMOTE_HOST = "anka.locutus.se";
     public static final int REMOTE_UDP_PORT = 1194;
@@ -56,7 +56,6 @@ public class UdpProtoSocket extends Thread {
             pendingRequests = new SparseArray<Thread>();
             pendingResponses = new SparseArray<SmartResponse>();
             open = true;
-            start();
         } catch (SocketException e) {
             throw e;
         }

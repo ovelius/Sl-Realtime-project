@@ -2,6 +2,7 @@ package se.poochoo;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -15,120 +16,168 @@ import android.widget.AdapterView.OnItemClickListener;
 import android.widget.ListView;
 import android.widget.Toast;
 
+import java.net.SocketException;
+import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.List;
 
-import se.poochoo.proto.Messages;
+import se.poochoo.net.UdpProtoSocket;
+import se.poochoo.proto.Messages.ListItem;
+import se.poochoo.proto.Messages.SelectionDeviceData;
+import se.poochoo.proto.Messages.SmartResponse;
+import se.poochoo.proto.Messages.SmartRequest;
+import se.poochoo.proto.Messages.SmartListData;
+import se.poochoo.proto.Messages.SmartRequestHeader;
 
 public class MainActivity extends Activity  implements
         OnItemClickListener {
 
-
-
-    public static final String[] timeTexts = new String[] {
+    // Mock data.
+    private static final String[] timeTexts = new String[] {
             "4min. ", "5min. ", "10min. ", "12min. " , "15min. " , "20min. " };
-
-    public static final String[] directionTexts = new String[] {
+    private static final String[] directionTexts = new String[] {
             "163 Karrtorp",
             "163 Bredang", "13 Norsborg", "13 Ropsten" , "14 Morby centrum" , "704 Bjornkulla" };
-
-    public static final String[] stationTexts = new String[] {
+    private static final String[] stationTexts = new String[] {
             "Lilla sallskapets vag", "Lilla sallskapets vag", "Bredang centrum", "Bredang centrum" , "Fruangen centrum" , "Fruangen centrum" };
-
-    public static final String[] messageTexts = new String[] {
+    private static final String[] messageTexts = new String[] {
             "Inget meddelande" ,"Inget meddelande","Inget meddelande", "Inget meddelande" , "Forsenad tva minuter pga sjukdom." , "Inget meddelande" };
-
-    public static final Integer[] typeImages = { R.drawable.bus_icon,
+    private static final Integer[] typeImages = { R.drawable.bus_icon,
             R.drawable.bus_icon, R.drawable.subway_icon, R.drawable.subway_icon, R.drawable.subway_icon, R.drawable.bus_icon };
 
 
-    ListView listView;
-    List<RowItem> rowItems;
+    private ListView listView;
+    private List<RowItem> rowItems;
+    private UdpProtoSocket socket;
+    private ProgressDialog progressDialog;
 
     /** Called when the activity is first created. */
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        createSocket();
+    }
 
-        rowItems = new ArrayList<RowItem>();
-        for (int i = 0; i < timeTexts.length; i++) {
-            RowItem item = new RowItem(typeImages[i], timeTexts[i], stationTexts[i], directionTexts[i], messageTexts[i]);
-            rowItems.add(item);
+    private void createSocket() {
+        new Thread() {
+            public void run() {
+                try {
+                    socket = new UdpProtoSocket();
+                    socket.start();
+                } catch (final Exception e) {
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            Toast.makeText(MainActivity.this,
+                                    "Unable to create server connection " + e.getMessage() + ". Kill me.",
+                                    Toast.LENGTH_LONG).show();
+                        }
+                    });
+                    e.printStackTrace();
+                }
+            }
+        }.start();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (socket != null) {
+          loadDataFromServer();
         }
+        // Or populateWithMockData();
+    }
 
+    private void loadDataFromServer() {
+        progressDialog = ProgressDialog.show(this, "Loading server data", "Boogie boogie hedgehog", true);
+        new Thread(new Runnable() {
+            @Override
+            public void run()
+            {
+                showToast("Requesting data");
+                // Build a static request.
+                SmartRequest.Builder request = SmartRequest.newBuilder()
+                        .setRequestHeader(SmartRequestHeader.newBuilder()
+                                .setApi(999) // Should be APK version.
+                                .setId(22)) // Unique per request.
+                        .setDeviceData(SelectionDeviceData.newBuilder()
+                                .setPosition(SelectionDeviceData.Position.newBuilder()
+                                        // Static position in the middle of Stockholm.
+                                        .setLat(59.327585)
+                                        .setLng(18.064957)));
+                // Wait 20s for a reply.
+                final SmartResponse response = socket.sendRequest(request.build(), 20000);
+                // Dismiss the dialog.
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (response != null) {
+                            processServerResponse(response);
+                        }
+                        progressDialog.dismiss();
+                    }
+                });
+            }
+        }).start();
+    }
+
+    private void processServerResponse(SmartResponse response) {
+        rowItems = new ArrayList<RowItem>();
+        for (SmartListData listDataItem :  response.getListDataList()) {
+            ListItem item = listDataItem.getDisplayItem();
+            RowItem row = new RowItem(
+                    typeImages[0], // Type not supported.
+                    item.getDepartureTime(),
+                    item.getDepartureName(),
+                    item.getDepartureName(),
+                    "Not supported");
+            rowItems.add(row);
+        }
         listView = (ListView) findViewById(R.id.list);
         CustomBaseAdapter adapter = new CustomBaseAdapter(this, rowItems);
         listView.setAdapter(adapter);
         listView.setOnItemClickListener(this);
+        showToast("Loaded " + response.getListDataCount() + " items from server");
+    }
 
-
-
-
-
-        Messages.SmartResponse response = Messages.SmartResponse.getDefaultInstance(); // kommer senare komma från servern.
-        List<Messages.SmartListData> listData = response.getListDataList();
-
-
-
-        for (Messages.SmartListData listDataItem :  listData) {
-            Messages.ListItem listItem = listDataItem.getDisplayItem();
-
-            System.out.println(listItem.getDepartureName() + " avgår " + listItem.getDepartureTime());
+    private void populateWithMockData() {
+        rowItems = new ArrayList<RowItem>();
+        for (int i = 0; i < timeTexts.length; i++) {
+            RowItem item = new RowItem(
+                    typeImages[i], timeTexts[i], stationTexts[i], directionTexts[i], messageTexts[i]);
+            rowItems.add(item);
         }
+        listView = (ListView) findViewById(R.id.list);
+        CustomBaseAdapter adapter = new CustomBaseAdapter(this, rowItems);
+        listView.setAdapter(adapter);
+        listView.setOnItemClickListener(this);
+    }
 
-
-
+    private void showToast(final String message) {
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                Toast.makeText(
+                    MainActivity.this, message, Toast.LENGTH_LONG)
+                    .show();
+            }
+        });
     }
 
     @Override
     public void onItemClick(AdapterView<?> parent, View view, int position,
                             long id) {
-
-
-
         Intent dialogintent = new Intent(this, DialogActivity.class);
+        // TODO: Theo: Break out to shared constants.
         dialogintent.putExtra("stationTexts",stationTexts[position]);
         dialogintent.putExtra("directionTexts",directionTexts[position]);
         dialogintent.putExtra("timeTexts",timeTexts[position]);
         dialogintent.putExtra("messageTexts",messageTexts[position]);
         dialogintent.putExtra("typeImages",typeImages[position]);
         startActivity(dialogintent);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    //NEW
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
@@ -136,7 +185,6 @@ public class MainActivity extends Activity  implements
         return true;
     }
 
-    //NEW
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
@@ -170,9 +218,6 @@ public class MainActivity extends Activity  implements
             case R.id.action_share:
                 Toast.makeText(this, "Action action_share_app selected", Toast.LENGTH_SHORT)
                         .show();
-
-
-
                 break;
 
             default:
