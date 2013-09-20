@@ -139,10 +139,9 @@
         android:layout_height="wrap_content"
         android:id="@+id/settings_transparency_imageview"
         android:src="@drawable/settings_transparency_imageview"
-        android:layout_alignTop="@id/settings_transparency_imageview_background"
         android:layout_alignParentLeft="true"
-        android:layout_alignBottom="@id/settings_transparency_imageview_background"
-        />
+        android:layout_alignBottom="@+id/settings_transparency_imageview_background"
+        android:layout_below="@+id/settings_transparency_seekbar" />
 
 
 

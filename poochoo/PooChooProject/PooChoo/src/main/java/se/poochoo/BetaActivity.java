@@ -22,8 +22,6 @@ public class BetaActivity extends Activity {
         // The activity is being created.
         //setContentView(R.layout.dialog);
 
-
-
         AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(
                 context);
         final EditText betaEditText = new EditText(this);
@@ -62,13 +60,6 @@ public class BetaActivity extends Activity {
         // show it
         alertDialog.show();
 
-
-
-
-
-
-
-
 /*
         // custom dialog
         final Dialog dialog = new Dialog(this);
@@ -82,10 +73,6 @@ public class BetaActivity extends Activity {
         TextView dialogMessageText = (TextView) dialog.findViewById(R.id.dialogMessageText);
         ImageView dialogTypeImage = (ImageView) dialog.findViewById(R.id.dialogTypeImage);
 
-
-
-
-
         dialogStationText.setText(stationTexts);
 
         dialogDirectionText.setText(directionTexts);
@@ -95,9 +82,6 @@ public class BetaActivity extends Activity {
         dialogMessageText.setText(messageTexts);
 
         dialogTypeImage.setImageResource(R.drawable.subway_icon);
-
-
-
 
         .setPositiveButton("hej", new DialogInterface.OnClickListener() {
             public void onClick(DialogInterface dialog, int id) {
@@ -109,8 +93,6 @@ public class BetaActivity extends Activity {
 
         dialog.show();
 */
-
-
 
     }
     @Override

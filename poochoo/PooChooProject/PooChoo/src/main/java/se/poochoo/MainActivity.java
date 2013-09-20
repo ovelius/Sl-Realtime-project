@@ -126,6 +126,7 @@ public class MainActivity extends Activity  implements
 
     private void processServerResponse(SmartResponse response) {
         rowItems = new ArrayList<RowItem>();
+
         for (SmartListData listDataItem :  response.getListDataList()) {
             ListItem item = listDataItem.getDisplayItem();
             RowItem row = new RowItem(
@@ -266,5 +267,5 @@ public class MainActivity extends Activity  implements
 
 
 
-    
+
 }
