@@ -1,6 +1,13 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android" >
 
     <item
+        android:id="@+id/action_beta"
+        android:orderInCategory="200"
+        android:showAsAction="always"
+        android:icon="@drawable/action_beta"
+        android:title="@string/action_beta"
+        />
+    <item
         android:id="@+id/action_search"
         android:orderInCategory="100"
         android:showAsAction="always"
@@ -23,6 +30,12 @@
         android:id="@+id/action_help"
         android:title="@string/action_help"
         android:icon="@drawable/action_help"
+        android:showAsAction="never"
+        />
+    <item
+        android:id="@+id/action_community"
+        android:title="@string/action_community"
+        android:icon="@drawable/action_community"
         android:showAsAction="never"
         />
     <item

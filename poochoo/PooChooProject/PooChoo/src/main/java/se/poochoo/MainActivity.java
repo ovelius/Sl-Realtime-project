@@ -6,6 +6,7 @@ import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -191,6 +192,13 @@ public class MainActivity extends Activity  implements
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
+            case R.id.action_beta:
+                //TODO: send context of application to BetaActivity
+                Toast.makeText(this, "Action beta selected", Toast.LENGTH_SHORT)
+                        .show();
+                Intent betaintent = new Intent(this, BetaActivity.class);
+                startActivity(betaintent);
+                break;
             case R.id.action_search:
                 Toast.makeText(this, "Action search selected", Toast.LENGTH_SHORT)
                         .show();
@@ -216,6 +224,17 @@ public class MainActivity extends Activity  implements
                         .show();
                 Intent helpintent = new Intent(this, HelpActivity.class);
                 startActivity(helpintent);
+                break;
+
+            case R.id.action_community:
+                Toast.makeText(this, "action_community selected", Toast.LENGTH_SHORT)
+                        .show();
+
+                String url = "https://plus.google.com/communities/115624354906222791380";
+                Intent communityintent = new Intent(Intent.ACTION_VIEW);
+                communityintent.setData(Uri.parse(url));
+                startActivity(communityintent);
+
                 break;
 
             case R.id.action_share:

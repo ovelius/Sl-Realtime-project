@@ -43,6 +43,8 @@
             android:parentActivityName="se.poochoo.MainActivity"/>
         <activity
             android:name="se.poochoo.DialogActivity"/>
+        <activity
+            android:name="se.poochoo.BetaActivity"/>
     </application>
 
 </manifest>
