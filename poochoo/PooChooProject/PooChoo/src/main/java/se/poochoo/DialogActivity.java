@@ -33,8 +33,7 @@ public class DialogActivity extends Activity {
         String timeTexts = dialogintent.getStringExtra("timeTexts");
         String messageTexts = dialogintent.getStringExtra("messageTexts");
         Integer typeImages = dialogintent.getIntExtra("typeImages",0);
-
-
+//TODO: Theo: Fix the small activity visible on the sides of the dialog :@
 
         AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(
                 context);
@@ -77,13 +76,6 @@ public class DialogActivity extends Activity {
         // show it
         alertDialog.show();
 
-
-
-
-
-
-
-
 /*
         // custom dialog
         final Dialog dialog = new Dialog(this);
@@ -97,10 +89,6 @@ public class DialogActivity extends Activity {
         TextView dialogMessageText = (TextView) dialog.findViewById(R.id.dialogMessageText);
         ImageView dialogTypeImage = (ImageView) dialog.findViewById(R.id.dialogTypeImage);
 
-
-
-
-
         dialogStationText.setText(stationTexts);
 
         dialogDirectionText.setText(directionTexts);
@@ -110,9 +98,6 @@ public class DialogActivity extends Activity {
         dialogMessageText.setText(messageTexts);
 
         dialogTypeImage.setImageResource(R.drawable.subway_icon);
-
-
-
 
         .setPositiveButton("hej", new DialogInterface.OnClickListener() {
             public void onClick(DialogInterface dialog, int id) {
@@ -124,8 +109,6 @@ public class DialogActivity extends Activity {
 
         dialog.show();
 */
-
-
 
     }
     @Override

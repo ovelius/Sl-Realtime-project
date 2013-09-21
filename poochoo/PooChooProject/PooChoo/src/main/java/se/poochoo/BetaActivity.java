@@ -52,6 +52,11 @@ public class BetaActivity extends Activity {
                         BetaActivity.this.finish();
 
                     }
+                })
+                .setOnCancelListener(new DialogInterface.OnCancelListener(){
+                    public void onCancel(DialogInterface dialog){
+                        BetaActivity.this.finish();
+                    }
                 });
 
         // create alert dialog
