@@ -48,6 +48,8 @@ public class MainActivity extends Activity  implements
             "Inget meddelande" ,"Inget meddelande","Inget meddelande", "Inget meddelande" , "Forsenad tva minuter pga sjukdom." , "Inget meddelande" };
     private static final Integer[] typeImages = { R.drawable.bus_icon,
             R.drawable.bus_icon, R.drawable.subway_icon, R.drawable.subway_icon, R.drawable.subway_icon, R.drawable.bus_icon };
+    private static final String[] rowDebugTexts = new String[] {
+            "No score" ,"No score","No score", "No score" , "No score" , "No score" };
 
 
     private ListView listView;
@@ -159,7 +161,7 @@ public class MainActivity extends Activity  implements
         rowItems = new ArrayList<RowItem>();
         for (int i = 0; i < timeTexts.length; i++) {
             RowItem item = new RowItem(
-                    typeImages[i], timeTexts[i], stationTexts[i], directionTexts[i], messageTexts[i]);
+                    typeImages[i], timeTexts[i], stationTexts[i], directionTexts[i], messageTexts[i], rowDebugTexts[i]);
             rowItems.add(item);
         }
 
