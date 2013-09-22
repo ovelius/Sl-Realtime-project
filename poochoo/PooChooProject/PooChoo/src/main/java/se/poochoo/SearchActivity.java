@@ -28,18 +28,10 @@ public class SearchActivity extends Activity {
         super.onCreate(savedInstanceState);
         // The activity is being created.
         setContentView(R.layout.activity_search);
-
-
         selectedData = new SelectionUserDataSource(this);
         selectedData.open();
-        selectedData.storeAction(DataSelector.newBuilder()
-                .setSid(1002)
-                .setResourceHash(42)
-                .build(),
-                SelectionType.BINARY_PROMOTE);
 
-        Toast.makeText(this, "Saved selected data", Toast.LENGTH_SHORT)
-                .show();
+
 
         final Button button = (Button) findViewById(R.id.testLoadButton);
         button.setOnClickListener(new View.OnClickListener() {
@@ -47,7 +39,7 @@ public class SearchActivity extends Activity {
 
 
                 Toast.makeText(SearchActivity.this,
-                        "Saved selected data"+ selectedData.getAllStoredUserActions().toString(),
+                        "This data is saved"+ selectedData.getAllStoredUserActions().toString(),
                         Toast.LENGTH_SHORT).show();
 
                 // Perform action on click

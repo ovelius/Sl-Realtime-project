@@ -70,7 +70,7 @@ public class SelectionUserDataSource {
                     SelectionUserDataDb.SELECTION_COLUMN + "," +
                     SelectionUserDataDb.MULTIPLIER_COLUMN +
                     ") VALUES (?, ?, ?, ?, ?)",
-                    new Object[] { selector.getSid(), selector.getResourceHash(), metroValue, type.ordinal(), 1});
+                    new Object[] { selector.getSid(), selector.getResourceHash(), metroValue, type.getNumber(), 1});
         return true;
     }
 
@@ -83,6 +83,7 @@ public class SelectionUserDataSource {
         cursor.moveToFirst();
         while (!cursor.isAfterLast()) {
             selectionDataList.add(fromCursor(cursor));
+            cursor.moveToNext();
         }
         cursor.close();
         return selectionDataList;
