@@ -54,6 +54,7 @@ public class MainActivity extends Activity  implements
 
     private ListView listView;
     private List<RowItem> rowItems;
+    private List<SmartListData> listItems;
     private UdpProtoSocket socket;
     private ProgressDialog progressDialog;
 
@@ -148,10 +149,12 @@ public class MainActivity extends Activity  implements
         rowItems = new ArrayList<RowItem>();
 
         for (SmartListData listDataItem :  response.getListDataList()) {
+            listDataItem.getSelector();
             ListItem item = listDataItem.getDisplayItem();
             RowItem row = RowItem.fromListItemProto(item);
             rowItems.add(row);
         }
+        this.listItems = response.getListDataList();
         listView = (ListView) findViewById(R.id.list);
         CustomBaseAdapter adapter = new CustomBaseAdapter(this, rowItems);
         listView.setAdapter(adapter);
@@ -189,11 +192,12 @@ public class MainActivity extends Activity  implements
                             long id) {
         Intent dialogintent = new Intent(this, DialogActivity.class);
         // TODO: Theo: Break out to shared constants.
-        dialogintent.putExtra("stationTexts",stationTexts[position]);
-        dialogintent.putExtra("directionTexts",directionTexts[position]);
-        dialogintent.putExtra("timeTexts",timeTexts[position]);
-        dialogintent.putExtra("messageTexts",messageTexts[position]);
-        dialogintent.putExtra("typeImages",typeImages[position]);
+        dialogintent.putExtra("listItem", this.listItems.get(position).toByteArray());
+    //    dialogintent.putExtra("directionTexts",directionTexts[position]);
+      //  dialogintent.putExtra("timeTexts",timeTexts[position]);
+ //       dialogintent.putExtra("messageTexts",messageTexts[position]);
+      //  dialogintent.putExtra("typeImages",typeImages[position]);
+      //  dialogintent.putExtra("rowDebugTexts",rowDebugTexts[position]);
         startActivity(dialogintent);
     }
 

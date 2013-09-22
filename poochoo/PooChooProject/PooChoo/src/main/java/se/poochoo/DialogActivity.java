@@ -12,7 +12,11 @@ import android.view.Window;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import com.google.protobuf.InvalidProtocolBufferException;
+
 import se.poochoo.db.SelectionUserDataSource;
+import se.poochoo.proto.Messages;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.SelectionUserData.SelectionType;
 
@@ -24,6 +28,8 @@ import static android.app.PendingIntent.getActivity;
 public class DialogActivity extends Activity {
 
     private SelectionUserDataSource selectedData;
+    private Messages.SmartListData listData;
+    private DataSelector selector;
 
     final Context context = this;
 
@@ -33,10 +39,20 @@ public class DialogActivity extends Activity {
         // The activity is being created.
         //setContentView(R.layout.dialog);
         Intent dialogintent = getIntent();
-        String stationTexts = dialogintent.getStringExtra("stationTexts");
-        String directionTexts = dialogintent.getStringExtra("directionTexts");
-        String timeTexts = dialogintent.getStringExtra("timeTexts");
-        String messageTexts = dialogintent.getStringExtra("messageTexts");
+        try {
+            listData = Messages.SmartListData.parseFrom(dialogintent.getByteArrayExtra("listItem"));
+        } catch (InvalidProtocolBufferException e) {
+            e.printStackTrace();
+            throw new RuntimeException(e);
+        }
+        selector = listData.getSelector();
+        Messages.ListItem listItem = listData.getDisplayItem();
+
+        // String stationTexts = dialogintent.getStringExtra("stationTexts");
+     //   String directionTexts = dialogintent.getStringExtra("directionTexts");
+       // String timeTexts = dialogintent.getStringExtra("timeTexts");
+      //  String messageTexts = dialogintent.getStringExtra("messageTexts");
+       // String rowDebugTexts = dialogintent.getStringExtra("rowDebugTexts");
         Integer typeImages = dialogintent.getIntExtra("typeImages",0);
 //TODO: Theo: Fix the small activity visible on the sides of the dialog :@
         selectedData = new SelectionUserDataSource(DialogActivity.this);
@@ -45,12 +61,12 @@ public class DialogActivity extends Activity {
                 context);
 
         // set title
-        alertDialogBuilder.setTitle(stationTexts + " for " + directionTexts);
+        alertDialogBuilder.setTitle(listItem.getStopName() + " for " + listItem.getDepartureName());
 
         // set dialog message
         alertDialogBuilder
                 .setIcon(typeImages)
-                .setMessage(timeTexts + "\t" + messageTexts + "\n" + timeTexts + "\t" + messageTexts + "\n"  + timeTexts + "\t" + messageTexts)
+                .setMessage(listItem.getDepartureTime() + "\t" + "messageTexts" + "\n" + "timeTexts" + "\t" + "messageTexts" + "\n"  + "timeTexts" + "\t" + "messageTexts" + "\n" + listItem.getScore().toString())
                 .setCancelable(true)
                 .setPositiveButton("OK",new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog,int id) {
@@ -64,11 +80,8 @@ public class DialogActivity extends Activity {
                         // if this button is clicked, just close
                         // the dialog box and do nothing
 
-                        selectedData.storeAction(DataSelector.newBuilder()
-                                .setSid(1002)
-                                .setResourceHash(42)
-                                .build(),
-                                SelectionType.BINARY_PROMOTE);
+                        selectedData.storeAction(selector,
+                                SelectionType.PROMOTE);
                         Toast.makeText(DialogActivity.this, "Promoted", Toast.LENGTH_SHORT)
                                 .show();
                         DialogActivity.this.finish();
@@ -79,11 +92,8 @@ public class DialogActivity extends Activity {
                         // if this button is clicked, just close
                         // the dialog box and do nothing
 
-                        selectedData.storeAction(DataSelector.newBuilder()
-                                .setSid(1002)
-                                .setResourceHash(42)
-                                .build(),
-                                SelectionType.BINARY_SUPPRESS);
+                        selectedData.storeAction(selector,
+                                SelectionType.SUPPRESS);
                         Toast.makeText(DialogActivity.this, "Demoted", Toast.LENGTH_SHORT)
                                 .show();
                         DialogActivity.this.finish();
