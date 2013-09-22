@@ -72,8 +72,21 @@ message ListItem {
   optional int32 minutesLeft = 6;
 }
 
+message ScoreItem {
+  enum ScoreType {
+    TRAFFIC_TYPE = 1;
+    DISTANCE = 2;
+    USER_PROMOTION = 3;
+    USER_DEMOTION = 4;
+    TIME = 5;
+  }
+  optional ScoreType scoreType = 1;
+  optional int32 score = 2;
+}
+
 message Score {
   optional int32 score = 1;
+  repeated ScoreItem scoreByItem = 2;
 }
 
 message SmartListData {
@@ -91,6 +104,8 @@ message SmartRequest {
   optional SelectionDeviceData deviceData = 2;
   // Selection data based on user actions, e.g. removed departures or favorites.
   repeated SelectionUserData userSelection = 3;
+  // Return additional debug data.
+  optional bool debug = 4;
 }
 
 // Server responds with a SmartResponse object.
