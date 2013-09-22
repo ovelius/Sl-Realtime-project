@@ -68,6 +68,12 @@ message ListItem {
     UNKOWN = 5;
   }
   optional TrafficType trafficType = 4;
+  optional Score score = 5;
+  optional int32 minutesLeft = 6;
+}
+
+message Score {
+  optional int32 score = 1;
 }
 
 message SmartListData {

@@ -2737,6 +2737,15 @@ public final class Messages {
     // optional .poochoo.ListItem.TrafficType trafficType = 4;
     boolean hasTrafficType();
     se.poochoo.proto.Messages.ListItem.TrafficType getTrafficType();
+    
+    // optional .poochoo.Score score = 5;
+    boolean hasScore();
+    se.poochoo.proto.Messages.Score getScore();
+    se.poochoo.proto.Messages.ScoreOrBuilder getScoreOrBuilder();
+    
+    // optional int32 minutesLeft = 6;
+    boolean hasMinutesLeft();
+    int getMinutesLeft();
   }
   public static final class ListItem extends
       com.google.protobuf.GeneratedMessage
@@ -2951,11 +2960,36 @@ public final class Messages {
       return trafficType_;
     }
     
+    // optional .poochoo.Score score = 5;
+    public static final int SCORE_FIELD_NUMBER = 5;
+    private se.poochoo.proto.Messages.Score score_;
+    public boolean hasScore() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    public se.poochoo.proto.Messages.Score getScore() {
+      return score_;
+    }
+    public se.poochoo.proto.Messages.ScoreOrBuilder getScoreOrBuilder() {
+      return score_;
+    }
+    
+    // optional int32 minutesLeft = 6;
+    public static final int MINUTESLEFT_FIELD_NUMBER = 6;
+    private int minutesLeft_;
+    public boolean hasMinutesLeft() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    public int getMinutesLeft() {
+      return minutesLeft_;
+    }
+    
     private void initFields() {
       departureTime_ = "";
       departureName_ = "";
       stopName_ = "";
       trafficType_ = se.poochoo.proto.Messages.ListItem.TrafficType.METRO;
+      score_ = se.poochoo.proto.Messages.Score.getDefaultInstance();
+      minutesLeft_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -2981,6 +3015,12 @@ public final class Messages {
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         output.writeEnum(4, trafficType_.getNumber());
       }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeMessage(5, score_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeInt32(6, minutesLeft_);
+      }
       getUnknownFields().writeTo(output);
     }
     
@@ -3005,6 +3045,14 @@ public final class Messages {
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(4, trafficType_.getNumber());
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(5, score_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(6, minutesLeft_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -3122,6 +3170,7 @@ public final class Messages {
       }
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getScoreFieldBuilder();
         }
       }
       private static Builder create() {
@@ -3138,6 +3187,14 @@ public final class Messages {
         bitField0_ = (bitField0_ & ~0x00000004);
         trafficType_ = se.poochoo.proto.Messages.ListItem.TrafficType.METRO;
         bitField0_ = (bitField0_ & ~0x00000008);
+        if (scoreBuilder_ == null) {
+          score_ = se.poochoo.proto.Messages.Score.getDefaultInstance();
+        } else {
+          scoreBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000010);
+        minutesLeft_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000020);
         return this;
       }
       
@@ -3192,6 +3249,18 @@ public final class Messages {
           to_bitField0_ |= 0x00000008;
         }
         result.trafficType_ = trafficType_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        if (scoreBuilder_ == null) {
+          result.score_ = score_;
+        } else {
+          result.score_ = scoreBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.minutesLeft_ = minutesLeft_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -3219,6 +3288,12 @@ public final class Messages {
         }
         if (other.hasTrafficType()) {
           setTrafficType(other.getTrafficType());
+        }
+        if (other.hasScore()) {
+          mergeScore(other.getScore());
+        }
+        if (other.hasMinutesLeft()) {
+          setMinutesLeft(other.getMinutesLeft());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -3275,6 +3350,20 @@ public final class Messages {
                 bitField0_ |= 0x00000008;
                 trafficType_ = value;
               }
+              break;
+            }
+            case 42: {
+              se.poochoo.proto.Messages.Score.Builder subBuilder = se.poochoo.proto.Messages.Score.newBuilder();
+              if (hasScore()) {
+                subBuilder.mergeFrom(getScore());
+              }
+              input.readMessage(subBuilder, extensionRegistry);
+              setScore(subBuilder.buildPartial());
+              break;
+            }
+            case 48: {
+              bitField0_ |= 0x00000020;
+              minutesLeft_ = input.readInt32();
               break;
             }
           }
@@ -3415,6 +3504,117 @@ public final class Messages {
         return this;
       }
       
+      // optional .poochoo.Score score = 5;
+      private se.poochoo.proto.Messages.Score score_ = se.poochoo.proto.Messages.Score.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          se.poochoo.proto.Messages.Score, se.poochoo.proto.Messages.Score.Builder, se.poochoo.proto.Messages.ScoreOrBuilder> scoreBuilder_;
+      public boolean hasScore() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      public se.poochoo.proto.Messages.Score getScore() {
+        if (scoreBuilder_ == null) {
+          return score_;
+        } else {
+          return scoreBuilder_.getMessage();
+        }
+      }
+      public Builder setScore(se.poochoo.proto.Messages.Score value) {
+        if (scoreBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          score_ = value;
+          onChanged();
+        } else {
+          scoreBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000010;
+        return this;
+      }
+      public Builder setScore(
+          se.poochoo.proto.Messages.Score.Builder builderForValue) {
+        if (scoreBuilder_ == null) {
+          score_ = builderForValue.build();
+          onChanged();
+        } else {
+          scoreBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000010;
+        return this;
+      }
+      public Builder mergeScore(se.poochoo.proto.Messages.Score value) {
+        if (scoreBuilder_ == null) {
+          if (((bitField0_ & 0x00000010) == 0x00000010) &&
+              score_ != se.poochoo.proto.Messages.Score.getDefaultInstance()) {
+            score_ =
+              se.poochoo.proto.Messages.Score.newBuilder(score_).mergeFrom(value).buildPartial();
+          } else {
+            score_ = value;
+          }
+          onChanged();
+        } else {
+          scoreBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000010;
+        return this;
+      }
+      public Builder clearScore() {
+        if (scoreBuilder_ == null) {
+          score_ = se.poochoo.proto.Messages.Score.getDefaultInstance();
+          onChanged();
+        } else {
+          scoreBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000010);
+        return this;
+      }
+      public se.poochoo.proto.Messages.Score.Builder getScoreBuilder() {
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return getScoreFieldBuilder().getBuilder();
+      }
+      public se.poochoo.proto.Messages.ScoreOrBuilder getScoreOrBuilder() {
+        if (scoreBuilder_ != null) {
+          return scoreBuilder_.getMessageOrBuilder();
+        } else {
+          return score_;
+        }
+      }
+      private com.google.protobuf.SingleFieldBuilder<
+          se.poochoo.proto.Messages.Score, se.poochoo.proto.Messages.Score.Builder, se.poochoo.proto.Messages.ScoreOrBuilder> 
+          getScoreFieldBuilder() {
+        if (scoreBuilder_ == null) {
+          scoreBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              se.poochoo.proto.Messages.Score, se.poochoo.proto.Messages.Score.Builder, se.poochoo.proto.Messages.ScoreOrBuilder>(
+                  score_,
+                  getParentForChildren(),
+                  isClean());
+          score_ = null;
+        }
+        return scoreBuilder_;
+      }
+      
+      // optional int32 minutesLeft = 6;
+      private int minutesLeft_ ;
+      public boolean hasMinutesLeft() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      public int getMinutesLeft() {
+        return minutesLeft_;
+      }
+      public Builder setMinutesLeft(int value) {
+        bitField0_ |= 0x00000020;
+        minutesLeft_ = value;
+        onChanged();
+        return this;
+      }
+      public Builder clearMinutesLeft() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        minutesLeft_ = 0;
+        onChanged();
+        return this;
+      }
+      
       // @@protoc_insertion_point(builder_scope:poochoo.ListItem)
     }
     
@@ -3424,6 +3624,344 @@ public final class Messages {
     }
     
     // @@protoc_insertion_point(class_scope:poochoo.ListItem)
+  }
+  
+  public interface ScoreOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+    
+    // optional int32 score = 1;
+    boolean hasScore();
+    int getScore();
+  }
+  public static final class Score extends
+      com.google.protobuf.GeneratedMessage
+      implements ScoreOrBuilder {
+    // Use Score.newBuilder() to construct.
+    private Score(Builder builder) {
+      super(builder);
+    }
+    private Score(boolean noInit) {}
+    
+    private static final Score defaultInstance;
+    public static Score getDefaultInstance() {
+      return defaultInstance;
+    }
+    
+    public Score getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+    
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return se.poochoo.proto.Messages.internal_static_poochoo_Score_descriptor;
+    }
+    
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return se.poochoo.proto.Messages.internal_static_poochoo_Score_fieldAccessorTable;
+    }
+    
+    private int bitField0_;
+    // optional int32 score = 1;
+    public static final int SCORE_FIELD_NUMBER = 1;
+    private int score_;
+    public boolean hasScore() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    public int getScore() {
+      return score_;
+    }
+    
+    private void initFields() {
+      score_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+      
+      memoizedIsInitialized = 1;
+      return true;
+    }
+    
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt32(1, score_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+    
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+    
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, score_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+    
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+    
+    public static se.poochoo.proto.Messages.Score parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return newBuilder().mergeFrom(data).buildParsed();
+    }
+    public static se.poochoo.proto.Messages.Score parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return newBuilder().mergeFrom(data, extensionRegistry)
+               .buildParsed();
+    }
+    public static se.poochoo.proto.Messages.Score parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return newBuilder().mergeFrom(data).buildParsed();
+    }
+    public static se.poochoo.proto.Messages.Score parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return newBuilder().mergeFrom(data, extensionRegistry)
+               .buildParsed();
+    }
+    public static se.poochoo.proto.Messages.Score parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return newBuilder().mergeFrom(input).buildParsed();
+    }
+    public static se.poochoo.proto.Messages.Score parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return newBuilder().mergeFrom(input, extensionRegistry)
+               .buildParsed();
+    }
+    public static se.poochoo.proto.Messages.Score parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      Builder builder = newBuilder();
+      if (builder.mergeDelimitedFrom(input)) {
+        return builder.buildParsed();
+      } else {
+        return null;
+      }
+    }
+    public static se.poochoo.proto.Messages.Score parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      Builder builder = newBuilder();
+      if (builder.mergeDelimitedFrom(input, extensionRegistry)) {
+        return builder.buildParsed();
+      } else {
+        return null;
+      }
+    }
+    public static se.poochoo.proto.Messages.Score parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return newBuilder().mergeFrom(input).buildParsed();
+    }
+    public static se.poochoo.proto.Messages.Score parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return newBuilder().mergeFrom(input, extensionRegistry)
+               .buildParsed();
+    }
+    
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(se.poochoo.proto.Messages.Score prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+    
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements se.poochoo.proto.Messages.ScoreOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return se.poochoo.proto.Messages.internal_static_poochoo_Score_descriptor;
+      }
+      
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return se.poochoo.proto.Messages.internal_static_poochoo_Score_fieldAccessorTable;
+      }
+      
+      // Construct using se.poochoo.proto.Messages.Score.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+      
+      private Builder(BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+      
+      public Builder clear() {
+        super.clear();
+        score_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+      
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+      
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return se.poochoo.proto.Messages.Score.getDescriptor();
+      }
+      
+      public se.poochoo.proto.Messages.Score getDefaultInstanceForType() {
+        return se.poochoo.proto.Messages.Score.getDefaultInstance();
+      }
+      
+      public se.poochoo.proto.Messages.Score build() {
+        se.poochoo.proto.Messages.Score result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+      
+      private se.poochoo.proto.Messages.Score buildParsed()
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        se.poochoo.proto.Messages.Score result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(
+            result).asInvalidProtocolBufferException();
+        }
+        return result;
+      }
+      
+      public se.poochoo.proto.Messages.Score buildPartial() {
+        se.poochoo.proto.Messages.Score result = new se.poochoo.proto.Messages.Score(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.score_ = score_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+      
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof se.poochoo.proto.Messages.Score) {
+          return mergeFrom((se.poochoo.proto.Messages.Score)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+      
+      public Builder mergeFrom(se.poochoo.proto.Messages.Score other) {
+        if (other == se.poochoo.proto.Messages.Score.getDefaultInstance()) return this;
+        if (other.hasScore()) {
+          setScore(other.getScore());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+      
+      public final boolean isInitialized() {
+        return true;
+      }
+      
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder(
+            this.getUnknownFields());
+        while (true) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              this.setUnknownFields(unknownFields.build());
+              onChanged();
+              return this;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                this.setUnknownFields(unknownFields.build());
+                onChanged();
+                return this;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              score_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      }
+      
+      private int bitField0_;
+      
+      // optional int32 score = 1;
+      private int score_ ;
+      public boolean hasScore() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      public int getScore() {
+        return score_;
+      }
+      public Builder setScore(int value) {
+        bitField0_ |= 0x00000001;
+        score_ = value;
+        onChanged();
+        return this;
+      }
+      public Builder clearScore() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        score_ = 0;
+        onChanged();
+        return this;
+      }
+      
+      // @@protoc_insertion_point(builder_scope:poochoo.Score)
+    }
+    
+    static {
+      defaultInstance = new Score(true);
+      defaultInstance.initFields();
+    }
+    
+    // @@protoc_insertion_point(class_scope:poochoo.Score)
   }
   
   public interface SmartListDataOrBuilder
@@ -5578,6 +6116,11 @@ public final class Messages {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_poochoo_ListItem_fieldAccessorTable;
   private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_poochoo_Score_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_poochoo_Score_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
     internal_static_poochoo_SmartListData_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -5614,22 +6157,24 @@ public final class Messages {
       "onType\022\022\n\nmultiplier\030\003 \001(\005\"S\n\rSelectionT" +
       "ype\022\014\n\010SUPPRESS\020\001\022\013\n\007PROMOTE\020\002\022\023\n\017BINARY" +
       "_SUPPRESS\020\003\022\022\n\016BINARY_PROMOTE\020\004\"!\n\023Smart" +
-      "ResponseHeader\022\n\n\002id\030\001 \001(\005\"\302\001\n\010ListItem\022" +
+      "ResponseHeader\022\n\n\002id\030\001 \001(\005\"\366\001\n\010ListItem\022" +
       "\025\n\rdepartureTime\030\001 \001(\t\022\025\n\rdepartureName\030" +
       "\002 \001(\t\022\020\n\010stopName\030\003 \001(\t\0222\n\013trafficType\030\004" +
-      " \001(\0162\035.poochoo.ListItem.TrafficType\"B\n\013T" +
-      "rafficType\022\t\n\005METRO\020\001\022\t\n\005TRAIN\020\002\022\010\n\004TRAM" +
-      "\020\003\022\007\n\003BUS\020\004\022\n\n\006UNKOWN\020\005\"`\n\rSmartListData" +
-      "\022\'\n\010selector\030\001 \001(\0132\025.poochoo.DataSelecto",
-      "r\022&\n\013displayItem\030\002 \001(\0132\021.poochoo.ListIte" +
-      "m\"\247\001\n\014SmartRequest\0222\n\rrequestHeader\030\001 \001(" +
-      "\0132\033.poochoo.SmartRequestHeader\0220\n\ndevice" +
-      "Data\030\002 \001(\0132\034.poochoo.SelectionDeviceData" +
-      "\0221\n\ruserSelection\030\003 \003(\0132\032.poochoo.Select" +
-      "ionUserData\"n\n\rSmartResponse\0223\n\rrequestH" +
-      "eader\030\001 \001(\0132\034.poochoo.SmartResponseHeade" +
-      "r\022(\n\010listData\030\002 \003(\0132\026.poochoo.SmartListD" +
-      "ataB\034\n\020se.poochoo.protoB\010Messages"
+      " \001(\0162\035.poochoo.ListItem.TrafficType\022\035\n\005s" +
+      "core\030\005 \001(\0132\016.poochoo.Score\022\023\n\013minutesLef" +
+      "t\030\006 \001(\005\"B\n\013TrafficType\022\t\n\005METRO\020\001\022\t\n\005TRA" +
+      "IN\020\002\022\010\n\004TRAM\020\003\022\007\n\003BUS\020\004\022\n\n\006UNKOWN\020\005\"\026\n\005S",
+      "core\022\r\n\005score\030\001 \001(\005\"`\n\rSmartListData\022\'\n\010" +
+      "selector\030\001 \001(\0132\025.poochoo.DataSelector\022&\n" +
+      "\013displayItem\030\002 \001(\0132\021.poochoo.ListItem\"\247\001" +
+      "\n\014SmartRequest\0222\n\rrequestHeader\030\001 \001(\0132\033." +
+      "poochoo.SmartRequestHeader\0220\n\ndeviceData" +
+      "\030\002 \001(\0132\034.poochoo.SelectionDeviceData\0221\n\r" +
+      "userSelection\030\003 \003(\0132\032.poochoo.SelectionU" +
+      "serData\"n\n\rSmartResponse\0223\n\rrequestHeade" +
+      "r\030\001 \001(\0132\034.poochoo.SmartResponseHeader\022(\n" +
+      "\010listData\030\002 \003(\0132\026.poochoo.SmartListDataB",
+      "\034\n\020se.poochoo.protoB\010Messages"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
@@ -5689,11 +6234,19 @@ public final class Messages {
           internal_static_poochoo_ListItem_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_poochoo_ListItem_descriptor,
-              new java.lang.String[] { "DepartureTime", "DepartureName", "StopName", "TrafficType", },
+              new java.lang.String[] { "DepartureTime", "DepartureName", "StopName", "TrafficType", "Score", "MinutesLeft", },
               se.poochoo.proto.Messages.ListItem.class,
               se.poochoo.proto.Messages.ListItem.Builder.class);
-          internal_static_poochoo_SmartListData_descriptor =
+          internal_static_poochoo_Score_descriptor =
             getDescriptor().getMessageTypes().get(6);
+          internal_static_poochoo_Score_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_poochoo_Score_descriptor,
+              new java.lang.String[] { "Score", },
+              se.poochoo.proto.Messages.Score.class,
+              se.poochoo.proto.Messages.Score.Builder.class);
+          internal_static_poochoo_SmartListData_descriptor =
+            getDescriptor().getMessageTypes().get(7);
           internal_static_poochoo_SmartListData_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_poochoo_SmartListData_descriptor,
@@ -5701,7 +6254,7 @@ public final class Messages {
               se.poochoo.proto.Messages.SmartListData.class,
               se.poochoo.proto.Messages.SmartListData.Builder.class);
           internal_static_poochoo_SmartRequest_descriptor =
-            getDescriptor().getMessageTypes().get(7);
+            getDescriptor().getMessageTypes().get(8);
           internal_static_poochoo_SmartRequest_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_poochoo_SmartRequest_descriptor,
@@ -5709,7 +6262,7 @@ public final class Messages {
               se.poochoo.proto.Messages.SmartRequest.class,
               se.poochoo.proto.Messages.SmartRequest.Builder.class);
           internal_static_poochoo_SmartResponse_descriptor =
-            getDescriptor().getMessageTypes().get(8);
+            getDescriptor().getMessageTypes().get(9);
           internal_static_poochoo_SmartResponse_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_poochoo_SmartResponse_descriptor,
