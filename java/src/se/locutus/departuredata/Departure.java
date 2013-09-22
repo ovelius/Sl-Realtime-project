@@ -8,6 +8,7 @@ import java.util.HashMap;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
+import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.DepartureStatistics;
 
 public class Departure implements Comparable<Departure>{
@@ -25,11 +26,12 @@ public class Departure implements Comparable<Departure>{
   protected String LineNumber = "";
   protected String DisplayTime = "";
   protected String StopAreaName = null;
+  protected TrafficType trafficType;
 
   public Departure() {};
-  public Departure(Node node, long sid, boolean extractStopArea) {
+  public Departure(Node node, long sid, boolean extractStopArea, TrafficType trafficType) {
     NodeList nodes = node.getChildNodes();
-
+    this.trafficType = trafficType;
     String TimeTabledDateTime = "";
     String ExpectedDateTime = "";
 
@@ -290,5 +292,8 @@ public class Departure implements Comparable<Departure>{
   }
   public boolean hasStopAreaName() {
     return StopAreaName != null;
+  }
+  public TrafficType getTrafficType() {
+    return trafficType;
   }
 }

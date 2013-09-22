@@ -73,7 +73,6 @@ public class PooChooRankingTest {
             .setStopName("Medborgarplatsen")
             .setTrafficType(TrafficType.BUS)
             .setMinutesLeft(0)
-            .setScore(Score.newBuilder().setScore(0))
             .build(),
         responseItems.get(0).getDisplayItem());
     assertEquals(
@@ -82,7 +81,6 @@ public class PooChooRankingTest {
             .setDepartureName("59 Norra Hammarbyhamnen")
             .setStopName("Medborgarplatsen")
             .setTrafficType(TrafficType.BUS)
-            .setScore(Score.newBuilder().setScore(0))
             .setMinutesLeft(0) // Test does not allow this :(
             .build(),
         responseItems.get(1).getDisplayItem());

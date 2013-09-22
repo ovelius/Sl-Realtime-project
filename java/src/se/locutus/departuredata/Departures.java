@@ -14,6 +14,7 @@ import org.w3c.dom.NodeList;
 import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
+import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.Constants;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
@@ -37,26 +38,41 @@ public class Departures {
     sid = Long.parseLong(siteId);
 
     for (int i =0; i<nodes.getLength(); i++) {
-      if (nodes.item(i).getNodeName().equals("LatestUpdate")) {
+      Node node = nodes.item(i);
+      if (node.getNodeName().equals("LatestUpdate")) {
         // TODO: Save update time?
       } else {
-        parseDep(nodes.item(i).getChildNodes());
+        TrafficType trafficType = fromNodeName(node.getNodeName());
+        parseDep(nodes.item(i).getChildNodes(), trafficType);
       }
     }
     Collections.sort(departures);
   }
 
+  private static TrafficType fromNodeName(String name) {
+    if ("Buses".equals(name)) {
+      return TrafficType.BUS;
+    } else if ("Trains".equals(name)) {
+      return TrafficType.TRAIN;
+    } else if ("Trams".equals(name)) {
+      return TrafficType.TRAM;
+    } else if ("Metros".equals(name)) {
+      return TrafficType.METRO;
+    }
+    return TrafficType.UNKOWN;
+  }
+
   protected Departures() {
   }
 
-  private void parseDep(NodeList list) {
+  private void parseDep(NodeList list, TrafficType type) {
     for (int i = 0; i < list.getLength(); i++) {
       Node n = list.item(i);
       if (!n.getNodeName().startsWith("#"))  {
         if( n.getNodeName().equals("fromErrorMessage")) {
           throw new RuntimeException(n.getTextContent()); 
         }
-        Departure departure = new Departure(n, sid, stopAreaName == null);
+        Departure departure = new Departure(n, sid, stopAreaName == null, type);
         // Extract the StopareaName from a single departure.
         if (departure.hasStopAreaName()) {
           stopAreaName = departure.getStopAreaName();

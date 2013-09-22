@@ -5,7 +5,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
-import se.locutus.db.TrafficTypes;
 import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.Departures;
 import se.locutus.departuredata.MetroDeparture;
@@ -49,13 +48,11 @@ public class DepartureSelector {
   }
 
   private SmartListData.Builder fromDeparture(long sid, String stopName, Departure departure) {
-    TrafficTypes.TrafficType trafficType = TrafficTypes.trafficTypeFromDepartureName(
-        departure.getLineNumber());
     return SmartListData.newBuilder()
         .setSelector(dataSelectorForDeparture(sid, departure))
         .setDisplayItem(ListItem.newBuilder()
             .setStopName(stopName)
-            .setTrafficType(trafficType.trafficTypeProto)
+            .setTrafficType(departure.getTrafficType().trafficTypeProto)
             .setDepartureName(departure.getLineNumber() + " " + departure.getDestination())
             .setDepartureTime(departure.getDisplayTime())
             .setMinutesLeft(departure.getMinute()));

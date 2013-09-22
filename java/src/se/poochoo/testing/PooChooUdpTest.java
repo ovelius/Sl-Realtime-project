@@ -130,7 +130,6 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
             .setStopName("Medborgarplatsen")
             .setTrafficType(TrafficType.BUS)
             .setMinutesLeft(0)
-            .setScore(Score.newBuilder().setScore(0))
             .build(),
         responseItems.get(0).getDisplayItem());
     assertEquals(
@@ -140,7 +139,6 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
             .setStopName("Medborgarplatsen")
             .setTrafficType(TrafficType.BUS)
             .setMinutesLeft(0) // Does does not allow this.
-            .setScore(Score.newBuilder().setScore(0))
             .build(),
         responseItems.get(1).getDisplayItem());
   }
