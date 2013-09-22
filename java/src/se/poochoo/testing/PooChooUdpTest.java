@@ -26,6 +26,7 @@ import se.poochoo.proto.Messages.ListItem.TrafficType;
 import se.poochoo.proto.Messages.SelectionUserData.SelectionType;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
+import se.poochoo.proto.Messages.Score;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartResponse;
@@ -128,6 +129,8 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
             .setDepartureName("66 Sofia")
             .setStopName("Medborgarplatsen")
             .setTrafficType(TrafficType.BUS)
+            .setMinutesLeft(0)
+            .setScore(Score.newBuilder().setScore(0))
             .build(),
         responseItems.get(0).getDisplayItem());
     assertEquals(
@@ -136,6 +139,8 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
             .setDepartureName("59 Norra Hammarbyhamnen")
             .setStopName("Medborgarplatsen")
             .setTrafficType(TrafficType.BUS)
+            .setMinutesLeft(0) // Does does not allow this.
+            .setScore(Score.newBuilder().setScore(0))
             .build(),
         responseItems.get(1).getDisplayItem());
   }

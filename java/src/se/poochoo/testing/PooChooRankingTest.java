@@ -17,6 +17,7 @@ import se.poochoo.SmartRequestHandler;
 import se.poochoo.StopSelector;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
+import se.poochoo.proto.Messages.Score;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
@@ -71,6 +72,8 @@ public class PooChooRankingTest {
             .setDepartureName("66 Sofia")
             .setStopName("Medborgarplatsen")
             .setTrafficType(TrafficType.BUS)
+            .setMinutesLeft(0)
+            .setScore(Score.newBuilder().setScore(0))
             .build(),
         responseItems.get(0).getDisplayItem());
     assertEquals(
@@ -79,6 +82,8 @@ public class PooChooRankingTest {
             .setDepartureName("59 Norra Hammarbyhamnen")
             .setStopName("Medborgarplatsen")
             .setTrafficType(TrafficType.BUS)
+            .setScore(Score.newBuilder().setScore(0))
+            .setMinutesLeft(0) // Test does not allow this :(
             .build(),
         responseItems.get(1).getDisplayItem());
   }

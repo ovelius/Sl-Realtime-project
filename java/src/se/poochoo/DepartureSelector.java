@@ -10,6 +10,7 @@ import se.locutus.departuredata.Departures;
 import se.locutus.departuredata.MetroDeparture;
 import se.locutus.departuredata.MetroDepartures;
 import se.poochoo.DepartureFetcher.StopDepartures;
+import se.poochoo.comparators.SmartListDataComparator;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.ListItem.TrafficType;
@@ -31,8 +32,9 @@ public class DepartureSelector {
         .setSelector(dataSelectorForMetroDeparture(sid, hash))
         .setDisplayItem(ListItem.newBuilder()
             .setStopName(stopName)
-            .setDepartureName(departure.getDisplayRow1())
+            .setDepartureName(departure.getLine1())
             .setDepartureTime(departure.getMinute() + " min")
+            .setMinutesLeft(departure.getMinute())
             .setTrafficType(TrafficType.METRO))
         .build();
   }
@@ -54,7 +56,8 @@ public class DepartureSelector {
             .setStopName(stopName)
             .setTrafficType(trafficType.trafficTypeProto)
             .setDepartureName(departure.getLineNumber() + " " + departure.getDestination())
-            .setDepartureTime(departure.getDisplayTime()))
+            .setDepartureTime(departure.getDisplayTime())
+            .setMinutesLeft(departure.getMinute()))
         .build();
   }
 
@@ -80,13 +83,12 @@ public class DepartureSelector {
     }
   }
 
-  public List<SmartListData> selectFromDepartures(Map<Long, StopDepartures> allDepartures,
+  public List<SmartListData.Builder> selectFromDepartures(Map<Long, StopDepartures> allDepartures,
       List<SelectionUserData> userData) {
     List<SmartListData> list = new ArrayList<SmartListData>();
     for (Map.Entry<Long, StopDepartures> departureEntry : allDepartures.entrySet()) {
       populateListWith(departureEntry.getKey(), departureEntry.getValue(), list);
     }
-    // TODO: Sort departures according to SelectionUserData before returning it.
-    return list;
+    return SmartListDataComparator.sortAndAssignScore(list, userData);
   }
 }

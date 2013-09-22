@@ -49,11 +49,13 @@ public class SmartRequestHandler {
         departureFetcher.getDeparturesFor(stopsToLoadDeparturesFrom);
 
     // From all the data we got, sort and determine the ones we should send to the user.
-    List<SmartListData> sortedListData = departureSelector.selectFromDepartures(
+    List<SmartListData.Builder> sortedListData = departureSelector.selectFromDepartures(
         allDepartures, request.getUserSelectionList()); 
 
     // Finally build the response.
-    response.addAllListData(sortedListData);
+    for (SmartListData.Builder smartListDataItem : sortedListData) {
+      response.addListData(smartListDataItem); 
+    }
     return response.build();
   }
 

@@ -1,10 +1,12 @@
 package se.poochoo;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
+import se.poochoo.comparators.PositionMappingComparator;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 import se.poochoo.proto.Messages.SelectionUserData;
@@ -15,42 +17,48 @@ public class StopSelector {
   // We will never select data from more than this many stops.
   private final int MAX_STOPS = 3; 
 
-  private void findNearbyStops(ArrayList<Long> stopIds, Position position) {
+  private void findNearbyStops(ArrayList<PositionMapping> stopIds,
+      Position position,
+      List<SelectionUserData> userData) {
     // TODO: Change this API in PositionCache.
     List<PositionMapping> stops =
         PositionCache.findByCoordinates(position.getLat(), position.getLng(), 0);
 
     for (PositionMapping mapping : stops) {
-      // TODO: Don't allow more than two stops at the moment.
-      if (stopIds.size() >= MAX_STOPS) {
-        break;
-      }
-      stopIds.add(mapping.getSid());
+      stopIds.add(mapping);
     }
   }
 
   public List<Long> selectStopsFromQuery(SelectionDeviceData deviceData,
       List<SelectionUserData> userData) {
-    ArrayList<Long> stopIds = new ArrayList<Long>();
+    ArrayList<PositionMapping> stops = new ArrayList<PositionMapping>();
     if (deviceData.hasPosition()) {
-      findNearbyStops(stopIds, deviceData.getPosition());
+      findNearbyStops(stops, deviceData.getPosition(), userData);
     }
 
-    // TODO: Use the SelectionUserData to select stops.
-    if (stopIds.size() < MAX_STOPS && userData != null) {
+    if (userData != null) {
+      // Add our user promotions.
       for (SelectionUserData selectionData : userData) {
-        if (stopIds.size() >= MAX_STOPS) {
-          break;
-        }
         Long sid = selectionData.getDataSelector().getSid();
+        if (!selectionData.getDataSelector().hasResourceHash()) {
         SelectionType selectionType = selectionData.getSelectionType();
-        if (selectionType == SelectionType.BINARY_PROMOTE ||
-            selectionType == SelectionType.PROMOTE) {
-          stopIds.add(sid);
+          if (selectionType == SelectionType.BINARY_PROMOTE ||
+              selectionType == SelectionType.PROMOTE) {
+              stops.add(PositionCache.getAndVerifyMapping(sid));
+          }
         }
       }
     }
 
+    Collections.sort(stops, new PositionMappingComparator(userData, deviceData));
+
+    List<Long> stopIds = new ArrayList<Long>();
+    for (PositionMapping mapping : stops) {
+      if (stopIds.size() >= MAX_STOPS) {
+        break;
+      }
+      stopIds.add(mapping.getSid());
+    }
     return stopIds;
   }
 }

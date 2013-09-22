@@ -154,7 +154,8 @@ public class PosCalc {
       if( list.size()< 2) return list;
       ArrayList<PositionP> newList = new ArrayList<PositionP>();
       for( PositionMapping m : list) {
-        newList.add(new PositionP  (   m.getRealDistance(lat, lng), m ,subwayPendelPenalty,trafficPriority ));
+        newList.add(new PositionP(
+            m.getRealDistance(lat, lng), m, subwayPendelPenalty, trafficPriority ));
       }
       Collections.sort(newList);
       ArrayList<PositionMapping> res = new ArrayList<PositionMapping>();

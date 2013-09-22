@@ -195,6 +195,10 @@ public class MetroDeparture extends Departure {
     }
   }
 
+  public String getLine1() {
+    return line1;
+  }
+
   public String getDisplayRow1() {
     return DisplayRow1;
   }
