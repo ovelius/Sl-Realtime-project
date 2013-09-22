@@ -32,6 +32,7 @@ public class CustomBaseAdapter extends BaseAdapter {
         TextView stationText;
         TextView directionText;
         TextView messageText;
+        TextView rowDebugText;
     }
 
     public View getView(int position, View convertView, ViewGroup parent) {
@@ -47,6 +48,8 @@ public class CustomBaseAdapter extends BaseAdapter {
             holder.messageText = (TextView) convertView.findViewById(R.id.messagetext);
             holder.timeText = (TextView) convertView.findViewById(R.id.timetext);
             holder.typeImage = (ImageView) convertView.findViewById(R.id.typeimage);
+            holder.rowDebugText = (TextView) convertView.findViewById(R.id.rowdebugtext);
+
             convertView.setTag(holder);
         }
         else {
@@ -59,6 +62,7 @@ public class CustomBaseAdapter extends BaseAdapter {
         holder.stationText.setText(rowItem.getstationText());
         holder.messageText.setText(rowItem.getmessageText());
         holder.timeText.setText(rowItem.gettimeText());
+        holder.rowDebugText.setText(rowItem.getRowDebugText());
 
         holder.typeImage.setImageResource(rowItem.gettypeImage());
 

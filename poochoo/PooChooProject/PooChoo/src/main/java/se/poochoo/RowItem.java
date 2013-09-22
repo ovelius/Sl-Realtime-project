@@ -15,7 +15,8 @@ public class RowItem {
             listItem.getDepartureTime(),
             listItem.getStopName(),
             listItem.getDepartureName(),
-            "Not supported");
+            "Not supported",
+            listItem.getScore().toString());
     }
 
     private static Map<ListItem.TrafficType, Integer> TRAFFIC_TYPE_TO_ICON = new HashMap<ListItem.TrafficType, Integer>();
@@ -33,13 +34,15 @@ public class RowItem {
     private String stationText;
     private String directionText;
     private String messageText;
+    private String rowDebugText;
 
-    public RowItem(int typeImage, String timeText, String stationText, String directionText, String messageText) {
+    public RowItem(int typeImage, String timeText, String stationText, String directionText, String messageText, String rowDebugText) {
         this.typeImage = typeImage;
         this.timeText = timeText;
         this.stationText = stationText;
         this.directionText = directionText;
         this.messageText = messageText;
+        this.rowDebugText = rowDebugText;
     }
     public int gettypeImage() {
         return typeImage;
@@ -71,8 +74,14 @@ public class RowItem {
     public void setmessageText(String messageText) {
         this.messageText = messageText;
     }
+    public String getRowDebugText() {
+        return rowDebugText;
+    }
+    public void setRowDebugText(String rowDebugText) {
+        this.rowDebugText = rowDebugText;
+    }
     @Override
     public String toString() {
-        return timeText + "\n" + stationText + directionText + messageText;
+        return timeText + "\n" + stationText + directionText + messageText + rowDebugText;
     }
 }
