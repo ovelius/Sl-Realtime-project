@@ -31,6 +31,7 @@ message SelectionDeviceData {
   message Position {
     required double lat = 1;
     required double lng = 2;
+    optional int32 accuracy = 3;
   }
   optional Position position = 1;
 }
@@ -47,6 +48,7 @@ message SelectionUserData {
   }
   // The type of selector.
   optional SelectionType selectionType = 2;
+  optional int32 multiplier = 3;
 }
 
 message SmartResponseHeader {

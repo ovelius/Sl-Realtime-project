@@ -901,6 +901,10 @@ public final class Messages {
       // required double lng = 2;
       boolean hasLng();
       double getLng();
+      
+      // optional int32 accuracy = 3;
+      boolean hasAccuracy();
+      int getAccuracy();
     }
     public static final class Position extends
         com.google.protobuf.GeneratedMessage
@@ -951,9 +955,20 @@ public final class Messages {
         return lng_;
       }
       
+      // optional int32 accuracy = 3;
+      public static final int ACCURACY_FIELD_NUMBER = 3;
+      private int accuracy_;
+      public boolean hasAccuracy() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      public int getAccuracy() {
+        return accuracy_;
+      }
+      
       private void initFields() {
         lat_ = 0D;
         lng_ = 0D;
+        accuracy_ = 0;
       }
       private byte memoizedIsInitialized = -1;
       public final boolean isInitialized() {
@@ -981,6 +996,9 @@ public final class Messages {
         if (((bitField0_ & 0x00000002) == 0x00000002)) {
           output.writeDouble(2, lng_);
         }
+        if (((bitField0_ & 0x00000004) == 0x00000004)) {
+          output.writeInt32(3, accuracy_);
+        }
         getUnknownFields().writeTo(output);
       }
       
@@ -997,6 +1015,10 @@ public final class Messages {
         if (((bitField0_ & 0x00000002) == 0x00000002)) {
           size += com.google.protobuf.CodedOutputStream
             .computeDoubleSize(2, lng_);
+        }
+        if (((bitField0_ & 0x00000004) == 0x00000004)) {
+          size += com.google.protobuf.CodedOutputStream
+            .computeInt32Size(3, accuracy_);
         }
         size += getUnknownFields().getSerializedSize();
         memoizedSerializedSize = size;
@@ -1126,6 +1148,8 @@ public final class Messages {
           bitField0_ = (bitField0_ & ~0x00000001);
           lng_ = 0D;
           bitField0_ = (bitField0_ & ~0x00000002);
+          accuracy_ = 0;
+          bitField0_ = (bitField0_ & ~0x00000004);
           return this;
         }
         
@@ -1172,6 +1196,10 @@ public final class Messages {
             to_bitField0_ |= 0x00000002;
           }
           result.lng_ = lng_;
+          if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+            to_bitField0_ |= 0x00000004;
+          }
+          result.accuracy_ = accuracy_;
           result.bitField0_ = to_bitField0_;
           onBuilt();
           return result;
@@ -1193,6 +1221,9 @@ public final class Messages {
           }
           if (other.hasLng()) {
             setLng(other.getLng());
+          }
+          if (other.hasAccuracy()) {
+            setAccuracy(other.getAccuracy());
           }
           this.mergeUnknownFields(other.getUnknownFields());
           return this;
@@ -1243,6 +1274,11 @@ public final class Messages {
                 lng_ = input.readDouble();
                 break;
               }
+              case 24: {
+                bitField0_ |= 0x00000004;
+                accuracy_ = input.readInt32();
+                break;
+              }
             }
           }
         }
@@ -1287,6 +1323,27 @@ public final class Messages {
         public Builder clearLng() {
           bitField0_ = (bitField0_ & ~0x00000002);
           lng_ = 0D;
+          onChanged();
+          return this;
+        }
+        
+        // optional int32 accuracy = 3;
+        private int accuracy_ ;
+        public boolean hasAccuracy() {
+          return ((bitField0_ & 0x00000004) == 0x00000004);
+        }
+        public int getAccuracy() {
+          return accuracy_;
+        }
+        public Builder setAccuracy(int value) {
+          bitField0_ |= 0x00000004;
+          accuracy_ = value;
+          onChanged();
+          return this;
+        }
+        public Builder clearAccuracy() {
+          bitField0_ = (bitField0_ & ~0x00000004);
+          accuracy_ = 0;
           onChanged();
           return this;
         }
@@ -1713,6 +1770,10 @@ public final class Messages {
     // optional .poochoo.SelectionUserData.SelectionType selectionType = 2;
     boolean hasSelectionType();
     se.poochoo.proto.Messages.SelectionUserData.SelectionType getSelectionType();
+    
+    // optional int32 multiplier = 3;
+    boolean hasMultiplier();
+    int getMultiplier();
   }
   public static final class SelectionUserData extends
       com.google.protobuf.GeneratedMessage
@@ -1841,9 +1902,20 @@ public final class Messages {
       return selectionType_;
     }
     
+    // optional int32 multiplier = 3;
+    public static final int MULTIPLIER_FIELD_NUMBER = 3;
+    private int multiplier_;
+    public boolean hasMultiplier() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    public int getMultiplier() {
+      return multiplier_;
+    }
+    
     private void initFields() {
       dataSelector_ = se.poochoo.proto.Messages.DataSelector.getDefaultInstance();
       selectionType_ = se.poochoo.proto.Messages.SelectionUserData.SelectionType.SUPPRESS;
+      multiplier_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -1863,6 +1935,9 @@ public final class Messages {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeEnum(2, selectionType_.getNumber());
       }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt32(3, multiplier_);
+      }
       getUnknownFields().writeTo(output);
     }
     
@@ -1879,6 +1954,10 @@ public final class Messages {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(2, selectionType_.getNumber());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, multiplier_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -2013,6 +2092,8 @@ public final class Messages {
         bitField0_ = (bitField0_ & ~0x00000001);
         selectionType_ = se.poochoo.proto.Messages.SelectionUserData.SelectionType.SUPPRESS;
         bitField0_ = (bitField0_ & ~0x00000002);
+        multiplier_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
       
@@ -2063,6 +2144,10 @@ public final class Messages {
           to_bitField0_ |= 0x00000002;
         }
         result.selectionType_ = selectionType_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.multiplier_ = multiplier_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -2084,6 +2169,9 @@ public final class Messages {
         }
         if (other.hasSelectionType()) {
           setSelectionType(other.getSelectionType());
+        }
+        if (other.hasMultiplier()) {
+          setMultiplier(other.getMultiplier());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -2134,6 +2222,11 @@ public final class Messages {
                 bitField0_ |= 0x00000002;
                 selectionType_ = value;
               }
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              multiplier_ = input.readInt32();
               break;
             }
           }
@@ -2252,6 +2345,27 @@ public final class Messages {
       public Builder clearSelectionType() {
         bitField0_ = (bitField0_ & ~0x00000002);
         selectionType_ = se.poochoo.proto.Messages.SelectionUserData.SelectionType.SUPPRESS;
+        onChanged();
+        return this;
+      }
+      
+      // optional int32 multiplier = 3;
+      private int multiplier_ ;
+      public boolean hasMultiplier() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      public int getMultiplier() {
+        return multiplier_;
+      }
+      public Builder setMultiplier(int value) {
+        bitField0_ |= 0x00000004;
+        multiplier_ = value;
+        onChanged();
+        return this;
+      }
+      public Builder clearMultiplier() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        multiplier_ = 0;
         onChanged();
         return this;
       }
@@ -5490,31 +5604,32 @@ public final class Messages {
       "\n\rpoochoo.proto\022\007poochoo\"-\n\022SmartRequest" +
       "Header\022\013\n\003api\030\001 \001(\005\022\n\n\002id\030\002 \001(\005\"@\n\014DataS" +
       "elector\022\013\n\003sid\030\001 \001(\003\022\024\n\014resourceHash\030\002 \001" +
-      "(\005\022\r\n\005metro\030\003 \001(\010\"t\n\023SelectionDeviceData" +
-      "\0227\n\010position\030\001 \001(\0132%.poochoo.SelectionDe" +
-      "viceData.Position\032$\n\010Position\022\013\n\003lat\030\001 \002" +
-      "(\001\022\013\n\003lng\030\002 \002(\001\"\326\001\n\021SelectionUserData\022+\n" +
-      "\014dataSelector\030\001 \001(\0132\025.poochoo.DataSelect" +
-      "or\022?\n\rselectionType\030\002 \001(\0162(.poochoo.Sele" +
-      "ctionUserData.SelectionType\"S\n\rSelection",
-      "Type\022\014\n\010SUPPRESS\020\001\022\013\n\007PROMOTE\020\002\022\023\n\017BINAR" +
-      "Y_SUPPRESS\020\003\022\022\n\016BINARY_PROMOTE\020\004\"!\n\023Smar" +
-      "tResponseHeader\022\n\n\002id\030\001 \001(\005\"\302\001\n\010ListItem" +
-      "\022\025\n\rdepartureTime\030\001 \001(\t\022\025\n\rdepartureName" +
-      "\030\002 \001(\t\022\020\n\010stopName\030\003 \001(\t\0222\n\013trafficType\030" +
-      "\004 \001(\0162\035.poochoo.ListItem.TrafficType\"B\n\013" +
-      "TrafficType\022\t\n\005METRO\020\001\022\t\n\005TRAIN\020\002\022\010\n\004TRA" +
-      "M\020\003\022\007\n\003BUS\020\004\022\n\n\006UNKOWN\020\005\"`\n\rSmartListDat" +
-      "a\022\'\n\010selector\030\001 \001(\0132\025.poochoo.DataSelect" +
-      "or\022&\n\013displayItem\030\002 \001(\0132\021.poochoo.ListIt",
-      "em\"\247\001\n\014SmartRequest\0222\n\rrequestHeader\030\001 \001" +
-      "(\0132\033.poochoo.SmartRequestHeader\0220\n\ndevic" +
-      "eData\030\002 \001(\0132\034.poochoo.SelectionDeviceDat" +
-      "a\0221\n\ruserSelection\030\003 \003(\0132\032.poochoo.Selec" +
-      "tionUserData\"n\n\rSmartResponse\0223\n\rrequest" +
-      "Header\030\001 \001(\0132\034.poochoo.SmartResponseHead" +
-      "er\022(\n\010listData\030\002 \003(\0132\026.poochoo.SmartList" +
-      "DataB\034\n\020se.poochoo.protoB\010Messages"
+      "(\005\022\r\n\005metro\030\003 \001(\010\"\206\001\n\023SelectionDeviceDat" +
+      "a\0227\n\010position\030\001 \001(\0132%.poochoo.SelectionD" +
+      "eviceData.Position\0326\n\010Position\022\013\n\003lat\030\001 " +
+      "\002(\001\022\013\n\003lng\030\002 \002(\001\022\020\n\010accuracy\030\003 \001(\005\"\352\001\n\021S" +
+      "electionUserData\022+\n\014dataSelector\030\001 \001(\0132\025" +
+      ".poochoo.DataSelector\022?\n\rselectionType\030\002" +
+      " \001(\0162(.poochoo.SelectionUserData.Selecti",
+      "onType\022\022\n\nmultiplier\030\003 \001(\005\"S\n\rSelectionT" +
+      "ype\022\014\n\010SUPPRESS\020\001\022\013\n\007PROMOTE\020\002\022\023\n\017BINARY" +
+      "_SUPPRESS\020\003\022\022\n\016BINARY_PROMOTE\020\004\"!\n\023Smart" +
+      "ResponseHeader\022\n\n\002id\030\001 \001(\005\"\302\001\n\010ListItem\022" +
+      "\025\n\rdepartureTime\030\001 \001(\t\022\025\n\rdepartureName\030" +
+      "\002 \001(\t\022\020\n\010stopName\030\003 \001(\t\0222\n\013trafficType\030\004" +
+      " \001(\0162\035.poochoo.ListItem.TrafficType\"B\n\013T" +
+      "rafficType\022\t\n\005METRO\020\001\022\t\n\005TRAIN\020\002\022\010\n\004TRAM" +
+      "\020\003\022\007\n\003BUS\020\004\022\n\n\006UNKOWN\020\005\"`\n\rSmartListData" +
+      "\022\'\n\010selector\030\001 \001(\0132\025.poochoo.DataSelecto",
+      "r\022&\n\013displayItem\030\002 \001(\0132\021.poochoo.ListIte" +
+      "m\"\247\001\n\014SmartRequest\0222\n\rrequestHeader\030\001 \001(" +
+      "\0132\033.poochoo.SmartRequestHeader\0220\n\ndevice" +
+      "Data\030\002 \001(\0132\034.poochoo.SelectionDeviceData" +
+      "\0221\n\ruserSelection\030\003 \003(\0132\032.poochoo.Select" +
+      "ionUserData\"n\n\rSmartResponse\0223\n\rrequestH" +
+      "eader\030\001 \001(\0132\034.poochoo.SmartResponseHeade" +
+      "r\022(\n\010listData\030\002 \003(\0132\026.poochoo.SmartListD" +
+      "ataB\034\n\020se.poochoo.protoB\010Messages"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
@@ -5550,7 +5665,7 @@ public final class Messages {
           internal_static_poochoo_SelectionDeviceData_Position_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_poochoo_SelectionDeviceData_Position_descriptor,
-              new java.lang.String[] { "Lat", "Lng", },
+              new java.lang.String[] { "Lat", "Lng", "Accuracy", },
               se.poochoo.proto.Messages.SelectionDeviceData.Position.class,
               se.poochoo.proto.Messages.SelectionDeviceData.Position.Builder.class);
           internal_static_poochoo_SelectionUserData_descriptor =
@@ -5558,7 +5673,7 @@ public final class Messages {
           internal_static_poochoo_SelectionUserData_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_poochoo_SelectionUserData_descriptor,
-              new java.lang.String[] { "DataSelector", "SelectionType", },
+              new java.lang.String[] { "DataSelector", "SelectionType", "Multiplier", },
               se.poochoo.proto.Messages.SelectionUserData.class,
               se.poochoo.proto.Messages.SelectionUserData.Builder.class);
           internal_static_poochoo_SmartResponseHeader_descriptor =
