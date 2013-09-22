@@ -129,12 +129,7 @@ public class MainActivity extends Activity  implements
 
         for (SmartListData listDataItem :  response.getListDataList()) {
             ListItem item = listDataItem.getDisplayItem();
-            RowItem row = new RowItem(
-                    typeImages[0], // Type not supported.
-                    item.getDepartureTime(),
-                    item.getDepartureName(),
-                    item.getDepartureName(),
-                    "Not supported");
+            RowItem row = RowItem.fromListItemProto(item);
             rowItems.add(row);
         }
         listView = (ListView) findViewById(R.id.list);
@@ -143,7 +138,6 @@ public class MainActivity extends Activity  implements
         listView.setOnItemClickListener(this);
         showToast("Loaded " + response.getListDataCount() + " items from server");
     }
-//TODO Theo: RowItem.fromListItemProto does something with rowitem insead of below
     private void populateWithMockData() {
         rowItems = new ArrayList<RowItem>();
         for (int i = 0; i < timeTexts.length; i++) {

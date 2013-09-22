@@ -24,14 +24,16 @@ public class BetaActivity extends Activity {
 
         AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(
                 context);
-        final EditText betaEditText = new EditText(this);
+        final EditText wantBetaEditText = new EditText(this);
+        final EditText gotBetaEditText = new EditText(this);
 
 
         alertDialogBuilder
                 .setIcon(R.drawable.action_beta)
                 .setTitle("Beta application feedback")
                 .setMessage("Please describe your problem. We've attached the context of your app to this message.")
-                .setView(betaEditText)
+                .setView(wantBetaEditText)
+                .setView(gotBetaEditText)
                 .setCancelable(true)
                 .setPositiveButton("Send", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
@@ -39,7 +41,8 @@ public class BetaActivity extends Activity {
                         //Take string from edittext and
                         //TODO: context
                         // do something with it
-                        String betaProblemDesctiption = betaEditText.getText().toString();
+                        String stringWantBetaEditText = wantBetaEditText.getText().toString();
+                        String stringGotBetaEditText = gotBetaEditText.getText().toString();
                         //Then
                         // close current activity
                         BetaActivity.this.finish();
