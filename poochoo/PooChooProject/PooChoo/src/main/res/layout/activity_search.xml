@@ -9,8 +9,12 @@
         android:layout_height="wrap_content"
         android:text="Search" />
 
-
-
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="New Button"
+        android:id="@+id/testLoadButton"
+        android:layout_gravity="left|center_vertical" />
 
 
 </LinearLayout>

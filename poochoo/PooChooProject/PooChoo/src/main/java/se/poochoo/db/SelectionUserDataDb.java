@@ -23,7 +23,7 @@ public class SelectionUserDataDb extends SQLiteOpenHelper {
             METRO_COLUMN + " INTEGER DEFAULT 0," + // Column 2
             SELECTION_COLUMN + " INTEGER NOT NULL," + // Column 3
             MULTIPLIER_COLUMN + " INTEGER DEFAULT 1," + // Column 4
-            "PRIMARY KEY (sid, resourceHash, metro);";
+            "PRIMARY KEY (sid, resourceHash, metro));";
 
     public SelectionUserDataDb(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);

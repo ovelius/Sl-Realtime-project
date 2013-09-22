@@ -15,6 +15,7 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemClickListener;
 import android.widget.ListView;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import java.net.SocketException;
@@ -51,6 +52,8 @@ public class MainActivity extends Activity  implements
     private List<RowItem> rowItems;
     private UdpProtoSocket socket;
     private ProgressDialog progressDialog;
+
+
 
     /** Called when the activity is first created. */
     @Override
@@ -93,7 +96,9 @@ public class MainActivity extends Activity  implements
     }
 
     private void loadDataFromServer() {
-        progressDialog = ProgressDialog.show(this, "Loading server data", "Boogie boogie hedgehog", true);
+        //progressDialog = ProgressDialog.show(this, "Loading server data", "Boogie boogie hedgehog", true);
+        ProgressBar dataLoadProgress = (ProgressBar) findViewById(R.id.dataLoadProgress);
+        dataLoadProgress.setVisibility(View.VISIBLE);
         new Thread(new Runnable() {
             @Override
             public void run()
@@ -121,7 +126,9 @@ public class MainActivity extends Activity  implements
                         } else {
                             showToast("Response is null :*(");
                         }
-                        progressDialog.dismiss();
+                        //progressDialog.dismiss();
+                        ProgressBar dataLoadProgress = (ProgressBar) findViewById(R.id.dataLoadProgress);
+                        dataLoadProgress.setVisibility(View.GONE);
                     }
                 });
             }

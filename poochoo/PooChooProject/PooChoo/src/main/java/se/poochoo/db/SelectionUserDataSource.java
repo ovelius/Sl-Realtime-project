@@ -79,7 +79,7 @@ public class SelectionUserDataSource {
 
         // TODO: Make this nicer. null null null null... ?? Limit ?
         Cursor cursor = database.query(
-                SelectionUserDataDb.TABLE_NAME, null, null, null, null, null, "1000000");
+                SelectionUserDataDb.TABLE_NAME, null, null, null, null, null, null);
         cursor.moveToFirst();
         while (!cursor.isAfterLast()) {
             selectionDataList.add(fromCursor(cursor));

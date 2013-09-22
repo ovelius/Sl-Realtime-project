@@ -53,19 +53,21 @@ public class DialogActivity extends Activity {
                         DialogActivity.this.finish();
                     }
                 })
-                .setNeutralButton("Share",new DialogInterface.OnClickListener() {
+                .setNeutralButton("Fav(Share)",new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog,int id) {
                         // if this button is clicked, just close
                         // the dialog box and do nothing
-                        Toast.makeText(context, "SHARE", Toast.LENGTH_SHORT)
+                        Toast.makeText(context, "Fav(Share)", Toast.LENGTH_SHORT)
                                 .show();
+
                     }
                 })
-                .setNegativeButton("Go to app", new DialogInterface.OnClickListener() {
+                .setNegativeButton("Swype(Go2app)", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
                         // if this button is clicked, just close
                         // the dialog box and do nothing
-                        DialogActivity.this.finish();
+                        Toast.makeText(context, "Swype(Go2app)", Toast.LENGTH_SHORT)
+                                .show();
 
                     }
                 });
