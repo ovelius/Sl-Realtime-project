@@ -244,22 +244,4 @@ public class MainActivity extends Activity  implements
         return true;
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

@@ -6,7 +6,12 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.SearchView;
 import android.widget.Toast;
 
 /**
@@ -24,8 +29,8 @@ public class BetaActivity extends Activity {
 
         AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(
                 context);
+
         final EditText wantBetaEditText = new EditText(this);
-        final EditText gotBetaEditText = new EditText(this);
 
 
         alertDialogBuilder
@@ -33,7 +38,6 @@ public class BetaActivity extends Activity {
                 .setTitle("Beta application feedback")
                 .setMessage("Please describe your problem. We've attached the context of your app to this message.")
                 .setView(wantBetaEditText)
-                .setView(gotBetaEditText)
                 .setCancelable(true)
                 .setPositiveButton("Send", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
@@ -42,7 +46,7 @@ public class BetaActivity extends Activity {
                         //TODO: context
                         // do something with it
                         String stringWantBetaEditText = wantBetaEditText.getText().toString();
-                        String stringGotBetaEditText = gotBetaEditText.getText().toString();
+
                         //Then
                         // close current activity
                         BetaActivity.this.finish();
@@ -128,4 +132,8 @@ public class BetaActivity extends Activity {
         super.onDestroy();
         // The activity is about to be destroyed.
     }
+
+
+
+
 }
