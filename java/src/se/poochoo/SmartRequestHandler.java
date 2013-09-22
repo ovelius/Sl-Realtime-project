@@ -12,10 +12,17 @@ import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.SmartResponseHeader;
 
 public class SmartRequestHandler {
-  // TODO: Don't construct these inline.
-  private StopSelector stopSelector = new StopSelector();
-  private DepartureFetcher departureFetcher = new DepartureFetcher();
-  private DepartureSelector departureSelector = new DepartureSelector();
+
+  private StopSelector stopSelector;
+  private DepartureFetcher departureFetcher;
+  private DepartureSelector departureSelector;
+
+  public SmartRequestHandler(StopSelector stopSelector,
+      DepartureFetcher departureFetcher, DepartureSelector departureSelector) {
+    this.stopSelector = stopSelector;
+    this.departureFetcher = departureFetcher;
+    this.departureSelector = departureSelector;
+  }
 
   public SmartResponse handle(SmartRequest request) {
     int requestId = request.getRequestHeader().getId();
@@ -32,7 +39,7 @@ public class SmartRequestHandler {
     }
   }
 
-  public SmartResponse handleInternal(SmartResponse.Builder response, SmartRequest request) {
+  private SmartResponse handleInternal(SmartResponse.Builder response, SmartRequest request) {
     // Determine what stops we should fetch departures for.
     List<Long> stopsToLoadDeparturesFrom = stopSelector.selectStopsFromQuery(
         request.getDeviceData(), request.getUserSelectionList());

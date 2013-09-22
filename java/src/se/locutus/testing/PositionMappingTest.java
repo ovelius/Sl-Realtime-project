@@ -39,6 +39,7 @@ public class PositionMappingTest {
     new MetroDepartures("1002");
     m = new PositionMapping(1002);
     assertEquals(3, m.getTrafficTypes());
+    SQLWrapper.close();
   }
 
   @Test
@@ -55,5 +56,6 @@ public class PositionMappingTest {
     new MetroDepartures("1002");
     m = new PositionMapping(1002);
     assertEquals(1, m.getTrafficTypes());
+    SQLWrapper.close();
   }
 }

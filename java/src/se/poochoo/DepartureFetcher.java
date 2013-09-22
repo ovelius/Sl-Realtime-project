@@ -32,10 +32,10 @@ public class DepartureFetcher {
     PositionMapping mapping = PositionCache.getAndVerifyMapping(sid);
     MetroDepartures metroDepartures = null;
     Departures departures =
-        SynchronousDataFetcher.getDepartureInstance().fetchFromRemoteServer(String.valueOf(sid));
+        SynchronousDataFetcher.getDepartureInstance().get(String.valueOf(sid));
     if (!mapping.isTrafficSet() || mapping.hasTrafficType(TrafficType.METRO)) {
       metroDepartures = (MetroDepartures) SynchronousDataFetcher.getMetroInstance()
-          .fetchFromRemoteServer(String.valueOf(sid));
+          .get(String.valueOf(sid));
     }
     return new StopDepartures(departures, metroDepartures);
   }

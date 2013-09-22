@@ -111,7 +111,7 @@ public class SynchronousDataFetcher {
     }
   }
 
-  private Departures get(String siteId) {
+  public Departures get(String siteId) {
     return get(siteId, null, -1);
   }
   private Departures getDepartures(String siteId, String[] dep) {
@@ -139,7 +139,7 @@ public class SynchronousDataFetcher {
     cache.clear();
   }
 
-  public Departures fetchFromRemoteServer(String siteId) {
+  private Departures fetchFromRemoteServer(String siteId) {
     Debug.print(SynchronousDataFetcher.class, "Getting lock...");
     Object siteLock = locks.get(siteId);
     if (siteLock == null) {

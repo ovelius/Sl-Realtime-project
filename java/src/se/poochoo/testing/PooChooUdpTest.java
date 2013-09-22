@@ -6,7 +6,6 @@ import static org.junit.Assert.assertTrue;
 
 import java.io.File;
 import java.io.IOException;
-import java.net.InetAddress;
 import java.net.SocketException;
 import java.net.UnknownHostException;
 import java.util.List;
@@ -17,7 +16,6 @@ import org.junit.Ignore;
 import org.junit.Test;
 
 import se.locutus.connection.DocumentManager;
-import se.locutus.db.PositionCache;
 import se.locutus.db.SQLWrapper;
 import se.locutus.departuredata.Departures;
 import se.locutus.testing.UdpProtoSocketTest;
@@ -40,7 +38,7 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
   @Before
   public void setUp() throws SocketException, UnknownHostException {
     // Test against the real server ?
-    // localhost = InetAddress.getByName("anka.locutus.se");
+    // localhost = java.net.InetAddress.getByName("anka.locutus.se");
     super.setUp();
     Departures.FILTER_EXPIRED_DEPARTURES = false;
     SQLWrapper.testModeOn();
@@ -92,7 +90,7 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
   }
 
   @Test
-  @Ignore // Test is meant to run against server.
+  @Ignore // Test is meant to run against the server.
   public void testAgainstServerErrorRequest() throws IOException {
     SmartRequest.Builder request = buildStandardSmartRequest();
     request.setDeviceData(SelectionDeviceData.newBuilder()

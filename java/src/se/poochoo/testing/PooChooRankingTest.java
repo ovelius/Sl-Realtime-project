@@ -1,0 +1,85 @@
+package se.poochoo.testing;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
+import java.io.File;
+import java.util.List;
+
+import org.junit.Before;
+import org.junit.Test;
+
+import se.locutus.connection.DocumentManager;
+import se.poochoo.DepartureFetcher;
+import se.poochoo.DepartureSelector;
+import se.poochoo.SmartRequestHandler;
+import se.poochoo.StopSelector;
+import se.poochoo.proto.Messages.DataSelector;
+import se.poochoo.proto.Messages.ListItem;
+import se.poochoo.proto.Messages.SelectionDeviceData;
+import se.poochoo.proto.Messages.SmartListData;
+import se.poochoo.proto.Messages.SmartRequest;
+import se.poochoo.proto.Messages.SmartRequestHeader;
+import se.poochoo.proto.Messages.SmartResponse;
+import se.poochoo.proto.Messages.ListItem.TrafficType;
+import se.poochoo.proto.Messages.SelectionUserData.SelectionType;
+
+public class PooChooRankingTest {
+
+  private SmartRequestHandler handler;
+
+  private SmartRequest.Builder buildStandardSmartRequest() {
+    SmartRequest.Builder builder = SmartRequest.newBuilder()
+        .setRequestHeader(SmartRequestHeader.newBuilder()
+            .setApi(999)
+            .setId(2));
+    return builder;
+  }
+
+  private void mockNextDocumentFromFile(String fileName) {
+    File sourceData = new File(fileName);
+    assertTrue(sourceData.exists());
+    DocumentManager.mockNextDocumentWith(sourceData);
+  }
+
+  @Before
+  public void setup() {
+    handler = new SmartRequestHandler(
+        new StopSelector(), new DepartureFetcher(), new DepartureSelector());
+  }
+
+  @Test 
+  public void testPromotion() {
+    mockNextDocumentFromFile("./testdata/deps.XML");
+
+    SmartRequest.Builder request = buildStandardSmartRequest();
+       request.setDeviceData(SelectionDeviceData.getDefaultInstance())
+       .addUserSelectionBuilder()
+           .setSelectionType(SelectionType.PROMOTE)
+           .setDataSelector(DataSelector.newBuilder()
+               .setSid(1000));
+
+    SmartResponse response = handler.handle(request.build());
+    assertNotNull(response);
+    System.err.println(response.toString());
+
+    List<SmartListData> responseItems = response.getListDataList();
+    assertEquals(
+        ListItem.newBuilder()
+            .setDepartureTime("0 min")
+            .setDepartureName("66 Sofia")
+            .setStopName("Medborgarplatsen")
+            .setTrafficType(TrafficType.BUS)
+            .build(),
+        responseItems.get(0).getDisplayItem());
+    assertEquals(
+        ListItem.newBuilder()
+            .setDepartureTime("13 min")
+            .setDepartureName("59 Norra Hammarbyhamnen")
+            .setStopName("Medborgarplatsen")
+            .setTrafficType(TrafficType.BUS)
+            .build(),
+        responseItems.get(1).getDisplayItem());
+  }
+}

@@ -69,7 +69,6 @@ public class MetroDepartures extends Departures {
       Debug.print(getClass(),
           "Error loading metro departures:" + e.getMessage());
       e.printStackTrace();
-      departures = null;
     };
   }
 
@@ -106,10 +105,9 @@ public class MetroDepartures extends Departures {
     }
   }
 
-
   public boolean hasExpired(int index) {
     if( departures == null || departures.size() == 0)  return true;
-    if( index < 0 ) return false;
+    if( index < 0 ) return true;
     if( departures.size()-1 < index) return true; 
 
     MetroDeparture d = (MetroDeparture)departures.get(index);

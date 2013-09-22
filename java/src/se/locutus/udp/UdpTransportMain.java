@@ -12,7 +12,11 @@ import se.locutus.proto.Messages.RequestType;
 import se.locutus.proto.Messages.ResponseData;
 import se.locutus.util.Debug;
 import se.locutus.util.Stat;
+import se.poochoo.DepartureFetcher;
+import se.poochoo.DepartureSelector;
 import se.poochoo.SmartRequestHandler;
+import se.poochoo.StopSelector;
+import se.poochoo.proto.Messages.SmartResponse;
 
 public class UdpTransportMain {
 
@@ -39,7 +43,8 @@ public class UdpTransportMain {
       registeredHandlers.add(handler);
     }
     // TODO: Don't construct inline.
-    smartRequestHandler = new SmartRequestHandler();
+    smartRequestHandler = new SmartRequestHandler(
+        new StopSelector(), new DepartureFetcher(), new DepartureSelector());
     threadPool.start();
   }
 
@@ -77,8 +82,10 @@ public class UdpTransportMain {
     }
 
     private void handleAsSmartRequest(RequestDataWrapper request) {
-      udpTransport.sendResponse(request.getHeader(),
-          smartRequestHandler.handle(request.getSmartRequestData()));
+      Debug.print(this.getClass(), "Handling SmartRequest:\n" + request);
+      SmartResponse response = smartRequestHandler.handle(request.getSmartRequestData());
+      Debug.print(this.getClass(), "SmartResponse:\n" + response);
+      udpTransport.sendResponse(request.getHeader(), response);
     }
   }
 }

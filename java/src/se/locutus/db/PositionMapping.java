@@ -370,6 +370,7 @@ public class PositionMapping {
           trafficTypes = rs.getInt("trafficTypes");
           this.sid = rs.getLong("sid");
           Debug.print(PositionMapping.class,"Found!"+rs.getLong("sid"));
+          prep.close();
         }
     } catch (SQLException e) {
       e.printStackTrace();
@@ -393,20 +394,20 @@ public class PositionMapping {
       this.sid = -1;
       PreparedStatement prep = prep();
       ResultSet rs = null;
+      prep.setLong(1, sid);
+      rs = prep.executeQuery();
 
-        prep.setLong(1, sid);
-        rs = prep.executeQuery();
-
-        if (rs!= null && rs.next()) {
-          name = rs.getString("name");
-          specificName = rs.getString("specificName");
-          lng = rs.getDouble("lng");
-          lat = rs.getDouble("lat");
-          smallbox = rs.getString("smallbox");
-          largebox = rs.getString("largebox");
-          trafficTypes = rs.getInt("trafficTypes");
-          this.sid = sid;
-        }
+      if (rs!= null && rs.next()) {
+        name = rs.getString("name");
+        specificName = rs.getString("specificName");
+        lng = rs.getDouble("lng");
+        lat = rs.getDouble("lat");
+        smallbox = rs.getString("smallbox");
+        largebox = rs.getString("largebox");
+        trafficTypes = rs.getInt("trafficTypes");
+        this.sid = sid;
+        prep.close();
+      }
     } catch (SQLException e) {
       e.printStackTrace();
     }
