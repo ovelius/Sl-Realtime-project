@@ -6,6 +6,7 @@ import java.util.Map;
 
 import se.poochoo.DepartureFetcher.StopDepartures;
 import se.poochoo.proto.Messages.ListItem;
+import se.poochoo.proto.Messages.Score;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartResponse;
@@ -40,9 +41,13 @@ public class SmartRequestHandler {
   }
 
   private SmartResponse handleInternal(SmartResponse.Builder response, SmartRequest request) {
+    Score.Builder scoreProtoType = null;
+    if (request.hasDebug() && request.getDebug()) {
+      scoreProtoType = Score.newBuilder();
+    }
     // Determine what stops we should fetch departures for.
     List<Long> stopsToLoadDeparturesFrom = stopSelector.selectStopsFromQuery(
-        request.getDeviceData(), request.getUserSelectionList());
+        request.getDeviceData(), request.getUserSelectionList(), scoreProtoType);
 
     // Load the departures from the stops we selected.
     Map<Long, StopDepartures> allDepartures =
@@ -50,7 +55,7 @@ public class SmartRequestHandler {
 
     // From all the data we got, sort and determine the ones we should send to the user.
     List<SmartListData.Builder> sortedListData = departureSelector.selectFromDepartures(
-        allDepartures, request.getUserSelectionList()); 
+        allDepartures, request.getUserSelectionList(), scoreProtoType); 
 
     // Finally build the response.
     for (SmartListData.Builder smartListDataItem : sortedListData) {

@@ -113,6 +113,7 @@ public class MainActivity extends Activity  implements
                 showToast("Requesting data");
                 // Build a static request.
                 SmartRequest.Builder request = SmartRequest.newBuilder()
+                        .setDebug(true) // Always return debug data for now.
                         .addAllUserSelection(selectedData.getAllStoredUserActions())
                         .setRequestHeader(SmartRequestHeader.newBuilder()
                                 .setApi(999) // Should be APK version.

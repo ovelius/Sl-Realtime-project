@@ -1,7 +1,5 @@
 package se.poochoo.comparators;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
@@ -20,18 +18,24 @@ import se.poochoo.proto.Messages.SmartListData;
 public class SmartListDataComparator implements Comparator<SmartListData.Builder> {
 
   private SelectionTypeMap selectionTypeMap;
+  private Score.Builder scoreProtoType;
 
-  public SmartListDataComparator(List<SelectionUserData> userData) {
+  public SmartListDataComparator(List<SelectionUserData> userData,  Score.Builder scoreProtoType) {
     selectionTypeMap = new SelectionTypeMap(userData);
+    this.scoreProtoType = scoreProtoType;
   }
 
-  private int score(SmartListData.Builder record) {
-    Score.Builder score = Score.newBuilder();
+  private void addScoreDebug(ScoreType type, int value) {
+    if (scoreProtoType != null) {
+      scoreProtoType.addScoreByItem(
+          ScoreItem.newBuilder().setScoreType(type).setScore(value));
+    }
+  }
 
+  private int scoreByUserSelection(SmartListData.Builder record) {
     SelectionType type = selectionTypeMap.getSelectionTypeFor(record.getSelector());
-    int combinedScore = 0;
+    int userScore = 0;
     if (type != null) {
-      int userScore = 0;
       switch (type) {
         case BINARY_PROMOTE:
           userScore = Integer.MAX_VALUE / 2;
@@ -47,16 +51,15 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
           break;
       }
       if (userScore > 0) {
-        score.addScoreByItem(ScoreItem.newBuilder()
-            .setScoreType(ScoreType.USER_PROMOTION)
-            .setScore(userScore));
+        addScoreDebug(ScoreType.USER_PROMOTION, userScore);
       } else {
-        score.addScoreByItem(ScoreItem.newBuilder()
-            .setScoreType(ScoreType.USER_DEMOTION).setScore(userScore));
+        addScoreDebug(ScoreType.USER_DEMOTION, userScore);
       }
-      combinedScore += userScore;
     }
+    return userScore;
+  }
 
+  private int scoreByTrafficType(SmartListData.Builder record) {
     TrafficType trafficType = record.getDisplayItem().getTrafficType();
     int trafficTypeScore = 0;
     switch (trafficType) {
@@ -72,38 +75,30 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
        default:
          break;
     }
-    score.addScoreByItem(ScoreItem.newBuilder()
-        .setScoreType(ScoreType.TRAFFIC_TYPE)
-        .setScore(trafficTypeScore));
-    combinedScore += trafficTypeScore;
+    addScoreDebug(ScoreType.TRAFFIC_TYPE, trafficTypeScore);
+    return trafficTypeScore;
+  }
 
+  private int scoreByMinutesLeft(SmartListData.Builder record) {
+    int minutesLeftScore = 0;
     ListItem listItem = record.getDisplayItem();
     // Demote the more minutes left.
     if (listItem.hasMinutesLeft()) {
-      int minutesLeftScore = -listItem.getMinutesLeft() * ScoreValues.getCurrentScoreFor(DynamicScoreType.SCORE_PER_MINUTE);
-      score.addScoreByItem(ScoreItem.newBuilder()
-          .setScoreType(ScoreType.TIME)
-          .setScore(minutesLeftScore));
-      combinedScore += minutesLeftScore;
+      minutesLeftScore = -listItem.getMinutesLeft() * ScoreValues.getCurrentScoreFor(DynamicScoreType.SCORE_PER_MINUTE);
+      addScoreDebug(ScoreType.TIME, minutesLeftScore);
     }
-    score.setScore(combinedScore);
-    record.getDisplayItemBuilder().setScore(score);
-    return combinedScore;
+    return minutesLeftScore;
+  }
+
+  private int score(SmartListData.Builder record) {
+    return 
+        scoreByUserSelection(record) +
+        scoreByTrafficType(record) +
+        scoreByMinutesLeft(record);
   }
 
   @Override
   public int compare(SmartListData.Builder first, SmartListData.Builder second) {
     return score(second) - score(first);
   }
-
-  public static List<SmartListData.Builder> sortAndAssignScore(List<SmartListData> orginal,
-      List<SelectionUserData> userData) {
-    List<SmartListData.Builder> scored = new ArrayList<SmartListData.Builder>();
-    for (SmartListData data : orginal) {
-      scored.add(SmartListData.newBuilder(data));
-    }
-    Collections.sort(scored, new SmartListDataComparator(userData));
-    return scored;
-  }
-
 }
