@@ -70,7 +70,7 @@ public class SelectionUserDataSource {
                     SelectionUserDataDb.SELECTION_COLUMN + "," +
                     SelectionUserDataDb.MULTIPLIER_COLUMN +
                     ") VALUES (?, ?, ?, ?, ?)",
-                    new Object[] { selector.getSid(), selector.getResourceHash(), metroValue, type.ordinal(), 1});
+                    new Object[] { selector.getSid(), selector.getResourceHash(), metroValue, type.getNumber(), 1});
         return true;
     }
 
@@ -79,10 +79,11 @@ public class SelectionUserDataSource {
 
         // TODO: Make this nicer. null null null null... ?? Limit ?
         Cursor cursor = database.query(
-                SelectionUserDataDb.TABLE_NAME, null, null, null, null, null, "1000000");
+                SelectionUserDataDb.TABLE_NAME, null, null, null, null, null, null);
         cursor.moveToFirst();
         while (!cursor.isAfterLast()) {
             selectionDataList.add(fromCursor(cursor));
+            cursor.moveToNext();
         }
         cursor.close();
         return selectionDataList;

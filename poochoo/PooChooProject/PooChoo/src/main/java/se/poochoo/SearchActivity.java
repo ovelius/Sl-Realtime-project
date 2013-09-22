@@ -8,37 +8,43 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.Button;
 import android.widget.SearchView;
 import android.widget.Toast;
+
+import se.poochoo.db.SelectionUserDataSource;
+import se.poochoo.proto.Messages.DataSelector;
+import se.poochoo.proto.Messages.SelectionUserData.SelectionType;
 
 /**
  * Created by Theo on 2013-09-18.
  */
 public class SearchActivity extends Activity {
+
+    private SelectionUserDataSource selectedData;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         // The activity is being created.
         setContentView(R.layout.activity_search);
+        selectedData = new SelectionUserDataSource(this);
+        selectedData.open();
 
 
 
+        final Button button = (Button) findViewById(R.id.testLoadButton);
+        button.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
 
 
+                Toast.makeText(SearchActivity.this,
+                        "This data is saved"+ selectedData.getAllStoredUserActions().toString(),
+                        Toast.LENGTH_SHORT).show();
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+                // Perform action on click
+            }
+        });
 
     }
     @Override

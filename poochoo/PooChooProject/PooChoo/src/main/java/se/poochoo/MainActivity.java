@@ -14,7 +14,9 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemClickListener;
+import android.widget.LinearLayout;
 import android.widget.ListView;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import java.net.SocketException;
@@ -22,6 +24,7 @@ import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.List;
 
+import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.UdpProtoSocket;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.SelectionDeviceData;
@@ -52,12 +55,17 @@ public class MainActivity extends Activity  implements
     private UdpProtoSocket socket;
     private ProgressDialog progressDialog;
 
+    private SelectionUserDataSource selectedData;
+
     /** Called when the activity is first created. */
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         createSocket();
+
+        selectedData = new SelectionUserDataSource(this);
+        selectedData.open();
     }
 
     private void createSocket() {
@@ -86,12 +94,16 @@ public class MainActivity extends Activity  implements
         super.onResume();
         if (socket != null) {
           loadDataFromServer();
+        } else {
+            showToast("No socket");
         }
         // Or populateWithMockData();
     }
 
     private void loadDataFromServer() {
-        progressDialog = ProgressDialog.show(this, "Loading server data", "Boogie boogie hedgehog", true);
+        //progressDialog = ProgressDialog.show(this, "Loading server data", "Boogie boogie hedgehog", true);
+        LinearLayout dataLoadProgress = (LinearLayout) findViewById(R.id.dataLoadProgress);
+        dataLoadProgress.setVisibility(View.VISIBLE);
         new Thread(new Runnable() {
             @Override
             public void run()
@@ -99,6 +111,7 @@ public class MainActivity extends Activity  implements
                 showToast("Requesting data");
                 // Build a static request.
                 SmartRequest.Builder request = SmartRequest.newBuilder()
+                        .addAllUserSelection(selectedData.getAllStoredUserActions())
                         .setRequestHeader(SmartRequestHeader.newBuilder()
                                 .setApi(999) // Should be APK version.
                                 .setId(22)) // Unique per request.
@@ -109,15 +122,19 @@ public class MainActivity extends Activity  implements
                                         .setLat(59.327585)
                                         .setLng(18.064957)));
                 // Wait 20s for a reply.
-                final SmartResponse response = socket.sendRequest(request.build(), 20000);
+                final SmartResponse response = socket.sendRequest(request.build(), 60000);
                 // Dismiss the dialog.
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
                         if (response != null) {
                             processServerResponse(response);
+                        } else {
+                            showToast("Response is null :*(");
                         }
-                        progressDialog.dismiss();
+                        //progressDialog.dismiss();
+                        LinearLayout dataLoadProgress = (LinearLayout) findViewById(R.id.dataLoadProgress);
+                        dataLoadProgress.setVisibility(View.GONE);
                     }
                 });
             }

@@ -12,6 +12,9 @@ import android.view.Window;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
+import se.poochoo.db.SelectionUserDataSource;
+import se.poochoo.proto.Messages.DataSelector;
+import se.poochoo.proto.Messages.SelectionUserData.SelectionType;
 
 import static android.app.PendingIntent.getActivity;
 
@@ -19,6 +22,8 @@ import static android.app.PendingIntent.getActivity;
  * Created by Theo on 2013-09-18.
  */
 public class DialogActivity extends Activity {
+
+    private SelectionUserDataSource selectedData;
 
     final Context context = this;
 
@@ -34,7 +39,8 @@ public class DialogActivity extends Activity {
         String messageTexts = dialogintent.getStringExtra("messageTexts");
         Integer typeImages = dialogintent.getIntExtra("typeImages",0);
 //TODO: Theo: Fix the small activity visible on the sides of the dialog :@
-
+        selectedData = new SelectionUserDataSource(DialogActivity.this);
+        selectedData.open();
         AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(
                 context);
 
@@ -53,20 +59,39 @@ public class DialogActivity extends Activity {
                         DialogActivity.this.finish();
                     }
                 })
-                .setNeutralButton("Share",new DialogInterface.OnClickListener() {
+                .setNeutralButton("Promote(Share)",new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog,int id) {
                         // if this button is clicked, just close
                         // the dialog box and do nothing
-                        Toast.makeText(context, "SHARE", Toast.LENGTH_SHORT)
+
+                        selectedData.storeAction(DataSelector.newBuilder()
+                                .setSid(1002)
+                                .setResourceHash(42)
+                                .build(),
+                                SelectionType.BINARY_PROMOTE);
+                        Toast.makeText(DialogActivity.this, "Promoted", Toast.LENGTH_SHORT)
                                 .show();
+                        DialogActivity.this.finish();
                     }
                 })
-                .setNegativeButton("Go to app", new DialogInterface.OnClickListener() {
+                .setNegativeButton("Demote(Go2app)", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
                         // if this button is clicked, just close
                         // the dialog box and do nothing
-                        DialogActivity.this.finish();
 
+                        selectedData.storeAction(DataSelector.newBuilder()
+                                .setSid(1002)
+                                .setResourceHash(42)
+                                .build(),
+                                SelectionType.BINARY_SUPPRESS);
+                        Toast.makeText(DialogActivity.this, "Demoted", Toast.LENGTH_SHORT)
+                                .show();
+                        DialogActivity.this.finish();
+                    }
+                })
+                .setOnCancelListener(new DialogInterface.OnCancelListener(){
+                    public void onCancel(DialogInterface dialog){
+                        DialogActivity.this.finish();
                     }
                 });
 
