@@ -17,6 +17,7 @@ import se.poochoo.proto.Messages.ListItem.TrafficType;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SelectionUserData;
 import se.poochoo.proto.Messages.SmartListData;
+import se.poochoo.proto.Messages.SmartRequest;
 
 public class DepartureSelector {
 
@@ -91,12 +92,16 @@ public class DepartureSelector {
   }
 
   public List<SmartListData.Builder> selectFromDepartures(Map<Long, StopDepartures> allDepartures,
-      List<SelectionUserData> userData, SelectionDeviceData deviceData, boolean debugScore) {
+      SmartRequest request, boolean debugScore) {
+    List<SelectionUserData> userData = request.getUserSelectionList();
+    SelectionDeviceData deviceData = request.getDeviceData();
+
     List<SmartListData.Builder> list = new ArrayList<SmartListData.Builder>();
     for (Map.Entry<Long, StopDepartures> departureEntry : allDepartures.entrySet()) {
       populateListWith(departureEntry.getKey(), departureEntry.getValue(), list);
     }
-    Collections.sort(list, new SmartListDataComparator(userData, deviceData, debugScore));
+    Collections.sort(list, new SmartListDataComparator(
+        userData, deviceData, request.getSearchQuery(), debugScore));
     return list;
   }
 }

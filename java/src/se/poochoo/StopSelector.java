@@ -7,33 +7,49 @@ import java.util.List;
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
 import se.poochoo.comparators.PositionMappingComparator;
+import se.poochoo.proto.Messages.SearchQuery;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 import se.poochoo.proto.Messages.SelectionUserData;
 import se.poochoo.proto.Messages.SelectionUserData.SelectionType;
+import se.poochoo.proto.Messages.SmartRequest;
+import se.poochoo.proto.Messages.SmartResponse;
 
 public class StopSelector {
 
   // We will never select data from more than this many stops.
   private final int MAX_STOPS = 3; 
 
-  private void findNearbyStops(ArrayList<PositionMapping> stopIds,
+  private void findNearbyStops(ArrayList<PositionMapping> currentStops,
       Position position,
       List<SelectionUserData> userData) {
     // TODO: Change this API in PositionCache.
     List<PositionMapping> stops =
         PositionCache.findByCoordinates(position.getLat(), position.getLng(), 0);
 
-    for (PositionMapping mapping : stops) {
-      stopIds.add(mapping);
+    currentStops.addAll(stops);
+  }
+
+  private void findStopsByQuery(ArrayList<PositionMapping> currentStops,
+      SearchQuery searchQuery) {
+    if (searchQuery != null) {
+      String queryString = searchQuery.getQuery();
+      List<PositionMapping> stops = PositionCache.getAllStops(queryString, 20);
+      currentStops.addAll(stops);
     }
   }
 
-  public List<Long> selectStopsFromQuery(SelectionDeviceData deviceData,
-      List<SelectionUserData> userData) {
+  public List<Long> selectStopsFromQuery(SmartRequest request, SmartResponse.Builder response) {
+    SelectionDeviceData deviceData = request.getDeviceData();
+    List<SelectionUserData> userData = request.getUserSelectionList();
+
     ArrayList<PositionMapping> stops = new ArrayList<PositionMapping>();
     if (deviceData.hasPosition()) {
       findNearbyStops(stops, deviceData.getPosition(), userData);
+    }
+
+    if (request.hasSearchQuery()) {
+      findStopsByQuery(stops, request.getSearchQuery());
     }
 
     if (userData != null) {
@@ -48,7 +64,8 @@ public class StopSelector {
       }
     }
 
-    Collections.sort(stops, new PositionMappingComparator(userData, deviceData));
+    Collections.sort(stops, new PositionMappingComparator(
+        userData, deviceData, request.getSearchQuery(), response));
 
     List<Long> stopIds = new ArrayList<Long>();
     for (PositionMapping mapping : stops) {

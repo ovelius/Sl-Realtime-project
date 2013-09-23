@@ -10,25 +10,55 @@ import se.poochoo.ScoreValues.DynamicScoreType;
 import se.poochoo.SelectionTypeMap;
 import se.poochoo.proto.Messages.Score;
 import se.poochoo.proto.Messages.ScoreItem;
+import se.poochoo.proto.Messages.SearchQuery;
+import se.poochoo.proto.Messages.StopScore;
 import se.poochoo.proto.Messages.ScoreItem.ScoreType;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 import se.poochoo.proto.Messages.SelectionUserData;
+import se.poochoo.proto.Messages.SmartResponse;
 
 public class PositionMappingComparator implements Comparator<PositionMapping>{
 
   private final SelectionTypeMap selectionTypeMap;
   private final SelectionDeviceData deviceData;
+  private final SearchQuery searchQuery;
+  // If set attach debug data to the response.
+  private final SmartResponse.Builder response;
 
-  public PositionMappingComparator(List<SelectionUserData> userData,
-      SelectionDeviceData deviceData) {
+  public PositionMappingComparator(
+      List<SelectionUserData> userData,
+      SelectionDeviceData deviceData,
+      SearchQuery searchQuery,
+      SmartResponse.Builder response) {
     selectionTypeMap = new SelectionTypeMap(userData);
     this.deviceData = deviceData;
+    this.response = response;
+    this.searchQuery = searchQuery;
   }
 
   private int scoreByUserSelection(PositionMapping position) {
     int userScore = selectionTypeMap.getScoreMultiplierFor(position);
     return userScore;
+  }
+
+  private void addScoreDebug(StopScore.Builder  score, ScoreType type, int value) {
+    if (score != null && value != 0) {
+      score.addScoreByItem(
+          ScoreItem.newBuilder().setScoreType(type).setScore(value));
+    }
+  }
+
+  private int scoreBySearchQuery(PositionMapping position) {
+    int queryScore = 0;
+    if (searchQuery != null) {
+      String queryString = searchQuery.getQuery().toLowerCase();
+      String nameLowerCase = position.getName().toLowerCase();
+      if (nameLowerCase.startsWith(queryString)) {
+        queryScore += ScoreValues.getCurrentScoreFor(DynamicScoreType.SCORE_SEARCH_QUERY_MATCH);
+      }
+    }
+    return queryScore;
   }
 
   private int scoreByTrafficType(PositionMapping position) {
@@ -57,23 +87,40 @@ public class PositionMappingComparator implements Comparator<PositionMapping>{
         // Assign negative score according to distance.
         int distanceScore = (distanceInMeters * ScoreValues.getCurrentScoreFor(DynamicScoreType.SCORE_PER_KM)) / 1000;
         locationScore -= distanceScore;
-        if (scoreBuilder != null) {
-          scoreBuilder.addScoreByItem(
-              ScoreItem.newBuilder()
-              .setScoreType(ScoreType.DISTANCE)
-              .setScore(locationScore));
-        }
       }
     }
     return locationScore;
   }
 
   private int score(PositionMapping position) {
-    return
-        scoreByUserSelection(position) +
-        scoreByTrafficType(position) +
-        scoreByDistance(deviceData, position, null);
+    StopScore.Builder stopScoreBuilder =
+        response == null ? null : StopScore.newBuilder();
+
+    int userScore = scoreByUserSelection(position);
+    if (userScore > 0) {
+      addScoreDebug(stopScoreBuilder, ScoreType.USER_PROMOTION, userScore);
+    } else {
+      addScoreDebug(stopScoreBuilder, ScoreType.USER_DEMOTION, userScore);
+    }
+
+    int trafficTypeScore = scoreByTrafficType(position);
+    addScoreDebug(stopScoreBuilder, ScoreType.TRAFFIC_TYPE, trafficTypeScore);
+
+    int distanceScore = scoreByDistance(deviceData, position, null);
+    addScoreDebug(stopScoreBuilder, ScoreType.DISTANCE, distanceScore);
+
+    int searchQueryScore = scoreBySearchQuery(position);
+    addScoreDebug(stopScoreBuilder, ScoreType.SEARCH_QUERY, searchQueryScore);
+
+    int totalScore = userScore + trafficTypeScore + distanceScore + searchQueryScore;
+
+    if (response != null) {
+      stopScoreBuilder.setScore(totalScore);
+      response.addStopScore(stopScoreBuilder.build());
+    }
+    return totalScore;
   }
+
 
   @Override
   public int compare(PositionMapping first, PositionMapping second) {

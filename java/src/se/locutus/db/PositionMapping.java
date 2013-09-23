@@ -123,11 +123,12 @@ public class PositionMapping {
       PreparedStatement departures = departures();
       departures.setLong(1, sid);
       ResultSet rs = departures.executeQuery();
-      while( rs.next()){
+      while (rs.next()) {
         String name =rs.getString("name"); 
         checkTrains(name);
         dep.add(name);
       }
+      departures.close();
     } catch (SQLException e) {
       e.printStackTrace();
     }

@@ -12,6 +12,7 @@ import se.poochoo.proto.Messages.ListItem.TrafficType;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.Score;
 import se.poochoo.proto.Messages.ScoreItem;
+import se.poochoo.proto.Messages.SearchQuery;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.ScoreItem.ScoreType;
 import se.poochoo.proto.Messages.SelectionUserData;
@@ -21,15 +22,18 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
 
   private SelectionTypeMap selectionTypeMap;
   private final SelectionDeviceData deviceData;
+  private final SearchQuery searchQuery;
   private boolean keepScore = false;
 
   public SmartListDataComparator(
       List<SelectionUserData> userData,
       SelectionDeviceData deviceData,
+      SearchQuery searchQuery,
       boolean keepScore) {
     selectionTypeMap = new SelectionTypeMap(userData);
     this.deviceData = deviceData;
     this.keepScore = keepScore;
+    this.searchQuery = searchQuery;
   }
 
   private void addScoreDebug(Score.Builder score, ScoreType type, int value) {
@@ -63,6 +67,23 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
     return trafficTypeScore;
   }
 
+  private int searchQueryScore(SmartListData.Builder record) {
+    int searchScore = 0;
+    if (searchQuery != null) {
+      ListItem item = record.getDisplayItem();
+      String queryString = searchQuery.getQuery().toLowerCase();
+      String departureName = item.getDepartureName().toLowerCase();
+      if (departureName.startsWith(queryString)) {
+        searchScore += ScoreValues.getCurrentScoreFor(
+            DynamicScoreType.SCORE_SEARCH_QUERY_DEPARTURE_PREFIX_MATCH);
+      } else if (departureName.contains(queryString)) {
+        searchScore += ScoreValues.getCurrentScoreFor(
+            DynamicScoreType.SCORE_SEARCH_QUERY_DEPARTURE_CONTAINS_MATCH);        
+      }
+    }
+    return searchScore;
+  }
+
   private int scoreByMinutesLeft(SmartListData.Builder record) {
     int minutesLeftScore = 0;
     ListItem listItem = record.getDisplayItem();
@@ -93,9 +114,19 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
     addScoreDebug(scoreBuilder, ScoreType.TIME, minutesLeftScore);
 
     int distanceScore = PositionMappingComparator.scoreByDistance(
-        deviceData, mapping, scoreBuilder);
+        deviceData, mapping, null);
+    addScoreDebug(scoreBuilder, ScoreType.DISTANCE, distanceScore);
 
-    int totalScore = userSelectionScore + trafficTypeScore +  minutesLeftScore + distanceScore;
+    int searchQueryScore = searchQueryScore(record);
+    addScoreDebug(scoreBuilder, ScoreType.SEARCH_QUERY, distanceScore);
+
+    int totalScore =
+        userSelectionScore +
+        trafficTypeScore +
+        minutesLeftScore +
+        distanceScore +
+        searchQueryScore;
+
     if (scoreBuilder != null) {
       scoreBuilder.setScore(totalScore);
       record.getDisplayItemBuilder().setScore(scoreBuilder);

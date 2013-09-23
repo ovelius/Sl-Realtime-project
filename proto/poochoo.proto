@@ -55,6 +55,10 @@ message SmartResponseHeader {
   optional int32 id = 1;
 }
 
+message SearchQuery {
+  optional string query = 1;
+}
+
 // Items the can be shown in a list for the user.
 message ListItem {
   optional string departureTime = 1;
@@ -79,6 +83,7 @@ message ScoreItem {
     USER_PROMOTION = 3;
     USER_DEMOTION = 4;
     TIME = 5;
+    SEARCH_QUERY = 6;
   }
   optional ScoreType scoreType = 1;
   optional int32 score = 2;
@@ -87,6 +92,12 @@ message ScoreItem {
 message Score {
   optional int32 score = 1;
   repeated ScoreItem scoreByItem = 2;
+}
+
+message StopScore {
+  optional string stopName = 1;
+  optional int32 score = 2;
+  repeated ScoreItem scoreByItem = 3;
 }
 
 message SmartListData {
@@ -104,6 +115,8 @@ message SmartRequest {
   optional SelectionDeviceData deviceData = 2;
   // Selection data based on user actions, e.g. removed departures or favorites.
   repeated SelectionUserData userSelection = 3;
+  // A search query entered by the user.
+  optional SearchQuery searchQuery = 5;
   // Return additional debug data.
   optional bool debug = 4;
 }
@@ -114,4 +127,7 @@ message SmartResponse {
   optional SmartResponseHeader requestHeader = 1;
   // Data to be displayed to the user.
   repeated SmartListData listData = 2;
+  // If debug is enabled, additional score data
+  // about the stop selection process might be returned.
+  repeated StopScore stopScore = 3;
 }

@@ -28,9 +28,9 @@ public class SmartRequestHandler {
     int requestId = request.getRequestHeader().getId();
     SmartResponse.Builder response = SmartResponse.newBuilder();
     response.setRequestHeader(SmartResponseHeader.newBuilder().setId(requestId));
-
+    boolean debug = request.hasDebug() && request.getDebug();
     try {
-      return handleInternal(response, request);
+      return handleInternal(response, request, debug);
     } catch (Exception exception) {
       // If there is an error return it.
       response.addAllListData(exceptionPrinter(exception));
@@ -39,11 +39,12 @@ public class SmartRequestHandler {
     }
   }
 
-  private SmartResponse handleInternal(SmartResponse.Builder response, SmartRequest request) {
+  private SmartResponse handleInternal(
+      SmartResponse.Builder response, SmartRequest request, boolean debug) {
     System.err.println("Request:\n " + request);
     // Determine what stops we should fetch departures for.
-    List<Long> stopsToLoadDeparturesFrom = stopSelector.selectStopsFromQuery(
-        request.getDeviceData(), request.getUserSelectionList());
+    List<Long> stopsToLoadDeparturesFrom =
+        stopSelector.selectStopsFromQuery(request, debug ? response : null);
 
     // Load the departures from the stops we selected.
     Map<Long, StopDepartures> allDepartures =
@@ -51,7 +52,7 @@ public class SmartRequestHandler {
 
     // From all the data we got, sort and determine the ones we should send to the user.
     List<SmartListData.Builder> sortedListData = departureSelector.selectFromDepartures(
-        allDepartures, request.getUserSelectionList(), request.getDeviceData(), request.hasDebug() && request.getDebug()); 
+        allDepartures, request, debug); 
 
     // Finally build the response.
     for (SmartListData.Builder smartListDataItem : sortedListData) {

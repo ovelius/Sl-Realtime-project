@@ -1,5 +1,6 @@
 package se.locutus.db;
 
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -88,16 +89,33 @@ public class PositionCache implements RPCStat {
     return t == null || t < System.currentTimeMillis();
   }
 
+  public static ArrayList<PositionMapping> getAllStops(String search, int limit) {
+    ArrayList<PositionMapping> stops = new ArrayList<PositionMapping>();
+    PreparedStatement st = SQLWrapper.createPreparedStatement(
+        "SELECT * FROM sl.position WHERE specificName like ? LIMIT " + limit);
+
+    try {
+      st.setString(1, search + "%");
+      ResultSet rs = st.executeQuery();
+      while (rs.next()) {
+        PositionMapping mapping = new PositionMapping(rs);
+        stops.add(mapping);
+      }
+      st.close();
+    } catch (SQLException e) {
+      e.printStackTrace();
+    }
+    return stops;
+  }
+
   public static ArrayList<String> getAllStops(int limit, String search) {
     ArrayList<String> stops = new ArrayList<String>();
     Statement st = SQLWrapper.createStatement();
     String sql = "SELECT * FROM sl.position LIMIT "+limit+";";
-
-    if( search != null) {
+    if (search != null) {
       search = search.replaceAll("'", "\\'");
       sql  = "SELECT * FROM sl.position WHERE specificName like '"+search+"%'";
     }
-
     ResultSet rs;
     try {
       rs = st.executeQuery(sql);
@@ -107,7 +125,7 @@ public class PositionCache implements RPCStat {
               "title: '"+rs.getString("name")+"'});";
        stops.add(q);
       }
-      rs.close();
+      st.close();
     } catch (SQLException e) {
       // TODO Auto-generated catch block
       e.printStackTrace();
@@ -263,10 +281,18 @@ public class PositionCache implements RPCStat {
 
     return m;
   }
+
+  public static void main(String[] args) {
+    Debug.enable();
+    for (PositionMapping m :  getAllStops("Ki", 10)) {
+      System.out.println(m.toString());
+    }
+  }
+
   /**
    * @param args
    */
-  public static void main(String[] args) {
+  public static void main2(String[] args) {
     Statement st = SQLWrapper.createStatement();
     Autocomplete source = new Autocomplete();
     try {
@@ -305,9 +331,7 @@ public class PositionCache implements RPCStat {
   }
 
   public static void enable() {
-	enabled = true;
+    enabled = true;
   }
-
-
 
 }
