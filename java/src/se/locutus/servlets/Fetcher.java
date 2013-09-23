@@ -17,6 +17,7 @@ import se.locutus.MessageRPC;
 import se.locutus.MetroRPC;
 import se.locutus.PositionRPC;
 import se.locutus.connection.RPCRemote;
+import se.locutus.db.SQLWrapper;
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.RequestType;
 import se.locutus.proto.Messages.ResponseData;
@@ -24,6 +25,12 @@ import se.locutus.udp.UdpTransportMain;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
 import se.locutus.util.Stat;
+import se.poochoo.DepartureFetcher;
+import se.poochoo.DepartureSelector;
+import se.poochoo.SmartRequestHandler;
+import se.poochoo.StopSelector;
+import se.poochoo.proto.Messages.SmartRequest;
+import se.poochoo.proto.Messages.SmartResponse;
 
 /**
  * Servlet implementation class Fetcher
@@ -35,6 +42,7 @@ public class Fetcher extends HttpServlet {
   private static UdpTransportMain udpTransport;
 
   private RpcBundle rpcBundle;
+  private SmartRequestHandler smartRequestHandler;
   public static ArrayList<RPCRemote> getRPCs() {
     if (mInstance != null)
       return mInstance.rpcBundle.getRpcs();
@@ -50,6 +58,11 @@ public class Fetcher extends HttpServlet {
         new MessageRPC(),
         new MetroRPC(),
         new DepartureRPC());
+
+    smartRequestHandler = new SmartRequestHandler(
+        new StopSelector(),
+        new DepartureFetcher(),
+        new DepartureSelector());
 
     for (RPCRemote r : rpcBundle.getRpcs()) {
       Debug.addStat(r);
@@ -110,19 +123,17 @@ public class Fetcher extends HttpServlet {
   @Override
   protected void doPost(HttpServletRequest request,
       HttpServletResponse response) throws ServletException, IOException {
-    String data = request.getParameter("data");
-    if (data == null) {
-      Content.missing(response);
-    }
-    RequestData requestData = RequestData.parseFrom(data.getBytes());
-    ResponseData.Builder responseBuilder = ResponseData.newBuilder();
-    responseBuilder.setId(requestData.getId());
-    if (requestData.getRequestType() != RequestType.PING) {
-      long time = System.currentTimeMillis();
-      rpcBundle.respondToProtoMessage(requestData, responseBuilder);
-      Stat.responseTime(System.currentTimeMillis() - time);
-    }
-    response.getOutputStream().write(responseBuilder.build().toByteArray());
+    SmartRequest requestData = SmartRequest.parseFrom(request.getInputStream());
+    SmartResponse smartResponse = smartRequestHandler.handle(requestData);
+
+    response.setContentType("application/octet-stream");
+    response.getOutputStream().write(smartResponse.toByteArray());
+  }
+
+  @Override
+  public void destroy() {
+    udpTransport.stop();
+    SQLWrapper.close();
   }
 
 }

@@ -7,7 +7,6 @@ import java.util.List;
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
 import se.poochoo.comparators.PositionMappingComparator;
-import se.poochoo.proto.Messages.Score;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 import se.poochoo.proto.Messages.SelectionUserData;
@@ -31,7 +30,7 @@ public class StopSelector {
   }
 
   public List<Long> selectStopsFromQuery(SelectionDeviceData deviceData,
-      List<SelectionUserData> userData, Score.Builder score) {
+      List<SelectionUserData> userData) {
     ArrayList<PositionMapping> stops = new ArrayList<PositionMapping>();
     if (deviceData.hasPosition()) {
       findNearbyStops(stops, deviceData.getPosition(), userData);
@@ -41,17 +40,15 @@ public class StopSelector {
       // Add our user promotions.
       for (SelectionUserData selectionData : userData) {
         Long sid = selectionData.getDataSelector().getSid();
-        if (!selectionData.getDataSelector().hasResourceHash()) {
-          SelectionType selectionType = selectionData.getSelectionType();
-          if (selectionType == SelectionType.BINARY_PROMOTE ||
-              selectionType == SelectionType.PROMOTE) {
-              stops.add(PositionCache.getAndVerifyMapping(sid));
-          }
+        SelectionType selectionType = selectionData.getSelectionType();
+        if (selectionType == SelectionType.BINARY_PROMOTE ||
+            selectionType == SelectionType.PROMOTE) {
+            stops.add(PositionCache.getAndVerifyMapping(sid));
         }
       }
     }
 
-    Collections.sort(stops, new PositionMappingComparator(userData, deviceData, score));
+    Collections.sort(stops, new PositionMappingComparator(userData, deviceData));
 
     List<Long> stopIds = new ArrayList<Long>();
     for (PositionMapping mapping : stops) {

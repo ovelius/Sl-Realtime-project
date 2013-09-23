@@ -101,12 +101,13 @@ public class PositionCache implements RPCStat {
     ResultSet rs;
     try {
       rs = st.executeQuery(sql);
-    while (rs.next()) {
+      while (rs.next()) {
        String q = "new google.maps.Marker({ map: map,"+
               "position: new google.maps.LatLng("+rs.getDouble("lat")+", "+rs.getDouble("lng")+"),"+
               "title: '"+rs.getString("name")+"'});";
        stops.add(q);
-    }
+      }
+      rs.close();
     } catch (SQLException e) {
       // TODO Auto-generated catch block
       e.printStackTrace();
@@ -150,6 +151,7 @@ public class PositionCache implements RPCStat {
             stops.add(new Gson().toJson(asMap)); 
           }
         }
+      st.close();
     } catch (SQLException e) {
       e.printStackTrace();
     }

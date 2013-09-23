@@ -63,7 +63,7 @@ public class Message {
 			
 			insert = SQLWrapper.createPreparedStatement("INSERT INTO message(api,longMessage,shortMessage,url,forceUpdate,openCount) VALUES (?,?,?,?,? ,?) ON DUPLICATE KEY UPDATE "+
 					 "api = VALUES(api), longMessage = VALUES(longMessage), shortMessage= VALUES(shortMessage), url= VALUES(url), forceUpdate = VALUES(forceUpdate), openCount=VALUES(openCount);");
-			
+			st.close();
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -113,6 +113,7 @@ public class Message {
 			forceUpdate = rs.getBoolean("forceUpdate");
 			this.api = api;
 			this.expires = System.currentTimeMillis() + 10*60*1000;
+			prep.close();
 		}
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
@@ -200,7 +201,8 @@ public class Message {
 		if( rs != null && rs.first()) {
 			do {
 				ls.add(new Message(rs.getInt("api")));
-			}while( rs.next());
+			} while( rs.next());
+			rs.close();
 		}
 		return ls;
 	}

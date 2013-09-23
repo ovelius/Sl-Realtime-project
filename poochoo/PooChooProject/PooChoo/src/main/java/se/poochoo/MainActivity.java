@@ -6,6 +6,8 @@ import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.IntentSender;
+import android.location.Location;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
@@ -18,6 +20,11 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.ProgressBar;
 import android.widget.Toast;
+
+import com.google.android.gms.common.ConnectionResult;
+import com.google.android.gms.common.GooglePlayServicesClient;
+import com.google.android.gms.location.LocationClient;
+import com.google.android.gms.location.LocationRequest;
 
 import java.net.SocketException;
 import java.net.UnknownHostException;
@@ -36,17 +43,24 @@ import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequestHeader;
 
 public class MainActivity extends Activity  implements
-        OnItemClickListener, AdapterView.OnItemLongClickListener, NetworkInterface.ResponseCallBack {
+        OnItemClickListener, AdapterView.OnItemLongClickListener, NetworkInterface.ResponseCallBack,
+        GooglePlayServicesClient.ConnectionCallbacks,
+        GooglePlayServicesClient.OnConnectionFailedListener {
+
+    private static SelectionDeviceData.Position mockPosition = SelectionDeviceData.Position.newBuilder()
+        // Static position in the middle of Stockholm. Used when the real one is not available.
+        .setLat(59.327585)
+        .setLng(18.064957)
+        .build();
 
     private ListView listView;
     private List<RowItem> rowItems;
     private List<SmartListData> listItems;
     private NetworkInterface network;
     private ProgressDialog progressDialog;
-
+    private LocationClient locationClient;
     private SelectionUserDataSource selectedData;
 
-    /** Called when the activity is first created. */
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -54,6 +68,19 @@ public class MainActivity extends Activity  implements
         network = new NetworkInterface(this);
         selectedData = new SelectionUserDataSource(this);
         selectedData.open();
+        locationClient = new LocationClient(this, this, this);
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        locationClient.connect();
+    }
+
+    @Override
+    protected void onStop() {
+        locationClient.disconnect();
+        super.onStop();
     }
 
     @Override
@@ -62,16 +89,28 @@ public class MainActivity extends Activity  implements
         loadDataFromServer();
     }
 
+    private SelectionDeviceData.Position getPosition() {
+        Location location = locationClient.isConnected() ?  locationClient.getLastLocation() : null;
+        if (location == null) {
+            showToast("Using mocked location");
+            return mockPosition;
+        }
+        long now = System.currentTimeMillis();
+        long locationAgeSeconds = (now - location.getTime()) / 1000;
+        showToast("Using location from " + locationAgeSeconds);
+        return SelectionDeviceData.Position.newBuilder()
+                .setLat(location.getLatitude())
+                .setLng(location.getLongitude())
+                .setAccuracy((int) location.getAccuracy())
+                .build();
+    }
+
     private SmartRequest.Builder buildRequest() {
         return SmartRequest.newBuilder()
             .setDebug(true) // Always return debug data for now.
             .addAllUserSelection(selectedData.getAllStoredUserActions())
             .setDeviceData(SelectionDeviceData.newBuilder()
-                    .setPosition(SelectionDeviceData.Position.newBuilder()
-                            // Static position in the middle of Stockholm.
-                            //TODO: THEO: fix the stupid position asap. :-@
-                            .setLat(59.327585)
-                            .setLng(18.064957)));
+                    .setPosition(getPosition()));
     }
 
     private void loadDataFromServer() {
@@ -207,4 +246,41 @@ public class MainActivity extends Activity  implements
         showToast("Loaded " + response.getListDataCount() + " items from server");
     }
 
+    @Override
+    public void onConnected(Bundle bundle) {
+        showToast("Location connected");
+    }
+
+    @Override
+    public void onDisconnected() {
+        showToast("Location disconnected");
+    }
+
+    private final int CONNECTION_FAILURE_RESOLUTION_REQUEST = 0xdeadbeef;
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        switch (requestCode) {
+            case CONNECTION_FAILURE_RESOLUTION_REQUEST:
+                switch (resultCode) {
+                    case Activity.RESULT_OK :
+                        break;
+                }
+        }
+    }
+
+    @Override
+    public void onConnectionFailed(ConnectionResult connectionResult) {
+        if (connectionResult.hasResolution()) {
+            try {
+                connectionResult.startResolutionForResult(
+                        this,
+                        CONNECTION_FAILURE_RESOLUTION_REQUEST);
+            } catch (IntentSender.SendIntentException e) {
+                e.printStackTrace();
+            }
+        } else {
+            showToast("No location good sir, failure to fix");
+        }
+    }
 }

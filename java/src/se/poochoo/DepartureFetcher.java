@@ -46,6 +46,7 @@ public class DepartureFetcher {
     for (Long sid : stopIds) {
       resultMap.put(sid, forSingleStop(sid));
     }
+    System.err.println("Loaded departures for: " + stopIds);
     return resultMap;
   }
 }

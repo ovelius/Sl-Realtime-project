@@ -148,7 +148,7 @@ public class PositionMapping {
         Statement st = SQLWrapper.createStatement();
         String sql = "INSERT INTO departures (sid,name) VALUES("+sid+", '"+dep+"');";
         st.executeUpdate(sql);
-
+        st.close();
       } catch(Exception e){
       }
     }

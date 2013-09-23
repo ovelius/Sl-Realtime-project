@@ -56,6 +56,7 @@ public class PooChooRankingTest {
 
     SmartRequest.Builder request = buildStandardSmartRequest();
        request.setDeviceData(SelectionDeviceData.getDefaultInstance())
+       //.setDebug(true) TODO
        .addUserSelectionBuilder()
            .setSelectionType(SelectionType.PROMOTE)
            .setDataSelector(DataSelector.newBuilder()

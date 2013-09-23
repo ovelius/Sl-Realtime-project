@@ -63,6 +63,7 @@ public class Ajax extends HttpServlet {
           data.append(rs.getString("name")); data.append("\n");
         }
         response.getOutputStream().write(data.toString().getBytes());
+        st.close();
       } catch (SQLException e) {
         e.printStackTrace();
       }

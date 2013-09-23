@@ -121,6 +121,7 @@ public class ViewDepartureStatistics {
 		st.setLong(2, start);
 		st.setLong(3, stop);
 		rs = st.executeQuery();
+		st.close();
 	}
 	public ViewDepartureStatistics(String departure,long start, long stop) throws SQLException {
 		PreparedStatement st = SQLWrapper.createPreparedStatement("SELECT * FROM sl.statistics WHERE departureName=? AND scheduleTime > ? AND scheduleTime < ? LIMIT 1000000");
@@ -128,6 +129,7 @@ public class ViewDepartureStatistics {
 		st.setLong(2, start);
 		st.setLong(3, stop);
 		rs = st.executeQuery();
+		st.close();
 	}
 	
 	public ViewDepartureStatistics(long sid,String departure,long start, long stop) throws SQLException {
@@ -137,6 +139,7 @@ public class ViewDepartureStatistics {
 		st.setLong(3, start);
 		st.setLong(4, stop);
 		rs = st.executeQuery();
+		st.close();
 	}
 	
 	public static void getData(HttpServletRequest request, 

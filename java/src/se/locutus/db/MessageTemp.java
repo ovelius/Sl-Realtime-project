@@ -48,6 +48,7 @@ public class MessageTemp implements Comparable<MessageTemp> {
 				while(rs.next()) {
 					queue.add(new MessageTemp(rs));
 				}
+				p.close();
 			}  catch (SQLException e) {
 			// TODO Auto-generated catch block
 				e.printStackTrace();

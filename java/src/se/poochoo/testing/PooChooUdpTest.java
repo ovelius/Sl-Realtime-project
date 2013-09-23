@@ -123,6 +123,7 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
     System.err.println(response.toString());
 
     List<SmartListData> responseItems = response.getListDataList();
+    assertTrue(responseItems.size() > 0);
     assertEquals(
         ListItem.newBuilder()
             .setDepartureTime("0 min")

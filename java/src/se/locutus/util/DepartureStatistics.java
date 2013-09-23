@@ -55,7 +55,9 @@ public class DepartureStatistics extends Thread {
         p.setLong(5, ts);
         p.setInt(6, TrafficTypes.trafficTypeFromDepartureName(departureName).mask);
  
-      return p.executeUpdate() == 1;
+        boolean success = p.executeUpdate() == 1;
+        p.close();
+        return success;
       } catch (SQLException e) {
         e.printStackTrace();
         return false;

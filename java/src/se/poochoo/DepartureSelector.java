@@ -14,7 +14,7 @@ import se.poochoo.comparators.SmartListDataComparator;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.ListItem.TrafficType;
-import se.poochoo.proto.Messages.Score;
+import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SelectionUserData;
 import se.poochoo.proto.Messages.SmartListData;
 
@@ -28,14 +28,20 @@ public class DepartureSelector {
   }
 
   private SmartListData.Builder fromMetroDeparture(
-      long sid, int hash, String stopName, MetroDeparture departure) {
+      long sid, int hash, String stopName, MetroDeparture departure,
+      long createTime) {
+    int minuteLeft = departure.getMinute();
+    if (minuteLeft < 0) {
+      minuteLeft = 0;
+    }
+    String departureTime =  departure.getMinutes(createTime, false);
     return SmartListData.newBuilder()
         .setSelector(dataSelectorForMetroDeparture(sid, hash))
         .setDisplayItem(ListItem.newBuilder()
             .setStopName(stopName)
             .setDepartureName(departure.getLine1())
-            .setDepartureTime(departure.getMinute() + " min")
-            .setMinutesLeft(departure.getMinute())
+            .setDepartureTime(departureTime)
+            .setMinutesLeft(minuteLeft)
             .setTrafficType(TrafficType.METRO));
   }
 
@@ -61,8 +67,7 @@ public class DepartureSelector {
   private void populateListWith(
       long sid,
       StopDepartures stopDepartures,
-      List<SmartListData.Builder> list,
-      Score.Builder scoreProtoType) {
+      List<SmartListData.Builder> list) {
     MetroDepartures metroDepartures = stopDepartures.getMetroDepartures();
     Departures departures = stopDepartures.getDepartures();
     if (metroDepartures != null) {
@@ -70,10 +75,8 @@ public class DepartureSelector {
       for (int i = 0; i < metroDepartureList.size(); i++) {
         // TODO: Fix this nasty cast.
         SmartListData.Builder listData = fromMetroDeparture(
-            sid, i, metroDepartures.getStopAreaName(),(MetroDeparture)metroDepartureList.get(i));
-        if (scoreProtoType != null) {
-          listData.getDisplayItemBuilder().setScore(scoreProtoType);
-        }
+            sid, i, metroDepartures.getStopAreaName(),(MetroDeparture)metroDepartureList.get(i),
+            metroDepartures.getCreateTime());
         list.add(listData);
       }
     }
@@ -82,21 +85,18 @@ public class DepartureSelector {
       for (int i = 0; i < departureList.size(); i++) {
         SmartListData.Builder listData = fromDeparture(
             sid, departures.getStopAreaName(), departureList.get(i));
-        if (scoreProtoType != null) {
-          listData.getDisplayItemBuilder().setScore(scoreProtoType);
-        }
         list.add(listData);
       }
     }
   }
 
   public List<SmartListData.Builder> selectFromDepartures(Map<Long, StopDepartures> allDepartures,
-      List<SelectionUserData> userData, Score.Builder scoreProtoType) {
+      List<SelectionUserData> userData, SelectionDeviceData deviceData, boolean debugScore) {
     List<SmartListData.Builder> list = new ArrayList<SmartListData.Builder>();
     for (Map.Entry<Long, StopDepartures> departureEntry : allDepartures.entrySet()) {
-      populateListWith(departureEntry.getKey(), departureEntry.getValue(), list, scoreProtoType);
+      populateListWith(departureEntry.getKey(), departureEntry.getValue(), list);
     }
-    Collections.sort(list, new SmartListDataComparator(userData, scoreProtoType));
+    Collections.sort(list, new SmartListDataComparator(userData, deviceData, debugScore));
     return list;
   }
 }

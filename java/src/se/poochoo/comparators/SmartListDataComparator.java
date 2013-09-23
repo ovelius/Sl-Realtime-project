@@ -3,6 +3,8 @@ package se.poochoo.comparators;
 import java.util.Comparator;
 import java.util.List;
 
+import se.locutus.db.PositionCache;
+import se.locutus.db.PositionMapping;
 import se.poochoo.ScoreValues;
 import se.poochoo.ScoreValues.DynamicScoreType;
 import se.poochoo.SelectionTypeMap;
@@ -10,6 +12,7 @@ import se.poochoo.proto.Messages.ListItem.TrafficType;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.Score;
 import se.poochoo.proto.Messages.ScoreItem;
+import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.ScoreItem.ScoreType;
 import se.poochoo.proto.Messages.SelectionUserData;
 import se.poochoo.proto.Messages.SelectionUserData.SelectionType;
@@ -18,16 +21,21 @@ import se.poochoo.proto.Messages.SmartListData;
 public class SmartListDataComparator implements Comparator<SmartListData.Builder> {
 
   private SelectionTypeMap selectionTypeMap;
-  private Score.Builder scoreProtoType;
+  private final SelectionDeviceData deviceData;
+  private boolean keepScore = false;
 
-  public SmartListDataComparator(List<SelectionUserData> userData,  Score.Builder scoreProtoType) {
+  public SmartListDataComparator(
+      List<SelectionUserData> userData,
+      SelectionDeviceData deviceData,
+      boolean keepScore) {
     selectionTypeMap = new SelectionTypeMap(userData);
-    this.scoreProtoType = scoreProtoType;
+    this.deviceData = deviceData;
+    this.keepScore = keepScore;
   }
 
-  private void addScoreDebug(ScoreType type, int value) {
-    if (scoreProtoType != null) {
-      scoreProtoType.addScoreByItem(
+  private void addScoreDebug(Score.Builder score, ScoreType type, int value) {
+    if (score != null && value != 0) {
+      score.addScoreByItem(
           ScoreItem.newBuilder().setScoreType(type).setScore(value));
     }
   }
@@ -50,11 +58,6 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
           userScore = Integer.MAX_VALUE / 2;
           break;
       }
-      if (userScore > 0) {
-        addScoreDebug(ScoreType.USER_PROMOTION, userScore);
-      } else {
-        addScoreDebug(ScoreType.USER_DEMOTION, userScore);
-      }
     }
     return userScore;
   }
@@ -75,7 +78,7 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
        default:
          break;
     }
-    addScoreDebug(ScoreType.TRAFFIC_TYPE, trafficTypeScore);
+
     return trafficTypeScore;
   }
 
@@ -85,16 +88,38 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
     // Demote the more minutes left.
     if (listItem.hasMinutesLeft()) {
       minutesLeftScore = -listItem.getMinutesLeft() * ScoreValues.getCurrentScoreFor(DynamicScoreType.SCORE_PER_MINUTE);
-      addScoreDebug(ScoreType.TIME, minutesLeftScore);
     }
     return minutesLeftScore;
   }
 
   private int score(SmartListData.Builder record) {
-    return 
-        scoreByUserSelection(record) +
-        scoreByTrafficType(record) +
-        scoreByMinutesLeft(record);
+    long sid = record.getSelector().getSid();
+    PositionMapping mapping = PositionCache.getAndVerifyMapping(sid);
+
+    Score.Builder scoreBuilder = keepScore ? Score.newBuilder() : null;
+
+    int userSelectionScore = scoreByUserSelection(record);
+    if (userSelectionScore > 0) {
+      addScoreDebug(scoreBuilder, ScoreType.USER_PROMOTION, userSelectionScore);
+    } else {
+      addScoreDebug(scoreBuilder, ScoreType.USER_DEMOTION, userSelectionScore);
+    }
+
+    int trafficTypeScore = scoreByTrafficType(record);
+    addScoreDebug(scoreBuilder, ScoreType.TRAFFIC_TYPE, trafficTypeScore);
+
+    int minutesLeftScore = scoreByMinutesLeft(record);
+    addScoreDebug(scoreBuilder, ScoreType.TIME, minutesLeftScore);
+
+    int distanceScore = PositionMappingComparator.scoreByDistance(
+        deviceData, mapping, scoreBuilder);
+
+    int totalScore = userSelectionScore + trafficTypeScore +  minutesLeftScore + distanceScore;
+    if (scoreBuilder != null) {
+      scoreBuilder.setScore(totalScore);
+      record.getDisplayItemBuilder().setScore(scoreBuilder);
+    }
+    return totalScore;
   }
 
   @Override

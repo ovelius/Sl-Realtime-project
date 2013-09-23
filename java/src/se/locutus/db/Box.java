@@ -250,6 +250,7 @@ public class Box {
 						m.setSmallbox(b.toString());
 						m.save();
 						System.out.println("Updated :"+m.toString());
+						st.close();
 					} catch (Exception e) {
 						System.err.println("Error for "+m.toString()+" lat:"+m.getLat()+" lng:"+m.getLng());
 					}

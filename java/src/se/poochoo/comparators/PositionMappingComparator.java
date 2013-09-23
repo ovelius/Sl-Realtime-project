@@ -20,13 +20,11 @@ public class PositionMappingComparator implements Comparator<PositionMapping>{
 
   private final SelectionTypeMap selectionTypeMap;
   private final SelectionDeviceData deviceData;
-  private final Score.Builder score;
 
   public PositionMappingComparator(List<SelectionUserData> userData,
-      SelectionDeviceData deviceData, Score.Builder score) {
+      SelectionDeviceData deviceData) {
     selectionTypeMap = new SelectionTypeMap(userData);
     this.deviceData = deviceData;
-    this.score = score;
   }
 
   private int scoreByUserSelection(PositionMapping position) {
@@ -66,7 +64,7 @@ public class PositionMappingComparator implements Comparator<PositionMapping>{
     return trafficTypeScore;
   }
 
-  private int scoreByDistance(PositionMapping position) {
+  public static int scoreByDistance(SelectionDeviceData deviceData, PositionMapping position, Score.Builder scoreBuilder) {
     int locationScore = 0;
     if (deviceData.hasPosition()) {
       // TODO: Decrease with accuracy.
@@ -78,10 +76,11 @@ public class PositionMappingComparator implements Comparator<PositionMapping>{
         // Assign negative score according to distance.
         int distanceScore = (distanceInMeters * ScoreValues.getCurrentScoreFor(DynamicScoreType.SCORE_PER_KM)) / 1000;
         locationScore -= distanceScore;
-        if (score != null) {
-          score.addScoreByItem(ScoreItem.newBuilder()
+        if (scoreBuilder != null) {
+          scoreBuilder.addScoreByItem(
+              ScoreItem.newBuilder()
               .setScoreType(ScoreType.DISTANCE)
-              .setScore(distanceScore));
+              .setScore(locationScore));
         }
       }
     }
@@ -92,7 +91,7 @@ public class PositionMappingComparator implements Comparator<PositionMapping>{
     return
         scoreByUserSelection(position) +
         scoreByTrafficType(position) +
-        scoreByDistance(position);
+        scoreByDistance(deviceData, position, null);
   }
 
   @Override
