@@ -2,21 +2,14 @@ package se.poochoo.net;
 
 import com.google.protobuf.InvalidProtocolBufferException;
 
-import java.util.ArrayList;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Map.Entry;
 
-import org.apache.http.HttpEntity;
 import org.apache.http.HttpResponse;
-import org.apache.http.NameValuePair;
-import org.apache.http.client.entity.UrlEncodedFormEntity;
 import org.apache.http.entity.ByteArrayEntity;
 import org.apache.http.client.methods.HttpPost;
 import org.apache.http.impl.client.DefaultHttpClient;
-import org.apache.http.message.BasicNameValuePair;
-import org.apache.http.protocol.HTTP;
 
 import se.poochoo.proto.Messages;
 
@@ -36,34 +29,31 @@ public class HttpContentLoader {
 
     public Messages.SmartResponse sendRequest(Messages.SmartRequest request, long timeoutMillis) {
         HashMap<String, String> arguments = new HashMap<String, String>();
-        String responseData = postToUrl(REMOTE_URL, request.toByteArray());
+        InputStream stream = postToUrl(REMOTE_URL, request.toByteArray());
         try {
-            return Messages.SmartResponse.parseFrom(responseData.getBytes());
+            return Messages.SmartResponse.parseFrom(stream);
         } catch (InvalidProtocolBufferException e) {
+            e.printStackTrace();
             return null;
-        }
-    }
-
-    private  String postToUrl(String url, byte[] bytes){
-        try{
-            HttpPost httpost = new HttpPost(url);
-            ByteArrayEntity entity  = new ByteArrayEntity(bytes);
-            httpost.setEntity(entity);
-            httpost.setHeader("Content-type", "application/octet-stream");
-            HttpResponse response = httpClient.execute(httpost);
-            HttpEntity responseEntity = response.getEntity();
-            String data = null;
-            if (entity != null) {
-                data = org.apache.http.util.EntityUtils.toString(entity);
-                entity.consumeContent();
-            }
-            return data;
-        } catch (Exception e)  {
+        } catch (IOException e) {
             e.printStackTrace();
             return null;
         }
     }
 
+    private  InputStream postToUrl(String url, byte[] bytes){
+        try{
+            HttpPost httpPost = new HttpPost(url);
+            httpPost.setHeader("Content-type", "application/octet-stream");
+            ByteArrayEntity entity = new ByteArrayEntity(bytes);
+            httpPost.setEntity(entity);
+            HttpResponse response = httpClient.execute(httpPost);
+            return response.getEntity().getContent();
+        } catch (Exception e)  {
+            e.printStackTrace();
+            return null;
+        }
+    }
 
     public void shutdown() {
         httpClient.getConnectionManager().shutdown();
