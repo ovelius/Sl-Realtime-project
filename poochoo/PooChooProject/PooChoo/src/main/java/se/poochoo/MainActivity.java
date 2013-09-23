@@ -34,7 +34,7 @@ import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequestHeader;
 
 public class MainActivity extends Activity  implements
-        OnItemClickListener {
+        OnItemClickListener, AdapterView.OnItemLongClickListener {
 
     // Mock data.
     private static final String[] timeTexts = new String[] {
@@ -159,6 +159,7 @@ public class MainActivity extends Activity  implements
         CustomBaseAdapter adapter = new CustomBaseAdapter(this, rowItems);
         listView.setAdapter(adapter);
         listView.setOnItemClickListener(this);
+        listView.setOnItemLongClickListener(this);
         showToast("Loaded " + response.getListDataCount() + " items from server");
     }
     private void populateWithMockData() {
@@ -199,6 +200,12 @@ public class MainActivity extends Activity  implements
       //  dialogintent.putExtra("typeImages",typeImages[position]);
       //  dialogintent.putExtra("rowDebugTexts",rowDebugTexts[position]);
         startActivity(dialogintent);
+    }
+
+    @Override
+    public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
+        showToast("Swype that shit");
+        return false;
     }
 
     @Override
@@ -267,5 +274,6 @@ public class MainActivity extends Activity  implements
 
         return true;
     }
+
 
 }
