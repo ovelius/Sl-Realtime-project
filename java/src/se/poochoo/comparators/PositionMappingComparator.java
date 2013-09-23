@@ -54,7 +54,7 @@ public class PositionMappingComparator implements Comparator<PositionMapping>{
     if (searchQuery != null) {
       String queryString = searchQuery.getQuery().toLowerCase();
       String nameLowerCase = position.getName().toLowerCase();
-      if (nameLowerCase.startsWith(queryString)) {
+      if (queryString.length() > 1 && nameLowerCase.startsWith(queryString)) {
         queryScore += ScoreValues.getCurrentScoreFor(DynamicScoreType.SCORE_SEARCH_QUERY_MATCH);
       }
     }
@@ -116,6 +116,7 @@ public class PositionMappingComparator implements Comparator<PositionMapping>{
 
     if (response != null) {
       stopScoreBuilder.setScore(totalScore);
+      stopScoreBuilder.setStopName(position.getName());
       response.addStopScore(stopScoreBuilder.build());
     }
     return totalScore;

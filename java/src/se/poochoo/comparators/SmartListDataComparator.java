@@ -72,13 +72,15 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
     if (searchQuery != null) {
       ListItem item = record.getDisplayItem();
       String queryString = searchQuery.getQuery().toLowerCase();
-      String departureName = item.getDepartureName().toLowerCase();
-      if (departureName.startsWith(queryString)) {
-        searchScore += ScoreValues.getCurrentScoreFor(
-            DynamicScoreType.SCORE_SEARCH_QUERY_DEPARTURE_PREFIX_MATCH);
-      } else if (departureName.contains(queryString)) {
-        searchScore += ScoreValues.getCurrentScoreFor(
-            DynamicScoreType.SCORE_SEARCH_QUERY_DEPARTURE_CONTAINS_MATCH);        
+      if (queryString.length() > 0) {
+        String departureName = item.getDepartureName().toLowerCase();
+        if (departureName.startsWith(queryString)) {
+          searchScore += ScoreValues.getCurrentScoreFor(
+              DynamicScoreType.SCORE_SEARCH_QUERY_DEPARTURE_PREFIX_MATCH);
+        } else if (departureName.contains(queryString)) {
+          searchScore += ScoreValues.getCurrentScoreFor(
+              DynamicScoreType.SCORE_SEARCH_QUERY_DEPARTURE_CONTAINS_MATCH);
+        }
       }
     }
     return searchScore;
@@ -118,7 +120,7 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
     addScoreDebug(scoreBuilder, ScoreType.DISTANCE, distanceScore);
 
     int searchQueryScore = searchQueryScore(record);
-    addScoreDebug(scoreBuilder, ScoreType.SEARCH_QUERY, distanceScore);
+    addScoreDebug(scoreBuilder, ScoreType.SEARCH_QUERY, searchQueryScore);
 
     int totalScore =
         userSelectionScore +
