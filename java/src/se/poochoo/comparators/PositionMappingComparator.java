@@ -14,7 +14,6 @@ import se.poochoo.proto.Messages.ScoreItem.ScoreType;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 import se.poochoo.proto.Messages.SelectionUserData;
-import se.poochoo.proto.Messages.SelectionUserData.SelectionType;
 
 public class PositionMappingComparator implements Comparator<PositionMapping>{
 
@@ -28,28 +27,10 @@ public class PositionMappingComparator implements Comparator<PositionMapping>{
   }
 
   private int scoreByUserSelection(PositionMapping position) {
-    SelectionType type = selectionTypeMap.getSelectionTypeFor(position);
-    int userScore = 0;
-    if (type != null) {
-      switch (type) {
-        case BINARY_PROMOTE:
-          userScore = Integer.MAX_VALUE / 2;
-          break;
-        case PROMOTE:
-          userScore = ScoreValues.getCurrentScoreFor(DynamicScoreType.PROMOTE_SCORE);
-          break;
-        case SUPPRESS:
-          userScore = ScoreValues.getCurrentScoreFor(DynamicScoreType.DEMOTE_SCORE);
-          break;
-        case BINARY_SUPPRESS:
-          userScore = -Integer.MAX_VALUE / 2;
-          break;
-        default:
-          break;
-      }
-    }
+    int userScore = selectionTypeMap.getScoreMultiplierFor(position);
     return userScore;
   }
+
   private int scoreByTrafficType(PositionMapping position) {
     int trafficTypeScore = 0;
     if (position.hasTrafficType(TrafficType.METRO)) {

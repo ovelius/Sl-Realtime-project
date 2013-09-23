@@ -15,7 +15,6 @@ import se.poochoo.proto.Messages.ScoreItem;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.ScoreItem.ScoreType;
 import se.poochoo.proto.Messages.SelectionUserData;
-import se.poochoo.proto.Messages.SelectionUserData.SelectionType;
 import se.poochoo.proto.Messages.SmartListData;
 
 public class SmartListDataComparator implements Comparator<SmartListData.Builder> {
@@ -41,25 +40,7 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
   }
 
   private int scoreByUserSelection(SmartListData.Builder record) {
-    SelectionType type = selectionTypeMap.getSelectionTypeFor(record.getSelector());
-    int userScore = 0;
-    if (type != null) {
-      switch (type) {
-        case BINARY_PROMOTE:
-          userScore = Integer.MAX_VALUE / 2;
-          break;
-        case PROMOTE:
-          userScore = ScoreValues.getCurrentScoreFor(DynamicScoreType.PROMOTE_SCORE);
-          break;
-        case SUPPRESS:
-          userScore = ScoreValues.getCurrentScoreFor(DynamicScoreType.DEMOTE_SCORE);
-          break;
-        case BINARY_SUPPRESS:
-          userScore = Integer.MAX_VALUE / 2;
-          break;
-      }
-    }
-    return userScore;
+    return selectionTypeMap.getScoreMultiplierFor(record.getSelector());
   }
 
   private int scoreByTrafficType(SmartListData.Builder record) {
