@@ -48,11 +48,6 @@ public class DialogActivity extends Activity {
         selector = listData.getSelector();
         Messages.ListItem listItem = listData.getDisplayItem();
 
-        // String stationTexts = dialogintent.getStringExtra("stationTexts");
-     //   String directionTexts = dialogintent.getStringExtra("directionTexts");
-       // String timeTexts = dialogintent.getStringExtra("timeTexts");
-      //  String messageTexts = dialogintent.getStringExtra("messageTexts");
-       // String rowDebugTexts = dialogintent.getStringExtra("rowDebugTexts");
         Integer typeImages = dialogintent.getIntExtra("typeImages",0);
 //TODO: Theo: Fix the small activity visible on the sides of the dialog :@
         selectedData = new SelectionUserDataSource(DialogActivity.this);
@@ -80,9 +75,9 @@ public class DialogActivity extends Activity {
                         // if this button is clicked, just close
                         // the dialog box and do nothing
 
-                        selectedData.storeAction(selector,
+                        int multiplier = selectedData.storeAction(selector,
                                 SelectionType.PROMOTE);
-                        Toast.makeText(DialogActivity.this, "Promoted", Toast.LENGTH_SHORT)
+                        Toast.makeText(DialogActivity.this, "Promoted with multiplier "+ multiplier, Toast.LENGTH_SHORT)
                                 .show();
                         DialogActivity.this.finish();
                     }
@@ -92,9 +87,9 @@ public class DialogActivity extends Activity {
                         // if this button is clicked, just close
                         // the dialog box and do nothing
 
-                        selectedData.storeAction(selector,
+                        int multiplier = selectedData.storeAction(selector,
                                 SelectionType.SUPPRESS);
-                        Toast.makeText(DialogActivity.this, "Demoted", Toast.LENGTH_SHORT)
+                        Toast.makeText(DialogActivity.this, "Demoted with multiplier "+multiplier, Toast.LENGTH_SHORT)
                                 .show();
                         DialogActivity.this.finish();
                     }

@@ -61,7 +61,24 @@ public class SelectionUserDataSource {
         return builder.toString();
     }
 
-    public boolean storeAction(DataSelector selector, SelectionType type) {
+    private int getCurrentMultiplier(DataSelector selector, SelectionType type) {
+        String metroValue = selector.hasMetro() ? "1" : "0";
+        Cursor cursor = database.rawQuery("SELECT multiplier, selectionType FROM " +SelectionUserDataDb.TABLE_NAME + " WHERE " +
+                SelectionUserDataDb.SID_COLUMN + "= ? AND " +
+                SelectionUserDataDb.RESOURCE_COLUMN + "= ? AND "+
+                SelectionUserDataDb.METRO_COLUMN + "= ?;",
+                new String[] {String.valueOf(selector.getSid()), String.valueOf(selector.getResourceHash()), metroValue });
+        if (cursor.moveToFirst()) {
+            SelectionType typeFromDb = SelectionType.valueOf(cursor.getInt(1));
+            if (typeFromDb == type) {
+              return cursor.getInt(0);
+            }
+        }
+        return 0;
+    }
+
+    public int storeAction(DataSelector selector, SelectionType type) {
+        int multiplier = getCurrentMultiplier(selector, type) + 1;
         String metroValue = selector.hasMetro() ? "1" : "0";
         database.execSQL("INSERT OR REPLACE INTO " + SelectionUserDataDb.TABLE_NAME + "(" +
                     SelectionUserDataDb.SID_COLUMN + "," +
@@ -70,8 +87,8 @@ public class SelectionUserDataSource {
                     SelectionUserDataDb.SELECTION_COLUMN + "," +
                     SelectionUserDataDb.MULTIPLIER_COLUMN +
                     ") VALUES (?, ?, ?, ?, ?)",
-                    new Object[] { selector.getSid(), selector.getResourceHash(), metroValue, type.getNumber(), 1});
-        return true;
+                    new Object[] { selector.getSid(), selector.getResourceHash(), metroValue, type.getNumber(), multiplier});
+        return multiplier;
     }
 
     public List<SelectionUserData> getAllStoredUserActions() {

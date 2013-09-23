@@ -1,10 +1,7 @@
 package se.poochoo;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.app.ProgressDialog;
-import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentSender;
 import android.location.Location;
@@ -18,29 +15,22 @@ import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemClickListener;
 import android.widget.LinearLayout;
 import android.widget.ListView;
-import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GooglePlayServicesClient;
 import com.google.android.gms.location.LocationClient;
-import com.google.android.gms.location.LocationRequest;
 
-import java.net.SocketException;
-import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.List;
 
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
-import se.poochoo.net.UdpProtoSocket;
-import se.poochoo.proto.Messages;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartListData;
-import se.poochoo.proto.Messages.SmartRequestHeader;
 
 public class MainActivity extends Activity  implements
         OnItemClickListener, AdapterView.OnItemLongClickListener, NetworkInterface.ResponseCallBack,
@@ -59,15 +49,15 @@ public class MainActivity extends Activity  implements
     private NetworkInterface network;
     private ProgressDialog progressDialog;
     private LocationClient locationClient;
-    private SelectionUserDataSource selectedData;
+    private SelectionUserDataSource dateStore;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         network = new NetworkInterface(this);
-        selectedData = new SelectionUserDataSource(this);
-        selectedData.open();
+        dateStore = new SelectionUserDataSource(this);
+        dateStore.open();
         locationClient = new LocationClient(this, this, this);
     }
 
@@ -108,7 +98,7 @@ public class MainActivity extends Activity  implements
     private SmartRequest.Builder buildRequest() {
         return SmartRequest.newBuilder()
             .setDebug(true) // Always return debug data for now.
-            .addAllUserSelection(selectedData.getAllStoredUserActions())
+            .addAllUserSelection(dateStore.getAllStoredUserActions())
             .setDeviceData(SelectionDeviceData.newBuilder()
                     .setPosition(getPosition()));
     }
@@ -248,12 +238,18 @@ public class MainActivity extends Activity  implements
 
     @Override
     public void onConnected(Bundle bundle) {
-        showToast("Location connected");
+        showToast("Location now available :) Reloading :)");
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                loadDataFromServer();
+            }
+        });
     }
 
     @Override
     public void onDisconnected() {
-        showToast("Location disconnected");
+        showToast("Location disconnected :( ");
     }
 
     private final int CONNECTION_FAILURE_RESOLUTION_REQUEST = 0xdeadbeef;
@@ -280,7 +276,7 @@ public class MainActivity extends Activity  implements
                 e.printStackTrace();
             }
         } else {
-            showToast("No location good sir, failure to fix");
+            showToast("No location. Hello emulator?");
         }
     }
 }
