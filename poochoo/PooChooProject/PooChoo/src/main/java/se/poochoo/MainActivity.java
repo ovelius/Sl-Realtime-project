@@ -1,7 +1,6 @@
 package se.poochoo;
 
 import android.app.Activity;
-import android.app.ProgressDialog;
 import android.content.Intent;
 import android.content.IntentSender;
 import android.content.SharedPreferences;
@@ -39,7 +38,7 @@ public class MainActivity extends Activity  implements
         GooglePlayServicesClient.ConnectionCallbacks,
         GooglePlayServicesClient.OnConnectionFailedListener {
 
-    private static SelectionDeviceData.Position mockPosition = SelectionDeviceData.Position.newBuilder()
+    public static final SelectionDeviceData.Position mockPosition = SelectionDeviceData.Position.newBuilder()
         // Static position in the middle of Stockholm. Used when the real one is not available.
         .setLat(59.327585)
         .setLng(18.064957)
@@ -49,9 +48,8 @@ public class MainActivity extends Activity  implements
     private List<RowItem> rowItems;
     private List<SmartListData> listItems;
     private NetworkInterface network;
-    private ProgressDialog progressDialog;
     private LocationClient locationClient;
-    private SelectionUserDataSource dateStore;
+    private SelectionUserDataSource dataStore;
 
     boolean debugSetting;
 
@@ -60,10 +58,9 @@ public class MainActivity extends Activity  implements
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         network = new NetworkInterface(this);
-        dateStore = new SelectionUserDataSource(this);
-        dateStore.open();
+        dataStore = new SelectionUserDataSource(this);
+        dataStore.open();
         locationClient = new LocationClient(this, this, this);
-
     }
 
     @Override
@@ -74,15 +71,14 @@ public class MainActivity extends Activity  implements
 
     @Override
     protected void onStop() {
-        locationClient.disconnect();
         super.onStop();
+        locationClient.disconnect();
     }
 
     @Override
     public void onResume() {
         super.onResume();
         loadDataFromServer();
-
         SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
         debugSetting = sharedPrefs.getBoolean("preference_debug", false);
     }
@@ -105,8 +101,8 @@ public class MainActivity extends Activity  implements
 
     private SmartRequest.Builder buildRequest() {
         return SmartRequest.newBuilder()
-            .setDebug(debugSetting) // Always return debug data for now.
-            .addAllUserSelection(dateStore.getAllStoredUserActions())
+            .setDebug(debugSetting)
+            .addAllUserSelection(dataStore.getAllStoredUserActions())
             .setDeviceData(SelectionDeviceData.newBuilder()
                     .setPosition(getPosition()));
     }
