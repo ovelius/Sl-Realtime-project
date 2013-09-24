@@ -1,1 +1,1 @@
-include ':PooChoo'
+include ':libraries:cardui' , ':PooChoo'
