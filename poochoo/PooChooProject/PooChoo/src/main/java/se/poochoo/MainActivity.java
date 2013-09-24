@@ -4,9 +4,11 @@ import android.app.Activity;
 import android.app.ProgressDialog;
 import android.content.Intent;
 import android.content.IntentSender;
+import android.content.SharedPreferences;
 import android.location.Location;
 import android.net.Uri;
 import android.os.Bundle;
+import android.preference.PreferenceManager;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -51,6 +53,8 @@ public class MainActivity extends Activity  implements
     private LocationClient locationClient;
     private SelectionUserDataSource dateStore;
 
+    boolean debugSetting;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -59,6 +63,7 @@ public class MainActivity extends Activity  implements
         dateStore = new SelectionUserDataSource(this);
         dateStore.open();
         locationClient = new LocationClient(this, this, this);
+
     }
 
     @Override
@@ -77,6 +82,9 @@ public class MainActivity extends Activity  implements
     public void onResume() {
         super.onResume();
         loadDataFromServer();
+
+        SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
+        debugSetting = sharedPrefs.getBoolean("preference_debug", false);
     }
 
     private SelectionDeviceData.Position getPosition() {
@@ -97,7 +105,7 @@ public class MainActivity extends Activity  implements
 
     private SmartRequest.Builder buildRequest() {
         return SmartRequest.newBuilder()
-            .setDebug(true) // Always return debug data for now.
+            .setDebug(debugSetting) // Always return debug data for now.
             .addAllUserSelection(dateStore.getAllStoredUserActions())
             .setDeviceData(SelectionDeviceData.newBuilder()
                     .setPosition(getPosition()));
@@ -164,6 +172,7 @@ public class MainActivity extends Activity  implements
                 Intent settingsintent = new Intent(this, SettingsActivity.class);
                 startActivity(settingsintent);
                 break;
+
 
             case R.id.action_about:
                 Toast.makeText(this, "Action action_about selected", Toast.LENGTH_SHORT)
