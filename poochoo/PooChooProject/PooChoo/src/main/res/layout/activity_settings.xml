@@ -29,29 +29,31 @@
         android:paddingBottom="5dp"
         android:layout_below="@id/settings_title_application"
         android:layout_alignParentLeft="true"/>
-
-
-
-
-
+    <RadioGroup xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:id="@+id/settings_language_radiogroup"
+        android:layout_below="@id/settings_language_textview"
+        android:layout_alignLeft="@id/settings_language_textview"
+        >
     <RadioButton
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/settings_language_radiobutton1"
         android:id="@+id/settings_language_radiobutton1"
-        android:layout_below="@id/settings_language_textview"
-        android:layout_alignLeft="@id/settings_language_textview"
+        android:checked="true"
+        android:onClick="settings_language_radiobutton_clicked"
         />
-
     <RadioButton
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/settings_language_radiobutton2"
         android:id="@+id/settings_language_radiobutton2"
-        android:layout_below="@id/settings_language_radiobutton1"
-        android:layout_alignLeft="@id/settings_language_textview"
+        android:enabled="false"
+        android:onClick="settings_language_radiobutton_clicked"
         />
-
+    </RadioGroup>
 
 
 
@@ -69,27 +71,63 @@
         android:layout_below="@id/settings_title_application"
         android:layout_toRightOf="@id/settings_language_textview"
          />
-
-
-
+    <RadioGroup xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_below="@id/settings_theme_textview"
+        android:layout_alignLeft="@id/settings_theme_textview"
+        >
     <RadioButton
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/settings_theme_radiobutton1"
         android:id="@+id/settings_theme_radiobutton1"
-        android:layout_below="@id/settings_language_textview"
-        android:layout_alignLeft="@id/settings_theme_textview"/>
-
+        android:checked="true"
+        android:onClick="settings_theme_radiobutton_clicked"/>
     <RadioButton
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/settings_theme_radiobutton2"
         android:id="@+id/settings_theme_radiobutton2"
-        android:layout_below="@id/settings_theme_radiobutton1"
-        android:layout_alignLeft="@id/settings_theme_textview"/>
+        android:enabled="false"
+        android:onClick="settings_theme_radiobutton_clicked"/>
+    </RadioGroup>
 
 
-
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        style="@android:style/TextAppearance.Small"
+        android:text="@string/settings_debug_textview"
+        android:id="@+id/settings_debug_textview"
+        android:paddingBottom="5dp"
+        android:layout_marginLeft="30dp"
+        android:layout_below="@id/settings_title_application"
+        android:layout_toRightOf="@id/settings_theme_textview"
+        />
+    <RadioGroup xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_below="@id/settings_debug_textview"
+        android:layout_alignLeft="@id/settings_debug_textview"
+        >
+    <RadioButton
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_debug_radiobutton1"
+        android:id="@+id/settings_debug_radiobutton1"
+        android:onClick="settings_debug_radiobutton_clicked"
+        />
+    <RadioButton
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_debug_radiobutton2"
+        android:id="@+id/settings_debug_radiobutton2"
+        android:onClick="settings_debug_radiobutton_clicked"
+        />
+    </RadioGroup>
 
 
     <TextView
@@ -100,7 +138,7 @@
         style="@android:style/TextAppearance.Large"
         android:paddingTop="10dp"
         android:paddingBottom="10dp"
-        android:layout_below="@id/settings_language_radiobutton2"
+        android:layout_below="@id/settings_language_radiogroup"
         />
 
 
