@@ -63,14 +63,7 @@
                 android:layout_height="wrap_content"
                 android:singleLine="true"
                 />
-
-
-
-
         </LinearLayout>
-
-
-
     </LinearLayout>
     <TextView
         android:id="@+id/messagetext"
@@ -84,7 +77,6 @@
         style="@android:style/TextAppearance.Small"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
-        android:visibility="gone"
         />
 
 </LinearLayout>
