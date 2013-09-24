@@ -78,9 +78,9 @@ public class MainActivity extends Activity  implements
     @Override
     public void onResume() {
         super.onResume();
-        loadDataFromServer();
+        showToast("Waiting for location");
         SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
-        debugSetting = sharedPrefs.getBoolean("preference_debug", false);
+        debugSetting = sharedPrefs.getBoolean("preference_debug", true);
     }
 
     private SelectionDeviceData.Position getPosition() {
@@ -282,6 +282,12 @@ public class MainActivity extends Activity  implements
             }
         } else {
             showToast("No location. Hello emulator?");
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    loadDataFromServer();
+                }
+            });
         }
     }
 }

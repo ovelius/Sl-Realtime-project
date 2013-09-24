@@ -109,6 +109,8 @@ public class SearchActivity extends Activity implements
                     Messages.SmartRequest.Builder request = buildRequest();
                     request.setSearchQuery(Messages.SearchQuery.newBuilder().setQuery(newText));
                     loadDataFromServer(request);
+                } else {
+                    clearList();
                 }
                 return true;
             }
@@ -119,6 +121,8 @@ public class SearchActivity extends Activity implements
                     Messages.SmartRequest.Builder request = buildRequest();
                     request.setSearchQuery(Messages.SearchQuery.newBuilder().setQuery(query));
                     loadDataFromServer(request);
+                } else {
+                    clearList();
                 }
                 return true;
             }
@@ -157,6 +161,12 @@ public class SearchActivity extends Activity implements
         CustomBaseAdapter adapter = new CustomBaseAdapter(this, rowItems);
         listView.setAdapter(adapter);
         showToast("Loaded " + response.getListDataCount() + " items from server");
+    }
+
+    private void clearList() {
+        rowItems = new ArrayList<RowItem>();
+        CustomBaseAdapter adapter = new CustomBaseAdapter(this, rowItems);
+        listView.setAdapter(adapter);
     }
 
     @Override
