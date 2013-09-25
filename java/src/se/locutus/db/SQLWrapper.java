@@ -10,7 +10,7 @@ import se.locutus.util.Debug;
 
 public class SQLWrapper extends Thread {
 
-  public static final String URL = "jdbc:mysql://anka.locutus.se:3307/sl";
+  public static final String URL = "jdbc:mysql://anka.locutus.se:3307/sl?dontTrackOpenResources=true";
   public static final String TEST_URL = "jdbc:sqlite:./testdata/sql-data/sl.sqllite";
   private static boolean testMode = false;
   private static boolean disabled = false;
