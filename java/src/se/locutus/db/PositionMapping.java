@@ -10,6 +10,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 import se.locutus.db.TrafficTypes.TrafficType;
+import se.locutus.departuredata.Departure;
+import se.locutus.departuredata.Departures;
 import se.locutus.util.Debug;
 import se.locutus.util.Distance;
 
@@ -118,14 +120,13 @@ public class PositionMapping {
 
   public  ArrayList<String> getDepartures() {
     ArrayList<String>  dep = new ArrayList<String>();
-
     try {
       PreparedStatement departures = departures();
       departures.setLong(1, sid);
       ResultSet rs = departures.executeQuery();
       while (rs.next()) {
         String name =rs.getString("name"); 
-        checkTrains(name);
+        //checkTrains(name);
         dep.add(name);
       }
       departures.close();
@@ -135,9 +136,13 @@ public class PositionMapping {
     return dep;
   }
 
-  public void checkTrains(String name) {
-    TrafficType trafficType = TrafficTypes.trafficTypeFromDepartureName(name);
-    if (!confirmedHasTrafficType(trafficType)) {
+  public boolean nameIsAllNumbers() {
+    return name != null && name.length() > 1 && name.matches("[0-9]+");
+  }
+
+  public void checkTrains(Departure departure) {
+    TrafficType trafficType = departure.getTrafficType();
+    if (trafficType != TrafficType.UNKOWN && !confirmedHasTrafficType(trafficType)) {
       setTrafficTypeWriteThrough(trafficType);
     }
   }

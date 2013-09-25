@@ -30,7 +30,7 @@ public class SelectionTypeMap {
       case PROMOTE:
         return multiplier * ScoreValues.getCurrentScoreFor(DynamicScoreType.PROMOTE_SCORE);
       case SUPPRESS:
-        return -multiplier * ScoreValues.getCurrentScoreFor(DynamicScoreType.DEMOTE_SCORE);
+        return multiplier * ScoreValues.getCurrentScoreFor(DynamicScoreType.DEMOTE_SCORE);
       case BINARY_SUPPRESS:
         return -100000;
     }

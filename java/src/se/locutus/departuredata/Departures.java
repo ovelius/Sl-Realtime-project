@@ -137,7 +137,7 @@ public class Departures {
       if (m != null &&
           departure.LineNumber != null && 
           departure.LineNumber.startsWith("3")) {
-        m.checkTrains("'"+departure.LineNumber+" ");
+        m.checkTrains(departure);
       }
       if (FILTER_EXPIRED_DEPARTURES && 
           cTime > (departure.getExpectedTime() + 30*1000)) {

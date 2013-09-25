@@ -34,8 +34,14 @@ public class StopSelector {
       SearchQuery searchQuery) {
     if (searchQuery != null) {
       String queryString = searchQuery.getQuery();
-      List<PositionMapping> stops = PositionCache.getAllStops(queryString, 20);
+      if (queryString.length() > 1) {
+      List<PositionMapping> stops = PositionCache.searchStopsByName(queryString, 5);
       currentStops.addAll(stops);
+        if (Character.isDigit(queryString.charAt(0))) {
+          stops = PositionCache.searchStopsForDeparture(queryString, 5);
+          currentStops.addAll(stops);
+        }
+      }
     }
   }
 

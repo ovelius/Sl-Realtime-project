@@ -89,13 +89,31 @@ public class PositionCache implements RPCStat {
     return t == null || t < System.currentTimeMillis();
   }
 
-  public static ArrayList<PositionMapping> getAllStops(String search, int limit) {
+  public static ArrayList<PositionMapping> searchStopsByName(String search, int limit) {
     ArrayList<PositionMapping> stops = new ArrayList<PositionMapping>();
     PreparedStatement st = SQLWrapper.createPreparedStatement(
         "SELECT * FROM sl.position WHERE specificName like ? LIMIT " + limit);
 
     try {
       st.setString(1, search + "%");
+      ResultSet rs = st.executeQuery();
+      while (rs.next()) {
+        PositionMapping mapping = new PositionMapping(rs);
+        stops.add(mapping);
+      }
+      st.close();
+    } catch (SQLException e) {
+      e.printStackTrace();
+    }
+    return stops;
+  }
+
+  public static ArrayList<PositionMapping> searchStopsForDeparture(String search, int limit) {
+    ArrayList<PositionMapping> stops = new ArrayList<PositionMapping>();
+    PreparedStatement st = SQLWrapper.createPreparedStatement(
+        "SELECT p.* FROM sl.position p JOIN sl.departures d ON p.sid = d.sid WHERE d.name like ? LIMIT " + limit);
+    try {
+      st.setString(1, "'" + search + "%");
       ResultSet rs = st.executeQuery();
       while (rs.next()) {
         PositionMapping mapping = new PositionMapping(rs);
@@ -282,9 +300,16 @@ public class PositionCache implements RPCStat {
     return m;
   }
 
+  public static void main3(String[] args) {
+    Debug.enable();
+    for (PositionMapping m :  searchStopsByName("Ki", 10)) {
+      System.out.println(m.toString());
+    }
+  }
+
   public static void main(String[] args) {
     Debug.enable();
-    for (PositionMapping m :  getAllStops("Ki", 10)) {
+    for (PositionMapping m : searchStopsForDeparture("172", 10)) {
       System.out.println(m.toString());
     }
   }
@@ -294,7 +319,7 @@ public class PositionCache implements RPCStat {
    */
   public static void main2(String[] args) {
     Statement st = SQLWrapper.createStatement();
-    Autocomplete source = new Autocomplete();
+   // Autocomplete source = new Autocomplete();
     try {
       ResultSet rs = st.executeQuery("SELECT * FROM position LIMIT 20000");
       int i = 0;
@@ -303,30 +328,13 @@ public class PositionCache implements RPCStat {
         System.out.println("Count:"+i);
         i++;
         PositionMapping m = new PositionMapping(rs);
-        //String n = m.getSpecificName();
-
-          Map<String,Object> data = source.getData(m.getSid());
-
-          PositionMapping ne = new PositionMapping(m.getSid(),data);
-
-
-
-          if( !m.toString().equals(ne.toString() )) {
-            System.out.println("replacing "+m+" with "+ne);
-            ne.save();
-          }
-
-          Thread.sleep(400);
-
-          //return ;
-        }
+        m.setTrafficTypeWriteThrough(0, false);
+       System.out.println("Reset traffic type for "+m);
+       }
 
     } catch (SQLException e) {
-      // TODO Auto-generated catch block
       e.printStackTrace();
-    } catch (InterruptedException e) {
       // TODO Auto-generated catch block
-      e.printStackTrace();
     }
   }
 
