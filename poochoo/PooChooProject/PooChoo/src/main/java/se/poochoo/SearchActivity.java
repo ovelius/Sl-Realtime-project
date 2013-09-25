@@ -164,6 +164,7 @@ public class SearchActivity extends Activity implements
     }
 
     private void clearList() {
+        listView = (ListView) findViewById(R.id.list);
         rowItems = new ArrayList<RowItem>();
         CustomBaseAdapter adapter = new CustomBaseAdapter(this, rowItems);
         listView.setAdapter(adapter);
