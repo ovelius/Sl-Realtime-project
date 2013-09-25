@@ -1,0 +1,74 @@
+<%@ page language="java"  import="se.poochoo.proto.Messages,se.poochoo.*,se.locutus.servlets.Fetcher,se.locutus.connection.*, java.util.*" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+<%
+if (!"goalkeeper".equals(request.getParameter("score"))) {
+  response.getWriter().println("ah ah you didn't say the magic word");
+  return;
+}
+
+BucketSaver<Messages.SmartRequest, Messages.SmartResponse> requestReponseSave =
+    SmartRequestHandler.getRequestReponseSave(); 
+BucketSaver<Messages.SmartRequest, Exception> requestExceptionSaver =
+    SmartRequestHandler.getRequestExceptionSaver();
+%>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>SL Realtime Request tracker</title>
+<style>
+#box-table-a th{font-size: 13px;font-weight: normal;background: #B9C9FE;border-top: 4px solid #AABCFE;border-bottom: 1px solid white;color: #039;padding: 8px;}
+#box-table-a{float:left;font-family:"Lucida Sans Unicode", "Lucida Grande", Sans-Serif;font-size:12px;width:480px;text-align:left;border-collapse:collapse;margin:20px;}
+#box-table-a th{font-size:13px;font-weight:normal;background:#b9c9fe;border-top:4px solid #aabcfe;border-bottom:1px solid #fff;color:#039;padding:8px;}
+#box-table-a td{background:#e8edff;border-bottom:1px solid #fff;color:#669;border-top:1px solid transparent;padding:8px;}
+#box-table-a tr:hover td{background:#d0dafd;color:#339;}
+</style>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"></script>
+<script>
+function toggle(id) {
+  var display = document.getElementById(id).style.display;
+  if (display == "inline") {
+    document.getElementById(id).style.display = "none";
+  } else {
+    document.getElementById(id).style.display = "inline";
+  }
+}
+</script>
+</head>
+<body>
+<h1>Requests</h1>
+  <table id="box-table-a">
+  <tr><th>Request</th><th>Response</th></tr>
+  <%
+  for (int i = 0; i < requestReponseSave.getSize(); i++) {
+  %>
+    <tr>
+      <td>
+        <a href="#" onclick="toggle('q<%=i%>')">request</a>
+        <pre id="q<%=i%>" style="display:none"><%=requestReponseSave.getFirst(i)%></pre>
+      </td>
+      <td>
+        <a href="#" onclick="toggle('p<%=i%>')">response</a>
+        <pre id="p<%=i%>" style="display:none"><%=requestReponseSave.getSecond(i)%></pre>
+      </td>
+    </tr>
+   <%
+   }
+   %>
+   </table>
+<h1>Exceptions</h1>
+  <table id="box-table-a">
+  <tr><th>Request</th><th>Exception</th></tr>
+  <%
+  for (int i = 0; i < requestExceptionSaver.getSize(); i++) {
+  %>
+    <tr>
+      <td><%=requestExceptionSaver.getFirst(i)%></td>
+      <td><%=requestExceptionSaver.getSecond(i)%></td>
+    </tr>
+   <%
+   }
+   %>
+   </table>
+</body>
+</html>

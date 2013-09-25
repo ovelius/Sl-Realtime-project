@@ -1,10 +1,9 @@
 <%@ page language="java"  import="se.locutus.util.*,se.poochoo.*,se.locutus.servlets.Fetcher,se.locutus.connection.*, java.util.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
 <%
-if (request.getParameter("score") != null) {
-    if (!request.getParameter("score").equals("goalkeeper")) {
-      return;
-    }
+if (!"goalkeeper".equals(request.getParameter("score"))) {
+  response.getWriter().println("ah ah you didn't say the magic word");
+  return;
 }
 
 if (request.getMethod() == "POST") {

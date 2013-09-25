@@ -13,6 +13,11 @@ import se.poochoo.proto.Messages.SmartResponseHeader;
 
 public class SmartRequestHandler {
 
+  private static BucketSaver<SmartRequest, SmartResponse> requestReponseSave =
+      new BucketSaver<SmartRequest, SmartResponse>(20);
+  private static BucketSaver<SmartRequest, Exception> requestExceptionSaver =
+      new BucketSaver<SmartRequest, Exception>(10);
+
   private StopSelector stopSelector;
   private DepartureFetcher departureFetcher;
   private DepartureSelector departureSelector;
@@ -34,6 +39,7 @@ public class SmartRequestHandler {
     } catch (Exception exception) {
       // If there is an error return it.
       response.addAllListData(exceptionPrinter(exception));
+      requestExceptionSaver.addSample(request, exception);
       exception.printStackTrace();
       return response.build();
     }
@@ -41,7 +47,6 @@ public class SmartRequestHandler {
 
   private SmartResponse handleInternal(
       SmartResponse.Builder response, SmartRequest request, boolean debug) {
-    System.err.println("Request:\n " + request);
     // Determine what stops we should fetch departures for.
     List<Long> stopsToLoadDeparturesFrom =
         stopSelector.selectStopsFromQuery(request, debug ? response : null);
@@ -58,7 +63,9 @@ public class SmartRequestHandler {
     for (SmartListData.Builder smartListDataItem : sortedListData) {
       response.addListData(smartListDataItem); 
     }
-    System.err.println("Response: " + response.build());
+
+    SmartResponse builtResponse = response.build();
+    requestReponseSave.addSample(request, builtResponse);
     return response.build();
   }
 
@@ -76,5 +83,13 @@ public class SmartRequestHandler {
               .setDepartureName("" + element.getFileName())).build());
     }
     return printed;
+  }
+
+  public static BucketSaver<SmartRequest, SmartResponse> getRequestReponseSave() {
+    return requestReponseSave;
+  }
+
+  public static BucketSaver<SmartRequest, Exception> getRequestExceptionSaver() {
+    return requestExceptionSaver;
   }
 }
