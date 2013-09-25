@@ -32,6 +32,7 @@ message SelectionDeviceData {
     required double lat = 1;
     required double lng = 2;
     optional int32 accuracy = 3;
+    optional int64 time = 4;
   }
   optional Position position = 1;
 }

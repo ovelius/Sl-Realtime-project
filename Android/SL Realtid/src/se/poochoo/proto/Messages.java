@@ -905,6 +905,10 @@ public final class Messages {
       // optional int32 accuracy = 3;
       boolean hasAccuracy();
       int getAccuracy();
+      
+      // optional int64 time = 4;
+      boolean hasTime();
+      long getTime();
     }
     public static final class Position extends
         com.google.protobuf.GeneratedMessage
@@ -965,10 +969,21 @@ public final class Messages {
         return accuracy_;
       }
       
+      // optional int64 time = 4;
+      public static final int TIME_FIELD_NUMBER = 4;
+      private long time_;
+      public boolean hasTime() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      public long getTime() {
+        return time_;
+      }
+      
       private void initFields() {
         lat_ = 0D;
         lng_ = 0D;
         accuracy_ = 0;
+        time_ = 0L;
       }
       private byte memoizedIsInitialized = -1;
       public final boolean isInitialized() {
@@ -999,6 +1014,9 @@ public final class Messages {
         if (((bitField0_ & 0x00000004) == 0x00000004)) {
           output.writeInt32(3, accuracy_);
         }
+        if (((bitField0_ & 0x00000008) == 0x00000008)) {
+          output.writeInt64(4, time_);
+        }
         getUnknownFields().writeTo(output);
       }
       
@@ -1019,6 +1037,10 @@ public final class Messages {
         if (((bitField0_ & 0x00000004) == 0x00000004)) {
           size += com.google.protobuf.CodedOutputStream
             .computeInt32Size(3, accuracy_);
+        }
+        if (((bitField0_ & 0x00000008) == 0x00000008)) {
+          size += com.google.protobuf.CodedOutputStream
+            .computeInt64Size(4, time_);
         }
         size += getUnknownFields().getSerializedSize();
         memoizedSerializedSize = size;
@@ -1150,6 +1172,8 @@ public final class Messages {
           bitField0_ = (bitField0_ & ~0x00000002);
           accuracy_ = 0;
           bitField0_ = (bitField0_ & ~0x00000004);
+          time_ = 0L;
+          bitField0_ = (bitField0_ & ~0x00000008);
           return this;
         }
         
@@ -1200,6 +1224,10 @@ public final class Messages {
             to_bitField0_ |= 0x00000004;
           }
           result.accuracy_ = accuracy_;
+          if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+            to_bitField0_ |= 0x00000008;
+          }
+          result.time_ = time_;
           result.bitField0_ = to_bitField0_;
           onBuilt();
           return result;
@@ -1224,6 +1252,9 @@ public final class Messages {
           }
           if (other.hasAccuracy()) {
             setAccuracy(other.getAccuracy());
+          }
+          if (other.hasTime()) {
+            setTime(other.getTime());
           }
           this.mergeUnknownFields(other.getUnknownFields());
           return this;
@@ -1277,6 +1308,11 @@ public final class Messages {
               case 24: {
                 bitField0_ |= 0x00000004;
                 accuracy_ = input.readInt32();
+                break;
+              }
+              case 32: {
+                bitField0_ |= 0x00000008;
+                time_ = input.readInt64();
                 break;
               }
             }
@@ -1344,6 +1380,27 @@ public final class Messages {
         public Builder clearAccuracy() {
           bitField0_ = (bitField0_ & ~0x00000004);
           accuracy_ = 0;
+          onChanged();
+          return this;
+        }
+        
+        // optional int64 time = 4;
+        private long time_ ;
+        public boolean hasTime() {
+          return ((bitField0_ & 0x00000008) == 0x00000008);
+        }
+        public long getTime() {
+          return time_;
+        }
+        public Builder setTime(long value) {
+          bitField0_ |= 0x00000008;
+          time_ = value;
+          onChanged();
+          return this;
+        }
+        public Builder clearTime() {
+          bitField0_ = (bitField0_ & ~0x00000008);
+          time_ = 0L;
           onChanged();
           return this;
         }
@@ -8473,45 +8530,46 @@ public final class Messages {
       "\n\rpoochoo.proto\022\007poochoo\"-\n\022SmartRequest" +
       "Header\022\013\n\003api\030\001 \001(\005\022\n\n\002id\030\002 \001(\005\"@\n\014DataS" +
       "elector\022\013\n\003sid\030\001 \001(\003\022\024\n\014resourceHash\030\002 \001" +
-      "(\005\022\r\n\005metro\030\003 \001(\010\"\206\001\n\023SelectionDeviceDat" +
+      "(\005\022\r\n\005metro\030\003 \001(\010\"\224\001\n\023SelectionDeviceDat" +
       "a\0227\n\010position\030\001 \001(\0132%.poochoo.SelectionD" +
-      "eviceData.Position\0326\n\010Position\022\013\n\003lat\030\001 " +
-      "\002(\001\022\013\n\003lng\030\002 \002(\001\022\020\n\010accuracy\030\003 \001(\005\"\352\001\n\021S" +
-      "electionUserData\022+\n\014dataSelector\030\001 \001(\0132\025" +
-      ".poochoo.DataSelector\022?\n\rselectionType\030\002" +
-      " \001(\0162(.poochoo.SelectionUserData.Selecti",
-      "onType\022\022\n\nmultiplier\030\003 \001(\005\"S\n\rSelectionT" +
-      "ype\022\014\n\010SUPPRESS\020\001\022\013\n\007PROMOTE\020\002\022\023\n\017BINARY" +
-      "_SUPPRESS\020\003\022\022\n\016BINARY_PROMOTE\020\004\"!\n\023Smart" +
-      "ResponseHeader\022\n\n\002id\030\001 \001(\005\"\034\n\013SearchQuer" +
-      "y\022\r\n\005query\030\001 \001(\t\"\366\001\n\010ListItem\022\025\n\rdepartu" +
-      "reTime\030\001 \001(\t\022\025\n\rdepartureName\030\002 \001(\t\022\020\n\010s" +
-      "topName\030\003 \001(\t\0222\n\013trafficType\030\004 \001(\0162\035.poo" +
-      "choo.ListItem.TrafficType\022\035\n\005score\030\005 \001(\013" +
-      "2\016.poochoo.Score\022\023\n\013minutesLeft\030\006 \001(\005\"B\n" +
-      "\013TrafficType\022\t\n\005METRO\020\001\022\t\n\005TRAIN\020\002\022\010\n\004TR",
-      "AM\020\003\022\007\n\003BUS\020\004\022\n\n\006UNKOWN\020\005\"\273\001\n\tScoreItem\022" +
-      "/\n\tscoreType\030\001 \001(\0162\034.poochoo.ScoreItem.S" +
-      "coreType\022\r\n\005score\030\002 \001(\005\"n\n\tScoreType\022\020\n\014" +
-      "TRAFFIC_TYPE\020\001\022\014\n\010DISTANCE\020\002\022\022\n\016USER_PRO" +
-      "MOTION\020\003\022\021\n\rUSER_DEMOTION\020\004\022\010\n\004TIME\020\005\022\020\n" +
-      "\014SEARCH_QUERY\020\006\"?\n\005Score\022\r\n\005score\030\001 \001(\005\022" +
-      "\'\n\013scoreByItem\030\002 \003(\0132\022.poochoo.ScoreItem" +
-      "\"U\n\tStopScore\022\020\n\010stopName\030\001 \001(\t\022\r\n\005score" +
-      "\030\002 \001(\005\022\'\n\013scoreByItem\030\003 \003(\0132\022.poochoo.Sc" +
-      "oreItem\"`\n\rSmartListData\022\'\n\010selector\030\001 \001",
-      "(\0132\025.poochoo.DataSelector\022&\n\013displayItem" +
-      "\030\002 \001(\0132\021.poochoo.ListItem\"\341\001\n\014SmartReque" +
-      "st\0222\n\rrequestHeader\030\001 \001(\0132\033.poochoo.Smar" +
-      "tRequestHeader\0220\n\ndeviceData\030\002 \001(\0132\034.poo" +
-      "choo.SelectionDeviceData\0221\n\ruserSelectio" +
-      "n\030\003 \003(\0132\032.poochoo.SelectionUserData\022)\n\013s" +
-      "earchQuery\030\005 \001(\0132\024.poochoo.SearchQuery\022\r" +
-      "\n\005debug\030\004 \001(\010\"\225\001\n\rSmartResponse\0223\n\rreque" +
-      "stHeader\030\001 \001(\0132\034.poochoo.SmartResponseHe" +
-      "ader\022(\n\010listData\030\002 \003(\0132\026.poochoo.SmartLi",
-      "stData\022%\n\tstopScore\030\003 \003(\0132\022.poochoo.Stop" +
-      "ScoreB\034\n\020se.poochoo.protoB\010Messages"
+      "eviceData.Position\032D\n\010Position\022\013\n\003lat\030\001 " +
+      "\002(\001\022\013\n\003lng\030\002 \002(\001\022\020\n\010accuracy\030\003 \001(\005\022\014\n\004ti" +
+      "me\030\004 \001(\003\"\352\001\n\021SelectionUserData\022+\n\014dataSe" +
+      "lector\030\001 \001(\0132\025.poochoo.DataSelector\022?\n\rs" +
+      "electionType\030\002 \001(\0162(.poochoo.SelectionUs",
+      "erData.SelectionType\022\022\n\nmultiplier\030\003 \001(\005" +
+      "\"S\n\rSelectionType\022\014\n\010SUPPRESS\020\001\022\013\n\007PROMO" +
+      "TE\020\002\022\023\n\017BINARY_SUPPRESS\020\003\022\022\n\016BINARY_PROM" +
+      "OTE\020\004\"!\n\023SmartResponseHeader\022\n\n\002id\030\001 \001(\005" +
+      "\"\034\n\013SearchQuery\022\r\n\005query\030\001 \001(\t\"\366\001\n\010ListI" +
+      "tem\022\025\n\rdepartureTime\030\001 \001(\t\022\025\n\rdepartureN" +
+      "ame\030\002 \001(\t\022\020\n\010stopName\030\003 \001(\t\0222\n\013trafficTy" +
+      "pe\030\004 \001(\0162\035.poochoo.ListItem.TrafficType\022" +
+      "\035\n\005score\030\005 \001(\0132\016.poochoo.Score\022\023\n\013minute" +
+      "sLeft\030\006 \001(\005\"B\n\013TrafficType\022\t\n\005METRO\020\001\022\t\n",
+      "\005TRAIN\020\002\022\010\n\004TRAM\020\003\022\007\n\003BUS\020\004\022\n\n\006UNKOWN\020\005\"" +
+      "\273\001\n\tScoreItem\022/\n\tscoreType\030\001 \001(\0162\034.pooch" +
+      "oo.ScoreItem.ScoreType\022\r\n\005score\030\002 \001(\005\"n\n" +
+      "\tScoreType\022\020\n\014TRAFFIC_TYPE\020\001\022\014\n\010DISTANCE" +
+      "\020\002\022\022\n\016USER_PROMOTION\020\003\022\021\n\rUSER_DEMOTION\020" +
+      "\004\022\010\n\004TIME\020\005\022\020\n\014SEARCH_QUERY\020\006\"?\n\005Score\022\r" +
+      "\n\005score\030\001 \001(\005\022\'\n\013scoreByItem\030\002 \003(\0132\022.poo" +
+      "choo.ScoreItem\"U\n\tStopScore\022\020\n\010stopName\030" +
+      "\001 \001(\t\022\r\n\005score\030\002 \001(\005\022\'\n\013scoreByItem\030\003 \003(" +
+      "\0132\022.poochoo.ScoreItem\"`\n\rSmartListData\022\'",
+      "\n\010selector\030\001 \001(\0132\025.poochoo.DataSelector\022" +
+      "&\n\013displayItem\030\002 \001(\0132\021.poochoo.ListItem\"" +
+      "\341\001\n\014SmartRequest\0222\n\rrequestHeader\030\001 \001(\0132" +
+      "\033.poochoo.SmartRequestHeader\0220\n\ndeviceDa" +
+      "ta\030\002 \001(\0132\034.poochoo.SelectionDeviceData\0221" +
+      "\n\ruserSelection\030\003 \003(\0132\032.poochoo.Selectio" +
+      "nUserData\022)\n\013searchQuery\030\005 \001(\0132\024.poochoo" +
+      ".SearchQuery\022\r\n\005debug\030\004 \001(\010\"\225\001\n\rSmartRes" +
+      "ponse\0223\n\rrequestHeader\030\001 \001(\0132\034.poochoo.S" +
+      "martResponseHeader\022(\n\010listData\030\002 \003(\0132\026.p",
+      "oochoo.SmartListData\022%\n\tstopScore\030\003 \003(\0132" +
+      "\022.poochoo.StopScoreB\034\n\020se.poochoo.protoB" +
+      "\010Messages"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
@@ -8547,7 +8605,7 @@ public final class Messages {
           internal_static_poochoo_SelectionDeviceData_Position_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_poochoo_SelectionDeviceData_Position_descriptor,
-              new java.lang.String[] { "Lat", "Lng", "Accuracy", },
+              new java.lang.String[] { "Lat", "Lng", "Accuracy", "Time", },
               se.poochoo.proto.Messages.SelectionDeviceData.Position.class,
               se.poochoo.proto.Messages.SelectionDeviceData.Position.Builder.class);
           internal_static_poochoo_SelectionUserData_descriptor =
