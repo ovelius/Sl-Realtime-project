@@ -97,6 +97,8 @@ message Score {
 
 message StopScore {
   optional string stopName = 1;
+  optional int64 sid = 4;
+  optional SelectionDeviceData.Position position = 5;
   optional int32 score = 2;
   repeated ScoreItem scoreByItem = 3;
 }

@@ -5161,6 +5161,15 @@ public final class Messages {
     boolean hasStopName();
     String getStopName();
     
+    // optional int64 sid = 4;
+    boolean hasSid();
+    long getSid();
+    
+    // optional .poochoo.SelectionDeviceData.Position position = 5;
+    boolean hasPosition();
+    se.poochoo.proto.Messages.SelectionDeviceData.Position getPosition();
+    se.poochoo.proto.Messages.SelectionDeviceData.PositionOrBuilder getPositionOrBuilder();
+    
     // optional int32 score = 2;
     boolean hasScore();
     int getScore();
@@ -5236,11 +5245,34 @@ public final class Messages {
       }
     }
     
+    // optional int64 sid = 4;
+    public static final int SID_FIELD_NUMBER = 4;
+    private long sid_;
+    public boolean hasSid() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    public long getSid() {
+      return sid_;
+    }
+    
+    // optional .poochoo.SelectionDeviceData.Position position = 5;
+    public static final int POSITION_FIELD_NUMBER = 5;
+    private se.poochoo.proto.Messages.SelectionDeviceData.Position position_;
+    public boolean hasPosition() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    public se.poochoo.proto.Messages.SelectionDeviceData.Position getPosition() {
+      return position_;
+    }
+    public se.poochoo.proto.Messages.SelectionDeviceData.PositionOrBuilder getPositionOrBuilder() {
+      return position_;
+    }
+    
     // optional int32 score = 2;
     public static final int SCORE_FIELD_NUMBER = 2;
     private int score_;
     public boolean hasScore() {
-      return ((bitField0_ & 0x00000002) == 0x00000002);
+      return ((bitField0_ & 0x00000008) == 0x00000008);
     }
     public int getScore() {
       return score_;
@@ -5269,6 +5301,8 @@ public final class Messages {
     
     private void initFields() {
       stopName_ = "";
+      sid_ = 0L;
+      position_ = se.poochoo.proto.Messages.SelectionDeviceData.Position.getDefaultInstance();
       score_ = 0;
       scoreByItem_ = java.util.Collections.emptyList();
     }
@@ -5277,6 +5311,12 @@ public final class Messages {
       byte isInitialized = memoizedIsInitialized;
       if (isInitialized != -1) return isInitialized == 1;
       
+      if (hasPosition()) {
+        if (!getPosition().isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -5287,11 +5327,17 @@ public final class Messages {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         output.writeBytes(1, getStopNameBytes());
       }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
         output.writeInt32(2, score_);
       }
       for (int i = 0; i < scoreByItem_.size(); i++) {
         output.writeMessage(3, scoreByItem_.get(i));
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(4, sid_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeMessage(5, position_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -5306,13 +5352,21 @@ public final class Messages {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(1, getStopNameBytes());
       }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(2, score_);
       }
       for (int i = 0; i < scoreByItem_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(3, scoreByItem_.get(i));
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(4, sid_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(5, position_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -5430,6 +5484,7 @@ public final class Messages {
       }
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getPositionFieldBuilder();
           getScoreByItemFieldBuilder();
         }
       }
@@ -5441,11 +5496,19 @@ public final class Messages {
         super.clear();
         stopName_ = "";
         bitField0_ = (bitField0_ & ~0x00000001);
-        score_ = 0;
+        sid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000002);
+        if (positionBuilder_ == null) {
+          position_ = se.poochoo.proto.Messages.SelectionDeviceData.Position.getDefaultInstance();
+        } else {
+          positionBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000004);
+        score_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000008);
         if (scoreByItemBuilder_ == null) {
           scoreByItem_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000004);
+          bitField0_ = (bitField0_ & ~0x00000010);
         } else {
           scoreByItemBuilder_.clear();
         }
@@ -5494,11 +5557,23 @@ public final class Messages {
         if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
           to_bitField0_ |= 0x00000002;
         }
+        result.sid_ = sid_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        if (positionBuilder_ == null) {
+          result.position_ = position_;
+        } else {
+          result.position_ = positionBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
         result.score_ = score_;
         if (scoreByItemBuilder_ == null) {
-          if (((bitField0_ & 0x00000004) == 0x00000004)) {
+          if (((bitField0_ & 0x00000010) == 0x00000010)) {
             scoreByItem_ = java.util.Collections.unmodifiableList(scoreByItem_);
-            bitField0_ = (bitField0_ & ~0x00000004);
+            bitField0_ = (bitField0_ & ~0x00000010);
           }
           result.scoreByItem_ = scoreByItem_;
         } else {
@@ -5523,6 +5598,12 @@ public final class Messages {
         if (other.hasStopName()) {
           setStopName(other.getStopName());
         }
+        if (other.hasSid()) {
+          setSid(other.getSid());
+        }
+        if (other.hasPosition()) {
+          mergePosition(other.getPosition());
+        }
         if (other.hasScore()) {
           setScore(other.getScore());
         }
@@ -5530,7 +5611,7 @@ public final class Messages {
           if (!other.scoreByItem_.isEmpty()) {
             if (scoreByItem_.isEmpty()) {
               scoreByItem_ = other.scoreByItem_;
-              bitField0_ = (bitField0_ & ~0x00000004);
+              bitField0_ = (bitField0_ & ~0x00000010);
             } else {
               ensureScoreByItemIsMutable();
               scoreByItem_.addAll(other.scoreByItem_);
@@ -5543,7 +5624,7 @@ public final class Messages {
               scoreByItemBuilder_.dispose();
               scoreByItemBuilder_ = null;
               scoreByItem_ = other.scoreByItem_;
-              bitField0_ = (bitField0_ & ~0x00000004);
+              bitField0_ = (bitField0_ & ~0x00000010);
               scoreByItemBuilder_ = 
                 com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
                    getScoreByItemFieldBuilder() : null;
@@ -5557,6 +5638,12 @@ public final class Messages {
       }
       
       public final boolean isInitialized() {
+        if (hasPosition()) {
+          if (!getPosition().isInitialized()) {
+            
+            return false;
+          }
+        }
         return true;
       }
       
@@ -5589,7 +5676,7 @@ public final class Messages {
               break;
             }
             case 16: {
-              bitField0_ |= 0x00000002;
+              bitField0_ |= 0x00000008;
               score_ = input.readInt32();
               break;
             }
@@ -5597,6 +5684,20 @@ public final class Messages {
               se.poochoo.proto.Messages.ScoreItem.Builder subBuilder = se.poochoo.proto.Messages.ScoreItem.newBuilder();
               input.readMessage(subBuilder, extensionRegistry);
               addScoreByItem(subBuilder.buildPartial());
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000002;
+              sid_ = input.readInt64();
+              break;
+            }
+            case 42: {
+              se.poochoo.proto.Messages.SelectionDeviceData.Position.Builder subBuilder = se.poochoo.proto.Messages.SelectionDeviceData.Position.newBuilder();
+              if (hasPosition()) {
+                subBuilder.mergeFrom(getPosition());
+              }
+              input.readMessage(subBuilder, extensionRegistry);
+              setPosition(subBuilder.buildPartial());
               break;
             }
           }
@@ -5641,22 +5742,133 @@ public final class Messages {
         onChanged();
       }
       
+      // optional int64 sid = 4;
+      private long sid_ ;
+      public boolean hasSid() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      public long getSid() {
+        return sid_;
+      }
+      public Builder setSid(long value) {
+        bitField0_ |= 0x00000002;
+        sid_ = value;
+        onChanged();
+        return this;
+      }
+      public Builder clearSid() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        sid_ = 0L;
+        onChanged();
+        return this;
+      }
+      
+      // optional .poochoo.SelectionDeviceData.Position position = 5;
+      private se.poochoo.proto.Messages.SelectionDeviceData.Position position_ = se.poochoo.proto.Messages.SelectionDeviceData.Position.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          se.poochoo.proto.Messages.SelectionDeviceData.Position, se.poochoo.proto.Messages.SelectionDeviceData.Position.Builder, se.poochoo.proto.Messages.SelectionDeviceData.PositionOrBuilder> positionBuilder_;
+      public boolean hasPosition() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      public se.poochoo.proto.Messages.SelectionDeviceData.Position getPosition() {
+        if (positionBuilder_ == null) {
+          return position_;
+        } else {
+          return positionBuilder_.getMessage();
+        }
+      }
+      public Builder setPosition(se.poochoo.proto.Messages.SelectionDeviceData.Position value) {
+        if (positionBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          position_ = value;
+          onChanged();
+        } else {
+          positionBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      public Builder setPosition(
+          se.poochoo.proto.Messages.SelectionDeviceData.Position.Builder builderForValue) {
+        if (positionBuilder_ == null) {
+          position_ = builderForValue.build();
+          onChanged();
+        } else {
+          positionBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      public Builder mergePosition(se.poochoo.proto.Messages.SelectionDeviceData.Position value) {
+        if (positionBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) == 0x00000004) &&
+              position_ != se.poochoo.proto.Messages.SelectionDeviceData.Position.getDefaultInstance()) {
+            position_ =
+              se.poochoo.proto.Messages.SelectionDeviceData.Position.newBuilder(position_).mergeFrom(value).buildPartial();
+          } else {
+            position_ = value;
+          }
+          onChanged();
+        } else {
+          positionBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      public Builder clearPosition() {
+        if (positionBuilder_ == null) {
+          position_ = se.poochoo.proto.Messages.SelectionDeviceData.Position.getDefaultInstance();
+          onChanged();
+        } else {
+          positionBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+      public se.poochoo.proto.Messages.SelectionDeviceData.Position.Builder getPositionBuilder() {
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return getPositionFieldBuilder().getBuilder();
+      }
+      public se.poochoo.proto.Messages.SelectionDeviceData.PositionOrBuilder getPositionOrBuilder() {
+        if (positionBuilder_ != null) {
+          return positionBuilder_.getMessageOrBuilder();
+        } else {
+          return position_;
+        }
+      }
+      private com.google.protobuf.SingleFieldBuilder<
+          se.poochoo.proto.Messages.SelectionDeviceData.Position, se.poochoo.proto.Messages.SelectionDeviceData.Position.Builder, se.poochoo.proto.Messages.SelectionDeviceData.PositionOrBuilder> 
+          getPositionFieldBuilder() {
+        if (positionBuilder_ == null) {
+          positionBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              se.poochoo.proto.Messages.SelectionDeviceData.Position, se.poochoo.proto.Messages.SelectionDeviceData.Position.Builder, se.poochoo.proto.Messages.SelectionDeviceData.PositionOrBuilder>(
+                  position_,
+                  getParentForChildren(),
+                  isClean());
+          position_ = null;
+        }
+        return positionBuilder_;
+      }
+      
       // optional int32 score = 2;
       private int score_ ;
       public boolean hasScore() {
-        return ((bitField0_ & 0x00000002) == 0x00000002);
+        return ((bitField0_ & 0x00000008) == 0x00000008);
       }
       public int getScore() {
         return score_;
       }
       public Builder setScore(int value) {
-        bitField0_ |= 0x00000002;
+        bitField0_ |= 0x00000008;
         score_ = value;
         onChanged();
         return this;
       }
       public Builder clearScore() {
-        bitField0_ = (bitField0_ & ~0x00000002);
+        bitField0_ = (bitField0_ & ~0x00000008);
         score_ = 0;
         onChanged();
         return this;
@@ -5666,9 +5878,9 @@ public final class Messages {
       private java.util.List<se.poochoo.proto.Messages.ScoreItem> scoreByItem_ =
         java.util.Collections.emptyList();
       private void ensureScoreByItemIsMutable() {
-        if (!((bitField0_ & 0x00000004) == 0x00000004)) {
+        if (!((bitField0_ & 0x00000010) == 0x00000010)) {
           scoreByItem_ = new java.util.ArrayList<se.poochoo.proto.Messages.ScoreItem>(scoreByItem_);
-          bitField0_ |= 0x00000004;
+          bitField0_ |= 0x00000010;
          }
       }
       
@@ -5784,7 +5996,7 @@ public final class Messages {
       public Builder clearScoreByItem() {
         if (scoreByItemBuilder_ == null) {
           scoreByItem_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000004);
+          bitField0_ = (bitField0_ & ~0x00000010);
           onChanged();
         } else {
           scoreByItemBuilder_.clear();
@@ -5840,7 +6052,7 @@ public final class Messages {
           scoreByItemBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
               se.poochoo.proto.Messages.ScoreItem, se.poochoo.proto.Messages.ScoreItem.Builder, se.poochoo.proto.Messages.ScoreItemOrBuilder>(
                   scoreByItem_,
-                  ((bitField0_ & 0x00000004) == 0x00000004),
+                  ((bitField0_ & 0x00000010) == 0x00000010),
                   getParentForChildren(),
                   isClean());
           scoreByItem_ = null;
@@ -7600,6 +7812,12 @@ public final class Messages {
       byte isInitialized = memoizedIsInitialized;
       if (isInitialized != -1) return isInitialized == 1;
       
+      for (int i = 0; i < getStopScoreCount(); i++) {
+        if (!getStopScore(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -7922,6 +8140,12 @@ public final class Messages {
       }
       
       public final boolean isInitialized() {
+        for (int i = 0; i < getStopScoreCount(); i++) {
+          if (!getStopScore(i).isInitialized()) {
+            
+            return false;
+          }
+        }
         return true;
       }
       
@@ -8554,22 +8778,23 @@ public final class Messages {
       "\020\002\022\022\n\016USER_PROMOTION\020\003\022\021\n\rUSER_DEMOTION\020" +
       "\004\022\010\n\004TIME\020\005\022\020\n\014SEARCH_QUERY\020\006\"?\n\005Score\022\r" +
       "\n\005score\030\001 \001(\005\022\'\n\013scoreByItem\030\002 \003(\0132\022.poo" +
-      "choo.ScoreItem\"U\n\tStopScore\022\020\n\010stopName\030" +
-      "\001 \001(\t\022\r\n\005score\030\002 \001(\005\022\'\n\013scoreByItem\030\003 \003(" +
-      "\0132\022.poochoo.ScoreItem\"`\n\rSmartListData\022\'",
-      "\n\010selector\030\001 \001(\0132\025.poochoo.DataSelector\022" +
-      "&\n\013displayItem\030\002 \001(\0132\021.poochoo.ListItem\"" +
-      "\341\001\n\014SmartRequest\0222\n\rrequestHeader\030\001 \001(\0132" +
-      "\033.poochoo.SmartRequestHeader\0220\n\ndeviceDa" +
-      "ta\030\002 \001(\0132\034.poochoo.SelectionDeviceData\0221" +
-      "\n\ruserSelection\030\003 \003(\0132\032.poochoo.Selectio" +
-      "nUserData\022)\n\013searchQuery\030\005 \001(\0132\024.poochoo" +
-      ".SearchQuery\022\r\n\005debug\030\004 \001(\010\"\225\001\n\rSmartRes" +
-      "ponse\0223\n\rrequestHeader\030\001 \001(\0132\034.poochoo.S" +
-      "martResponseHeader\022(\n\010listData\030\002 \003(\0132\026.p",
-      "oochoo.SmartListData\022%\n\tstopScore\030\003 \003(\0132" +
-      "\022.poochoo.StopScoreB\034\n\020se.poochoo.protoB" +
-      "\010Messages"
+      "choo.ScoreItem\"\233\001\n\tStopScore\022\020\n\010stopName" +
+      "\030\001 \001(\t\022\013\n\003sid\030\004 \001(\003\0227\n\010position\030\005 \001(\0132%." +
+      "poochoo.SelectionDeviceData.Position\022\r\n\005",
+      "score\030\002 \001(\005\022\'\n\013scoreByItem\030\003 \003(\0132\022.pooch" +
+      "oo.ScoreItem\"`\n\rSmartListData\022\'\n\010selecto" +
+      "r\030\001 \001(\0132\025.poochoo.DataSelector\022&\n\013displa" +
+      "yItem\030\002 \001(\0132\021.poochoo.ListItem\"\341\001\n\014Smart" +
+      "Request\0222\n\rrequestHeader\030\001 \001(\0132\033.poochoo" +
+      ".SmartRequestHeader\0220\n\ndeviceData\030\002 \001(\0132" +
+      "\034.poochoo.SelectionDeviceData\0221\n\ruserSel" +
+      "ection\030\003 \003(\0132\032.poochoo.SelectionUserData" +
+      "\022)\n\013searchQuery\030\005 \001(\0132\024.poochoo.SearchQu" +
+      "ery\022\r\n\005debug\030\004 \001(\010\"\225\001\n\rSmartResponse\0223\n\r",
+      "requestHeader\030\001 \001(\0132\034.poochoo.SmartRespo" +
+      "nseHeader\022(\n\010listData\030\002 \003(\0132\026.poochoo.Sm" +
+      "artListData\022%\n\tstopScore\030\003 \003(\0132\022.poochoo" +
+      ".StopScoreB\034\n\020se.poochoo.protoB\010Messages"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
@@ -8661,7 +8886,7 @@ public final class Messages {
           internal_static_poochoo_StopScore_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_poochoo_StopScore_descriptor,
-              new java.lang.String[] { "StopName", "Score", "ScoreByItem", },
+              new java.lang.String[] { "StopName", "Sid", "Position", "Score", "ScoreByItem", },
               se.poochoo.proto.Messages.StopScore.class,
               se.poochoo.proto.Messages.StopScore.Builder.class);
           internal_static_poochoo_SmartListData_descriptor =
