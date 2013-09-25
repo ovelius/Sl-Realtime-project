@@ -122,6 +122,10 @@ public class PositionMappingComparator implements Comparator<PositionMapping>{
     int totalScore = userScore + trafficTypeScore + distanceScore + searchQueryScore;
 
     if (response != null) {
+      stopScoreBuilder.setPosition(Position.newBuilder()
+          .setLat(position.getLat())
+          .setLng(position.getLng()));
+      stopScoreBuilder.setSid(position.getSid());
       stopScoreBuilder.setScore(totalScore);
       stopScoreBuilder.setStopName(position.getName());
       response.addStopScore(stopScoreBuilder.build());

@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import se.poochoo.DepartureFetcher.StopDepartures;
+import se.poochoo.ScoreValues.DynamicScoreType;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
@@ -13,6 +14,7 @@ import se.poochoo.proto.Messages.SmartResponseHeader;
 
 public class SmartRequestHandler {
 
+  private static SmartRequestHandler instance;
   private static BucketSaver<SmartRequest, SmartResponse> requestReponseSave =
       new BucketSaver<SmartRequest, SmartResponse>(20);
   private static BucketSaver<SmartRequest, Exception> requestExceptionSaver =
@@ -27,6 +29,7 @@ public class SmartRequestHandler {
     this.stopSelector = stopSelector;
     this.departureFetcher = departureFetcher;
     this.departureSelector = departureSelector;
+    instance = this;
   }
 
   public SmartResponse handle(SmartRequest request) {
@@ -60,7 +63,11 @@ public class SmartRequestHandler {
         allDepartures, request, debug); 
 
     // Finally build the response.
+    int maxItems = ScoreValues.getCurrentScoreFor(DynamicScoreType.MAX_LIST_ITEMS);
     for (SmartListData.Builder smartListDataItem : sortedListData) {
+      if (response.getListDataCount() >= maxItems) {
+        break;
+      }
       response.addListData(smartListDataItem); 
     }
 
@@ -91,5 +98,9 @@ public class SmartRequestHandler {
 
   public static BucketSaver<SmartRequest, Exception> getRequestExceptionSaver() {
     return requestExceptionSaver;
+  }
+
+  public static SmartRequestHandler getInstance() {
+    return instance;
   }
 }
