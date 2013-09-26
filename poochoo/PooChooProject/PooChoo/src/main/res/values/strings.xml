@@ -27,5 +27,12 @@
     <string name="title">title</string>
 
 
+    <string name="title_activity_main">CardsUI</string>
+    <string name="desc">Description</string>
+    <string name="overflow">Menu Overflow</string>
+    <string name="color_stripe">Color Stripe</string>
+
+
+
 
 </resources>
