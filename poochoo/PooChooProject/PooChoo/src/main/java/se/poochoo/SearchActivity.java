@@ -2,18 +2,20 @@ package se.poochoo;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.IntentSender;
+import android.content.SharedPreferences;
 import android.location.Location;
 import android.net.Uri;
 import android.os.Bundle;
+import android.preference.PreferenceManager;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
-import android.widget.Button;
+import android.widget.AdapterView.OnItemClickListener;
 import android.widget.LinearLayout;
 import android.widget.ListView;
-import android.widget.SearchView;
 import android.widget.Toast;
 
 import com.google.android.gms.common.ConnectionResult;
@@ -28,11 +30,21 @@ import se.poochoo.net.NetworkInterface;
 import se.poochoo.proto.Messages;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.SelectionUserData.SelectionType;
+import se.poochoo.proto.Messages.ListItem;
+import se.poochoo.proto.Messages.SelectionDeviceData;
+import se.poochoo.proto.Messages.SmartResponse;
+import se.poochoo.proto.Messages.SmartRequest;
+import se.poochoo.proto.Messages.SmartListData;
+
+import android.widget.SearchView;
+import android.widget.Button;
 
 /**
  * Created by Theo on 2013-09-18.
  */
 public class SearchActivity extends Activity implements
+        OnItemClickListener,
+        AdapterView.OnItemLongClickListener,
         NetworkInterface.ResponseCallBack,
         GooglePlayServicesClient.ConnectionCallbacks,
         GooglePlayServicesClient.OnConnectionFailedListener {
@@ -92,6 +104,21 @@ public class SearchActivity extends Activity implements
     public void onStart() {
         super.onStart();
         locationClient.connect();
+    }
+
+    @Override
+    public void onItemClick(AdapterView<?> parent, View view, int position,
+                            long id) {
+        Intent dialogintent = new Intent(this, DialogActivity.class);
+        // TODO: Theo: Break out to shared constant.
+        dialogintent.putExtra("listItem", this.listItems.get(position).toByteArray());
+        startActivity(dialogintent);
+    }
+
+    @Override
+    public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
+        showToast("Swype that shit");
+        return false;
     }
 
     @Override

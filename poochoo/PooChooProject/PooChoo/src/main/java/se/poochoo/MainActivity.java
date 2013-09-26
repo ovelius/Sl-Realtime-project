@@ -34,7 +34,9 @@ import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartListData;
 
 public class MainActivity extends Activity  implements
-        OnItemClickListener, AdapterView.OnItemLongClickListener, NetworkInterface.ResponseCallBack,
+        OnItemClickListener,
+        AdapterView.OnItemLongClickListener,
+        NetworkInterface.ResponseCallBack,
         GooglePlayServicesClient.ConnectionCallbacks,
         GooglePlayServicesClient.OnConnectionFailedListener {
 
