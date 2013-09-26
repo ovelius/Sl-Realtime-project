@@ -4,6 +4,7 @@
     <modules>
       <module fileurl="file://$PROJECT_DIR$/PooChoo/PooChoo.iml" filepath="$PROJECT_DIR$/PooChoo/PooChoo.iml" />
       <module fileurl="file://$PROJECT_DIR$/PooChooProject.iml" filepath="$PROJECT_DIR$/PooChooProject.iml" />
+      <module fileurl="file://$PROJECT_DIR$/libraries/cardui/cardui.iml" filepath="$PROJECT_DIR$/libraries/cardui/cardui.iml" />
     </modules>
   </component>
 </project>
