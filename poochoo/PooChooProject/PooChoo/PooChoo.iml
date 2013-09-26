@@ -70,6 +70,7 @@
     <orderEntry type="jdk" jdkName="Android 4.3 Platform" jdkType="Android SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="library" exported="" name="protobuf-java-2.4.1" level="project" />
+    <orderEntry type="library" exported="" name="DeTimroesAndroidEnhancedListView010.aar" level="project" />
     <orderEntry type="library" exported="" name="google-play-services" level="project" />
   </component>
 </module>
