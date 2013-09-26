@@ -33,8 +33,6 @@ import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartListData;
 
-import de.timroes.android.listview.EnhancedListView;
-
 public class MainActivity extends Activity  implements
         OnItemClickListener,
         AdapterView.OnItemLongClickListener,
@@ -48,7 +46,7 @@ public class MainActivity extends Activity  implements
         .setLng(18.064957)
         .build();
 
-    private EnhancedListView listView;
+    private ListView listView;
     private List<RowItem> rowItems;
     private List<SmartListData> listItems;
     private NetworkInterface network;
@@ -237,12 +235,11 @@ public class MainActivity extends Activity  implements
             rowItems.add(row);
         }
         listItems = response.getListDataList();
-        listView = (EnhancedListView) findViewById(R.id.list);
+        listView = (ListView) findViewById(R.id.list);
         CustomBaseAdapter adapter = new CustomBaseAdapter(this, rowItems);
         listView.setAdapter(adapter);
         listView.setOnItemClickListener(this);
         listView.setOnItemLongClickListener(this);
-
         showToast("Loaded " + response.getListDataCount() + " items from server");
     }
 
