@@ -129,6 +129,7 @@ public class SearchActivity extends Activity implements
         SearchView searchView = (SearchView) searchViewItem.getActionView();
         searchView.setQueryHint("Station name?");
         searchView.setIconifiedByDefault(false);
+        searchView.requestFocus();
         final SearchView.OnQueryTextListener queryTextListener = new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextChange(String newText) {
