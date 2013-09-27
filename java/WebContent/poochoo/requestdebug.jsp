@@ -12,9 +12,7 @@ if (request.getParameter("requestProto") != null) {
   com.google.protobuf.TextFormat.merge(request.getParameter("requestProto"), requestBuilder);
   debugRequest = requestBuilder.build();
   debugResponse = SmartRequestHandler.getInstance().handle(debugRequest);
-}
-
-if (request.getParameter("i") != null) {
+} else if (request.getParameter("i") != null) {
   int index = Integer.parseInt(request.getParameter("i"));
   debugRequest = requestReponseSave.getFirst(index);
   debugResponse = requestReponseSave.getSecond(index);

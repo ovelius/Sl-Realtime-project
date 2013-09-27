@@ -41,18 +41,20 @@ function toggle(id) {
   <tr><th>Request</th><th>Response</th><th>Debug link</th></tr>
   <%
   for (int i = 0; i < requestReponseSave.getSize(); i++) {
+    Messages.SmartRequest cRequest = requestReponseSave.getFirst(i);
+    Messages.SmartResponse cResponse = requestReponseSave.getSecond(i);
   %>
     <tr>
       <td>
-        <a href="#" onclick="toggle('q<%=i%>')">request</a>
-        <pre id="q<%=i%>" style="display:none"><%=requestReponseSave.getFirst(i)%></pre>
+        <a href="#" onclick="toggle('q<%=i%>')">request <%=cRequest.toByteArray().length%> bytes</a><br/>
+        <pre id="q<%=i%>" style="display:none"><%=cRequest%></pre>
       </td>
       <td>
-        <a href="#" onclick="toggle('p<%=i%>')">response</a>
-        <pre id="p<%=i%>" style="display:none"><%=requestReponseSave.getSecond(i)%></pre>
+        <a href="#" onclick="toggle('p<%=i%>')">response <%=cResponse.toByteArray().length%> bytes</a><br/>
+        <pre id="p<%=i%>" style="display:none"><%=cResponse%></pre>
       </td>
       <td>
-        <a href="./requestdebug.jsp?i=<%=i%>">Debug request</a>
+        <a href="./requestdebug.jsp?i=<%=i%>">Debug query</a><br/>
       </td>
     </tr>
    <%
