@@ -15,16 +15,15 @@ import se.poochoo.DepartureFetcher;
 import se.poochoo.DepartureSelector;
 import se.poochoo.SmartRequestHandler;
 import se.poochoo.StopSelector;
-import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
-import se.poochoo.proto.Messages.Score;
 import se.poochoo.proto.Messages.SelectionDeviceData;
+import se.poochoo.proto.Messages.SelectionUserData;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartRequestHeader;
 import se.poochoo.proto.Messages.SmartResponse;
+import se.poochoo.proto.Messages.StopDataSelector;
 import se.poochoo.proto.Messages.ListItem.TrafficType;
-import se.poochoo.proto.Messages.SelectionUserData.SelectionType;
 
 public class PooChooRankingTest {
 
@@ -57,10 +56,8 @@ public class PooChooRankingTest {
     SmartRequest.Builder request = buildStandardSmartRequest();
        request.setDeviceData(SelectionDeviceData.getDefaultInstance())
        //.setDebug(true) TODO
-       .addUserSelectionBuilder()
-           .setSelectionType(SelectionType.PROMOTE)
-           .setDataSelector(DataSelector.newBuilder()
-               .setSid(1000));
+       .setUserSelection(SelectionUserData.newBuilder()
+           .addPromotions(StopDataSelector.newBuilder().setSid(1000)));
 
     SmartResponse response = handler.handle(request.build());
     assertNotNull(response);

@@ -35,7 +35,7 @@ public class SmartRequestHandler {
   public SmartResponse handle(SmartRequest request) {
     int requestId = request.getRequestHeader().getId();
     SmartResponse.Builder response = SmartResponse.newBuilder();
-    response.setRequestHeader(SmartResponseHeader.newBuilder().setId(requestId));
+    response.setResponseHeader(SmartResponseHeader.newBuilder().setId(requestId));
     boolean debug = request.hasDebug() && request.getDebug();
     try {
       return handleInternal(response, request, debug);
@@ -56,7 +56,7 @@ public class SmartRequestHandler {
 
     // Load the departures from the stops we selected.
     Map<Long, StopDepartures> allDepartures =
-        departureFetcher.getDeparturesFor(stopsToLoadDeparturesFrom);
+        departureFetcher.getDeparturesFor(stopsToLoadDeparturesFrom, debug ? response : null);
 
     // From all the data we got, sort and determine the ones we should send to the user.
     List<SmartListData.Builder> sortedListData = departureSelector.selectFromDepartures(

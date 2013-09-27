@@ -11,9 +11,9 @@ import se.poochoo.proto.Messages.SearchQuery;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 import se.poochoo.proto.Messages.SelectionUserData;
-import se.poochoo.proto.Messages.SelectionUserData.SelectionType;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartResponse;
+import se.poochoo.proto.Messages.StopDataSelector;
 
 public class StopSelector {
 
@@ -21,8 +21,7 @@ public class StopSelector {
   private final int MAX_STOPS = 3; 
 
   private void findNearbyStops(ArrayList<PositionMapping> currentStops,
-      Position position,
-      List<SelectionUserData> userData) {
+      Position position) {
     // TODO: Change this API in PositionCache.
     List<PositionMapping> stops =
         PositionCache.findByCoordinates(position.getLat(), position.getLng(), 0);
@@ -47,11 +46,11 @@ public class StopSelector {
 
   public List<Long> selectStopsFromQuery(SmartRequest request, SmartResponse.Builder response) {
     SelectionDeviceData deviceData = request.getDeviceData();
-    List<SelectionUserData> userData = request.getUserSelectionList();
+    SelectionUserData userData = request.getUserSelection();
 
     ArrayList<PositionMapping> stops = new ArrayList<PositionMapping>();
     if (deviceData.hasPosition()) {
-      findNearbyStops(stops, deviceData.getPosition(), userData);
+      findNearbyStops(stops, deviceData.getPosition());
     }
 
     if (request.hasSearchQuery()) {
@@ -60,13 +59,9 @@ public class StopSelector {
 
     if (userData != null) {
       // Add our user promotions.
-      for (SelectionUserData selectionData : userData) {
-        Long sid = selectionData.getDataSelector().getSid();
-        SelectionType selectionType = selectionData.getSelectionType();
-        if (selectionType == SelectionType.BINARY_PROMOTE ||
-            selectionType == SelectionType.PROMOTE) {
-            stops.add(PositionCache.getAndVerifyMapping(sid));
-        }
+      for (StopDataSelector stopDataSelector : userData.getPromotionsList()) {
+        Long sid = stopDataSelector.getSid();
+        stops.add(PositionCache.getAndVerifyMapping(sid));
       }
     }
 

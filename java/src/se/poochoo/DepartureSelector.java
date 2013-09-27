@@ -93,7 +93,7 @@ public class DepartureSelector {
 
   public List<SmartListData.Builder> selectFromDepartures(Map<Long, StopDepartures> allDepartures,
       SmartRequest request, boolean debugScore) {
-    List<SelectionUserData> userData = request.getUserSelectionList();
+    SelectionUserData userData = request.getUserSelection();
     SelectionDeviceData deviceData = request.getDeviceData();
 
     List<SmartListData.Builder> list = new ArrayList<SmartListData.Builder>();

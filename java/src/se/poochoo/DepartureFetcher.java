@@ -10,6 +10,8 @@ import se.locutus.db.PositionMapping;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.Departures;
 import se.locutus.departuredata.MetroDepartures;
+import se.poochoo.proto.Messages.SmartResponse;
+import se.poochoo.proto.Messages.StopScore;
 
 public class DepartureFetcher {
 
@@ -40,11 +42,24 @@ public class DepartureFetcher {
     return new StopDepartures(departures, metroDepartures);
   }
 
-  public Map<Long, StopDepartures> getDeparturesFor(List<Long> stopIds) {
+  private void setStopLoaded(long sid, SmartResponse.Builder response) {
+    for (int i = 0; i < response.getStopScoreCount(); i++) {
+      StopScore.Builder stopScore = response.getStopScoreBuilder(i);
+      if (stopScore.getSid() == sid) {
+        stopScore.setLoaded(true);
+      }
+    }
+  }
+
+  public Map<Long, StopDepartures> getDeparturesFor(List<Long> stopIds,
+      SmartResponse.Builder response) {
     HashMap<Long, StopDepartures> resultMap = new HashMap<Long, StopDepartures>();
     // TODO: Return early instead of loading all the data.
     for (Long sid : stopIds) {
       resultMap.put(sid, forSingleStop(sid));
+      if (response != null) {
+        setStopLoaded(sid, response);
+      }
     }
     return resultMap;
   }

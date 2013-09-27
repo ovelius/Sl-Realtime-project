@@ -1,6 +1,8 @@
 package se.locutus.servlets;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.SocketException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -10,6 +12,9 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+
+import com.google.protobuf.GeneratedMessage;
+import com.google.protobuf.InvalidProtocolBufferException;
 
 import se.locutus.DepartureRPC;
 import se.locutus.DeviationsRPC;
@@ -29,8 +34,10 @@ import se.poochoo.DepartureFetcher;
 import se.poochoo.DepartureSelector;
 import se.poochoo.SmartRequestHandler;
 import se.poochoo.StopSelector;
+import se.poochoo.UserFeedbackHandler;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartResponse;
+import se.poochoo.proto.Messages.UserFeedbackRequest;
 
 /**
  * Servlet implementation class Fetcher
@@ -43,6 +50,8 @@ public class Fetcher extends HttpServlet {
 
   private RpcBundle rpcBundle;
   private SmartRequestHandler smartRequestHandler;
+  private UserFeedbackHandler userFeedbackHandler;
+
   public static ArrayList<RPCRemote> getRPCs() {
     if (mInstance != null)
       return mInstance.rpcBundle.getRpcs();
@@ -63,6 +72,7 @@ public class Fetcher extends HttpServlet {
         new StopSelector(),
         new DepartureFetcher(),
         new DepartureSelector());
+    userFeedbackHandler = new UserFeedbackHandler();
 
     for (RPCRemote r : rpcBundle.getRpcs()) {
       Debug.addStat(r);
@@ -120,14 +130,36 @@ public class Fetcher extends HttpServlet {
     writeResponse(request, response, map, small);  
   }
 
+  public static byte[] readFully(InputStream input) throws IOException {
+      byte[] buffer = new byte[8192];
+      int bytesRead;
+      ByteArrayOutputStream output = new ByteArrayOutputStream();
+      while ((bytesRead = input.read(buffer)) != -1) {
+          output.write(buffer, 0, bytesRead);
+      }
+      return output.toByteArray();
+  }
+
+  private GeneratedMessage handleMessage(InputStream input) throws IOException {
+    byte[] bytes = readFully(input);
+    try {
+      SmartRequest requestData = SmartRequest.parseFrom(bytes);
+      return smartRequestHandler.handle(requestData);
+    } catch (IOException e) {
+      e.printStackTrace();
+      UserFeedbackRequest feedbackRequest = UserFeedbackRequest.parseFrom(bytes);
+      return userFeedbackHandler.handle(feedbackRequest);
+    }
+  }
+
   @Override
   protected void doPost(HttpServletRequest request,
       HttpServletResponse response) throws ServletException, IOException {
-    SmartRequest requestData = SmartRequest.parseFrom(request.getInputStream());
-    SmartResponse smartResponse = smartRequestHandler.handle(requestData);
+
+    GeneratedMessage responseMessage = handleMessage(request.getInputStream());
 
     response.setContentType("application/octet-stream");
-    response.getOutputStream().write(smartResponse.toByteArray());
+    response.getOutputStream().write(responseMessage.toByteArray());
   }
 
   @Override

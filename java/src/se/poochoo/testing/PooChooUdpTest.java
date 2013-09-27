@@ -23,14 +23,13 @@ import se.locutus.udp.UdpTransportMain;
 import se.locutus.util.DepartureStatistics;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.ListItem.TrafficType;
-import se.poochoo.proto.Messages.SelectionUserData.SelectionType;
-import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
-import se.poochoo.proto.Messages.Score;
+import se.poochoo.proto.Messages.SelectionUserData;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.SmartResponseHeader;
+import se.poochoo.proto.Messages.StopDataSelector;
 import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 
 public class PooChooUdpTest extends UdpProtoSocketTest {
@@ -70,7 +69,7 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
     System.err.println(response.toString());
     assertEquals(
         SmartResponse.newBuilder()
-            .setRequestHeader(SmartResponseHeader.newBuilder()
+            .setResponseHeader(SmartResponseHeader.newBuilder()
                 .setId(getLastId()))
             .build(),
         response);
@@ -111,10 +110,8 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
 
     SmartRequest.Builder request = buildStandardSmartRequest();
        request.setDeviceData(SelectionDeviceData.getDefaultInstance())
-       .addUserSelectionBuilder()
-           .setSelectionType(SelectionType.PROMOTE)
-           .setDataSelector(DataSelector.newBuilder()
-               .setSid(1000));
+       .setUserSelection(SelectionUserData.newBuilder()
+           .addPromotions(StopDataSelector.newBuilder().setSid(1000)));
 
     sendProtoToServer(request.build());
 

@@ -1,0 +1,46 @@
+package se.poochoo;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.sql.Date;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+
+import se.poochoo.proto.Messages.UserFeedbackRequest;
+import se.poochoo.proto.Messages.UserFeedbackResponse;
+
+public class UserFeedbackHandler {
+
+  public static final String FEEDBACK_DIR = "./userfeedback/";
+
+  private OutputStream createOutputStream() throws IOException {
+    DateFormat df = new SimpleDateFormat("yyyy-MM-dd-HH-mm-ss-SSS");
+    String fileName = FEEDBACK_DIR +
+        df.format(new Date(System.currentTimeMillis())) +
+        "-UserFeedbackRequest.proto";
+    File file = new File(fileName);
+    file.mkdirs();
+    file.createNewFile();
+    return new FileOutputStream(file);
+  }
+
+  private void writeToFile(UserFeedbackRequest request) throws IOException {
+    OutputStream stream = createOutputStream();
+    stream.write(request.toByteArray());
+  }
+
+  public UserFeedbackResponse handle(UserFeedbackRequest request) {
+    boolean success = true;
+    try {
+      writeToFile(request);
+    } catch (IOException e) {
+      e.printStackTrace();
+      success = false;
+    }
+    return UserFeedbackResponse.newBuilder()
+        .setSuccess(success)
+        .build();
+  }
+}

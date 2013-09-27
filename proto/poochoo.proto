@@ -40,16 +40,20 @@ message SelectionDeviceData {
 // Every SmartSelectionUserData corresponds to some user actions, e.g. favorite or swipe away.
 message SelectionUserData {
   // The identifier for the stop and the departure.
-  optional DataSelector dataSelector = 1;
-  enum SelectionType {
-    SUPPRESS = 1; // Suppress somewhat.
-    PROMOTE = 2; // Promote somewhat
-    BINARY_SUPPRESS = 3; // Never show.
-    BINARY_PROMOTE = 4; // Always show.
+  repeated StopDataSelector promotions = 1;
+  repeated StopDataSelector demotions = 2;
+}
+
+// List all selections for this stop.
+message StopDataSelector {
+  optional int64 sid = 1;
+  message DepartureDataSelector {
+    // May be left empty.
+    optional int32 resourceHash = 1;
+    optional bool metro = 2;
+    optional int32 multiplier = 3;
   }
-  // The type of selector.
-  optional SelectionType selectionType = 2;
-  optional int32 multiplier = 3;
+  repeated DepartureDataSelector departureDataSelector = 2;
 }
 
 message SmartResponseHeader {
@@ -97,10 +101,11 @@ message Score {
 
 message StopScore {
   optional string stopName = 1;
-  optional int64 sid = 4;
-  optional SelectionDeviceData.Position position = 5;
   optional int32 score = 2;
   repeated ScoreItem scoreByItem = 3;
+  optional int64 sid = 4;
+  optional SelectionDeviceData.Position position = 5;
+  optional bool loaded = 6;
 }
 
 message SmartListData {
@@ -117,7 +122,7 @@ message SmartRequest {
   // Data collected from the users device, such as the users position.
   optional SelectionDeviceData deviceData = 2;
   // Selection data based on user actions, e.g. removed departures or favorites.
-  repeated SelectionUserData userSelection = 3;
+  optional SelectionUserData userSelection = 3;
   // A search query entered by the user.
   optional SearchQuery searchQuery = 5;
   // Return additional debug data.
@@ -127,10 +132,28 @@ message SmartRequest {
 // Server responds with a SmartResponse object.
 message SmartResponse {
   // Data required by the delivery system.
-  optional SmartResponseHeader requestHeader = 1;
+  optional SmartResponseHeader responseHeader = 1;
   // Data to be displayed to the user.
   repeated SmartListData listData = 2;
   // If debug is enabled, additional score data
   // about the stop selection process might be returned.
   repeated StopScore stopScore = 3;
+}
+
+// Below is the extended poochoo API for user feedback.
+message UserFeedbackData {
+  optional string message = 1;
+  optional string email = 2;
+}
+
+// For sending debug stuff to the server.
+message UserFeedbackRequest {
+  optional SmartRequest request = 1;
+  optional SmartResponse response = 2;
+  optional UserFeedbackData feedBackData = 3;
+}
+
+// What the server with on a feedback request.
+message UserFeedbackResponse {
+  optional bool success = 1;
 }

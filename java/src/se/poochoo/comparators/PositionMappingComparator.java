@@ -1,7 +1,6 @@
 package se.poochoo.comparators;
 
 import java.util.Comparator;
-import java.util.List;
 
 import se.locutus.db.PositionMapping;
 import se.locutus.db.TrafficTypes.TrafficType;
@@ -27,7 +26,7 @@ public class PositionMappingComparator implements Comparator<PositionMapping>{
   private final SmartResponse.Builder response;
 
   public PositionMappingComparator(
-      List<SelectionUserData> userData,
+      SelectionUserData userData,
       SelectionDeviceData deviceData,
       SearchQuery searchQuery,
       SmartResponse.Builder response) {

@@ -1,7 +1,6 @@
 package se.poochoo.comparators;
 
 import java.util.Comparator;
-import java.util.List;
 
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
@@ -26,7 +25,7 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
   private boolean keepScore = false;
 
   public SmartListDataComparator(
-      List<SelectionUserData> userData,
+      SelectionUserData userData,
       SelectionDeviceData deviceData,
       SearchQuery searchQuery,
       boolean keepScore) {
