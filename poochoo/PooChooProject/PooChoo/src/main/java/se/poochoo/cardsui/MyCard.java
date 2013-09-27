@@ -1,4 +1,4 @@
-package se.poochoo;
+package se.poochoo.cardsui;
 
 /**
  * Created by Theo on 2013-09-27.
@@ -9,6 +9,8 @@ import android.view.View;
 import android.widget.TextView;
 
 import com.fima.cardsui.objects.Card;
+
+import se.poochoo.R;
 
 public class MyCard extends Card {
 

@@ -17,4 +17,10 @@
         <!-- All customizations that are NOT specific to a particular API-level can go here. -->
     </style>
 
+
+<style name="CardTitleBold" parent="@style/CardText">
+<item name="android:textSize">@dimen/card_large_text</item>
+<item name="android:textColor">@color/card_title_text</item>
+</style>
+
 </resources>

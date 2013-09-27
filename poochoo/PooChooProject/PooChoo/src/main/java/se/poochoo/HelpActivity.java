@@ -3,11 +3,8 @@ package se.poochoo;
 import android.app.Activity;
 import android.os.Bundle;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
-import android.os.Bundle;
-import android.view.Menu;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.View.OnLongClickListener;
@@ -15,6 +12,10 @@ import android.widget.Toast;
 
 import com.fima.cardsui.objects.CardStack;
 import com.fima.cardsui.views.CardUI;
+
+import se.poochoo.cardsui.MyCard;
+import se.poochoo.cardsui.MyImageCard;
+import se.poochoo.cardsui.MyPlayCard;
 
 /**
  * Created by Theo on 2013-09-18.
@@ -70,7 +71,32 @@ public class HelpActivity extends Activity {
         mCardView.addCard(new MyCard("Google Play Cards"));
         mCardView.addCardToLastStack(new MyCard("By Androguide & GadgetCheck"));
 
+        mCardView.addCardToLastStack(new MyPlayCard("Google Play",
+                "This card mimics the new Google play cards look", "#33b6ea",
+                "#33b6ea", true, false));
 
+        mCardView
+                .addCardToLastStack(new MyPlayCard(
+                        "Menu Overflow",
+                        "The PlayCards allow you to easily set a menu overflow on your card.\nYou can also declare the left stripe's color in a String, like \"#33B5E5\" for the holo blue color, same for the title color.",
+                        "#e00707", "#e00707", false, true));
+
+        // add one card
+        mCardView
+                .addCard(new MyPlayCard(
+                        "Different Colors for Title & Stripe",
+                        "You can set any color for the title and any other color for the left stripe",
+                        "#f2a400", "#9d36d0", false, false));
+
+        mCardView
+                .addCardToLastStack(new MyPlayCard(
+                        "Set Clickable or Not",
+                        "You can easily implement an onClickListener on any card, but the last boolean parameter of the PlayCards allow you to toggle the clickable background.",
+                        "#4ac925", "#222222", true, true));
+
+        mCardView.addCardToLastStack(new MyImageCard(
+                "bildkort det haer aer", R.drawable.bus_icon
+        ));
 
         // draw cards
         mCardView.refresh();
