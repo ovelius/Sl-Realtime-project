@@ -1,4 +1,4 @@
-<%@ page language="java"  import="se.poochoo.proto.Messages,se.poochoo.*,se.locutus.servlets.Fetcher,se.locutus.connection.*, java.util.*" contentType="text/html; charset=ISO-8859-1"
+<%@ page language="java"  import="java.io.*, se.poochoo.proto.Messages,se.poochoo.*,se.locutus.servlets.Fetcher,se.locutus.connection.*, java.util.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="UTF-8"%>
 <%
 Messages.SmartRequest debugRequest = null;
@@ -7,7 +7,13 @@ Messages.SmartResponse debugResponse = null;
 BucketSaver<Messages.SmartRequest, Messages.SmartResponse> requestReponseSave =
     SmartRequestHandler.getRequestReponseSave();
 
-if (request.getParameter("requestProto") != null) {
+if (request.getParameter("file") != null) {
+  File file = new File(request.getParameter("file"));
+  Messages.UserFeedbackRequest feedbackRequest =
+      Messages.UserFeedbackRequest.parseFrom(new FileInputStream(file));
+  debugRequest = feedbackRequest.getRequest();
+  debugResponse = feedbackRequest.getResponse();
+} else if (request.getParameter("requestProto") != null) {
   Messages.SmartRequest.Builder requestBuilder = Messages.SmartRequest.newBuilder(); 
   com.google.protobuf.TextFormat.merge(request.getParameter("requestProto"), requestBuilder);
   debugRequest = requestBuilder.build();
