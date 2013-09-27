@@ -28,10 +28,22 @@ public class HttpContentLoader {
     }
 
     public Messages.SmartResponse sendRequest(Messages.SmartRequest request, long timeoutMillis) {
-        HashMap<String, String> arguments = new HashMap<String, String>();
         InputStream stream = postToUrl(REMOTE_URL, request.toByteArray());
         try {
             return Messages.SmartResponse.parseFrom(stream);
+        } catch (InvalidProtocolBufferException e) {
+            e.printStackTrace();
+            return null;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public Messages.UserFeedbackResponse sendFeedbackRequest(Messages.UserFeedbackRequest request) {
+        InputStream stream = postToUrl(REMOTE_URL, request.toByteArray());
+        try {
+            return Messages.UserFeedbackResponse.parseFrom(stream);
         } catch (InvalidProtocolBufferException e) {
             e.printStackTrace();
             return null;

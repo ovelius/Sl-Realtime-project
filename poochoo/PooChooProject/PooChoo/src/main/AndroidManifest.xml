@@ -47,9 +47,6 @@
             android:name="se.poochoo.DialogActivity"
             android:theme="@android:style/Theme.Holo.Light.Dialog"
             />
-        <activity
-            android:name="se.poochoo.BetaActivity"
-            android:theme="@android:style/Theme.Holo.Light.Dialog"/>
     </application>
 
 </manifest>

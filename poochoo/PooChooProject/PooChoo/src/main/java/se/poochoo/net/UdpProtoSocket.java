@@ -133,11 +133,11 @@ public class UdpProtoSocket extends Thread {
                 if (DEBUG_TO_STDERR) {
                     System.err.println("Read: \n " + responseData.toString());
                 }
-                Integer id = responseData.getRequestHeader().getId();
+                Integer id = responseData.getResponseHeader().getId();
                 Thread waitingThread = pendingRequests.get(id);
                 if (waitingThread != null) {
                     pendingRequests.remove(id);
-                    pendingResponses.put(responseData.getRequestHeader().getId(), responseData);
+                    pendingResponses.put(responseData.getResponseHeader().getId(), responseData);
                     waitingThread.interrupt();
                 }
             } catch (Exception e) {

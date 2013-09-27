@@ -36,6 +36,6 @@ public class SelectionUserDataDb extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase database, int oldVersion, int newVersion) {
-        throw new RuntimeException("Database upgrade not implement.. oops");
+        throw new RuntimeException("Database upgrade not implement clear app data... oops");
     }
 }

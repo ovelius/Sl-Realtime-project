@@ -1,6 +1,8 @@
 package se.poochoo;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentSender;
 import android.content.SharedPreferences;
@@ -14,6 +16,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemClickListener;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.Toast;
@@ -27,6 +30,7 @@ import java.util.List;
 
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
+import se.poochoo.proto.Messages.UserFeedbackData;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SmartResponse;
@@ -78,6 +82,12 @@ public class MainActivity extends Activity  implements
     }
 
     @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        network.close();
+    }
+
+    @Override
     public void onResume() {
         super.onResume();
         showToast("Waiting for location");
@@ -104,7 +114,7 @@ public class MainActivity extends Activity  implements
     private SmartRequest.Builder buildRequest() {
         return SmartRequest.newBuilder()
             .setDebug(debugSetting)
-            .addAllUserSelection(dataStore.getAllStoredUserActions())
+            .setUserSelection(dataStore.getAllStoredUserActions())
             .setDeviceData(SelectionDeviceData.newBuilder()
                     .setPosition(getPosition()));
     }
@@ -152,26 +162,14 @@ public class MainActivity extends Activity  implements
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
             case R.id.action_beta:
-                //TODO: send context of application to BetaActivity
-                Toast.makeText(this, "Action beta selected", Toast.LENGTH_SHORT)
-                        .show();
-                Intent betaintent = new Intent(this, BetaActivity.class);
-                startActivity(betaintent);
+                showFeedbackDialog();
                 break;
             case R.id.action_search:
-                Toast.makeText(this, "Action search selected", Toast.LENGTH_SHORT)
-                        .show();
-                Intent searchintent = new Intent(this, SearchActivity.class);
-                startActivity(searchintent);
+                startActivity(new Intent(this, SearchActivity.class));
                 break;
             case R.id.action_settings:
-                Toast.makeText(this, "Action Settings selected", Toast.LENGTH_SHORT)
-                        .show();
-                Intent settingsintent = new Intent(this, SettingsActivity.class);
-                startActivity(settingsintent);
+                startActivity(new Intent(this, SettingsActivity.class));
                 break;
-
-
             case R.id.action_about:
                 Toast.makeText(this, "Action action_about selected", Toast.LENGTH_SHORT)
                         .show();
@@ -291,5 +289,34 @@ public class MainActivity extends Activity  implements
                 }
             });
         }
+    }
+
+    public void showFeedbackDialog() {
+        if (!network.canSendFeedback()) {
+          showToast("You can't send feedback right now. Make sure debug is active in settings");
+        }
+        AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(this);
+        // TODO (Theo) break out to I18n strings, make nice XML layout.
+        final EditText editText = new EditText(this);
+
+        alertDialogBuilder
+                .setIcon(R.drawable.action_beta)
+                .setTitle("Beta application feedback")
+                .setMessage("Please describe your problem. We've attached the context of your app to this message.")
+                .setView(editText)
+                .setCancelable(true)
+                .setPositiveButton("Send", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+                        String message = editText.getText().toString();
+                        network.sendUserFeedbackRequest(UserFeedbackData.newBuilder().setMessage(message).build());
+                    }
+                })
+                .setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+                    }
+                });
+
+        AlertDialog alertDialog = alertDialogBuilder.create();
+        alertDialog.show();
     }
 }

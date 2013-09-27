@@ -2,15 +2,10 @@ package se.poochoo;
 
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
-import android.view.Window;
-import android.widget.ImageView;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.protobuf.InvalidProtocolBufferException;
@@ -18,10 +13,6 @@ import com.google.protobuf.InvalidProtocolBufferException;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.proto.Messages;
 import se.poochoo.proto.Messages.DataSelector;
-import se.poochoo.proto.Messages.SelectionUserData.SelectionType;
-
-import static android.app.PendingIntent.getActivity;
-
 /**
  * Created by Theo on 2013-09-18.
  */
@@ -36,7 +27,6 @@ public class DialogActivity extends Activity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // The activity is being created.
         //setContentView(R.layout.dialog);
         Intent dialogintent = getIntent();
         try {
@@ -76,7 +66,7 @@ public class DialogActivity extends Activity {
                         // the dialog box and do nothing
 
                         int multiplier = selectedData.storeAction(selector,
-                                SelectionType.PROMOTE);
+                                SelectionUserDataSource.SelectionType.PROMOTE);
                         Toast.makeText(DialogActivity.this, "Promoted with multiplier "+ multiplier, Toast.LENGTH_SHORT)
                                 .show();
                         DialogActivity.this.finish();
@@ -88,7 +78,7 @@ public class DialogActivity extends Activity {
                         // the dialog box and do nothing
 
                         int multiplier = selectedData.storeAction(selector,
-                                SelectionType.SUPPRESS);
+                                SelectionUserDataSource.SelectionType.DEMOTE);
                         Toast.makeText(DialogActivity.this, "Demoted with multiplier "+multiplier, Toast.LENGTH_SHORT)
                                 .show();
                         DialogActivity.this.finish();

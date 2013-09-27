@@ -28,16 +28,8 @@ import java.util.List;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
 import se.poochoo.proto.Messages;
-import se.poochoo.proto.Messages.DataSelector;
-import se.poochoo.proto.Messages.SelectionUserData.SelectionType;
-import se.poochoo.proto.Messages.ListItem;
-import se.poochoo.proto.Messages.SelectionDeviceData;
-import se.poochoo.proto.Messages.SmartResponse;
-import se.poochoo.proto.Messages.SmartRequest;
-import se.poochoo.proto.Messages.SmartListData;
 
 import android.widget.SearchView;
-import android.widget.Button;
 
 /**
  * Created by Theo on 2013-09-18.
@@ -90,7 +82,7 @@ public class SearchActivity extends Activity implements
                 .build();
         return Messages.SmartRequest.newBuilder()
                 .setDebug(true)
-                .addAllUserSelection(dataStore.getAllStoredUserActions())
+                .setUserSelection(dataStore.getAllStoredUserActions())
                 .setDeviceData(deviceData);
     }
 

@@ -8,6 +8,8 @@ import java.net.SocketException;
 import java.net.UnknownHostException;
 import java.util.ArrayList;
 
+import se.poochoo.proto.Messages.UserFeedbackRequest;
+import se.poochoo.proto.Messages.UserFeedbackData;
 import se.poochoo.proto.Messages.SmartRequestHeader;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartResponse;
@@ -23,15 +25,27 @@ public class NetworkInterface extends Thread {
     public static interface ResponseCallBack {
         public void handleResponse(SmartResponse response, Status status);
     }
+    private static NetworkInterface instance;
+
+    public static NetworkInterface getInstance() {
+        return instance;
+    }
 
     private class PendingRequest {
-        private final SmartRequest request;
-        private final long timeout;
-        private final ResponseCallBack callBack;
+        private SmartRequest request;
+        private long timeout;
+        private ResponseCallBack callBack;
+        private SmartResponse response;
+
+        private UserFeedbackRequest userFeedbackRequest;
         private PendingRequest(SmartRequest request, long timeout, ResponseCallBack callBack) {
             this.callBack = callBack;
             this.request = request;
             this.timeout = timeout;
+        }
+
+        private PendingRequest(UserFeedbackRequest userFeedbackRequest) {
+            this.userFeedbackRequest = userFeedbackRequest;
         }
     }
 
@@ -52,11 +66,13 @@ public class NetworkInterface extends Thread {
     private HttpContentLoader httpContentLoader;
     private UdpProtoSocket udpSocket;
     private ArrayList<PendingRequest> pendingRequests = new ArrayList<PendingRequest>();
+    private static PendingRequest lastSuccessfulDebugRequest = null;
     private boolean open = true;
 
     public NetworkInterface(Context context) {
         apiVersion = getApiVersion(context);
         start();
+        instance = this;
     }
 
     @Override
@@ -97,15 +113,29 @@ public class NetworkInterface extends Thread {
                 }
             }
             if (pendingRequest != null) {
-                System.err.println("Sending: \n " + pendingRequest.request.toString());
                 /*if (udpSocket.isResponsive()) {
                     SmartResponse response = udpSocket.sendRequest(pendingRequest.request, pendingRequest.timeout);
                     Status status = response == null ? Status.ERROR : Status.SUCCESS;
                     pendingRequest.callBack.handleResponse(response, status);
                 } else*/ {
-                    SmartResponse response = httpContentLoader.sendRequest(pendingRequest.request, pendingRequest.timeout);
-                    Status status = response == null ? Status.ERROR : Status.SUCCESS;
-                    pendingRequest.callBack.handleResponse(response, status);
+                    if (pendingRequest.userFeedbackRequest != null) {
+                        System.err.println("Sending: \n " + pendingRequest.userFeedbackRequest);
+                        httpContentLoader.sendFeedbackRequest(pendingRequest.userFeedbackRequest);
+                    } else {
+                        System.err.println("Sending: \n " + pendingRequest.request);
+                        SmartResponse response = httpContentLoader.sendRequest(pendingRequest.request, pendingRequest.timeout);
+                        Status status = Status.ERROR;
+                        if (response != null) {
+                            status = Status.SUCCESS;
+                            if (pendingRequest.request.getDebug()) {
+                              pendingRequest.response = response;
+                              lastSuccessfulDebugRequest = pendingRequest;
+                            }
+                        }
+                        if (pendingRequest.callBack != null) {
+                          pendingRequest.callBack.handleResponse(response, status);
+                        }
+                    }
                 }
             }
         }
@@ -118,19 +148,43 @@ public class NetworkInterface extends Thread {
                 .build();
     }
 
+    public boolean canSendFeedback() {
+        return lastSuccessfulDebugRequest != null;
+    }
+
+    public void sendUserFeedbackRequest(UserFeedbackData userFeedbackData) {
+        if (!open) {
+            throw new RuntimeException("Network is closed!");
+        }
+        if (!canSendFeedback()) {
+            throw new RuntimeException("Feedback not possible. Please check canSendFeedback()!");
+        }
+        UserFeedbackRequest feedbackRequest = UserFeedbackRequest.newBuilder()
+                .setResponse(lastSuccessfulDebugRequest.response)
+                .setRequest(lastSuccessfulDebugRequest.request)
+                .setFeedBackData(userFeedbackData)
+                .build();
+        addAndNotifyThread(new PendingRequest(feedbackRequest));
+    }
+
     public void sendRequest(SmartRequest.Builder request, long timeoutMillis, ResponseCallBack callBack) {
         if (!open) {
             throw new RuntimeException("Network is closed.");
         }
         request.setRequestHeader(buildHeader());
+        addAndNotifyThread(new PendingRequest(request.build(), timeoutMillis, callBack));
+    }
+
+    private void addAndNotifyThread(PendingRequest request) {
         synchronized (pendingRequests) {
-            pendingRequests.add(new PendingRequest(request.build(), timeoutMillis, callBack));
+            pendingRequests.add(request);
             pendingRequests.notify();
         }
     }
 
     public void close() {
         open = false;
+        instance = null;
         if (udpSocket != null) {
             udpSocket.close();
         }
