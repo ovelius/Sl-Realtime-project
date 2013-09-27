@@ -13,9 +13,9 @@ import android.widget.Toast;
 import com.fima.cardsui.objects.CardStack;
 import com.fima.cardsui.views.CardUI;
 
-import se.poochoo.cardsui.MyCard;
+
 import se.poochoo.cardsui.MyImageCard;
-import se.poochoo.cardsui.MyPlayCard;
+
 
 /**
  * Created by Theo on 2013-09-18.
@@ -31,12 +31,12 @@ public class HelpActivity extends Activity {
         mCardView = (CardUI) findViewById(R.id.cardsview);
         mCardView.setSwipeable(true);
 
-        CardStack stack2 = new CardStack();
-        stack2.setTitle("REGULAR CARDS");
-        mCardView.addStack(stack2);
+       // CardStack stack2 = new CardStack();
+        //stack2.setTitle("REGULAR CARDS");
+       // mCardView.addStack(stack2);
 
         // add AndroidViews Cards
-        mCardView.addCard(new MyCard("Get the CardsUI view"));
+        /*mCardView.addCard(new MyCard("Get the CardsUI view"));
         mCardView.addCardToLastStack(new MyCard("for Android at"));
         MyCard androidViewsCard = new MyCard("www.androidviews.net");
         androidViewsCard.setOnClickListener(new OnClickListener() {
@@ -92,16 +92,40 @@ public class HelpActivity extends Activity {
                 .addCardToLastStack(new MyPlayCard(
                         "Set Clickable or Not",
                         "You can easily implement an onClickListener on any card, but the last boolean parameter of the PlayCards allow you to toggle the clickable background.",
-                        "#4ac925", "#222222", true, true));
+                        "#4ac925", "#222222", true, true));*/
 
-        mCardView.addCardToLastStack(new MyImageCard(
+        mCardView.addCard(new MyImageCard(
                 "bildkort det haer aer", R.drawable.bus_icon
         ));
+
+        mCardView.addCard(new MyImageCard(
+                "bildkort det haer aer ocksa", R.drawable.subway_icon
+        ));
+
+        final MyImageCard androidViewsCard = new MyImageCard("bildkort det haer aer ocksa igen", R.drawable.subway_icon);
+        String myData = "hej";
+        androidViewsCard.setData(myData);
+        androidViewsCard.setOnClickListener(new OnClickListener() {
+
+            @Override
+            public void onClick(View v) {
+
+                String theString = (String) androidViewsCard.getData();
+                showToast("Click" + theString);
+
+            }
+        });
+
+
+        mCardView.addCard(androidViewsCard);
+
+
 
         // draw cards
         mCardView.refresh();
 
     }
+
     @Override
     protected void onStart() {
         super.onStart();
@@ -127,4 +151,16 @@ public class HelpActivity extends Activity {
         super.onDestroy();
         // The activity is about to be destroyed.
     }
+
+    private void showToast(final String message) {
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                Toast.makeText(
+                        HelpActivity.this, message, Toast.LENGTH_LONG)
+                        .show();
+            }
+        });
+    }
+
 }
