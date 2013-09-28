@@ -1,6 +1,7 @@
 <%@ page language="java"  import="java.io.*, se.poochoo.proto.Messages,se.poochoo.*,se.locutus.servlets.Fetcher,se.locutus.connection.*, java.util.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="UTF-8"%>
 <%
+Messages.UserFeedbackData feedbackData = null;
 Messages.SmartRequest debugRequest = null;
 Messages.SmartResponse debugResponse = null;
 
@@ -13,6 +14,7 @@ if (request.getParameter("file") != null) {
       Messages.UserFeedbackRequest.parseFrom(new FileInputStream(file));
   debugRequest = feedbackRequest.getRequest();
   debugResponse = feedbackRequest.getResponse();
+  feedbackData = feedbackRequest.getFeedBackData();
 } else if (request.getParameter("requestProto") != null) {
   Messages.SmartRequest.Builder requestBuilder = Messages.SmartRequest.newBuilder(); 
   com.google.protobuf.TextFormat.merge(request.getParameter("requestProto"), requestBuilder);
@@ -209,6 +211,10 @@ Messages.SelectionDeviceData.Position origin = debugRequest.getDeviceData().getP
   <body> 
     <h1>Debugging query</h1>
     <div style="float:left; width: 30%">
+      <% if (feedbackData != null) { %>
+      <b>User feedback</b>
+      <p><%=feedbackData%></p>
+      <% } %>
       <b>Request</b>
       <div id="warning"><%=hasDebug ? "" : "This request was not executed in debug mode, information is limited. Please add 'debug: true'"%></div>
       <form method="post">

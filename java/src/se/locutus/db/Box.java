@@ -236,7 +236,7 @@ public class Box {
 			b = new Box(59.2244641,17.9367313, false);
 			System.out.println(b.toIMGSRC());
 			b = new Box(59.331061,18.057773);
-			System.out.println(b.toIMGSRC());*/
+			System.out.println(b.toIMGSRC());
 			
 			PreparedStatement st = SQLWrapper.createPreparedStatement("SELECT * FROM position LIMIT 10000");
 			try {
@@ -261,6 +261,6 @@ public class Box {
 				e.printStackTrace();
 			}
 			
-			//'lng':'','nameSplit':['Centralen', 'Centralen (Stockholm)'],'lat':''
+			//'lng':'','nameSplit':['Centralen', 'Centralen (Stockholm)'],'lat':''*/
 		}
 }

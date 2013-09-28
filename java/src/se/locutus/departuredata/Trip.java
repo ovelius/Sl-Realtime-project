@@ -330,7 +330,12 @@ public class Trip implements Comparable<Trip> {
         Debug.print(Trip.class,"Realtime available"+d+" from null:"+(from == null)+" departure null:"+(d==null));
       }
     } else {
-      PositionMapping.addToMap(map, t.origin, t.lat,t.lng);
+      map.put("lng", t.lng);
+      map.put("lat", t.lat);
+      ArrayList<String> names = new ArrayList<String>();
+      names.add("'"+t.origin+"'");
+      names.add("'"+t.origin+"'");
+      map.put("nameSplit", names);
     }
     if( !rtSet) {
       map.put("line1",t.toShort());

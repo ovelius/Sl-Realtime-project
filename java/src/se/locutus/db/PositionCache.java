@@ -280,23 +280,22 @@ public class PositionCache implements RPCStat {
   public PositionMapping getMapping(long sid) {
     return getMapping( sid, null);
   }
-  public PositionMapping getMapping(long sid,Map<String,Object> map) {
+
+  public PositionMapping getMapping(long sid, Map<String,Object> map) {
     PositionMapping m = cache.get(sid);
-
-    if( m == null) {
+    if (m == null) {
       m = new PositionMapping(sid);
-
-      if( !m.isInitialized()) {
-        if( map == null)
+      if (!m.isInitialized()) {
+        if (map == null) {
           map = source.getData(sid);
-        m = new PositionMapping(sid,map);
+        }
+        m = new PositionMapping(sid, map);
         m.save();
       }
 
       cache.put(sid, m);
       sidMapping.put(m.getName(), sid);
     }
-
     return m;
   }
 

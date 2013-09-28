@@ -11,13 +11,40 @@ import java.util.Map;
 
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.Departure;
-import se.locutus.departuredata.Departures;
 import se.locutus.util.Debug;
 import se.locutus.util.Distance;
 
 public class PositionMapping {
+  private static PreparedStatement departures() {
+    return SQLWrapper.createPreparedStatement("SELECT * FROM departures WHERE sid = ?");
+  }
 
-  private long sid;
+  private static PreparedStatement smallBoxSearch() {
+    return SQLWrapper.createPreparedStatement("SELECT * FROM position WHERE smallbox = ? OR smallbox = ? OR smallbox = ? OR smallbox = ?");
+  }
+
+  private static PreparedStatement largeBoxSearch() {
+    return SQLWrapper.createPreparedStatement("SELECT * FROM position WHERE largebox = ? OR largebox = ? OR largebox = ? OR largebox = ?");
+  }
+
+  private static PreparedStatement prep() {
+    return SQLWrapper.createPreparedStatement("SELECT * FROM position WHERE sid = ?");
+  }
+
+  private static PreparedStatement prepName() {
+    return SQLWrapper.createPreparedStatement("SELECT * FROM position WHERE name = ?");
+  }
+
+  private static PreparedStatement prepNameLike() {
+    return SQLWrapper.createPreparedStatement("SELECT * FROM position WHERE name like ?");
+  }
+
+  private static PreparedStatement insert() {
+    return SQLWrapper.createPreparedStatement("INSERT INTO `position` (sid,name,specificName,lng,lat,smallbox,largebox,trafficTypes) VALUES (?,?,?,?,? ,?,?,?) ON DUPLICATE KEY UPDATE "+
+     "sid = VALUES(sid), name = VALUES(name), specificName= VALUES(specificName), lng= VALUES(lng), lat = VALUES(lat), largebox = VALUES(largebox), smallbox=VALUES(smallbox), trafficTypes=VALUES(trafficTypes);");
+  }
+
+  private long sid = -1;
   private String name;
   private String specificName;
   private double lng;
@@ -26,35 +53,87 @@ public class PositionMapping {
   private String largebox;
   private int trafficTypes;
 
-  public static PreparedStatement departures() {
-    return SQLWrapper.createPreparedStatement("SELECT * FROM departures WHERE sid = ?");
+  // Constructor for tests only.
+  private PositionMapping() { }
+
+  /**
+   * Load a new PositionMapping from the DataBase. 
+   */
+  public PositionMapping(long sid) {
+    try {
+      PreparedStatement prep = prep();
+      ResultSet rs = null;
+      prep.setLong(1, sid);
+      rs = prep.executeQuery();
+      if (rs!= null && rs.next()) {
+        setPropertiesFromResultSet(rs);
+        prep.close();
+      }
+    } catch (SQLException e) {
+      e.printStackTrace();
+      sid = -1;
+    }
   }
 
-  public static PreparedStatement smallBoxSearch() {
-    return SQLWrapper.createPreparedStatement("SELECT * FROM position WHERE smallbox = ? OR smallbox = ? OR smallbox = ? OR smallbox = ?");
+  /**
+   * Construct a PositionMapping from a JSON parsed map. 
+   */
+  public PositionMapping(long sid, Map<String,Object> map) {
+    this.sid = sid;
+    String lats = (String)map.get("ycoord");
+    String lngs = (String)map.get("xcoord");
+    lats = lats.substring(0,2)+"."+lats.substring(2,lats.length());
+    lngs = lngs.substring(0,2)+"."+lngs.substring(2,lngs.length());
+    this.lat = Double.parseDouble(lats);
+    this.lng = Double.parseDouble(lngs);
+    String name = (String)map.get("value");
+    this.specificName = name;
+    if (name.contains("(")) 
+      name = name.substring( 0, name.lastIndexOf("(")-1);
+    this.name = name;
+
+    Box box = new Box(lats, lngs, false);
+    this.largebox = box.toString();
+    box = new Box(lats, lngs, true);
+    this.smallbox = box.toString();
   }
 
-  public static PreparedStatement largeBoxSearch() {
-    return SQLWrapper.createPreparedStatement("SELECT * FROM position WHERE largebox = ? OR largebox = ? OR largebox = ? OR largebox = ?");
+  public PositionMapping(ResultSet rs) throws SQLException {
+    setPropertiesFromResultSet(rs);
   }
 
-  public static PreparedStatement prep() {
-    return SQLWrapper.createPreparedStatement("SELECT * FROM position WHERE sid = ?");
-  }
+  @Deprecated
+  public PositionMapping(String name, boolean like) {
+    try {
+      this.sid = -1;
+      PreparedStatement prep = null;
+      if (like)
+        prep = prepNameLike();
+      else
+        prep = prepName();
 
-  public static PreparedStatement prepName() {
-    return SQLWrapper.createPreparedStatement("SELECT * FROM position WHERE name = ?");
-  }
 
-  public static PreparedStatement prepNameLike() {
-    return SQLWrapper.createPreparedStatement("SELECT * FROM position WHERE name like ?");
-  }
+      ResultSet rs = null;
 
-  public static PreparedStatement insert() {
-    return SQLWrapper.createPreparedStatement("INSERT INTO `position` (sid,name,specificName,lng,lat,smallbox,largebox,trafficTypes) VALUES (?,?,?,?,? ,?,?,?) ON DUPLICATE KEY UPDATE "+
-     "sid = VALUES(sid), name = VALUES(name), specificName= VALUES(specificName), lng= VALUES(lng), lat = VALUES(lat), largebox = VALUES(largebox), smallbox=VALUES(smallbox), trafficTypes=VALUES(trafficTypes);");
-  }
+        prep.setString(1, name);
+        rs = prep.executeQuery();
 
+        if (rs!= null && rs.next()) {
+          this.name = rs.getString("name");
+          specificName = rs.getString("specificName");
+          lng = rs.getDouble("lng");
+          lat = rs.getDouble("lat");
+          smallbox = rs.getString("smallbox");
+          largebox = rs.getString("largebox");
+          trafficTypes = rs.getInt("trafficTypes");
+          this.sid = rs.getLong("sid");
+          Debug.print(PositionMapping.class,"Found!"+rs.getLong("sid"));
+          prep.close();
+        }
+    } catch (SQLException e) {
+      e.printStackTrace();
+    }
+  }
 
   @Override
   public boolean equals(Object obj) {
@@ -64,50 +143,12 @@ public class PositionMapping {
     return false;
   }
 
-  public float getRealDistance(double lat, double lng) {
-    return Distance.getDistance(this.lat, this.lng, lat, lng);
+  @Override
+  public int hashCode() {
+    return (int)sid;
   }
 
-  public static ArrayList<PositionMapping> findByBoxQuery(Box[] boxes, boolean small) {
-    PreparedStatement q = null;
-
-    if( small )
-      q = smallBoxSearch();
-    else
-      q = largeBoxSearch();
-
-    try {
-      ArrayList<PositionMapping> pos = new ArrayList<PositionMapping>();
-      ResultSet rs = null;
-
-
-        for( int i =0; i<4; i++)
-          q.setString(i+1, boxes[i].toString());
-
-        Debug.print(PositionMapping.class,"Executing:"+q.toString());
-        rs = q.executeQuery();
-
-
-      if( rs != null && rs.next()) { 
-        do{
-          pos.add(new PositionMapping(rs));
-
-        } while(rs.next());
-      } 
-      return pos;
-
-    } catch (SQLException e) {
-      e.printStackTrace();
-      return null;
-    }
-
-  }
-
-  public int getTrafficTypes() {
-    return trafficTypes;
-  }
-
-  public PositionMapping(ResultSet rs) throws SQLException {
+  private void setPropertiesFromResultSet(ResultSet rs) throws SQLException {
     this.sid = rs.getLong("sid");
     this.name = rs.getString("name");
     this.specificName = rs.getString("specificName");
@@ -118,7 +159,41 @@ public class PositionMapping {
     this.trafficTypes = rs.getInt("trafficTypes");
   }
 
-  public  ArrayList<String> getDepartures() {
+  public float getRealDistance(double lat, double lng) {
+    return Distance.getDistance(this.lat, this.lng, lat, lng);
+  }
+
+  public static ArrayList<PositionMapping> findByBoxQuery(Box[] boxes, boolean small) {
+    PreparedStatement q = null;
+    if (small)
+      q = smallBoxSearch();
+    else
+      q = largeBoxSearch();
+
+    try {
+      ArrayList<PositionMapping> pos = new ArrayList<PositionMapping>();
+      ResultSet rs = null;
+      for (int i =0; i<4; i++) {
+        q.setString(i+1, boxes[i].toString());
+      }
+      rs = q.executeQuery();
+      if (rs != null && rs.next()) { 
+        do {
+          pos.add(new PositionMapping(rs));
+        } while(rs.next());
+      }
+      return pos;
+    } catch (SQLException e) {
+      e.printStackTrace();
+      return null;
+    }
+  }
+
+  public int getTrafficTypes() {
+    return trafficTypes;
+  }
+
+  public ArrayList<String> getDepartures() {
     ArrayList<String>  dep = new ArrayList<String>();
     try {
       PreparedStatement departures = departures();
@@ -126,7 +201,6 @@ public class PositionMapping {
       ResultSet rs = departures.executeQuery();
       while (rs.next()) {
         String name =rs.getString("name"); 
-        //checkTrains(name);
         dep.add(name);
       }
       departures.close();
@@ -142,7 +216,7 @@ public class PositionMapping {
 
   public void checkTrains(Departure departure) {
     TrafficType trafficType = departure.getTrafficType();
-    if (trafficType != TrafficType.UNKOWN && !confirmedHasTrafficType(trafficType)) {
+    if (trafficType != TrafficType.UNKOWN && !hasTrafficType(trafficType)) {
       setTrafficTypeWriteThrough(trafficType);
     }
   }
@@ -166,10 +240,6 @@ public class PositionMapping {
 
   public boolean hasTrafficType(TrafficType type) {
     return (trafficTypes & type.mask) == type.mask;
-  }
-
-  public boolean confirmedHasTrafficType(TrafficType type) {
-    return (this.trafficTypes & type.mask) == type.mask;
   }
 
   public void setTrafficTypeWriteThrough(TrafficType type) {
@@ -217,67 +287,34 @@ public class PositionMapping {
     return sid;
   }
 
-  public void setSid(long sid) {
-    this.sid = sid;
-  }
-
   public String getName() {
     return name;
-  }
-
-  public void setName(String name) {
-    this.name = name;
   }
 
   public String getSpecificName() {
     return specificName;
   }
 
-  public void setSpecificName(String specificName) {
-    this.specificName = specificName;
-  }
-
   public double getLng() {
     return lng;
-  }
-
-  public void setLng(double lng) {
-    this.lng = lng;
   }
 
   public double getLat() {
     return lat;
   }
 
-  public void setLat(double lat) {
-    this.lat = lat;
-  }
-
-
   public String getSmallbox() {
     return smallbox;
   }
-
-
-  public void setSmallbox(String smallbox) {
-    this.smallbox = smallbox;
-  }
-
 
   public String getLargebox() {
     return largebox;
   }
 
 
-  public void setLargebox(String largebox) {
-    this.largebox = largebox;
-  }
-
-
   public boolean save() {
     try {
       PreparedStatement insert = insert();
-
       insert.setLong(1, sid);
       insert.setString(2, name);
       insert.setString(3, specificName);
@@ -286,7 +323,6 @@ public class PositionMapping {
       insert.setString(6, smallbox);
       insert.setString(7, largebox);
       insert.setInt(8, trafficTypes);
-
       return insert.executeUpdate() == 1;
     } catch (SQLException e) {
       e.printStackTrace();
@@ -313,14 +349,6 @@ public class PositionMapping {
     map.put("infoText", name+"("+distanceToDep+"m)-" +dst.name+"("+distanceToDst+"m)");
   }
 
-  public static void addToMap(Map<String,Object> map, String name, double lat, double lng) {
-    map.put("lng", lng);
-    map.put("lat", lat);
-    ArrayList<String> names = new ArrayList<String>();
-    names.add("'"+name+"'"); names.add("'"+name+"'");
-    map.put("nameSplit",names);
-  }
-
   public void addToMap(Map<String,Object> map) {
     map.put("lng", lng);
     map.put("lat", lat);
@@ -330,98 +358,18 @@ public class PositionMapping {
     map.put("nameSplit", names);
   }
 
-  public PositionMapping(long sid, Map<String,Object> map) {
-    setSid(sid);
-    String lats = (String)map.get("ycoord");
-    String lngs = (String)map.get("xcoord");
-    lats = lats.substring(0,2)+"."+lats.substring(2,lats.length());
-    lngs = lngs.substring(0,2)+"."+lngs.substring(2,lngs.length());
-    setLat(Double.parseDouble(lats));
-    setLng(Double.parseDouble(lngs));
-    String name = (String)map.get("value");
-    setSpecificName( name);
-    if( name.contains("(")) 
-      name = name.substring( 0, name.lastIndexOf("(")-1);
-    setName(name);
 
-    Box box = new Box(lats, lngs, false);
-    setLargebox(box.toString());
-    box = new Box(lats, lngs, true);
-    setSmallbox(box.toString());
-  }
-
-  public PositionMapping(String name, boolean like) {
-    try {
-      this.sid = -1;
-
-      PreparedStatement prep = null;
-      if( like )
-        prep = prepNameLike();
-      else
-        prep = prepName();
-
-
-      ResultSet rs = null;
-
-        prep.setString(1, name);
-        rs = prep.executeQuery();
-
-        if( rs!= null && rs.next()) {
-          this.name = rs.getString("name");
-          specificName = rs.getString("specificName");
-          lng = rs.getDouble("lng");
-          lat = rs.getDouble("lat");
-          smallbox = rs.getString("smallbox");
-          largebox = rs.getString("largebox");
-          trafficTypes = rs.getInt("trafficTypes");
-          this.sid = rs.getLong("sid");
-          Debug.print(PositionMapping.class,"Found!"+rs.getLong("sid"));
-          prep.close();
-        }
-    } catch (SQLException e) {
-      e.printStackTrace();
-    }
-  }
-
-  public PositionMapping(long sid, String name,
+  public static PositionMapping injectMappingForTest(long sid, String name,
       double lng, double lat, int trafficTypes) {
-    super();
-    this.sid = sid;
-    this.name = name;
-    this.specificName = name;
-    this.lng = lng;
-    this.lat = lat;
-    this.trafficTypes = trafficTypes;
-    PositionCache.mockPositionMapping(this);
-  }
-
-  public PositionMapping(long sid) {
-    try {
-      this.sid = -1;
-      PreparedStatement prep = prep();
-      ResultSet rs = null;
-      prep.setLong(1, sid);
-      rs = prep.executeQuery();
-
-      if (rs!= null && rs.next()) {
-        name = rs.getString("name");
-        specificName = rs.getString("specificName");
-        lng = rs.getDouble("lng");
-        lat = rs.getDouble("lat");
-        smallbox = rs.getString("smallbox");
-        largebox = rs.getString("largebox");
-        trafficTypes = rs.getInt("trafficTypes");
-        this.sid = sid;
-        prep.close();
-      }
-    } catch (SQLException e) {
-      e.printStackTrace();
-    }
-  }
-
-  @Override
-  public String toString() {
-    return this.specificName+"("+sid+")";
+    PositionMapping mapping = new PositionMapping();
+    mapping.sid = sid;
+    mapping.name = name;
+    mapping.specificName = name;
+    mapping.lng = lng;
+    mapping.lat = lat;
+    mapping.trafficTypes = trafficTypes;
+    PositionCache.mockPositionMapping(mapping);
+    return mapping;
   }
 
   public Map<String, String> toMap() {
@@ -433,4 +381,10 @@ public class PositionMapping {
     asMap.put("sid", String.valueOf(sid));
     return asMap;
   }
+
+  @Override
+  public String toString() {
+    return this.specificName+"("+sid+")";
+  }
+
 }

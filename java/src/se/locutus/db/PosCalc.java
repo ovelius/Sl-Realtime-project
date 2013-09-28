@@ -122,8 +122,8 @@ public class PosCalc {
         this.trafficPriority = trafficPriority;
         
         if( subwayPendelPenalty > 0.0f) {
-          boolean pendel = p.confirmedHasTrafficType(TrafficTypes.TrafficType.TRAIN);
-          boolean metro = p.confirmedHasTrafficType(TrafficTypes.TrafficType.METRO);
+          boolean pendel = p.hasTrafficType(TrafficTypes.TrafficType.TRAIN);
+          boolean metro = p.hasTrafficType(TrafficTypes.TrafficType.METRO);
           
           if( metro ) { 
             if( dist > subwayPendelPenalty)
