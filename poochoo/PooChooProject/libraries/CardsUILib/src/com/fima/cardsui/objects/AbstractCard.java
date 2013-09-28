@@ -5,13 +5,13 @@ import android.view.View;
 
 public abstract class AbstractCard {
 
-	protected int image;
-	protected String description, color, titleColor, desc, title, titlePlay;
+	protected int image, typeimage;
+	protected String description, color, titleColor, desc, title, titlePlay, timetext, stationtext, directiontext, messagetext, rowdebugtext;
 	protected Boolean hasOverflow, isClickable;
 	protected int imageRes;
 	protected Object data;
 
-	public abstract View getView(Context context);
+    public abstract View getView(Context context);
 
 	public abstract View getView(Context context, boolean swipable);
 
@@ -54,6 +54,26 @@ public abstract class AbstractCard {
 	public int getImageRes() {
 		return imageRes;
 	}
+
+    //theo is pwning it
+    public int gettypeimage() {
+        return imageRes;
+    }
+    public String gettimetext() {
+        return timetext;
+    }
+    public String getstationtext() {
+        return stationtext;
+    }
+    public String getdirectiontext() {
+        return directiontext;
+    }
+    public String getmessagetext() {
+        return messagetext;
+    }
+    public String getrowdebugtext() {
+        return rowdebugtext;
+    }
 
 	/**
 	 * @return the data

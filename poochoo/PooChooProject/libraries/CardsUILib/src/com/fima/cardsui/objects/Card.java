@@ -65,6 +65,16 @@ public abstract class Card extends AbstractCard {
 		this.imageRes = imageRes;
 	}
 
+    public Card(int typeimage, String timetext, String stationtext, String directiontext, String messagetext, String rowdebugtext) {
+
+        this.typeimage = typeimage;
+        this.timetext = timetext;
+        this.stationtext = stationtext;
+        this.directiontext = directiontext;
+        this.messagetext = messagetext;
+        this.rowdebugtext = rowdebugtext;
+    }
+
 	@Override
 	public View getView(Context context, boolean swipable) {
 		return getView(context, false);

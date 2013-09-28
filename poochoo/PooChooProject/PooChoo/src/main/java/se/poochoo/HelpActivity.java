@@ -14,7 +14,11 @@ import com.fima.cardsui.objects.CardStack;
 import com.fima.cardsui.views.CardUI;
 
 
-import se.poochoo.cardsui.MyImageCard;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.List;
+
+import se.poochoo.cardsui.DepartureCard;
 
 
 /**
@@ -94,31 +98,107 @@ public class HelpActivity extends Activity {
                         "You can easily implement an onClickListener on any card, but the last boolean parameter of the PlayCards allow you to toggle the clickable background.",
                         "#4ac925", "#222222", true, true));*/
 
-        mCardView.addCard(new MyImageCard(
-                "bildkort det haer aer", R.drawable.bus_icon
-        ));
+        final int typeImage[] = {
+                R.drawable.icon_traffic_subway,
+                R.drawable.icon_traffic_bus,
+                R.drawable.icon_traffic_tram,
+                R.drawable.icon_traffic_train,
+                R.drawable.icon_traffic_unknown
+        };
 
-        mCardView.addCard(new MyImageCard(
-                "bildkort det haer aer ocksa", R.drawable.subway_icon
-        ));
+        final String timeText[] = {
+                "3",
+                "4",
+                "5",
+                "6",
+                "7"
+        };
 
-        final MyImageCard androidViewsCard = new MyImageCard("bildkort det haer aer ocksa igen", R.drawable.subway_icon);
-        String myData = "hej";
+        final String stationText[] = {
+                "Ale stenar",
+                "Bargatan 7",
+                "Claussons gata",
+                "Diagonalgatan",
+                "Efterslantarvagen"
+        };
+
+        final String directionText[] = {
+                "13 Tjotahiti",
+                "21 Norge",
+                "37 Norsborg",
+                "45 Tyskland",
+                "55 Vinby"
+        };
+
+        final String messageText[] = {
+                "Inget meddelande",
+                "Late because of zombies",
+                "Late because of killerbats",
+                "Late because of sharknado",
+                "Late because of phiranhaconda"
+        };
+
+        final String rowDebugText[] = {
+                "Everything seems to be working fine",
+                "Think we might need more tests",
+                "Everything seems to be working fine",
+                "Everything seems to be working fine",
+                "Everything seems to be working fine"
+        };
+
+        final DepartureCard [] CardHolder;
+        CardHolder = new DepartureCard[rowDebugText.length];
+
+        for (int i = 0; i < rowDebugText.length; i++){
+            final int indexNumber = i;
+
+            CardHolder[indexNumber] = new DepartureCard(
+                    typeImage[indexNumber],
+                    timeText[indexNumber],
+                    stationText[indexNumber],
+                    directionText[indexNumber],
+                    messageText[indexNumber],
+                    rowDebugText[indexNumber]
+            );
+            String myData = "extra data";
+            CardHolder[indexNumber].setData(myData);
+            CardHolder[indexNumber].setOnClickListener(new OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    String theString = (String) CardHolder[indexNumber].getData();
+                    showToast("typeImage: " + typeImage[indexNumber] +
+                            " timeText: " + timeText[indexNumber] +
+                            " stationText: " + stationText[indexNumber] +
+                            " directionText: " + directionText[indexNumber] +
+                            " messageText: " + messageText[indexNumber] +
+                            " rowDebugText: " + rowDebugText[indexNumber] +
+                            " Extra data: " + theString);
+                    showToast("Something pressed!");
+                }
+            });
+            mCardView.addCard(CardHolder[i]);
+
+        }
+
+
+        /*final DepartureCard androidViewsCard = new DepartureCard(
+                typeImage[i],
+                timeText[i],
+                stationText[i],
+                directionText[i],
+                messageText[i],
+                rowDebugText[i]
+        );
+        String myData = "extra data";
         androidViewsCard.setData(myData);
         androidViewsCard.setOnClickListener(new OnClickListener() {
-
             @Override
             public void onClick(View v) {
-
                 String theString = (String) androidViewsCard.getData();
-                showToast("Click" + theString);
-
+                showToast("Extra data: " + theString);
             }
         });
-
-
-        mCardView.addCard(androidViewsCard);
-
+       mCardView.addCard(androidViewsCard);*/
 
 
         // draw cards

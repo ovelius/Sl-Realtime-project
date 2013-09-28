@@ -17,7 +17,7 @@
             android:layout_height="wrap_content"
             android:layout_alignParentLeft="true"
             android:layout_alignParentTop="true"
-            android:src="@drawable/subway_icon" />
+            android:src="@drawable/icon_traffic_unknown" />
 
 
 
@@ -29,7 +29,7 @@
             android:layout_toRightOf="@+id/typeimage"
             android:layout_marginLeft="8dp"
             android:singleLine="true"
-            android:text="9" />
+            android:text="Placeholer text for time." />
 
         <TextView
             android:id="@+id/mintostationtext"
@@ -48,7 +48,7 @@
             android:layout_height="wrap_content"
             android:layout_toRightOf="@+id/mintostationtext"
             android:singleLine="true"
-            android:text="Stockholms Centralstation" />
+            android:text="Placeholer text for station." />
 
 
 
@@ -82,6 +82,16 @@
             android:layout_alignParentLeft="true"
             android:text="This is a placeholdertext for whatever message a departure might have."
              />
+
+        <TextView
+            android:id="@+id/rowdebugtext"
+            style="@android:style/TextAppearance.Holo.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/messagetext"
+            android:layout_alignParentLeft="true"
+            android:text="This is a placeholdertext for whatever debug message a departure might have."
+            />
 
     </RelativeLayout>
 
