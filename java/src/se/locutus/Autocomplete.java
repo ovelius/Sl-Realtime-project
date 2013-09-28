@@ -4,10 +4,13 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.junit.Test;
+
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.TrafficTypes;
 import se.locutus.util.ContentLoader;
+import se.locutus.util.Debug;
 
 import com.google.gson.Gson;
 
@@ -60,17 +63,15 @@ public class Autocomplete {
       long sid =-1;
       try {
        sid = Long.parseLong( toSid((String)values.get("id")));
-      } catch( java.lang.NumberFormatException e) {
+      } catch (java.lang.NumberFormatException e) {
         continue;
       }
       b.append("'sid':'"+sid+"',");
       b.append("'type':'"+type+"'}");
 
-
-
       PositionMapping pos = null;
       try {
-        pos =PositionCache.getAndVerifyMapping(sid, values);
+        pos = PositionCache.getAndVerifyMapping(sid, values);
 
       } catch(Exception e) {
         e.printStackTrace();
@@ -93,20 +94,15 @@ public class Autocomplete {
 
   @SuppressWarnings({ "rawtypes", "unchecked" })
   public Map<String,Object> getData(long sid) {
-
-
     ContentLoader loader = new ContentLoader();
     String data = loader.loadUrl(URL+sid, true, false);
     int start =  data.indexOf("{");
     int stop =  data.lastIndexOf("}");
     data = data.substring(start,stop+1);
 
-
-
     Gson g = new Gson();
     HashMap<String,ArrayList>  m = g.fromJson(data, HashMap.class);
     ArrayList list = m.get("suggestions");
-
     loader.shutdown();
 
     if( list.size() > 0)
@@ -115,10 +111,15 @@ public class Autocomplete {
       return null;
   }
 
-  public static void main(String[] s) {
-    Autocomplete a = new Autocomplete();
+  @Test
+  public void test() {
+    /*
+    Debug.enable();
     HashMap<String, Object> m = new HashMap<String, Object>();
-    a.buildSuggestions("Kista", m, 3);
+    buildSuggestions("Kista", m, 3);
     System.err.println(m.toString());
+    PositionMapping mapping = new PositionMapping()
+    */
   }
+
 }
