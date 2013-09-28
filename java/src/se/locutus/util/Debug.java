@@ -23,8 +23,7 @@ public class Debug {
   public static void addStat(RPCStat st) {
     stats.add(st);
   }
-  public static  Map<String, TreeMap<String,String>> getAllStats(HttpServletRequest req) {
-
+  public static Map<String, TreeMap<String,String>> getAllStats(HttpServletRequest req) {
     TreeMap<String, TreeMap<String,String>> data = new TreeMap<String, TreeMap<String,String>>();
     for(RPCStat rpc : stats) {
       TreeMap<String,String>stat = new TreeMap<String,String>();
@@ -42,8 +41,16 @@ public class Debug {
   private static boolean debug = false;
   private static HashSet<String> debugOnly = new HashSet<String>();
 
-  public static void enableOnly(Class c) {
+  static {
+    debugOnly.add(Debug.class.getSimpleName());
+  }
+
+  public static void enableDebug(Class<?> c) {
     debugOnly.add(c.getSimpleName());
+  }
+
+  public static void disableDebug(Class<?> c) {
+    debugOnly.remove(c.getSimpleName());
   }
 
   public static void enable() {
@@ -60,12 +67,14 @@ public class Debug {
     return debug;
   }
 
-
-  public static void print(Class logClass,String s) {
+  public static void print(Class<?> logClass, String s) {
     if (debug) {
       if (debugOnly.size() == 0 || debugOnly.contains(logClass.getSimpleName()))
         System.err.println(logClass.getSimpleName()+": "+s);
     }
   }
 
+  public static HashSet<String> getDebugOnly() {
+    return debugOnly;
+  }
 }
