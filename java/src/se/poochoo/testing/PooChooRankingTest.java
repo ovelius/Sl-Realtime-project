@@ -11,6 +11,9 @@ import org.junit.Before;
 import org.junit.Test;
 
 import se.locutus.connection.DocumentManager;
+import se.locutus.db.PositionCache;
+import se.locutus.db.PositionMapping;
+import se.locutus.db.SQLWrapper;
 import se.poochoo.DepartureFetcher;
 import se.poochoo.DepartureSelector;
 import se.poochoo.SmartRequestHandler;
@@ -47,6 +50,10 @@ public class PooChooRankingTest {
   public void setup() {
     handler = new SmartRequestHandler(
         new StopSelector(), new DepartureFetcher(), new DepartureSelector());
+    SQLWrapper.testModeOn();
+    PositionCache.enable();
+    PositionCache.clear();
+    PositionMapping.injectMappingForTest(1000, "Medborgarplatsen", 19.2, 0, 0);
   }
 
   @Test 
@@ -57,6 +64,9 @@ public class PooChooRankingTest {
        request.setDeviceData(SelectionDeviceData.getDefaultInstance())
        //.setDebug(true) TODO
        .setUserSelection(SelectionUserData.newBuilder()
+           // Will be deduped.
+           .addPromotions(StopDataSelector.newBuilder().setSid(1000))
+           .addPromotions(StopDataSelector.newBuilder().setSid(1000))
            .addPromotions(StopDataSelector.newBuilder().setSid(1000)));
 
     SmartResponse response = handler.handle(request.build());
