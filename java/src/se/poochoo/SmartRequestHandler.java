@@ -16,7 +16,7 @@ public class SmartRequestHandler {
 
   private static SmartRequestHandler instance;
   private static BucketSaver<SmartRequest, SmartResponse> requestReponseSave =
-      new BucketSaver<SmartRequest, SmartResponse>(20);
+      new BucketSaver<SmartRequest, SmartResponse>(10);
   private static BucketSaver<SmartRequest, Exception> requestExceptionSaver =
       new BucketSaver<SmartRequest, Exception>(10);
 

@@ -1,13 +1,15 @@
 package se.poochoo;
 
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.sql.Date;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 import se.poochoo.proto.Messages.UserFeedbackRequest;
 import se.poochoo.proto.Messages.UserFeedbackResponse;
@@ -15,6 +17,19 @@ import se.poochoo.proto.Messages.UserFeedbackResponse;
 public class UserFeedbackHandler {
 
   public static final String FEEDBACK_DIR = "./userfeedback/";
+
+  public static List<String> listAllFeedbackFiles() {
+    File file = new File(FEEDBACK_DIR);
+    List<String> fileList = new ArrayList<String>();
+    String[] list = file.list();
+    if (list != null) {
+      for (String fileName : list) {
+        fileList.add(fileName);
+      }
+    }
+    Collections.sort(fileList);
+    return fileList;
+  }
 
   private void ensureDirExists() {
     File dir = new File(FEEDBACK_DIR);

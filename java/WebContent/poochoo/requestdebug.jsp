@@ -8,18 +8,18 @@ Messages.SmartResponse debugResponse = null;
 BucketSaver<Messages.SmartRequest, Messages.SmartResponse> requestReponseSave =
     SmartRequestHandler.getRequestReponseSave();
 
-if (request.getParameter("file") != null) {
+if (request.getParameter("requestProto") != null) {
+  Messages.SmartRequest.Builder requestBuilder = Messages.SmartRequest.newBuilder(); 
+  com.google.protobuf.TextFormat.merge(request.getParameter("requestProto"), requestBuilder);
+  debugRequest = requestBuilder.build();
+  debugResponse = SmartRequestHandler.getInstance().handle(debugRequest);
+} else if (request.getParameter("file") != null) {
   File file = new File(request.getParameter("file"));
   Messages.UserFeedbackRequest feedbackRequest =
       Messages.UserFeedbackRequest.parseFrom(new FileInputStream(file));
   debugRequest = feedbackRequest.getRequest();
   debugResponse = feedbackRequest.getResponse();
   feedbackData = feedbackRequest.getFeedBackData();
-} else if (request.getParameter("requestProto") != null) {
-  Messages.SmartRequest.Builder requestBuilder = Messages.SmartRequest.newBuilder(); 
-  com.google.protobuf.TextFormat.merge(request.getParameter("requestProto"), requestBuilder);
-  debugRequest = requestBuilder.build();
-  debugResponse = SmartRequestHandler.getInstance().handle(debugRequest);
 } else if (request.getParameter("i") != null) {
   int index = Integer.parseInt(request.getParameter("i"));
   debugRequest = requestReponseSave.getFirst(index);
@@ -55,6 +55,7 @@ debugResponse = Messages.SmartResponse.newBuilder()
         .setSelector(Messages.DataSelector.newBuilder()
             .setSid(1002))
         .setDisplayItem(Messages.ListItem.newBuilder()
+            .setStopName("Nybroplan")
             .setDepartureName("ooga")
             .setDepartureTime("22:22")
             .setScore(Messages.Score.newBuilder().setScore(199))))
@@ -75,13 +76,21 @@ Messages.SelectionDeviceData.Position origin = debugRequest.getDeviceData().getP
         height: 100%;
         float: right;
       }
-    </style>
-    <style type="text/css">
       .proto {
         width: 100%;
         display: block;
       }
+      .hovershow {
+        display: none;
+        position: absolute;
+        border: 1px solid black;
+        background-color: white;
+      }
+      a:hover + .hovershow {
+        display: block;
+      }
     </style>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"></script>
     <script type="text/javascript" src="http://maps.google.com/maps/api/js?sensor=false"></script>
     <script type="text/javascript">
       var stopIcon = "http://maps.google.com/mapfiles/ms/icons/blue-dot.png";
@@ -105,6 +114,11 @@ Messages.SelectionDeviceData.Position origin = debugRequest.getDeviceData().getP
         populateStopsWithListData();
       }
 
+      function showStop(id) {
+        var stop = stopPool[id];
+        infowindow.setContent(stop.content);
+        infowindow.open(map, stop.marker);
+      }
       function addOriginMarker() {
         originMarker = new google.maps.Marker({
               map: map,
@@ -168,7 +182,8 @@ Messages.SelectionDeviceData.Position origin = debugRequest.getDeviceData().getP
             position: new google.maps.LatLng(stopItem.lat, stopItem.lng),
             icon: stopIcon
         });
-        markerInfoTip(marker, buildStopToolTip(stopItem));
+        stopItem.content = buildStopToolTip(stopItem);
+        markerInfoTip(marker, stopItem.content);
         return marker;
       }
 
@@ -176,6 +191,7 @@ Messages.SelectionDeviceData.Position origin = debugRequest.getDeviceData().getP
         <% for (Messages.StopScore stopScore : debugResponse.getStopScoreList()) {
           Messages.SelectionDeviceData.Position position = stopScore.getPosition(); %>
           var stopItem = {
+              loaded: <%=stopScore.getLoaded()%>,
               lat:<%=position.getLat()%>,
               lng:<%=position.getLng()%>,
               score:<%=stopScore.getScore()%>,
@@ -201,8 +217,9 @@ Messages.SelectionDeviceData.Position origin = debugRequest.getDeviceData().getP
           <% } %>
         for (key in stopDepartureTable) {
           stopPool[key].marker.setIcon('http://maps.google.com/mapfiles/ms/icons/green-dot.png');
-          markerInfoTip(stopPool[key].marker,
-              buildLoadedStopToolTip(stopPool[key], stopDepartureTable[key]));
+          stopPool[key].marker.setZIndex(google.maps.Marker.MAX_ZINDEX + 1);
+          stopPool[key].content = buildLoadedStopToolTip(stopPool[key], stopDepartureTable[key]);
+          markerInfoTip(stopPool[key].marker, stopPool[key].content);
         }
       }
       google.maps.event.addDomListener(window, 'load', init);
@@ -212,17 +229,37 @@ Messages.SelectionDeviceData.Position origin = debugRequest.getDeviceData().getP
     <h1>Debugging query</h1>
     <div style="float:left; width: 30%">
       <% if (feedbackData != null) { %>
-      <b>User feedback</b>
+      <h3>User feedback</h3>
       <p><%=feedbackData%></p>
       <% } %>
-      <b>Request</b>
+      <h3>Request</h3>
       <div id="warning"><%=hasDebug ? "" : "This request was not executed in debug mode, information is limited. Please add 'debug: true'"%></div>
       <form method="post">
         <textarea name="requestProto" cols="300" rows="15" class="proto"><%=com.google.protobuf.TextFormat.printToString(debugRequest)%></textarea>
         <input type="submit" value="Send modified request"/>
       </form>
-      <b>Response</b> 
-      <pre class="proto"><%=debugResponse.toString()%></pre> 
+      <h3>User visible list items</h3>
+      <table>
+        <tr>
+          <th>Stop name</th>
+          <th>Departure time</th>
+          <th>Departure name</th>
+          <th>List score</th>
+        </tr>
+      <% for (Messages.SmartListData listData : debugResponse.getListDataList()) { 
+           Messages.ListItem item = listData.getDisplayItem();
+           Messages.DataSelector selector = listData.getSelector();%>
+           <tr>
+             <td><a href="#" onclick="showStop(<%=selector.getSid()%>)"><%=item.getStopName()%></a></td>
+             <td><%=item.getDepartureTime()%></td>
+             <td><%=item.getDepartureName()%></td>
+             <td>
+               <a href="#"><%=item.getScore().getScore()%></a>
+               <pre class="hovershow"><%=item.getScore()%></pre>
+             </td>
+           </tr>
+      <% } %>
+      </table> 
     </div>
     <div id="map"></div>
   </body>

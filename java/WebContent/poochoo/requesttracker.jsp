@@ -6,6 +6,7 @@ if (!"goalkeeper".equals(request.getParameter("score"))) {
   return;
 }
 
+List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
 BucketSaver<Messages.SmartRequest, Messages.SmartResponse> requestReponseSave =
     SmartRequestHandler.getRequestReponseSave(); 
 BucketSaver<Messages.SmartRequest, Exception> requestExceptionSaver =
@@ -75,5 +76,19 @@ function toggle(id) {
    }
    %>
    </table>
+<h1>User feedback reports</h1>
+  <table id="box-table-a">
+  <tr><th>Name</th><th>Debug</th></tr>
+  <%
+  for (String file : debugFiles) {
+  %>
+  <tr>
+    <td><%=file%></td>
+    <td><a href="./requestdebug.jsp?file=./<%=UserFeedbackHandler.FEEDBACK_DIR + "/" + file%>">Debug query</a><br/></td>
+  </tr>
+  <%
+  }
+  %>
+  </table>
 </body>
 </html>
