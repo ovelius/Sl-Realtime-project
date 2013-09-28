@@ -34,6 +34,10 @@ public class PositionCache implements RPCStat {
     }
   }
 
+  public static void clear() {
+    instance = new PositionCache();
+  }
+
   public PositionCache() {
     PositionMapping.createTable();
     Debug.addStat(this);
