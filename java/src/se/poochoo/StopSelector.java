@@ -2,10 +2,13 @@ package se.poochoo;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
+import se.poochoo.ScoreValues.DynamicScoreType;
 import se.poochoo.comparators.PositionMappingComparator;
 import se.poochoo.proto.Messages.SearchQuery;
 import se.poochoo.proto.Messages.SelectionDeviceData;
@@ -17,10 +20,7 @@ import se.poochoo.proto.Messages.StopDataSelector;
 
 public class StopSelector {
 
-  // We will never select data from more than this many stops.
-  private final int MAX_STOPS = 3; 
-
-  private void findNearbyStops(ArrayList<PositionMapping> currentStops,
+  private void findNearbyStops(Set<PositionMapping> currentStops,
       Position position) {
     // TODO: Change this API in PositionCache.
     List<PositionMapping> stops =
@@ -29,7 +29,7 @@ public class StopSelector {
     currentStops.addAll(stops);
   }
 
-  private void findStopsByQuery(ArrayList<PositionMapping> currentStops,
+  private void findStopsByQuery(Set<PositionMapping> currentStops,
       SearchQuery searchQuery) {
     if (searchQuery != null) {
       String queryString = searchQuery.getQuery();
@@ -44,11 +44,10 @@ public class StopSelector {
     }
   }
 
-  public List<Long> selectStopsFromQuery(SmartRequest request, SmartResponse.Builder response) {
+  private Set<PositionMapping> selectStops(SmartRequest request, SmartResponse.Builder response) {
     SelectionDeviceData deviceData = request.getDeviceData();
     SelectionUserData userData = request.getUserSelection();
-
-    ArrayList<PositionMapping> stops = new ArrayList<PositionMapping>();
+    Set<PositionMapping> stops = new HashSet<PositionMapping>();
     if (deviceData.hasPosition()) {
       findNearbyStops(stops, deviceData.getPosition());
     }
@@ -64,13 +63,23 @@ public class StopSelector {
         stops.add(PositionCache.getAndVerifyMapping(sid));
       }
     }
+    return stops;
+  }
 
-    Collections.sort(stops, new PositionMappingComparator(
+  public List<Long> selectStopsFromQuery(SmartRequest request, SmartResponse.Builder response) {
+    SelectionDeviceData deviceData = request.getDeviceData();
+    SelectionUserData userData = request.getUserSelection();
+
+    ArrayList<PositionMapping> stopList = new ArrayList<PositionMapping>();
+    stopList.addAll(selectStops(request, response));
+
+    Collections.sort(stopList, new PositionMappingComparator(
         userData, deviceData, request.getSearchQuery(), response));
 
+    int maxStops = ScoreValues.getCurrentScoreFor(DynamicScoreType.MAX_STOPS_TO_LOAD);
     List<Long> stopIds = new ArrayList<Long>();
-    for (PositionMapping mapping : stops) {
-      if (stopIds.size() >= MAX_STOPS) {
+    for (PositionMapping mapping : stopList) {
+      if (stopIds.size() >= maxStops) {
         break;
       }
       stopIds.add(mapping.getSid());

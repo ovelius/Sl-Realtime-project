@@ -7,6 +7,7 @@ public class ScoreValues {
   // TODO: Comment
   public enum DynamicScoreType {
     MAX_LIST_ITEMS(50),
+    MAX_STOPS_TO_LOAD(3),
 
     SCORE_PER_KM(100),
     PROMOTE_SCORE(100),
