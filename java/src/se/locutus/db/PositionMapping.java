@@ -137,15 +137,21 @@ public class PositionMapping {
 
   @Override
   public boolean equals(Object obj) {
-    if( obj instanceof PositionMapping ) {
-      return ((PositionMapping)obj).sid == this.sid;
+    if (obj instanceof PositionMapping) {
+      PositionMapping other = (PositionMapping)obj;
+      if (other.sid == this.sid) {
+        return true;
+      }
+      // Exactly the same coordinates.
+      return other.lat == this.lat && this.lng == other.lng;
     }
     return false;
   }
 
   @Override
   public int hashCode() {
-    return (int)sid;
+    return ((Double)lat).hashCode() ^ ((Double)lng).hashCode();
+    //return (int)sid;
   }
 
   private void setPropertiesFromResultSet(ResultSet rs) throws SQLException {

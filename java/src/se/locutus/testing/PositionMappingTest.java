@@ -3,10 +3,14 @@ package se.locutus.testing;
 import static org.junit.Assert.*;
 
 import java.io.File;
+import java.util.HashSet;
+import java.util.Set;
 
+import org.junit.Before;
 import org.junit.Test;
 
 import se.locutus.connection.DocumentManager;
+import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.SQLWrapper;
 import se.locutus.departuredata.MetroDepartures;
@@ -18,6 +22,36 @@ public class PositionMappingTest {
     File sourceData = new File(fileName);
     assertTrue(sourceData.exists());
     DocumentManager.mockNextDocumentWith(sourceData);
+  }
+
+  @Before 
+  public void clearCache() {
+    PositionCache.clear();
+  }
+
+  @Test
+  public void testSetCompatibility() {
+    PositionMapping m = PositionMapping.injectMappingForTest(1000, "test", 1.0, 1.0, 2);
+    PositionMapping m2 = PositionMapping.injectMappingForTest(1003, "test", 1.0, 2.0, 2);
+    PositionMapping m3 = PositionMapping.injectMappingForTest(1003, "test", 1.0, 2.0, 2);
+    PositionMapping m4 = PositionMapping.injectMappingForTest(1002, "test", 1.0, 1.0, 2);
+
+    assertEquals(m, m4);
+    assertEquals(m2, m3);
+    Set<PositionMapping> set = new HashSet<PositionMapping>();
+
+    set.add(m);
+    set.add(m4);
+    assertEquals(1, set.size());
+
+    assertFalse(set.contains(m2));
+    assertTrue(set.contains(m));
+    assertTrue(set.contains(m4));
+
+    set.add(m3);
+    assertEquals(2, set.size());
+    set.add(m2);
+    assertEquals(2, set.size());
   }
 
   @Test
