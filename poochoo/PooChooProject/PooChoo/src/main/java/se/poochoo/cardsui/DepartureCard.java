@@ -12,12 +12,29 @@ import android.widget.TextView;
 import com.fima.cardsui.objects.Card;
 
 import se.poochoo.R;
+import se.poochoo.RowItem;
+import se.poochoo.proto.Messages;
 
 public class DepartureCard extends Card {
 
-    public DepartureCard(int typeimage, String timetext, String stationtext, String directiontext, String messagetext, String rowdebugtext){
-        super(typeimage, timetext, stationtext, directiontext, messagetext, rowdebugtext);
+    public static DepartureCard fromSmartListDataProto(Messages.SmartListData listData) {
+        Messages.ListItem listItem = listData.getDisplayItem();
+        return new DepartureCard(
+                listData.getSelector(),
+                RowItem.TRAFFIC_TYPE_TO_ICON.get(listItem.getTrafficType()),
+                listItem.getDepartureTime(),
+                listItem.getStopName(),
+                listItem.getDepartureName(),
+                "Not supported",
+                listItem.hasScore() ? listItem.getScore().toString() : "No debug text.");
     }
+
+    private final Messages.DataSelector selector;
+
+    private DepartureCard(Messages.DataSelector selector, int typeimage, String timetext, String stationtext, String directiontext, String messagetext, String rowdebugtext){
+        super(typeimage, timetext, stationtext, directiontext, messagetext, rowdebugtext);
+        this.selector = selector;
+   }
 
     @Override
     public View getCardContent(Context context) {
@@ -33,7 +50,7 @@ public class DepartureCard extends Card {
         return view;
     }
 
-
-
-
+    public Messages.DataSelector getSelector() {
+        return selector;
+    }
 }

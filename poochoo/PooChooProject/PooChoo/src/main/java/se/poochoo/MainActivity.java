@@ -21,6 +21,8 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.Toast;
 
+import com.fima.cardsui.objects.Card;
+import com.fima.cardsui.views.CardUI;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GooglePlayServicesClient;
 import com.google.android.gms.location.LocationClient;
@@ -28,6 +30,7 @@ import com.google.android.gms.location.LocationClient;
 import java.util.ArrayList;
 import java.util.List;
 
+import se.poochoo.cardsui.DepartureCard;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
 import se.poochoo.proto.Messages.UserFeedbackData;
@@ -38,11 +41,9 @@ import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartListData;
 
 public class MainActivity extends Activity  implements
-        OnItemClickListener,
-        AdapterView.OnItemLongClickListener,
         NetworkInterface.ResponseCallBack,
         GooglePlayServicesClient.ConnectionCallbacks,
-        GooglePlayServicesClient.OnConnectionFailedListener {
+        GooglePlayServicesClient.OnConnectionFailedListener, Card.OnCardSwiped, View.OnClickListener {
 
     public static final SelectionDeviceData.Position mockPosition = SelectionDeviceData.Position.newBuilder()
         // Static position in the middle of Stockholm. Used when the real one is not available.
@@ -58,6 +59,8 @@ public class MainActivity extends Activity  implements
     private SelectionUserDataSource dataStore;
     private boolean debugSetting;
 
+    private CardUI mCardView;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -67,6 +70,10 @@ public class MainActivity extends Activity  implements
         dataStore = new SelectionUserDataSource(this);
         dataStore.open();
         locationClient = new LocationClient(this, this, this);
+
+        mCardView = (CardUI) findViewById(R.id.cardsview);
+        mCardView.setSwipeable(true);
+
     }
 
     @Override
@@ -134,21 +141,6 @@ public class MainActivity extends Activity  implements
                     .show();
             }
         });
-    }
-
-    @Override
-    public void onItemClick(AdapterView<?> parent, View view, int position,
-                            long id) {
-        Intent dialogintent = new Intent(this, DialogActivity.class);
-        // TODO: Theo: Break out to shared constant.
-        dialogintent.putExtra("listItem", this.listItems.get(position).toByteArray());
-        startActivity(dialogintent);
-    }
-
-    @Override
-    public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
-        showToast("Swype that shit");
-        return false;
     }
 
     @Override
@@ -225,20 +217,16 @@ public class MainActivity extends Activity  implements
     }
 
     private void processServerResponse(SmartResponse response) {
-        rowItems = new ArrayList<RowItem>();
-        for (SmartListData listDataItem :  response.getListDataList()) {
-            listDataItem.getSelector();
-            ListItem item = listDataItem.getDisplayItem();
-            RowItem row = RowItem.fromListItemProto(item);
-            rowItems.add(row);
-        }
         listItems = response.getListDataList();
-        listView = (ListView) findViewById(R.id.list);
-        CustomBaseAdapter adapter = new CustomBaseAdapter(this, rowItems);
-        listView.setAdapter(adapter);
-        listView.setOnItemClickListener(this);
-        listView.setOnItemLongClickListener(this);
-        showToast("Loaded " + response.getListDataCount() + " items from server");
+        mCardView.clearCards();
+        for (SmartListData listDataItem :  listItems) {
+            DepartureCard departureCard = DepartureCard.fromSmartListDataProto(listDataItem);
+            departureCard.setOnCardSwipedListener(this);
+            departureCard.setOnClickListener(this);
+            mCardView.addCard(departureCard);
+        }
+        mCardView.refresh();
+        showToast("Loaded " + listItems.size() + " items from server");
     }
 
     @Override
@@ -318,5 +306,22 @@ public class MainActivity extends Activity  implements
 
         AlertDialog alertDialog = alertDialogBuilder.create();
         alertDialog.show();
+    }
+
+    @Override
+    public void onCardSwiped(Card card, View layout) {
+        DepartureCard departureCard = (DepartureCard) card;
+        int multiplier = dataStore.storeAction(departureCard.getSelector(),
+                SelectionUserDataSource.SelectionType.DEMOTE);
+        showToast("Demoted with multiplier " + multiplier);
+    }
+
+    @Override
+    public void onClick(View v) {
+
+     //       Intent dialogintent = new Intent(this, DialogActivity.class);
+       //     dialogintent.putExtra("listItem", this.listItems.get(position).toByteArray());
+         //   startActivity(dialogintent);
+
     }
 }
