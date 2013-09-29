@@ -56,6 +56,7 @@ public class SearchActivity extends Activity implements
         dataStore = new SelectionUserDataSource(this);
         dataStore.open();
         network = new NetworkInterface(this);
+        network.start();
         locationClient = new LocationClient(this, this, this);
     }
 

@@ -11,21 +11,32 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.ImageView;
+import android.widget.RemoteViews;
 import android.widget.TextView;
 
 import java.util.List;
 
 
 public class CustomBaseAdapter extends BaseAdapter {
-    Context context;
-    List<RowItem> rowItems;
+    private Context context;
+    private List<RowItem> rowItems;
+
+    public static RemoteViews remoteViewsFromRowItem(Context context, RowItem item) {
+        RemoteViews row = new RemoteViews(context.getPackageName(), R.layout.row);
+        row.setTextViewText(R.id.directiontext, item.getdirectionText());
+        row.setTextViewText(R.id.stationtext, item.getstationText());
+        row.setTextViewText(R.id.messagetext, item.getmessageText());
+        row.setTextViewText(R.id.timetext, item.gettimeText());
+        row.setImageViewResource(R.id.typeimage, item.gettypeImage());
+        row.setTextViewText(R.id.rowdebugtext, item.getRowDebugText());
+        return row;
+    }
 
     public CustomBaseAdapter(Context context, List<RowItem> items) {
         this.context = context;
         this.rowItems = items;
     }
 
-    /*private view holder class*/
     private class ViewHolder {
         ImageView typeImage;
         TextView timeText;
@@ -37,7 +48,6 @@ public class CustomBaseAdapter extends BaseAdapter {
 
     public View getView(int position, View convertView, ViewGroup parent) {
         ViewHolder holder = null;
-
         LayoutInflater mInflater = (LayoutInflater)
                 context.getSystemService(Activity.LAYOUT_INFLATER_SERVICE);
         if (convertView == null) {
@@ -49,23 +59,17 @@ public class CustomBaseAdapter extends BaseAdapter {
             holder.timeText = (TextView) convertView.findViewById(R.id.timetext);
             holder.typeImage = (ImageView) convertView.findViewById(R.id.typeimage);
             holder.rowDebugText = (TextView) convertView.findViewById(R.id.rowdebugtext);
-
             convertView.setTag(holder);
-        }
-        else {
+        } else {
             holder = (ViewHolder) convertView.getTag();
         }
-
         RowItem rowItem = (RowItem) getItem(position);
-
         holder.directionText.setText(rowItem.getdirectionText());
         holder.stationText.setText(rowItem.getstationText());
         holder.messageText.setText(rowItem.getmessageText());
         holder.timeText.setText(rowItem.gettimeText());
         holder.rowDebugText.setText(rowItem.getRowDebugText());
-
         holder.typeImage.setImageResource(rowItem.gettypeImage());
-
         return convertView;
     }
 

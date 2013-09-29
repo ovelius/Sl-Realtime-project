@@ -47,6 +47,15 @@
             android:name="se.poochoo.DialogActivity"
             android:theme="@android:style/Theme.Holo.Light.Dialog"
             />
+
+        <service android:name="se.poochoo.widget.WidgetService" android:permission="android.permission.BIND_REMOTEVIEWS"></service>
+        <receiver android:name="se.poochoo.widget.SimpleWidgetProvider" android:label="Poo choo">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"></action>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget" />
+        </receiver>
+
     </application>
 
 </manifest>

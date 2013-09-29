@@ -56,14 +56,14 @@ public class MainActivity extends Activity  implements
     private NetworkInterface network;
     private LocationClient locationClient;
     private SelectionUserDataSource dataStore;
-
-    boolean debugSetting;
+    private boolean debugSetting;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         network = new NetworkInterface(this);
+        network.start();
         dataStore = new SelectionUserDataSource(this);
         dataStore.open();
         locationClient = new LocationClient(this, this, this);

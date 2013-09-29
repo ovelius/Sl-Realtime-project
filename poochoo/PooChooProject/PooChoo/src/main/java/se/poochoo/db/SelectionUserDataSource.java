@@ -128,4 +128,8 @@ public class SelectionUserDataSource {
     public void deleteAllData() {
          database.delete(SelectionUserDataDb.TABLE_NAME, null, null);
     }
+
+    public void close() {
+        database.close();
+    }
 }

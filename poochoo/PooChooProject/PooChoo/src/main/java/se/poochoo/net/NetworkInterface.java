@@ -71,7 +71,6 @@ public class NetworkInterface extends Thread {
 
     public NetworkInterface(Context context) {
         apiVersion = getApiVersion(context);
-        start();
         instance = this;
     }
 
@@ -174,6 +173,18 @@ public class NetworkInterface extends Thread {
         request.setRequestHeader(buildHeader());
         addAndNotifyThread(new PendingRequest(request.build(), timeoutMillis, callBack));
     }
+
+    public SmartResponse sendRequestSynchronous(SmartRequest.Builder request) {
+        if (httpContentLoader == null) {
+            httpContentLoader = new HttpContentLoader();
+        }
+        if (!open) {
+            throw new RuntimeException("Network is closed.");
+        }
+        request.setRequestHeader(buildHeader());
+        return httpContentLoader.sendRequest(request.build(), 100000);
+    }
+
 
     private void addAndNotifyThread(PendingRequest request) {
         synchronized (pendingRequests) {

@@ -6,7 +6,6 @@
     android:layout_height="wrap_content"
     android:layout_marginBottom="10dp"
     android:padding="10dp"
-
     >
 
     <LinearLayout
@@ -17,8 +16,6 @@
 
 
         >
-
-
 
         <ImageView
             android:id="@+id/typeimage"
@@ -53,6 +50,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:singleLine="true"
+                    android:text="Loading..."
                     />
 
             </LinearLayout>

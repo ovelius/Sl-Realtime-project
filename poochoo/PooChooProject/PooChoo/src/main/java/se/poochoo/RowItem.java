@@ -23,7 +23,6 @@ public class RowItem {
     static {
         TRAFFIC_TYPE_TO_ICON.put(ListItem.TrafficType.BUS, R.drawable.icon_traffic_bus);
         TRAFFIC_TYPE_TO_ICON.put(ListItem.TrafficType.METRO, R.drawable.icon_traffic_subway);
-        // TODO: Theo: Add tram and train icons.
         TRAFFIC_TYPE_TO_ICON.put(ListItem.TrafficType.TRAIN, R.drawable.icon_traffic_train);
         TRAFFIC_TYPE_TO_ICON.put(ListItem.TrafficType.TRAM, R.drawable.icon_traffic_tram);
         TRAFFIC_TYPE_TO_ICON.put(ListItem.TrafficType.UNKOWN, R.drawable.icon_traffic_unknown);
