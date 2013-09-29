@@ -53,6 +53,7 @@ public class DialogActivity extends Activity {
                 .setIcon(typeImages)
                 .setMessage(listItem.getDepartureTime() + "\t" + "messageTexts" + "\n" + "timeTexts" + "\t" + "messageTexts" + "\n"  + "timeTexts" + "\t" + "messageTexts" + "\n" + listItem.getScore().toString())
                 .setCancelable(true)
+
                 .setPositiveButton("OK",new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog,int id) {
                         // if this button is clicked, close

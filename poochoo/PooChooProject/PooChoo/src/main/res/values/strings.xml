@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="app_name">Poo Choo</string>
+    <string name="app_name">SL Appen</string>
     <string name="hello_world">Hello world!</string>
 
 
@@ -32,5 +32,13 @@
     <string name="color_stripe">Color Stripe</string>
 
     <string name="timehelptext">" "</string>
+
+    <string name="betaDialogTitle">Beta application feedback</string>
+    <string name="betaDialogTextView">Please describe your problem. Weve attached the context of your app to this message.</string>
+    <string name="betaDialogEditTextGot">What did you get but didnt want?</string>
+    <string name="betaDialogEditTextWanted">What did you want but didnt get?</string>
+    <string name="betaDialogButtonLeft">Cancel</string>
+    <string name="betaDialogButtonRight">Send</string>
+
 
 </resources>

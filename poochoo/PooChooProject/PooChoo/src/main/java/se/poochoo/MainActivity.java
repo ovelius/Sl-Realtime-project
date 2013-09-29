@@ -11,6 +11,7 @@ import android.location.Location;
 import android.net.Uri;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
+import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -18,6 +19,7 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemClickListener;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.Toast;
@@ -291,32 +293,34 @@ public class MainActivity extends Activity  implements
     }
 
 
-    public static boolean showFeedbackDialog(Context context, final NetworkInterface network) {
+    public static boolean showFeedbackDialog(Activity context, final NetworkInterface network) {
         if (!network.canSendFeedback()) {
           return false;
         }
-        AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(context);
-        // TODO (Theo) break out to I18n strings, make nice XML layout.
-        final EditText editText = new EditText(context);
 
-        alertDialogBuilder
+        final AlertDialog.Builder betaDialogBuilder = new AlertDialog.Builder(context);
+        LayoutInflater betaDialogInflater = context.getLayoutInflater();
+        final View view = betaDialogInflater.inflate(R.layout.dialog_beta, null);
+        final EditText gotText = (EditText)view.findViewById(R.id.betaDialogEditTextGot);
+        final EditText wantedText = (EditText)view.findViewById(R.id.betaDialogEditTextWanted);
+
+        betaDialogBuilder
                 .setIcon(R.drawable.action_beta)
-                .setTitle("Beta application feedback")
-                .setMessage("Please describe your problem. We've attached the context of your app to this message.")
-                .setView(editText)
+                .setTitle(R.string.betaDialogTitle)
+                .setView(view)
                 .setCancelable(true)
-                .setPositiveButton("Send", new DialogInterface.OnClickListener() {
+                .setPositiveButton(R.string.betaDialogButtonRight, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
-                        String message = editText.getText().toString();
+                        String message = gotText.getText().toString();
                         network.sendUserFeedbackRequest(UserFeedbackData.newBuilder().setMessage(message).build());
                     }
                 })
-                .setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                .setNegativeButton(R.string.betaDialogButtonLeft, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
                     }
                 });
 
-        AlertDialog alertDialog = alertDialogBuilder.create();
+        AlertDialog alertDialog = betaDialogBuilder.create();
         alertDialog.show();
         return true;
     }
