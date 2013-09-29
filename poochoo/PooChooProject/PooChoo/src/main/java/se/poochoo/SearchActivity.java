@@ -18,6 +18,8 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.Toast;
 
+import com.fima.cardsui.objects.Card;
+import com.fima.cardsui.views.CardUI;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GooglePlayServicesClient;
 import com.google.android.gms.location.LocationClient;
@@ -25,6 +27,7 @@ import com.google.android.gms.location.LocationClient;
 import java.util.ArrayList;
 import java.util.List;
 
+import se.poochoo.cardsui.DepartureCard;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
 import se.poochoo.proto.Messages;
@@ -35,18 +38,18 @@ import android.widget.SearchView;
  * Created by Theo on 2013-09-18.
  */
 public class SearchActivity extends Activity implements
-        OnItemClickListener,
-        AdapterView.OnItemLongClickListener,
         NetworkInterface.ResponseCallBack,
         GooglePlayServicesClient.ConnectionCallbacks,
-        GooglePlayServicesClient.OnConnectionFailedListener {
+        GooglePlayServicesClient.OnConnectionFailedListener,
+        Card.OnCardSwiped,
+        DepartureCard.OnCardClickListener {
 
-    private ListView listView;
-    private List<RowItem> rowItems;
     private List<Messages.SmartListData> listItems;
     private NetworkInterface network;
     private LocationClient locationClient;
     private SelectionUserDataSource dataStore;
+    private boolean debugSetting;
+    private CardUI mCardView;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -58,16 +61,17 @@ public class SearchActivity extends Activity implements
         network = new NetworkInterface(this);
         network.start();
         locationClient = new LocationClient(this, this, this);
+        mCardView = (CardUI) findViewById(R.id.cardsview);
+        mCardView.setSwipeable(true);
     }
 
     private Messages.SelectionDeviceData.Position getPosition() {
-        Location location = locationClient.isConnected() ?  locationClient.getLastLocation() : null;
+        Location location = locationClient.isConnected() ? locationClient.getLastLocation() : null;
         if (location == null) {
             return null;
         }
         long now = System.currentTimeMillis();
         long locationAgeSeconds = (now - location.getTime()) / 1000;
-        showToast("Using location from " + locationAgeSeconds);
         return Messages.SelectionDeviceData.Position.newBuilder()
                 .setLat(location.getLatitude())
                 .setLng(location.getLongitude())
@@ -99,20 +103,6 @@ public class SearchActivity extends Activity implements
         locationClient.connect();
     }
 
-    @Override
-    public void onItemClick(AdapterView<?> parent, View view, int position,
-                            long id) {
-        Intent dialogintent = new Intent(this, DialogActivity.class);
-        // TODO: Theo: Break out to shared constant.
-        dialogintent.putExtra("listItem", this.listItems.get(position).toByteArray());
-        startActivity(dialogintent);
-    }
-
-    @Override
-    public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
-        showToast("Swype that shit");
-        return false;
-    }
 
     @Override
     public boolean onCreateOptionsMenu(Menu searchmenu) {
@@ -170,40 +160,35 @@ public class SearchActivity extends Activity implements
     }
 
     private void processServerResponse(Messages.SmartResponse response) {
-        rowItems = new ArrayList<RowItem>();
-        for (Messages.SmartListData listDataItem :  response.getListDataList()) {
-            listDataItem.getSelector();
-            Messages.ListItem item = listDataItem.getDisplayItem();
-            RowItem row = RowItem.fromListItemProto(item);
-            rowItems.add(row);
-        }
         listItems = response.getListDataList();
-        listView = (ListView) findViewById(R.id.list);
-        CustomBaseAdapter adapter = new CustomBaseAdapter(this, rowItems);
-        listView.setAdapter(adapter);
-        showToast("Loaded " + response.getListDataCount() + " items from server");
+        mCardView.clearCards();
+        for (Messages.SmartListData listDataItem :  listItems) {
+            DepartureCard departureCard = DepartureCard.fromSmartListDataProto(listDataItem);
+            departureCard.setOnCardSwipedListener(this);
+            departureCard.setListener(this);
+            mCardView.addCard(departureCard);
+        }
+        mCardView.refresh();
+        showToast("Loaded " + listItems.size() + " items from server");
     }
 
     private void clearList() {
-        listView = (ListView) findViewById(R.id.list);
-        rowItems = new ArrayList<RowItem>();
-        CustomBaseAdapter adapter = new CustomBaseAdapter(this, rowItems);
-        listView.setAdapter(adapter);
+        mCardView.clearCards();
     }
 
     @Override
     public void onConnected(Bundle bundle) {
-        showToast("Location is here :)");
+
     }
 
     @Override
     public void onDisconnected() {
-        showToast("Location disconnected :( ");
+
     }
 
     @Override
     public void onConnectionFailed(ConnectionResult connectionResult) {
-        showToast("Location failed :( Emulator?");
+
     }
 
     private void showToast(final String message) {
@@ -217,4 +202,18 @@ public class SearchActivity extends Activity implements
         });
     }
 
+    @Override
+    public void onCardSwiped(Card card, View layout) {
+        DepartureCard departureCard = (DepartureCard) card;
+        int multiplier = dataStore.storeAction(departureCard.getSelector(),
+                SelectionUserDataSource.SelectionType.DEMOTE);
+        showToast("Demoted with multiplier " + multiplier);
+    }
+
+    @Override
+    public void onClick(DepartureCard card) {
+        Intent dialogIntent = new Intent(this, DialogActivity.class);
+        dialogIntent.putExtra("listItem", card.getListData().toByteArray());
+        startActivity(dialogIntent);
+    }
 }

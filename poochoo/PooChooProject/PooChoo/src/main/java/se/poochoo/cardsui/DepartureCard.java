@@ -15,12 +15,16 @@ import se.poochoo.R;
 import se.poochoo.RowItem;
 import se.poochoo.proto.Messages;
 
-public class DepartureCard extends Card {
+public class DepartureCard extends Card implements View.OnClickListener {
+
+    public static interface OnCardClickListener {
+        public void onClick(DepartureCard card);
+    }
 
     public static DepartureCard fromSmartListDataProto(Messages.SmartListData listData) {
         Messages.ListItem listItem = listData.getDisplayItem();
         return new DepartureCard(
-                listData.getSelector(),
+                listData,
                 RowItem.TRAFFIC_TYPE_TO_ICON.get(listItem.getTrafficType()),
                 listItem.getDepartureTime(),
                 listItem.getStopName(),
@@ -29,11 +33,13 @@ public class DepartureCard extends Card {
                 listItem.hasScore() ? listItem.getScore().toString() : null);
     }
 
-    private final Messages.DataSelector selector;
+    private final Messages.SmartListData smartListData;
+    private OnCardClickListener listener;
 
-    private DepartureCard(Messages.DataSelector selector, int typeimage, String timetext, String stationtext, String directiontext, String messagetext, String rowdebugtext){
+    private DepartureCard(Messages.SmartListData smartListData, int typeimage, String timetext, String stationtext, String directiontext, String messagetext, String rowdebugtext){
         super(typeimage, timetext, stationtext, directiontext, messagetext, rowdebugtext);
-        this.selector = selector;
+        this.smartListData = smartListData;
+        this.setOnClickListener(this);
    }
 
     @Override
@@ -60,6 +66,25 @@ public class DepartureCard extends Card {
     }
 
     public Messages.DataSelector getSelector() {
-        return selector;
+        return smartListData.getSelector();
+    }
+
+    public Messages.SmartListData getListData() {
+        return smartListData;
+    }
+
+    @Override
+    public void onClick(View view) {
+        if (listener != null) {
+            listener.onClick(this);
+        }
+    }
+
+    public OnCardClickListener getListener() {
+        return listener;
+    }
+
+    public void setListener(OnCardClickListener listener) {
+        this.listener = listener;
     }
 }

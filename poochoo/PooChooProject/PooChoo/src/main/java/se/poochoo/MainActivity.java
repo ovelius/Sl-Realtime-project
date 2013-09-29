@@ -43,7 +43,9 @@ import se.poochoo.proto.Messages.SmartListData;
 public class MainActivity extends Activity  implements
         NetworkInterface.ResponseCallBack,
         GooglePlayServicesClient.ConnectionCallbacks,
-        GooglePlayServicesClient.OnConnectionFailedListener, Card.OnCardSwiped, View.OnClickListener {
+        GooglePlayServicesClient.OnConnectionFailedListener,
+        Card.OnCardSwiped,
+        DepartureCard.OnCardClickListener {
 
     public static final SelectionDeviceData.Position mockPosition = SelectionDeviceData.Position.newBuilder()
         // Static position in the middle of Stockholm. Used when the real one is not available.
@@ -137,8 +139,8 @@ public class MainActivity extends Activity  implements
             @Override
             public void run() {
                 Toast.makeText(
-                    MainActivity.this, message, Toast.LENGTH_LONG)
-                    .show();
+                        MainActivity.this, message, Toast.LENGTH_LONG)
+                        .show();
             }
         });
     }
@@ -222,7 +224,7 @@ public class MainActivity extends Activity  implements
         for (SmartListData listDataItem :  listItems) {
             DepartureCard departureCard = DepartureCard.fromSmartListDataProto(listDataItem);
             departureCard.setOnCardSwipedListener(this);
-            departureCard.setOnClickListener(this);
+            departureCard.setListener(this);
             mCardView.addCard(departureCard);
         }
         mCardView.refresh();
@@ -279,6 +281,15 @@ public class MainActivity extends Activity  implements
         }
     }
 
+    @Override
+    public void onCardSwiped(Card card, View layout) {
+        DepartureCard departureCard = (DepartureCard) card;
+        int multiplier = dataStore.storeAction(departureCard.getSelector(),
+                SelectionUserDataSource.SelectionType.DEMOTE);
+        showToast("Demoted with multiplier " + multiplier);
+    }
+
+
     public void showFeedbackDialog() {
         if (!network.canSendFeedback()) {
           showToast("You can't send feedback right now. Make sure debug is active in settings");
@@ -309,19 +320,9 @@ public class MainActivity extends Activity  implements
     }
 
     @Override
-    public void onCardSwiped(Card card, View layout) {
-        DepartureCard departureCard = (DepartureCard) card;
-        int multiplier = dataStore.storeAction(departureCard.getSelector(),
-                SelectionUserDataSource.SelectionType.DEMOTE);
-        showToast("Demoted with multiplier " + multiplier);
-    }
-
-    @Override
-    public void onClick(View v) {
-
-     //       Intent dialogintent = new Intent(this, DialogActivity.class);
-       //     dialogintent.putExtra("listItem", this.listItems.get(position).toByteArray());
-         //   startActivity(dialogintent);
-
+    public void onClick(DepartureCard card) {
+        Intent dialogIntent = new Intent(this, DialogActivity.class);
+        dialogIntent.putExtra("listItem", card.getListData().toByteArray());
+        startActivity(dialogIntent);
     }
 }
