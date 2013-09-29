@@ -25,8 +25,8 @@ public class DepartureCard extends Card {
                 listItem.getDepartureTime(),
                 listItem.getStopName(),
                 listItem.getDepartureName(),
-                "Not supported",
-                listItem.hasScore() ? listItem.getScore().toString() : "No debug text.");
+                null,
+                listItem.hasScore() ? listItem.getScore().toString() : null);
     }
 
     private final Messages.DataSelector selector;
@@ -44,8 +44,17 @@ public class DepartureCard extends Card {
         ((TextView) view.findViewById(R.id.timetext)).setText(timetext);
         ((TextView) view.findViewById(R.id.stationtext)).setText(stationtext);
         ((TextView) view.findViewById(R.id.directiontext)).setText(directiontext);
-        ((TextView) view.findViewById(R.id.messagetext)).setText(messagetext);
-        ((TextView) view.findViewById(R.id.rowdebugtext)).setText(rowdebugtext);
+        if(messagetext == null){
+            ((TextView) view.findViewById(R.id.messagetext)).setVisibility(View.GONE);
+        } else {
+            ((TextView) view.findViewById(R.id.messagetext)).setText(messagetext);
+        }
+        if(rowdebugtext == null){
+            ((TextView) view.findViewById(R.id.rowdebugtext)).setVisibility(View.GONE);
+        } else {
+            ((TextView) view.findViewById(R.id.rowdebugtext)).setText(rowdebugtext);
+        }
+
 
         return view;
     }
