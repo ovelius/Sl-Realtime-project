@@ -25,6 +25,7 @@ public class DepartureSelector {
     return DataSelector.newBuilder()
         .setSid(sid)
         .setResourceHash(hash)
+        .setMetro(true)
         .build();
   }
 
@@ -47,10 +48,9 @@ public class DepartureSelector {
   }
 
   private DataSelector dataSelectorForDeparture(long sid, Departure departure) {
-    String lineNumberAndDestionation = departure.showText(false);
     return DataSelector.newBuilder()
         .setSid(sid)
-        .setResourceHash(lineNumberAndDestionation.hashCode())
+        .setResourceHash((departure.getLineNumber() + " " + departure.getDestination()).hashCode())
         .build();
   }
 

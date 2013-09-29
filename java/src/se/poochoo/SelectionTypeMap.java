@@ -34,7 +34,7 @@ public class SelectionTypeMap {
         ? ScoreValues.getCurrentScoreFor(DynamicScoreType.PROMOTE_SCORE)
         : ScoreValues.getCurrentScoreFor(DynamicScoreType.DEMOTE_SCORE);
     score *= multiplier;
-    return promotion ? score : -score;
+    return score;
   }
 
   private String buildKey(long sid, DepartureDataSelector selector) {
