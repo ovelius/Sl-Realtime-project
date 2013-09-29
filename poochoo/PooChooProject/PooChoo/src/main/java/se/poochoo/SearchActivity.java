@@ -144,6 +144,21 @@ public class SearchActivity extends Activity implements
     }
 
     @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case R.id.action_beta:
+                MainActivity.showFeedbackDialog(this, network);
+                showToast("toast? Toast!");
+                break;
+            default:
+                showToast("default? default!");
+                SearchActivity.this.finish();
+                break;
+        }
+        return true;
+    }
+
+    @Override
     public void handleResponse(final Messages.SmartResponse response, final NetworkInterface.Status status) {
         runOnUiThread(new Runnable() {
             @Override

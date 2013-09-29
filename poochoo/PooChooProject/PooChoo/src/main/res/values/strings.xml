@@ -31,6 +31,6 @@
     <string name="overflow">Menu Overflow</string>
     <string name="color_stripe">Color Stripe</string>
 
-    <string name="timehelptext">". "</string>
+    <string name="timehelptext">" "</string>
 
 </resources>

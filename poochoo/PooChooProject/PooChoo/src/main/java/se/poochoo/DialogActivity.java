@@ -65,9 +65,9 @@ public class DialogActivity extends Activity {
                         // if this button is clicked, just close
                         // the dialog box and do nothing
 
-
-                        Toast.makeText(DialogActivity.this, "Promoted with multiplier ", Toast.LENGTH_SHORT)
-                                .show();
+                        int multiplier = selectedData.storeAction(selector,
+                        SelectionUserDataSource.SelectionType.PROMOTE);
+                        Toast.makeText(DialogActivity.this, "Promoted with multiplier "+ multiplier, Toast.LENGTH_SHORT).show();
                         DialogActivity.this.finish();
                     }
                 })
@@ -76,7 +76,7 @@ public class DialogActivity extends Activity {
                         // if this button is clicked, just close
                         // the dialog box and do nothing
 
-                        Toast.makeText(DialogActivity.this, "Demoted with multiplier ", Toast.LENGTH_SHORT)
+                        Toast.makeText(DialogActivity.this, "Go2app", Toast.LENGTH_SHORT)
                                 .show();
                         DialogActivity.this.finish();
                     }
