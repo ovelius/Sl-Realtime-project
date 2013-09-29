@@ -19,6 +19,11 @@ public class PositionMapping {
     return SQLWrapper.createPreparedStatement("SELECT * FROM departures WHERE sid = ?");
   }
 
+  private static PreparedStatement departureCount() {
+    return SQLWrapper.createPreparedStatement("SELECT COUNT(*) FROM departures WHERE sid = ?");
+  }
+
+
   private static PreparedStatement smallBoxSearch() {
     return SQLWrapper.createPreparedStatement("SELECT * FROM position WHERE smallbox = ? OR smallbox = ? OR smallbox = ? OR smallbox = ?");
   }
@@ -52,6 +57,7 @@ public class PositionMapping {
   private String smallbox;
   private String largebox;
   private int trafficTypes;
+  private int departureCount = -1;
 
   // Constructor for tests only.
   private PositionMapping() { }
@@ -112,24 +118,22 @@ public class PositionMapping {
       else
         prep = prepName();
 
-
       ResultSet rs = null;
+      prep.setString(1, name);
+      rs = prep.executeQuery();
 
-        prep.setString(1, name);
-        rs = prep.executeQuery();
-
-        if (rs!= null && rs.next()) {
-          this.name = rs.getString("name");
-          specificName = rs.getString("specificName");
-          lng = rs.getDouble("lng");
-          lat = rs.getDouble("lat");
-          smallbox = rs.getString("smallbox");
-          largebox = rs.getString("largebox");
-          trafficTypes = rs.getInt("trafficTypes");
-          this.sid = rs.getLong("sid");
-          Debug.print(PositionMapping.class,"Found!"+rs.getLong("sid"));
-          prep.close();
-        }
+      if (rs!= null && rs.next()) {
+        this.name = rs.getString("name");
+        specificName = rs.getString("specificName");
+        lng = rs.getDouble("lng");
+        lat = rs.getDouble("lat");
+        smallbox = rs.getString("smallbox");
+        largebox = rs.getString("largebox");
+        trafficTypes = rs.getInt("trafficTypes");
+        this.sid = rs.getLong("sid");
+        Debug.print(PositionMapping.class,"Found!"+rs.getLong("sid"));
+        prep.close();
+      }
     } catch (SQLException e) {
       e.printStackTrace();
     }
@@ -151,7 +155,6 @@ public class PositionMapping {
   @Override
   public int hashCode() {
     return ((Double)lat).hashCode() ^ ((Double)lng).hashCode();
-    //return (int)sid;
   }
 
   private void setPropertiesFromResultSet(ResultSet rs) throws SQLException {
@@ -210,6 +213,7 @@ public class PositionMapping {
         dep.add(name);
       }
       departures.close();
+      departureCount = dep.size();
     } catch (SQLException e) {
       e.printStackTrace();
     }
@@ -391,6 +395,14 @@ public class PositionMapping {
   @Override
   public String toString() {
     return this.specificName+"("+sid+")";
+  }
+
+  public boolean hasDepartureCount() {
+    return departureCount != -1;
+  }
+
+  public int getDepartureCount() {
+    return departureCount;
   }
 
 }

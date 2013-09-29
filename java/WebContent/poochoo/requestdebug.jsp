@@ -205,7 +205,7 @@ Messages.SelectionDeviceData.Position origin = debugRequest.getDeviceData().getP
         var stopDepartureTable = {};
         <% for (Messages.SmartListData listData : debugResponse.getListDataList()) {
             Messages.ListItem listItem = listData.getDisplayItem();
-            Messages.DataSelector selector = listData.getSelector(); %>
+            Messages.DataSelector selector = listData.getSelector();%>
             if (!stopDepartureTable[<%=selector.getSid()%>]) {
               stopDepartureTable[<%=selector.getSid()%>] = new Array();
             }
