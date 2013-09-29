@@ -5,6 +5,7 @@ import java.util.Comparator;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.poochoo.PositionMappingRanking;
+import se.poochoo.PositionMappingRanking.Matches;
 import se.poochoo.ScoreValues;
 import se.poochoo.ScoreValues.DynamicScoreType;
 import se.poochoo.SelectionTypeMap;
@@ -49,14 +50,12 @@ public class PositionMappingComparator implements Comparator<PositionMappingRank
     }
   }
 
-  private int scoreBySearchQuery(PositionMapping position) {
+  private int scoreBySearchQuery(PositionMappingRanking positionRanking) {
     int queryScore = 0;
     if (searchQuery != null && searchQuery.hasQuery()) {
-      String queryString = searchQuery.getQuery().toLowerCase();
-      String nameLowerCase = position.getName().toLowerCase();
-      if (queryString.length() > 1 && nameLowerCase.startsWith(queryString)) {
+      if (positionRanking.hasMatch(Matches.NAME_MATCH)) {
         queryScore += ScoreValues.getCurrentScoreFor(DynamicScoreType.SCORE_SEARCH_QUERY_MATCH);
-      } else {
+      } else if (!positionRanking.hasMatches()) {
         queryScore -= ScoreValues.getCurrentScoreFor(DynamicScoreType.SCORE_SEARCH_QUERY_MATCH);
       }
     }
@@ -117,7 +116,7 @@ public class PositionMappingComparator implements Comparator<PositionMappingRank
     int distanceScore = scoreByDistance(deviceData, position, null);
     addScoreDebug(stopScoreBuilder, ScoreType.DISTANCE, distanceScore);
 
-    int searchQueryScore = scoreBySearchQuery(position);
+    int searchQueryScore = scoreBySearchQuery(positionRanking);
     addScoreDebug(stopScoreBuilder, ScoreType.SEARCH_QUERY, searchQueryScore);
 
     int totalScore = userScore + trafficTypeScore + distanceScore + searchQueryScore;

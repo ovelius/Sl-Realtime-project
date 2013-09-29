@@ -63,6 +63,8 @@ public class SearchActivity extends Activity implements
         locationClient = new LocationClient(this, this, this);
         mCardView = (CardUI) findViewById(R.id.cardsview);
         mCardView.setSwipeable(true);
+        SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
+        debugSetting = sharedPrefs.getBoolean("preference_debug", true);
     }
 
     private Messages.SelectionDeviceData.Position getPosition() {
@@ -80,15 +82,16 @@ public class SearchActivity extends Activity implements
     }
 
     private Messages.SmartRequest.Builder buildRequest() {
+        Messages.SmartRequest.Builder requestBuilder = Messages.SmartRequest.newBuilder()
+                .setUserSelection(dataStore.getAllStoredUserActions());
+        if (debugSetting) {
+            requestBuilder.setDebug(true);
+        }
         Messages.SelectionDeviceData.Position position = getPosition();
-        Messages.SelectionDeviceData deviceData = position == null ?
-                Messages.SelectionDeviceData.newBuilder().build() :
-                Messages.SelectionDeviceData.newBuilder().setPosition(position)
-                .build();
-        return Messages.SmartRequest.newBuilder()
-                .setDebug(true)
-                .setUserSelection(dataStore.getAllStoredUserActions())
-                .setDeviceData(deviceData);
+        if (position != null) {
+            requestBuilder.setDeviceData( Messages.SelectionDeviceData.newBuilder().setPosition(position));
+        }
+        return requestBuilder;
     }
 
     private void loadDataFromServer(Messages.SmartRequest.Builder request) {

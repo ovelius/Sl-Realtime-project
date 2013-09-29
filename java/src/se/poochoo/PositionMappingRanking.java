@@ -1,10 +1,18 @@
 package se.poochoo;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import se.locutus.db.PositionMapping;
 
 public class PositionMappingRanking {
 
+  public enum Matches {
+    NAME_MATCH,
+    DEPARTURE_MATCH,
+  }
   private PositionMapping positionMapping;
+  private Set<Matches> rankMatches = new HashSet<Matches>();
 
   public PositionMappingRanking(PositionMapping positionMapping) {
     if (positionMapping == null) {
@@ -13,9 +21,21 @@ public class PositionMappingRanking {
     this.positionMapping = positionMapping;
   }
 
- public PositionMapping getPositionMapping() {
-   return positionMapping;
- }
+  public void addMatch(Matches match) {
+    rankMatches.add(match);
+  }
+
+  public boolean hasMatches() {
+    return rankMatches.size() > 0;
+  }
+
+  public boolean hasMatch(Matches match) {
+    return rankMatches.contains(match);
+  }
+
+  public PositionMapping getPositionMapping() {
+    return positionMapping;
+  }
 
   @Override
   public int hashCode() {

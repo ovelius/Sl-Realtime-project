@@ -8,6 +8,7 @@ import java.util.Set;
 
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
+import se.poochoo.PositionMappingRanking.Matches;
 import se.poochoo.ScoreValues.DynamicScoreType;
 import se.poochoo.comparators.PositionMappingComparator;
 import se.poochoo.proto.Messages.SearchQuery;
@@ -38,12 +39,16 @@ public class StopSelector {
       if (queryString.length() > 1) {
       List<PositionMapping> stops = PositionCache.searchStopsByName(queryString, 5);
       for (PositionMapping mapping : stops) {
-        currentStops.add(new PositionMappingRanking(mapping));
+        PositionMappingRanking positionRank = new PositionMappingRanking(mapping);
+        positionRank.addMatch(Matches.NAME_MATCH);
+        currentStops.add(positionRank);
       }
         if (Character.isDigit(queryString.charAt(0))) {
           stops = PositionCache.searchStopsForDeparture(queryString, 5);
           for (PositionMapping mapping : stops) {
-            currentStops.add(new PositionMappingRanking(mapping));
+            PositionMappingRanking positionRank = new PositionMappingRanking(mapping);
+            positionRank.addMatch(Matches.DEPARTURE_MATCH);
+            currentStops.add(positionRank);
           }
         }
       }
