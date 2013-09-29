@@ -60,26 +60,23 @@ public class DialogActivity extends Activity {
                         DialogActivity.this.finish();
                     }
                 })
-                .setNeutralButton("Promote(Share)",new DialogInterface.OnClickListener() {
+                .setNeutralButton("Share",new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog,int id) {
                         // if this button is clicked, just close
                         // the dialog box and do nothing
 
-                        int multiplier = selectedData.storeAction(selector,
-                                SelectionUserDataSource.SelectionType.PROMOTE);
-                        Toast.makeText(DialogActivity.this, "Promoted with multiplier "+ multiplier, Toast.LENGTH_SHORT)
+
+                        Toast.makeText(DialogActivity.this, "Promoted with multiplier ", Toast.LENGTH_SHORT)
                                 .show();
                         DialogActivity.this.finish();
                     }
                 })
-                .setNegativeButton("Demote(Go2app)", new DialogInterface.OnClickListener() {
+                .setNegativeButton("Go2app", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
                         // if this button is clicked, just close
                         // the dialog box and do nothing
 
-                        int multiplier = selectedData.storeAction(selector,
-                                SelectionUserDataSource.SelectionType.DEMOTE);
-                        Toast.makeText(DialogActivity.this, "Demoted with multiplier "+multiplier, Toast.LENGTH_SHORT)
+                        Toast.makeText(DialogActivity.this, "Demoted with multiplier ", Toast.LENGTH_SHORT)
                                 .show();
                         DialogActivity.this.finish();
                     }

@@ -31,7 +31,6 @@
     <string name="overflow">Menu Overflow</string>
     <string name="color_stripe">Color Stripe</string>
 
-    <string name="timehelptext">"min. "</string>
-    <string name="directionhelptext">"Direction: "</string>
+    <string name="timehelptext">". "</string>
 
 </resources>
