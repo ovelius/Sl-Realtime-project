@@ -67,10 +67,18 @@ function toggle(id) {
   <tr><th>Request</th><th>Exception</th></tr>
   <%
   for (int i = 0; i < requestExceptionSaver.getSize(); i++) {
+    Exception e = requestExceptionSaver.getSecond(i);
   %>
     <tr>
       <td><%=requestExceptionSaver.getFirst(i)%></td>
-      <td><%=requestExceptionSaver.getSecond(i)%></td>
+      <td>
+         <a href="#" onclick="toggle('e<%=i%>')"><%=e%></a>
+         <pre id="e<%=i%>" style="display:none">
+           <% for (StackTraceElement el : e.getStackTrace()) { %>
+             <%=el%>
+           <% } %>
+         </pre>
+      </td>
     </tr>
    <%
    }
