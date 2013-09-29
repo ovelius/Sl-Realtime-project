@@ -63,7 +63,9 @@ public class WidgetService extends RemoteViewsService implements
         if (needsUpdate()) {
             listItems = new ArrayList<Messages.SmartListData>();
             AppWidgetManager manager = AppWidgetManager.getInstance(this);
+            RemoteViews views = new RemoteViews(this.getPackageName(), R.layout.widget);
             for (int id : getAllWidgetIds(manager)) {
+                views.setRemoteAdapter(R.id.widgetList, SimpleWidgetProvider.createRemoteListAdapterIntent(this, id));
                 manager.notifyAppWidgetViewDataChanged(id, R.id.widgetList);
             }
             clearingTimer.cancelTimer();

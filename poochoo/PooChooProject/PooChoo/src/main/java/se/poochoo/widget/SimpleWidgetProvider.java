@@ -28,7 +28,7 @@ public class SimpleWidgetProvider extends AppWidgetProvider {
         return PendingIntent.getService(context, widgetId, active, PendingIntent.FLAG_UPDATE_CURRENT);
     }
 
-    private Intent createRemoteListAdapterIntent(Context context, int id) {
+    public static Intent createRemoteListAdapterIntent(Context context, int id) {
         Intent intent = new Intent(context, WidgetService.class);
         intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
         intent.setData(Uri.parse(intent.toUri(Intent.URI_INTENT_SCHEME)));
