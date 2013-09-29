@@ -3,7 +3,7 @@ package se.poochoo;
 import java.util.HashMap;
 
 import se.locutus.db.PositionMapping;
-import se.poochoo.ScoreValues.DynamicScoreType;
+import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.SelectionUserData;
 import se.poochoo.proto.Messages.StopDataSelector;
@@ -31,8 +31,8 @@ public class SelectionTypeMap {
   private Integer fromSelectionType(DepartureDataSelector selector, boolean promotion) {
     int multiplier = selector.hasMultiplier() ? selector.getMultiplier() : 1;
     int score = promotion
-        ? ScoreValues.getCurrentScoreFor(DynamicScoreType.PROMOTE_SCORE)
-        : ScoreValues.getCurrentScoreFor(DynamicScoreType.DEMOTE_SCORE);
+        ? VariableValues.getCurrentScoreFor(Variable.PROMOTE_SCORE)
+        : VariableValues.getCurrentScoreFor(Variable.DEMOTE_SCORE);
     score *= multiplier;
     return score;
   }

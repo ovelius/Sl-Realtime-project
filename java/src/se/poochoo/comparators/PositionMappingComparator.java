@@ -6,8 +6,8 @@ import se.locutus.db.PositionMapping;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.poochoo.PositionMappingRanking;
 import se.poochoo.PositionMappingRanking.Matches;
-import se.poochoo.ScoreValues;
-import se.poochoo.ScoreValues.DynamicScoreType;
+import se.poochoo.VariableValues;
+import se.poochoo.VariableValues.Variable;
 import se.poochoo.SelectionTypeMap;
 import se.poochoo.proto.Messages.Score;
 import se.poochoo.proto.Messages.ScoreItem;
@@ -54,9 +54,9 @@ public class PositionMappingComparator implements Comparator<PositionMappingRank
     int queryScore = 0;
     if (searchQuery != null && searchQuery.hasQuery()) {
       if (positionRanking.hasMatch(Matches.NAME_MATCH)) {
-        queryScore += ScoreValues.getCurrentScoreFor(DynamicScoreType.SCORE_SEARCH_QUERY_MATCH);
+        queryScore += VariableValues.getCurrentScoreFor(Variable.SCORE_SEARCH_QUERY_MATCH);
       } else if (!positionRanking.hasMatches()) {
-        queryScore -= ScoreValues.getCurrentScoreFor(DynamicScoreType.SCORE_SEARCH_QUERY_MATCH);
+        queryScore -= VariableValues.getCurrentScoreFor(Variable.SCORE_SEARCH_QUERY_MATCH);
       }
     }
     return queryScore;
@@ -65,13 +65,13 @@ public class PositionMappingComparator implements Comparator<PositionMappingRank
   private int scoreByTrafficType(PositionMapping position) {
     int trafficTypeScore = 0;
     if (position.hasTrafficType(TrafficType.METRO)) {
-      trafficTypeScore += ScoreValues.getCurrentScoreFor(DynamicScoreType.SCORE_METRO);
+      trafficTypeScore += VariableValues.getCurrentScoreFor(Variable.SCORE_METRO);
     }
     if (position.hasTrafficType(TrafficType.TRAIN)) {
-      trafficTypeScore += ScoreValues.getCurrentScoreFor(DynamicScoreType.SCORE_TRAIN);
+      trafficTypeScore += VariableValues.getCurrentScoreFor(Variable.SCORE_TRAIN);
     }
     if (position.hasTrafficType(TrafficType.TRAM)) {
-      trafficTypeScore += ScoreValues.getCurrentScoreFor(DynamicScoreType.SCORE_TRAM);
+      trafficTypeScore += VariableValues.getCurrentScoreFor(Variable.SCORE_TRAM);
     }
     return trafficTypeScore;
   }
@@ -82,11 +82,11 @@ public class PositionMappingComparator implements Comparator<PositionMappingRank
       // TODO: Decrease with accuracy.
       Position userPosition = deviceData.getPosition();
       int distanceInMeters = (int) position.getRealDistance(userPosition.getLat(), userPosition.getLng());
-      if (distanceInMeters > ScoreValues.getCurrentScoreFor(DynamicScoreType.STOP_NEAR_CUTOFF_METERS)) {
+      if (distanceInMeters > VariableValues.getCurrentScoreFor(Variable.STOP_NEAR_CUTOFF_METERS)) {
         locationScore -= Integer.MIN_VALUE / 2 ;
       } else {
         // Assign negative score according to distance.
-        int distanceScore = (distanceInMeters * ScoreValues.getCurrentScoreFor(DynamicScoreType.SCORE_PER_KM)) / 1000;
+        int distanceScore = (distanceInMeters * VariableValues.getCurrentScoreFor(Variable.SCORE_PER_KM)) / 1000;
         locationScore -= distanceScore;
       }
     }

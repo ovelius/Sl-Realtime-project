@@ -9,7 +9,7 @@ import java.util.Set;
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
 import se.poochoo.PositionMappingRanking.Matches;
-import se.poochoo.ScoreValues.DynamicScoreType;
+import se.poochoo.VariableValues.Variable;
 import se.poochoo.comparators.PositionMappingComparator;
 import se.poochoo.proto.Messages.SearchQuery;
 import se.poochoo.proto.Messages.SelectionDeviceData;
@@ -35,16 +35,17 @@ public class StopSelector {
   private void findStopsByQuery(Set<PositionMappingRanking> currentStops,
       SearchQuery searchQuery) {
     if (searchQuery != null) {
+      int limit = VariableValues.getCurrentScoreFor(Variable.SEARCH_QUERY_STOPS_RETURNED);
       String queryString = searchQuery.getQuery();
       if (queryString.length() > 1) {
-      List<PositionMapping> stops = PositionCache.searchStopsByName(queryString, 5);
+      List<PositionMapping> stops = PositionCache.searchStopsByName(queryString, limit);
       for (PositionMapping mapping : stops) {
         PositionMappingRanking positionRank = new PositionMappingRanking(mapping);
         positionRank.addMatch(Matches.NAME_MATCH);
         currentStops.add(positionRank);
       }
         if (Character.isDigit(queryString.charAt(0))) {
-          stops = PositionCache.searchStopsForDeparture(queryString, 5);
+          stops = PositionCache.searchStopsForDeparture(queryString, limit);
           for (PositionMapping mapping : stops) {
             PositionMappingRanking positionRank = new PositionMappingRanking(mapping);
             positionRank.addMatch(Matches.DEPARTURE_MATCH);
@@ -88,7 +89,7 @@ public class StopSelector {
     Collections.sort(stopList, new PositionMappingComparator(
         userData, deviceData, request.getSearchQuery(), response));
 
-    int maxStops = ScoreValues.getCurrentScoreFor(DynamicScoreType.MAX_STOPS_TO_LOAD);
+    int maxStops = VariableValues.getCurrentScoreFor(Variable.MAX_STOPS_TO_LOAD);
     List<PositionMappingRanking> stopIds = new ArrayList<PositionMappingRanking>();
     for (PositionMappingRanking mapping : stopList) {
       if (stopIds.size() >= maxStops) {

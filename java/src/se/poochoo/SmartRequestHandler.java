@@ -6,7 +6,7 @@ import java.util.Map;
 
 import se.locutus.util.Debug;
 import se.poochoo.DepartureFetcher.StopDepartures;
-import se.poochoo.ScoreValues.DynamicScoreType;
+import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
@@ -66,7 +66,7 @@ public class SmartRequestHandler {
         allDepartures, request, debug); 
 
     // Finally build the response.
-    int maxItems = ScoreValues.getCurrentScoreFor(DynamicScoreType.MAX_LIST_ITEMS);
+    int maxItems = VariableValues.getCurrentScoreFor(Variable.MAX_LIST_ITEMS);
     for (SmartListData.Builder smartListDataItem : sortedListData) {
       if (response.getListDataCount() >= maxItems) {
         break;

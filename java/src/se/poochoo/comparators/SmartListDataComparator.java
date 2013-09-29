@@ -4,8 +4,8 @@ import java.util.Comparator;
 
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
-import se.poochoo.ScoreValues;
-import se.poochoo.ScoreValues.DynamicScoreType;
+import se.poochoo.VariableValues;
+import se.poochoo.VariableValues.Variable;
 import se.poochoo.SelectionTypeMap;
 import se.poochoo.proto.Messages.ListItem.TrafficType;
 import se.poochoo.proto.Messages.ListItem;
@@ -51,13 +51,13 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
     int trafficTypeScore = 0;
     switch (trafficType) {
        case METRO:
-         trafficTypeScore = ScoreValues.getCurrentScoreFor(DynamicScoreType.SCORE_METRO);
+         trafficTypeScore = VariableValues.getCurrentScoreFor(Variable.SCORE_METRO);
          break;
        case TRAIN:
-         trafficTypeScore = ScoreValues.getCurrentScoreFor(DynamicScoreType.SCORE_TRAIN);
+         trafficTypeScore = VariableValues.getCurrentScoreFor(Variable.SCORE_TRAIN);
          break;
        case TRAM:
-         trafficTypeScore = ScoreValues.getCurrentScoreFor(DynamicScoreType.SCORE_TRAM);
+         trafficTypeScore = VariableValues.getCurrentScoreFor(Variable.SCORE_TRAM);
          break;
        default:
          break;
@@ -74,11 +74,11 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
       if (queryString.length() > 0) {
         String departureName = item.getDepartureName().toLowerCase();
         if (departureName.startsWith(queryString)) {
-          searchScore += ScoreValues.getCurrentScoreFor(
-              DynamicScoreType.SCORE_SEARCH_QUERY_DEPARTURE_PREFIX_MATCH);
+          searchScore += VariableValues.getCurrentScoreFor(
+              Variable.SCORE_SEARCH_QUERY_DEPARTURE_PREFIX_MATCH);
         } else if (departureName.contains(queryString)) {
-          searchScore += ScoreValues.getCurrentScoreFor(
-              DynamicScoreType.SCORE_SEARCH_QUERY_DEPARTURE_CONTAINS_MATCH);
+          searchScore += VariableValues.getCurrentScoreFor(
+              Variable.SCORE_SEARCH_QUERY_DEPARTURE_CONTAINS_MATCH);
         }
       }
     }
@@ -90,7 +90,7 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
     ListItem listItem = record.getDisplayItem();
     // Demote the more minutes left.
     if (listItem.hasMinutesLeft()) {
-      minutesLeftScore = -listItem.getMinutesLeft() * ScoreValues.getCurrentScoreFor(DynamicScoreType.SCORE_PER_MINUTE);
+      minutesLeftScore = -listItem.getMinutesLeft() * VariableValues.getCurrentScoreFor(Variable.SCORE_PER_MINUTE);
     }
     return minutesLeftScore;
   }

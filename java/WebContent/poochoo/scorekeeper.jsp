@@ -1,7 +1,7 @@
 <%@ page language="java"  import="se.locutus.util.*,se.poochoo.*,se.locutus.servlets.Fetcher,se.locutus.connection.*, java.util.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
 <%
-if (!"goalkeeper".equals(request.getParameter("score"))) {
+  if (!"goalkeeper".equals(request.getParameter("score"))) {
   response.getWriter().println("ah ah you didn't say the magic word");
   return;
 }
@@ -9,12 +9,11 @@ if (!"goalkeeper".equals(request.getParameter("score"))) {
 if (request.getMethod() == "POST") {
   for (String param : request.getParameterMap().keySet()) {
     if (param.equals("score")) continue;
-    ScoreValues.DynamicScoreType type = ScoreValues.DynamicScoreType.valueOf(param);
+    VariableValues.Variable type = VariableValues.Variable.valueOf(param);
     Integer value = Integer.parseInt(request.getParameter(param));
-    ScoreValues.setScoreForType(type, value);
+    VariableValues.setScoreForType(type, value);
   }
 }
-
 %>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -38,9 +37,9 @@ if (request.getMethod() == "POST") {
 <table id="box-table-a">
 <form method="post">
 <tr><th>ScoreType</th><th>Value</th></tr>
-<% 
-HashMap<ScoreValues.DynamicScoreType, Integer> scoreValues = ScoreValues.getScoreValues();
-for(ScoreValues.DynamicScoreType key : scoreValues.keySet()) {
+<%
+  HashMap<VariableValues.Variable, Integer> scoreValues = VariableValues.getScoreValues();
+for(VariableValues.Variable key : scoreValues.keySet()) {
 %>
  
    <tr>

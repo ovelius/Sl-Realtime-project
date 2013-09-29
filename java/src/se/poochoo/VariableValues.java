@@ -2,12 +2,14 @@ package se.poochoo;
 
 import java.util.HashMap;
 
-public class ScoreValues {
+public class VariableValues {
 
   // TODO: Comment
-  public enum DynamicScoreType {
+  public enum Variable {
     MAX_LIST_ITEMS(50),
     MAX_STOPS_TO_LOAD(3),
+
+    SEARCH_QUERY_STOPS_RETURNED(10),
 
     SCORE_PER_KM(100),
     PROMOTE_SCORE(100),
@@ -22,28 +24,28 @@ public class ScoreValues {
     STOP_NEAR_CUTOFF_METERS(50*10*1000);
 
     public int VALUE;
-    private DynamicScoreType(int value) {
+    private Variable(int value) {
       this.VALUE = value;
     }
   }
 
-  private static HashMap<DynamicScoreType, Integer> scoreValues = new HashMap<DynamicScoreType, Integer>();
+  private static HashMap<Variable, Integer> scoreValues = new HashMap<Variable, Integer>();
 
   static {
-    for (DynamicScoreType type : DynamicScoreType.values()) {
+    for (Variable type : Variable.values()) {
       scoreValues.put(type, type.VALUE);
     }
   }
 
-  public static int getCurrentScoreFor(DynamicScoreType type) {
+  public static int getCurrentScoreFor(Variable type) {
     return scoreValues.get(type);
   }
 
-  public static void setScoreForType(DynamicScoreType type, Integer value) {
+  public static void setScoreForType(Variable type, Integer value) {
     scoreValues.put(type, value);
   }
 
-  public static HashMap<DynamicScoreType, Integer> getScoreValues() {
+  public static HashMap<Variable, Integer> getScoreValues() {
     return scoreValues;
   }
 }
