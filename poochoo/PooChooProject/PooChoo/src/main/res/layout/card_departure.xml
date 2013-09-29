@@ -50,27 +50,15 @@
             android:singleLine="true"
             android:text="Placeholer text for station." />
 
-
-
-        <TextView
-            android:id="@+id/directionhelptext"
-            style="@android:style/TextAppearance.Holo.Medium"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_toRightOf="@+id/typeimage"
-            android:layout_below="@+id/timetext"
-            android:layout_marginLeft="8dp"
-            android:singleLine="true"
-            android:text="@string/directionhelptext" />
-
         <TextView
             android:id="@+id/directiontext"
             style="@android:style/TextAppearance.Holo.Medium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_toRightOf="@+id/directionhelptext"
+            android:layout_toRightOf="@+id/typeimage"
             android:layout_below="@+id/timetext"
             android:singleLine="true"
+            android:layout_marginLeft="8dp"
             android:text="Placeholer text for direction."/>
 
         <TextView

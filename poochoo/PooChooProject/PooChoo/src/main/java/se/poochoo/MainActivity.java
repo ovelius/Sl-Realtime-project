@@ -2,6 +2,7 @@ package se.poochoo;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentSender;
@@ -156,7 +157,7 @@ public class MainActivity extends Activity  implements
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
             case R.id.action_beta:
-                showFeedbackDialog();
+                showFeedbackDialog(this, network);
                 break;
             case R.id.action_search:
                 startActivity(new Intent(this, SearchActivity.class));
@@ -290,13 +291,13 @@ public class MainActivity extends Activity  implements
     }
 
 
-    public void showFeedbackDialog() {
+    public static boolean showFeedbackDialog(Context context, final NetworkInterface network) {
         if (!network.canSendFeedback()) {
-          showToast("You can't send feedback right now. Make sure debug is active in settings");
+          return false;
         }
-        AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(this);
+        AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(context);
         // TODO (Theo) break out to I18n strings, make nice XML layout.
-        final EditText editText = new EditText(this);
+        final EditText editText = new EditText(context);
 
         alertDialogBuilder
                 .setIcon(R.drawable.action_beta)
@@ -317,6 +318,7 @@ public class MainActivity extends Activity  implements
 
         AlertDialog alertDialog = alertDialogBuilder.create();
         alertDialog.show();
+        return true;
     }
 
     @Override
