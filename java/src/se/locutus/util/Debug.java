@@ -55,11 +55,11 @@ public class Debug {
 
   public static void enable() {
     debug = true;
-    Debug.print(Debug.class.getClass(), "Verbose debug ON");
+    Debug.print(Debug.class, "Verbose debug ON");
   }
 
   public static void disable() {
-    Debug.print(Debug.class.getClass(), "Verbose debug OFF");
+    Debug.print(Debug.class, "Verbose debug OFF");
     debug = false;
   }
 

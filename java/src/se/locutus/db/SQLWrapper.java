@@ -79,6 +79,7 @@ public class SQLWrapper extends Thread {
       makeSureConnected();
       return sql.con.prepareStatement(sq);
     } catch (SQLException e) {
+      System.err.println("Query: " + sq);
       e.printStackTrace();
       return null;
     }
@@ -102,7 +103,14 @@ public class SQLWrapper extends Thread {
   }
 
   public static void enable() {
-	disabled = false;
+    disabled = false;
+  }
+
+  public static void main(String[] s) {
+   // SQLWrapper.testModeOn();
+    Debug.enable();
+    System.out.println(PositionCache.getAllStops(5, "Ki").toString());
+    SQLWrapper.createPreparedStatement("SELECT * FROM position WHERE specificName like ? LIMIT 5");
   }
 
 }

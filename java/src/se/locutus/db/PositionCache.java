@@ -96,7 +96,7 @@ public class PositionCache implements RPCStat {
   public static ArrayList<PositionMapping> searchStopsByName(String search, int limit) {
     ArrayList<PositionMapping> stops = new ArrayList<PositionMapping>();
     PreparedStatement st = SQLWrapper.createPreparedStatement(
-        "SELECT * FROM sl.position WHERE specificName like ? LIMIT " + limit);
+        "SELECT * FROM position WHERE specificName like ? LIMIT " + limit);
 
     try {
       st.setString(1, search + "%");
@@ -115,7 +115,7 @@ public class PositionCache implements RPCStat {
   public static ArrayList<PositionMapping> searchStopsForDeparture(String search, int limit) {
     ArrayList<PositionMapping> stops = new ArrayList<PositionMapping>();
     PreparedStatement st = SQLWrapper.createPreparedStatement(
-        "SELECT p.* FROM sl.position p JOIN sl.departures d ON p.sid = d.sid WHERE d.name like ? LIMIT " + limit);
+        "SELECT p.* FROM position p JOIN departures d ON p.sid = d.sid WHERE d.name like ? LIMIT " + limit);
     try {
       st.setString(1, "'" + search + "%");
       ResultSet rs = st.executeQuery();
@@ -133,10 +133,10 @@ public class PositionCache implements RPCStat {
   public static ArrayList<String> getAllStops(int limit, String search) {
     ArrayList<String> stops = new ArrayList<String>();
     Statement st = SQLWrapper.createStatement();
-    String sql = "SELECT * FROM sl.position LIMIT "+limit+";";
+    String sql = "SELECT * FROM position LIMIT "+limit+";";
     if (search != null) {
       search = search.replaceAll("'", "\\'");
-      sql  = "SELECT * FROM sl.position WHERE specificName like '"+search+"%'";
+      sql  = "SELECT * FROM position WHERE specificName like '"+search+"%'";
     }
     ResultSet rs;
     try {
