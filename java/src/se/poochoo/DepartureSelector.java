@@ -86,7 +86,9 @@ public class DepartureSelector {
       for (int i = 0; i < departureList.size(); i++) {
         SmartListData.Builder listData = fromDeparture(
             sid, departures.getStopAreaName(), departureList.get(i));
-        list.add(listData);
+        if (listData != null) {
+          list.add(listData);
+        }
       }
     }
   }

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import se.locutus.util.Debug;
 import se.poochoo.DepartureFetcher.StopDepartures;
 import se.poochoo.ScoreValues.DynamicScoreType;
 import se.poochoo.proto.Messages.ListItem;
@@ -51,12 +52,14 @@ public class SmartRequestHandler {
   private SmartResponse handleInternal(
       SmartResponse.Builder response, SmartRequest request, boolean debug) {
     // Determine what stops we should fetch departures for.
-    List<Long> stopsToLoadDeparturesFrom =
+    List<PositionMappingRanking> stopsToLoadDeparturesFrom =
         stopSelector.selectStopsFromQuery(request, debug ? response : null);
+    Debug.printFormat(getClass(), "Selected stops %s", stopsToLoadDeparturesFrom);
 
     // Load the departures from the stops we selected.
     Map<Long, StopDepartures> allDepartures =
         departureFetcher.getDeparturesFor(stopsToLoadDeparturesFrom, debug ? response : null);
+    Debug.printFormat(getClass(), "Fetched departures for %s stops \n%s", allDepartures.size(), allDepartures.keySet());
 
     // From all the data we got, sort and determine the ones we should send to the user.
     List<SmartListData.Builder> sortedListData = departureSelector.selectFromDepartures(
@@ -70,6 +73,8 @@ public class SmartRequestHandler {
       }
       response.addListData(smartListDataItem); 
     }
+    Debug.printFormat(getClass(), "Sorted list of %s departures filtered to %s",
+        sortedListData.size(), response.getListDataCount());
 
     SmartResponse builtResponse = response.build();
     requestReponseSave.addSample(request, builtResponse);

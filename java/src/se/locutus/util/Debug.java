@@ -67,10 +67,19 @@ public class Debug {
     return debug;
   }
 
+  private static boolean logged(Class<?> log) {
+    return debug || debugOnly.contains(log.getSimpleName());
+  }
+
+  public static void printFormat(Class<?> logClass, String format, Object ... objects) {
+    if (logged(logClass)) {
+      System.err.println(logClass.getSimpleName()+": "+String.format(format, objects));
+    }
+  }
+
   public static void print(Class<?> logClass, String s) {
-    if (debug) {
-      if (debugOnly.size() == 0 || debugOnly.contains(logClass.getSimpleName()))
-        System.err.println(logClass.getSimpleName()+": "+s);
+    if (logged(logClass)) {
+      System.err.println(logClass.getSimpleName()+": "+s);
     }
   }
 

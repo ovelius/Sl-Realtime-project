@@ -20,34 +20,40 @@ import se.poochoo.proto.Messages.StopDataSelector;
 
 public class StopSelector {
 
-  private void findNearbyStops(Set<PositionMapping> currentStops,
+  private void findNearbyStops(Set<PositionMappingRanking> currentStops,
       Position position) {
     // TODO: Change this API in PositionCache.
     List<PositionMapping> stops =
         PositionCache.findByCoordinates(position.getLat(), position.getLng(), 0);
 
-    currentStops.addAll(stops);
+    for (PositionMapping mapping : stops) {
+      currentStops.add(new PositionMappingRanking(mapping));
+    }
   }
 
-  private void findStopsByQuery(Set<PositionMapping> currentStops,
+  private void findStopsByQuery(Set<PositionMappingRanking> currentStops,
       SearchQuery searchQuery) {
     if (searchQuery != null) {
       String queryString = searchQuery.getQuery();
       if (queryString.length() > 1) {
       List<PositionMapping> stops = PositionCache.searchStopsByName(queryString, 5);
-      currentStops.addAll(stops);
+      for (PositionMapping mapping : stops) {
+        currentStops.add(new PositionMappingRanking(mapping));
+      }
         if (Character.isDigit(queryString.charAt(0))) {
           stops = PositionCache.searchStopsForDeparture(queryString, 5);
-          currentStops.addAll(stops);
+          for (PositionMapping mapping : stops) {
+            currentStops.add(new PositionMappingRanking(mapping));
+          }
         }
       }
     }
   }
 
-  private Set<PositionMapping> selectStops(SmartRequest request, SmartResponse.Builder response) {
+  private Set<PositionMappingRanking> selectStops(SmartRequest request, SmartResponse.Builder response) {
     SelectionDeviceData deviceData = request.getDeviceData();
     SelectionUserData userData = request.getUserSelection();
-    Set<PositionMapping> stops = new HashSet<PositionMapping>();
+    Set<PositionMappingRanking> stops = new HashSet<PositionMappingRanking>();
     if (deviceData.hasPosition()) {
       findNearbyStops(stops, deviceData.getPosition());
     }
@@ -60,29 +66,30 @@ public class StopSelector {
       // Add our user promotions.
       for (StopDataSelector stopDataSelector : userData.getPromotionsList()) {
         Long sid = stopDataSelector.getSid();
-        stops.add(PositionCache.getAndVerifyMapping(sid));
+        PositionMappingRanking positionRanking = new PositionMappingRanking(PositionCache.getAndVerifyMapping(sid));
+        stops.add(positionRanking);
       }
     }
     return stops;
   }
 
-  public List<Long> selectStopsFromQuery(SmartRequest request, SmartResponse.Builder response) {
+  public List<PositionMappingRanking> selectStopsFromQuery(SmartRequest request, SmartResponse.Builder response) {
     SelectionDeviceData deviceData = request.getDeviceData();
     SelectionUserData userData = request.getUserSelection();
 
-    ArrayList<PositionMapping> stopList = new ArrayList<PositionMapping>();
+    ArrayList<PositionMappingRanking> stopList = new ArrayList<PositionMappingRanking>();
     stopList.addAll(selectStops(request, response));
 
     Collections.sort(stopList, new PositionMappingComparator(
         userData, deviceData, request.getSearchQuery(), response));
 
     int maxStops = ScoreValues.getCurrentScoreFor(DynamicScoreType.MAX_STOPS_TO_LOAD);
-    List<Long> stopIds = new ArrayList<Long>();
-    for (PositionMapping mapping : stopList) {
+    List<PositionMappingRanking> stopIds = new ArrayList<PositionMappingRanking>();
+    for (PositionMappingRanking mapping : stopList) {
       if (stopIds.size() >= maxStops) {
         break;
       }
-      stopIds.add(mapping.getSid());
+      stopIds.add(mapping);
     }
     return stopIds;
   }

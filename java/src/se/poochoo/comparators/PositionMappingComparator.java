@@ -4,6 +4,7 @@ import java.util.Comparator;
 
 import se.locutus.db.PositionMapping;
 import se.locutus.db.TrafficTypes.TrafficType;
+import se.poochoo.PositionMappingRanking;
 import se.poochoo.ScoreValues;
 import se.poochoo.ScoreValues.DynamicScoreType;
 import se.poochoo.SelectionTypeMap;
@@ -17,7 +18,7 @@ import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 import se.poochoo.proto.Messages.SelectionUserData;
 import se.poochoo.proto.Messages.SmartResponse;
 
-public class PositionMappingComparator implements Comparator<PositionMapping>{
+public class PositionMappingComparator implements Comparator<PositionMappingRanking>{
 
   private final SelectionTypeMap selectionTypeMap;
   private final SelectionDeviceData deviceData;
@@ -93,7 +94,8 @@ public class PositionMappingComparator implements Comparator<PositionMapping>{
     return locationScore;
   }
 
-  private int score(PositionMapping position) {
+  private int score(PositionMappingRanking positionRanking) {
+	  PositionMapping position = positionRanking.getPositionMapping();
     // Special case
     if (position.nameIsAllNumbers()) {
       return -(Integer.MAX_VALUE / 2); 
@@ -134,7 +136,7 @@ public class PositionMappingComparator implements Comparator<PositionMapping>{
 
 
   @Override
-  public int compare(PositionMapping first, PositionMapping second) {
+  public int compare(PositionMappingRanking first, PositionMappingRanking second) {
     return score(second) - score(first);
   }
 

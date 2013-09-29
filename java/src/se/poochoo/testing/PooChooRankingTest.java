@@ -14,6 +14,8 @@ import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.SQLWrapper;
+import se.locutus.util.Debug;
+import se.locutus.util.DepartureStatistics;
 import se.poochoo.DepartureFetcher;
 import se.poochoo.DepartureSelector;
 import se.poochoo.SmartRequestHandler;
@@ -51,13 +53,16 @@ public class PooChooRankingTest {
     handler = new SmartRequestHandler(
         new StopSelector(), new DepartureFetcher(), new DepartureSelector());
     SQLWrapper.testModeOn();
+    DepartureStatistics.setEnabled(false);
     PositionCache.enable();
     PositionCache.clear();
-    PositionMapping.injectMappingForTest(1000, "Medborgarplatsen", 19.2, 0, 0);
+    PositionMapping.injectMappingForTest(1000, "Medborgarplatsen", 19.2, 0, 1);
+
   }
 
   @Test 
   public void testPromotion() {
+	Debug.enable();
     mockNextDocumentFromFile("./testdata/deps.XML");
 
     SmartRequest.Builder request = buildStandardSmartRequest();
@@ -74,6 +79,7 @@ public class PooChooRankingTest {
     System.err.println(response.toString());
 
     List<SmartListData> responseItems = response.getListDataList();
+    assertTrue(responseItems.size() > 0);
     assertEquals(
         ListItem.newBuilder()
             .setDepartureTime("0 min")

@@ -285,7 +285,7 @@ public class PositionMapping {
            "largebox VARCHAR(100) NOT NULL, trafficTypes INT NULL DEFAULT 0 "+
            ")");
     } catch (SQLException e) {
-      e.printStackTrace();
+      Debug.print(PositionMapping.class.getClass(), "Could not create PositionMapping table");
     }
   }
 
