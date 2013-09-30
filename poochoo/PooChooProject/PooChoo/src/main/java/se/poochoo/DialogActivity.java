@@ -6,7 +6,15 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
+import android.view.LayoutInflater;
 
 import com.google.protobuf.InvalidProtocolBufferException;
 
@@ -38,95 +46,86 @@ public class DialogActivity extends Activity {
         selector = listData.getSelector();
         Messages.ListItem listItem = listData.getDisplayItem();
 
-        Integer typeImages = dialogintent.getIntExtra("typeImages",0);
 //TODO: Theo: Fix the small activity visible on the sides of the dialog :@
         selectedData = new SelectionUserDataSource(DialogActivity.this);
         selectedData.open();
-        AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(
-                context);
 
-        // set title
-        alertDialogBuilder.setTitle(listItem.getStopName() + " for " + listItem.getDepartureName());
+        LayoutInflater departureDialogTitleInflater = this.getLayoutInflater();
+        final View dialog_title = departureDialogTitleInflater.inflate(R.layout.departure_dialog_header, null);
+        CheckBox starDepartureCheckBox = (CheckBox) dialog_title.findViewById(R.id.starDepartureCheckBox);
+        ImageView departureDialogHeaderTypeImageView = (ImageView) dialog_title.findViewById(R.id.departureDialogHeaderTypeImageView);
+        TextView departureDialogHeaderTextView = (TextView) dialog_title.findViewById(R.id.departureDialogHeaderTextView);
+        //starDepartureCheckBox.setOnCheckedChangeListener(new ...);
 
-        // set dialog message
-        alertDialogBuilder
-                .setIcon(typeImages)
-                .setMessage(listItem.getDepartureTime() + "\t" + "messageTexts" + "\n" + "timeTexts" + "\t" + "messageTexts" + "\n"  + "timeTexts" + "\t" + "messageTexts" + "\n" + listItem.getScore().toString())
+        departureDialogHeaderTextView.setText(listItem.getStopName() + " for " + listItem.getDepartureName());
+
+        int departureType;
+        switch (listItem.getTrafficType()){
+            case BUS:
+                departureType = R.drawable.icon_traffic_bus;
+                break;
+            case METRO:
+                departureType = R.drawable.icon_traffic_subway;
+                break;
+            case TRAIN:
+                departureType = R.drawable.icon_traffic_train;
+                break;
+            case TRAM:
+                departureType = R.drawable.icon_traffic_tram;
+                break;
+            default:
+                departureType = R.drawable.icon_traffic_unknown;
+        }
+        departureDialogHeaderTypeImageView.setImageResource(departureType);
+
+        final AlertDialog.Builder departureDialogBuilder = new AlertDialog.Builder(context);
+        LayoutInflater departureDialogInflater = this.getLayoutInflater();
+        final View view = departureDialogInflater.inflate(R.layout.dialog, null);
+
+        ((TextView)view.findViewById(R.id.dialogTimeTextFirst)).setText(listItem.getDepartureTime());
+        //TODO: Implement text share intent of departure
+        final ImageButton shareDepartureFirst = (ImageButton)view.findViewById(R.id.shareDepartureFirst);
+        ((TextView)view.findViewById(R.id.dialogMessageTextFirst)).setText("Message from listitem...");
+        ((TextView)view.findViewById(R.id.dialogDebugTextFirst)).setText(listItem.getScore().toString());
+
+        final TextView dialogTimeTextSecond = (TextView)view.findViewById(R.id.dialogTimeTextSecond);
+        final ImageButton shareDepartureSecond = (ImageButton)view.findViewById(R.id.shareDepartureSecond);
+        final TextView dialogMessageTextSecond = (TextView)view.findViewById(R.id.dialogMessageTextSecond);
+        final TextView dialogDebugTextSecond = (TextView)view.findViewById(R.id.dialogDebugTextSecond);
+
+        final TextView dialogTimeTextThird = (TextView)view.findViewById(R.id.dialogTimeTextThird);
+        final ImageButton shareDepartureThird = (ImageButton)view.findViewById(R.id.shareDepartureThird);
+        final TextView dialogMessageTextThird = (TextView)view.findViewById(R.id.dialogMessageTextThird);
+        final TextView dialogDebugTextThird = (TextView)view.findViewById(R.id.dialogDebugTextThird);
+
+        departureDialogBuilder
+                .setIcon(R.drawable.action_beta)
+                .setCustomTitle(dialog_title)
+                .setView(view)
                 .setCancelable(true)
-
-                .setPositiveButton("OK",new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog,int id) {
-                        // if this button is clicked, close
-                        // current activity
-                        DialogActivity.this.finish();
-                    }
-                })
-                .setNeutralButton("Share",new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog,int id) {
-                        // if this button is clicked, just close
-                        // the dialog box and do nothing
-
-                        int multiplier = selectedData.storeAction(selector,
-                        SelectionUserDataSource.SelectionType.PROMOTE);
-                        Toast.makeText(DialogActivity.this, "Promoted with multiplier "+ multiplier, Toast.LENGTH_SHORT).show();
-                        DialogActivity.this.finish();
-                    }
-                })
-                .setNegativeButton("Go2app", new DialogInterface.OnClickListener() {
+                .setPositiveButton(R.string.departureDialogButtonRight, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
-                        // if this button is clicked, just close
-                        // the dialog box and do nothing
-
-                        Toast.makeText(DialogActivity.this, "Go2app", Toast.LENGTH_SHORT)
-                                .show();
+                        DialogActivity.this.finish();
+                    }
+                })
+                .setNeutralButton(R.string.departureDialogButtonMiddle, new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+                        DialogActivity.this.finish();
+                    }
+                })
+                .setNegativeButton(R.string.departureDialogButtonLeft, new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
                         DialogActivity.this.finish();
                     }
                 })
                 .setOnCancelListener(new DialogInterface.OnCancelListener(){
-                    public void onCancel(DialogInterface dialog){
-                        DialogActivity.this.finish();
-                    }
+                public void onCancel(DialogInterface dialog){
+                    DialogActivity.this.finish();
+                }
                 });
 
-        // create alert dialog
-        AlertDialog alertDialog = alertDialogBuilder.create();
-
-        // show it
+        AlertDialog alertDialog = departureDialogBuilder.create();
         alertDialog.show();
-
-/*
-        // custom dialog
-        final Dialog dialog = new Dialog(this);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog.setContentView(R.layout.dialog);
-
-        // set the custom dialog components - text, image and button
-        TextView dialogStationText = (TextView) dialog.findViewById(R.id.dialogStationText);
-        TextView dialogDirectionText = (TextView) dialog.findViewById(R.id.dialogDirectionText);
-        TextView dialogTimeText = (TextView) dialog.findViewById(R.id.dialogTimeText);
-        TextView dialogMessageText = (TextView) dialog.findViewById(R.id.dialogMessageText);
-        ImageView dialogTypeImage = (ImageView) dialog.findViewById(R.id.dialogTypeImage);
-
-        dialogStationText.setText(stationTexts);
-
-        dialogDirectionText.setText(directionTexts);
-
-        dialogTimeText.setText(timeTexts);
-
-        dialogMessageText.setText(messageTexts);
-
-        dialogTypeImage.setImageResource(R.drawable.subway_icon);
-
-        .setPositiveButton("hej", new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface dialog, int id) {
-
-                dialog.dismiss();
-                finish();
-            }
-        });
-
-        dialog.show();
-*/
 
     }
     @Override
