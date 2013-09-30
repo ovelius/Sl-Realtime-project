@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import se.poochoo.cardsui.DepartureCard;
+import se.poochoo.cardsui.TaxiCard;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
 import se.poochoo.proto.Messages;
@@ -73,11 +74,12 @@ public class SearchActivity extends Activity implements
             return null;
         }
         long now = System.currentTimeMillis();
-        long locationAgeSeconds = (now - location.getTime()) / 1000;
+        long locationAgeSeconds = (now - location.getTime());
         return Messages.SelectionDeviceData.Position.newBuilder()
                 .setLat(location.getLatitude())
                 .setLng(location.getLongitude())
                 .setAccuracy((int) location.getAccuracy())
+                .setTime(locationAgeSeconds)
                 .build();
     }
 
@@ -150,7 +152,7 @@ public class SearchActivity extends Activity implements
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
             case R.id.action_beta:
-                MainActivity.showFeedbackDialog(this, network);
+                DialogHelper.showFeedbackDialog(this, network);
                 showToast("toast? Toast!");
                 break;
             default:
@@ -178,14 +180,23 @@ public class SearchActivity extends Activity implements
     }
 
     private void processServerResponse(Messages.SmartResponse response) {
+        // So we can fine tune it.
+        SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
+        Float swipeSensitivity = Float.valueOf(sharedPrefs.getString("swipe_factor", "1.0f"));
+
         listItems = response.getListDataList();
         mCardView.clearCards();
+        CardStackBuilder cardStackBuilder = new CardStackBuilder(mCardView)
+                .setClickListener(this)
+                .setSwipeListener(this)
+                .setSwipeSensitivity(swipeSensitivity);
+
         for (Messages.SmartListData listDataItem :  listItems) {
-            DepartureCard departureCard = DepartureCard.fromSmartListDataProto(listDataItem);
-            departureCard.setOnCardSwipedListener(this);
-            departureCard.setListener(this);
-            mCardView.addCard(departureCard);
+            boolean isPromoted = dataStore.isPromoted(listDataItem.getSelector());
+            cardStackBuilder.setSwipeable(!isPromoted)
+                    .buildCard(listDataItem);
         }
+        mCardView.addCard(new TaxiCard());
         mCardView.refresh();
         showToast("Loaded " + listItems.size() + " items from server");
     }
@@ -225,7 +236,9 @@ public class SearchActivity extends Activity implements
         DepartureCard departureCard = (DepartureCard) card;
         int multiplier = dataStore.storeAction(departureCard.getSelector(),
                 SelectionUserDataSource.SelectionType.DEMOTE);
-        showToast("Demoted with multiplier " + multiplier);
+        if (debugSetting) {
+          showToast("Demoted with multiplier " + multiplier);
+        }
     }
 
     @Override

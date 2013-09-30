@@ -179,7 +179,7 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
 				    		mView,
 					    	Math.max(
 						    		0f,
-							    	Math.min(1f, 1f - 2f * Math.abs(deltaX)
+							    	Math.min(1f, 1f - 1.5f * Math.abs(deltaX)
 								    		/ mViewWidth)));
                 }
 				return true;

@@ -16,8 +16,6 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
-import android.widget.LinearLayout;
-import android.widget.ListView;
 import android.widget.Toast;
 
 import com.fima.cardsui.objects.Card;
@@ -51,8 +49,6 @@ public class MainActivity extends Activity  implements
         .setLng(18.064957)
         .build();
 
-    private ListView listView;
-    private List<RowItem> rowItems;
     private List<SmartListData> listItems;
     private NetworkInterface network;
     private LocationClient locationClient;
@@ -73,7 +69,6 @@ public class MainActivity extends Activity  implements
 
         mCardView = (CardUI) findViewById(R.id.cardsview);
         mCardView.setSwipeable(true);
-
     }
 
     @Override
@@ -92,6 +87,7 @@ public class MainActivity extends Activity  implements
     protected void onDestroy() {
         super.onDestroy();
         network.close();
+        dataStore.close();
     }
 
     @Override
@@ -108,12 +104,12 @@ public class MainActivity extends Activity  implements
             return mockPosition;
         }
         long now = System.currentTimeMillis();
-        long locationAgeSeconds = (now - location.getTime()) / 1000;
-        showToast("Using location from " + locationAgeSeconds);
+        long locationAgeSeconds = (now - location.getTime());
         return SelectionDeviceData.Position.newBuilder()
                 .setLat(location.getLatitude())
                 .setLng(location.getLongitude())
                 .setAccuracy((int) location.getAccuracy())
+                .setTime(locationAgeSeconds)
                 .build();
     }
 
@@ -126,7 +122,7 @@ public class MainActivity extends Activity  implements
     }
 
     private void loadDataFromServer() {
-        LinearLayout dataLoadProgress = (LinearLayout) findViewById(R.id.dataLoadProgress);
+        View dataLoadProgress = findViewById(R.id.dataLoadProgress);
         dataLoadProgress.setVisibility(View.VISIBLE);
         network.sendRequest(buildRequest(), 20000, this);
     }
@@ -153,7 +149,7 @@ public class MainActivity extends Activity  implements
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
             case R.id.action_beta:
-                showFeedbackDialog(this, network);
+                DialogHelper.showFeedbackDialog(this, network);
                 break;
             case R.id.action_search:
                 startActivity(new Intent(this, SearchActivity.class));
@@ -209,7 +205,7 @@ public class MainActivity extends Activity  implements
                 } else {
                     showToast("Response status != Success");
                 }
-                LinearLayout dataLoadProgress = (LinearLayout) findViewById(R.id.dataLoadProgress);
+                View dataLoadProgress = findViewById(R.id.dataLoadProgress);
                 dataLoadProgress.setVisibility(View.GONE);
             }
         });
@@ -222,15 +218,15 @@ public class MainActivity extends Activity  implements
 
         listItems = response.getListDataList();
         mCardView.clearCards();
+        CardStackBuilder cardStackBuilder = new CardStackBuilder(mCardView)
+                .setClickListener(this)
+                .setSwipeListener(this)
+                .setSwipeSensitivity(swipeSensitivity);
+
         for (SmartListData listDataItem :  listItems) {
-            DepartureCard departureCard = DepartureCard.fromSmartListDataProto(listDataItem);
-            departureCard.setOnCardSwipedListener(this);
-            departureCard.setListener(this);
-            departureCard.setSwipeSensitivity(swipeSensitivity);
-            // If this item is promoted, the user can not swipe it.
             boolean isPromoted = dataStore.isPromoted(listDataItem.getSelector());
-            departureCard.setSwipeable(!isPromoted);
-            mCardView.addCard(departureCard);
+            cardStackBuilder.setSwipeable(!isPromoted)
+                    .buildCard(listDataItem);
         }
         mCardView.addCard(new TaxiCard());
         mCardView.refresh();
@@ -239,7 +235,6 @@ public class MainActivity extends Activity  implements
 
     @Override
     public void onConnected(Bundle bundle) {
-        showToast("Location now available :) Reloading :)");
         runOnUiThread(new Runnable() {
             @Override
             public void run() {
@@ -250,7 +245,6 @@ public class MainActivity extends Activity  implements
 
     @Override
     public void onDisconnected() {
-        showToast("Location disconnected :( ");
     }
 
     private final int CONNECTION_FAILURE_RESOLUTION_REQUEST = 0xdeadbeef;
@@ -292,41 +286,9 @@ public class MainActivity extends Activity  implements
         DepartureCard departureCard = (DepartureCard) card;
         int multiplier = dataStore.storeAction(departureCard.getSelector(),
                 SelectionUserDataSource.SelectionType.DEMOTE);
-        showToast("Demoted with multiplier " + multiplier);
-    }
-
-
-    public static boolean showFeedbackDialog(Activity context, final NetworkInterface network) {
-        if (!network.canSendFeedback()) {
-          return false;
+        if (debugSetting) {
+            showToast("Demoted with multiplier " + multiplier);
         }
-
-        final AlertDialog.Builder betaDialogBuilder = new AlertDialog.Builder(context);
-        LayoutInflater betaDialogInflater = context.getLayoutInflater();
-        final View view = betaDialogInflater.inflate(R.layout.dialog_beta, null);
-        final EditText gotText = (EditText)view.findViewById(R.id.betaDialogEditTextGot);
-        final EditText wantedText = (EditText)view.findViewById(R.id.betaDialogEditTextWanted);
-
-        betaDialogBuilder
-                .setIcon(R.drawable.action_beta)
-                .setTitle(R.string.betaDialogTitle)
-                .setView(view)
-                .setCancelable(true)
-                .setPositiveButton(R.string.betaDialogButtonRight, new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog, int id) {
-                        String gotString = gotText.getText().toString();
-                        String wantedString = wantedText.getText().toString();
-                        network.sendUserFeedbackRequest(UserFeedbackData.newBuilder().setMessage(gotString + wantedString).build());
-                    }
-                })
-                .setNegativeButton(R.string.betaDialogButtonLeft, new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog, int id) {
-                    }
-                });
-
-        AlertDialog alertDialog = betaDialogBuilder.create();
-        alertDialog.show();
-        return true;
     }
 
     @Override

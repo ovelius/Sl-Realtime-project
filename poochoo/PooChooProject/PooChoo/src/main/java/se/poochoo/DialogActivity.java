@@ -31,14 +31,12 @@ public class DialogActivity extends Activity {
     private SelectionUserDataSource selectedData;
     private Messages.SmartListData listData;
 
-    final Context context = this;
-
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        //setContentView(R.layout.dialog);
         selectedData = new SelectionUserDataSource(DialogActivity.this);
         selectedData.open();
-        //setContentView(R.layout.dialog);
         Intent dialogintent = getIntent();
         try {
             listData = Messages.SmartListData.parseFrom(dialogintent.getByteArrayExtra(SMART_LIST_DATA_EXTRA));
@@ -77,7 +75,7 @@ public class DialogActivity extends Activity {
         int departureType = RowItem.TRAFFIC_TYPE_TO_ICON.get(listItem.getTrafficType());
         departureDialogHeaderTypeImageView.setImageResource(departureType);
 
-        final AlertDialog.Builder departureDialogBuilder = new AlertDialog.Builder(context);
+        final AlertDialog.Builder departureDialogBuilder = new AlertDialog.Builder(this);
         LayoutInflater departureDialogInflater = this.getLayoutInflater();
         final View view = departureDialogInflater.inflate(R.layout.dialog, null);
 

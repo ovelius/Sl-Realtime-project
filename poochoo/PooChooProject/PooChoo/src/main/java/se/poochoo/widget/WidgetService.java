@@ -150,7 +150,7 @@ public class WidgetService extends RemoteViewsService implements
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        if (intent.hasExtra(AppWidgetManager.EXTRA_APPWIDGET_ID)) {
+        if (intent != null && intent.hasExtra(AppWidgetManager.EXTRA_APPWIDGET_ID)) {
             updateWidget(intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID));
         }
         return Service.START_STICKY; // Maybe START_REDELIVER_INTENT instead.

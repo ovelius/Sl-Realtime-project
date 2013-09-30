@@ -7,9 +7,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.widget.RemoteViews;
-import android.widget.Toast;
 
-import se.poochoo.MainActivity;
+import se.poochoo.DialogActivity;
 import se.poochoo.R;
 
 public class SimpleWidgetProvider extends AppWidgetProvider {
@@ -35,6 +34,14 @@ public class SimpleWidgetProvider extends AppWidgetProvider {
         return intent;
     }
 
+    private void setListViewPendingIntent(Context context, RemoteViews views) {
+        Intent clickIntent = new Intent(context, DialogActivity.class);
+        PendingIntent pendingIntent = PendingIntent.getActivity(context, 0,
+                clickIntent, PendingIntent.FLAG_UPDATE_CURRENT);
+        views.setPendingIntentTemplate(R.id.widgetList, pendingIntent);
+        views.setOnClickFillInIntent(R.id.entireWidget, new Intent());
+    }
+
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager,
                          int[] widgetIds) {
@@ -42,8 +49,8 @@ public class SimpleWidgetProvider extends AppWidgetProvider {
           RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget);
           PendingIntent actionPendingIntent =
               createPendingIntentAction(context, ACTION_UPDATE_WIDGET, widgetId);
-
           views.setRemoteAdapter(R.id.widgetList, createRemoteListAdapterIntent(context, widgetId));
+          setListViewPendingIntent(context, views);
           views.setEmptyView(R.id.widgetList, R.id.no_items);
           views.setOnClickPendingIntent(R.id.widgetUpdate, actionPendingIntent);
           appWidgetManager.updateAppWidget(widgetId, views);
