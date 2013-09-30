@@ -35,6 +35,7 @@ public class DepartureCard extends Card implements View.OnClickListener {
 
     private final Messages.SmartListData smartListData;
     private OnCardClickListener listener;
+    private float swipeSensitivity = 1.0f;
 
     private DepartureCard(Messages.SmartListData smartListData, int typeimage, String timetext, String stationtext, String directiontext, String messagetext, String rowdebugtext){
         super(typeimage, timetext, stationtext, directiontext, messagetext, rowdebugtext);
@@ -60,9 +61,14 @@ public class DepartureCard extends Card implements View.OnClickListener {
         } else {
             ((TextView) view.findViewById(R.id.rowdebugtext)).setText(rowdebugtext);
         }
-
-
         return view;
+    }
+
+    @Override
+    public void onClick(View view) {
+        if (listener != null) {
+            listener.onClick(this);
+        }
     }
 
     public Messages.DataSelector getSelector() {
@@ -73,11 +79,9 @@ public class DepartureCard extends Card implements View.OnClickListener {
         return smartListData;
     }
 
-    @Override
-    public void onClick(View view) {
-        if (listener != null) {
-            listener.onClick(this);
-        }
+
+    public Messages.SmartListData getSmartListData() {
+        return smartListData;
     }
 
     public OnCardClickListener getListener() {
@@ -86,5 +90,19 @@ public class DepartureCard extends Card implements View.OnClickListener {
 
     public void setListener(OnCardClickListener listener) {
         this.listener = listener;
+    }
+
+    @Override
+    public boolean isSwipeable() {
+        return super.isSwipeable();
+    }
+
+    @Override
+    public float getSwipeSensitivity() {
+        return swipeSensitivity;
+    }
+
+    public void setSwipeSensitivity(float swipeSensitivity) {
+        this.swipeSensitivity = swipeSensitivity;
     }
 }

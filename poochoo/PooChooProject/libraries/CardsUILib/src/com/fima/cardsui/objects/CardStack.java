@@ -128,14 +128,11 @@ public class CardStack extends AbstractCard {
 						cardView, card, new OnDismissCallback() {
 
 							@Override
-							public void onDismiss(View view, Object token) {
-								Card c = (Card) token;
+							public void onDismiss(View view, Card card) {
 								// call onCardSwiped() listener
-								c.OnSwipeCard();
-								cards.remove(c);
-
+                                card.OnSwipeCard();
+								cards.remove(card);
 								mAdapter.setItems(mStack, getPosition());
-
 								// refresh();
 								mAdapter.notifyDataSetChanged();
 

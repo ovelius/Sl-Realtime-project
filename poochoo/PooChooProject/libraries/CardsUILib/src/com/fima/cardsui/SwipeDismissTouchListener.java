@@ -24,47 +24,13 @@ import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 
+import com.fima.cardsui.objects.Card;
 import com.nineoldandroids.animation.Animator;
 import com.nineoldandroids.animation.Animator.AnimatorListener;
 import com.nineoldandroids.animation.AnimatorListenerAdapter;
 import com.nineoldandroids.animation.ValueAnimator;
 import com.nineoldandroids.view.ViewHelper;
 
-/**
- * A {@link android.view.View.OnTouchListener} that makes any {@link View}
- * dismissable when the user swipes (drags her finger) horizontally across the
- * view.
- * 
- * <p>
- * <em>For {@link android.widget.ListView} list items that don't manage their own touch events
- * (i.e. you're using
- * {@link android.widget.ListView#setOnItemClickListener(android.widget.AdapterView.OnItemClickListener)}
- * or an equivalent listener on {@link android.app.ListActivity} or
- * {@link android.app.ListFragment}, use {@link SwipeDismissListViewTouchListener} instead.</em>
- * </p>
- * 
- * <p>
- * Example usage:
- * </p>
- * 
- * <pre>
- * view.setOnTouchListener(new SwipeDismissTouchListener(view, null, // Optional
- * 																	// token/cookie
- * 																	// object
- * 		new SwipeDismissTouchListener.OnDismissCallback() {
- * 			public void onDismiss(View view, Object token) {
- * 				parent.removeView(view);
- * 			}
- * 		}));
- * </pre>
- * 
- * <p>
- * This class Requires API level 12 or later due to use of
- * {@link android.view.ViewPropertyAnimator}.
- * </p>
- * 
- * @see SwipeDismissListViewTouchListener
- */
 public class SwipeDismissTouchListener implements View.OnTouchListener {
 	// Cached ViewConfiguration and system-wide constant values
 	private int mSlop;
@@ -78,9 +44,9 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
 	private int mViewWidth = 1; // 1 and not 0 to prevent dividing by zero
 
 	// Transient properties
+    private Card mCard;
 	private float mDownX;
 	private boolean mSwiping;
-	private Object mToken;
 	private VelocityTracker mVelocityTracker;
 	private float mTranslationX;
 
@@ -90,40 +56,19 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
 	 * was created.
 	 */
 	public interface OnDismissCallback {
-		/**
-		 * Called when the user has indicated they she would like to dismiss the
-		 * view.
-		 * 
-		 * @param view
-		 *            The originating {@link View} to be dismissed.
-		 * @param token
-		 *            The optional token passed to this object's constructor.
-		 */
-		public void onDismiss(View view, Object token);
+		public void onDismiss(View view, Card card);
 	}
 
-	/**
-	 * Constructs a new swipe-to-dismiss touch listener for the given view.
-	 * 
-	 * @param view
-	 *            The view to make dismissable.
-	 * @param token
-	 *            An optional token/cookie object to be passed through to the
-	 *            callback.
-	 * @param callback
-	 *            The callback to trigger when the user has indicated that she
-	 *            would like to dismiss this view.
-	 */
-	public SwipeDismissTouchListener(View view, Object token,
+	public SwipeDismissTouchListener(View view, Card card,
 			OnDismissCallback callback) {
 		ViewConfiguration vc = ViewConfiguration.get(view.getContext());
 		mSlop = vc.getScaledTouchSlop() * 2;
-		mMinFlingVelocity = vc.getScaledMinimumFlingVelocity();
+		mMinFlingVelocity = (int)(vc.getScaledMinimumFlingVelocity() / card.getSwipeSensitivity());
 		mMaxFlingVelocity = vc.getScaledMaximumFlingVelocity();
 		mAnimationTime = view.getContext().getResources()
 				.getInteger(android.R.integer.config_shortAnimTime);
 		mView = view;
-		mToken = token;
+        mCard = card;
 		mCallback = callback;
 	}
 
@@ -131,7 +76,6 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
 	public boolean onTouch(View view, MotionEvent motionEvent) {
 		// offset because the view is translated during swipe
 		motionEvent.offsetLocation(mTranslationX, 0);
-
 		if (mViewWidth < 2) {
 			mViewWidth = mView.getWidth();
 		}
@@ -142,7 +86,6 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
 			mDownX = motionEvent.getRawX();
 			mVelocityTracker = VelocityTracker.obtain();
 			mVelocityTracker.addMovement(motionEvent);
-			//view.onTouchEvent(motionEvent);
 			return false;
 		}
 
@@ -150,7 +93,6 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
 			if (mVelocityTracker == null) {
 				break;
 			}
-
 			float deltaX = motionEvent.getRawX() - mDownX;
 			mVelocityTracker.addMovement(motionEvent);
 			mVelocityTracker.computeCurrentVelocity(1000);
@@ -167,7 +109,6 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
 				dismissRight = mVelocityTracker.getXVelocity() > 0;
 			}
 			if (dismiss) {
-				// dismiss
 				animate(mView)
 						.translationX(dismissRight ? mViewWidth : -mViewWidth)
 						.alpha(0).setDuration(mAnimationTime)
@@ -175,25 +116,19 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
 
 							@Override
 							public void onAnimationStart(Animator arg0) {
-								// TODO Auto-generated method stub
-
 							}
 
 							@Override
 							public void onAnimationRepeat(Animator arg0) {
-								// TODO Auto-generated method stub
-
 							}
 
 							@Override
 							public void onAnimationEnd(Animator arg0) {
 								performDismiss();
-
 							}
 
 							@Override
 							public void onAnimationCancel(Animator arg0) {
-								// TODO Auto-generated method stub
 
 							}
 						});
@@ -266,7 +201,7 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
 		animator.addListener(new AnimatorListenerAdapter() {
 			@Override
 			public void onAnimationEnd(Animator animation) {
-				mCallback.onDismiss(mView, mToken);
+				mCallback.onDismiss(mView, mCard);
 				// Reset view presentation
 				setAlpha(mView, 1f);
 				ViewHelper.setTranslationX(mView, 0);

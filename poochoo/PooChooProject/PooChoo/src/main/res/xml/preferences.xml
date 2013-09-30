@@ -17,4 +17,14 @@
         android:entryValues="@array/preference_language_values"
         android:defaultValue="@string/preference_language_default" />
 
+    <!-- these below are temporary debug settings built to make it easier to test stuff -->
+    <EditTextPreference
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:defaultValue="1.0"
+        android:inputType="numberDecimal"
+        android:key="swipe_factor"
+        android:maxLength="4"
+        android:title="Swipiness"
+        android:summary="How easy it is to swipe a card away, lower value = harder" />
 </PreferenceScreen>

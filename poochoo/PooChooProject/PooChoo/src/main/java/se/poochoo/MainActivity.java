@@ -2,7 +2,6 @@ package se.poochoo;
 
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentSender;
@@ -16,10 +15,7 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.AdapterView;
-import android.widget.AdapterView.OnItemClickListener;
 import android.widget.EditText;
-import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.Toast;
@@ -30,7 +26,6 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GooglePlayServicesClient;
 import com.google.android.gms.location.LocationClient;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import se.poochoo.cardsui.DepartureCard;
@@ -38,7 +33,6 @@ import se.poochoo.cardsui.TaxiCard;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
 import se.poochoo.proto.Messages.UserFeedbackData;
-import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.SmartRequest;
@@ -103,7 +97,6 @@ public class MainActivity extends Activity  implements
     @Override
     public void onResume() {
         super.onResume();
-        showToast("Waiting for location");
         SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
         debugSetting = sharedPrefs.getBoolean("preference_debug", true);
     }
@@ -223,12 +216,17 @@ public class MainActivity extends Activity  implements
     }
 
     private void processServerResponse(SmartResponse response) {
+        // So we can fine tune it.
+        SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
+        Float swipeSensitivity = Float.valueOf(sharedPrefs.getString("swipe_factor", "1.0f"));
+
         listItems = response.getListDataList();
         mCardView.clearCards();
         for (SmartListData listDataItem :  listItems) {
             DepartureCard departureCard = DepartureCard.fromSmartListDataProto(listDataItem);
             departureCard.setOnCardSwipedListener(this);
             departureCard.setListener(this);
+            departureCard.setSwipeSensitivity(swipeSensitivity);
             mCardView.addCard(departureCard);
         }
         mCardView.addCard(new TaxiCard());
