@@ -4,6 +4,7 @@ import java.util.Comparator;
 
 import se.locutus.db.PositionMapping;
 import se.locutus.db.TrafficTypes.TrafficType;
+import se.locutus.util.Debug;
 import se.poochoo.RankedStop;
 import se.poochoo.RankedStop.Matches;
 import se.poochoo.VariableValues;
@@ -21,6 +22,7 @@ import se.poochoo.proto.Messages.SmartResponse;
 
 public class PositionMappingComparator implements Comparator<RankedStop>{
 
+  private final static int CUTOFF_SCORE = -Integer.MAX_VALUE / 2;
   private final SelectionTypeMap selectionTypeMap;
   private final SelectionDeviceData deviceData;
   private final SearchQuery searchQuery;
@@ -76,14 +78,14 @@ public class PositionMappingComparator implements Comparator<RankedStop>{
     return trafficTypeScore;
   }
 
-  public static int scoreByDistance(SelectionDeviceData deviceData, PositionMapping position, Score.Builder scoreBuilder) {
+  public static int scoreByDistance(SelectionDeviceData deviceData, PositionMapping mapping, Score.Builder scoreBuilder) {
     int locationScore = 0;
     if (deviceData.hasPosition()) {
       // TODO: Decrease with accuracy.
       Position userPosition = deviceData.getPosition();
-      int distanceInMeters = (int) position.getRealDistance(userPosition.getLat(), userPosition.getLng());
+      int distanceInMeters = (int) mapping.getRealDistance(userPosition.getLat(), userPosition.getLng());
       if (distanceInMeters > VariableValues.getCurrentScoreFor(Variable.STOP_NEAR_CUTOFF_METERS)) {
-        locationScore -= Integer.MIN_VALUE / 2 ;
+        return CUTOFF_SCORE;
       } else {
         // Assign negative score according to distance.
         int distanceScore = (distanceInMeters * VariableValues.getCurrentScoreFor(Variable.SCORE_PER_KM)) / 1000;
@@ -115,6 +117,9 @@ public class PositionMappingComparator implements Comparator<RankedStop>{
 
     int distanceScore = scoreByDistance(deviceData, position, null);
     addScoreDebug(stopScoreBuilder, ScoreType.DISTANCE, distanceScore);
+    if (distanceScore == CUTOFF_SCORE) {
+      positionRanking.addMatch(Matches.TOO_FAR_AWAY);
+    }
 
     int searchQueryScore = scoreBySearchQuery(positionRanking);
     addScoreDebug(stopScoreBuilder, ScoreType.SEARCH_QUERY, searchQueryScore);
@@ -133,10 +138,8 @@ public class PositionMappingComparator implements Comparator<RankedStop>{
     return totalScore;
   }
 
-
   @Override
   public int compare(RankedStop first, RankedStop second) {
     return score(second) - score(first);
   }
-
 }

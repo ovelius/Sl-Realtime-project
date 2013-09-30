@@ -10,6 +10,7 @@ public class RankedStop {
   public enum Matches {
     NAME_MATCH,
     DEPARTURE_MATCH,
+    TOO_FAR_AWAY,
   }
   private PositionMapping positionMapping;
   private Set<Matches> rankMatches = new HashSet<Matches>();
@@ -37,11 +38,15 @@ public class RankedStop {
     return positionMapping;
   }
 
+  public boolean shouldLoadDepartures() {
+    return !rankMatches.contains(Matches.TOO_FAR_AWAY);
+  }
+
   @Override
   public int hashCode() {
     return positionMapping.hashCode();
   }
-  
+
   @Override
   public boolean equals(Object o) {
     if (o instanceof RankedStop) {
