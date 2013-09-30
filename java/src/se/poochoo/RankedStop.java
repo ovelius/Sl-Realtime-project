@@ -5,7 +5,7 @@ import java.util.Set;
 
 import se.locutus.db.PositionMapping;
 
-public class PositionMappingRanking {
+public class RankedStop {
 
   public enum Matches {
     NAME_MATCH,
@@ -14,7 +14,7 @@ public class PositionMappingRanking {
   private PositionMapping positionMapping;
   private Set<Matches> rankMatches = new HashSet<Matches>();
 
-  public PositionMappingRanking(PositionMapping positionMapping) {
+  public RankedStop(PositionMapping positionMapping) {
     if (positionMapping == null) {
       throw new NullPointerException();
     }
@@ -44,8 +44,8 @@ public class PositionMappingRanking {
   
   @Override
   public boolean equals(Object o) {
-    if (o instanceof PositionMappingRanking) {
-      return ((PositionMappingRanking)o).positionMapping.equals(positionMapping);
+    if (o instanceof RankedStop) {
+      return ((RankedStop)o).positionMapping.equals(positionMapping);
     }
     return false;
   }

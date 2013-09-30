@@ -16,6 +16,7 @@ import se.locutus.Autocomplete;
 import se.locutus.connection.RPCStat;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.Debug;
+import se.locutus.util.ExceptionTracker;
 
 public class PositionCache implements RPCStat {
 
@@ -107,6 +108,7 @@ public class PositionCache implements RPCStat {
       }
       st.close();
     } catch (SQLException e) {
+      ExceptionTracker.reportException(e);
       e.printStackTrace();
     }
     return stops;
@@ -125,6 +127,7 @@ public class PositionCache implements RPCStat {
       }
       st.close();
     } catch (SQLException e) {
+      ExceptionTracker.reportException(e);
       e.printStackTrace();
     }
     return stops;
@@ -149,7 +152,7 @@ public class PositionCache implements RPCStat {
       }
       st.close();
     } catch (SQLException e) {
-      // TODO Auto-generated catch block
+      ExceptionTracker.reportException(e);
       e.printStackTrace();
     }
     return stops;
@@ -193,6 +196,7 @@ public class PositionCache implements RPCStat {
         }
       st.close();
     } catch (SQLException e) {
+      ExceptionTracker.reportException(e);
       e.printStackTrace();
     }
     return stops;

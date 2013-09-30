@@ -1,7 +1,8 @@
-<%@ page isErrorPage="true" import="java.io.*, java.util.Map, se.locutus.util.Stat" contentType="application/json"%>
+<%@ page isErrorPage="true" import="java.io.*, java.util.Map, se.locutus.util.*" contentType="application/json"%>
 
 <% 
 Stat.execption(exception);
+ExceptionTracker.reportException(exception);
 StackTraceElement[] trace =  exception.getStackTrace();
 Map<String, String[]> parameters = request.getParameterMap();
 System.err.println("Ooga booga error at /" + request.getRequestURI());

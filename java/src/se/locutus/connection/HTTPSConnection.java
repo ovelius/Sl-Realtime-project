@@ -11,6 +11,7 @@ import javax.net.ssl.SSLSocketFactory;
 import javax.servlet.http.HttpServletRequest;
 
 import se.locutus.util.Debug;
+import se.locutus.util.ExceptionTracker;
 
 public class HTTPSConnection extends Thread {
 
@@ -156,6 +157,7 @@ public class HTTPSConnection extends Thread {
         }
       }
     } catch (Exception e) {
+      ExceptionTracker.reportException(e);
       failed++;
       e.printStackTrace();
     }
@@ -177,6 +179,7 @@ public class HTTPSConnection extends Thread {
       out.write("\r\n"); // end of HTTP request */
       out.flush();
     } catch(IOException e) {
+      ExceptionTracker.reportException(e);
       e.printStackTrace();
       close();
       return "";
@@ -188,6 +191,7 @@ public class HTTPSConnection extends Thread {
         wait(15000);
         data = requestData;
       } catch (InterruptedException e) {
+        ExceptionTracker.reportException(e);
         close();
         e.printStackTrace();
       }

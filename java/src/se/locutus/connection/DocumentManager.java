@@ -17,6 +17,7 @@ import org.xml.sax.SAXException;
 import se.locutus.util.Constants;
 import se.locutus.util.Debug;
 import se.locutus.util.Entry;
+import se.locutus.util.ExceptionTracker;
 import se.locutus.util.TimedDataSample;
 
 public class DocumentManager implements RPCStat {
@@ -67,12 +68,13 @@ public class DocumentManager implements RPCStat {
       mockedDocument = instance.factory.newDocumentBuilder()
           .parse(new InputSource(new StringReader(data)));
     } catch (ParserConfigurationException e) {
+      ExceptionTracker.reportException(e);
       e.printStackTrace();
     } catch (SAXException e) {
-      // TODO Auto-generated catch block
+      ExceptionTracker.reportException(e);
       e.printStackTrace();
     } catch (IOException e) {
-      // TODO Auto-generated catch block
+      ExceptionTracker.reportException(e);
       e.printStackTrace();
     }
   }
@@ -84,10 +86,13 @@ public class DocumentManager implements RPCStat {
       mockedDocument = instance.factory.newDocumentBuilder()
           .parse(new FileInputStream(file));
     } catch (ParserConfigurationException e) {
+      ExceptionTracker.reportException(e);
       e.printStackTrace();
     } catch (SAXException e) {
+      ExceptionTracker.reportException(e);
       e.printStackTrace();
     } catch (IOException e) {
+      ExceptionTracker.reportException(e);
       e.printStackTrace();
     }
   }
@@ -131,12 +136,15 @@ public class DocumentManager implements RPCStat {
         return d;
       }
     } catch (SAXException e) {
+      ExceptionTracker.reportException(e);
       Debug.print(DocumentManager.class, "Could not parse document:"+e.toString());
       e.printStackTrace();
     } catch (IOException e) {
+      ExceptionTracker.reportException(e);
       Debug.print(DocumentManager.class, "Could not load document:"+e.toString());
       e.printStackTrace();
     } catch (ParserConfigurationException e) {
+      ExceptionTracker.reportException(e);
       Debug.print(DocumentManager.class, "Bad parser configuration:"+e.toString());
       e.printStackTrace();
     }
@@ -168,6 +176,7 @@ public class DocumentManager implements RPCStat {
       try {
         instance = new DocumentManager();
       } catch (ParserConfigurationException e) {
+        ExceptionTracker.reportException(e);
         // TODO Auto-generated catch block
         e.printStackTrace();
       }
@@ -183,6 +192,7 @@ public class DocumentManager implements RPCStat {
         try {
           sleep(delay);
         } catch (InterruptedException e) {
+          ExceptionTracker.reportException(e);
           e.printStackTrace();
         }
         long time = System.currentTimeMillis();

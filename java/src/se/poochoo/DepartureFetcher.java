@@ -54,11 +54,11 @@ public class DepartureFetcher {
     }
   }
 
-  public Map<Long, StopDepartures> getDeparturesFor(List<PositionMappingRanking> stops,
+  public Map<Long, StopDepartures> getDeparturesFor(List<RankedStop> stops,
       SmartResponse.Builder response) {
     HashMap<Long, StopDepartures> resultMap = new HashMap<Long, StopDepartures>();
     // TODO: Return early instead of loading all the data.
-    for (PositionMappingRanking positionRanking : stops) {
+    for (RankedStop positionRanking : stops) {
       long sid = positionRanking.getPositionMapping().getSid();
       resultMap.put(sid, forSingleStop(sid));
       if (response != null) {

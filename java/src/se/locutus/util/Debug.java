@@ -32,6 +32,8 @@ public class Debug {
         data.put(rpc.getClass().getName(), stat);
       }
     }
+    data.put(ExceptionTracker.class.getSimpleName(), ExceptionTracker.getStatistics());
+
     TreeMap<String,String>stat = new TreeMap<String,String>();
     stat.put("_cmdDebug", ""+debug);
     data.put(Debug.class.getName(), stat);

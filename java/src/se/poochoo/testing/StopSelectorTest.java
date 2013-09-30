@@ -12,7 +12,7 @@ import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.SQLWrapper;
 import se.locutus.util.Debug;
-import se.poochoo.PositionMappingRanking;
+import se.poochoo.RankedStop;
 import se.poochoo.StopSelector;
 import se.poochoo.proto.Messages.SearchQuery;
 import se.poochoo.proto.Messages.SelectionDeviceData;
@@ -57,7 +57,7 @@ public class StopSelectorTest {
                 .setSid(TEST_SID)))
         .build();
 
-    List<PositionMappingRanking> result = selector.selectStopsFromQuery(request, null);
+    List<RankedStop> result = selector.selectStopsFromQuery(request, null);
     assertEquals(1, result.size());
     assertEquals(testMapping, result.get(0).getPositionMapping());
   }
@@ -70,7 +70,7 @@ public class StopSelectorTest {
             .setQuery(expectedMapping.getName()))
         .build();
 
-    List<PositionMappingRanking> result = selector.selectStopsFromQuery(request, null);
+    List<RankedStop> result = selector.selectStopsFromQuery(request, null);
     System.err.println(result);
     assertEquals(1, result.size());
     assertEquals(expectedMapping, result.get(0).getPositionMapping());
@@ -83,12 +83,13 @@ public class StopSelectorTest {
             .setQuery("865"))
         .build();
 
-    List<PositionMappingRanking> result = selector.selectStopsFromQuery(request, null);
+    List<RankedStop> result = selector.selectStopsFromQuery(request, null);
     System.err.println(result);
-    assertEquals(2, result.size());
+    assertEquals(3, result.size());
 
-    assertTrue(containsDepartureLike(result.get(0).getPositionMapping(), "865"));
-    assertTrue(containsDepartureLike(result.get(1).getPositionMapping(), "865"));
+    for (RankedStop mapping : result) {
+      assertTrue(containsDepartureLike(mapping.getPositionMapping(), "865"));
+    }
   }
 
   @Test
@@ -100,10 +101,10 @@ public class StopSelectorTest {
                 .setLng(LNG)))
         .build();
 
-    List<PositionMappingRanking> result = selector.selectStopsFromQuery(request, null);
+    List<RankedStop> result = selector.selectStopsFromQuery(request, null);
     System.err.println(result);
     assertEquals(3, result.size());
-    for (PositionMappingRanking mapping : result) {
+    for (RankedStop mapping : result) {
       float dst = mapping.getPositionMapping().getRealDistance(LAT, LNG);
       assertTrue(dst < 1000);
     }

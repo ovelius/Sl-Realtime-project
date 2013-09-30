@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import se.locutus.util.Debug;
+import se.locutus.util.ExceptionTracker;
 import se.poochoo.DepartureFetcher.StopDepartures;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.ListItem;
@@ -41,6 +42,7 @@ public class SmartRequestHandler {
     try {
       return handleInternal(response, request, debug);
     } catch (Exception exception) {
+      ExceptionTracker.reportException(exception);
       // If there is an error return it.
       response.addAllListData(exceptionPrinter(exception));
       requestExceptionSaver.addSample(request, exception);
@@ -52,7 +54,7 @@ public class SmartRequestHandler {
   private SmartResponse handleInternal(
       SmartResponse.Builder response, SmartRequest request, boolean debug) {
     // Determine what stops we should fetch departures for.
-    List<PositionMappingRanking> stopsToLoadDeparturesFrom =
+    List<RankedStop> stopsToLoadDeparturesFrom =
         stopSelector.selectStopsFromQuery(request, debug ? response : null);
     Debug.printFormat(getClass(), "Selected stops %s", stopsToLoadDeparturesFrom);
 

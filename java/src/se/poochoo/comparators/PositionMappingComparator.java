@@ -4,8 +4,8 @@ import java.util.Comparator;
 
 import se.locutus.db.PositionMapping;
 import se.locutus.db.TrafficTypes.TrafficType;
-import se.poochoo.PositionMappingRanking;
-import se.poochoo.PositionMappingRanking.Matches;
+import se.poochoo.RankedStop;
+import se.poochoo.RankedStop.Matches;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.SelectionTypeMap;
@@ -19,7 +19,7 @@ import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 import se.poochoo.proto.Messages.SelectionUserData;
 import se.poochoo.proto.Messages.SmartResponse;
 
-public class PositionMappingComparator implements Comparator<PositionMappingRanking>{
+public class PositionMappingComparator implements Comparator<RankedStop>{
 
   private final SelectionTypeMap selectionTypeMap;
   private final SelectionDeviceData deviceData;
@@ -50,7 +50,7 @@ public class PositionMappingComparator implements Comparator<PositionMappingRank
     }
   }
 
-  private int scoreBySearchQuery(PositionMappingRanking positionRanking) {
+  private int scoreBySearchQuery(RankedStop positionRanking) {
     int queryScore = 0;
     if (searchQuery != null && searchQuery.hasQuery()) {
       if (positionRanking.hasMatch(Matches.NAME_MATCH)) {
@@ -93,7 +93,7 @@ public class PositionMappingComparator implements Comparator<PositionMappingRank
     return locationScore;
   }
 
-  private int score(PositionMappingRanking positionRanking) {
+  private int score(RankedStop positionRanking) {
 	  PositionMapping position = positionRanking.getPositionMapping();
     // Special case
     if (position.nameIsAllNumbers()) {
@@ -135,7 +135,7 @@ public class PositionMappingComparator implements Comparator<PositionMappingRank
 
 
   @Override
-  public int compare(PositionMappingRanking first, PositionMappingRanking second) {
+  public int compare(RankedStop first, RankedStop second) {
     return score(second) - score(first);
   }
 

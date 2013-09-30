@@ -11,6 +11,7 @@ import se.locutus.departuredata.MetroDeparture;
 import se.locutus.departuredata.MetroDepartures;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
+import se.locutus.util.ExceptionTracker;
 import se.locutus.util.Stat;
 
 public class SynchronousDataFetcher {
@@ -153,6 +154,7 @@ public class SynchronousDataFetcher {
         else 
           deps = new Departures(siteId);
       } catch(Exception e) {
+        ExceptionTracker.reportException(e);
         Debug.print(SynchronousDataFetcher.class,
             "Error fetching data:"+e.toString());
         e.printStackTrace();

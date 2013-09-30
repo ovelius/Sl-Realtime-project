@@ -13,6 +13,7 @@ import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.Departure;
 import se.locutus.util.Debug;
 import se.locutus.util.Distance;
+import se.locutus.util.ExceptionTracker;
 
 public class PositionMapping {
   private static PreparedStatement departures() {
@@ -135,6 +136,7 @@ public class PositionMapping {
         prep.close();
       }
     } catch (SQLException e) {
+      ExceptionTracker.reportException(e);
       e.printStackTrace();
     }
   }
@@ -193,6 +195,7 @@ public class PositionMapping {
       }
       return pos;
     } catch (SQLException e) {
+      ExceptionTracker.reportException(e);
       e.printStackTrace();
       return null;
     }
@@ -239,7 +242,8 @@ public class PositionMapping {
         String sql = "INSERT INTO departures (sid,name) VALUES("+sid+", '"+dep+"');";
         st.executeUpdate(sql);
         st.close();
-      } catch(Exception e){
+      } catch(Exception e) {
+        ExceptionTracker.reportException(e);
       }
     }
   }
@@ -269,6 +273,7 @@ public class PositionMapping {
       sql = "UPDATE position SET trafficTypes = "+this.trafficTypes+" WHERE sid="+this.sid;
       st.executeUpdate(sql);
     } catch(Exception e){
+      ExceptionTracker.reportException(e);
       e.printStackTrace();
     }
   }
@@ -285,6 +290,7 @@ public class PositionMapping {
            "largebox VARCHAR(100) NOT NULL, trafficTypes INT NULL DEFAULT 0 "+
            ")");
     } catch (SQLException e) {
+      ExceptionTracker.reportException(e);
       Debug.print(PositionMapping.class, "Could not create PositionMapping table");
     }
   }
@@ -335,6 +341,7 @@ public class PositionMapping {
       insert.setInt(8, trafficTypes);
       return insert.executeUpdate() == 1;
     } catch (SQLException e) {
+      ExceptionTracker.reportException(e);
       e.printStackTrace();
       return false;
     }
