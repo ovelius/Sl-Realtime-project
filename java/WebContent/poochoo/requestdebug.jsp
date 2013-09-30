@@ -185,8 +185,8 @@ Messages.SelectionDeviceData.Position origin = debugRequest.getDeviceData().getP
         stopItem.content = buildStopToolTip(stopItem);
         markerInfoTip(marker, stopItem.content);
         if (stopItem.loaded) {
-          stopItem.marker.setIcon('http://maps.google.com/mapfiles/ms/icons/green-dot.png');
-          stopItem.marker.setZIndex(google.maps.Marker.MAX_ZINDEX + 1);
+          marker.setIcon('http://maps.google.com/mapfiles/ms/icons/green-dot.png');
+          marker.setZIndex(google.maps.Marker.MAX_ZINDEX + 1);
         }
         return marker;
       }

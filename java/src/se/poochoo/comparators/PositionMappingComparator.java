@@ -4,7 +4,6 @@ import java.util.Comparator;
 
 import se.locutus.db.PositionMapping;
 import se.locutus.db.TrafficTypes.TrafficType;
-import se.locutus.util.Debug;
 import se.poochoo.RankedStop;
 import se.poochoo.RankedStop.Matches;
 import se.poochoo.VariableValues;
