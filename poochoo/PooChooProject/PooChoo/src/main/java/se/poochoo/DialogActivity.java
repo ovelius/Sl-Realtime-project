@@ -9,6 +9,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.CheckBox;
+import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
@@ -26,56 +27,54 @@ import se.poochoo.proto.Messages.DataSelector;
  */
 public class DialogActivity extends Activity {
 
+    public static final String SMART_LIST_DATA_EXTRA = "listData";
     private SelectionUserDataSource selectedData;
     private Messages.SmartListData listData;
-    private DataSelector selector;
 
     final Context context = this;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        selectedData = new SelectionUserDataSource(DialogActivity.this);
+        selectedData.open();
         //setContentView(R.layout.dialog);
         Intent dialogintent = getIntent();
         try {
-            listData = Messages.SmartListData.parseFrom(dialogintent.getByteArrayExtra("listItem"));
+            listData = Messages.SmartListData.parseFrom(dialogintent.getByteArrayExtra(SMART_LIST_DATA_EXTRA));
         } catch (InvalidProtocolBufferException e) {
             e.printStackTrace();
             throw new RuntimeException(e);
         }
-        selector = listData.getSelector();
         Messages.ListItem listItem = listData.getDisplayItem();
-
-//TODO: Theo: Fix the small activity visible on the sides of the dialog :@
-        selectedData = new SelectionUserDataSource(DialogActivity.this);
-        selectedData.open();
 
         LayoutInflater departureDialogTitleInflater = this.getLayoutInflater();
         final View dialog_title = departureDialogTitleInflater.inflate(R.layout.departure_dialog_header, null);
-        CheckBox starDepartureCheckBox = (CheckBox) dialog_title.findViewById(R.id.starDepartureCheckBox);
         ImageView departureDialogHeaderTypeImageView = (ImageView) dialog_title.findViewById(R.id.departureDialogHeaderTypeImageView);
         TextView departureDialogHeaderTextView = (TextView) dialog_title.findViewById(R.id.departureDialogHeaderTextView);
-        //starDepartureCheckBox.setOnCheckedChangeListener(new ...);
+
+        // Configure our star checkbox.
+        boolean isPromoted = selectedData.isPromoted(listData.getSelector());
+        int checkBoxDrawable = isPromoted ? R.drawable.rating_important : R.drawable.rating_not_important;
+        final CheckBox starDepartureCheckBox = (CheckBox) dialog_title.findViewById(R.id.starDepartureCheckBox);
+        starDepartureCheckBox.setButtonDrawable(checkBoxDrawable);
+
+        starDepartureCheckBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
+                if (b) {
+                    selectedData.storeAction(listData.getSelector(), SelectionUserDataSource.SelectionType.PROMOTE);
+                } else {
+                    selectedData.deleteAction(listData.getSelector());
+                }
+                int checkBoxDrawable = b ? R.drawable.rating_important : R.drawable.rating_not_important;
+                starDepartureCheckBox.setButtonDrawable(checkBoxDrawable);
+            }
+        });
 
         departureDialogHeaderTextView.setText(listItem.getStopName() + " for " + listItem.getDepartureName());
 
-        int departureType;
-        switch (listItem.getTrafficType()){
-            case BUS:
-                departureType = R.drawable.icon_traffic_bus;
-                break;
-            case METRO:
-                departureType = R.drawable.icon_traffic_subway;
-                break;
-            case TRAIN:
-                departureType = R.drawable.icon_traffic_train;
-                break;
-            case TRAM:
-                departureType = R.drawable.icon_traffic_tram;
-                break;
-            default:
-                departureType = R.drawable.icon_traffic_unknown;
-        }
+        int departureType = RowItem.TRAFFIC_TYPE_TO_ICON.get(listItem.getTrafficType());
         departureDialogHeaderTypeImageView.setImageResource(departureType);
 
         final AlertDialog.Builder departureDialogBuilder = new AlertDialog.Builder(context);
@@ -128,29 +127,10 @@ public class DialogActivity extends Activity {
         alertDialog.show();
 
     }
-    @Override
-    protected void onStart() {
-        super.onStart();
-        // The activity is about to become visible.
-    }
-    @Override
-    protected void onResume() {
-        super.onResume();
-        // The activity has become visible (it is now "resumed").
-    }
-    @Override
-    protected void onPause() {
-        super.onPause();
-        // Another activity is taking focus (this activity is about to be "paused").
-    }
-    @Override
-    protected void onStop() {
-        super.onStop();
-        // The activity is no longer visible (it is now "stopped")
-    }
+
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        // The activity is about to be destroyed.
+        selectedData.close();
     }
 }

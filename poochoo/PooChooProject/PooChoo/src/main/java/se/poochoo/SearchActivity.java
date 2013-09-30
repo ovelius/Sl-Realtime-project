@@ -231,7 +231,7 @@ public class SearchActivity extends Activity implements
     @Override
     public void onClick(DepartureCard card) {
         Intent dialogIntent = new Intent(this, DialogActivity.class);
-        dialogIntent.putExtra("listItem", card.getListData().toByteArray());
+        dialogIntent.putExtra(DialogActivity.SMART_LIST_DATA_EXTRA, card.getListData().toByteArray());
         startActivity(dialogIntent);
     }
 }

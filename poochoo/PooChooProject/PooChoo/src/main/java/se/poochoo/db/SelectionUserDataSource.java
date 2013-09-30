@@ -72,7 +72,20 @@ public class SelectionUserDataSource {
         return dataBuilder.build();
     }
 
+    public boolean isPromoted(DataSelector selector) {
+        // TODO optimize cursor builder.
+        String metroValue = selector.hasMetro() ? "1" : "0";
+        Cursor cursor = database.rawQuery("SELECT multiplier, selectionType FROM " +SelectionUserDataDb.TABLE_NAME + " WHERE " +
+                SelectionUserDataDb.SID_COLUMN + "= ? AND " +
+                SelectionUserDataDb.RESOURCE_COLUMN + "= ? AND "+
+                SelectionUserDataDb.SELECTION_COLUMN + "= ? AND " +
+                SelectionUserDataDb.METRO_COLUMN + "= ?;",
+                new String[] {String.valueOf(selector.getSid()), String.valueOf(selector.getResourceHash()), String.valueOf(SelectionType.PROMOTE.ordinal()) ,metroValue });
+        return (cursor.moveToFirst());
+    }
+
     private int getCurrentMultiplier(DataSelector selector, SelectionType type) {
+        // TODO optimize cursor builder.
         String metroValue = selector.hasMetro() ? "1" : "0";
         Cursor cursor = database.rawQuery("SELECT multiplier, selectionType FROM " +SelectionUserDataDb.TABLE_NAME + " WHERE " +
                 SelectionUserDataDb.SID_COLUMN + "= ? AND " +
@@ -86,6 +99,16 @@ public class SelectionUserDataSource {
             }
         }
         return 0;
+    }
+
+    public boolean deleteAction(DataSelector selector) {
+        String metroValue = selector.hasMetro() ? "1" : "0";
+        return 1 == database.delete(SelectionUserDataDb.TABLE_NAME,
+                SelectionUserDataDb.SID_COLUMN + "= ? AND " +
+                SelectionUserDataDb.RESOURCE_COLUMN + "= ? AND "+
+                SelectionUserDataDb.METRO_COLUMN + "= ?;",
+                new String[] {String.valueOf(selector.getSid()), String.valueOf(selector.getResourceHash()), metroValue });
+
     }
 
     public int storeAction(DataSelector selector, SelectionType type) {
