@@ -75,6 +75,7 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
 	@Override
 	public boolean onTouch(View view, MotionEvent motionEvent) {
 		// offset because the view is translated during swipe
+        boolean canDismiss = mCard.isSwipeable();
 		motionEvent.offsetLocation(mTranslationX, 0);
 		if (mViewWidth < 2) {
 			mViewWidth = mView.getWidth();
@@ -100,14 +101,16 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
 			float velocityY = Math.abs(mVelocityTracker.getYVelocity());
 			boolean dismiss = false;
 			boolean dismissRight = false;
-			if (Math.abs(deltaX) > mViewWidth / 2) {
-				dismiss = true;
-				dismissRight = deltaX > 0;
-			} else if (mMinFlingVelocity <= velocityX
-					&& velocityX <= mMaxFlingVelocity && velocityY < velocityX) {
-				dismiss = true;
-				dismissRight = mVelocityTracker.getXVelocity() > 0;
-			}
+            if (canDismiss) {
+                if (Math.abs(deltaX) > mViewWidth / 2) {
+                    dismiss = true;
+                    dismissRight = deltaX > 0;
+                } else if (mMinFlingVelocity <= velocityX
+                        && velocityX <= mMaxFlingVelocity && velocityY < velocityX) {
+                    dismiss = true;
+                    dismissRight = mVelocityTracker.getXVelocity() > 0;
+                }
+            }
 			if (dismiss) {
 				animate(mView)
 						.translationX(dismissRight ? mViewWidth : -mViewWidth)
@@ -171,12 +174,14 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
 				ViewHelper.setTranslationX(mView, deltaX);
 
 				// TODO: use an ease-out interpolator or such
-				setAlpha(
-						mView,
-						Math.max(
-								0f,
-								Math.min(1f, 1f - 2f * Math.abs(deltaX)
-										/ mViewWidth)));
+                if (canDismiss) {
+				    setAlpha(
+				    		mView,
+					    	Math.max(
+						    		0f,
+							    	Math.min(1f, 1f - 2f * Math.abs(deltaX)
+								    		/ mViewWidth)));
+                }
 				return true;
 			}
 			break;

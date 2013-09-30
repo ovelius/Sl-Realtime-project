@@ -36,6 +36,7 @@ public class DepartureCard extends Card implements View.OnClickListener {
     private final Messages.SmartListData smartListData;
     private OnCardClickListener listener;
     private float swipeSensitivity = 1.0f;
+    private boolean swipeable = true;
 
     private DepartureCard(Messages.SmartListData smartListData, int typeimage, String timetext, String stationtext, String directiontext, String messagetext, String rowdebugtext){
         super(typeimage, timetext, stationtext, directiontext, messagetext, rowdebugtext);
@@ -94,7 +95,11 @@ public class DepartureCard extends Card implements View.OnClickListener {
 
     @Override
     public boolean isSwipeable() {
-        return super.isSwipeable();
+        return swipeable;
+    }
+
+    public void setSwipeable(boolean swipeable) {
+        this.swipeable = swipeable;
     }
 
     @Override

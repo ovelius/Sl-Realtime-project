@@ -219,6 +219,7 @@ public class MainActivity extends Activity  implements
         // So we can fine tune it.
         SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
         Float swipeSensitivity = Float.valueOf(sharedPrefs.getString("swipe_factor", "1.0f"));
+        int tempCounter = 0;
 
         listItems = response.getListDataList();
         mCardView.clearCards();
@@ -227,6 +228,9 @@ public class MainActivity extends Activity  implements
             departureCard.setOnCardSwipedListener(this);
             departureCard.setListener(this);
             departureCard.setSwipeSensitivity(swipeSensitivity);
+            if ((tempCounter++ % 2) == 0) {
+              departureCard.setSwipeable(false);
+            }
             mCardView.addCard(departureCard);
         }
         mCardView.addCard(new TaxiCard());
