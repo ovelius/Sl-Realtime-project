@@ -311,8 +311,9 @@ public class MainActivity extends Activity  implements
                 .setCancelable(true)
                 .setPositiveButton(R.string.betaDialogButtonRight, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
-                        String message = gotText.getText().toString();
-                        network.sendUserFeedbackRequest(UserFeedbackData.newBuilder().setMessage(message).build());
+                        String gotString = gotText.getText().toString();
+                        String wantedString = wantedText.getText().toString();
+                        network.sendUserFeedbackRequest(UserFeedbackData.newBuilder().setMessage(gotString + wantedString).build());
                     }
                 })
                 .setNegativeButton(R.string.betaDialogButtonLeft, new DialogInterface.OnClickListener() {
