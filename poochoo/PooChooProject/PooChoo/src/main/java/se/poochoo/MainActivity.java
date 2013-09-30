@@ -34,6 +34,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import se.poochoo.cardsui.DepartureCard;
+import se.poochoo.cardsui.TaxiCard;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
 import se.poochoo.proto.Messages.UserFeedbackData;
@@ -230,6 +231,7 @@ public class MainActivity extends Activity  implements
             departureCard.setListener(this);
             mCardView.addCard(departureCard);
         }
+        mCardView.addCard(new TaxiCard());
         mCardView.refresh();
         showToast("Loaded " + listItems.size() + " items from server");
     }
