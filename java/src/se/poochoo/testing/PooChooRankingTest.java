@@ -29,10 +29,14 @@ import se.poochoo.proto.Messages.SmartRequestHeader;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.StopDataSelector;
 import se.poochoo.proto.Messages.ListItem.TrafficType;
+import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 
 public class PooChooRankingTest {
 
   private SmartRequestHandler handler;
+  // Nowhere near our regular stops.
+  private final double LAT = 29.327585;
+  private final double LNG = -18.064957;
 
   private SmartRequest.Builder buildStandardSmartRequest() {
     SmartRequest.Builder builder = SmartRequest.newBuilder()
@@ -50,19 +54,19 @@ public class PooChooRankingTest {
 
   @Before
   public void setup() {
+    Debug.enable();
     handler = new SmartRequestHandler(
         new StopSelector(), new DepartureFetcher(), new DepartureSelector());
     SQLWrapper.testModeOn();
     DepartureStatistics.setEnabled(false);
     PositionCache.enable();
     PositionCache.clear();
-    PositionMapping.injectMappingForTest(1000, "Medborgarplatsen", 19.2, 0, 1);
-
+    PositionMapping.injectMappingForTest(1000, "TestStop1", 19.2, 18.0, 1);
+    PositionMapping.injectMappingForTest(1001, "TestStop2", LNG, LAT, 1);
   }
 
   @Test 
   public void testPromotion() {
-	Debug.enable();
     mockNextDocumentFromFile("./testdata/deps.XML");
 
     SmartRequest.Builder request = buildStandardSmartRequest();
@@ -98,5 +102,25 @@ public class PooChooRankingTest {
             .setMinutesLeft(0) // Test does not allow this :(
             .build(),
         responseItems.get(1).getDisplayItem());
+  }
+
+  @Test
+  public void testPromotionCutoffByDistance() {
+    mockNextDocumentFromFile("./testdata/deps2.XML");
+
+    SmartRequest.Builder request = buildStandardSmartRequest();
+       request.setDeviceData(SelectionDeviceData.newBuilder()
+           .setPosition(Position.newBuilder()
+               .setLat(LAT)
+               .setLng(LNG)))
+       .setUserSelection(SelectionUserData.newBuilder()
+           .addPromotions(StopDataSelector.newBuilder().setSid(1001))
+           .addPromotions(StopDataSelector.newBuilder().setSid(1000)));
+
+    SmartResponse response = handler.handle(request.build());
+    assertNotNull(response);
+    System.err.println(response.toString());
+    List<SmartListData> responseItems = response.getListDataList();
+    assertTrue(responseItems.size() > 0);
   }
 }

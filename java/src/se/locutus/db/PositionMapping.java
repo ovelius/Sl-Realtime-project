@@ -412,4 +412,7 @@ public class PositionMapping {
     return departureCount;
   }
 
+  public String getPosition() {
+    return "lat:" + lat + "lng: " + lng;
+  }
 }
