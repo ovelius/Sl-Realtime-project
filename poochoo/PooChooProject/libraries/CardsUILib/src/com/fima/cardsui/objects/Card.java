@@ -220,10 +220,6 @@ public abstract class Card extends AbstractCard {
 		public void onCardSwiped(Card card, View layout);
 	}
 
-    public boolean isSwipeable() {
-        return true;
-    }
-
     public float getSwipeSensitivity() {
         // Lower = less sensitive to swipe.
         return 1.0f;

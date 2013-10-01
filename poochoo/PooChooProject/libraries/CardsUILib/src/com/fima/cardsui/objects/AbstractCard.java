@@ -10,6 +10,7 @@ public abstract class AbstractCard {
 	protected Boolean hasOverflow, isClickable;
 	protected int imageRes;
 	protected Object data;
+    private boolean swipeable = true;
 
     public abstract View getView(Context context);
 
@@ -55,27 +56,15 @@ public abstract class AbstractCard {
 		return imageRes;
 	}
 
-    //theo is pwning it
-    public int gettypeimage() {
-        return imageRes;
-    }
-    public String gettimetext() {
-        return timetext;
-    }
-    public String getstationtext() {
-        return stationtext;
-    }
-    public String getdirectiontext() {
-        return directiontext;
-    }
-    public String getmessagetext() {
-        return messagetext;
-    }
-    public String getrowdebugtext() {
-        return rowdebugtext;
+    public boolean isSwipeable() {
+        return swipeable;
     }
 
-	/**
+    public void setSwipeable(boolean swipeable) {
+        this.swipeable = swipeable;
+    }
+
+  	/**
 	 * @return the data
 	 */
 	public Object getData() {
