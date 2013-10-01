@@ -40,9 +40,9 @@
     <string name="betaDialogButtonLeft">Cancel</string>
     <string name="betaDialogButtonRight">Send</string>
 
-    <string name="departureDialogButtonRight">OK</string>
-    <string name="departureDialogButtonMiddle">Noke?</string>
-    <string name="departureDialogButtonLeft">NO</string>
+    <string name="departureDialogButtonRight">Okey</string>
+    <string name="departureDialogButtonMiddle">Map</string>
+    <string name="departureDialogButtonLeft">Similar</string>
 
 
 </resources>

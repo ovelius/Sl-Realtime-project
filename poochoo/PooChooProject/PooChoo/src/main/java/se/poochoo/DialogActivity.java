@@ -70,7 +70,8 @@ public class DialogActivity extends Activity {
             }
         });
 
-        departureDialogHeaderTextView.setText(listItem.getStopName() + " for " + listItem.getDepartureName());
+        final String stopAndDepartureName = listItem.getStopName() + " for " + listItem.getDepartureName();
+        departureDialogHeaderTextView.setText(stopAndDepartureName);
 
         int departureType = RowItem.TRAFFIC_TYPE_TO_ICON.get(listItem.getTrafficType());
         departureDialogHeaderTypeImageView.setImageResource(departureType);
@@ -102,6 +103,7 @@ public class DialogActivity extends Activity {
                 .setCancelable(true)
                 .setPositiveButton(R.string.departureDialogButtonRight, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
+
                         DialogActivity.this.finish();
                     }
                 })
@@ -112,6 +114,9 @@ public class DialogActivity extends Activity {
                 })
                 .setNegativeButton(R.string.departureDialogButtonLeft, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
+                        Intent searchintent = new Intent(DialogActivity.this, SearchActivity.class);
+                        searchintent.putExtra("stopAndDepartureName", stopAndDepartureName);
+                        startActivity(searchintent);
                         DialogActivity.this.finish();
                     }
                 })
