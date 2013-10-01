@@ -2,6 +2,7 @@ package se.poochoo.testing;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 import java.util.List;
 
@@ -14,6 +15,8 @@ import se.locutus.db.SQLWrapper;
 import se.locutus.util.Debug;
 import se.poochoo.RankedStop;
 import se.poochoo.StopSelector;
+import se.poochoo.VariableValues;
+import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.SearchQuery;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SelectionUserData;
@@ -85,7 +88,7 @@ public class StopSelectorTest {
 
     List<RankedStop> result = selector.selectStopsFromQuery(request, null);
     System.err.println(result);
-    assertEquals(3, result.size());
+    assertEquals(5, result.size());
 
     for (RankedStop mapping : result) {
       assertTrue(containsDepartureLike(mapping.getPositionMapping(), "865"));
@@ -94,6 +97,7 @@ public class StopSelectorTest {
 
   @Test
   public void testSelectByPosition() {
+    int maxExpectedDistance = 1300;
     SmartRequest request = SmartRequest.newBuilder()
         .setDeviceData(SelectionDeviceData.newBuilder()
             .setPosition(SelectionDeviceData.Position.newBuilder()
@@ -103,10 +107,12 @@ public class StopSelectorTest {
 
     List<RankedStop> result = selector.selectStopsFromQuery(request, null);
     System.err.println(result);
-    assertEquals(3, result.size());
+    assertEquals(VariableValues.getCurrentScoreFor(Variable.MAX_STOPS_TO_SELECT), result.size());
     for (RankedStop mapping : result) {
       float dst = mapping.getPositionMapping().getRealDistance(LAT, LNG);
-      assertTrue(dst < 1000);
+      if (dst > maxExpectedDistance) {
+        fail(mapping + " is more than " +maxExpectedDistance + " meters away from position, was " + dst);
+      }
     }
   }
 }

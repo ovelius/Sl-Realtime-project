@@ -89,10 +89,10 @@ public class StopSelector {
     Collections.sort(stopList, new PositionMappingComparator(
         userData, deviceData, request.getSearchQuery(), response));
 
-    int maxStops = VariableValues.getCurrentScoreFor(Variable.MAX_STOPS_TO_LOAD);
+    int maxToSelect = VariableValues.getCurrentScoreFor(Variable.MAX_STOPS_TO_SELECT);
     List<RankedStop> stopIds = new ArrayList<RankedStop>();
     for (RankedStop mapping : stopList) {
-      if (stopIds.size() >= maxStops) {
+      if (stopIds.size() >= maxToSelect) {
         break;
       }
       stopIds.add(mapping);

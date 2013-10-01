@@ -10,6 +10,7 @@ import se.locutus.db.PositionMapping;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.Departures;
 import se.locutus.departuredata.MetroDepartures;
+import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.StopScore;
 
@@ -54,12 +55,22 @@ public class DepartureFetcher {
     }
   }
 
-  public Map<Long, StopDepartures> getDeparturesFor(List<RankedStop> stops,
+  public Map<Long, StopDepartures> getDeparturesFor(List<RankedStop> stops, boolean searchQuery,
       SmartResponse.Builder response) {
     HashMap<Long, StopDepartures> resultMap = new HashMap<Long, StopDepartures>();
 
+    int maxStops = VariableValues.getCurrentScoreFor(Variable.MAX_STOPS_TO_LOAD);
+
     for (RankedStop positionRanking : stops) {
+      if (resultMap.size() >= maxStops) {
+        break;
+      }
+      // For some reason we should not load this stop.
       if (!positionRanking.shouldLoadDepartures()) {
+        continue;
+      }
+      // User did a search but this stop doesn't seem to be relevant.
+      if (searchQuery && !positionRanking.hasSearchMatches()) {
         continue;
       }
       long sid = positionRanking.getPositionMapping().getSid();

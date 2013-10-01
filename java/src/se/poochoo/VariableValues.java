@@ -8,6 +8,7 @@ public class VariableValues {
   public enum Variable {
     MAX_LIST_ITEMS(50),
     MAX_STOPS_TO_LOAD(3),
+    MAX_STOPS_TO_SELECT(20),
 
     SEARCH_QUERY_STOPS_RETURNED(20),
 
@@ -21,7 +22,7 @@ public class VariableValues {
     SCORE_SEARCH_QUERY_DEPARTURE_CONTAINS_MATCH(300),
     SCORE_TRAIN(150),
     SCORE_TRAM(50),
-    STOP_NEAR_CUTOFF_METERS(50*10*1000);
+    STOP_NEAR_CUTOFF_METERS(7*1000);
 
     public int VALUE;
     private Variable(int value) {

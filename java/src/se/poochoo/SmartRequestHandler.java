@@ -53,6 +53,7 @@ public class SmartRequestHandler {
 
   private SmartResponse handleInternal(
       SmartResponse.Builder response, SmartRequest request, boolean debug) {
+    boolean searchQuery = requestIsSearchQuery(request);
     // Determine what stops we should fetch departures for.
     List<RankedStop> stopsToLoadDeparturesFrom =
         stopSelector.selectStopsFromQuery(request, debug ? response : null);
@@ -60,7 +61,11 @@ public class SmartRequestHandler {
 
     // Load the departures from the stops we selected.
     Map<Long, StopDepartures> allDepartures =
-        departureFetcher.getDeparturesFor(stopsToLoadDeparturesFrom, debug ? response : null);
+        departureFetcher.getDeparturesFor(
+            stopsToLoadDeparturesFrom,
+            searchQuery,
+            debug ? response : null);
+
     Debug.printFormat(getClass(), "Fetched departures for %s stops \n%s",
         allDepartures.size(), allDepartures.keySet());
 
@@ -82,6 +87,13 @@ public class SmartRequestHandler {
     SmartResponse builtResponse = response.build();
     requestReponseSave.addSample(request, builtResponse);
     return response.build();
+  }
+
+  private boolean requestIsSearchQuery(SmartRequest request) {
+    if (request.hasSearchQuery() && request.getSearchQuery().hasQuery()) {
+      return request.getSearchQuery().getQuery().length() > 0;
+    }
+    return false;
   }
 
   private List<SmartListData> exceptionPrinter(Exception exception) {

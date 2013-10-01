@@ -42,6 +42,11 @@ public class RankedStop {
     return !rankMatches.contains(Matches.TOO_FAR_AWAY);
   }
 
+  public boolean hasSearchMatches() {
+    return rankMatches.contains(Matches.DEPARTURE_MATCH)
+        || rankMatches.contains(Matches.NAME_MATCH);
+  }
+
   @Override
   public int hashCode() {
     return positionMapping.hashCode();
