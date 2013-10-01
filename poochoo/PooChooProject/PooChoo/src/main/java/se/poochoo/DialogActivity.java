@@ -34,7 +34,7 @@ public class DialogActivity extends Activity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        //setContentView(R.layout.dialog);
+        setContentView(R.layout.departure_dialog);
         selectedData = new SelectionUserDataSource(DialogActivity.this);
         selectedData.open();
         Intent dialogintent = getIntent();
@@ -86,16 +86,6 @@ public class DialogActivity extends Activity {
         ((TextView)view.findViewById(R.id.dialogMessageTextFirst)).setText("Message from listitem...");
         ((TextView)view.findViewById(R.id.dialogDebugTextFirst)).setText(listItem.getScore().toString());
 
-        final TextView dialogTimeTextSecond = (TextView)view.findViewById(R.id.dialogTimeTextSecond);
-        final ImageButton shareDepartureSecond = (ImageButton)view.findViewById(R.id.shareDepartureSecond);
-        final TextView dialogMessageTextSecond = (TextView)view.findViewById(R.id.dialogMessageTextSecond);
-        final TextView dialogDebugTextSecond = (TextView)view.findViewById(R.id.dialogDebugTextSecond);
-
-        final TextView dialogTimeTextThird = (TextView)view.findViewById(R.id.dialogTimeTextThird);
-        final ImageButton shareDepartureThird = (ImageButton)view.findViewById(R.id.shareDepartureThird);
-        final TextView dialogMessageTextThird = (TextView)view.findViewById(R.id.dialogMessageTextThird);
-        final TextView dialogDebugTextThird = (TextView)view.findViewById(R.id.dialogDebugTextThird);
-
         departureDialogBuilder
                 .setIcon(R.drawable.action_beta)
                 .setCustomTitle(dialog_title)
@@ -109,7 +99,7 @@ public class DialogActivity extends Activity {
                 })
                 .setNeutralButton(R.string.departureDialogButtonMiddle, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
-                        DialogActivity.this.finish();
+                        //DialogActivity.this.finish();
                     }
                 })
                 .setNegativeButton(R.string.departureDialogButtonLeft, new DialogInterface.OnClickListener() {

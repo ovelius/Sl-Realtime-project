@@ -46,7 +46,7 @@
             android:parentActivityName="se.poochoo.MainActivity"/>
         <activity
             android:name="se.poochoo.DialogActivity"
-            android:theme="@android:style/Theme.Holo.Light.Dialog"
+            android:theme="@android:style/Theme.DeviceDefault.Light.Dialog.NoActionBar"
             />
 
         <service android:name="se.poochoo.widget.WidgetService" android:permission="android.permission.BIND_REMOTEVIEWS"></service>
