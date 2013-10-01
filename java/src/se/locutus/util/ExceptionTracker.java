@@ -10,8 +10,15 @@ public class ExceptionTracker {
   private static HashMap<String, Throwable> exceptionSample = new HashMap<String, Throwable>();
 
   private static String toKey(Throwable e) {
-    StackTraceElement stackTrace =  e.getStackTrace()[0];
-    return stackTrace.getFileName() + ":" + stackTrace.getLineNumber();
+    for (StackTraceElement stackTrace : e.getStackTrace()) {
+      if (stackTrace.isNativeMethod() ||
+          stackTrace.getLineNumber() < 0 ||
+          stackTrace.getFileName() == null) {
+        continue;
+      }
+      return stackTrace.getFileName() + ":" + stackTrace.getLineNumber();
+    }
+    return "unkown";
   }
 
   public static synchronized void reportException(Throwable e) {
@@ -43,7 +50,7 @@ public class ExceptionTracker {
       sb.append(":");
       sb.append(el.getLineNumber());
       sb.append("\n");
-      if (count++ > 4) {
+      if (count++ > 10) {
         break;
       }
     }
