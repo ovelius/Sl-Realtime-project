@@ -1,8 +1,6 @@
 package se.poochoo;
 
 import android.app.Activity;
-import android.app.AlertDialog;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentSender;
 import android.content.SharedPreferences;
@@ -10,12 +8,11 @@ import android.location.Location;
 import android.net.Uri;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.view.LayoutInflater;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.EditText;
 import android.widget.Toast;
 
 import com.fima.cardsui.objects.Card;
@@ -30,7 +27,6 @@ import se.poochoo.cardsui.DepartureCard;
 import se.poochoo.cardsui.TaxiCard;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
-import se.poochoo.proto.Messages.UserFeedbackData;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.SmartRequest;
@@ -205,8 +201,7 @@ public class MainActivity extends Activity  implements
                 } else {
                     showToast("Response status != Success");
                 }
-                View dataLoadProgress = findViewById(R.id.dataLoadProgress);
-                dataLoadProgress.setVisibility(View.GONE);
+                findViewById(R.id.dataLoadProgress).setVisibility(View.GONE);
             }
         });
     }
@@ -230,7 +225,9 @@ public class MainActivity extends Activity  implements
         }
         mCardView.addCard(new TaxiCard());
         mCardView.refresh();
-        showToast("Loaded " + listItems.size() + " items from server");
+        if (debugSetting) {
+          showToast("Loaded " + listItems.size() + " items from server");
+        }
     }
 
     @Override
@@ -297,4 +294,6 @@ public class MainActivity extends Activity  implements
         dialogIntent.putExtra(DialogActivity.SMART_LIST_DATA_EXTRA, card.getListData().toByteArray());
         startActivity(dialogIntent);
     }
+
+
 }
