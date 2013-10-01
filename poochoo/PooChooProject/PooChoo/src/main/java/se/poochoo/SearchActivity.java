@@ -52,6 +52,9 @@ public class SearchActivity extends Activity implements
     private boolean debugSetting;
     private CardUI mCardView;
 
+    boolean hadExtras = false;
+    String redirectedFromDialog;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -66,6 +69,12 @@ public class SearchActivity extends Activity implements
         mCardView.setSwipeable(true);
         SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
         debugSetting = sharedPrefs.getBoolean("preference_debug", true);
+
+        Bundle extras = getIntent().getExtras();
+        if (extras != null) {
+            hadExtras = true;
+            redirectedFromDialog = extras.getString("stopAndDepartureName");
+        }
     }
 
     private Messages.SelectionDeviceData.Position getPosition() {
@@ -108,7 +117,6 @@ public class SearchActivity extends Activity implements
         locationClient.connect();
     }
 
-
     @Override
     public boolean onCreateOptionsMenu(Menu searchmenu) {
         MenuInflater inflater = getMenuInflater();
@@ -117,7 +125,7 @@ public class SearchActivity extends Activity implements
         SearchView searchView = (SearchView) searchViewItem.getActionView();
         searchView.setQueryHint("Station name?");
         searchView.setIconifiedByDefault(false);
-        searchView.requestFocus();
+
         final SearchView.OnQueryTextListener queryTextListener = new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextChange(String newText) {
@@ -145,6 +153,14 @@ public class SearchActivity extends Activity implements
         };
 
         searchView.setOnQueryTextListener(queryTextListener);
+
+        if (hadExtras) {
+            //sets the query to whatever was redirected from the dialog. The boolean sets search on/off
+            searchView.setQuery(redirectedFromDialog, true);
+        } else {
+            searchView.requestFocus();
+        }
+
         return true;
     }
 
@@ -156,7 +172,6 @@ public class SearchActivity extends Activity implements
                 showToast("toast? Toast!");
                 break;
             default:
-                showToast("default? default!");
                 SearchActivity.this.finish();
                 break;
         }
