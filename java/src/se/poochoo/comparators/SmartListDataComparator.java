@@ -115,7 +115,7 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
     addScoreDebug(scoreBuilder, ScoreType.TIME, minutesLeftScore);
 
     int distanceScore = PositionMappingComparator.scoreByDistance(
-        deviceData, mapping, null);
+        deviceData, mapping, false, null);
     addScoreDebug(scoreBuilder, ScoreType.DISTANCE, distanceScore);
 
     int searchQueryScore = searchQueryScore(record);
