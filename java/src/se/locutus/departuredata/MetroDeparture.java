@@ -14,7 +14,7 @@ public class MetroDeparture extends Departure {
   private String line1 = "";
 
   public static final Pattern MINMATCH = Pattern.compile("\\s\\d+?\\smin\\.?");
-  public static final Pattern TIMEMATCH = Pattern.compile("\\s(\\d\\d:\\d\\d)");
+  public static final Pattern TIMEMATCH = Pattern.compile("\\s(\\d?\\d:\\d\\d)");
 
   private HashMap<String, Integer> minReplace = new HashMap<String,Integer>();
 

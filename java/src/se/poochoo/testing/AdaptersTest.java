@@ -1,0 +1,147 @@
+package se.poochoo.testing;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.regex.Matcher;
+import org.junit.Before;
+import org.junit.Test;
+import se.locutus.connection.DocumentManager;
+import se.locutus.db.PositionCache;
+import se.locutus.departuredata.MetroDeparture;
+import se.locutus.departuredata.MetroDepartures;
+import se.poochoo.Adapters;
+import se.poochoo.proto.Messages.DataSelector;
+import se.poochoo.proto.Messages.ListItem;
+import se.poochoo.proto.Messages.SmartListData;
+import se.poochoo.proto.Messages.ListItem.TrafficType;
+
+public class AdaptersTest {
+
+  private long SID = 1L;
+  private void mockNextDocumentFromFile(String fileName) {
+    File sourceData = new File(fileName);
+    assertTrue(sourceData.exists());
+    DocumentManager.mockNextDocumentWith(sourceData);
+  }
+
+  @Before
+  public void setup() {
+    PositionCache.disable();
+  }
+
+  @Test
+  public void testSingleMetro() {
+    mockNextDocumentFromFile("./testdata/metro.XML");
+    MetroDepartures metros = new MetroDepartures("11");
+    MetroDeparture metro = (MetroDeparture)metros.getDepartures().get(0);
+
+    SmartListData listData =
+        Adapters.fromMetroDeparture(SID, "ooga", metro, System.currentTimeMillis())
+        .build();
+
+    assertEquals(SmartListData.newBuilder()
+        .setSelector(DataSelector.newBuilder()
+            .setSid(SID)
+            .setResourceHash("18 Farsta strand".hashCode())
+            .setMetro(true))
+        .setDisplayItem(ListItem.newBuilder()
+            .setDepartureTime("3 min")
+            .setDepartureName("18 Farsta strand")
+            .setStopName("ooga")
+            .setMinutesLeft(3)
+            .setTrafficType(TrafficType.METRO))
+        .build(), listData);
+  }
+
+
+  @Test
+  public void testLine2Parsing() {
+    String line2 = "19 Hagsätra  18 min,    18 Farsta strand  3:26";
+    Matcher matcher = Adapters.DEPARTURE_MATCH_MIN.matcher(line2);
+    assertTrue(matcher.find());
+    assertEquals("19 Hagsätra  ", matcher.group(1));
+    assertEquals("18 min", matcher.group(2));
+
+    Matcher matcher2 = Adapters.DEPARTURE_MATCH_TIME_MATCHER.matcher(line2);
+    assertTrue(matcher2.find());
+    assertEquals("18 Farsta strand  ", matcher2.group(1));
+    assertEquals("3:26", matcher2.group(2));
+
+    line2 = "18 Hässelby str.  26 min,    19 Alvik  3:34";
+    matcher = Adapters.DEPARTURE_MATCH_MIN.matcher(line2);
+    assertTrue(matcher.find());
+    assertEquals("18 Hässelby str.  ", matcher.group(1));
+    assertEquals("26 min", matcher.group(2));
+
+    matcher2 = Adapters.DEPARTURE_MATCH_TIME_MATCHER.matcher(line2);
+    assertTrue(matcher2.find());
+    assertEquals("19 Alvik  ", matcher2.group(1));
+    assertEquals("3:34", matcher2.group(2));
+
+    line2 = "18 Hässelby str.  26 min,    19 Alvik  34 min";
+    matcher = Adapters.DEPARTURE_MATCH_MIN.matcher(line2);
+    assertTrue(matcher.find());
+    assertEquals("18 Hässelby str.  ", matcher.group(1));
+    assertEquals("26 min", matcher.group(2));
+
+    assertTrue(matcher.find());
+    assertEquals("19 Alvik  ", matcher.group(1));
+    assertEquals("34 min", matcher.group(2));
+
+    matcher2 = Adapters.DEPARTURE_MATCH_TIME_MATCHER.matcher(line2);
+    assertFalse(matcher2.find());
+  }
+
+  @Test
+  public void testMultipleMetro() {
+    mockNextDocumentFromFile("./testdata/metro.XML");
+    MetroDepartures metros = new MetroDepartures("11");
+    MetroDeparture metro = (MetroDeparture)metros.getDepartures().get(0);
+
+    List<SmartListData.Builder> listDataList = new ArrayList<SmartListData.Builder>();
+    Adapters.listDataListFromMetroDeparture(
+        SID, "ooga", metro, System.currentTimeMillis(), listDataList);
+    assertEquals(3, listDataList.size());
+    assertEquals(SmartListData.newBuilder()
+        .setSelector(DataSelector.newBuilder()
+            .setSid(SID)
+            .setResourceHash("18 Farsta strand".hashCode())
+            .setMetro(true))
+        .setDisplayItem(ListItem.newBuilder()
+            .setDepartureTime("3 min")
+            .setDepartureName("18 Farsta strand")
+            .setStopName("ooga")
+            .setMinutesLeft(3)
+            .setTrafficType(TrafficType.METRO))
+        .build(), listDataList.get(0).build());
+
+    assertEquals(SmartListData.newBuilder()
+        .setSelector(DataSelector.newBuilder()
+            .setSid(SID)
+            .setResourceHash("19 Hagsätra".hashCode())
+            .setMetro(true))
+        .setDisplayItem(ListItem.newBuilder()
+            .setDepartureTime("18 min")
+            .setDepartureName("19 Hagsätra")
+            .setStopName("ooga")
+            .setTrafficType(TrafficType.METRO))
+        .build(), listDataList.get(1).build());
+
+    assertEquals(SmartListData.newBuilder()
+        .setSelector(DataSelector.newBuilder()
+            .setSid(SID)
+            .setResourceHash("18 Farsta strand".hashCode())
+            .setMetro(true))
+        .setDisplayItem(ListItem.newBuilder()
+            .setDepartureTime("3:26")
+            .setDepartureName("18 Farsta strand")
+            .setStopName("ooga")
+            .setTrafficType(TrafficType.METRO))
+        .build(), listDataList.get(2).build());
+  }
+}
