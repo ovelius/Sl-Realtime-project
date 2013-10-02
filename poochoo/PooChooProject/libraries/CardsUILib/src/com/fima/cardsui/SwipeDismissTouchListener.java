@@ -171,7 +171,11 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
 
 			if (mSwiping) {
 				mTranslationX = deltaX;
-				ViewHelper.setTranslationX(mView, deltaX);
+                if (canDismiss) {
+				    ViewHelper.setTranslationX(mView, deltaX);
+                } else {
+                    ViewHelper.setTranslationX(mView, deltaX * 0.6f);
+                }
 
 				// TODO: use an ease-out interpolator or such
                 if (canDismiss) {
