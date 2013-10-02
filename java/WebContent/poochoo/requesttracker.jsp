@@ -1,11 +1,16 @@
-<%@ page language="java"  import="se.poochoo.proto.Messages,se.poochoo.*,se.locutus.servlets.Fetcher,se.locutus.connection.*, java.util.*" contentType="text/html; charset=ISO-8859-1"
+<%@ page language="java"  import="java.io.File, se.poochoo.proto.Messages,se.poochoo.*,se.locutus.servlets.Fetcher,se.locutus.connection.*, java.util.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="UTF-8"%>
 <%
 if (!"goalkeeper".equals(request.getParameter("score"))) {
   response.getWriter().println("ah ah you didn't say the magic word");
   return;
 }
-
+if (request.getParameter("deleteFile") != null) {
+  String fileName = "./" + UserFeedbackHandler.FEEDBACK_DIR + "/" + request.getParameter("deleteFile");
+  if (fileName.lastIndexOf(".") == 0) {
+    new File(fileName).delete();
+  }
+}
 List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
 BucketSaver<Messages.SmartRequest, Messages.SmartResponse> requestReponseSave =
     SmartRequestHandler.getRequestReponseSave(); 
@@ -93,6 +98,7 @@ function toggle(id) {
   <tr>
     <td><%=file%></td>
     <td><a href="./requestdebug.jsp?file=./<%=UserFeedbackHandler.FEEDBACK_DIR + "/" + file%>">Debug query</a><br/></td>
+    <td><a href="?deleteFile=<%=file%>">Delete</a><br/></td>
   </tr>
   <%
   }
