@@ -46,6 +46,7 @@ public class Departures {
         parseDep(nodes.item(i).getChildNodes(), trafficType);
       }
     }
+    // TODO: There is no need to do this...
     Collections.sort(departures);
   }
 

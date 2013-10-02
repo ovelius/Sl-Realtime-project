@@ -10,6 +10,7 @@ import org.w3c.dom.NodeList;
 
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.DepartureStatistics;
+import se.locutus.util.ExceptionTracker;
 
 public class Departure implements Comparable<Departure>{
 
@@ -51,7 +52,7 @@ public class Departure implements Comparable<Departure>{
           d = TIMESTAMP.parse(TimeTabledDateTime);
           timeTableTime = d.getTime();
         } catch (ParseException e) {
-          // TODO Auto-generated catch block
+          ExceptionTracker.reportException(e);
           e.printStackTrace();
         }
       } else if(name.equals("ExpectedDateTime")) {

@@ -15,6 +15,7 @@ import se.locutus.db.TrafficTypes;
 import se.locutus.util.Constants;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
+import se.locutus.util.ExceptionTracker;
 
 public class MetroDepartures extends Departures {
   @Override
@@ -66,6 +67,7 @@ public class MetroDepartures extends Departures {
         }
       }
     } catch (Exception e) {
+      ExceptionTracker.reportException(e);
       Debug.print(getClass(),
           "Error loading metro departures:" + e.getMessage());
       e.printStackTrace();
