@@ -46,7 +46,6 @@ public class SearchActivity extends Activity implements
         DepartureCard.OnCardClickListener {
 
     private List<Messages.SmartListData> listItems;
-    private NetworkInterface network;
     private LocationClient locationClient;
     private SelectionUserDataSource dataStore;
     private boolean debugSetting;
@@ -62,8 +61,6 @@ public class SearchActivity extends Activity implements
         setContentView(R.layout.activity_search);
         dataStore = new SelectionUserDataSource(this);
         dataStore.open();
-        network = new NetworkInterface(this);
-        network.start();
         locationClient = new LocationClient(this, this, this);
         mCardView = (CardUI) findViewById(R.id.cardsview);
         mCardView.setSwipeable(true);
@@ -108,7 +105,7 @@ public class SearchActivity extends Activity implements
     private void loadDataFromServer(Messages.SmartRequest.Builder request) {
         LinearLayout dataLoadProgress = (LinearLayout) findViewById(R.id.dataLoadProgress);
         dataLoadProgress.setVisibility(View.VISIBLE);
-        network.sendRequest(request, 20000, this);
+        NetworkInterface.getInstance(this, true).sendRequest(request, 20000, this);
     }
 
     @Override
@@ -168,7 +165,7 @@ public class SearchActivity extends Activity implements
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
             case R.id.action_beta:
-                DialogHelper.showFeedbackDialog(this, network);
+                DialogHelper.showFeedbackDialog(this);
                 showToast("toast? Toast!");
                 break;
             default:

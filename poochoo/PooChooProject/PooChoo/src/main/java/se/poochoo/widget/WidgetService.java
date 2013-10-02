@@ -37,7 +37,6 @@ public class WidgetService extends RemoteViewsService implements
 
     private static final long STALE_DATA_TIMEOUT = 30*1000;
     private ViewsFactory viewsFactory;
-    private NetworkInterface network;
     private SelectionUserDataSource dataStore;
     private LocationClient locationClient;
     private ClearingTimer clearingTimer;
@@ -83,16 +82,13 @@ public class WidgetService extends RemoteViewsService implements
             dataStore = new SelectionUserDataSource(this);
             dataStore.open();
         }
-        if (network == null) {
-            network = new NetworkInterface(this);
-        }
     }
 
     private void loadNewItems() {
         if (userTriggered) {
             Log.e(this.getClass().toString(), "Loading items on user request");
             ensureNetworkReady();
-            Messages.SmartResponse response = network.sendRequestSynchronous(buildRequest());
+            Messages.SmartResponse response = NetworkInterface.getInstance(this, false).sendRequestSynchronous(buildRequest());
             // TODO: Handle null response
             lastUpdate = System.currentTimeMillis();
             listItems = response.getListDataList();
@@ -167,9 +163,7 @@ public class WidgetService extends RemoteViewsService implements
     @Override
     public void onDestroy() {
         super.onDestroy();
-        if (network != null) {
-          network.close();
-        }
+        NetworkInterface.close();
         if (dataStore != null) {
           dataStore.close();
         }

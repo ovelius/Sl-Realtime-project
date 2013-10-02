@@ -76,7 +76,7 @@ public class NetworkInterface extends Thread {
     private boolean open = true;
     private boolean running = false;
 
-    public NetworkInterface(Context context) {
+    private NetworkInterface(Context context) {
         apiVersion = getApiVersion(context);
         instance = this;
     }
@@ -208,7 +208,14 @@ public class NetworkInterface extends Thread {
         return open && running;
     }
 
-    public void close() {
+    public static synchronized void close() {
+        if (instance != null) {
+            instance.closeInternal();
+            instance = null;
+        }
+    }
+
+    private void closeInternal() {
         open = false;
         instance = null;
         if (udpSocket != null) {

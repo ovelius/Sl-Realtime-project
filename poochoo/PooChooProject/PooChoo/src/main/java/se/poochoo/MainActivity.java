@@ -46,7 +46,6 @@ public class MainActivity extends Activity  implements
         .build();
 
     private List<SmartListData> listItems;
-    private NetworkInterface network;
     private LocationClient locationClient;
     private SelectionUserDataSource dataStore;
     private boolean debugSetting;
@@ -57,8 +56,6 @@ public class MainActivity extends Activity  implements
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        network = new NetworkInterface(this);
-        network.start();
         dataStore = new SelectionUserDataSource(this);
         dataStore.open();
         locationClient = new LocationClient(this, this, this);
@@ -82,7 +79,7 @@ public class MainActivity extends Activity  implements
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        network.close();
+        NetworkInterface.close();
         dataStore.close();
     }
 
@@ -120,7 +117,7 @@ public class MainActivity extends Activity  implements
     private void loadDataFromServer() {
         View dataLoadProgress = findViewById(R.id.dataLoadProgress);
         dataLoadProgress.setVisibility(View.VISIBLE);
-        network.sendRequest(buildRequest(), 20000, this);
+        NetworkInterface.getInstance(this, true).sendRequest(buildRequest(), 20000, this);
     }
 
     private void showToast(final String message) {
@@ -145,7 +142,7 @@ public class MainActivity extends Activity  implements
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
             case R.id.action_beta:
-                DialogHelper.showFeedbackDialog(this, network);
+                DialogHelper.showFeedbackDialog(this);
                 break;
             case R.id.action_search:
                 startActivity(new Intent(this, SearchActivity.class));

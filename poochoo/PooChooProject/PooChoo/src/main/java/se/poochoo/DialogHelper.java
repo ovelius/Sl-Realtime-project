@@ -15,7 +15,8 @@ import se.poochoo.proto.Messages;
  */
 public class DialogHelper {
 
-    public static boolean showFeedbackDialog(Activity context, final NetworkInterface network) {
+    public static boolean showFeedbackDialog(Activity context) {
+        final NetworkInterface network =  NetworkInterface.getInstance(context, true);
         if (!network.canSendFeedback()) {
             return false;
         }
