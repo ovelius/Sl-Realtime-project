@@ -125,6 +125,8 @@ message SmartRequest {
   optional SelectionUserData userSelection = 3;
   // A search query entered by the user.
   optional SearchQuery searchQuery = 5;
+  // Explicit selectors, if set no information in the above query will be used.
+  repeated DataSelector explicitSelector = 6;
   // Return additional debug data.
   optional bool debug = 4;
 }

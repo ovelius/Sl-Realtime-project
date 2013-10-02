@@ -7983,6 +7983,16 @@ public final class Messages {
     se.poochoo.proto.Messages.SearchQuery getSearchQuery();
     se.poochoo.proto.Messages.SearchQueryOrBuilder getSearchQueryOrBuilder();
     
+    // repeated .poochoo.DataSelector explicitSelector = 6;
+    java.util.List<se.poochoo.proto.Messages.DataSelector> 
+        getExplicitSelectorList();
+    se.poochoo.proto.Messages.DataSelector getExplicitSelector(int index);
+    int getExplicitSelectorCount();
+    java.util.List<? extends se.poochoo.proto.Messages.DataSelectorOrBuilder> 
+        getExplicitSelectorOrBuilderList();
+    se.poochoo.proto.Messages.DataSelectorOrBuilder getExplicitSelectorOrBuilder(
+        int index);
+    
     // optional bool debug = 4;
     boolean hasDebug();
     boolean getDebug();
@@ -8068,6 +8078,27 @@ public final class Messages {
       return searchQuery_;
     }
     
+    // repeated .poochoo.DataSelector explicitSelector = 6;
+    public static final int EXPLICITSELECTOR_FIELD_NUMBER = 6;
+    private java.util.List<se.poochoo.proto.Messages.DataSelector> explicitSelector_;
+    public java.util.List<se.poochoo.proto.Messages.DataSelector> getExplicitSelectorList() {
+      return explicitSelector_;
+    }
+    public java.util.List<? extends se.poochoo.proto.Messages.DataSelectorOrBuilder> 
+        getExplicitSelectorOrBuilderList() {
+      return explicitSelector_;
+    }
+    public int getExplicitSelectorCount() {
+      return explicitSelector_.size();
+    }
+    public se.poochoo.proto.Messages.DataSelector getExplicitSelector(int index) {
+      return explicitSelector_.get(index);
+    }
+    public se.poochoo.proto.Messages.DataSelectorOrBuilder getExplicitSelectorOrBuilder(
+        int index) {
+      return explicitSelector_.get(index);
+    }
+    
     // optional bool debug = 4;
     public static final int DEBUG_FIELD_NUMBER = 4;
     private boolean debug_;
@@ -8083,6 +8114,7 @@ public final class Messages {
       deviceData_ = se.poochoo.proto.Messages.SelectionDeviceData.getDefaultInstance();
       userSelection_ = se.poochoo.proto.Messages.SelectionUserData.getDefaultInstance();
       searchQuery_ = se.poochoo.proto.Messages.SearchQuery.getDefaultInstance();
+      explicitSelector_ = java.util.Collections.emptyList();
       debug_ = false;
     }
     private byte memoizedIsInitialized = -1;
@@ -8118,6 +8150,9 @@ public final class Messages {
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         output.writeMessage(5, searchQuery_);
       }
+      for (int i = 0; i < explicitSelector_.size(); i++) {
+        output.writeMessage(6, explicitSelector_.get(i));
+      }
       getUnknownFields().writeTo(output);
     }
     
@@ -8146,6 +8181,10 @@ public final class Messages {
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(5, searchQuery_);
+      }
+      for (int i = 0; i < explicitSelector_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(6, explicitSelector_.get(i));
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -8267,6 +8306,7 @@ public final class Messages {
           getDeviceDataFieldBuilder();
           getUserSelectionFieldBuilder();
           getSearchQueryFieldBuilder();
+          getExplicitSelectorFieldBuilder();
         }
       }
       private static Builder create() {
@@ -8299,8 +8339,14 @@ public final class Messages {
           searchQueryBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000008);
+        if (explicitSelectorBuilder_ == null) {
+          explicitSelector_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000010);
+        } else {
+          explicitSelectorBuilder_.clear();
+        }
         debug_ = false;
-        bitField0_ = (bitField0_ & ~0x00000010);
+        bitField0_ = (bitField0_ & ~0x00000020);
         return this;
       }
       
@@ -8371,7 +8417,16 @@ public final class Messages {
         } else {
           result.searchQuery_ = searchQueryBuilder_.build();
         }
-        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+        if (explicitSelectorBuilder_ == null) {
+          if (((bitField0_ & 0x00000010) == 0x00000010)) {
+            explicitSelector_ = java.util.Collections.unmodifiableList(explicitSelector_);
+            bitField0_ = (bitField0_ & ~0x00000010);
+          }
+          result.explicitSelector_ = explicitSelector_;
+        } else {
+          result.explicitSelector_ = explicitSelectorBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
           to_bitField0_ |= 0x00000010;
         }
         result.debug_ = debug_;
@@ -8402,6 +8457,32 @@ public final class Messages {
         }
         if (other.hasSearchQuery()) {
           mergeSearchQuery(other.getSearchQuery());
+        }
+        if (explicitSelectorBuilder_ == null) {
+          if (!other.explicitSelector_.isEmpty()) {
+            if (explicitSelector_.isEmpty()) {
+              explicitSelector_ = other.explicitSelector_;
+              bitField0_ = (bitField0_ & ~0x00000010);
+            } else {
+              ensureExplicitSelectorIsMutable();
+              explicitSelector_.addAll(other.explicitSelector_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.explicitSelector_.isEmpty()) {
+            if (explicitSelectorBuilder_.isEmpty()) {
+              explicitSelectorBuilder_.dispose();
+              explicitSelectorBuilder_ = null;
+              explicitSelector_ = other.explicitSelector_;
+              bitField0_ = (bitField0_ & ~0x00000010);
+              explicitSelectorBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getExplicitSelectorFieldBuilder() : null;
+            } else {
+              explicitSelectorBuilder_.addAllMessages(other.explicitSelector_);
+            }
+          }
         }
         if (other.hasDebug()) {
           setDebug(other.getDebug());
@@ -8471,7 +8552,7 @@ public final class Messages {
               break;
             }
             case 32: {
-              bitField0_ |= 0x00000010;
+              bitField0_ |= 0x00000020;
               debug_ = input.readBool();
               break;
             }
@@ -8482,6 +8563,12 @@ public final class Messages {
               }
               input.readMessage(subBuilder, extensionRegistry);
               setSearchQuery(subBuilder.buildPartial());
+              break;
+            }
+            case 50: {
+              se.poochoo.proto.Messages.DataSelector.Builder subBuilder = se.poochoo.proto.Messages.DataSelector.newBuilder();
+              input.readMessage(subBuilder, extensionRegistry);
+              addExplicitSelector(subBuilder.buildPartial());
               break;
             }
           }
@@ -8850,22 +8937,208 @@ public final class Messages {
         return searchQueryBuilder_;
       }
       
+      // repeated .poochoo.DataSelector explicitSelector = 6;
+      private java.util.List<se.poochoo.proto.Messages.DataSelector> explicitSelector_ =
+        java.util.Collections.emptyList();
+      private void ensureExplicitSelectorIsMutable() {
+        if (!((bitField0_ & 0x00000010) == 0x00000010)) {
+          explicitSelector_ = new java.util.ArrayList<se.poochoo.proto.Messages.DataSelector>(explicitSelector_);
+          bitField0_ |= 0x00000010;
+         }
+      }
+      
+      private com.google.protobuf.RepeatedFieldBuilder<
+          se.poochoo.proto.Messages.DataSelector, se.poochoo.proto.Messages.DataSelector.Builder, se.poochoo.proto.Messages.DataSelectorOrBuilder> explicitSelectorBuilder_;
+      
+      public java.util.List<se.poochoo.proto.Messages.DataSelector> getExplicitSelectorList() {
+        if (explicitSelectorBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(explicitSelector_);
+        } else {
+          return explicitSelectorBuilder_.getMessageList();
+        }
+      }
+      public int getExplicitSelectorCount() {
+        if (explicitSelectorBuilder_ == null) {
+          return explicitSelector_.size();
+        } else {
+          return explicitSelectorBuilder_.getCount();
+        }
+      }
+      public se.poochoo.proto.Messages.DataSelector getExplicitSelector(int index) {
+        if (explicitSelectorBuilder_ == null) {
+          return explicitSelector_.get(index);
+        } else {
+          return explicitSelectorBuilder_.getMessage(index);
+        }
+      }
+      public Builder setExplicitSelector(
+          int index, se.poochoo.proto.Messages.DataSelector value) {
+        if (explicitSelectorBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureExplicitSelectorIsMutable();
+          explicitSelector_.set(index, value);
+          onChanged();
+        } else {
+          explicitSelectorBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      public Builder setExplicitSelector(
+          int index, se.poochoo.proto.Messages.DataSelector.Builder builderForValue) {
+        if (explicitSelectorBuilder_ == null) {
+          ensureExplicitSelectorIsMutable();
+          explicitSelector_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          explicitSelectorBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      public Builder addExplicitSelector(se.poochoo.proto.Messages.DataSelector value) {
+        if (explicitSelectorBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureExplicitSelectorIsMutable();
+          explicitSelector_.add(value);
+          onChanged();
+        } else {
+          explicitSelectorBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      public Builder addExplicitSelector(
+          int index, se.poochoo.proto.Messages.DataSelector value) {
+        if (explicitSelectorBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureExplicitSelectorIsMutable();
+          explicitSelector_.add(index, value);
+          onChanged();
+        } else {
+          explicitSelectorBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      public Builder addExplicitSelector(
+          se.poochoo.proto.Messages.DataSelector.Builder builderForValue) {
+        if (explicitSelectorBuilder_ == null) {
+          ensureExplicitSelectorIsMutable();
+          explicitSelector_.add(builderForValue.build());
+          onChanged();
+        } else {
+          explicitSelectorBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      public Builder addExplicitSelector(
+          int index, se.poochoo.proto.Messages.DataSelector.Builder builderForValue) {
+        if (explicitSelectorBuilder_ == null) {
+          ensureExplicitSelectorIsMutable();
+          explicitSelector_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          explicitSelectorBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      public Builder addAllExplicitSelector(
+          java.lang.Iterable<? extends se.poochoo.proto.Messages.DataSelector> values) {
+        if (explicitSelectorBuilder_ == null) {
+          ensureExplicitSelectorIsMutable();
+          super.addAll(values, explicitSelector_);
+          onChanged();
+        } else {
+          explicitSelectorBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      public Builder clearExplicitSelector() {
+        if (explicitSelectorBuilder_ == null) {
+          explicitSelector_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000010);
+          onChanged();
+        } else {
+          explicitSelectorBuilder_.clear();
+        }
+        return this;
+      }
+      public Builder removeExplicitSelector(int index) {
+        if (explicitSelectorBuilder_ == null) {
+          ensureExplicitSelectorIsMutable();
+          explicitSelector_.remove(index);
+          onChanged();
+        } else {
+          explicitSelectorBuilder_.remove(index);
+        }
+        return this;
+      }
+      public se.poochoo.proto.Messages.DataSelector.Builder getExplicitSelectorBuilder(
+          int index) {
+        return getExplicitSelectorFieldBuilder().getBuilder(index);
+      }
+      public se.poochoo.proto.Messages.DataSelectorOrBuilder getExplicitSelectorOrBuilder(
+          int index) {
+        if (explicitSelectorBuilder_ == null) {
+          return explicitSelector_.get(index);  } else {
+          return explicitSelectorBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      public java.util.List<? extends se.poochoo.proto.Messages.DataSelectorOrBuilder> 
+           getExplicitSelectorOrBuilderList() {
+        if (explicitSelectorBuilder_ != null) {
+          return explicitSelectorBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(explicitSelector_);
+        }
+      }
+      public se.poochoo.proto.Messages.DataSelector.Builder addExplicitSelectorBuilder() {
+        return getExplicitSelectorFieldBuilder().addBuilder(
+            se.poochoo.proto.Messages.DataSelector.getDefaultInstance());
+      }
+      public se.poochoo.proto.Messages.DataSelector.Builder addExplicitSelectorBuilder(
+          int index) {
+        return getExplicitSelectorFieldBuilder().addBuilder(
+            index, se.poochoo.proto.Messages.DataSelector.getDefaultInstance());
+      }
+      public java.util.List<se.poochoo.proto.Messages.DataSelector.Builder> 
+           getExplicitSelectorBuilderList() {
+        return getExplicitSelectorFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          se.poochoo.proto.Messages.DataSelector, se.poochoo.proto.Messages.DataSelector.Builder, se.poochoo.proto.Messages.DataSelectorOrBuilder> 
+          getExplicitSelectorFieldBuilder() {
+        if (explicitSelectorBuilder_ == null) {
+          explicitSelectorBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              se.poochoo.proto.Messages.DataSelector, se.poochoo.proto.Messages.DataSelector.Builder, se.poochoo.proto.Messages.DataSelectorOrBuilder>(
+                  explicitSelector_,
+                  ((bitField0_ & 0x00000010) == 0x00000010),
+                  getParentForChildren(),
+                  isClean());
+          explicitSelector_ = null;
+        }
+        return explicitSelectorBuilder_;
+      }
+      
       // optional bool debug = 4;
       private boolean debug_ ;
       public boolean hasDebug() {
-        return ((bitField0_ & 0x00000010) == 0x00000010);
+        return ((bitField0_ & 0x00000020) == 0x00000020);
       }
       public boolean getDebug() {
         return debug_;
       }
       public Builder setDebug(boolean value) {
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000020;
         debug_ = value;
         onChanged();
         return this;
       }
       public Builder clearDebug() {
-        bitField0_ = (bitField0_ & ~0x00000010);
+        bitField0_ = (bitField0_ & ~0x00000020);
         debug_ = false;
         onChanged();
         return this;
@@ -11545,23 +11818,24 @@ public final class Messages {
       "ition\022\016\n\006loaded\030\006 \001(\010\"`\n\rSmartListData\022\'" +
       "\n\010selector\030\001 \001(\0132\025.poochoo.DataSelector\022" +
       "&\n\013displayItem\030\002 \001(\0132\021.poochoo.ListItem\"" +
-      "\341\001\n\014SmartRequest\0222\n\rrequestHeader\030\001 \001(\0132" +
+      "\222\002\n\014SmartRequest\0222\n\rrequestHeader\030\001 \001(\0132" +
       "\033.poochoo.SmartRequestHeader\0220\n\ndeviceDa" +
       "ta\030\002 \001(\0132\034.poochoo.SelectionDeviceData\0221" +
       "\n\ruserSelection\030\003 \001(\0132\032.poochoo.Selectio",
       "nUserData\022)\n\013searchQuery\030\005 \001(\0132\024.poochoo" +
-      ".SearchQuery\022\r\n\005debug\030\004 \001(\010\"\226\001\n\rSmartRes" +
-      "ponse\0224\n\016responseHeader\030\001 \001(\0132\034.poochoo." +
-      "SmartResponseHeader\022(\n\010listData\030\002 \003(\0132\026." +
-      "poochoo.SmartListData\022%\n\tstopScore\030\003 \003(\013" +
-      "2\022.poochoo.StopScore\"2\n\020UserFeedbackData" +
-      "\022\017\n\007message\030\001 \001(\t\022\r\n\005email\030\002 \001(\t\"\230\001\n\023Use" +
-      "rFeedbackRequest\022&\n\007request\030\001 \001(\0132\025.pooc" +
-      "hoo.SmartRequest\022(\n\010response\030\002 \001(\0132\026.poo" +
-      "choo.SmartResponse\022/\n\014feedBackData\030\003 \001(\013",
-      "2\031.poochoo.UserFeedbackData\"\'\n\024UserFeedb" +
-      "ackResponse\022\017\n\007success\030\001 \001(\010B\034\n\020se.pooch" +
-      "oo.protoB\010Messages"
+      ".SearchQuery\022/\n\020explicitSelector\030\006 \003(\0132\025" +
+      ".poochoo.DataSelector\022\r\n\005debug\030\004 \001(\010\"\226\001\n" +
+      "\rSmartResponse\0224\n\016responseHeader\030\001 \001(\0132\034" +
+      ".poochoo.SmartResponseHeader\022(\n\010listData" +
+      "\030\002 \003(\0132\026.poochoo.SmartListData\022%\n\tstopSc" +
+      "ore\030\003 \003(\0132\022.poochoo.StopScore\"2\n\020UserFee" +
+      "dbackData\022\017\n\007message\030\001 \001(\t\022\r\n\005email\030\002 \001(" +
+      "\t\"\230\001\n\023UserFeedbackRequest\022&\n\007request\030\001 \001" +
+      "(\0132\025.poochoo.SmartRequest\022(\n\010response\030\002 ",
+      "\001(\0132\026.poochoo.SmartResponse\022/\n\014feedBackD" +
+      "ata\030\003 \001(\0132\031.poochoo.UserFeedbackData\"\'\n\024" +
+      "UserFeedbackResponse\022\017\n\007success\030\001 \001(\010B\034\n" +
+      "\020se.poochoo.protoB\010Messages"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
@@ -11685,7 +11959,7 @@ public final class Messages {
           internal_static_poochoo_SmartRequest_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_poochoo_SmartRequest_descriptor,
-              new java.lang.String[] { "RequestHeader", "DeviceData", "UserSelection", "SearchQuery", "Debug", },
+              new java.lang.String[] { "RequestHeader", "DeviceData", "UserSelection", "SearchQuery", "ExplicitSelector", "Debug", },
               se.poochoo.proto.Messages.SmartRequest.class,
               se.poochoo.proto.Messages.SmartRequest.Builder.class);
           internal_static_poochoo_SmartResponse_descriptor =

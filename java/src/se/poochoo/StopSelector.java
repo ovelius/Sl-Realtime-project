@@ -11,6 +11,7 @@ import se.locutus.db.PositionMapping;
 import se.poochoo.RankedStop.Matches;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.comparators.PositionMappingComparator;
+import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.SearchQuery;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SelectionDeviceData.Position;
@@ -79,9 +80,21 @@ public class StopSelector {
     return stops;
   }
 
+  private List<RankedStop> selectFromExplicitSelection(List<DataSelector> selectors) {
+    ArrayList<RankedStop> stopList = new ArrayList<RankedStop>();
+    for (DataSelector selector : selectors) {
+      stopList.add(new RankedStop(PositionCache.getAndVerifyMapping(selector.getSid())));
+    }
+    return stopList;
+  }
+
   public List<RankedStop> selectStopsFromQuery(SmartRequest request, SmartResponse.Builder response) {
     SelectionDeviceData deviceData = request.getDeviceData();
     SelectionUserData userData = request.getUserSelection();
+
+    if (request.getExplicitSelectorCount() > 0) {
+      return selectFromExplicitSelection(request.getExplicitSelectorList());
+    }
 
     ArrayList<RankedStop> stopList = new ArrayList<RankedStop>();
     stopList.addAll(selectStops(request, response));

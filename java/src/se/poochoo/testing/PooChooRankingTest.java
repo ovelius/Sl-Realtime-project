@@ -20,6 +20,7 @@ import se.poochoo.DepartureFetcher;
 import se.poochoo.DepartureSelector;
 import se.poochoo.SmartRequestHandler;
 import se.poochoo.StopSelector;
+import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SelectionUserData;
@@ -70,7 +71,7 @@ public class PooChooRankingTest {
     mockNextDocumentFromFile("./testdata/deps.XML");
 
     SmartRequest.Builder request = buildStandardSmartRequest();
-       request.setDeviceData(SelectionDeviceData.getDefaultInstance())
+    request.setDeviceData(SelectionDeviceData.getDefaultInstance())
        //.setDebug(true) TODO
        .setUserSelection(SelectionUserData.newBuilder()
            // Will be deduped.
@@ -109,10 +110,10 @@ public class PooChooRankingTest {
     mockNextDocumentFromFile("./testdata/deps2.XML");
 
     SmartRequest.Builder request = buildStandardSmartRequest();
-       request.setDeviceData(SelectionDeviceData.newBuilder()
-           .setPosition(Position.newBuilder()
-               .setLat(LAT)
-               .setLng(LNG)))
+    request.setDeviceData(SelectionDeviceData.newBuilder()
+       .setPosition(Position.newBuilder()
+           .setLat(LAT)
+           .setLng(LNG)))
        .setUserSelection(SelectionUserData.newBuilder()
            .addPromotions(StopDataSelector.newBuilder().setSid(1001))
            .addPromotions(StopDataSelector.newBuilder().setSid(1000)));
@@ -122,5 +123,33 @@ public class PooChooRankingTest {
     System.err.println(response.toString());
     List<SmartListData> responseItems = response.getListDataList();
     assertTrue(responseItems.size() > 0);
+  }
+
+  @Test 
+  public void testExplicitSelection() {
+    mockNextDocumentFromFile("./testdata/deps.XML");
+
+    SmartRequest.Builder request = buildStandardSmartRequest();
+       request.setDeviceData(SelectionDeviceData.getDefaultInstance())
+       //.setDebug(true) TODO
+       .addExplicitSelector(DataSelector.newBuilder()
+           .setSid(1000)
+           .setResourceHash(1879432576));
+
+    SmartResponse response = handler.handle(request.build());
+    assertNotNull(response);
+    System.err.println(response.toString());
+
+    List<SmartListData> responseItems = response.getListDataList();
+    assertTrue(responseItems.size() > 0);
+    assertEquals(
+        ListItem.newBuilder()
+            .setDepartureTime("13 min")
+            .setDepartureName("59 Norra Hammarbyhamnen")
+            .setStopName("Medborgarplatsen")
+            .setTrafficType(TrafficType.BUS)
+            .setMinutesLeft(0) // Test does not allow this :(
+            .build(),
+        responseItems.get(0).getDisplayItem());
   }
 }

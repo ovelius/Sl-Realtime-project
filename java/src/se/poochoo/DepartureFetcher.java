@@ -37,6 +37,7 @@ public class DepartureFetcher {
   private StopDepartures forSingleStop(long sid) {
     PositionMapping mapping = PositionCache.getAndVerifyMapping(sid);
     MetroDepartures metroDepartures = null;
+    // TODO: If this is an explicit selection, we would be able to utilize caching better.
     Departures departures =
         SynchronousDataFetcher.getDepartureInstance().get(String.valueOf(sid));
     if (!mapping.isTrafficSet() || mapping.hasTrafficType(TrafficType.METRO)) {

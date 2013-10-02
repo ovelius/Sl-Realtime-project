@@ -11,6 +11,7 @@ import se.locutus.departuredata.MetroDeparture;
 import se.locutus.departuredata.MetroDepartures;
 import se.poochoo.DepartureFetcher.StopDepartures;
 import se.poochoo.comparators.SmartListDataComparator;
+import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SelectionUserData;
 import se.poochoo.proto.Messages.SmartListData;
@@ -45,15 +46,33 @@ public class DepartureSelector {
     }
   }
 
+  private void filterByExplicitList(List<DataSelector> selectors, List<SmartListData.Builder> list) {
+    // Filter away stuff we don't want.
+    for (int i = list.size() - 1; i >= 0; i--) {
+      SmartListData.Builder listItem = list.get(i);
+      for (DataSelector selector : selectors) {
+        if (!listItem.getSelector().equals(selector)) {
+          list.remove(i);
+        }
+      }
+    }
+  }
+
   public List<SmartListData.Builder> selectFromDepartures(Map<Long, StopDepartures> allDepartures,
       SmartRequest request, boolean debugScore) {
     SelectionUserData userData = request.getUserSelection();
     SelectionDeviceData deviceData = request.getDeviceData();
 
-    // Populate the final list.
     List<SmartListData.Builder> list = new ArrayList<SmartListData.Builder>();
+
+    // Populate the final list.
     for (Map.Entry<Long, StopDepartures> departureEntry : allDepartures.entrySet()) {
       populateListWith(departureEntry.getKey(), departureEntry.getValue(), list);
+    }
+
+    // If there are explicit selectors, remove all unwanted items from the list.
+    if (request.getExplicitSelectorCount() > 0) {
+      filterByExplicitList(request.getExplicitSelectorList(), list);
     }
 
     // Sort it.

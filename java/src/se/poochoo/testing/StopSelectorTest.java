@@ -17,6 +17,7 @@ import se.poochoo.RankedStop;
 import se.poochoo.StopSelector;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
+import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.SearchQuery;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SelectionUserData;
@@ -37,6 +38,7 @@ public class StopSelectorTest {
     Debug.enable();
     selector = new StopSelector();
     PositionCache.clear();
+    PositionMapping.injectMappingForTest(TEST_SID + 1, "Centralen", 58.0, 18.0, 2);
     testMapping = PositionMapping.injectMappingForTest(TEST_SID, "Centralen", 58.0, 18.0, 2);
   }
 
@@ -58,6 +60,21 @@ public class StopSelectorTest {
             // Duplicate - will be removed.
             .addPromotions(StopDataSelector.newBuilder()
                 .setSid(TEST_SID)))
+        .build();
+
+    List<RankedStop> result = selector.selectStopsFromQuery(request, null);
+    assertEquals(1, result.size());
+    assertEquals(testMapping, result.get(0).getPositionMapping());
+  }
+
+  @Test 
+  public void testSelectByExplicit() {
+    SmartRequest request = SmartRequest.newBuilder()
+        .setUserSelection(SelectionUserData.newBuilder()
+            .addPromotions(StopDataSelector.newBuilder()
+                .setSid(TEST_SID + 1)))
+        .addExplicitSelector(DataSelector.newBuilder()
+            .setSid(TEST_SID))
         .build();
 
     List<RankedStop> result = selector.selectStopsFromQuery(request, null);
