@@ -28,11 +28,9 @@ public class DepartureSelector {
       ArrayList<Departure> metroDepartureList = metroDepartures.getDepartures();
       for (int i = 0; i < metroDepartureList.size(); i++) {
         // TODO: Fix this nasty cast.
-        // TODO: Use listDataListFromMetroDeparture instead for all departures.
-        SmartListData.Builder listData = Adapters.fromMetroDeparture(
-            sid, metroDepartures.getStopAreaName(),(MetroDeparture)metroDepartureList.get(i),
-            metroDepartures.getCreateTime());
-        list.add(listData);
+        Adapters.listDataListFromMetroDeparture(
+            sid, metroDepartures.getStopAreaName(), (MetroDeparture)metroDepartureList.get(i),
+            metroDepartures.getCreateTime(), list);
       }
     }
     if (departures != null) {
