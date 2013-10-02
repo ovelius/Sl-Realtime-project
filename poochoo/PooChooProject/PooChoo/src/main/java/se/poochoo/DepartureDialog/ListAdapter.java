@@ -56,7 +56,7 @@ public class ListAdapter extends BaseAdapter {
 
         ListViewRow listViewRow = (ListViewRow)listData.get(position);
         holder.dialogTimeTextView.setText(listViewRow.getdialogTimeTextString());
-        holder.dialogMessageTextView.setText("By, " + listViewRow.getdialogMessageTextString());
+        holder.dialogMessageTextView.setText(listViewRow.getdialogMessageTextString());
         holder.dialogDebugTextView.setText(listViewRow.getdialogDebugTextString());
 
 
