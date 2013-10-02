@@ -54,12 +54,29 @@
 
         />
 
-    <ListView
-        android:layout_height="wrap_content"
-        android:layout_width="fill_parent"
-        android:id="@+id/departureDialogListView"
-        />
-
+    <FrameLayout android:layout_height="wrap_content"
+        android:layout_width="fill_parent">
+        <LinearLayout
+            android:layout_height="fill_parent"
+            android:layout_width="fill_parent"
+            android:id="@+id/dataLoadProgress"
+            android:visibility="gone"
+            android:background="#80000000"
+            android:clickable="true"
+            >
+            <ProgressBar
+                style="?android:attr/progressBarStyleLarge"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical|center_horizontal"
+                />
+        </LinearLayout>
+        <ListView
+            android:layout_height="wrap_content"
+            android:layout_width="fill_parent"
+            android:id="@+id/departureDialogListView"
+            />
+    </FrameLayout>
 
 
 
@@ -90,7 +107,8 @@
             android:layout_toLeftOf="@id/ViewColorPickerHelper"
             android:background="?android:attr/selectableItemBackground"
             android:text="@android:string/cancel"
-            android:layout_alignParentBottom="true"/>
+            android:layout_alignParentBottom="true"
+            android:onClick="cancelClick"/>
         <Button
             android:id="@+id/BtnColorPickerOk"
             android:layout_width="wrap_content"
@@ -100,7 +118,8 @@
             android:background="?android:attr/selectableItemBackground"
             android:text="@android:string/ok"
             android:layout_alignParentBottom="true"
-            android:layout_toRightOf="@id/ViewColorPickerHelper"/>
+            android:layout_toRightOf="@id/ViewColorPickerHelper"
+            android:onClick="okClick"/>
     </RelativeLayout>
 
 </LinearLayout>

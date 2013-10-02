@@ -17,13 +17,37 @@ import se.poochoo.R;
 
 public class ListAdapter extends BaseAdapter {
 
-    private ArrayList listData;
+    private static class ViewHolder {
+        TextView dialogTimeTextView;
+        TextView dialogMessageTextView;
+        TextView dialogDebugTextView;
+    }
 
+    private ArrayList listData;
     private LayoutInflater layoutInflater;
 
     public ListAdapter(Context context, ArrayList listData) {
         this.listData = listData;
         layoutInflater = LayoutInflater.from(context);
+    }
+
+    public View getView(int position, View convertView, ViewGroup parent) {
+        ViewHolder holder;
+        if (convertView == null) {
+            convertView = layoutInflater.inflate(R.layout.departure_dialog_row, null);
+            holder = new ViewHolder();
+            holder.dialogTimeTextView = (TextView) convertView.findViewById(R.id.dialogTimeText);
+            holder.dialogMessageTextView = (TextView) convertView.findViewById(R.id.dialogMessageText);
+            holder.dialogDebugTextView = (TextView) convertView.findViewById(R.id.dialogDebugText);
+            convertView.setTag(holder);
+        } else {
+            holder = (ViewHolder) convertView.getTag();
+        }
+        ListViewRow listViewRow = (ListViewRow)listData.get(position);
+        holder.dialogTimeTextView.setText(listViewRow.getdialogTimeTextString());
+        holder.dialogMessageTextView.setText(listViewRow.getdialogMessageTextString());
+        holder.dialogDebugTextView.setText(listViewRow.getdialogDebugTextString());
+        return convertView;
     }
 
     @Override
@@ -39,34 +63,6 @@ public class ListAdapter extends BaseAdapter {
     @Override
     public long getItemId(int position) {
         return position;
+
     }
-
-    public View getView(int position, View convertView, ViewGroup parent) {
-        ViewHolder holder;
-        if (convertView == null) {
-            convertView = layoutInflater.inflate(R.layout.departure_dialog_row, null);
-            holder = new ViewHolder();
-            holder.dialogTimeTextView = (TextView) convertView.findViewById(R.id.dialogTimeText);
-            holder.dialogMessageTextView = (TextView) convertView.findViewById(R.id.dialogMessageText);
-            holder.dialogDebugTextView = (TextView) convertView.findViewById(R.id.dialogDebugText);
-            convertView.setTag(holder);
-        } else {
-            holder = (ViewHolder) convertView.getTag();
-        }
-
-        ListViewRow listViewRow = (ListViewRow)listData.get(position);
-        holder.dialogTimeTextView.setText(listViewRow.getdialogTimeTextString());
-        holder.dialogMessageTextView.setText(listViewRow.getdialogMessageTextString());
-        holder.dialogDebugTextView.setText(listViewRow.getdialogDebugTextString());
-
-
-        return convertView;
-    }
-
-    static class ViewHolder {
-        TextView dialogTimeTextView;
-        TextView dialogMessageTextView;
-        TextView dialogDebugTextView;
-    }
-
 }

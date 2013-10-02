@@ -1,14 +1,28 @@
 package se.poochoo.DepartureDialog;
 
+import se.poochoo.proto.Messages.ListItem;
+
 /**
  * Created by Theo on 2013-10-02.
  */
 public class ListViewRow {
 
+    public static ListViewRow fromListItemProto(ListItem item) {
+      // TODO: Theo, what should we put here exactly?
+      return new ListViewRow(item.getDepartureTime(), "", "");
+    }
+
+    private ListViewRow(String dialogTimeTextString,
+                        String dialogMessageTextString,
+                        String dialogDebugTextString) {
+        this.dialogTimeTextString = dialogTimeTextString;
+        this.dialogMessageTextString = dialogMessageTextString;
+        this.dialogDebugTextString = dialogDebugTextString;
+    }
+
     private String dialogTimeTextString;
     private String dialogMessageTextString;
     private String dialogDebugTextString;
-
 
     public String getdialogTimeTextString() {
         return dialogTimeTextString;

@@ -27,7 +27,13 @@ public class NetworkInterface extends Thread {
     }
     private static NetworkInterface instance;
 
-    public static NetworkInterface getInstance() {
+    public static NetworkInterface getInstance(Context context, boolean async) {
+        if (instance == null || !instance.open) {
+            instance = new NetworkInterface(context);
+        }
+        if (async && !instance.isRunning()) {
+            instance.start();
+        }
         return instance;
     }
 
@@ -68,6 +74,7 @@ public class NetworkInterface extends Thread {
     private ArrayList<PendingRequest> pendingRequests = new ArrayList<PendingRequest>();
     private static PendingRequest lastSuccessfulDebugRequest = null;
     private boolean open = true;
+    private boolean running = false;
 
     public NetworkInterface(Context context) {
         apiVersion = getApiVersion(context);
@@ -76,6 +83,7 @@ public class NetworkInterface extends Thread {
 
     @Override
     public void run() {
+        running = true;
         httpContentLoader = new HttpContentLoader();
         try {
             udpSocket = new UdpProtoSocket();
@@ -191,6 +199,13 @@ public class NetworkInterface extends Thread {
             pendingRequests.add(request);
             pendingRequests.notify();
         }
+    }
+
+    /**
+     * Returns true if we are running in asynchronous mode.
+     */
+    public boolean isRunning() {
+        return open && running;
     }
 
     public void close() {
