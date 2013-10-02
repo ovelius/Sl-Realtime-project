@@ -129,6 +129,7 @@ public class AdaptersTest {
             .setDepartureTime("18 min")
             .setDepartureName("19 Hagsätra")
             .setStopName("ooga")
+            .setMinutesLeft(18)
             .setTrafficType(TrafficType.METRO))
         .build(), listDataList.get(1).build());
 

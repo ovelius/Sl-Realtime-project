@@ -87,11 +87,15 @@ public class Adapters {
     while (m.find()) {
       ListItem.Builder listItem = fromMatcher(m);
       String line1 = listItem.getDepartureName();
+      int minutes = 0;
+      if (listItem.getDepartureTime().contains(" ")) {
+        minutes = Integer.parseInt(listItem.getDepartureTime().split(" ")[0]);
+      }
       list.add(SmartListData.newBuilder()
           .setSelector(dataSelectorForMetroDeparture(sid, line1.hashCode()))
           .setDisplayItem(listItem
               .setStopName(stopName)
-              //.setMinutesLeft(minuteLeft) TODO
+              .setMinutesLeft(minutes)
               ));
     }
     m = DEPARTURE_MATCH_TIME_MATCHER.matcher(row2);
@@ -102,7 +106,8 @@ public class Adapters {
           .setSelector(dataSelectorForMetroDeparture(sid, line1.hashCode()))
           .setDisplayItem(listItem
               .setStopName(stopName)
-              //.setMinutesLeft(minuteLeft) TODO
+              // TODO: How to get the minutes here?
+              //.setMinutesLeft(minuteLeft)
               ));
     }
   }
