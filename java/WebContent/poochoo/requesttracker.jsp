@@ -1,8 +1,8 @@
-<%@ page language="java"  import="java.io.File, se.poochoo.proto.Messages,se.poochoo.*,se.locutus.servlets.Fetcher,se.locutus.connection.*, java.util.*" contentType="text/html; charset=ISO-8859-1"
+<%@ page language="java"  import="java.io.File, se.locutus.util.Constants, se.poochoo.proto.Messages,se.poochoo.*,se.locutus.servlets.Fetcher,se.locutus.connection.*, java.util.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="UTF-8"%>
 <%
-if (!"goalkeeper".equals(request.getParameter("score"))) {
-  response.getWriter().println("ah ah you didn't say the magic word");
+if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
+  response.sendRedirect("./login.jsp");
   return;
 }
 if (request.getParameter("deleteFile") != null) {
@@ -49,15 +49,23 @@ function toggle(id) {
   for (int i = 0; i < requestReponseSave.getSize(); i++) {
     Messages.SmartRequest cRequest = requestReponseSave.getFirst(i);
     Messages.SmartResponse cResponse = requestReponseSave.getSecond(i);
+    int responseSize = cResponse.toByteArray().length;
+    int requestSize = cRequest.toByteArray().length;
   %>
     <tr>
       <td>
-        <a href="#" onclick="toggle('q<%=i%>')">request <%=cRequest.toByteArray().length%> bytes</a><br/>
+        <a href="#" onclick="toggle('q<%=i%>')">request <%=requestSize%> bytes</a><br/>
         <pre id="q<%=i%>" style="display:none"><%=cRequest%></pre>
       </td>
       <td>
-        <a href="#" onclick="toggle('p<%=i%>')">response <%=cResponse.toByteArray().length%> bytes</a><br/>
-        <pre id="p<%=i%>" style="display:none"><%=cResponse%></pre>
+        <a href="#" onclick="toggle('p<%=i%>')">response <%=responseSize%> bytes</a><br/>
+        <pre id="p<%=i%>" style="display:none">
+          <% if (responseSize < 2000)  {%>
+          <%=cResponse%>
+          <% } else { %>
+          Too big to show!
+          <% } %>
+        </pre>
       </td>
       <td>
         <a href="./requestdebug.jsp?i=<%=i%>">Debug query</a><br/>

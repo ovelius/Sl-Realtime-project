@@ -1,6 +1,10 @@
-<%@ page language="java"  import="java.io.*, se.poochoo.proto.Messages,se.poochoo.*,se.locutus.servlets.Fetcher,se.locutus.connection.*, java.util.*" contentType="text/html; charset=ISO-8859-1"
+<%@ page language="java"  import="java.io.*, se.locutus.util.Constants, se.poochoo.proto.Messages,se.poochoo.*,se.locutus.servlets.Fetcher,se.locutus.connection.*, java.util.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="UTF-8"%>
 <%
+if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
+  response.sendRedirect("./login.jsp");
+  return;
+}
 Messages.UserFeedbackData feedbackData = null;
 Messages.SmartRequest debugRequest = null;
 Messages.SmartResponse debugResponse = null;

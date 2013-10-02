@@ -1,6 +1,10 @@
 <%@ page language="java"  import="se.locutus.util.*,se.locutus.servlets.Fetcher,se.locutus.connection.*, java.util.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
 <%
+if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
+  response.sendRedirect("./login.jsp");
+  return;
+}
 Map<String, TreeMap<String,String>> data = Debug.getAllStats(request);
 
 TreeMap<String,String> stat = new TreeMap<String,String>();

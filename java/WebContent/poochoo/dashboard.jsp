@@ -1,6 +1,10 @@
 <%@ page language="java"  import="se.locutus.util.*,se.locutus.servlets.Fetcher,se.locutus.connection.*, java.util.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
 <%
+if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
+  response.sendRedirect("./login.jsp");
+  return;
+}
 if( request.getParameter("debug") != null) {
 	if( request.getParameter("debug").equals("on"))
 		Debug.enable();

@@ -20,5 +20,5 @@ public class Constants {
   public static final String URI_REALTIME = 
       "/sl/realtid/GetDpsDepartures.XML?key=" + REALTIME_KEY + "&siteId=";
 
-
+  public static final String SESSION_ATTR = "poosession";
 }

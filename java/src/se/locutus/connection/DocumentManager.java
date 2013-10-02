@@ -41,8 +41,10 @@ public class DocumentManager implements RPCStat {
   private static DocumentManager instance;
   public static boolean useSecondaryMethod = false;
 
-  public static TimedDataSample getConnectionStats() {
-    if (instance == null) return null;
+  public static TimedDataSample getConnectionStats() throws ParserConfigurationException {
+    if (instance == null) {
+      instance = new DocumentManager();
+    }
     return instance.fetchStatistis;
   }
 

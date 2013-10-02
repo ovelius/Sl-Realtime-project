@@ -1,8 +1,8 @@
 <%@ page language="java"  import="se.locutus.util.*,se.poochoo.*,se.locutus.servlets.Fetcher,se.locutus.connection.*, java.util.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
 <%
-  if (!"goalkeeper".equals(request.getParameter("score"))) {
-  response.getWriter().println("ah ah you didn't say the magic word");
+if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
+  response.sendRedirect("./login.jsp");
   return;
 }
 
