@@ -52,15 +52,13 @@ public class DialogActivity extends Activity {
         }
         Messages.ListItem listItem = listData.getDisplayItem();
 
-        LayoutInflater departureDialogTitleInflater = this.getLayoutInflater();
-        final View dialog_title = departureDialogTitleInflater.inflate(R.layout.departure_dialog_header, null);
-        ImageView departureDialogHeaderTypeImageView = (ImageView) dialog_title.findViewById(R.id.departureDialogHeaderTypeImageView);
-        TextView departureDialogHeaderTextView = (TextView) dialog_title.findViewById(R.id.departureDialogHeaderTextView);
+        ImageView departureDialogHeaderTypeImageView = (ImageView) findViewById(R.id.departureDialogHeaderTypeImageView);
+        TextView departureDialogHeaderTextView = (TextView) findViewById(R.id.departureDialogHeaderTextView);
 
         // Configure our star checkbox.
         boolean isPromoted = selectedData.isPromoted(listData.getSelector());
         int checkBoxDrawable = isPromoted ? R.drawable.rating_important : R.drawable.rating_not_important;
-        final CheckBox starDepartureCheckBox = (CheckBox) dialog_title.findViewById(R.id.starDepartureCheckBox);
+        final CheckBox starDepartureCheckBox = (CheckBox) findViewById(R.id.starDepartureCheckBox);
         starDepartureCheckBox.setButtonDrawable(checkBoxDrawable);
 
         starDepartureCheckBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
@@ -82,48 +80,6 @@ public class DialogActivity extends Activity {
         int departureType = RowItem.TRAFFIC_TYPE_TO_ICON.get(listItem.getTrafficType());
         departureDialogHeaderTypeImageView.setImageResource(departureType);
 
-        final AlertDialog.Builder departureDialogBuilder = new AlertDialog.Builder(this);
-        LayoutInflater departureDialogInflater = this.getLayoutInflater();
-        final View view = departureDialogInflater.inflate(R.layout.dialog, null);
-
-        ((TextView)view.findViewById(R.id.dialogTimeTextFirst)).setText(listItem.getDepartureTime());
-        //TODO: Implement text share intent of departure
-        final ImageButton shareDepartureFirst = (ImageButton)view.findViewById(R.id.shareDepartureFirst);
-        ((TextView)view.findViewById(R.id.dialogMessageTextFirst)).setText("Message from listitem...");
-        ((TextView)view.findViewById(R.id.dialogDebugTextFirst)).setText(listItem.getScore().toString());
-
-        departureDialogBuilder
-                .setIcon(R.drawable.action_beta)
-                .setCustomTitle(dialog_title)
-                .setView(view)
-                .setCancelable(true)
-                .setPositiveButton(R.string.departureDialogButtonRight, new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog, int id) {
-
-                        DialogActivity.this.finish();
-                    }
-                })
-                .setNeutralButton(R.string.departureDialogButtonMiddle, new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog, int id) {
-                        //DialogActivity.this.finish();
-                    }
-                })
-                .setNegativeButton(R.string.departureDialogButtonLeft, new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog, int id) {
-                        Intent searchintent = new Intent(DialogActivity.this, SearchActivity.class);
-                        searchintent.putExtra("stopAndDepartureName", stopAndDepartureName);
-                        startActivity(searchintent);
-                        DialogActivity.this.finish();
-                    }
-                })
-                .setOnCancelListener(new DialogInterface.OnCancelListener(){
-                public void onCancel(DialogInterface dialog){
-                    DialogActivity.this.finish();
-                }
-                });
-
-        AlertDialog alertDialog = departureDialogBuilder.create();
-        alertDialog.show();
 
 
         //TODO: new!
