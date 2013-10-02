@@ -80,23 +80,9 @@ public class DialogActivity extends Activity {
         int departureType = RowItem.TRAFFIC_TYPE_TO_ICON.get(listItem.getTrafficType());
         departureDialogHeaderTypeImageView.setImageResource(departureType);
 
-
-
-        //TODO: new!
-
         ArrayList image_details = getListData();
         final ListView lv1 = (ListView) findViewById(R.id.departureDialogListView);
         lv1.setAdapter(new ListAdapter(this, image_details));
-        lv1.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-
-            @Override
-            public void onItemClick(AdapterView<?> a, View v, int position, long id) {
-                Object o = lv1.getItemAtPosition(position);
-                ListViewRow rowData = (ListViewRow) o;
-                Toast.makeText(DialogActivity.this, "Selected :" + " " + rowData, Toast.LENGTH_LONG).show();
-            }
-
-        });
 
     }
 
