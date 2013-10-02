@@ -8,17 +8,23 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
+import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.view.LayoutInflater;
 
 import com.google.protobuf.InvalidProtocolBufferException;
 
+import java.util.ArrayList;
+
+import se.poochoo.DepartureDialog.ListAdapter;
+import se.poochoo.DepartureDialog.ListViewRow;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.proto.Messages;
 import se.poochoo.proto.Messages.DataSelector;
@@ -119,6 +125,23 @@ public class DialogActivity extends Activity {
         AlertDialog alertDialog = departureDialogBuilder.create();
         alertDialog.show();
 
+
+        //TODO: new!
+
+        ArrayList image_details = getListData();
+        final ListView lv1 = (ListView) findViewById(R.id.departureDialogListView);
+        lv1.setAdapter(new ListAdapter(this, image_details));
+        lv1.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+
+            @Override
+            public void onItemClick(AdapterView<?> a, View v, int position, long id) {
+                Object o = lv1.getItemAtPosition(position);
+                ListViewRow rowData = (ListViewRow) o;
+                Toast.makeText(DialogActivity.this, "Selected :" + " " + rowData, Toast.LENGTH_LONG).show();
+            }
+
+        });
+
     }
 
     @Override
@@ -126,4 +149,33 @@ public class DialogActivity extends Activity {
         super.onDestroy();
         selectedData.close();
     }
+
+
+    private ArrayList getListData() {
+        ArrayList results = new ArrayList();
+
+        ListViewRow rowData = new ListViewRow();
+        rowData.setdialogTimeTextString("10min");
+        rowData.setdialogMessageTextString("No message");
+        rowData.setdialogDebugTextString("No debug");
+        results.add(rowData);
+
+        rowData = new ListViewRow();
+        rowData.setdialogTimeTextString("14min");
+        rowData.setdialogMessageTextString("No message");
+        rowData.setdialogDebugTextString("No debug");
+        results.add(rowData);
+
+        rowData = new ListViewRow();
+        rowData.setdialogTimeTextString("20min");
+        rowData.setdialogMessageTextString("No message");
+        rowData.setdialogDebugTextString("No debug");
+        results.add(rowData);
+
+
+
+        return results;
+    }
+
+
 }
