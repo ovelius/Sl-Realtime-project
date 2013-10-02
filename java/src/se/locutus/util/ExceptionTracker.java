@@ -13,7 +13,8 @@ public class ExceptionTracker {
     for (StackTraceElement stackTrace : e.getStackTrace()) {
       if (stackTrace.isNativeMethod() ||
           stackTrace.getLineNumber() < 0 ||
-          stackTrace.getFileName() == null) {
+          stackTrace.getFileName() == null ||
+          !stackTrace.getClassName().startsWith("se.")) {
         continue;
       }
       return stackTrace.getFileName() + ":" + stackTrace.getLineNumber();
@@ -44,6 +45,9 @@ public class ExceptionTracker {
     StringBuilder sb = new StringBuilder();
     int count = 0;
     for (StackTraceElement el : t.getStackTrace()) {
+      if (el.getLineNumber() <= 0) {
+        continue;
+      }
       sb.append(el.getClassName());
       sb.append(".");
       sb.append(el.getMethodName());
