@@ -195,7 +195,6 @@ public class MainActivity extends Activity  implements
         return true;
     }
 
-
     @Override
     public void handleResponse(final SmartResponse response, final NetworkInterface.Status status) {
         runOnUiThread(new Runnable() {
@@ -236,6 +235,7 @@ public class MainActivity extends Activity  implements
                 taxiDialog();
             }
         });
+        taxiCard.setSwipeable(false);
         mCardView.addCard(taxiCard);
 
         mCardView.refresh();
@@ -247,9 +247,10 @@ public class MainActivity extends Activity  implements
     private void taxiDialog() {
         AlertDialog.Builder taxiDialogBuilder = new AlertDialog.Builder(MainActivity.this);
         taxiDialogBuilder
+                .setCancelable(true)
+                .setIcon(R.drawable.icon_traffic_taxi)
                 .setTitle("Do you really want to call a cab?")
                 //.setMessage("cabmessage")
-                .setCancelable(false)
                 .setPositiveButton("Yes",new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog,int id) {
                         Intent callTaxiIntent = new Intent(Intent.ACTION_CALL);
@@ -264,7 +265,6 @@ public class MainActivity extends Activity  implements
                 });
         AlertDialog taxiDialog = taxiDialogBuilder.create();
         taxiDialog.show();
-
     }
 
     @Override
