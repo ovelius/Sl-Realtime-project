@@ -7,12 +7,14 @@ import android.content.SharedPreferences;
 import android.location.Location;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.CountDownTimer;
 import android.preference.PreferenceManager;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.Button;
 import android.widget.Toast;
 
 import com.fima.cardsui.objects.Card;
@@ -52,6 +54,8 @@ public class MainActivity extends Activity  implements
 
     private CardUI mCardView;
 
+    private View undoButton;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -62,6 +66,8 @@ public class MainActivity extends Activity  implements
 
         mCardView = (CardUI) findViewById(R.id.cardsview);
         mCardView.setSwipeable(true);
+
+        undoButton = findViewById(R.id.undoButton);
     }
 
     @Override
@@ -283,6 +289,18 @@ public class MainActivity extends Activity  implements
         if (debugSetting) {
             showToast("Demoted with multiplier " + multiplier);
         }
+
+        undoButton.setVisibility(View.VISIBLE);
+        new CountDownTimer(5000, 1000) {
+            public void onTick(long millisUntilFinished) {
+                //gradual transparency? HERE!
+            }
+            public void onFinish() {
+                //what to do when the time runs out?
+                undoButton.setVisibility(View.GONE);
+            }
+        }.start();
+
     }
 
     @Override

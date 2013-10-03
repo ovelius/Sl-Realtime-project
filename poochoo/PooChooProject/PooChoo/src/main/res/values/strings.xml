@@ -44,5 +44,6 @@
     <string name="departureDialogButtonMiddle">Map</string>
     <string name="departureDialogButtonLeft">Similar</string>
 
+    <string name="demotedButtonText">Demoted - Undo?</string>
 
 </resources>
