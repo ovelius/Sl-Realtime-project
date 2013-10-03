@@ -17,10 +17,7 @@ import se.poochoo.R;
 import se.poochoo.RowItem;
 import se.poochoo.proto.Messages;
 
-public class TaxiCard extends Card implements View.OnClickListener {
-
-
-
+public class TaxiCard extends Card {
 
     @Override
     public View getCardContent(Context context) {
@@ -42,11 +39,6 @@ public class TaxiCard extends Card implements View.OnClickListener {
         }
 
         return view;
-    }
-
-    @Override
-    public void onClick(View view) {
-
     }
 
 }

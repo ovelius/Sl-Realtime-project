@@ -1,6 +1,8 @@
 package se.poochoo;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentSender;
 import android.content.SharedPreferences;
@@ -39,7 +41,7 @@ public class MainActivity extends Activity  implements
         GooglePlayServicesClient.ConnectionCallbacks,
         GooglePlayServicesClient.OnConnectionFailedListener,
         Card.OnCardSwiped,
-        DepartureCard.OnCardClickListener {
+        DepartureCard.OnCardClickListener{
 
     public static final SelectionDeviceData.Position mockPosition = SelectionDeviceData.Position.newBuilder()
         // Static position in the middle of Stockholm. Used when the real one is not available.
@@ -226,11 +228,43 @@ public class MainActivity extends Activity  implements
             cardStackBuilder.setSwipeable(!isPromoted)
                     .buildCard(listDataItem);
         }
-        mCardView.addCard(new TaxiCard());
+
+        TaxiCard taxiCard = new TaxiCard();
+        taxiCard.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                taxiDialog();
+            }
+        });
+        mCardView.addCard(taxiCard);
+
         mCardView.refresh();
         if (debugSetting) {
           showToast("Loaded " + listItems.size() + " items from server");
         }
+    }
+
+    private void taxiDialog() {
+        AlertDialog.Builder taxiDialogBuilder = new AlertDialog.Builder(MainActivity.this);
+        taxiDialogBuilder
+                .setTitle("Do you really want to call a cab?")
+                //.setMessage("cabmessage")
+                .setCancelable(false)
+                .setPositiveButton("Yes",new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog,int id) {
+                        Intent callTaxiIntent = new Intent(Intent.ACTION_CALL);
+                        callTaxiIntent.setData(Uri.parse("tel:08150000"));
+                        startActivity(callTaxiIntent);
+                    }
+                })
+                .setNegativeButton("No",new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog,int id) {
+                        dialog.cancel();
+                    }
+                });
+        AlertDialog taxiDialog = taxiDialogBuilder.create();
+        taxiDialog.show();
+
     }
 
     @Override
@@ -310,10 +344,11 @@ public class MainActivity extends Activity  implements
         startActivity(dialogIntent);
     }
 
+
+
     public void undoAction(View view) {
         //TODO: implement undo and refresh list.
         showToast("undobuttonpressed");
         undoButton.setVisibility(View.GONE);
 }
-
 }
