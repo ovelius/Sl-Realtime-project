@@ -84,7 +84,7 @@ public class SelectionUserDataSource {
         return (cursor.moveToFirst());
     }
 
-    private int getCurrentMultiplier(DataSelector selector, SelectionType type) {
+    public int getCurrentMultiplier(DataSelector selector, SelectionType type) {
         // TODO optimize cursor builder.
         String metroValue = selector.hasMetro() ? "1" : "0";
         Cursor cursor = database.rawQuery("SELECT multiplier, selectionType FROM " +SelectionUserDataDb.TABLE_NAME + " WHERE " +
@@ -111,23 +111,27 @@ public class SelectionUserDataSource {
 
     }
 
-    public int storeAction(DataSelector selector, SelectionType type) {
-        int multiplier = getCurrentMultiplier(selector, type) + 1;
+    public int storeAction(DataSelector selector, SelectionType type, int multiplier) {
         String metroValue = selector.hasMetro() ? "1" : "0";
         database.execSQL("INSERT OR REPLACE INTO " + SelectionUserDataDb.TABLE_NAME + "(" +
-                    SelectionUserDataDb.SID_COLUMN + "," +
-                    SelectionUserDataDb.RESOURCE_COLUMN + "," +
-                    SelectionUserDataDb.METRO_COLUMN + "," +
-                    SelectionUserDataDb.SELECTION_COLUMN + "," +
-                    SelectionUserDataDb.MULTIPLIER_COLUMN +
-                    ") VALUES (?, ?, ?, ?, ?)",
-                    new Object[] {
-                            selector.getSid(),
-                            selector.getResourceHash(),
-                            metroValue,
-                            type.ordinal(),
-                            multiplier});
+                SelectionUserDataDb.SID_COLUMN + "," +
+                SelectionUserDataDb.RESOURCE_COLUMN + "," +
+                SelectionUserDataDb.METRO_COLUMN + "," +
+                SelectionUserDataDb.SELECTION_COLUMN + "," +
+                SelectionUserDataDb.MULTIPLIER_COLUMN +
+                ") VALUES (?, ?, ?, ?, ?)",
+                new Object[] {
+                        selector.getSid(),
+                        selector.getResourceHash(),
+                        metroValue,
+                        type.ordinal(),
+                        multiplier});
         return multiplier;
+    }
+
+    public int storeAction(DataSelector selector, SelectionType type) {
+        int multiplier = getCurrentMultiplier(selector, type) + 1;
+        return storeAction(selector, type, multiplier);
     }
 
     public SelectionUserData getAllStoredUserActions() {

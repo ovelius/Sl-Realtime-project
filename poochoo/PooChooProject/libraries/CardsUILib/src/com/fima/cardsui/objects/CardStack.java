@@ -282,35 +282,8 @@ public class CardStack extends AbstractCard {
 			@Override
 			public void onAnimationStart(Animator animation) {
 				if (index == 0) {
-
 					View newFirstCard = frameLayout.getChildAt(1);
 					handleFirstCard(newFirstCard);
-
-					// clickedCard.setBackgroundResource(com.fima.cardsui.R.drawable.);
-
-					// newFirstCard.setBackgroundResource(com.fima.cardsui.R.drawable.card_background);
-					// FrameLayout.LayoutParams lp = new
-					// FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
-					// FrameLayout.LayoutParams.WRAP_CONTENT);
-					//
-					// if (index > 0) {
-					// top = convertDpToPixelInt(8) + (convertDpToPixelInt(36f)
-					// * index);
-					// bottom = 24;
-					//
-					// }
-					//
-					// else if (0 == index) {
-					// top = 2 * convertDpToPixelInt(8) +
-					// convertDpToPixelInt(1);
-					// bottom = convertDpToPixelInt(12);
-					// }
-					//
-					// lp.setMargins(0, top, 0, bottom);
-					//
-					// clickedCard.setLayoutParams(lp);
-					// clickedCard.setPadding(0, convertDpToPixelInt(20), 0, 0);
-
 				} else {
 					clickedCard
 							.setBackgroundResource(com.fima.cardsui.R.drawable.card_background);

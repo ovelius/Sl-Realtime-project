@@ -24,13 +24,17 @@ import com.fima.cardsui.views.CardUI;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GooglePlayServicesClient;
 import com.google.android.gms.location.LocationClient;
+import com.google.protobuf.InvalidProtocolBufferException;
 
+import java.util.ArrayList;
 import java.util.List;
 
+import se.poochoo.cardsui.CardUnswipeData;
 import se.poochoo.cardsui.DepartureCard;
 import se.poochoo.cardsui.TaxiCard;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
+import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.SmartRequest;
@@ -43,18 +47,13 @@ public class MainActivity extends Activity  implements
         Card.OnCardSwiped,
         DepartureCard.OnCardClickListener{
 
-    public static final SelectionDeviceData.Position mockPosition = SelectionDeviceData.Position.newBuilder()
-        // Static position in the middle of Stockholm. Used when the real one is not available.
-        .setLat(59.327585)
-        .setLng(18.064957)
-        .build();
-
-    private List<SmartListData> listItems;
     private LocationClient locationClient;
     private SelectionUserDataSource dataStore;
     private boolean debugSetting;
 
     private CardUI mCardView;
+    private List<DepartureCard> listItems;
+    private CardUnswipeData lastDismissedCard;
 
     private View undoButton;
 
@@ -101,8 +100,7 @@ public class MainActivity extends Activity  implements
     private SelectionDeviceData.Position getPosition() {
         Location location = locationClient.isConnected() ?  locationClient.getLastLocation() : null;
         if (location == null) {
-            showToast("Using mocked location");
-            return mockPosition;
+            return null;
         }
         long now = System.currentTimeMillis();
         long locationAgeSeconds = (now - location.getTime());
@@ -115,11 +113,15 @@ public class MainActivity extends Activity  implements
     }
 
     private SmartRequest.Builder buildRequest() {
-        return SmartRequest.newBuilder()
+        SelectionDeviceData.Position position = getPosition();
+        SmartRequest.Builder builder = SmartRequest.newBuilder()
             .setDebug(debugSetting)
-            .setUserSelection(dataStore.getAllStoredUserActions())
-            .setDeviceData(SelectionDeviceData.newBuilder()
-                    .setPosition(getPosition()));
+            .setUserSelection(dataStore.getAllStoredUserActions());
+        if (position != null) {
+            builder.setDeviceData(SelectionDeviceData.newBuilder()
+                    .setPosition(position));
+        }
+        return builder;
     }
 
     private void loadDataFromServer() {
@@ -215,17 +217,18 @@ public class MainActivity extends Activity  implements
         SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
         Float swipeSensitivity = Float.valueOf(sharedPrefs.getString("swipe_factor", "1.0f"));
 
-        listItems = response.getListDataList();
+        listItems = new ArrayList<DepartureCard>();
         mCardView.clearCards();
         CardStackBuilder cardStackBuilder = new CardStackBuilder(mCardView)
                 .setClickListener(this)
                 .setSwipeListener(this)
                 .setSwipeSensitivity(swipeSensitivity);
 
-        for (SmartListData listDataItem :  listItems) {
+        for (SmartListData listDataItem :  response.getListDataList()) {
             boolean isPromoted = dataStore.isPromoted(listDataItem.getSelector());
-            cardStackBuilder.setSwipeable(!isPromoted)
-                    .buildCard(listDataItem);
+            listItems.add(
+                    cardStackBuilder.setSwipeable(!isPromoted)
+                            .buildCard(listDataItem));
         }
 
         TaxiCard taxiCard = new TaxiCard();
@@ -244,6 +247,7 @@ public class MainActivity extends Activity  implements
         }
     }
 
+    // TODO: Theo move this code to DialogHelper.
     private void taxiDialog() {
         AlertDialog.Builder taxiDialogBuilder = new AlertDialog.Builder(MainActivity.this);
         taxiDialogBuilder
@@ -281,7 +285,8 @@ public class MainActivity extends Activity  implements
     public void onDisconnected() {
     }
 
-    private final int CONNECTION_FAILURE_RESOLUTION_REQUEST = 0xdeadbeef;
+    private final int CONNECTION_FAILURE_RESOLUTION_REQUEST = 0xdead;
+    private final int DEPARTURE_DIALOG = 0xdead + 1;
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
@@ -291,6 +296,22 @@ public class MainActivity extends Activity  implements
                     case Activity.RESULT_OK :
                         break;
                 }
+                break;
+            case DEPARTURE_DIALOG:
+                try {
+                    DataSelector selector = DataSelector.parseFrom(data.getByteArrayExtra(DialogActivity.LIST_SELECTOR));
+                    boolean isPromoted = dataStore.isPromoted(selector);
+                    for (DepartureCard listCard : listItems) {
+                        if (listCard.getSelector().equals(selector)) {
+                            listCard.setSwipeable(!isPromoted);
+                        }
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    showToast("Failed to parse dialog result");
+                }
+                break;
+
         }
     }
 
@@ -305,7 +326,6 @@ public class MainActivity extends Activity  implements
                 e.printStackTrace();
             }
         } else {
-            showToast("No location. Hello emulator?");
             runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
@@ -318,14 +338,14 @@ public class MainActivity extends Activity  implements
     @Override
     public void onCardSwiped(Card card, View layout) {
         DepartureCard departureCard = (DepartureCard) card;
+        storeDismissData(departureCard);
         int multiplier = dataStore.storeAction(departureCard.getSelector(),
                 SelectionUserDataSource.SelectionType.DEMOTE);
         if (debugSetting) {
             showToast("Demoted with multiplier " + multiplier);
         }
-
         undoButton.setVisibility(View.VISIBLE);
-        new CountDownTimer(5000, 1000) {
+        new CountDownTimer(7000, 1000) {
             public void onTick(long millisUntilFinished) {
                 //gradual transparency? HERE!
             }
@@ -334,21 +354,37 @@ public class MainActivity extends Activity  implements
                 undoButton.setVisibility(View.GONE);
             }
         }.start();
+    }
 
+    private void storeDismissData(DepartureCard dismissedCard) {
+        // It's not possible to demote favorites, so assume it's a demotion.
+        int currentMultiplier = dataStore.getCurrentMultiplier(dismissedCard.getSelector(),
+                SelectionUserDataSource.SelectionType.DEMOTE);
+        lastDismissedCard = new CardUnswipeData(
+                currentMultiplier,
+                SelectionUserDataSource.SelectionType.DEMOTE,
+                dismissedCard);
     }
 
     @Override
     public void onClick(DepartureCard card) {
         Intent dialogIntent = new Intent(this, DialogActivity.class);
         dialogIntent.putExtra(DialogActivity.SMART_LIST_DATA_EXTRA, card.getListData().toByteArray());
-        startActivity(dialogIntent);
+        startActivityForResult(dialogIntent, DEPARTURE_DIALOG);
     }
 
-
-
     public void undoAction(View view) {
-        //TODO: implement undo and refresh list.
-        showToast("undobuttonpressed");
-        undoButton.setVisibility(View.GONE);
-}
+        CardUnswipeData dismissedCard = lastDismissedCard;
+        lastDismissedCard = null;
+        if (dismissedCard != null) {
+            DepartureCard restoreCard = dismissedCard.getCard();
+            mCardView.addCardAt(restoreCard, restoreCard.getIndexInStack());
+            dataStore.storeAction(
+                    restoreCard.getSelector(),
+                    dismissedCard.getSelectionType(),
+                    dismissedCard.getMultiplier());
+            undoButton.setVisibility(View.GONE);
+            mCardView.refresh();
+        }
+    }
 }

@@ -249,13 +249,10 @@ public class CardUI extends FrameLayout {
     }
 
     public void addSeparateCards(Card[] cards) {
-
         addSeparateCards(cards, false);
-
     }
 
     public void addSeparateCards(Card[] cards, boolean refresh) {
-
         for (int i = 0; i < cards.length; i++) {
             CardStack stack = new CardStack();
             stack.add(cards[i]);
@@ -266,20 +263,24 @@ public class CardUI extends FrameLayout {
             refresh();
     }
 
-    public void addCard(Card card) {
-
-        addCard(card, false);
+    public int addCard(Card card) {
+        return addCard(card, false);
 
     }
 
-    public void addCard(Card card, boolean refresh) {
+    public void addCardAt(Card card, int index) {
+        CardStack stack = new CardStack();
+        stack.add(card);
+        mStacks.add(index, stack);
+    }
 
+    public int addCard(Card card, boolean refresh) {
         CardStack stack = new CardStack();
         stack.add(card);
         mStacks.add(stack);
         if (refresh)
             refresh();
-
+        return mStacks.size() - 1;
     }
 
     public void addCardToLastStack(Card card) {

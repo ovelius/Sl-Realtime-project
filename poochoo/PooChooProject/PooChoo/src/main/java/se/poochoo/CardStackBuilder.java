@@ -41,13 +41,13 @@ public class CardStackBuilder {
         return this;
     }
 
-    public Card buildCard(SmartListData listDataItem) {
+    public DepartureCard buildCard(SmartListData listDataItem) {
         DepartureCard departureCard = DepartureCard.fromSmartListDataProto(listDataItem);
         departureCard.setOnCardSwipedListener(swipeListener);
         departureCard.setListener(clickListener);
         departureCard.setSwipeSensitivity(swipeSensitivity);
         departureCard.setSwipeable(swipeable);
-        cardUI.addCard(departureCard);
+        departureCard.setIndexInStack( cardUI.addCard(departureCard));
         return departureCard;
     }
 }

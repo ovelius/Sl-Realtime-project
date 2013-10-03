@@ -30,6 +30,8 @@ import se.poochoo.proto.Messages.ListItem;
 public class DialogActivity extends Activity implements NetworkInterface.ResponseCallBack {
 
     public static final String SMART_LIST_DATA_EXTRA = "listData";
+    public static final String LIST_SELECTOR = "listSelector";
+
     private SelectionUserDataSource selectedData;
     private SmartListData listDataItem;
     private NetworkInterface network;
@@ -56,6 +58,10 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         listData = getIntialListDataAndRequestMore();
         ListView listView = (ListView) findViewById(R.id.departureDialogListView);
         listView.setAdapter(new ListAdapter(this, listData));
+
+        Intent result = new Intent();
+        result.putExtra(LIST_SELECTOR, listDataItem.getSelector().toByteArray());
+        setResult(RESULT_OK, result);
     }
 
     private void configureBasicViews() {

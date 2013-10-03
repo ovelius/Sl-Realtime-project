@@ -36,6 +36,7 @@ public class DepartureCard extends Card implements View.OnClickListener {
     private final Messages.SmartListData smartListData;
     private OnCardClickListener listener;
     private float swipeSensitivity = 1.0f;
+    private int indexInStack;
 
     private DepartureCard(Messages.SmartListData smartListData, int typeimage, String timetext, String stationtext, String directiontext, String messagetext, String rowdebugtext){
         super(typeimage, timetext, stationtext, directiontext, messagetext, rowdebugtext);
@@ -99,5 +100,13 @@ public class DepartureCard extends Card implements View.OnClickListener {
 
     public void setSwipeSensitivity(float swipeSensitivity) {
         this.swipeSensitivity = swipeSensitivity;
+    }
+
+    public int getIndexInStack() {
+        return indexInStack;
+    }
+
+    public void setIndexInStack(int indexInStack) {
+        this.indexInStack = indexInStack;
     }
 }
