@@ -45,7 +45,6 @@
             android:parentActivityName="se.poochoo.MainActivity"/>
         <activity
             android:name="se.poochoo.DialogActivity"
-            android:noHistory="true"
             android:theme="@android:style/Theme.DeviceDefault.Light.Dialog.NoActionBar"
             />
 
