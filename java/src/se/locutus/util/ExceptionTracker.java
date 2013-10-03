@@ -48,13 +48,16 @@ public class ExceptionTracker {
       if (el.getLineNumber() <= 0) {
         continue;
       }
+      if (!el.getClassName().startsWith("se.")) {
+        continue;
+      }
       sb.append(el.getClassName());
       sb.append(".");
       sb.append(el.getMethodName());
       sb.append(":");
       sb.append(el.getLineNumber());
       sb.append("\n");
-      if (count++ > 10) {
+      if (count++ > 5) {
         break;
       }
     }

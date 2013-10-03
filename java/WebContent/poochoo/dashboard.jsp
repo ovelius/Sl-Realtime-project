@@ -46,7 +46,7 @@ data.put("LogTail",stat);
 function update(value) {
 	var p = prompt("Enter security code", "");
 	var val = $('#'+value).val();
-	var uri = "./M?p="+encodeURIComponent(p)+"&"+encodeURIComponent(value)+"="+encodeURIComponent(val); 
+	var uri = "/M?p="+encodeURIComponent(p)+"&"+encodeURIComponent(value)+"="+encodeURIComponent(val); 
 	$.get(uri, function(data) {
 		if(data == "OK") {
 			location.reload();

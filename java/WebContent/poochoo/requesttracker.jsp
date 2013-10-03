@@ -7,9 +7,7 @@ if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
 }
 if (request.getParameter("deleteFile") != null) {
   String fileName = "./" + UserFeedbackHandler.FEEDBACK_DIR + "/" + request.getParameter("deleteFile");
-  if (fileName.lastIndexOf(".") == 0) {
-    new File(fileName).delete();
-  }
+  new File(fileName).delete();
 }
 List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
 BucketSaver<Messages.SmartRequest, Messages.SmartResponse> requestReponseSave =
