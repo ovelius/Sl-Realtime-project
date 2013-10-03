@@ -310,5 +310,10 @@ public class MainActivity extends Activity  implements
         startActivity(dialogIntent);
     }
 
+    public void undoAction(View view) {
+        //TODO: implement undo and refresh list.
+        showToast("undobuttonpressed");
+        undoButton.setVisibility(View.GONE);
+}
 
 }
