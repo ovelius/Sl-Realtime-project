@@ -73,7 +73,7 @@ public class Adapters {
       minuteLeft = 0;
     }
     String departureTime =  departure.getMinutes(createTime, false);
-    list.add(SmartListData.newBuilder()
+    addAfterChecks(list, SmartListData.newBuilder()
         .setSelector(dataSelectorForMetroDeparture(sid, departure.getLine1().hashCode()))
         .setDisplayItem(ListItem.newBuilder()
             .setStopName(stopName)
@@ -91,7 +91,7 @@ public class Adapters {
       if (listItem.getDepartureTime().contains(" ")) {
         minutes = Integer.parseInt(listItem.getDepartureTime().split(" ")[0]);
       }
-      list.add(SmartListData.newBuilder()
+      addAfterChecks(list, SmartListData.newBuilder()
           .setSelector(dataSelectorForMetroDeparture(sid, line1.hashCode()))
           .setDisplayItem(listItem
               .setStopName(stopName)
@@ -102,7 +102,7 @@ public class Adapters {
     while (m.find()) {
       ListItem.Builder listItem = fromMatcher(m);
       String line1 = listItem.getDepartureName();
-      list.add(SmartListData.newBuilder()
+      addAfterChecks(list, SmartListData.newBuilder()
           .setSelector(dataSelectorForMetroDeparture(sid, line1.hashCode()))
           .setDisplayItem(listItem
               .setStopName(stopName)
@@ -119,5 +119,16 @@ public class Adapters {
         .setDepartureName(departureName)
         .setDepartureTime(departureTime)
         .setTrafficType(TrafficType.METRO);
+  }
+
+  /**
+   * Sanity check the item before adding it.
+   */
+  public static void addAfterChecks(List<SmartListData.Builder> list, SmartListData.Builder item) {
+    String departureName = item.getDisplayItem().getDepartureName(); 
+    if (departureName == null || "".equals(departureName)) {
+      return;
+    }
+    list.add(item);
   }
 }

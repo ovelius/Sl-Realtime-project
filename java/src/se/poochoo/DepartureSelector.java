@@ -40,7 +40,7 @@ public class DepartureSelector {
         SmartListData.Builder listData = Adapters.fromDeparture(
             sid, departures.getStopAreaName(), departureList.get(i));
         if (listData != null) {
-          list.add(listData);
+          Adapters.addAfterChecks(list, listData);
         }
       }
     }
