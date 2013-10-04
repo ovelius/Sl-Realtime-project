@@ -46,4 +46,9 @@
 
     <string name="demotedButtonText">Demoted - Undo?</string>
 
+    <string name="shareMessageBeginning">"Hi! Im headed for "</string>
+    <string name="shareMessageIn">" in "</string>
+    <string name="shareMessageFrom">" from "</string>
+    <string name="shareMessageEnding">" according to SL Appen ( http://tinyurl.com/slappen )."</string>
+
 </resources>
