@@ -8,6 +8,7 @@ import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.ImageView;
 import android.widget.ListView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -69,8 +70,9 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         ImageView departureDialogHeaderTypeImageView = (ImageView) findViewById(R.id.departureDialogHeaderTypeImageView);
         TextView departureDialogHeaderTextView = (TextView) findViewById(R.id.departureDialogHeaderTextView);
         // TODO Theo break out to two interface items? "for" needs to go away.
-        String stopAndDepartureName = listItem.getStopName() + " for " + listItem.getDepartureName();
-        departureDialogHeaderTextView.setText(stopAndDepartureName);
+        String stopName = listItem.getStopName();
+        String departureName = listItem.getDepartureName();
+        departureDialogHeaderTextView.setText(stopName + " for " + departureName);
 
         int departureTypeIcon = RowItem.TRAFFIC_TYPE_TO_ICON.get(listItem.getTrafficType());
         departureDialogHeaderTypeImageView.setImageResource(departureTypeIcon);
@@ -144,4 +146,30 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
     public void okClick(View view) {
         finish();
     }
+
+    public void shareAction (View view){
+        RelativeLayout parentLayout = (RelativeLayout)view.getParent();
+        //Toast.makeText(
+                //DialogActivity.this,
+                //(((TextView)parentLayout.findViewById(R.id.dialogTimeText)).getText().toString()) +
+                //Debug and message:
+                //(((TextView)parentLayout.findViewById(R.id.dialogMessageText)).getText().toString()) +
+                //(((TextView)parentLayout.findViewById(R.id.dialogDebugText)).getText().toString()) +
+                //(((TextView)findViewById(R.id.departureDialogHeaderTextView)).getText().toString()),
+                //Toast.LENGTH_SHORT).show();
+
+                Intent sendIntent = new Intent();
+                sendIntent.setAction(Intent.ACTION_SEND);
+                sendIntent.putExtra(Intent.EXTRA_TEXT,
+                        (((TextView)parentLayout.findViewById(R.id.dialogTimeText)).getText().toString()) +
+                        //Debug and message:
+                        //(((TextView)parentLayout.findViewById(R.id.dialogMessageText)).getText().toString()) +
+                        //(((TextView)parentLayout.findViewById(R.id.dialogDebugText)).getText().toString()) +
+                        (((TextView)findViewById(R.id.departureDialogHeaderTextView)).getText().toString())
+                );
+        sendIntent.setType("text/plain");
+        startActivity(sendIntent);
+
+    }
+
 }

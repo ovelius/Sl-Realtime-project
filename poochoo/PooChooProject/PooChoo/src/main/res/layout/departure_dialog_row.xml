@@ -23,7 +23,8 @@
         android:src="@drawable/action_share"
         android:background="@null"
         android:layout_alignBottom="@+id/dialogTimeText"
-        android:layout_alignParentRight="true" />
+        android:layout_alignParentRight="true"
+        android:onClick="shareAction"/>
 
     <TextView
         android:id="@+id/dialogMessageText"
