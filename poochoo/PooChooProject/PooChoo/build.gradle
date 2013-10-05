@@ -13,16 +13,23 @@ repositories {
 }
 
 android {
-    compileSdkVersion 18
-    buildToolsVersion "18.0.1"
+    // Previous version was:
+    // compileSdkVersion 18
+    // buildToolsVersion "18.0.1"
+    compileSdkVersion 17
+    buildToolsVersion "17.0.0"
 
     defaultConfig {
         minSdkVersion 14
         targetSdkVersion 16
+        testPackageName "se.poochoo.test"
+        testInstrumentationRunner "android.test.InstrumentationTestRunner"
     }
 }
 
 dependencies {
     compile files('libs/protobuf-java-2.4.1.jar','libs/google-play-services.jar')
     compile project(':libraries:CardsUILib')
+    // For robotium.
+    instrumentTestCompile 'com.jayway.android.robotium:robotium-solo:4.3'
 }
