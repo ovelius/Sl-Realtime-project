@@ -29,7 +29,7 @@ public class NetworkInterface extends Thread {
         public NetworkInterface get(Context context, boolean async);
     }
     private static NetworkInterface instance;
-    public static InterfaceProvider provider = new InterfaceProvider() {
+    protected static InterfaceProvider defaultProvider = new InterfaceProvider() {
         @Override
         public NetworkInterface get(Context context, boolean async) {
             if (instance == null || !instance.open) {
@@ -41,6 +41,7 @@ public class NetworkInterface extends Thread {
             return instance;
         }
     };
+    public static InterfaceProvider provider = defaultProvider;
 
 
     private class PendingRequest {

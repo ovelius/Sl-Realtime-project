@@ -1,0 +1,90 @@
+package se.poochoo.test.util;
+
+import android.content.Context;
+
+import java.util.ArrayList;
+
+import se.poochoo.net.NetworkInterface;
+import se.poochoo.proto.Messages.SmartRequest;
+import se.poochoo.proto.Messages.SmartResponse;
+
+/**
+ * Created by Erik on 2013-10-05.
+ */
+public class MockNetworkInterface extends NetworkInterface {
+
+    public static void useMockInterface() {
+        NetworkInterface.provider = new InterfaceProvider() {
+            @Override
+            public NetworkInterface get(Context context, boolean async) {
+              return new MockNetworkInterface(context);
+            }
+        };
+    }
+    public static void useRealInterface() {
+        NetworkInterface.provider = NetworkInterface.defaultProvider;
+    }
+
+    private static class MockedResponse {
+        private MockedResponse(SmartResponse response, long delay) {
+            this.response = response;
+            this.delay = delay;
+        }
+
+        SmartResponse response;
+        long delay;
+    }
+
+    private static ArrayList<MockedResponse> responses = new ArrayList<MockedResponse>();
+    public static void addMockResponse(SmartResponse response) {
+        addMockResponse(response, 0L);
+    }
+    public static void addMockResponse(SmartResponse response, long delay) {
+        responses.add(new MockedResponse(response, delay));
+    }
+
+    private MockNetworkInterface(Context context) {
+        super(context);
+    }
+
+    private void verifyRequestExists() {
+        if (responses.isEmpty()) {
+            throw new RuntimeException("No responses available, you need to call addMockResponse first!");
+        }
+    }
+
+    private SmartResponse getAndWait() {
+        MockedResponse response = null;
+        synchronized (responses) {
+            response = responses.remove(0);
+        }
+        try {
+            Thread.sleep(response.delay);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        return response.response;
+    }
+
+    @Override
+    public void sendRequest(SmartRequest.Builder request,final long timeoutMillis, final ResponseCallBack callBack) {
+        verifyRequestExists();
+        new Thread() {
+            public void run() {
+                long now = System.currentTimeMillis();
+                SmartResponse response = getAndWait();
+                if ((System.currentTimeMillis() - now) > timeoutMillis) {
+                    callBack.handleResponse(null, Status.ERROR);
+                } else {
+                    callBack.handleResponse(response, Status.SUCCESS);
+                }
+            }
+        }.start();
+    }
+
+    @Override
+    public SmartResponse sendRequestSynchronous(SmartRequest.Builder request) {
+        verifyRequestExists();
+        return getAndWait();
+    }
+}
