@@ -14,10 +14,8 @@
  * limitations under the License.
  */
  
- package com.fima.cardsui;
+package com.fima.cardsui;
 
-import static com.nineoldandroids.view.ViewHelper.setAlpha;
-import static com.nineoldandroids.view.ViewPropertyAnimator.animate;
 import android.view.MotionEvent;
 import android.view.VelocityTracker;
 import android.view.View;
@@ -25,11 +23,11 @@ import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 
 import com.fima.cardsui.objects.Card;
-import com.nineoldandroids.animation.Animator;
-import com.nineoldandroids.animation.Animator.AnimatorListener;
-import com.nineoldandroids.animation.AnimatorListenerAdapter;
-import com.nineoldandroids.animation.ValueAnimator;
-import com.nineoldandroids.view.ViewHelper;
+import android.animation.Animator;
+import android.animation.Animator.AnimatorListener;
+import android.animation.ValueAnimator;
+import android.animation.AnimatorListenerAdapter;
+
 
 public class SwipeDismissTouchListener implements View.OnTouchListener {
 	// Cached ViewConfiguration and system-wide constant values
@@ -112,7 +110,7 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
                 }
             }
 			if (dismiss) {
-				animate(mView)
+				mView.animate()
 						.translationX(dismissRight ? mViewWidth : -mViewWidth)
 						.alpha(0).setDuration(mAnimationTime)
 						.setListener(new AnimatorListener() {
@@ -137,7 +135,7 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
 						});
 			} else {
 				// cancel
-				animate(mView).translationX(0).alpha(1)
+				mView.animate().translationX(0).alpha(1)
 						.setDuration(mAnimationTime).setListener(null);
 
 			}
@@ -172,15 +170,14 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
 			if (mSwiping) {
 				mTranslationX = deltaX;
                 if (canDismiss) {
-				    ViewHelper.setTranslationX(mView, deltaX);
+				    mView.setTranslationX(deltaX);
                 } else {
-                    ViewHelper.setTranslationX(mView, deltaX * 0.6f);
+                    mView.setTranslationX(deltaX * 0.6f);
                 }
 
 				// TODO: use an ease-out interpolator or such
                 if (canDismiss) {
-				    setAlpha(
-				    		mView,
+                    mView.setAlpha(
 					    	Math.max(
 						    		0f,
 							    	Math.min(1f, 1f - 1.5f * Math.abs(deltaX)
@@ -212,8 +209,8 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
 			public void onAnimationEnd(Animator animation) {
 				mCallback.onDismiss(mView, mCard);
 				// Reset view presentation
-				setAlpha(mView, 1f);
-				ViewHelper.setTranslationX(mView, 0);
+				mView.setAlpha(1f);
+				mView.setTranslationX(0);
 				// mView.setAlpha(1f);
 				// mView.setTranslationX(0);
 				lp.height = originalHeight;
