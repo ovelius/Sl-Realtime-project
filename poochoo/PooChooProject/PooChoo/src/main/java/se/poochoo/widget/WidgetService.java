@@ -88,7 +88,7 @@ public class WidgetService extends RemoteViewsService implements
         if (userTriggered) {
             Log.e(this.getClass().toString(), "Loading items on user request");
             ensureNetworkReady();
-            Messages.SmartResponse response = NetworkInterface.getInstance(this, false).sendRequestSynchronous(buildRequest());
+            Messages.SmartResponse response = NetworkInterface.provider.get(this, false).sendRequestSynchronous(buildRequest());
             // TODO: Handle null response
             lastUpdate = System.currentTimeMillis();
             listItems = response.getListDataList();

@@ -127,7 +127,7 @@ public class MainActivity extends Activity  implements
     private void loadDataFromServer() {
         View dataLoadProgress = findViewById(R.id.dataLoadProgress);
         dataLoadProgress.setVisibility(View.VISIBLE);
-        NetworkInterface.getInstance(this, true).sendRequest(buildRequest(), 20000, this);
+        NetworkInterface.provider.get(this, true).sendRequest(buildRequest(), 20000, this);
     }
 
     private void showToast(final String message) {

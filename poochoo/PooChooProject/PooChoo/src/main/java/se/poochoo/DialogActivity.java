@@ -46,7 +46,7 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         setContentView(R.layout.departure_dialog);
         selectedData = new SelectionUserDataSource(DialogActivity.this);
         selectedData.open();
-        network = NetworkInterface.getInstance(this, true);
+        network = NetworkInterface.provider.get(this, true);
         Intent intent = getIntent();
         try {
             listDataItem = SmartListData.parseFrom(intent.getByteArrayExtra(SMART_LIST_DATA_EXTRA));

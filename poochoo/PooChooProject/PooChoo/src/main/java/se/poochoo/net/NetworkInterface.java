@@ -25,17 +25,23 @@ public class NetworkInterface extends Thread {
     public static interface ResponseCallBack {
         public void handleResponse(SmartResponse response, Status status);
     }
-    private static NetworkInterface instance;
-
-    public static NetworkInterface getInstance(Context context, boolean async) {
-        if (instance == null || !instance.open) {
-            instance = new NetworkInterface(context);
-        }
-        if (async && !instance.isRunning()) {
-            instance.start();
-        }
-        return instance;
+    public static interface InterfaceProvider {
+        public NetworkInterface get(Context context, boolean async);
     }
+    private static NetworkInterface instance;
+    public static InterfaceProvider provider = new InterfaceProvider() {
+        @Override
+        public NetworkInterface get(Context context, boolean async) {
+            if (instance == null || !instance.open) {
+                instance = new NetworkInterface(context);
+            }
+            if (async && !instance.isRunning()) {
+                instance.start();
+            }
+            return instance;
+        }
+    };
+
 
     private class PendingRequest {
         private SmartRequest request;
@@ -70,13 +76,12 @@ public class NetworkInterface extends Thread {
     private static int id = 0;
     private final int apiVersion;
     private HttpContentLoader httpContentLoader;
-    private UdpProtoSocket udpSocket;
     private ArrayList<PendingRequest> pendingRequests = new ArrayList<PendingRequest>();
     private static PendingRequest lastSuccessfulDebugRequest = null;
     private boolean open = true;
     private boolean running = false;
 
-    private NetworkInterface(Context context) {
+    protected NetworkInterface(Context context) {
         apiVersion = getApiVersion(context);
         instance = this;
     }
@@ -85,13 +90,6 @@ public class NetworkInterface extends Thread {
     public void run() {
         running = true;
         httpContentLoader = new HttpContentLoader();
-        try {
-            udpSocket = new UdpProtoSocket();
-        } catch (SocketException e) {
-            e.printStackTrace();
-        } catch (UnknownHostException e) {
-            e.printStackTrace();
-        }
         waitForRequests();
     }
 
@@ -120,28 +118,22 @@ public class NetworkInterface extends Thread {
                 }
             }
             if (pendingRequest != null) {
-                /*if (udpSocket.isResponsive()) {
-                    SmartResponse response = udpSocket.sendRequest(pendingRequest.request, pendingRequest.timeout);
-                    Status status = response == null ? Status.ERROR : Status.SUCCESS;
-                    pendingRequest.callBack.handleResponse(response, status);
-                } else*/ {
-                    if (pendingRequest.userFeedbackRequest != null) {
-                        System.err.println("Sending: \n " + pendingRequest.userFeedbackRequest);
-                        httpContentLoader.sendFeedbackRequest(pendingRequest.userFeedbackRequest);
-                    } else {
-                        System.err.println("Sending: \n " + pendingRequest.request);
-                        SmartResponse response = httpContentLoader.sendRequest(pendingRequest.request, pendingRequest.timeout);
-                        Status status = Status.ERROR;
-                        if (response != null) {
-                            status = Status.SUCCESS;
-                            if (pendingRequest.request.getDebug()) {
-                              pendingRequest.response = response;
-                              lastSuccessfulDebugRequest = pendingRequest;
-                            }
+                if (pendingRequest.userFeedbackRequest != null) {
+                    System.err.println("Sending: \n " + pendingRequest.userFeedbackRequest);
+                    httpContentLoader.sendFeedbackRequest(pendingRequest.userFeedbackRequest);
+                } else {
+                    System.err.println("Sending: \n " + pendingRequest.request);
+                    SmartResponse response = httpContentLoader.sendRequest(pendingRequest.request, pendingRequest.timeout);
+                    Status status = Status.ERROR;
+                    if (response != null) {
+                        status = Status.SUCCESS;
+                        if (pendingRequest.request.getDebug()) {
+                          pendingRequest.response = response;
+                          lastSuccessfulDebugRequest = pendingRequest;
                         }
-                        if (pendingRequest.callBack != null) {
-                          pendingRequest.callBack.handleResponse(response, status);
-                        }
+                    }
+                    if (pendingRequest.callBack != null) {
+                      pendingRequest.callBack.handleResponse(response, status);
                     }
                 }
             }
@@ -174,26 +166,6 @@ public class NetworkInterface extends Thread {
         addAndNotifyThread(new PendingRequest(feedbackRequest));
     }
 
-    public void sendRequest(SmartRequest.Builder request, long timeoutMillis, ResponseCallBack callBack) {
-        if (!open) {
-            throw new RuntimeException("Network is closed.");
-        }
-        request.setRequestHeader(buildHeader());
-        addAndNotifyThread(new PendingRequest(request.build(), timeoutMillis, callBack));
-    }
-
-    public SmartResponse sendRequestSynchronous(SmartRequest.Builder request) {
-        if (httpContentLoader == null) {
-            httpContentLoader = new HttpContentLoader();
-        }
-        if (!open) {
-            throw new RuntimeException("Network is closed.");
-        }
-        request.setRequestHeader(buildHeader());
-        return httpContentLoader.sendRequest(request.build(), 100000);
-    }
-
-
     private void addAndNotifyThread(PendingRequest request) {
         synchronized (pendingRequests) {
             pendingRequests.add(request);
@@ -218,9 +190,6 @@ public class NetworkInterface extends Thread {
     private void closeInternal() {
         open = false;
         instance = null;
-        if (udpSocket != null) {
-            udpSocket.close();
-        }
         if (httpContentLoader != null) {
             httpContentLoader.shutdown();
         }
@@ -228,4 +197,24 @@ public class NetworkInterface extends Thread {
             pendingRequests.notify();
         }
     }
+
+    public void sendRequest(SmartRequest.Builder request, long timeoutMillis, ResponseCallBack callBack) {
+        if (!open) {
+            throw new RuntimeException("Network is closed.");
+        }
+        request.setRequestHeader(buildHeader());
+        addAndNotifyThread(new PendingRequest(request.build(), timeoutMillis, callBack));
+    }
+
+    public SmartResponse sendRequestSynchronous(SmartRequest.Builder request) {
+        if (httpContentLoader == null) {
+            httpContentLoader = new HttpContentLoader();
+        }
+        if (!open) {
+            throw new RuntimeException("Network is closed.");
+        }
+        request.setRequestHeader(buildHeader());
+        return httpContentLoader.sendRequest(request.build(), 100000);
+    }
+
 }

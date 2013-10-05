@@ -105,7 +105,7 @@ public class SearchActivity extends Activity implements
     private void loadDataFromServer(Messages.SmartRequest.Builder request) {
         LinearLayout dataLoadProgress = (LinearLayout) findViewById(R.id.dataLoadProgress);
         dataLoadProgress.setVisibility(View.VISIBLE);
-        NetworkInterface.getInstance(this, true).sendRequest(request, 20000, this);
+        NetworkInterface.provider.get(this, true).sendRequest(request, 20000, this);
     }
 
     @Override
