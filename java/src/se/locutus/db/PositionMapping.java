@@ -67,18 +67,23 @@ public class PositionMapping {
    * Load a new PositionMapping from the DataBase. 
    */
   public PositionMapping(long sid) {
+    PreparedStatement prep = null;
     try {
-      PreparedStatement prep = prep();
+      prep = prep();
       ResultSet rs = null;
       prep.setLong(1, sid);
       rs = prep.executeQuery();
       if (rs!= null && rs.next()) {
         setPropertiesFromResultSet(rs);
-        prep.close();
       }
     } catch (SQLException e) {
       e.printStackTrace();
       sid = -1;
+    }
+    try {
+      prep.getConnection().close();
+    } catch (SQLException e) {
+      e.printStackTrace();
     }
   }
 
@@ -197,8 +202,14 @@ public class PositionMapping {
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
       e.printStackTrace();
-      return null;
+
     }
+    try {
+      q.getConnection().close();
+    } catch (SQLException e) {
+      throw new RuntimeException(e);
+    }
+    return null;
   }
 
   public int getTrafficTypes() {
@@ -215,11 +226,11 @@ public class PositionMapping {
         String name =rs.getString("name"); 
         dep.add(name);
       }
-      departures.close();
+      departures.getConnection().close();
       departureCount = dep.size();
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
-      e.printStackTrace();
+      throw new RuntimeException(e);
     }
     return dep;
   }
@@ -293,6 +304,11 @@ public class PositionMapping {
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
       Debug.print(PositionMapping.class, "Could not create PositionMapping table");
+    }
+    try {
+      st.getConnection().close();
+    } catch (SQLException e) {
+      e.printStackTrace();
     }
   }
 

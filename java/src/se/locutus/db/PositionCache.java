@@ -125,9 +125,13 @@ public class PositionCache implements RPCStat {
         PositionMapping mapping = new PositionMapping(rs);
         stops.add(mapping);
       }
-      st.close();
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
+      e.printStackTrace();
+    }
+    try {
+      st.getConnection().close();
+    } catch (SQLException e) {
       e.printStackTrace();
     }
     return stops;

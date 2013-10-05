@@ -6,6 +6,7 @@ import static org.junit.Assert.fail;
 
 import java.util.List;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -40,6 +41,11 @@ public class StopSelectorTest {
     PositionCache.clear();
     PositionMapping.injectMappingForTest(TEST_SID + 1, "Centralen", 58.0, 18.0, 2);
     testMapping = PositionMapping.injectMappingForTest(TEST_SID, "Centralen", 58.0, 18.0, 2);
+  }
+
+  @After
+  public void tearDown() {
+    SQLWrapper.close();
   }
 
   private boolean containsDepartureLike(PositionMapping mapping, String like) {

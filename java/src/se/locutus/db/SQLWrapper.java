@@ -16,6 +16,8 @@ public class SQLWrapper extends Thread {
 
   public static final String URL = "jdbc:mysql://anka.locutus.se:3307/sl?dontTrackOpenResources=true";
   public static final String TEST_URL = "jdbc:sqlite:./testdata/sql-data/sl.sqllite";
+  public static final String DRIVER = "com.mysql.jdbc.Driver";
+  public static final String TEST_DRIVER = "org.sqlite.JDBC";
   private static boolean testMode = false;
   private static boolean disabled = false;
   private static SQLWrapper sql = null;
@@ -29,18 +31,21 @@ public class SQLWrapper extends Thread {
           RuntimeException("Database connection programmatically disabled");
     }
     String url = testMode ? TEST_URL : URL;
+    String driver = testMode ? TEST_DRIVER : DRIVER;
     long t = System.currentTimeMillis();
     Debug.print(SQLWrapper.class, "Creating new SQL connection");
     try {
       if (c3p0) {
         connectionPool = new ComboPooledDataSource();
-        connectionPool.setDriverClass("com.mysql.jdbc.Driver");
+        connectionPool.setDriverClass(driver);
         connectionPool.setJdbcUrl(url);
         connectionPool.setUser("slrealtime");
         connectionPool.setPassword("keytronic");
         connectionPool.setMaxStatements(50);
+        connectionPool.setDebugUnreturnedConnectionStackTraces(true);
+        connectionPool.setUnreturnedConnectionTimeout(3);
       } else {
-        Class.forName  ("com.mysql.jdbc.Driver");
+        Class.forName(driver);
         connection = DriverManager.getConnection(url, "slrealtime", "keytronic" );
         Runtime.getRuntime().addShutdownHook( this );
       }
@@ -84,7 +89,9 @@ public class SQLWrapper extends Thread {
 
   public static void testModeOn() {
     testMode = true;
-    sql = null;
+    if (sql != null) {
+      close();
+    }
     disabled = false;
   }
 

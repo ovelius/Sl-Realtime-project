@@ -26,11 +26,13 @@ public class PositionMappingTest {
 
   @Before 
   public void clearCache() {
+    SQLWrapper.testModeOn();
     PositionCache.clear();
   }
 
   @Test
   public void testSetCompatibility() {
+    SQLWrapper.testModeOn();
     PositionMapping m = PositionMapping.injectMappingForTest(1000, "test", 1.0, 1.0, 2);
     PositionMapping m2 = PositionMapping.injectMappingForTest(1003, "test", 1.0, 2.0, 2);
     PositionMapping m3 = PositionMapping.injectMappingForTest(1003, "test", 1.0, 2.0, 2);
