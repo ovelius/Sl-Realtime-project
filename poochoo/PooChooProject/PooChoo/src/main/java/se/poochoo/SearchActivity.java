@@ -194,7 +194,7 @@ public class SearchActivity extends Activity implements
     private void processServerResponse(Messages.SmartResponse response) {
         // So we can fine tune it.
         SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
-        Float swipeSensitivity = Float.valueOf(sharedPrefs.getString("swipe_factor", "1.0f"));
+        Float swipeSensitivity = Float.valueOf(sharedPrefs.getString("swipe_factor", "0.01f"));
 
         listItems = response.getListDataList();
         mCardView.clearCards();

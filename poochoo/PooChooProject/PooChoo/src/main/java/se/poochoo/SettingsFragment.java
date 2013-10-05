@@ -1,18 +1,44 @@
 package se.poochoo;
 
 import android.os.Bundle;
+import android.preference.Preference;
 import android.preference.PreferenceFragment;
+import android.widget.Toast;
+
+import se.poochoo.db.SelectionUserDataSource;
 
 /**
  * Created by Theo on 2013-09-24.
  */
 public  class SettingsFragment extends PreferenceFragment {
+    private SelectionUserDataSource dataStore;
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        // Load the preferences from an XML resource
         addPreferencesFromResource(R.xml.preferences);
+
+        dataStore = new SelectionUserDataSource(this.getActivity());
+        dataStore.open();
+
+        Preference pref = (Preference) findPreference("clearFavorites");
+        pref.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+            public boolean onPreferenceClick(Preference preference) {
+                dataStore.deleteAllActions(SelectionUserDataSource.SelectionType.PROMOTE);
+                Toast.makeText(getActivity(), "Favorites have been cleared", Toast.LENGTH_SHORT)
+                        .show();
+                return true;
+            }
+        });
+
+        pref = (Preference) findPreference("clearRemoved");
+        pref.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+            public boolean onPreferenceClick(Preference preference) {
+                dataStore.deleteAllActions(SelectionUserDataSource.SelectionType.DEMOTE);
+                Toast.makeText(getActivity(), "Demotions have been cleared", Toast.LENGTH_SHORT)
+                        .show();
+                return true;
+            }
+        });
     }
 
 }
