@@ -76,14 +76,11 @@ public class PositionMapping {
       if (rs!= null && rs.next()) {
         setPropertiesFromResultSet(rs);
       }
-    } catch (SQLException e) {
-      e.printStackTrace();
-      sid = -1;
-    }
-    try {
       prep.getConnection().close();
     } catch (SQLException e) {
+      ExceptionTracker.reportException(e);
       e.printStackTrace();
+      sid = -1;
     }
   }
 
@@ -138,8 +135,8 @@ public class PositionMapping {
         trafficTypes = rs.getInt("trafficTypes");
         this.sid = rs.getLong("sid");
         Debug.print(PositionMapping.class,"Found!"+rs.getLong("sid"));
-        prep.close();
       }
+      prep.getConnection().close();
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
       e.printStackTrace();
@@ -198,18 +195,13 @@ public class PositionMapping {
           pos.add(new PositionMapping(rs));
         } while(rs.next());
       }
+      q.getConnection().close();
       return pos;
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
       e.printStackTrace();
-
+      return null;
     }
-    try {
-      q.getConnection().close();
-    } catch (SQLException e) {
-      throw new RuntimeException(e);
-    }
-    return null;
   }
 
   public int getTrafficTypes() {
@@ -253,7 +245,7 @@ public class PositionMapping {
         Statement st = SQLWrapper.createStatement();
         String sql = "INSERT INTO departures (sid,name) VALUES("+sid+", '"+dep+"');";
         st.executeUpdate(sql);
-        st.close();
+        st.getConnection().close();
       } catch(Exception e) {
         ExceptionTracker.reportException(e);
       }
@@ -284,6 +276,7 @@ public class PositionMapping {
       }
       sql = "UPDATE position SET trafficTypes = "+this.trafficTypes+" WHERE sid="+this.sid;
       st.executeUpdate(sql);
+      st.getConnection().close();
     } catch(Exception e){
       ExceptionTracker.reportException(e);
       e.printStackTrace();
@@ -301,14 +294,10 @@ public class PositionMapping {
            "smallbox VARCHAR(100) NOT NULL,"+
            "largebox VARCHAR(100) NOT NULL, trafficTypes INT NULL DEFAULT 0 "+
            ")");
+      st.getConnection().close();
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
       Debug.print(PositionMapping.class, "Could not create PositionMapping table");
-    }
-    try {
-      st.getConnection().close();
-    } catch (SQLException e) {
-      e.printStackTrace();
     }
   }
 
@@ -356,7 +345,9 @@ public class PositionMapping {
       insert.setString(6, smallbox);
       insert.setString(7, largebox);
       insert.setInt(8, trafficTypes);
-      return insert.executeUpdate() == 1;
+      boolean result =  insert.executeUpdate() == 1;
+      insert.getConnection().close();
+      return result;
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
       e.printStackTrace();

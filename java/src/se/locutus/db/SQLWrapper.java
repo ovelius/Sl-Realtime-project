@@ -43,7 +43,7 @@ public class SQLWrapper extends Thread {
         connectionPool.setPassword("keytronic");
         connectionPool.setMaxStatements(50);
         connectionPool.setDebugUnreturnedConnectionStackTraces(true);
-        connectionPool.setUnreturnedConnectionTimeout(3);
+        connectionPool.setUnreturnedConnectionTimeout(10);
       } else {
         Class.forName(driver);
         connection = DriverManager.getConnection(url, "slrealtime", "keytronic" );
@@ -89,9 +89,10 @@ public class SQLWrapper extends Thread {
 
   public static void testModeOn() {
     testMode = true;
-    if (sql != null) {
-      close();
-    }
+    sql = null;
+    //if (sql != null) {
+//      close();
+  //  }
     disabled = false;
   }
 

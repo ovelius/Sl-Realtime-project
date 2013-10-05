@@ -106,7 +106,7 @@ public class PositionCache implements RPCStat {
         PositionMapping mapping = new PositionMapping(rs);
         stops.add(mapping);
       }
-      st.close();
+      st.getConnection().close();
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
       e.printStackTrace();
@@ -154,7 +154,7 @@ public class PositionCache implements RPCStat {
               "title: '"+rs.getString("name")+"'});";
        stops.add(q);
       }
-      st.close();
+      st.getConnection().close();
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
       e.printStackTrace();
@@ -198,7 +198,7 @@ public class PositionCache implements RPCStat {
             stops.add(new Gson().toJson(asMap)); 
           }
         }
-      st.close();
+      st.getConnection().close();
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
       e.printStackTrace();
