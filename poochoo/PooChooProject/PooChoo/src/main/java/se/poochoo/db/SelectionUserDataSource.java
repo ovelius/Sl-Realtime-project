@@ -105,10 +105,16 @@ public class SelectionUserDataSource {
         String metroValue = selector.hasMetro() ? "1" : "0";
         return 1 == database.delete(SelectionUserDataDb.TABLE_NAME,
                 SelectionUserDataDb.SID_COLUMN + "= ? AND " +
-                SelectionUserDataDb.RESOURCE_COLUMN + "= ? AND "+
-                SelectionUserDataDb.METRO_COLUMN + "= ?;",
+                        SelectionUserDataDb.RESOURCE_COLUMN + "= ? AND "+
+                        SelectionUserDataDb.METRO_COLUMN + "= ?;",
                 new String[] {String.valueOf(selector.getSid()), String.valueOf(selector.getResourceHash()), metroValue });
 
+    }
+
+    public void deleteAllActions(SelectionType type) {
+        database.delete(SelectionUserDataDb.TABLE_NAME,
+                SelectionUserDataDb.SELECTION_COLUMN + "= ?",
+                new String[] {String.valueOf(type.ordinal())});
     }
 
     public int storeAction(DataSelector selector, SelectionType type, int multiplier) {
