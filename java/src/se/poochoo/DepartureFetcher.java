@@ -11,6 +11,7 @@ import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.Departures;
 import se.locutus.departuredata.MetroDepartures;
 import se.poochoo.VariableValues.Variable;
+import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.StopScore;
 
@@ -34,13 +35,23 @@ public class DepartureFetcher {
     }
   }
 
-  private StopDepartures forSingleStop(long sid) {
+  private boolean loadMetro(long sid, List<DataSelector> explicitSelectors) {
+    for (DataSelector selector : explicitSelectors) {
+      if (selector.getSid() == sid && selector.getMetro()) {
+        return true;
+      }
+    }
+    return explicitSelectors.size() == 0;
+  }
+
+  private StopDepartures forSingleStop(long sid, List<DataSelector> explicitSelectors) {
     PositionMapping mapping = PositionCache.getAndVerifyMapping(sid);
     MetroDepartures metroDepartures = null;
+    boolean loadMetro = loadMetro(sid, explicitSelectors); 
     // TODO: If this is an explicit selection, we would be able to utilize caching better.
     Departures departures =
-        SynchronousDataFetcher.getDepartureInstance().get(String.valueOf(sid));
-    if (!mapping.isTrafficSet() || mapping.hasTrafficType(TrafficType.METRO)) {
+        SynchronousDataFetcher.getDepartureInstance().get(String.valueOf(sid), explicitSelectors);
+    if (loadMetro && (!mapping.isTrafficSet() || mapping.hasTrafficType(TrafficType.METRO))) {
       metroDepartures = (MetroDepartures) SynchronousDataFetcher.getMetroInstance()
           .get(String.valueOf(sid));
     }
@@ -56,7 +67,10 @@ public class DepartureFetcher {
     }
   }
 
-  public Map<Long, StopDepartures> getDeparturesFor(List<RankedStop> stops, boolean searchQuery,
+  public Map<Long, StopDepartures> getDeparturesFor(
+      List<RankedStop> stops,
+      boolean searchQuery,
+      List<DataSelector> explicitSelectors,
       SmartResponse.Builder response) {
     HashMap<Long, StopDepartures> resultMap = new HashMap<Long, StopDepartures>();
 
@@ -75,7 +89,7 @@ public class DepartureFetcher {
         continue;
       }
       long sid = positionRanking.getPositionMapping().getSid();
-      resultMap.put(sid, forSingleStop(sid));
+      resultMap.put(sid, forSingleStop(sid, explicitSelectors));
       if (response != null) {
         setStopLoaded(sid, response);
       }

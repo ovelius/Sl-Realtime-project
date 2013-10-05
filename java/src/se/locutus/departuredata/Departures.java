@@ -3,6 +3,7 @@ package se.locutus.departuredata;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.TreeSet;
 
 
@@ -18,11 +19,13 @@ import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.Constants;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
+import se.poochoo.proto.Messages.DataSelector;
 
 public class Departures {
 
   public static boolean FILTER_EXPIRED_DEPARTURES = true;
   protected ArrayList<Departure> departures = new ArrayList<Departure>();
+  private HashMap<Integer, Departure> departuresMap = new HashMap<Integer, Departure>();
   protected long createTime;
   protected long sid;
   protected String stopAreaName;
@@ -48,6 +51,12 @@ public class Departures {
     }
     // TODO: There is no need to do this...
     Collections.sort(departures);
+    for (Departure departure : departures) {
+      int hashCode = (departure.getLineNumber() + " " + departure.getDestination()).hashCode();
+      if (departuresMap.get(hashCode) == null) {
+        departuresMap.put(hashCode, departure);
+      }
+    }
   }
 
   private static TrafficType fromNodeName(String name) {
@@ -192,6 +201,34 @@ public class Departures {
     return b.toString();
   }
 
+  public boolean hasExpired(List<DataSelector> selectors) {
+    long time = System.currentTimeMillis();
+
+    if (departures.size() == 0) {
+      return time > createTime + (20*1000);
+    }
+
+    if (selectors == null || selectors.size() == 0) {
+      Departure d = departures.get(0);
+      return d.hasExpired(time);
+    }
+
+    boolean found = false;
+    for (DataSelector selector : selectors) {
+      Departure d = departuresMap.get(selector.getResourceHash());
+      if (d != null) {
+        found = true;
+        if (d.hasExpired(time)) {
+          return true;
+        }
+      }
+    }
+    if (found == false) {
+      return time > this.createTime + (30*1000);
+    }
+    return false;
+  }
+
   public boolean hasExpired(String[] deps) {
     long time = System.currentTimeMillis();
 
@@ -201,24 +238,21 @@ public class Departures {
 
     if (deps == null || deps.length == 0) {
       Departure d = departures.get(0);
-      if (d.hasExpired(time))
-        return true;
-      else 
-        return false;
+      return d.hasExpired(time);
     }
 
     boolean found = false;
-    for (int i = 0; i < this.departures.size(); i++) {
-      Departure d = this.departures.get(i);
-
-      for (int j = 0; j<deps.length; j++) {
-        if (d.matchesString(deps[j])) {
-          found = true;
-          if (d.hasExpired(time))
-            return true;
+    for (int i = 0; i< deps.length; i++) {
+      int hashCode = deps[i].hashCode();
+      Departure d = departuresMap.get(hashCode);
+      if (d != null) {
+        found = true;
+        if (d.hasExpired(time)) {
+          return true;
         }
       }
     }
+
     if (found == false) {
       return time > this.createTime + (30*1000);
     }

@@ -45,7 +45,7 @@ public class DeparturesTest {
     assertEquals("66", departure.getLineNumber());
     assertEquals(1323557508000L, departure.getExpectedTime());
     assertEquals(false, departure.isRealTime());
-    assertTrue(departures.hasExpired(null));
+    assertTrue(departures.hasExpired((String[])null));
 
     assertEquals(departure.getDisplayTime(),
         departure.getMinutes(departures.getCreateTime(), false));

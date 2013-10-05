@@ -64,6 +64,7 @@ public class SmartRequestHandler {
         departureFetcher.getDeparturesFor(
             stopsToLoadDeparturesFrom,
             searchQuery,
+            request.getExplicitSelectorList(),
             debug ? response : null);
 
     Debug.printFormat(getClass(), "Fetched departures for %s stops \n%s",

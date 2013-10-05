@@ -1,6 +1,7 @@
 package se.locutus;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import se.locutus.db.PositionCache;
@@ -13,6 +14,7 @@ import se.locutus.util.Content;
 import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
 import se.locutus.util.Stat;
+import se.poochoo.proto.Messages.DataSelector;
 
 public class SynchronousDataFetcher {
 
@@ -128,6 +130,20 @@ public class SynchronousDataFetcher {
       return fetchFromRemoteServer(siteId);
     } else if (metro && ((MetroDepartures)deps).hasExpired(index) ||
               (!metro && deps.hasExpired(dep))) {
+      Stat.miss();
+      return fetchFromRemoteServer(siteId);
+    } else {
+      Stat.hit();
+      return deps;
+    }
+  }
+
+  public Departures get(String siteId, List<DataSelector> selectors) {
+    Departures deps = cache.get(siteId);
+    if (deps == null) {
+      Stat.miss();
+      return fetchFromRemoteServer(siteId);
+    } else if (deps.hasExpired(selectors)) {
       Stat.miss();
       return fetchFromRemoteServer(siteId);
     } else {

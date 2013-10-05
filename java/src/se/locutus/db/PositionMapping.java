@@ -218,6 +218,7 @@ public class PositionMapping {
       departures.close();
       departureCount = dep.size();
     } catch (SQLException e) {
+      ExceptionTracker.reportException(e);
       e.printStackTrace();
     }
     return dep;
