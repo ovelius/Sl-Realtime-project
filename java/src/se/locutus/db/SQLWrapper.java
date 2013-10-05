@@ -1,10 +1,14 @@
 package se.locutus.db;
 
+import java.beans.PropertyVetoException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Statement;
+
+import com.mchange.v2.c3p0.ComboPooledDataSource;
+import com.mchange.v2.c3p0.DataSources;
 
 import se.locutus.util.Debug;
 
@@ -14,11 +18,12 @@ public class SQLWrapper extends Thread {
   public static final String TEST_URL = "jdbc:sqlite:./testdata/sql-data/sl.sqllite";
   private static boolean testMode = false;
   private static boolean disabled = false;
-  private Connection con;
-
   private static SQLWrapper sql = null;
 
-  public SQLWrapper() {
+  private Connection connection;
+  private ComboPooledDataSource connectionPool;
+
+  public SQLWrapper(boolean c3p0) {
     if (disabled) {
       throw new 
           RuntimeException("Database connection programmatically disabled");
@@ -27,25 +32,53 @@ public class SQLWrapper extends Thread {
     long t = System.currentTimeMillis();
     Debug.print(SQLWrapper.class, "Creating new SQL connection");
     try {
-      Class.forName  ("com.mysql.jdbc.Driver");
-      con = DriverManager.getConnection(url, "slrealtime", "keytronic" );
-      Runtime.getRuntime().addShutdownHook( this );
+      if (c3p0) {
+        connectionPool = new ComboPooledDataSource();
+        connectionPool.setDriverClass("com.mysql.jdbc.Driver");
+        connectionPool.setJdbcUrl(url);
+        connectionPool.setUser("slrealtime");
+        connectionPool.setPassword("keytronic");
+        connectionPool.setMaxStatements(50);
+      } else {
+        Class.forName  ("com.mysql.jdbc.Driver");
+        connection = DriverManager.getConnection(url, "slrealtime", "keytronic" );
+        Runtime.getRuntime().addShutdownHook( this );
+      }
       Debug.print(SQLWrapper.class, "Connection took "+(System.currentTimeMillis()-t)+"ms");
     } catch (ClassNotFoundException e) {
       e.printStackTrace();
     } catch (SQLException e) {
       e.printStackTrace();
+    } catch (PropertyVetoException e) {
+      e.printStackTrace();
+    }
+  }
+
+  private Connection getConnection() throws SQLException {
+    if (connectionPool != null) {
+      return connectionPool.getConnection();
+    } else {
+      return connection;
     }
   }
 
   @Override
   public void run() {
     Debug.print(SQLWrapper.class,"Shutting down DB-connection");
-    if( con != null) {
+    if( connection != null) {
       try {
-        con.close();
-        con = null;
+        connection.close();
+        connection = null;
       } catch(Exception e) {};
+    }
+    if (connectionPool != null) {
+      try {
+        DataSources.destroy(connectionPool);
+      } catch (SQLException e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      }
+      connectionPool = null;
     }
   }
 
@@ -60,8 +93,8 @@ public class SQLWrapper extends Thread {
   }
 
   public static void makeSureConnected() throws SQLException {
-    if (sql == null  || sql.con == null || sql.con.isClosed())
-      sql = new SQLWrapper();
+    if (sql == null  || sql.getConnection().isClosed())
+      sql = new SQLWrapper(true);
   }
 
   public static Statement createStatement() {
@@ -77,7 +110,7 @@ public class SQLWrapper extends Thread {
   public static PreparedStatement createPreparedStatement(String sq) {
     try {
       makeSureConnected();
-      return sql.con.prepareStatement(sq);
+      return sql.getConnection().prepareStatement(sq);
     } catch (SQLException e) {
       System.err.println("Query: " + sq);
       e.printStackTrace();
@@ -88,7 +121,7 @@ public class SQLWrapper extends Thread {
   private Statement newStatement() {
     try {
       makeSureConnected();
-      return con.createStatement();
+      return getConnection().createStatement();
     }catch (SQLException e) {
       e.printStackTrace();
     }
