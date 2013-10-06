@@ -78,6 +78,7 @@ public class NetworkInterface extends Thread {
     private final int apiVersion;
     private HttpContentLoader httpContentLoader;
     private ArrayList<PendingRequest> pendingRequests = new ArrayList<PendingRequest>();
+    private PendingRequest currentRequest = null;
     private static PendingRequest lastSuccessfulDebugRequest = null;
     private boolean open = true;
     private boolean running = false;
@@ -110,31 +111,62 @@ public class NetworkInterface extends Thread {
         }
     }
 
-    private void sendRequests() {
-        while (pendingRequests.size() > 0) {
-            PendingRequest pendingRequest = null;
-            synchronized (pendingRequests) {
-                if (pendingRequests.size() > 0) {
-                  pendingRequest = pendingRequests.remove(0);
+    private void maintainRequest() {
+        new Thread() {
+            public void run() {
+                PendingRequest request = currentRequest;
+                if (request != null) {
+                    try {
+                        synchronized (request) {
+                           request.wait(request.timeout);
+                        }
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                    request = currentRequest;
+                    if (request != null) {
+                        httpContentLoader.abort();
+                    }
+                    currentRequest = null;
                 }
             }
-            if (pendingRequest != null) {
-                if (pendingRequest.userFeedbackRequest != null) {
-                    System.err.println("Sending: \n " + pendingRequest.userFeedbackRequest);
-                    httpContentLoader.sendFeedbackRequest(pendingRequest.userFeedbackRequest);
+        }.start();
+    }
+
+    private void sendRequests() {
+        while (pendingRequests.size() > 0) {
+            synchronized (pendingRequests) {
+                if (pendingRequests.size() > 0) {
+                  currentRequest = pendingRequests.remove(0);
+                }
+            }
+            if (currentRequest != null) {
+                PendingRequest requestTemp = currentRequest;
+                maintainRequest(); // Will abort the request at timeout.
+                if (currentRequest.userFeedbackRequest != null) {
+                    System.err.println("Sending: \n " + currentRequest.userFeedbackRequest);
+                    httpContentLoader.sendFeedbackRequest(currentRequest.userFeedbackRequest);
                 } else {
-                    System.err.println("Sending: \n " + pendingRequest.request);
-                    SmartResponse response = httpContentLoader.sendRequest(pendingRequest.request, pendingRequest.timeout);
+                    System.err.println("Sending: \n " + currentRequest.request);
+                    SmartResponse response = httpContentLoader.sendRequest(currentRequest.request, currentRequest.timeout);
+                    System.err.println("Response: \n " + response);
                     Status status = Status.ERROR;
                     if (response != null) {
                         status = Status.SUCCESS;
-                        if (pendingRequest.request.getDebug()) {
-                          pendingRequest.response = response;
-                          lastSuccessfulDebugRequest = pendingRequest;
+                        if (currentRequest.request.getDebug()) {
+                            currentRequest.response = response;
+                          lastSuccessfulDebugRequest = currentRequest;
                         }
                     }
-                    if (pendingRequest.callBack != null) {
-                      pendingRequest.callBack.handleResponse(response, status);
+                    if (requestTemp.callBack != null) {
+                        requestTemp.callBack.handleResponse(response, status);
+                    }
+                }
+                requestTemp = currentRequest;
+                currentRequest = null;
+                if (requestTemp != null) {
+                    synchronized (requestTemp) {
+                        requestTemp.notify();
                     }
                 }
             }
@@ -204,7 +236,10 @@ public class NetworkInterface extends Thread {
             throw new RuntimeException("Network is closed.");
         }
         request.setRequestHeader(buildHeader());
-        addAndNotifyThread(new PendingRequest(request.build(), timeoutMillis, callBack));
+        addAndNotifyThread(new PendingRequest(
+                request.build(),
+                timeoutMillis,
+                callBack));
     }
 
     public SmartResponse sendRequestSynchronous(SmartRequest.Builder request) {
