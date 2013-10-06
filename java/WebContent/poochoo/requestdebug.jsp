@@ -1,4 +1,4 @@
-<%@ page language="java"  import="java.io.*, se.locutus.util.Constants, se.poochoo.proto.Messages,se.poochoo.*,se.locutus.servlets.Fetcher,se.locutus.connection.*, java.util.*" contentType="text/html; charset=ISO-8859-1"
+<%@ page language="java"  import="java.io.*,se.locutus.db.*, se.locutus.util.Constants, se.poochoo.proto.Messages,se.poochoo.*,se.locutus.servlets.Fetcher,se.locutus.connection.*, java.util.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="UTF-8"%>
 <%
 if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
@@ -254,13 +254,28 @@ Messages.SelectionDeviceData.Position origin = debugRequest.getDeviceData().getP
           <th>Departure name</th>
           <th>List score</th>
         </tr>
-      <% for (Messages.SmartListData listData : debugResponse.getListDataList()) { 
-           Messages.ListItem item = listData.getDisplayItem();
-           Messages.DataSelector selector = listData.getSelector();%>
+      <%
+        for (Messages.SmartListData listData : debugResponse.getListDataList()) { 
+             Messages.ListItem item = listData.getDisplayItem();
+             Messages.DataSelector selector = listData.getSelector();
+             PositionMapping mapping = PositionQuery.getAndVerifyMapping(selector.getSid());
+      %>
            <tr>
-             <td><a href="#" onclick="showStop(<%=selector.getSid()%>)"><%=item.getStopName()%></a></td>
+             <td>
+               <a href="#" onclick="showStop(<%=selector.getSid()%>)"><%=item.getStopName()%></a>
+               <pre class="hovershow">
+<%=mapping%>
+Metro: <%=mapping.hasTrafficType(TrafficTypes.TrafficType.METRO)%>
+Train: <%=mapping.hasTrafficType(TrafficTypes.TrafficType.TRAIN)%>
+Tram: <%=mapping.hasTrafficType(TrafficTypes.TrafficType.TRAM)%>
+Bus: <%=mapping.hasTrafficType(TrafficTypes.TrafficType.BUS)%>
+               </pre>
+             </td>
              <td><%=item.getDepartureTime()%></td>
-             <td><%=item.getDepartureName()%></td>
+             <td>
+               <a href="#"><%=item.getDepartureName()%></a>
+               <pre class="hovershow"><%=selector%></pre>
+             </td>
              <td>
                <a href="#"><%=item.getScore().getScore()%></a>
                <pre class="hovershow"><%=item.getScore()%></pre>
