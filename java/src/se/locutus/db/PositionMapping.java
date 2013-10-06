@@ -296,6 +296,23 @@ public class PositionMapping {
     return largebox;
   }
 
+  public void refresh() {
+    try {
+      Connection connection = SQLWrapper.getConnection();
+      PreparedStatement prep = connection.prepareStatement(CREATE);
+      ResultSet rs = null;
+      prep.setLong(1, sid);
+      rs = prep.executeQuery();
+      if (rs!= null && rs.next()) {
+        setPropertiesFromResultSet(rs);
+      }
+      connection.close();
+    } catch (SQLException e) {
+      ExceptionTracker.reportException(e);
+      e.printStackTrace();
+      sid = -1;
+    }
+  }
 
   public boolean save() {
     try {

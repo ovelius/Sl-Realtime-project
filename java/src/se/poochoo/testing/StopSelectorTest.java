@@ -120,7 +120,7 @@ public class StopSelectorTest {
 
   @Test
   public void testSelectByPosition() {
-    int maxExpectedDistance = 1300;
+    int maxExpectedDistance = 1500;
     SmartRequest request = SmartRequest.newBuilder()
         .setDeviceData(SelectionDeviceData.newBuilder()
             .setPosition(SelectionDeviceData.Position.newBuilder()
@@ -132,6 +132,7 @@ public class StopSelectorTest {
     System.err.println(result);
     assertEquals(VariableValues.getCurrentScoreFor(Variable.MAX_STOPS_TO_SELECT), result.size());
     for (RankedStop mapping : result) {
+      mapping.getPositionMapping().refresh();
       float dst = mapping.getPositionMapping().getRealDistance(LAT, LNG);
       if (dst > maxExpectedDistance) {
         fail(mapping + " is more than " +maxExpectedDistance + " meters away from position, was " + dst);
