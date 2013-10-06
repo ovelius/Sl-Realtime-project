@@ -39,8 +39,11 @@ public class PositionMappingComparator implements Comparator<RankedStop>{
     this.searchQuery = searchQuery;
   }
 
-  private int scoreByUserSelection(PositionMapping position) {
-    int userScore = selectionTypeMap.getScoreMultiplierFor(position);
+  private int scoreByUserSelection(RankedStop positionRanking) {
+    int userScore = selectionTypeMap.getScoreMultiplierFor(positionRanking.getPositionMapping());
+    if (positionRanking.hasMatch(Matches.USER_PROMOTION)) {
+      userScore +=  VariableValues.getCurrentScoreFor(Variable.PROMOTE_STOP_SCORE);
+    }
     return userScore;
   }
 
@@ -96,7 +99,7 @@ public class PositionMappingComparator implements Comparator<RankedStop>{
   }
 
   private int score(RankedStop positionRanking) {
-	  PositionMapping position = positionRanking.getPositionMapping();
+    PositionMapping position = positionRanking.getPositionMapping();
     // Special case
     if (position.nameIsAllNumbers()) {
       return -(Integer.MAX_VALUE / 2); 
@@ -105,7 +108,7 @@ public class PositionMappingComparator implements Comparator<RankedStop>{
     StopScore.Builder stopScoreBuilder =
         response == null ? null : StopScore.newBuilder();
 
-    int userScore = scoreByUserSelection(position);
+    int userScore = scoreByUserSelection(positionRanking);
     if (userScore > 0) {
       addScoreDebug(stopScoreBuilder, ScoreType.USER_PROMOTION, userScore);
     } else {

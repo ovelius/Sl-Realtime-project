@@ -4,29 +4,32 @@ import java.util.HashMap;
 
 public class VariableValues {
 
-  // TODO: Comment
   public enum Variable {
-    MAX_LIST_ITEMS(50),
-    MAX_STOPS_TO_LOAD(3),
-    MAX_STOPS_TO_SELECT(20),
+    MAX_LIST_ITEMS(50, "Max items in the list returned from the server"),
+    MAX_STOPS_TO_LOAD(3, "Max stops the server will fetch data from before combining the list"),
+    MAX_STOPS_TO_SELECT(40, "Max stops that will be selected for sorting"),
 
-    SEARCH_QUERY_STOPS_RETURNED(20),
+    SEARCH_QUERY_STOPS_RETURNED(20, "How many stops that will be retuned when searching the database"),
 
-    SCORE_PER_KM(100),
-    PROMOTE_SCORE(100),
-    DEMOTE_SCORE(-200),
-    SCORE_PER_MINUTE(20),
-    SCORE_METRO(200),
-    SCORE_SEARCH_QUERY_MATCH(3000),
-    SCORE_SEARCH_QUERY_DEPARTURE_PREFIX_MATCH(500),
-    SCORE_SEARCH_QUERY_DEPARTURE_CONTAINS_MATCH(300),
-    SCORE_TRAIN(150),
-    SCORE_TRAM(50),
-    STOP_NEAR_CUTOFF_METERS(7*1000);
+    SCORE_PER_KM(100, "Negative score per KM distance from stop"),
+    PROMOTE_SCORE(200, "How much a list item is promoted for being the users favorite"),
+    PROMOTE_STOP_SCORE(50, "How much to promote a stop with favorites when sorting the stop list"),
+    DEMOTE_SCORE(-200, "How much a list item is demoted for have been swiped away by the user"),
+    SCORE_PER_MINUTE(20, "Negative score per minute for when the departure departs"),
 
-    public int VALUE;
-    private Variable(int value) {
+    SCORE_METRO(200, "When selecting stops, the stops with metro will be promoted this much"),
+    SCORE_SEARCH_QUERY_MATCH(3000, "Promote score added to stops that matches a search query"),
+    SCORE_SEARCH_QUERY_DEPARTURE_PREFIX_MATCH(500, "How much to promote a list item if the prefix of the departure matches the search query"),
+    SCORE_SEARCH_QUERY_DEPARTURE_CONTAINS_MATCH(300, "How much to promote a list item if the departure name contains the search query"),
+    SCORE_TRAIN(150, "Stops that have trains will be promote this much"),
+    SCORE_TRAM(50, "Stops that have trams will be promoted this much"),
+    STOP_NEAR_CUTOFF_METERS(7*1000, "Never load any data from stops that are further away than this (m)");
+
+    public final int VALUE;
+    public final String COMMENT;
+    private Variable(int value, String comment) {
       this.VALUE = value;
+      this.COMMENT = comment;
     }
   }
 

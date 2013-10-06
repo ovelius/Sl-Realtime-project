@@ -36,7 +36,7 @@ if (request.getMethod() == "POST") {
 <h1>SL Realtime Scoreboard</h1>
 <table id="box-table-a">
 <form method="post">
-<tr><th>ScoreType</th><th>Value</th></tr>
+<tr><th>ScoreType</th><th>Value</th><th>Description</th></tr>
 <%
   HashMap<VariableValues.Variable, Integer> scoreValues = VariableValues.getScoreValues();
 for(VariableValues.Variable key : scoreValues.keySet()) {
@@ -45,6 +45,7 @@ for(VariableValues.Variable key : scoreValues.keySet()) {
    <tr>
      <td><%=key%></td>
      <td><input name="<%=key%>" value="<%=scoreValues.get(key)%>" /></td>
+     <td><%=key.COMMENT%></td>
    </tr>
  <%}%>
  </table>
