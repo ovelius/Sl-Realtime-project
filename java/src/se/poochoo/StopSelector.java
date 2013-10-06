@@ -6,7 +6,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import se.locutus.db.PositionCache;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.poochoo.RankedStop.Matches;
 import se.poochoo.VariableValues.Variable;
@@ -26,7 +26,7 @@ public class StopSelector {
       Position position) {
     // TODO: Change this API in PositionCache.
     List<PositionMapping> stops =
-        PositionCache.findByCoordinates(position.getLat(), position.getLng(), 0);
+        PositionQuery.findByCoordinates(position.getLat(), position.getLng(), 0);
 
     for (PositionMapping mapping : stops) {
       currentStops.add(new RankedStop(mapping));
@@ -39,14 +39,14 @@ public class StopSelector {
       int limit = VariableValues.getCurrentScoreFor(Variable.SEARCH_QUERY_STOPS_RETURNED);
       String queryString = searchQuery.getQuery();
       if (queryString.length() > 1) {
-        List<PositionMapping> stops = PositionCache.searchStopsByName(queryString, limit);
+        List<PositionMapping> stops = PositionQuery.searchStopsByName(queryString, limit);
         for (PositionMapping mapping : stops) {
           RankedStop positionRank = new RankedStop(mapping);
           positionRank.addMatch(Matches.NAME_MATCH);
           currentStops.add(positionRank);
         }
         if (Character.isDigit(queryString.charAt(0))) {
-          stops = PositionCache.searchStopsForDeparture(queryString, limit);
+          stops = PositionQuery.searchStopsForDeparture(queryString, limit);
           for (PositionMapping mapping : stops) {
             RankedStop positionRank = new RankedStop(mapping);
             positionRank.addMatch(Matches.DEPARTURE_MATCH);
@@ -73,7 +73,8 @@ public class StopSelector {
       // Add our user promotions.
       for (StopDataSelector stopDataSelector : userData.getPromotionsList()) {
         Long sid = stopDataSelector.getSid();
-        RankedStop positionRanking = new RankedStop(PositionCache.getAndVerifyMapping(sid));
+        RankedStop positionRanking = new RankedStop(PositionQuery.getAndVerifyMapping(sid));
+        positionRanking.addMatch(Matches.USER_PROMOTION);
         stops.add(positionRanking);
       }
     }
@@ -83,7 +84,7 @@ public class StopSelector {
   private List<RankedStop> selectFromExplicitSelection(List<DataSelector> selectors) {
     ArrayList<RankedStop> stopList = new ArrayList<RankedStop>();
     for (DataSelector selector : selectors) {
-      stopList.add(new RankedStop(PositionCache.getAndVerifyMapping(selector.getSid())));
+      stopList.add(new RankedStop(PositionQuery.getAndVerifyMapping(selector.getSid())));
     }
     return stopList;
   }

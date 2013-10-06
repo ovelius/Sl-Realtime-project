@@ -11,6 +11,7 @@ public class RankedStop {
     NAME_MATCH,
     DEPARTURE_MATCH,
     TOO_FAR_AWAY,
+    USER_PROMOTION,
   }
   private PositionMapping positionMapping;
   private Set<Matches> rankMatches = new HashSet<Matches>();
