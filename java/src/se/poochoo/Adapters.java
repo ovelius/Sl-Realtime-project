@@ -113,7 +113,7 @@ public class Adapters {
   }
 
   private static ListItem.Builder fromMatcher(Matcher m) {
-    String departureName = m.group(1).trim();
+    String departureName = m.group(1).trim().replace(" +", " ");
     String departureTime = m.group(2).trim();
     return ListItem.newBuilder()
         .setDepartureName(departureName)

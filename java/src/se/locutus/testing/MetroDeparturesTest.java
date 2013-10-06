@@ -101,7 +101,7 @@ public class MetroDeparturesTest {
 
     md1.toJSON(md.getCreateTime(), false, data);
     assertEquals("", data.get("min"));
-    assertEquals("11  Kungsträdg.", data.get("line1"));
+    assertEquals("11 Kungsträdg.", data.get("line1"));
     assertEquals("Korta tåg, vänligen gå mot mitten av plattformen. Short trains, please continue to the middle of the platform.",
         data.get("line2"));
 

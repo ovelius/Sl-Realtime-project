@@ -145,4 +145,30 @@ public class AdaptersTest {
             .setTrafficType(TrafficType.METRO))
         .build(), listDataList.get(2).build());
   }
+
+  @Test
+  public void testMultipleSpaces() {
+    mockNextDocumentFromFile("./testdata/metro.XML");
+    MetroDepartures metros = new MetroDepartures("11");
+    MetroDeparture metro = (MetroDeparture)metros.getDepartures().get(3);
+
+    List<SmartListData.Builder> listDataList = new ArrayList<SmartListData.Builder>();
+    Adapters.listDataListFromMetroDeparture(
+        SID, "ooga", metro, System.currentTimeMillis(), listDataList);
+
+    assertEquals(3, listDataList.size());
+    assertEquals(SmartListData.newBuilder()
+        .setSelector(DataSelector.newBuilder()
+            .setSid(SID)
+            .setResourceHash("14 Mörby centrum".hashCode())
+            .setMetro(true))
+        .setDisplayItem(ListItem.newBuilder()
+            .setDepartureTime("12 min")
+            .setDepartureName("14 Mörby centrum")
+            .setStopName("ooga")
+            .setMinutesLeft(12)
+            .setTrafficType(TrafficType.METRO))
+        .build(), listDataList.get(0).build());
+
+  }
 }
