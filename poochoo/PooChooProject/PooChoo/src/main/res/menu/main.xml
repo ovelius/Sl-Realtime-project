@@ -2,14 +2,20 @@
 
     <item
         android:id="@+id/action_beta"
-        android:orderInCategory="200"
+        android:orderInCategory="300"
         android:showAsAction="always"
         android:icon="@drawable/action_beta"
         android:title="@string/action_beta"
         />
     <item
-        android:id="@+id/action_search"
+        android:id="@+id/action_refresh"
         android:orderInCategory="100"
+        android:showAsAction="always"
+        android:icon="@drawable/navigation_refresh"
+        android:title="@string/action_refresh"/>
+    <item
+        android:id="@+id/action_search"
+        android:orderInCategory="200"
         android:showAsAction="always"
         android:icon="@drawable/action_search"
         android:title="@string/action_search"
