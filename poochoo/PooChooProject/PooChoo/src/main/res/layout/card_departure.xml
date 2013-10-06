@@ -51,14 +51,23 @@
             android:text="Placeholer text for station." />
 
         <TextView
-            android:id="@+id/directiontext"
+            android:id="@+id/arrow"
             style="@android:style/TextAppearance.Holo.Medium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_toRightOf="@+id/typeimage"
             android:layout_below="@+id/timetext"
-            android:singleLine="true"
             android:layout_marginLeft="8dp"
+            android:text="→ "/>
+
+        <TextView
+            android:id="@+id/directiontext"
+            style="@android:style/TextAppearance.Holo.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toRightOf="@+id/arrow"
+            android:layout_below="@+id/timetext"
+            android:singleLine="true"
             android:text="Placeholer text for direction."/>
 
         <TextView
