@@ -17,6 +17,7 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import com.fima.cardsui.objects.Card;
@@ -56,6 +57,8 @@ public class MainActivity extends Activity  implements
     private CardUnswipeData lastDismissedCard;
 
     private View undoButton;
+
+    private Menu optionsMenu;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -127,6 +130,7 @@ public class MainActivity extends Activity  implements
     private void loadDataFromServer() {
         View dataLoadProgress = findViewById(R.id.dataLoadProgress);
         dataLoadProgress.setVisibility(View.VISIBLE);
+        setRefreshActionMenuState(true);
         NetworkInterface.provider.get(this, true).sendRequest(buildRequest(), 20000, this);
     }
 
@@ -143,9 +147,10 @@ public class MainActivity extends Activity  implements
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
+        this.optionsMenu = menu;
         MenuInflater inflater = getMenuInflater();
         inflater.inflate(R.menu.main, menu);
-        return true;
+        return super.onCreateOptionsMenu(menu);
     }
 
     @Override
@@ -153,6 +158,10 @@ public class MainActivity extends Activity  implements
         switch (item.getItemId()) {
             case R.id.action_beta:
                 DialogHelper.showFeedbackDialog(this);
+                break;
+            case R.id.action_refresh:
+                mCardView.clearCards();
+                loadDataFromServer();
                 break;
             case R.id.action_search:
                 startActivity(new Intent(this, SearchActivity.class));
@@ -194,7 +203,20 @@ public class MainActivity extends Activity  implements
                 break;
         }
 
-        return true;
+        return super.onOptionsItemSelected(item);
+    }
+
+    public void setRefreshActionMenuState(final boolean isRefreshing) {
+        if (optionsMenu != null) {
+            final MenuItem refreshItem = optionsMenu.findItem(R.id.action_refresh);
+            if (refreshItem != null) {
+                if (isRefreshing) {
+                    refreshItem.setActionView(R.layout.menu_refresh_anim);
+                } else {
+                    refreshItem.setActionView(null);
+                }
+            }
+        }
     }
 
     @Override
@@ -208,6 +230,7 @@ public class MainActivity extends Activity  implements
                     showToast("Response status != Success");
                 }
                 findViewById(R.id.dataLoadProgress).setVisibility(View.GONE);
+                setRefreshActionMenuState(false);
             }
         });
     }

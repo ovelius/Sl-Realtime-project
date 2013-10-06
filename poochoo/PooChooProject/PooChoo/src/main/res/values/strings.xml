@@ -12,6 +12,7 @@
     <string name="action_share">Share app</string>
     <string name="action_community">Community</string>
     <string name="action_beta">Beta feedback</string>
+    <string name="action_refresh">Refresh</string>
 
     <string name="preference_debug_title">Debug</string>
     <string name="preference_debug_summary">Activate debug to see statistics.</string>
