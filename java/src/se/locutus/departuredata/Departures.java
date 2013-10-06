@@ -3,6 +3,7 @@ package se.locutus.departuredata;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.TreeSet;
 
@@ -11,6 +12,10 @@ import java.util.TreeSet;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
+
+import com.google.common.collect.ImmutableSet;
+import com.google.common.collect.Lists;
+import com.google.common.collect.Sets;
 
 import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionCache;
@@ -93,40 +98,33 @@ public class Departures {
   }
 
   public void getAllDeparturesJSON(HashMap<String, Object> map, boolean rtonly) {
-    TreeSet<String> toMap = new TreeSet<String>();
-    ArrayList<String> cachedDeps = new ArrayList<String>();
-
-    if (!rtonly) {
-      PositionMapping p = PositionCache.getAndVerifyMapping(sid);
-      cachedDeps = p.getDepartures(); 
-    }
-    toMap.addAll(cachedDeps);
+    PositionMapping mapping = PositionCache.getAndVerifyMapping(sid);
+    ArrayList<String> cachedDeps = rtonly ? Lists.<String>newArrayList() :  mapping.getDepartures();
+    // We need a TreeSet to keep good sorting.
+    TreeSet<String> sortedDepartureSet = Sets.newTreeSet(cachedDeps);
 
     boolean update = false;
-
-    for (int i = 0; i < departures.size(); i++) {
-      Departure d = departures.get(i);
+    for (Departure departure : departures) {
       String str =
-          "'" + d.getLineNumber() + " " + d.getDestination() + "'";
-
-      if (!"' '".equals(str) && !toMap.contains(str) && !rtonly) {
+          "'" + departure.getLineNumber() + " " + departure.getDestination() + "'";
+      if (!"' '".equals(str) && !sortedDepartureSet.contains(str) && !rtonly) {
         update = true;
-        toMap.add(str);
-      } else {
-        toMap.add(str);
       }
+      sortedDepartureSet.add(str);
     }
 
-    Debug.print(Departures.class,
-        "found " + toMap.size() + " deps. update:" + update);
+    Debug.printFormat(this.getClass(),
+        "Found %s departures. Update: %s",
+        sortedDepartureSet.size(),
+        update);
 
     if (update) {
-      PositionMapping p = PositionCache.getAndVerifyMapping(sid);
-      p.storeDepartures(toMap);
+      mapping.storeDepartures(
+          Sets.difference(sortedDepartureSet, ImmutableSet.copyOf(cachedDeps)));
     }
 
     ArrayList<String> ls = new ArrayList<String>();
-    ls.addAll(toMap);
+    ls.addAll(sortedDepartureSet);
     map.put("allDep", ls);
   }
   /**

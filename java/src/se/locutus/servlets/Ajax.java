@@ -1,9 +1,11 @@
 package se.locutus.servlets;
 
 import java.io.IOException;
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.TreeMap;
@@ -54,8 +56,9 @@ public class Ajax extends HttpServlet {
       return;
     }
     if(d!= null) {
-      PreparedStatement st = SQLWrapper.createPreparedStatement("SELECT DISTINCT name FROM sl.departures WHERE name LIKE ? LIMIT 5");
       try {
+        Connection connection = SQLWrapper.getConnection();
+        PreparedStatement st = connection.prepareStatement("SELECT DISTINCT name FROM sl.departures WHERE name LIKE ? LIMIT 5");
         st.setString(1, "'"+d+"%");
         ResultSet rs = st.executeQuery();
         StringBuilder data = new StringBuilder();
@@ -63,7 +66,7 @@ public class Ajax extends HttpServlet {
           data.append(rs.getString("name")); data.append("\n");
         }
         response.getOutputStream().write(data.toString().getBytes());
-        st.close();
+        connection.close();
       } catch (SQLException e) {
         e.printStackTrace();
       }

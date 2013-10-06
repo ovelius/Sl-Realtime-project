@@ -1,5 +1,6 @@
 package se.locutus.db;
 
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -16,39 +17,15 @@ import se.locutus.util.Distance;
 import se.locutus.util.ExceptionTracker;
 
 public class PositionMapping {
-  private static PreparedStatement departures() {
-    return SQLWrapper.createPreparedStatement("SELECT * FROM departures WHERE sid = ?");
-  }
-
-  private static PreparedStatement departureCount() {
-    return SQLWrapper.createPreparedStatement("SELECT COUNT(*) FROM departures WHERE sid = ?");
-  }
-
-
-  private static PreparedStatement smallBoxSearch() {
-    return SQLWrapper.createPreparedStatement("SELECT * FROM position WHERE smallbox = ? OR smallbox = ? OR smallbox = ? OR smallbox = ?");
-  }
-
-  private static PreparedStatement largeBoxSearch() {
-    return SQLWrapper.createPreparedStatement("SELECT * FROM position WHERE largebox = ? OR largebox = ? OR largebox = ? OR largebox = ?");
-  }
-
-  private static PreparedStatement prep() {
-    return SQLWrapper.createPreparedStatement("SELECT * FROM position WHERE sid = ?");
-  }
-
-  private static PreparedStatement prepName() {
-    return SQLWrapper.createPreparedStatement("SELECT * FROM position WHERE name = ?");
-  }
-
-  private static PreparedStatement prepNameLike() {
-    return SQLWrapper.createPreparedStatement("SELECT * FROM position WHERE name like ?");
-  }
-
-  private static PreparedStatement insert() {
-    return SQLWrapper.createPreparedStatement("INSERT INTO `position` (sid,name,specificName,lng,lat,smallbox,largebox,trafficTypes) VALUES (?,?,?,?,? ,?,?,?) ON DUPLICATE KEY UPDATE "+
-     "sid = VALUES(sid), name = VALUES(name), specificName= VALUES(specificName), lng= VALUES(lng), lat = VALUES(lat), largebox = VALUES(largebox), smallbox=VALUES(smallbox), trafficTypes=VALUES(trafficTypes);");
-  }
+  private static String DEPARTURES = "SELECT * FROM departures WHERE sid = ?";
+  private static String DEPARTURE_COUNT = "SELECT COUNT(*) FROM departures WHERE sid = ?";
+  private static String SMALL_BOX_QUERY = "SELECT * FROM position WHERE smallbox = ? OR smallbox = ? OR smallbox = ? OR smallbox = ?";
+  private static String LARGE_BOX_QUERY = "SELECT * FROM position WHERE largebox = ? OR largebox = ? OR largebox = ? OR largebox = ?";
+  private static String CREATE = "SELECT * FROM position WHERE sid = ?";
+  private static String CREATE_NAME = "SELECT * FROM position WHERE name = ?";
+  private static String CREATE_NAME_LIKE = "SELECT * FROM position WHERE name like ?";
+  private static String INSERT = "INSERT INTO `position` (sid,name,specificName,lng,lat,smallbox,largebox,trafficTypes) VALUES (?,?,?,?,? ,?,?,?) ON DUPLICATE KEY UPDATE "+
+     "sid = VALUES(sid), name = VALUES(name), specificName= VALUES(specificName), lng= VALUES(lng), lat = VALUES(lat), largebox = VALUES(largebox), smallbox=VALUES(smallbox), trafficTypes=VALUES(trafficTypes);";
 
   private long sid = -1;
   private String name;
@@ -69,14 +46,15 @@ public class PositionMapping {
   public PositionMapping(long sid) {
     PreparedStatement prep = null;
     try {
-      prep = prep();
+      Connection connection = SQLWrapper.getConnection();
+      prep = connection.prepareStatement(CREATE);
       ResultSet rs = null;
       prep.setLong(1, sid);
       rs = prep.executeQuery();
       if (rs!= null && rs.next()) {
         setPropertiesFromResultSet(rs);
       }
-      prep.getConnection().close();
+      connection.close();
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
       e.printStackTrace();
@@ -114,12 +92,13 @@ public class PositionMapping {
   @Deprecated
   public PositionMapping(String name, boolean like) {
     try {
+      Connection connection = SQLWrapper.getConnection();
       this.sid = -1;
       PreparedStatement prep = null;
       if (like)
-        prep = prepNameLike();
+        prep = connection.prepareStatement(CREATE_NAME_LIKE);
       else
-        prep = prepName();
+        prep = connection.prepareStatement(CREATE_NAME);
 
       ResultSet rs = null;
       prep.setString(1, name);
@@ -136,7 +115,7 @@ public class PositionMapping {
         this.sid = rs.getLong("sid");
         Debug.print(PositionMapping.class,"Found!"+rs.getLong("sid"));
       }
-      prep.getConnection().close();
+      connection.close();
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
       e.printStackTrace();
@@ -177,13 +156,14 @@ public class PositionMapping {
   }
 
   public static ArrayList<PositionMapping> findByBoxQuery(Box[] boxes, boolean small) {
-    PreparedStatement q = null;
-    if (small)
-      q = smallBoxSearch();
-    else
-      q = largeBoxSearch();
-
     try {
+      Connection connection = SQLWrapper.getConnection();
+      PreparedStatement q = null;
+      if (small)
+        q = connection.prepareStatement(SMALL_BOX_QUERY);
+      else
+        q = connection.prepareStatement(LARGE_BOX_QUERY);
+
       ArrayList<PositionMapping> pos = new ArrayList<PositionMapping>();
       ResultSet rs = null;
       for (int i =0; i<4; i++) {
@@ -195,7 +175,7 @@ public class PositionMapping {
           pos.add(new PositionMapping(rs));
         } while(rs.next());
       }
-      q.getConnection().close();
+      connection.close();
       return pos;
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
@@ -211,15 +191,16 @@ public class PositionMapping {
   public ArrayList<String> getDepartures() {
     ArrayList<String>  dep = new ArrayList<String>();
     try {
-      PreparedStatement departures = departures();
+      Connection connection = SQLWrapper.getConnection();
+      PreparedStatement departures = connection.prepareStatement(DEPARTURES);
       departures.setLong(1, sid);
       ResultSet rs = departures.executeQuery();
       while (rs.next()) {
         String name =rs.getString("name"); 
         dep.add(name);
       }
-      departures.getConnection().close();
       departureCount = dep.size();
+      connection.close();
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
       throw new RuntimeException(e);
@@ -241,11 +222,12 @@ public class PositionMapping {
   public void storeDepartures(Collection<String> list) {
     for(String dep : list) {
       try{
+        Connection connection = SQLWrapper.getConnection();
         dep = dep.replace("'", "\\'");
-        Statement st = SQLWrapper.createStatement();
+        Statement st = connection.createStatement();
         String sql = "INSERT INTO departures (sid,name) VALUES("+sid+", '"+dep+"');";
         st.executeUpdate(sql);
-        st.getConnection().close();
+        connection.close();
       } catch(Exception e) {
         ExceptionTracker.reportException(e);
       }
@@ -266,7 +248,8 @@ public class PositionMapping {
 
   public void setTrafficTypeWriteThrough(int trafficTypes, boolean mask) {
     try{
-      Statement st = SQLWrapper.createStatement();
+      Connection connection = SQLWrapper.getConnection();
+      Statement st = connection.createStatement();
       String sql = null;
 
       if (mask) {
@@ -276,7 +259,7 @@ public class PositionMapping {
       }
       sql = "UPDATE position SET trafficTypes = "+this.trafficTypes+" WHERE sid="+this.sid;
       st.executeUpdate(sql);
-      st.getConnection().close();
+      connection.close();
     } catch(Exception e){
       ExceptionTracker.reportException(e);
       e.printStackTrace();
@@ -284,8 +267,10 @@ public class PositionMapping {
   }
 
   public static void createTable() {
-    Statement st = SQLWrapper.createStatement();
+    Connection connection = null;
     try {
+      connection = SQLWrapper.getConnection();
+      Statement st = connection.createStatement();
       st.executeUpdate("CREATE TABLE IF NOT EXISTS `position` (`sid` INT NOT NULL ,PRIMARY KEY(sid),"+
            "name VARCHAR(50) NOT NULL," +
            "specificName VARCHAR(100) NOT NULL," +
@@ -294,10 +279,17 @@ public class PositionMapping {
            "smallbox VARCHAR(100) NOT NULL,"+
            "largebox VARCHAR(100) NOT NULL, trafficTypes INT NULL DEFAULT 0 "+
            ")");
-      st.getConnection().close();
+      connection.close();
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
       Debug.print(PositionMapping.class, "Could not create PositionMapping table");
+    }
+    try {
+      if (connection != null && !connection.isClosed()) {
+        connection.close();
+      }
+    } catch (SQLException e) {
+      e.printStackTrace();
     }
   }
 
@@ -336,7 +328,8 @@ public class PositionMapping {
 
   public boolean save() {
     try {
-      PreparedStatement insert = insert();
+      Connection connection = SQLWrapper.getConnection();
+      PreparedStatement insert = connection.prepareStatement(INSERT);
       insert.setLong(1, sid);
       insert.setString(2, name);
       insert.setString(3, specificName);
@@ -346,7 +339,7 @@ public class PositionMapping {
       insert.setString(7, largebox);
       insert.setInt(8, trafficTypes);
       boolean result =  insert.executeUpdate() == 1;
-      insert.getConnection().close();
+      connection.close();
       return result;
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);

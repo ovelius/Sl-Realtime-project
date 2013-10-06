@@ -1,5 +1,6 @@
 package se.locutus.db;
 
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -96,17 +97,19 @@ public class PositionCache implements RPCStat {
 
   public static ArrayList<PositionMapping> searchStopsByName(String search, int limit) {
     ArrayList<PositionMapping> stops = new ArrayList<PositionMapping>();
-    PreparedStatement st = SQLWrapper.createPreparedStatement(
-        "SELECT * FROM position WHERE specificName like ? LIMIT " + limit);
+    String sql =
+        "SELECT * FROM position WHERE specificName like ? LIMIT " + limit;
 
     try {
+      Connection connection = SQLWrapper.getConnection();
+      PreparedStatement st = connection.prepareStatement(sql);
       st.setString(1, search + "%");
       ResultSet rs = st.executeQuery();
       while (rs.next()) {
         PositionMapping mapping = new PositionMapping(rs);
         stops.add(mapping);
       }
-      st.getConnection().close();
+      connection.close();
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
       e.printStackTrace();
@@ -116,22 +119,20 @@ public class PositionCache implements RPCStat {
 
   public static ArrayList<PositionMapping> searchStopsForDeparture(String search, int limit) {
     ArrayList<PositionMapping> stops = new ArrayList<PositionMapping>();
-    PreparedStatement st = SQLWrapper.createPreparedStatement(
-        "SELECT p.* FROM position p JOIN departures d ON p.sid = d.sid WHERE d.name like ? LIMIT " + limit);
+    String sql =
+        "SELECT p.* FROM position p JOIN departures d ON p.sid = d.sid WHERE d.name like ? LIMIT " + limit;
     try {
+      Connection connection = SQLWrapper.getConnection();
+      PreparedStatement st = connection.prepareStatement(sql);
       st.setString(1, "'" + search + "%");
       ResultSet rs = st.executeQuery();
       while (rs.next()) {
         PositionMapping mapping = new PositionMapping(rs);
         stops.add(mapping);
       }
+      connection.close();
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
-      e.printStackTrace();
-    }
-    try {
-      st.getConnection().close();
-    } catch (SQLException e) {
       e.printStackTrace();
     }
     return stops;
@@ -139,22 +140,22 @@ public class PositionCache implements RPCStat {
 
   public static ArrayList<String> getAllStops(int limit, String search) {
     ArrayList<String> stops = new ArrayList<String>();
-    Statement st = SQLWrapper.createStatement();
     String sql = "SELECT * FROM position LIMIT "+limit+";";
     if (search != null) {
       search = search.replaceAll("'", "\\'");
       sql  = "SELECT * FROM position WHERE specificName like '"+search+"%'";
     }
-    ResultSet rs;
+
     try {
-      rs = st.executeQuery(sql);
+      Connection connection = SQLWrapper.getConnection();
+      ResultSet rs = connection.createStatement().executeQuery(sql);
       while (rs.next()) {
        String q = "new google.maps.Marker({ map: map,"+
               "position: new google.maps.LatLng("+rs.getDouble("lat")+", "+rs.getDouble("lng")+"),"+
               "title: '"+rs.getString("name")+"'});";
        stops.add(q);
       }
-      st.getConnection().close();
+      connection.close();
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
       e.printStackTrace();
@@ -184,11 +185,10 @@ public class PositionCache implements RPCStat {
 
   private static ArrayList<String> createNewMarkerMap(TrafficType type) {
     ArrayList<String> stops = new ArrayList<String>();
-    Statement st = SQLWrapper.createStatement();
-    String sql = "SELECT sid,avg(absdiff),max(ts) FROM sl.statistics where trafficType = " + type.mask + " AND ts > " + (System.currentTimeMillis() - THIRTY_MINUTES)+ " group by sid;";
-    ResultSet rs;
     try {
-      rs = st.executeQuery(sql);
+      Connection connection = SQLWrapper.getConnection();
+      String sql = "SELECT sid,avg(absdiff),max(ts) FROM sl.statistics where trafficType = " + type.mask + " AND ts > " + (System.currentTimeMillis() - THIRTY_MINUTES)+ " group by sid;";
+      ResultSet rs = connection.createStatement().executeQuery(sql);
         while (rs.next()) {
           PositionMapping mapping = PositionCache.getAndVerifyMapping(rs.getLong("sid"));
           if (mapping != null) {
@@ -198,7 +198,7 @@ public class PositionCache implements RPCStat {
             stops.add(new Gson().toJson(asMap)); 
           }
         }
-      st.getConnection().close();
+      connection.close();
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
       e.printStackTrace();
@@ -328,7 +328,7 @@ public class PositionCache implements RPCStat {
   /**
    * @param args
    */
-  public static void main2(String[] args) {
+  public static void main2(String[] args) { /*
     Statement st = SQLWrapper.createStatement();
    // Autocomplete source = new Autocomplete();
     try {
@@ -346,7 +346,7 @@ public class PositionCache implements RPCStat {
     } catch (SQLException e) {
       e.printStackTrace();
       // TODO Auto-generated catch block
-    }
+    } */
   }
 
   public static void enable() {

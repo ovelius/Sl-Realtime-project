@@ -1,5 +1,6 @@
 package se.locutus.util;
 
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -45,7 +46,8 @@ public class DepartureStatistics extends Thread {
 
     boolean save() {
       try {
-        PreparedStatement p = SQLWrapper.createPreparedStatement("INSERT INTO `statistics` (sid,departureName,scheduleTime,absdiff,ts,trafficType) VALUES (?,?,?,?,?,?) ON DUPLICATE KEY UPDATE "+
+        Connection connection = SQLWrapper.getConnection();
+        PreparedStatement p = connection.prepareStatement("INSERT INTO `statistics` (sid,departureName,scheduleTime,absdiff,ts,trafficType) VALUES (?,?,?,?,?,?) ON DUPLICATE KEY UPDATE "+
          "sid = VALUES(sid), departureName = VALUES(departureName), scheduleTime=VALUES(scheduleTime),absdiff= VALUES(absdiff),  ts=VALUES(ts), trafficType=VALUES(trafficType)");
 
         p.setLong(1, sid);
@@ -56,7 +58,7 @@ public class DepartureStatistics extends Thread {
         p.setInt(6, TrafficTypes.trafficTypeFromDepartureName(departureName).mask);
  
         boolean success = p.executeUpdate() == 1;
-        p.getConnection().close();
+        connection.close();
         return success;
       } catch (SQLException e) {
         e.printStackTrace();
@@ -66,8 +68,9 @@ public class DepartureStatistics extends Thread {
   }
 
   public static void createTable() {
-    Statement st = SQLWrapper.createStatement();
     try {
+      Connection connection = SQLWrapper.getConnection();
+      Statement st = connection.createStatement();
       st.executeUpdate("CREATE TABLE IF NOT EXISTS `statistics` (`sid` INT NOT NULL ,"+
            "departureName VARCHAR(100) NOT NULL," +
            "scheduleTime BIGINT NOT NULL," +
@@ -76,6 +79,7 @@ public class DepartureStatistics extends Thread {
            "trafficType INT DEFAULT 0," +
            "PRIMARY KEY(sid,scheduleTime,departureName)" +
            ")");
+      connection.close();
     } catch (SQLException e) {
       e.printStackTrace();
     }
@@ -158,7 +162,7 @@ public class DepartureStatistics extends Thread {
   }
   public static void clearAllForTest() {
     try {
-      SQLWrapper.createStatement().executeUpdate("DELETE FROM `statistics`;");
+      SQLWrapper.getConnection().createStatement().executeUpdate("DELETE FROM `statistics`;");
     } catch (SQLException e) {
       e.printStackTrace();
     }

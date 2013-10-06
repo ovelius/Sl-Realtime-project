@@ -3,9 +3,7 @@ package se.locutus.db;
 import java.beans.PropertyVetoException;
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import java.sql.Statement;
 
 import com.mchange.v2.c3p0.ComboPooledDataSource;
 import com.mchange.v2.c3p0.DataSources;
@@ -24,14 +22,19 @@ public class SQLWrapper extends Thread {
 
   private Connection connection;
   private ComboPooledDataSource connectionPool;
+  private final String url;
+  private final String userName;
+  private final String password;
 
   public SQLWrapper(boolean c3p0) {
     if (disabled) {
       throw new 
           RuntimeException("Database connection programmatically disabled");
     }
-    String url = testMode ? TEST_URL : URL;
+    url = testMode ? TEST_URL : URL;
     String driver = testMode ? TEST_DRIVER : DRIVER;
+    userName = "slrealtime";
+    password = "keytronic";
     long t = System.currentTimeMillis();
     Debug.print(SQLWrapper.class, "Creating new SQL connection");
     try {
@@ -39,14 +42,14 @@ public class SQLWrapper extends Thread {
         connectionPool = new ComboPooledDataSource();
         connectionPool.setDriverClass(driver);
         connectionPool.setJdbcUrl(url);
-        connectionPool.setUser("slrealtime");
-        connectionPool.setPassword("keytronic");
+        connectionPool.setUser(userName);
+        connectionPool.setPassword(password);
         connectionPool.setMaxStatements(50);
         connectionPool.setDebugUnreturnedConnectionStackTraces(true);
-        connectionPool.setUnreturnedConnectionTimeout(10);
+        connectionPool.setUnreturnedConnectionTimeout(2);
       } else {
         Class.forName(driver);
-        connection = DriverManager.getConnection(url, "slrealtime", "keytronic" );
+        connection = DriverManager.getConnection(url, userName, password);
         Runtime.getRuntime().addShutdownHook( this );
       }
       Debug.print(SQLWrapper.class, "Connection took "+(System.currentTimeMillis()-t)+"ms");
@@ -59,10 +62,18 @@ public class SQLWrapper extends Thread {
     }
   }
 
-  private Connection getConnection() throws SQLException {
+  public static Connection getConnection() throws SQLException {
+    makeSureConnected();
+    return sql.getConnectionInternal();
+  }
+
+  private Connection getConnectionInternal() throws SQLException {
     if (connectionPool != null) {
       return connectionPool.getConnection();
     } else {
+      if (connection.isClosed()) {
+        connection = DriverManager.getConnection(url, userName, password);
+      }
       return connection;
     }
   }
@@ -90,9 +101,9 @@ public class SQLWrapper extends Thread {
   public static void testModeOn() {
     testMode = true;
     sql = null;
-    //if (sql != null) {
-//      close();
-  //  }
+    if (sql != null) {
+      close();
+    }
     disabled = false;
   }
 
@@ -101,39 +112,8 @@ public class SQLWrapper extends Thread {
   }
 
   public static void makeSureConnected() throws SQLException {
-    if (sql == null  || sql.getConnection().isClosed())
+    if (sql == null)
       sql = new SQLWrapper(true);
-  }
-
-  public static Statement createStatement() {
-    try {
-      makeSureConnected();
-      return sql.newStatement();
-    } catch(SQLException e){
-      e.printStackTrace();
-      return null;
-    }
-  }
-
-  public static PreparedStatement createPreparedStatement(String sq) {
-    try {
-      makeSureConnected();
-      return sql.getConnection().prepareStatement(sq);
-    } catch (SQLException e) {
-      System.err.println("Query: " + sq);
-      e.printStackTrace();
-      return null;
-    }
-  }
-
-  private Statement newStatement() {
-    try {
-      makeSureConnected();
-      return getConnection().createStatement();
-    }catch (SQLException e) {
-      e.printStackTrace();
-    }
-    return null;
   }
 
   public static void close() {
@@ -151,7 +131,7 @@ public class SQLWrapper extends Thread {
    // SQLWrapper.testModeOn();
     Debug.enable();
     System.out.println(PositionCache.getAllStops(5, "Ki").toString());
-    SQLWrapper.createPreparedStatement("SELECT * FROM position WHERE specificName like ? LIMIT 5");
+    //SQLWrapper.createPreparedStatement("SELECT * FROM position WHERE specificName like ? LIMIT 5");
   }
 
 }
