@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; UTF-8" import="se.locutus.db.*, java.util.*, com.google.gson.Gson;"
     pageEncoding="UTF-8"%>
-<% 
-HashMap<TrafficTypes.TrafficType, ArrayList<String>> stops = PositionCache.getDeviationMarkerMap();
+<%
+  HashMap<TrafficTypes.TrafficType, ArrayList<String>> stops = PositionQuery.getDeviationMarkerMap();
 %>
 <!DOCTYPE>
 <html>

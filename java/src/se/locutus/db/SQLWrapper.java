@@ -130,7 +130,7 @@ public class SQLWrapper extends Thread {
   public static void main(String[] s) {
    // SQLWrapper.testModeOn();
     Debug.enable();
-    System.out.println(PositionCache.getAllStops(5, "Ki").toString());
+    System.out.println(PositionQuery.getAllStops(5, "Ki").toString());
     //SQLWrapper.createPreparedStatement("SELECT * FROM position WHERE specificName like ? LIMIT 5");
   }
 

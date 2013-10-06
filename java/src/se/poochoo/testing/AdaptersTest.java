@@ -11,7 +11,7 @@ import java.util.regex.Matcher;
 import org.junit.Before;
 import org.junit.Test;
 import se.locutus.connection.DocumentManager;
-import se.locutus.db.PositionCache;
+import se.locutus.db.PositionQuery;
 import se.locutus.departuredata.MetroDeparture;
 import se.locutus.departuredata.MetroDepartures;
 import se.poochoo.Adapters;
@@ -31,7 +31,7 @@ public class AdaptersTest {
 
   @Before
   public void setup() {
-    PositionCache.disable();
+    PositionQuery.disable();
   }
 
   @Test

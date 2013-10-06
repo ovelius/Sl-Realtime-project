@@ -6,7 +6,7 @@ import java.util.Map;
 
 import org.junit.Test;
 
-import se.locutus.db.PositionCache;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.TrafficTypes;
 import se.locutus.util.ContentLoader;
@@ -71,7 +71,7 @@ public class Autocomplete {
 
       PositionMapping pos = null;
       try {
-        pos = PositionCache.getAndVerifyMapping(sid, values);
+        pos = PositionQuery.getAndVerifyMapping(sid, values);
 
       } catch(Exception e) {
         e.printStackTrace();

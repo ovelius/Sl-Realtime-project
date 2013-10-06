@@ -11,7 +11,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import se.locutus.connection.DocumentManager;
-import se.locutus.db.PositionCache;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.SQLWrapper;
 import se.locutus.util.Debug;
@@ -60,8 +60,8 @@ public class PooChooRankingTest {
         new StopSelector(), new DepartureFetcher(), new DepartureSelector());
     SQLWrapper.testModeOn();
     DepartureStatistics.setEnabled(false);
-    PositionCache.enable();
-    PositionCache.clear();
+    PositionQuery.enable();
+    PositionQuery.clear();
     PositionMapping.injectMappingForTest(1000, "TestStop1", 19.2, 18.0, 1);
     PositionMapping.injectMappingForTest(1001, "TestStop2", LNG, LAT, 1);
   }

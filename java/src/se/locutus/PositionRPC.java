@@ -8,7 +8,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import se.locutus.connection.RPCRemote;
-import se.locutus.db.PositionCache;
+import se.locutus.db.PositionQuery;
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.ResponseData.Builder;
 
@@ -22,7 +22,7 @@ public class PositionRPC implements RPCRemote {
     if(request.getParameter("sid") != null) {
       long sid = Long.parseLong(request.getParameter("sid"));
       try {
-        PositionCache.getAndVerifyMapping(sid);
+        PositionQuery.getAndVerifyMapping(sid);
       } catch(Exception e) {e.printStackTrace();};
     }
     return false;
@@ -34,7 +34,7 @@ public class PositionRPC implements RPCRemote {
 
   @Override
   public void respondToProtoMessage(RequestData input, Builder output) {
-    PositionCache.getAndVerifyMapping(input.getSiteId());
+    PositionQuery.getAndVerifyMapping(input.getSiteId());
   }
 
 }

@@ -10,7 +10,7 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
-import se.locutus.db.PositionCache;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.SQLWrapper;
 import se.locutus.util.Debug;
@@ -38,7 +38,7 @@ public class StopSelectorTest {
     SQLWrapper.testModeOn();
     Debug.enable();
     selector = new StopSelector();
-    PositionCache.clear();
+    PositionQuery.clear();
     PositionMapping.injectMappingForTest(TEST_SID + 1, "Centralen", 58.0, 18.0, 2);
     testMapping = PositionMapping.injectMappingForTest(TEST_SID, "Centralen", 58.0, 18.0, 2);
   }

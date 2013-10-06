@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import se.locutus.db.PositionCache;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.Departures;
@@ -48,7 +48,7 @@ public class SynchronousDataFetcher {
       deps.getJSON(index, small, map, tts);
 
     if( index == -1) {
-      PositionMapping m = PositionCache.getAndVerifyMapping(Long.valueOf(siteId),null);
+      PositionMapping m = PositionQuery.getAndVerifyMapping(Long.valueOf(siteId),null);
       m.addToMap(map);
     }
   }
@@ -94,7 +94,7 @@ public class SynchronousDataFetcher {
     else
       deps.getAllDeparturesJSON(map, realtimeOnly);
 
-    PositionMapping m = PositionCache.getAndVerifyMapping(
+    PositionMapping m = PositionQuery.getAndVerifyMapping(
         Long.valueOf(siteId));
     m.addToMap(map);
   }
@@ -109,7 +109,7 @@ public class SynchronousDataFetcher {
       deps.getJSON(dep,small, map, minsec, tts);
 
     if (dep == null || dep.length== 0) {
-      PositionMapping m = PositionCache.getAndVerifyMapping(Long.valueOf(siteId));
+      PositionMapping m = PositionQuery.getAndVerifyMapping(Long.valueOf(siteId));
       m.addToMap(map);
     }
   }

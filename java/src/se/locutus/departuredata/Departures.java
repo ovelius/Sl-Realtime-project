@@ -18,7 +18,7 @@ import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 
 import se.locutus.connection.DocumentManager;
-import se.locutus.db.PositionCache;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.Constants;
@@ -98,7 +98,7 @@ public class Departures {
   }
 
   public void getAllDeparturesJSON(HashMap<String, Object> map, boolean rtonly) {
-    PositionMapping mapping = PositionCache.getAndVerifyMapping(sid);
+    PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
     ArrayList<String> cachedDeps = rtonly ? Lists.<String>newArrayList() :  mapping.getDepartures();
     // We need a TreeSet to keep good sorting.
     TreeSet<String> sortedDepartureSet = Sets.newTreeSet(cachedDeps);
@@ -139,7 +139,7 @@ public class Departures {
     long cTime = System.currentTimeMillis();
 
     ArrayList<Departure> dep = new ArrayList<Departure>();
-    PositionMapping m = PositionCache.getAndVerifyMapping(sid);
+    PositionMapping m = PositionQuery.getAndVerifyMapping(sid);
     for (int i = 0; i < departures.size(); i++) {
       Departure departure = departures.get(i);
       if (m != null &&

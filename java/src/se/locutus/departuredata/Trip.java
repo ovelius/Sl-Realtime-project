@@ -6,7 +6,7 @@ import org.w3c.dom.NodeList;
 import se.locutus.DepartureRPC;
 import se.locutus.MetroRPC;
 import se.locutus.SynchronousDataFetcher;
-import se.locutus.db.PositionCache;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.util.Debug;
 
@@ -295,12 +295,12 @@ public class Trip implements Comparable<Trip> {
   public void toMap(Map<String,Object> map, boolean lock, double lat, double lng, String tts) {
 
 
-    PositionMapping toPos = PositionCache.getAndVerifyMapping(to);
+    PositionMapping toPos = PositionQuery.getAndVerifyMapping(to);
     Transport t =  this.getNearestTransport(lat, lng);  ;
 
     PositionMapping.putTitle(t.origin, map, toPos, t.lat, t.lng, lat, lng);
 
-    PositionMapping from = PositionCache.getByName(t.origin);
+    PositionMapping from = PositionQuery.getByName(t.origin);
 
     boolean rtSet = false;
     if( lock ) {
@@ -383,8 +383,8 @@ public class Trip implements Comparable<Trip> {
     int i = this.stopTime.compareTo(arg0.stopTime);
 
     if( i == 0) {
-      Double d =  (double)PositionCache.getAndVerifyMapping(from).getRealDistance(this.lat, this.lng);
-      Double d2 = (double)PositionCache.getAndVerifyMapping(arg0.from).getRealDistance(this.lat, this.lng);
+      Double d =  (double)PositionQuery.getAndVerifyMapping(from).getRealDistance(this.lat, this.lng);
+      Double d2 = (double)PositionQuery.getAndVerifyMapping(arg0.from).getRealDistance(this.lat, this.lng);
       return d.compareTo(d2);
     } else
     return i; 

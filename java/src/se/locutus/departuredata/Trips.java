@@ -13,7 +13,7 @@ import org.w3c.dom.NodeList;
 
 import se.locutus.SyncrhonousTripFetcher;
 import se.locutus.connection.DocumentManager;
-import se.locutus.db.PositionCache;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.util.Debug;
 
@@ -101,7 +101,7 @@ public class Trips {
 		}
 		Trip t = weighTrips(trips);
 		if( t != null) {
-			PositionMapping m = PositionCache.getAndVerifyMapping(t.getFrom());
+			PositionMapping m = PositionQuery.getAndVerifyMapping(t.getFrom());
 			m.putTitle(map, to, lat, lng);
 		 }
 		return t;

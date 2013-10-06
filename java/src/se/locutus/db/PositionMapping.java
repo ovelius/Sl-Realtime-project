@@ -18,9 +18,8 @@ import se.locutus.util.ExceptionTracker;
 
 public class PositionMapping {
   private static String DEPARTURES = "SELECT * FROM departures WHERE sid = ?";
+  @SuppressWarnings("unused")
   private static String DEPARTURE_COUNT = "SELECT COUNT(*) FROM departures WHERE sid = ?";
-  private static String SMALL_BOX_QUERY = "SELECT * FROM position WHERE smallbox = ? OR smallbox = ? OR smallbox = ? OR smallbox = ?";
-  private static String LARGE_BOX_QUERY = "SELECT * FROM position WHERE largebox = ? OR largebox = ? OR largebox = ? OR largebox = ?";
   private static String CREATE = "SELECT * FROM position WHERE sid = ?";
   private static String CREATE_NAME = "SELECT * FROM position WHERE name = ?";
   private static String CREATE_NAME_LIKE = "SELECT * FROM position WHERE name like ?";
@@ -85,6 +84,7 @@ public class PositionMapping {
     this.smallbox = box.toString();
   }
 
+  @Deprecated
   public PositionMapping(ResultSet rs) throws SQLException {
     setPropertiesFromResultSet(rs);
   }
@@ -153,35 +153,6 @@ public class PositionMapping {
 
   public float getRealDistance(double lat, double lng) {
     return Distance.getDistance(this.lat, this.lng, lat, lng);
-  }
-
-  public static ArrayList<PositionMapping> findByBoxQuery(Box[] boxes, boolean small) {
-    try {
-      Connection connection = SQLWrapper.getConnection();
-      PreparedStatement q = null;
-      if (small)
-        q = connection.prepareStatement(SMALL_BOX_QUERY);
-      else
-        q = connection.prepareStatement(LARGE_BOX_QUERY);
-
-      ArrayList<PositionMapping> pos = new ArrayList<PositionMapping>();
-      ResultSet rs = null;
-      for (int i =0; i<4; i++) {
-        q.setString(i+1, boxes[i].toString());
-      }
-      rs = q.executeQuery();
-      if (rs != null && rs.next()) { 
-        do {
-          pos.add(new PositionMapping(rs));
-        } while(rs.next());
-      }
-      connection.close();
-      return pos;
-    } catch (SQLException e) {
-      ExceptionTracker.reportException(e);
-      e.printStackTrace();
-      return null;
-    }
   }
 
   public int getTrafficTypes() {
@@ -386,7 +357,7 @@ public class PositionMapping {
     mapping.lng = lng;
     mapping.lat = lat;
     mapping.trafficTypes = trafficTypes;
-    PositionCache.mockPositionMapping(mapping);
+    PositionQuery.mockPositionMapping(mapping);
     return mapping;
   }
 

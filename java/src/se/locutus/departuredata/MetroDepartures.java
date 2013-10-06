@@ -9,7 +9,7 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 import se.locutus.connection.DocumentManager;
-import se.locutus.db.PositionCache;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.TrafficTypes;
 import se.locutus.util.Constants;
@@ -54,7 +54,7 @@ public class MetroDepartures extends Departures {
       }
 
       PositionMapping m =
-          PositionCache.getAndVerifyMapping(Long.parseLong(siteId));
+          PositionQuery.getAndVerifyMapping(Long.parseLong(siteId));
       if (m != null) {
         boolean hasMetro = departures.size() > 0;
         // This stop has metro.

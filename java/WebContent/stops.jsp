@@ -2,16 +2,14 @@
     pageEncoding="UTF-8"%>
     
     
-<% 
+<%
+          if( !"kan flyga".equals(request.getParameter("anka") ))  {
+        	return;
+        }
 
-if( !"kan flyga".equals(request.getParameter("anka") ))  {
-	return;
-}
-
-int limit = request.getParameter("limit") == null ? 100 : Integer.parseInt( request.getParameter("limit"));
-ArrayList<String>  vars = PositionCache.getAllStops(limit, request.getParameter("q"));
-
-%>    
+        int limit = request.getParameter("limit") == null ? 100 : Integer.parseInt( request.getParameter("limit"));
+        ArrayList<String>  vars = PositionQuery.getAllStops(limit, request.getParameter("q"));
+        %>    
     
 <!DOCTYPE>
 <html>

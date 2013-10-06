@@ -3,8 +3,6 @@ package se.locutus.db;
 import java.util.ArrayList;
 import java.util.Collections;
 
-import se.locutus.db.TrafficTypes.TrafficType;
-
 public class PosCalc {
   
   /*smallbox data:

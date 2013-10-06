@@ -10,7 +10,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import se.locutus.connection.DocumentManager;
-import se.locutus.db.PositionCache;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.SQLWrapper;
 import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.Departures;
@@ -30,7 +30,7 @@ public class DeparturesTest {
   public void setUp() {
     Debug.enable();
     SQLWrapper.disable();
-    PositionCache.disable();
+    PositionQuery.disable();
     DepartureStatistics.setEnabled(false);
   }
   @Test

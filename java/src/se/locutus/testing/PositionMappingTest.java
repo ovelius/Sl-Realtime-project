@@ -10,7 +10,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import se.locutus.connection.DocumentManager;
-import se.locutus.db.PositionCache;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.SQLWrapper;
 import se.locutus.departuredata.MetroDepartures;
@@ -27,7 +27,7 @@ public class PositionMappingTest {
   @Before 
   public void clearCache() {
     SQLWrapper.testModeOn();
-    PositionCache.clear();
+    PositionQuery.clear();
   }
 
   @Test

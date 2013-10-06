@@ -15,7 +15,7 @@ import org.junit.Test;
 import se.locutus.DepartureRPC;
 import se.locutus.MetroRPC;
 import se.locutus.connection.DocumentManager;
-import se.locutus.db.PositionCache;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.SQLWrapper;
 import se.locutus.departuredata.Departures;
 import se.locutus.proto.Messages.RequestData;
@@ -32,7 +32,7 @@ public class UdpTransportDepartureTest extends UdpProtoSocketTest {
     super.setUp();
     Departures.FILTER_EXPIRED_DEPARTURES = false;
     SQLWrapper.disable();
-    PositionCache.disable();
+    PositionQuery.disable();
     DepartureStatistics.setEnabled(false);
     udpTransportMain = new UdpTransportMain(20, UdpTransportMain.LISTEN_PORT);
     udpTransportMain.registerHandlersAndStart(new DepartureRPC(), new MetroRPC());

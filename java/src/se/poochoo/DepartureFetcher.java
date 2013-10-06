@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import se.locutus.SynchronousDataFetcher;
-import se.locutus.db.PositionCache;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.Departures;
@@ -45,7 +45,7 @@ public class DepartureFetcher {
   }
 
   private StopDepartures forSingleStop(long sid, List<DataSelector> explicitSelectors) {
-    PositionMapping mapping = PositionCache.getAndVerifyMapping(sid);
+    PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
     MetroDepartures metroDepartures = null;
     boolean loadMetro = loadMetro(sid, explicitSelectors); 
     // TODO: If this is an explicit selection, we would be able to utilize caching better.

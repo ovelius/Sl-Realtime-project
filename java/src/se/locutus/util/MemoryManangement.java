@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import javax.management.Notification;
 import javax.management.NotificationEmitter;
 
-import se.locutus.db.PositionCache;
+import se.locutus.db.PositionQuery;
 
 public class MemoryManangement implements javax.management.NotificationListener {
 
@@ -26,7 +26,7 @@ public class MemoryManangement implements javax.management.NotificationListener 
 	@Override
 	public void handleNotification(Notification arg0, Object arg1) {
 		if (arg0.getType().equals(MemoryNotificationInfo.MEMORY_THRESHOLD_EXCEEDED)) {
-			PositionCache.lowMemory();
+			PositionQuery.lowMemory();
 		}
 		System.err.println(arg0.toString()+" arg:"+arg1.toString());
 	}

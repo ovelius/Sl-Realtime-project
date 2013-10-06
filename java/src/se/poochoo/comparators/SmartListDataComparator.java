@@ -2,7 +2,7 @@ package se.poochoo.comparators;
 
 import java.util.Comparator;
 
-import se.locutus.db.PositionCache;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
@@ -97,7 +97,7 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
 
   private int score(SmartListData.Builder record) {
     long sid = record.getSelector().getSid();
-    PositionMapping mapping = PositionCache.getAndVerifyMapping(sid);
+    PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
 
     Score.Builder scoreBuilder = keepScore ? Score.newBuilder() : null;
 

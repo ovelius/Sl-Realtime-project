@@ -12,7 +12,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import se.locutus.Autocomplete;
 import se.locutus.db.PosCalc;
-import se.locutus.db.PositionCache;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.util.Content;
 
@@ -56,7 +56,7 @@ public class PositionsServlet extends HttpServlet {
 			double lat = Double.valueOf(request.getParameter("lat"));
 			double lng = Double.valueOf(request.getParameter("lng"));
 			float subD = request.getParameter("subD") == null ? 300f : Float.parseFloat(request.getParameter("subD"));
-			ArrayList<PositionMapping> list = PositionCache.findByBox(lat, lng, false);
+			ArrayList<PositionMapping> list = PositionQuery.findByBox(lat, lng, false);
 	    	HashMap<String,Object> map = new HashMap<String,Object>();
 			list =PosCalc.sortToNearest(lat, lng, list,  subD , true);
 			

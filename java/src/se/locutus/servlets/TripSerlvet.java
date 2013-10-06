@@ -13,7 +13,7 @@ import javax.servlet.http.HttpServletResponse;
 import se.locutus.MessageRPC;
 import se.locutus.SyncrhonousTripFetcher;
 import se.locutus.db.PosCalc;
-import se.locutus.db.PositionCache;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.departuredata.Trip;
 import se.locutus.departuredata.Trips;
@@ -61,12 +61,12 @@ public class TripSerlvet extends HttpServlet {
 
     if (lat != 0.0) {
       if (from == -1)
-        list = PositionCache.findByCoordinates(lat, lng, acc , walkD+Math.max(acc/2, 200) );
+        list = PositionQuery.findByCoordinates(lat, lng, acc , walkD+Math.max(acc/2, 200) );
       else {
         list = new ArrayList<PositionMapping>();
-        list.add(PositionCache.getAndVerifyMapping(from));
+        list.add(PositionQuery.getAndVerifyMapping(from));
       }
-      PositionMapping dst = PositionCache.getAndVerifyMapping(toSid);
+      PositionMapping dst = PositionQuery.getAndVerifyMapping(toSid);
 
       if( list == null || list.size() == 0) {
         Content.noStopClose(map);
