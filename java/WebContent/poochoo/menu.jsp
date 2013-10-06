@@ -30,7 +30,7 @@ $(document).ready(function(){
 </script>
 </head>
 <body>
-<h1>Poo choo</h1>
+<h1><a href="./start.jsp" target="content">Poo choo</a></h1>
 <ul>
   <li><a href="./requesttracker.jsp" target="content">Recent requests</a></li>
   <li><a href="./scorekeeper.jsp" target="content">Dynamic variable values</a></li>

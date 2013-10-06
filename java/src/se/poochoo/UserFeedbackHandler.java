@@ -28,6 +28,7 @@ public class UserFeedbackHandler {
       }
     }
     Collections.sort(fileList);
+    Collections.reverse(fileList);
     return fileList;
   }
 

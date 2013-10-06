@@ -6,6 +6,7 @@ import java.util.Map;
 
 import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
+import se.locutus.util.Stat;
 import se.poochoo.DepartureFetcher.StopDepartures;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.ListItem;
@@ -35,20 +36,25 @@ public class SmartRequestHandler {
   }
 
   public SmartResponse handle(SmartRequest request) {
+    long startTime = System.currentTimeMillis();
     int requestId = request.getRequestHeader().getId();
     SmartResponse.Builder response = SmartResponse.newBuilder();
+    SmartResponse builtResponse = null;
     response.setResponseHeader(SmartResponseHeader.newBuilder().setId(requestId));
     boolean debug = request.hasDebug() && request.getDebug();
     try {
-      return handleInternal(response, request, debug);
+      builtResponse = handleInternal(response, request, debug);
     } catch (Exception exception) {
       ExceptionTracker.reportException(exception);
       // If there is an error return it.
       response.addAllListData(exceptionPrinter(exception));
       requestExceptionSaver.addSample(request, exception);
       exception.printStackTrace();
-      return response.build();
+      builtResponse = response.build();
     }
+    // Collect response time.
+    Stat.pooChooResponseTime(System.currentTimeMillis() - startTime);
+    return builtResponse;
   }
 
   private SmartResponse handleInternal(

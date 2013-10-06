@@ -27,6 +27,7 @@ public class Stat implements RPCStat  {
   public static final long HOUR = 60*60*1000;
   public static final long MINUTE = 60*1000;
   private TimedDataSample minuteSamples = new TimedDataSample(60, MINUTE);
+  private TimedDataSample pooChooMinuteSamples = new TimedDataSample(60, MINUTE);
   private TimedDataSample hourSamples = new TimedDataSample(48, HOUR);
 
   public static final SimpleDateFormat PRINTSTAMP = new SimpleDateFormat("yyyy.MM.dd");
@@ -75,6 +76,11 @@ public class Stat implements RPCStat  {
     inst.hourSamples.Collect(ms);
   }
 
+  public static void pooChooResponseTime(long ms) {
+    if (inst == null) init();
+    inst.pooChooMinuteSamples.Collect(ms);
+  }
+
   public static TimedDataSample getHourlyStat() {
     if (inst == null) init();
     return inst.hourSamples;
@@ -83,6 +89,11 @@ public class Stat implements RPCStat  {
   public static TimedDataSample getMinutelyStat() {
     if (inst == null) init();
     return inst.minuteSamples;
+  }
+
+  public static TimedDataSample getPooChooStats() {
+    if (inst == null) init();
+    return inst.pooChooMinuteSamples;
   }
 
   public static void getTailLog(Map<String,String> map, int offsetKB) {
