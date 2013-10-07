@@ -19,7 +19,9 @@ import se.poochoo.proto.Messages.SmartResponse;
  */
 public class NetworkInterface extends Thread {
     public enum Status {
-        ERROR,
+        UNKNOWN_ERROR,
+        TIMEOUT,
+        NOT_CONNECTED,
         SUCCESS;
     }
     public static interface ResponseCallBack {
@@ -150,7 +152,7 @@ public class NetworkInterface extends Thread {
                     System.err.println("Sending: \n " + currentRequest.request);
                     SmartResponse response = httpContentLoader.sendRequest(currentRequest.request, currentRequest.timeout);
                     System.err.println("Response: \n " + response);
-                    Status status = Status.ERROR;
+                    Status status = Status.UNKNOWN_ERROR;
                     if (response != null) {
                         status = Status.SUCCESS;
                         if (currentRequest.request.getDebug()) {

@@ -174,23 +174,16 @@ public class MainActivity extends Activity  implements
                 startActivity(new Intent(this, SettingsActivity.class));
                 break;
             case R.id.action_about:
-                Toast.makeText(this, "Action action_about selected", Toast.LENGTH_SHORT)
-                        .show();
                 Intent aboutintent = new Intent(this, AboutActivity.class);
                 startActivity(aboutintent);
                 break;
 
             case R.id.action_help:
-                Toast.makeText(this, "Action action_help selected", Toast.LENGTH_SHORT)
-                        .show();
                 Intent helpintent = new Intent(this, HelpActivity.class);
                 startActivity(helpintent);
                 break;
 
             case R.id.action_community:
-                Toast.makeText(this, "action_community selected", Toast.LENGTH_SHORT)
-                        .show();
-
                 String url = "https://plus.google.com/communities/115624354906222791380";
                 Intent communityintent = new Intent(Intent.ACTION_VIEW);
                 communityintent.setData(Uri.parse(url));
@@ -231,8 +224,7 @@ public class MainActivity extends Activity  implements
                 if (status == NetworkInterface.Status.SUCCESS) {
                     processServerResponse(response);
                 } else {
-                    showToast("Response status != Success");
-                    errorMessageHandler(1);
+                    errorMessageHandler(status);
                 }
                 findViewById(R.id.dataLoadProgress).setVisibility(View.GONE);
                 setRefreshActionMenuState(false);
@@ -409,22 +401,22 @@ public class MainActivity extends Activity  implements
         }
     }
 
-    public void errorMessageHandler (int problem){
+    public void errorMessageHandler(NetworkInterface.Status problem){
         switch (problem){
-            case 1:
+            case NOT_CONNECTED:
                 //network trouble :/
                 errorImage = R.drawable.icon_error_badsignal;
                 errorText = "Were not able to connect to the internet. Please turn on mobile data/WiFi and try again.";
                 break;
-            case 2:
+            case UNKNOWN_ERROR:
                 //not even close to a position on the user :/
                 errorImage = R.drawable.device_access_location_off;
                 errorText = "We dont seem to be able to locate you. Try again after turning on WiFi or GPS, thanks.";
                 break;
-            case 3:
-                //server outage :/
+            case TIMEOUT:
+                //server not reachable outage :/
                 errorImage = R.drawable.icon_error_serverdown;
-                errorText = "We seem to be having an outage with our server. Please try again later";
+                errorText = "We seem to be having problem talking to the server. Please try again later";
                 break;
             default:
                 //trouble but no idea why
