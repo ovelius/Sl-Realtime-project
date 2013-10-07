@@ -29,26 +29,7 @@
             android:layout_toRightOf="@+id/typeimage"
             android:layout_marginLeft="8dp"
             android:singleLine="true"
-            android:text="Placeholer text for time." />
-
-        <TextView
-            android:id="@+id/mintostationtext"
-            android:text="@string/timehelptext"
-            style="@android:style/TextAppearance.Holo.Medium"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_toRightOf="@+id/timetext"
-            android:singleLine="true"
-             />
-
-        <TextView
-            android:id="@+id/stationtext"
-            style="@android:style/TextAppearance.Holo.Medium"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_toRightOf="@+id/mintostationtext"
-            android:singleLine="true"
-            android:text="Placeholer text for station." />
+            android:text="2 min (12:47)" />
 
         <TextView
             android:id="@+id/arrow"
@@ -56,9 +37,30 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_toRightOf="@+id/typeimage"
-            android:layout_below="@+id/timetext"
+            android:layout_alignBottom="@id/typeimage"
             android:layout_marginLeft="8dp"
             android:text="→ "/>
+
+        <RelativeLayout
+            android:layout_height="wrap_content"
+            android:layout_width="wrap_content"
+            android:layout_toRightOf="@+id/typeimage"
+            android:layout_alignBottom="@id/arrow"
+            android:layout_alignTop="@id/timetext"
+            android:layout_marginLeft="8dp">
+
+        <TextView
+            android:id="@+id/stationtext"
+            style="@android:style/TextAppearance.Holo.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:singleLine="true"
+            android:text="Stockholms T-central" />
+
+        </RelativeLayout>
+
+
 
         <TextView
             android:id="@+id/directiontext"
@@ -66,9 +68,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_toRightOf="@+id/arrow"
-            android:layout_below="@+id/timetext"
+            android:layout_alignBottom="@id/arrow"
             android:singleLine="true"
-            android:text="Placeholer text for direction."/>
+            android:text="13 Norsborg"/>
 
         <TextView
             android:id="@+id/messagetext"
