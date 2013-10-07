@@ -21,22 +21,7 @@ public class TaxiCard extends Card {
 
     @Override
     public View getCardContent(Context context) {
-        View view = LayoutInflater.from(context).inflate(R.layout.card_departure, null);
-
-        ((ImageView) view.findViewById(R.id.typeimage)).setImageResource(R.drawable.icon_traffic_taxi);
-        ((TextView) view.findViewById(R.id.timetext)).setText("Order a cab from");
-        ((TextView) view.findViewById(R.id.stationtext)).setText("Taxi Stockholm");
-        ((TextView) view.findViewById(R.id.directiontext)).setText("");
-        if(messagetext == null){
-            ((TextView) view.findViewById(R.id.messagetext)).setVisibility(View.GONE);
-        } else {
-            ((TextView) view.findViewById(R.id.messagetext)).setText(messagetext);
-        }
-        if(rowdebugtext == null){
-            ((TextView) view.findViewById(R.id.rowdebugtext)).setVisibility(View.GONE);
-        } else {
-            ((TextView) view.findViewById(R.id.rowdebugtext)).setText(rowdebugtext);
-        }
+        View view = LayoutInflater.from(context).inflate(R.layout.card_taxi, null);
 
         return view;
     }

@@ -32,6 +32,7 @@ import java.util.List;
 
 import se.poochoo.cardsui.CardUnswipeData;
 import se.poochoo.cardsui.DepartureCard;
+import se.poochoo.cardsui.ErrorCard;
 import se.poochoo.cardsui.TaxiCard;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
@@ -59,6 +60,9 @@ public class MainActivity extends Activity  implements
     private View undoButton;
 
     private Menu optionsMenu;
+
+    public int errorImage;
+    public String errorText;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -228,6 +232,7 @@ public class MainActivity extends Activity  implements
                     processServerResponse(response);
                 } else {
                     showToast("Response status != Success");
+                    errorMessageHandler(1);
                 }
                 findViewById(R.id.dataLoadProgress).setVisibility(View.GONE);
                 setRefreshActionMenuState(false);
@@ -254,15 +259,8 @@ public class MainActivity extends Activity  implements
                             .buildCard(listDataItem));
         }
 
-        TaxiCard taxiCard = new TaxiCard();
-        taxiCard.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                taxiDialog();
-            }
-        });
-        taxiCard.setSwipeable(false);
-        mCardView.addCard(taxiCard);
+        //add taxi card
+        addTaxiCard();
 
         mCardView.refresh();
         if (debugSetting) {
@@ -410,4 +408,54 @@ public class MainActivity extends Activity  implements
             mCardView.refresh();
         }
     }
+
+    public void errorMessageHandler (int problem){
+        switch (problem){
+            case 1:
+                //network trouble :/
+                errorImage = R.drawable.icon_error_badsignal;
+                errorText = "Were not able to connect to the internet. Please turn on mobile data/WiFi and try again.";
+                break;
+            case 2:
+                //not even close to a position on the user :/
+                errorImage = R.drawable.device_access_location_off;
+                errorText = "We dont seem to be able to locate you. Try again after turning on WiFi or GPS, thanks.";
+                break;
+            case 3:
+                //server outage :/
+                errorImage = R.drawable.icon_error_serverdown;
+                errorText = "We seem to be having an outage with our server. Please try again later";
+                break;
+            default:
+                //trouble but no idea why
+                errorImage = R.drawable.icon_error_unknown;
+                errorText = "We are squaching bugs as they come but seem to have missed this one. Please report or try again later.";
+                break;
+        }
+
+        mCardView.clearCards();
+
+        ErrorCard errorCard = new ErrorCard(errorText, errorImage);
+        errorCard.setSwipeable(false);
+        mCardView.addCard(errorCard);
+
+        //Add taxi card as a alternative for the user.
+        addTaxiCard();
+
+        //Create the cards
+        mCardView.refresh();
+    }
+
+    public void addTaxiCard (){
+        TaxiCard taxiCard = new TaxiCard();
+        taxiCard.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                taxiDialog();
+            }
+        });
+        taxiCard.setSwipeable(false);
+        mCardView.addCard(taxiCard);
+    }
+
 }
