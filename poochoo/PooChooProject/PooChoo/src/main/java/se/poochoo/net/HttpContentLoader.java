@@ -30,7 +30,7 @@ public class HttpContentLoader {
                 "http.protocol.reject-relative-redirect", false);
     }
 
-    public Messages.SmartResponse sendRequest(Messages.SmartRequest request, long timeoutMillis) {
+    public Messages.SmartResponse sendRequest(Messages.SmartRequest request) {
         InputStream stream = postToUrl(REMOTE_URL, request.toByteArray());
         if (stream == null) {
             return null;
@@ -69,6 +69,7 @@ public class HttpContentLoader {
             ByteArrayEntity entity = new ByteArrayEntity(bytes);
             httpPost.setEntity(entity);
             HttpResponse response = httpClient.execute(httpPost);
+            httpPost = null;
             return response.getEntity().getContent();
         } catch (Exception e)  {
             e.printStackTrace();
@@ -78,7 +79,9 @@ public class HttpContentLoader {
 
     public void abort() {
         try {
-          httpPost.abort();
+            if (httpPost != null) {
+              httpPost.abort();
+            }
         } catch (Exception e) {
             Log.e(getClass().toString(), "Unable to abort HTTP post", e);
         }
