@@ -1,8 +1,6 @@
 package se.poochoo;
 
 import android.app.Activity;
-import android.app.AlertDialog;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentSender;
 import android.content.SharedPreferences;
@@ -11,13 +9,10 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.preference.PreferenceManager;
-import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.Button;
-import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import com.fima.cardsui.objects.Card;
@@ -25,44 +20,35 @@ import com.fima.cardsui.views.CardUI;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GooglePlayServicesClient;
 import com.google.android.gms.location.LocationClient;
-import com.google.protobuf.InvalidProtocolBufferException;
 
-import java.util.ArrayList;
-import java.util.List;
-
+import se.poochoo.cardsui.CardHelper;
 import se.poochoo.cardsui.CardUnswipeData;
 import se.poochoo.cardsui.DepartureCard;
-import se.poochoo.cardsui.ErrorCard;
-import se.poochoo.cardsui.TaxiCard;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.SelectionDeviceData;
-import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.SmartRequest;
-import se.poochoo.proto.Messages.SmartListData;
 
 public class MainActivity extends Activity  implements
-        NetworkInterface.ResponseCallBack,
         GooglePlayServicesClient.ConnectionCallbacks,
         GooglePlayServicesClient.OnConnectionFailedListener,
         Card.OnCardSwiped,
         DepartureCard.OnCardClickListener{
 
     private LocationClient locationClient;
+    @Deprecated
     private SelectionUserDataSource dataStore;
     private boolean debugSetting;
 
+    @Deprecated
     private CardUI mCardView;
-    private List<DepartureCard> listItems;
     private CardUnswipeData lastDismissedCard;
+    private CardHelper cardHelper;
 
     private View undoButton;
 
     private Menu optionsMenu;
-
-    public int errorImage;
-    public String errorText;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -72,10 +58,13 @@ public class MainActivity extends Activity  implements
         dataStore.open();
         locationClient = new LocationClient(this, this, this);
 
-        mCardView = (CardUI) findViewById(R.id.cardsview);
-        mCardView.setSwipeable(true);
+        CardUI cardUI= (CardUI) findViewById(R.id.cardsview);
+        cardUI.setSwipeable(true);
+        // We should not use mCardView.
+        mCardView = cardUI;
 
         undoButton = findViewById(R.id.undoButton);
+        cardHelper = new CardHelper(cardUI, this, locationClient, dataStore);
     }
 
     @Override
@@ -135,9 +124,10 @@ public class MainActivity extends Activity  implements
         View dataLoadProgress = findViewById(R.id.dataLoadProgress);
         dataLoadProgress.setVisibility(View.VISIBLE);
         setRefreshActionMenuState(true);
-        NetworkInterface.provider.get(this, true).sendRequest(buildRequest(), 20000, this);
+        NetworkInterface.provider.get(this, true).sendRequest(buildRequest(), 20000, cardHelper);
     }
 
+    @Deprecated
     private void showToast(final String message) {
         runOnUiThread(new Runnable() {
             @Override
@@ -216,73 +206,6 @@ public class MainActivity extends Activity  implements
         }
     }
 
-    @Override
-    public void handleResponse(final SmartResponse response, final NetworkInterface.Status status) {
-        runOnUiThread(new Runnable() {
-            @Override
-            public void run() {
-                if (status == NetworkInterface.Status.SUCCESS) {
-                    processServerResponse(response);
-                } else {
-                    errorMessageHandler(status);
-                }
-                findViewById(R.id.dataLoadProgress).setVisibility(View.GONE);
-                setRefreshActionMenuState(false);
-            }
-        });
-    }
-
-    private void processServerResponse(SmartResponse response) {
-        // So we can fine tune it.
-        SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
-        Float swipeSensitivity = Float.valueOf(sharedPrefs.getString("swipe_factor", "0.01f"));
-
-        listItems = new ArrayList<DepartureCard>();
-        mCardView.clearCards();
-        CardStackBuilder cardStackBuilder = new CardStackBuilder(mCardView)
-                .setClickListener(this)
-                .setSwipeListener(this)
-                .setSwipeSensitivity(swipeSensitivity);
-
-        for (SmartListData listDataItem :  response.getListDataList()) {
-            boolean isPromoted = dataStore.isPromoted(listDataItem.getSelector());
-            listItems.add(
-                    cardStackBuilder.setSwipeable(!isPromoted)
-                            .buildCard(listDataItem));
-        }
-
-        //add taxi card
-        addTaxiCard();
-
-        mCardView.refresh();
-        if (debugSetting) {
-          showToast("Loaded " + listItems.size() + " items from server");
-        }
-    }
-
-    // TODO: Theo move this code to DialogHelper.
-    private void taxiDialog() {
-        AlertDialog.Builder taxiDialogBuilder = new AlertDialog.Builder(MainActivity.this);
-        taxiDialogBuilder
-                .setCancelable(true)
-                .setIcon(R.drawable.icon_traffic_taxi)
-                .setTitle("Do you really want to call a cab?")
-                //.setMessage("cabmessage")
-                .setPositiveButton("Yes",new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog,int id) {
-                        Intent callTaxiIntent = new Intent(Intent.ACTION_CALL);
-                        callTaxiIntent.setData(Uri.parse("tel:08150000"));
-                        startActivity(callTaxiIntent);
-                    }
-                })
-                .setNegativeButton("No",new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog,int id) {
-                        dialog.cancel();
-                    }
-                });
-        AlertDialog taxiDialog = taxiDialogBuilder.create();
-        taxiDialog.show();
-    }
 
     @Override
     public void onConnected(Bundle bundle) {
@@ -314,11 +237,7 @@ public class MainActivity extends Activity  implements
                 try {
                     DataSelector selector = DataSelector.parseFrom(data.getByteArrayExtra(DialogActivity.LIST_SELECTOR));
                     boolean isPromoted = dataStore.isPromoted(selector);
-                    for (DepartureCard listCard : listItems) {
-                        if (listCard.getSelector().equals(selector)) {
-                            listCard.setSwipeable(!isPromoted);
-                        }
-                    }
+                    cardHelper.setPromoteStatus(selector, isPromoted);
                 } catch (Exception e) {
                     e.printStackTrace();
                     showToast("Failed to parse dialog result");
@@ -401,53 +320,6 @@ public class MainActivity extends Activity  implements
         }
     }
 
-    public void errorMessageHandler(NetworkInterface.Status problem){
-        switch (problem){
-            case NOT_CONNECTED:
-                //network trouble :/
-                errorImage = R.drawable.icon_error_badsignal;
-                errorText = "Were not able to connect to the internet. Please turn on mobile data/WiFi and try again.";
-                break;
-            case UNKNOWN_ERROR:
-                //not even close to a position on the user :/
-                errorImage = R.drawable.device_access_location_off;
-                errorText = "We dont seem to be able to locate you. Try again after turning on WiFi or GPS, thanks.";
-                break;
-            case TIMEOUT:
-                //server not reachable outage :/
-                errorImage = R.drawable.icon_error_serverdown;
-                errorText = "We seem to be having problem talking to the server. Please try again later";
-                break;
-            default:
-                //trouble but no idea why
-                errorImage = R.drawable.icon_error_unknown;
-                errorText = "We are squaching bugs as they come but seem to have missed this one. Please report or try again later.";
-                break;
-        }
 
-        mCardView.clearCards();
-
-        ErrorCard errorCard = new ErrorCard(errorText, errorImage);
-        errorCard.setSwipeable(false);
-        mCardView.addCard(errorCard);
-
-        //Add taxi card as a alternative for the user.
-        addTaxiCard();
-
-        //Create the cards
-        mCardView.refresh();
-    }
-
-    public void addTaxiCard (){
-        TaxiCard taxiCard = new TaxiCard();
-        taxiCard.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                taxiDialog();
-            }
-        });
-        taxiCard.setSwipeable(false);
-        mCardView.addCard(taxiCard);
-    }
 
 }

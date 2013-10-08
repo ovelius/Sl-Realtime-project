@@ -1,0 +1,161 @@
+package se.poochoo.cardsui;
+
+import android.app.Activity;
+import android.content.SharedPreferences;
+import android.preference.PreferenceManager;
+import android.view.View;
+
+import com.fima.cardsui.views.CardUI;
+import com.google.android.gms.location.LocationClient;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import se.poochoo.DialogHelper;
+import se.poochoo.MainActivity;
+import se.poochoo.R;
+import se.poochoo.db.SelectionUserDataSource;
+import se.poochoo.net.NetworkInterface;
+import se.poochoo.proto.Messages;
+
+/**
+ * A class to help add and remove cards based on actions and events in the activity.
+ */
+public class CardHelper implements NetworkInterface.ResponseCallBack {
+
+    private final CardUI cardUI;
+    private final MainActivity activity; // Should be just Activity.
+    private final LocationClient locationClient;
+    private final SelectionUserDataSource dataStore;
+    private List<DepartureCard> listItems = new ArrayList<DepartureCard>();
+
+    public CardHelper(CardUI cardUI, MainActivity activity, LocationClient locationClient, SelectionUserDataSource dataStore) {
+        this.cardUI = cardUI;
+        this.activity = activity;
+        this.locationClient = locationClient;
+        this.dataStore = dataStore;
+    }
+
+    /**
+     * Add a card that brings up the call taxi flow when touched.
+     */
+    public void addTaxiCard() {
+        TaxiCard taxiCard = new TaxiCard();
+        taxiCard.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                DialogHelper.showTaxiDialog(activity);
+            }
+        });
+        taxiCard.setSwipeable(false);
+        cardUI.addCard(taxiCard);
+    }
+
+    /**
+     * Refresh the promotion status for all cards matching the departure.
+     * @param selector
+     * @param promoted
+     */
+    public void setPromoteStatus(Messages.DataSelector selector, boolean promoted) {
+        for (DepartureCard listCard : listItems) {
+            if (listCard.getSelector().equals(selector)) {
+                listCard.setSwipeable(!promoted);
+            }
+        }
+    }
+
+    /**
+     * Try to handle a problem with a user friendly message.
+     * @param problem
+     */
+    public void createErrorCard(NetworkInterface.Status problem){
+        if (problem == NetworkInterface.Status.SUCCESS) {
+            throw new RuntimeException("This isn't a problem...");
+        }
+        int errorImage;
+        String errorText;
+        switch (problem){
+            case NOT_CONNECTED:
+                //network trouble :/
+                errorImage = R.drawable.icon_error_badsignal;
+                errorText = "Were not able to connect to the internet. Please turn on mobile data/WiFi and try again.";
+                break;
+            case EMPTY_RESPONSE:
+                if (locationClient.getLastLocation() == null) {
+                    //not even close to a position on the user :/
+                    errorImage = R.drawable.device_access_location_off;
+                    errorText = "We dont seem to be able to locate you. Try again after turning on WiFi or GPS, thanks.";
+                    break;
+                } else {
+                    // TODO Theo, what do show if we have location but still no departures?
+                    errorImage = R.drawable.device_access_location_off;
+                    errorText = "There is no data in the list. How far from Stockholm are you anyway?";
+                    break;
+                }
+            case TIMEOUT:
+                //server not reachable outage :/
+                errorImage = R.drawable.icon_error_serverdown;
+                errorText = "We seem to be having problem talking to the server. Please try again later";
+                break;
+            default:
+                //trouble but no idea why
+                errorImage = R.drawable.icon_error_unknown;
+                errorText = "We are squaching bugs as they come but seem to have missed this one. Please report or try again later.";
+                break;
+        }
+
+        cardUI.clearCards();
+
+        ErrorCard errorCard = new ErrorCard(errorText, errorImage);
+        cardUI.addCard(errorCard);
+
+        //Add taxi card as a alternative for the user.
+        addTaxiCard();
+        cardUI.refresh();
+    }
+
+    private void processSuccessfulServerResponse(Messages.SmartResponse response) {
+        if (response.getListDataCount() == 0) {
+            createErrorCard(NetworkInterface.Status.EMPTY_RESPONSE);
+            return;
+        }
+        // So we can fine tune it.
+        SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(activity);
+        Float swipeSensitivity = Float.valueOf(sharedPrefs.getString("swipe_factor", "0.01f"));
+
+        listItems = new ArrayList<DepartureCard>();
+        cardUI.clearCards();
+        CardStackBuilder cardStackBuilder = new CardStackBuilder(cardUI)
+                .setClickListener(activity)
+                .setSwipeListener(activity)
+                .setSwipeSensitivity(swipeSensitivity);
+
+        for (Messages.SmartListData listDataItem :  response.getListDataList()) {
+            boolean isPromoted = dataStore.isPromoted(listDataItem.getSelector());
+            listItems.add(
+                    cardStackBuilder.setSwipeable(!isPromoted)
+                            .buildCard(listDataItem));
+        }
+
+        //add taxi card
+        addTaxiCard();
+
+        cardUI.refresh();
+    }
+
+    @Override
+    public void handleResponse(final Messages.SmartResponse response, final NetworkInterface.Status status) {
+        activity.runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (status == NetworkInterface.Status.SUCCESS) {
+                    processSuccessfulServerResponse(response);
+                } else {
+                    createErrorCard(status);
+                }
+                activity.findViewById(R.id.dataLoadProgress).setVisibility(View.GONE);
+                activity.setRefreshActionMenuState(false);
+            }
+        });
+    }
+}

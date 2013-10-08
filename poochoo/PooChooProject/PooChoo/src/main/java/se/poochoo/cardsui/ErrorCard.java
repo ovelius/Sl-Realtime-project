@@ -30,4 +30,9 @@ public class ErrorCard extends Card {
         return view;
     }
 
+    @Override
+    public boolean isSwipeable() {
+        // Errors can't be swiped away.
+        return false;
+    }
 }

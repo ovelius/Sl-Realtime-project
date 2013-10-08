@@ -20,10 +20,11 @@ import se.poochoo.proto.Messages.SmartResponse;
 public class NetworkInterface extends Thread {
     public enum Status {
         UNKNOWN_ERROR,
+        EMPTY_RESPONSE,
         TIMEOUT,
         NOT_CONNECTED,
+        NOT_FINISHED, // Not final state.
         SUCCESS,
-        NOT_FINISHED;
     }
     public static interface ResponseCallBack {
         public void handleResponse(SmartResponse response, Status status);

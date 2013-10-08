@@ -2,20 +2,15 @@ package se.poochoo;
 
 import android.app.Activity;
 import android.content.Intent;
-import android.content.IntentSender;
 import android.content.SharedPreferences;
 import android.location.Location;
-import android.net.Uri;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.AdapterView;
-import android.widget.AdapterView.OnItemClickListener;
 import android.widget.LinearLayout;
-import android.widget.ListView;
 import android.widget.Toast;
 
 import com.fima.cardsui.objects.Card;
@@ -24,9 +19,9 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GooglePlayServicesClient;
 import com.google.android.gms.location.LocationClient;
 
-import java.util.ArrayList;
 import java.util.List;
 
+import se.poochoo.cardsui.CardStackBuilder;
 import se.poochoo.cardsui.DepartureCard;
 import se.poochoo.cardsui.TaxiCard;
 import se.poochoo.db.SelectionUserDataSource;

@@ -1,9 +1,8 @@
-package se.poochoo;
+package se.poochoo.cardsui;
 
 import com.fima.cardsui.objects.Card;
 import com.fima.cardsui.views.CardUI;
 
-import se.poochoo.cardsui.DepartureCard;
 import se.poochoo.proto.Messages.SmartListData;
 
 /**
