@@ -92,5 +92,15 @@
             android:text="This is a placeholdertext for whatever debug message a departure might have."
             />
 
+        <ImageView
+            android:id="@+id/stardeparture"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentRight="true"
+            android:src="@drawable/star_small"
+            android:layout_alignBottom="@+id/timetext"
+            android:visibility="gone"/>
+
     </RelativeLayout>
 

@@ -62,6 +62,7 @@ public class DepartureCard extends Card implements View.OnClickListener {
         } else {
             ((TextView) view.findViewById(R.id.rowdebugtext)).setText(rowdebugtext);
         }
+        ((ImageView) view.findViewById(R.id.stardeparture)).setVisibility(View.VISIBLE);
         return view;
     }
 
