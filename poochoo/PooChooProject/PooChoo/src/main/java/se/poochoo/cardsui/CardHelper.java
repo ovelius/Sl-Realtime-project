@@ -121,7 +121,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
                 errorText = "Were not able to connect to the internet. Please turn on mobile data/WiFi and try again.";
                 break;
             case EMPTY_RESPONSE:
-                if (locationClient.getLastLocation() == null) {
+                if (locationClient.isConnected() &&  locationClient.getLastLocation() == null) {
                     //not even close to a position on the user :/
                     errorImage = R.drawable.device_access_location_off;
                     errorText = "We dont seem to be able to locate you. Try again after turning on WiFi or GPS, thanks.";
