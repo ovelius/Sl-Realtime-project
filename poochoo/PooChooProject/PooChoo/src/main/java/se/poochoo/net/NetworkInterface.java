@@ -61,7 +61,7 @@ public class NetworkInterface extends Thread {
 
     private static int id = 0;
     private final int apiVersion;
-    private HttpContentLoader httpContentLoader;
+    private HttpContentLoader httpContentLoader = new HttpContentLoader();
     private ArrayList<PendingRequest> pendingRequests = new ArrayList<PendingRequest>();
     private PendingRequest currentRequest = null;
     private static PendingRequest lastSuccessfulDebugRequest = null;
@@ -78,7 +78,6 @@ public class NetworkInterface extends Thread {
     @Override
     public void run() {
         running = true;
-        httpContentLoader = new HttpContentLoader();
         waitForRequests();
     }
 
@@ -158,9 +157,7 @@ public class NetworkInterface extends Thread {
     private void closeInternal() {
         open = false;
         instance = null;
-        if (httpContentLoader != null) {
-            httpContentLoader.shutdown();
-        }
+        httpContentLoader.shutdown();
         synchronized (pendingRequests) {
             pendingRequests.notify();
         }
