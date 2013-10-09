@@ -11,6 +11,7 @@ import android.preference.PreferenceManager;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.Toast;
 
 import com.fima.cardsui.views.CardUI;
@@ -210,6 +211,10 @@ public class MainActivity extends Activity implements
                 break;
 
         }
+    }
+
+    public void undoAction(View view) {
+        cardHelper.undoAction(view);
     }
 
     @Override

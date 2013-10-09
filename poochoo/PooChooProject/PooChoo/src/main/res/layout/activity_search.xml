@@ -27,5 +27,36 @@
             />
     </LinearLayout>
 
+    <RelativeLayout
+        android:id="@+id/undoButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="20dp"
+        android:background="#50000000"
+        android:onClick="undoAction"
+        android:padding="5dp"
+        android:visibility="gone"
+        >
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/content_undo"
+            android:layout_centerVertical="true"
+            android:id="@+id/demotedButtonImage" />
+
+
+        <TextView
+            android:id="@+id/demotedButtonText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/demotedButtonText"
+            android:layout_centerVertical="true"
+            android:layout_toRightOf="@+id/demotedButtonImage" />
+
+    </RelativeLayout>
+
 
 </RelativeLayout>

@@ -188,5 +188,9 @@ public class SearchActivity extends Activity implements
             }
         });
     }
+    
+    public void undoAction(View view) {
+        cardHelper.undoAction(view);
+    }
 
 }
