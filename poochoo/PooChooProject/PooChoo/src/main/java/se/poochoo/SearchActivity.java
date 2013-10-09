@@ -21,6 +21,7 @@ import com.google.android.gms.location.LocationClient;
 
 import java.util.List;
 
+import se.poochoo.cardsui.CardHelper;
 import se.poochoo.cardsui.CardStackBuilder;
 import se.poochoo.cardsui.DepartureCard;
 import se.poochoo.cardsui.TaxiCard;
@@ -34,13 +35,11 @@ import android.widget.SearchView;
  * Created by Theo on 2013-09-18.
  */
 public class SearchActivity extends Activity implements
-        NetworkInterface.ResponseCallBack,
         GooglePlayServicesClient.ConnectionCallbacks,
-        GooglePlayServicesClient.OnConnectionFailedListener,
-        Card.OnCardSwiped,
-        DepartureCard.OnCardClickListener {
+        GooglePlayServicesClient.OnConnectionFailedListener {
 
     private List<Messages.SmartListData> listItems;
+    private CardHelper cardHelper;
     private LocationClient locationClient;
     private SelectionUserDataSource dataStore;
     private boolean debugSetting;
@@ -61,12 +60,12 @@ public class SearchActivity extends Activity implements
         mCardView.setSwipeable(true);
         SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
         debugSetting = sharedPrefs.getBoolean("preference_debug", true);
-
         Bundle extras = getIntent().getExtras();
         if (extras != null) {
             hadExtras = true;
             redirectedFromDialog = extras.getString("stopAndDepartureName");
         }
+        cardHelper = new CardHelper(mCardView, this, locationClient, dataStore);
     }
 
     private Messages.SelectionDeviceData.Position getPosition() {
@@ -97,12 +96,6 @@ public class SearchActivity extends Activity implements
         return requestBuilder;
     }
 
-    private void loadDataFromServer(Messages.SmartRequest.Builder request) {
-        LinearLayout dataLoadProgress = (LinearLayout) findViewById(R.id.dataLoadProgress);
-        dataLoadProgress.setVisibility(View.VISIBLE);
-        NetworkInterface.provider.get(this, true).sendRequest(request, 20000, this);
-    }
-
     @Override
     public void onStart() {
         super.onStart();
@@ -124,7 +117,7 @@ public class SearchActivity extends Activity implements
                 if (newText.length() > 1) {
                     Messages.SmartRequest.Builder request = buildRequest();
                     request.setSearchQuery(Messages.SearchQuery.newBuilder().setQuery(newText));
-                    loadDataFromServer(request);
+                    cardHelper.loadDataFromServer(request);
                 } else {
                     clearList();
                 }
@@ -136,23 +129,20 @@ public class SearchActivity extends Activity implements
                 if (query.length() > 1) {
                     Messages.SmartRequest.Builder request = buildRequest();
                     request.setSearchQuery(Messages.SearchQuery.newBuilder().setQuery(query));
-                    loadDataFromServer(request);
+                    cardHelper.loadDataFromServer(request);
                 } else {
                     clearList();
                 }
                 return true;
             }
         };
-
         searchView.setOnQueryTextListener(queryTextListener);
-
         if (hadExtras) {
             //sets the query to whatever was redirected from the dialog. The boolean sets search on/off
             searchView.setQuery(redirectedFromDialog, true);
         } else {
             searchView.requestFocus();
         }
-
         return true;
     }
 
@@ -161,51 +151,12 @@ public class SearchActivity extends Activity implements
         switch (item.getItemId()) {
             case R.id.action_beta:
                 DialogHelper.showFeedbackDialog(this);
-                showToast("toast? Toast!");
                 break;
             default:
                 SearchActivity.this.finish();
                 break;
         }
         return true;
-    }
-
-    @Override
-    public void handleResponse(final Messages.SmartResponse response, final NetworkInterface.Status status) {
-        runOnUiThread(new Runnable() {
-            @Override
-            public void run() {
-                if (status == NetworkInterface.Status.SUCCESS) {
-                    processServerResponse(response);
-                } else {
-                    showToast("Response status != Success");
-                }
-                LinearLayout dataLoadProgress = (LinearLayout) findViewById(R.id.dataLoadProgress);
-                dataLoadProgress.setVisibility(View.GONE);
-            }
-        });
-    }
-
-    private void processServerResponse(Messages.SmartResponse response) {
-        // So we can fine tune it.
-        SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
-        Float swipeSensitivity = Float.valueOf(sharedPrefs.getString("swipe_factor", "0.01f"));
-
-        listItems = response.getListDataList();
-        mCardView.clearCards();
-        CardStackBuilder cardStackBuilder = new CardStackBuilder(mCardView)
-                .setClickListener(this)
-                .setSwipeListener(this)
-                .setSwipeSensitivity(swipeSensitivity);
-
-        for (Messages.SmartListData listDataItem :  listItems) {
-            boolean isPromoted = dataStore.isPromoted(listDataItem.getSelector());
-            cardStackBuilder.setSwipeable(!isPromoted)
-                    .buildCard(listDataItem);
-        }
-        mCardView.addCard(new TaxiCard());
-        mCardView.refresh();
-        showToast("Loaded " + listItems.size() + " items from server");
     }
 
     private void clearList() {
@@ -238,20 +189,4 @@ public class SearchActivity extends Activity implements
         });
     }
 
-    @Override
-    public void onCardSwiped(Card card, View layout) {
-        DepartureCard departureCard = (DepartureCard) card;
-        int multiplier = dataStore.storeAction(departureCard.getSelector(),
-                SelectionUserDataSource.SelectionType.DEMOTE);
-        if (debugSetting) {
-          showToast("Demoted with multiplier " + multiplier);
-        }
-    }
-
-    @Override
-    public void onClick(DepartureCard card) {
-        Intent dialogIntent = new Intent(this, DialogActivity.class);
-        dialogIntent.putExtra(DialogActivity.SMART_LIST_DATA_EXTRA, card.getListData().toByteArray());
-        startActivity(dialogIntent);
-    }
 }

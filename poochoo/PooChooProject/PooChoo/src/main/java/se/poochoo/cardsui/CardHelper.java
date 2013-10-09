@@ -1,16 +1,22 @@
 package se.poochoo.cardsui;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.CountDownTimer;
 import android.preference.PreferenceManager;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 
+import com.fima.cardsui.objects.Card;
 import com.fima.cardsui.views.CardUI;
 import com.google.android.gms.location.LocationClient;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import se.poochoo.DialogActivity;
 import se.poochoo.DialogHelper;
 import se.poochoo.MainActivity;
 import se.poochoo.R;
@@ -21,19 +27,53 @@ import se.poochoo.proto.Messages;
 /**
  * A class to help add and remove cards based on actions and events in the activity.
  */
-public class CardHelper implements NetworkInterface.ResponseCallBack {
+public class CardHelper implements NetworkInterface.ResponseCallBack,
+        DepartureCard.OnCardClickListener,
+        Card.OnCardSwiped {
+
+    public static final int DEPARTURE_DIALOG = 0xdead + 1;
 
     private final CardUI cardUI;
-    private final MainActivity activity; // Should be just Activity.
+    private final Activity activity; // Should be just Activity.
     private final LocationClient locationClient;
     private final SelectionUserDataSource dataStore;
     private List<DepartureCard> listItems = new ArrayList<DepartureCard>();
+    private CardUnswipeData lastDismissedCard;
+    private Menu activityMenu;
 
-    public CardHelper(CardUI cardUI, MainActivity activity, LocationClient locationClient, SelectionUserDataSource dataStore) {
+    public CardHelper(CardUI cardUI, Activity activity, LocationClient locationClient, SelectionUserDataSource dataStore) {
         this.cardUI = cardUI;
         this.activity = activity;
         this.locationClient = locationClient;
         this.dataStore = dataStore;
+    }
+
+
+    @Override
+    public void handleResponse(final Messages.SmartResponse response, final NetworkInterface.Status status) {
+        activity.runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (status == NetworkInterface.Status.SUCCESS) {
+                    processSuccessfulServerResponse(response);
+                } else {
+                    createErrorCard(status);
+                }
+                activity.findViewById(R.id.dataLoadProgress).setVisibility(View.GONE);
+                setRefreshActionMenuState(false);
+            }
+        });
+    }
+
+    /**
+     * Load data from the server and populate the cards with the result.
+     * @param requestBuilder
+     */
+    public void loadDataFromServer(Messages.SmartRequest.Builder requestBuilder) {
+        View dataLoadProgress = activity.findViewById(R.id.dataLoadProgress);
+        dataLoadProgress.setVisibility(View.VISIBLE);
+        setRefreshActionMenuState(true);
+        NetworkInterface.provider.get(activity, true).sendRequest(requestBuilder, 20000, this);
     }
 
     /**
@@ -126,8 +166,8 @@ public class CardHelper implements NetworkInterface.ResponseCallBack {
         listItems = new ArrayList<DepartureCard>();
         cardUI.clearCards();
         CardStackBuilder cardStackBuilder = new CardStackBuilder(cardUI)
-                .setClickListener(activity)
-                .setSwipeListener(activity)
+                .setClickListener(this)
+                .setSwipeListener(this)
                 .setSwipeSensitivity(swipeSensitivity);
 
         for (Messages.SmartListData listDataItem :  response.getListDataList()) {
@@ -144,18 +184,74 @@ public class CardHelper implements NetworkInterface.ResponseCallBack {
     }
 
     @Override
-    public void handleResponse(final Messages.SmartResponse response, final NetworkInterface.Status status) {
-        activity.runOnUiThread(new Runnable() {
-            @Override
-            public void run() {
-                if (status == NetworkInterface.Status.SUCCESS) {
-                    processSuccessfulServerResponse(response);
-                } else {
-                    createErrorCard(status);
-                }
-                activity.findViewById(R.id.dataLoadProgress).setVisibility(View.GONE);
-                activity.setRefreshActionMenuState(false);
-            }
-        });
+    public void onClick(DepartureCard card) {
+        Intent dialogIntent = new Intent(activity, DialogActivity.class);
+        dialogIntent.putExtra(DialogActivity.SMART_LIST_DATA_EXTRA, card.getListData().toByteArray());
+        activity.startActivityForResult(dialogIntent, DEPARTURE_DIALOG);
     }
+
+    @Override
+    public void onCardSwiped(Card card, View layout) {
+        final View undoButton = activity.findViewById(R.id.undoButton);
+        DepartureCard departureCard = (DepartureCard) card;
+        storeDismissData(departureCard);
+        int multiplier = dataStore.storeAction(departureCard.getSelector(),
+                SelectionUserDataSource.SelectionType.DEMOTE);
+
+        undoButton.setVisibility(View.VISIBLE);
+        new CountDownTimer(7000, 1000) {
+            public void onTick(long millisUntilFinished) {
+                //gradual transparency? HERE!
+            }
+            public void onFinish() {
+                //what to do when the time runs out?
+                undoButton.setVisibility(View.GONE);
+            }
+        }.start();
+    }
+
+    private void storeDismissData(DepartureCard dismissedCard) {
+        // It's not possible to demote favorites, so assume it's a demotion.
+        int currentMultiplier = dataStore.getCurrentMultiplier(dismissedCard.getSelector(),
+                SelectionUserDataSource.SelectionType.DEMOTE);
+        lastDismissedCard = new CardUnswipeData(
+                currentMultiplier,
+                SelectionUserDataSource.SelectionType.DEMOTE,
+                dismissedCard);
+    }
+
+    public void undoAction(View view) {
+        final View undoButton = activity.findViewById(R.id.undoButton);
+        CardUnswipeData dismissedCard = lastDismissedCard;
+        lastDismissedCard = null;
+        if (dismissedCard != null) {
+            DepartureCard restoreCard = dismissedCard.getCard();
+            cardUI.addCardAt(restoreCard, restoreCard.getIndexInStack());
+            dataStore.storeAction(
+                    restoreCard.getSelector(),
+                    dismissedCard.getSelectionType(),
+                    dismissedCard.getMultiplier());
+            undoButton.setVisibility(View.GONE);
+            cardUI.refresh();
+        }
+    }
+
+    public void setActivityMenu(Menu activityMenu) {
+        this.activityMenu = activityMenu;
+    }
+
+
+    private void setRefreshActionMenuState(final boolean isRefreshing) {
+        if (activityMenu != null) {
+            final MenuItem refreshItem = activityMenu.findItem(R.id.action_refresh);
+            if (refreshItem != null) {
+                if (isRefreshing) {
+                    refreshItem.setActionView(R.layout.menu_refresh_anim);
+                } else {
+                    refreshItem.setActionView(null);
+                }
+            }
+        }
+    }
+
 }
