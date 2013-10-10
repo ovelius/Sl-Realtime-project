@@ -1,13 +1,17 @@
 package se.poochoo.cardsui;
 
 import android.app.Activity;
+import android.os.Bundle;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.CountDownTimer;
 import android.preference.PreferenceManager;
+import android.provider.Settings;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.app.Activity;
+
 
 import com.fima.cardsui.objects.Card;
 import com.fima.cardsui.views.CardUI;
@@ -20,14 +24,16 @@ import se.poochoo.DialogActivity;
 import se.poochoo.DialogHelper;
 import se.poochoo.MainActivity;
 import se.poochoo.R;
+import se.poochoo.SearchActivity;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
 import se.poochoo.proto.Messages;
 
+
 /**
  * A class to help add and remove cards based on actions and events in the activity.
  */
-public class CardHelper implements NetworkInterface.ResponseCallBack,
+public class CardHelper extends Activity implements NetworkInterface.ResponseCallBack,
         DepartureCard.OnCardClickListener,
         Card.OnCardSwiped {
 
@@ -112,6 +118,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
         if (problem == NetworkInterface.Status.SUCCESS) {
             throw new RuntimeException("This isn't a problem...");
         }
+        final NetworkInterface.Status theProblem = problem;
         int errorImage;
         String errorText;
         switch (problem){
@@ -123,13 +130,12 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
             case EMPTY_RESPONSE:
                 if (locationClient.isConnected() &&  locationClient.getLastLocation() == null) {
                     //not even close to a position on the user :/
-                    errorImage = R.drawable.device_access_location_off;
-                    errorText = "We dont seem to be able to locate you. Try again after turning on WiFi or GPS, thanks.";
+                    errorImage = R.drawable.icon_error_noposition;
+                    errorText = "We dont seem to be able to locate you. Try again after turning on WiFi and/or GPS, thanks.";
                     break;
                 } else {
-                    // TODO Theo, what do show if we have location but still no departures?
-                    errorImage = R.drawable.device_access_location_off;
-                    errorText = "There is no data in the list. How far from Stockholm are you anyway?";
+                    errorImage = R.drawable.icon_error_nodepartures;
+                    errorText = "We were not able to find any departures that match you location, the time or your search request. Please try again later";
                     break;
                 }
             case TIMEOUT:
@@ -139,7 +145,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
                 break;
             default:
                 //trouble but no idea why
-                errorImage = R.drawable.icon_error_unknown;
+                errorImage = R.drawable.icon_error_bug;
                 errorText = "We are squaching bugs as they come but seem to have missed this one. Please report or try again later.";
                 break;
         }
@@ -148,6 +154,27 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
 
         ErrorCard errorCard = new ErrorCard(errorText, errorImage);
         cardUI.addCard(errorCard);
+        errorCard.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                switch (theProblem){
+                    case EMPTY_RESPONSE:
+                        if (locationClient.isConnected() &&  locationClient.getLastLocation() == null) {
+                            activity.startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS));
+                            break;
+                        } else {
+                            break;
+                        }
+                    case TIMEOUT:
+                        break;
+                    case NOT_CONNECTED:
+                        activity.startActivity(new Intent(Settings.ACTION_WIFI_SETTINGS));
+                        break;
+                    default:
+                        break;
+                }
+            }
+        });
 
         //Add taxi card as a alternative for the user.
         addTaxiCard();
