@@ -34,7 +34,7 @@ public class ListAdapter extends BaseAdapter {
     public View getView(int position, View convertView, ViewGroup parent) {
         ViewHolder holder;
         if (convertView == null) {
-            convertView = layoutInflater.inflate(R.layout.departure_dialog_row, null);
+            convertView = layoutInflater.inflate(R.layout.dialog_departure_row, null);
             holder = new ViewHolder();
             holder.dialogTimeTextView = (TextView) convertView.findViewById(R.id.dialogTimeText);
             holder.dialogMessageTextView = (TextView) convertView.findViewById(R.id.dialogMessageText);

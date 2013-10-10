@@ -43,7 +43,7 @@ public class MainActivity extends Activity implements
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        setContentView(R.layout.cards_layout);
         dataStore = new SelectionUserDataSource(this);
         dataStore.open();
         locationClient = new LocationClient(this, this, this);

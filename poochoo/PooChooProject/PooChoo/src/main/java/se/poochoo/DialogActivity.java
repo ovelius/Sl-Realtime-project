@@ -43,7 +43,7 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.departure_dialog);
+        setContentView(R.layout.dialog_departure);
         selectedData = new SelectionUserDataSource(DialogActivity.this);
         selectedData.open();
         network = NetworkInterface.provider.get(this, true);

@@ -52,7 +52,7 @@ public class SearchActivity extends Activity implements
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         // The activity is being created.
-        setContentView(R.layout.activity_search);
+        setContentView(R.layout.cards_layout);
         dataStore = new SelectionUserDataSource(this);
         dataStore.open();
         locationClient = new LocationClient(this, this, this);

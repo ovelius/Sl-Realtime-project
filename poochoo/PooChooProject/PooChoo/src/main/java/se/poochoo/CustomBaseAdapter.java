@@ -22,7 +22,7 @@ public class CustomBaseAdapter extends BaseAdapter {
     private List<RowItem> rowItems;
 
     public static RemoteViews remoteViewsFromRowItem(Context context, RowItem item) {
-        RemoteViews row = new RemoteViews(context.getPackageName(), R.layout.row);
+        RemoteViews row = new RemoteViews(context.getPackageName(), R.layout.widget_row);
         row.setTextViewText(R.id.directiontext, item.getdirectionText());
         row.setTextViewText(R.id.stationtext, item.getstationText());
         row.setTextViewText(R.id.messagetext, item.getmessageText());
@@ -51,7 +51,7 @@ public class CustomBaseAdapter extends BaseAdapter {
         LayoutInflater mInflater = (LayoutInflater)
                 context.getSystemService(Activity.LAYOUT_INFLATER_SERVICE);
         if (convertView == null) {
-            convertView = mInflater.inflate(R.layout.row, null);
+            convertView = mInflater.inflate(R.layout.widget_row, null);
             holder = new ViewHolder();
             holder.directionText = (TextView) convertView.findViewById(R.id.directiontext);
             holder.stationText = (TextView) convertView.findViewById(R.id.stationtext);
