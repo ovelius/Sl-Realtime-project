@@ -74,7 +74,7 @@ public class MockNetworkInterface extends NetworkInterface {
                 long now = System.currentTimeMillis();
                 SmartResponse response = getAndWait();
                 if ((System.currentTimeMillis() - now) > timeoutMillis) {
-                    callBack.handleResponse(null, Status.ERROR);
+                    callBack.handleResponse(null, Status.TIMEOUT);
                 } else {
                     callBack.handleResponse(response, Status.SUCCESS);
                 }
