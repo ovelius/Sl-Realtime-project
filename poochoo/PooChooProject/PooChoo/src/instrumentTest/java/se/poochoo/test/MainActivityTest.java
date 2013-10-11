@@ -1,5 +1,6 @@
 package se.poochoo.test;
 
+import android.content.Intent;
 import android.test.ActivityInstrumentationTestCase2;
 
 import se.poochoo.MainActivity;
@@ -58,8 +59,21 @@ public class MainActivityTest extends ActivityInstrumentationTestCase2<MainActiv
         solo.searchText("11 Testland");
         // Star mark the departure.
         solo.clickOnCheckBox(0);
+        //share the departure doesn't work since it seems to be in another activity :/
+        /*solo.clickOnImageButton(0);
+        solo.sleep(5000);
+        solo.clickOnText("Bluetooth");*/
+
         // Click OK, and we're finished.
         solo.clickOnButton("OK");
+
+        //Taxitest
+        solo.scrollListToBottom(0);
+        solo.clickOnText("Order a cab from Taxi Stockholm");
+        solo.sleep(1000);
+        solo.searchText("Do you really want to call a cab");
+        solo.clickOnText("No");
+        //End taxitest
     }
 
     public void testSwipe() {
