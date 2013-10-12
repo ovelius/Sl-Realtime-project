@@ -38,7 +38,7 @@ public class DepartureSelector {
       ArrayList<Departure> departureList = departures.getDepartures();
       for (int i = 0; i < departureList.size(); i++) {
         SmartListData.Builder listData = Adapters.fromDeparture(
-            sid, departures.getStopAreaName(), departureList.get(i));
+            sid, departures.getStopAreaName(), departures.getCreateTime(), departureList.get(i));
         if (listData != null) {
           Adapters.addAfterChecks(list, listData);
         }

@@ -1,11 +1,19 @@
 package se.poochoo;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.GregorianCalendar;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import com.google.common.annotations.VisibleForTesting;
+
 import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.MetroDeparture;
+import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.SmartListData;
@@ -17,6 +25,45 @@ public class Adapters {
       Pattern.compile("(\\d\\d\\s\\D+)(\\d+?\\smin\\.?)");
   public static final Pattern DEPARTURE_MATCH_TIME_MATCHER =
       Pattern.compile("(\\d\\d\\s\\D+)(\\d?\\d:\\d\\d)");
+  private static DateFormat HHMM = new SimpleDateFormat("HH:mm");
+
+  @VisibleForTesting
+  public static String hoursAndMinutesFromTimeStamp(long ts) {
+    return HHMM.format(new Date(ts));
+  }
+
+  @VisibleForTesting
+  public static int minutesLeftFromTime(String hhmm, long baseTime) {
+    Calendar calendar = new GregorianCalendar();
+    calendar.setTimeInMillis(baseTime);
+    calendar = new GregorianCalendar(
+        calendar.get(Calendar.YEAR),
+        calendar.get(Calendar.MONTH),
+        calendar.get(Calendar.DAY_OF_MONTH));
+    String[] hhmmSplit = hhmm.split(":");
+    int h = Integer.parseInt(hhmmSplit[0]);
+    int m = Integer.parseInt(hhmmSplit[1]);
+    calendar.add(Calendar.MINUTE, m);
+    calendar.add(Calendar.HOUR, h);
+    long actual = calendar.getTimeInMillis();
+    if (actual < baseTime) {
+      calendar.add(Calendar.HOUR, 24);
+      actual = calendar.getTimeInMillis();
+    }
+    return (int)(actual - baseTime) / 1000 / 60;
+  }
+
+  private static String buildDepatureTime(int minutes, String hhmm) {
+    StringBuilder sb = new StringBuilder();
+    sb.append(minutes);
+    sb.append(" min");
+    if (VariableValues.getEnabledState(Variable.USE_MIXED_TIMES)) {
+      sb.append(" (");
+      sb.append(hhmm);
+      sb.append(")");
+    }
+    return sb.toString();
+  }
 
   public static DataSelector dataSelectorForMetroDeparture(long sid, int hash) {
     return DataSelector.newBuilder()
@@ -30,10 +77,10 @@ public class Adapters {
       long sid, String stopName, MetroDeparture departure,
       long createTime) {
     int minuteLeft = departure.getMinute();
-    if (minuteLeft < 0) {
-      minuteLeft = 0;
+    if (minuteLeft <= 0) {
+      minuteLeft = 0; // TODO: minutesLeftFromTime(departure.getMinutes(createTime, false), createTime);
     }
-    String departureTime =  departure.getMinutes(createTime, false);
+    String departureTime = departure.getMinutes(createTime, false); // TODO: buildDepatureTime(minuteLeft, departure.getMinutes(createTime, false));
     return SmartListData.newBuilder()
         .setSelector(dataSelectorForMetroDeparture(sid, departure.getLine1().hashCode()))
         .setDisplayItem(ListItem.newBuilder()
@@ -54,14 +101,17 @@ public class Adapters {
         .build();
   }
 
-  public static SmartListData.Builder fromDeparture(long sid, String stopName, Departure departure) {
+  public static SmartListData.Builder fromDeparture(long sid, String stopName, long createTime, Departure departure) {
+     // int minutes = departure.getTickedMinutes(createTime);
+     // String hhmm = hoursAndMinutesFromTimeStamp(departure.getExpectedTime());
+    String departureTime = departure.getDisplayTime(); // TODO: buildDepatureTime(minutes, hhmm);
     return SmartListData.newBuilder()
         .setSelector(dataSelectorForDeparture(sid, departure))
         .setDisplayItem(ListItem.newBuilder()
             .setStopName(stopName)
             .setTrafficType(departure.getTrafficType().trafficTypeProto)
             .setDepartureName(departure.getLineNumber() + " " + departure.getDestination())
-            .setDepartureTime(departure.getDisplayTime())
+            .setDepartureTime(departureTime)
             .setMinutesLeft(departure.getMinute()));
   }
 
@@ -102,12 +152,12 @@ public class Adapters {
     while (m.find()) {
       ListItem.Builder listItem = fromMatcher(m);
       String line1 = listItem.getDepartureName();
+      // TODO departureTime = listItem.getDepartureTime();
       addAfterChecks(list, SmartListData.newBuilder()
           .setSelector(dataSelectorForMetroDeparture(sid, line1.hashCode()))
           .setDisplayItem(listItem
               .setStopName(stopName)
-              // TODO: How to get the minutes here?
-              //.setMinutesLeft(minuteLeft)
+             // TODO .setMinutesLeft(minutesLeftFromTime(departureTime ,createTime))
               ));
     }
   }

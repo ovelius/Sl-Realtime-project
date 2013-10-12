@@ -5,7 +5,11 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import java.io.File;
+import java.text.DateFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.regex.Matcher;
 import org.junit.Before;
@@ -102,10 +106,11 @@ public class AdaptersTest {
     mockNextDocumentFromFile("./testdata/metro.XML");
     MetroDepartures metros = new MetroDepartures("11");
     MetroDeparture metro = (MetroDeparture)metros.getDepartures().get(0);
+    long time = System.currentTimeMillis();
 
     List<SmartListData.Builder> listDataList = new ArrayList<SmartListData.Builder>();
     Adapters.listDataListFromMetroDeparture(
-        SID, "ooga", metro, System.currentTimeMillis(), listDataList);
+        SID, "ooga", metro, time, listDataList);
     assertEquals(3, listDataList.size());
     assertEquals(SmartListData.newBuilder()
         .setSelector(DataSelector.newBuilder()
@@ -133,6 +138,7 @@ public class AdaptersTest {
             .setTrafficType(TrafficType.METRO))
         .build(), listDataList.get(1).build());
 
+    int minutes = Adapters.minutesLeftFromTime("03:26", time);
     assertEquals(SmartListData.newBuilder()
         .setSelector(DataSelector.newBuilder()
             .setSid(SID)
@@ -142,6 +148,7 @@ public class AdaptersTest {
             .setDepartureTime("3:26")
             .setDepartureName("18 Farsta strand")
             .setStopName("ooga")
+          // TODO  .setMinutesLeft(minutes)
             .setTrafficType(TrafficType.METRO))
         .build(), listDataList.get(2).build());
   }
@@ -170,5 +177,23 @@ public class AdaptersTest {
             .setTrafficType(TrafficType.METRO))
         .build(), listDataList.get(0).build());
 
+  }
+
+  @Test
+  public void testMinutesLeftFromTime() throws ParseException {
+    DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZ");
+    Date date = dateFormat.parse("2001-07-04T12:08:56.235+0200");
+    assertEquals(1, Adapters.minutesLeftFromTime("12:10", date.getTime()));
+    assertEquals(718, Adapters.minutesLeftFromTime("00:07", date.getTime()));
+    date = dateFormat.parse("2001-07-04T23:35:56.235+0200");
+    assertEquals(9, Adapters.minutesLeftFromTime("23:45", date.getTime()));
+    assertEquals(60, Adapters.minutesLeftFromTime("00:36", date.getTime()));
+  }
+
+  @Test
+  public void testToHourMintes() throws ParseException {
+    DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZ");
+    Date date = dateFormat.parse("2001-07-04T12:08:56.235+0200");
+    assertEquals("12:08", Adapters.hoursAndMinutesFromTimeStamp(date.getTime()));
   }
 }

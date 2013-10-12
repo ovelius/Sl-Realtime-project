@@ -23,7 +23,9 @@ public class VariableValues {
     SCORE_SEARCH_QUERY_DEPARTURE_CONTAINS_MATCH(300, "How much to promote a list item if the departure name contains the search query"),
     SCORE_TRAIN(150, "Stops that have trains will be promote this much"),
     SCORE_TRAM(50, "Stops that have trams will be promoted this much"),
-    STOP_NEAR_CUTOFF_METERS(7*1000, "Never load any data from stops that are further away than this (m)");
+    STOP_NEAR_CUTOFF_METERS(7*1000, "Never load any data from stops that are further away than this (m)"),
+
+    USE_MIXED_TIMES(0, "If we should return all times as 'x min (hh:mm)'");
 
     public final int VALUE;
     public final String COMMENT;
@@ -43,6 +45,10 @@ public class VariableValues {
 
   public static int getCurrentScoreFor(Variable type) {
     return scoreValues.get(type);
+  }
+
+  public static boolean getEnabledState(Variable type) {
+    return scoreValues.get(type) != 0;
   }
 
   public static void setScoreForType(Variable type, Integer value) {
