@@ -2,6 +2,9 @@ package se.poochoo.test;
 
 import android.content.Intent;
 import android.test.ActivityInstrumentationTestCase2;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.SearchView;
 
 import se.poochoo.MainActivity;
 import se.poochoo.R;
@@ -67,13 +70,24 @@ public class MainActivityTest extends ActivityInstrumentationTestCase2<MainActiv
         // Click OK, and we're finished.
         solo.clickOnButton("OK");
 
-        //Taxitest
+        //Start taxitest
         solo.scrollListToBottom(0);
         solo.clickOnText("Order a cab from Taxi Stockholm");
         solo.sleep(1000);
         solo.searchText("Do you really want to call a cab");
         solo.clickOnText("No");
         //End taxitest
+
+        /*//searchactivitytest
+        solo.sleep(1000);
+        solo.clickOnView(getActivity().findViewById(R.id.action_search));
+        solo.sleep(1000);
+
+        solo.sleep(2000);
+        solo.hideSoftKeyboard();
+        solo.sleep(1000);
+        solo.searchText("T-Centralen");
+        solo.sleep(2000);*/
     }
 
     public void testSwipe() {
