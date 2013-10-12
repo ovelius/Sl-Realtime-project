@@ -15,6 +15,7 @@ import se.locutus.SyncrhonousTripFetcher;
 import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
+import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 
 public class Trips {
@@ -59,7 +60,7 @@ public class Trips {
 	}
 	
 	public boolean hasExpired() {
-		long time = System.currentTimeMillis();
+		long time = Clock.currentTimeMillis();
 		
 		if( trips != null && trips.size() > 0) {
 			
@@ -74,7 +75,7 @@ public class Trips {
 	
 	
 	public void addPreserved(Trips t) {
-		long time = System.currentTimeMillis();
+		long time = Clock.currentTimeMillis();
 		for( Trip i : t.trips) {
 				if( i.isPreserved(time)) {
 				String key = i.getKey();
@@ -108,7 +109,7 @@ public class Trips {
 	}
 	
 	public static Trip weighTrips(ArrayList<Trips> trips) {
-		long ttime = System.currentTimeMillis();
+		long ttime = Clock.currentTimeMillis();
 		
 			ArrayList<Trip> ts = new ArrayList<Trip>();
 			for( Trips i : trips) {

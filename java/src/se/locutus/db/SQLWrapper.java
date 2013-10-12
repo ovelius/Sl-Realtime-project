@@ -8,6 +8,7 @@ import java.sql.SQLException;
 import com.mchange.v2.c3p0.ComboPooledDataSource;
 import com.mchange.v2.c3p0.DataSources;
 
+import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 
 public class SQLWrapper extends Thread {
@@ -35,7 +36,7 @@ public class SQLWrapper extends Thread {
     String driver = testMode ? TEST_DRIVER : DRIVER;
     userName = "slrealtime";
     password = "keytronic";
-    long t = System.currentTimeMillis();
+    long t = Clock.currentTimeMillis();
     Debug.print(SQLWrapper.class, "Creating new SQL connection");
     try {
       if (c3p0) {
@@ -52,7 +53,7 @@ public class SQLWrapper extends Thread {
         connection = DriverManager.getConnection(url, userName, password);
         Runtime.getRuntime().addShutdownHook( this );
       }
-      Debug.print(SQLWrapper.class, "Connection took "+(System.currentTimeMillis()-t)+"ms");
+      Debug.print(SQLWrapper.class, "Connection took "+(Clock.currentTimeMillis()-t)+"ms");
     } catch (ClassNotFoundException e) {
       e.printStackTrace();
     } catch (SQLException e) {

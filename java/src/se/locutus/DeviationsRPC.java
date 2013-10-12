@@ -18,6 +18,7 @@ import se.locutus.proto.Messages;
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.RequestType;
 import se.locutus.proto.Messages.ResponseData.Builder;
+import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 import se.locutus.connection.RPCRemote;
 import se.locutus.departuredata.Departure;
@@ -38,7 +39,7 @@ public class DeviationsRPC implements RPCRemote {
   }
 
   private void checkIfRefreshNeeded() {
-    long t = System.currentTimeMillis();
+    long t = Clock.currentTimeMillis();
     if(t - lastUpdate > UPDATE_INTERVAL) {
       new UpdateThread().start();
       lastUpdate = t;
@@ -90,7 +91,7 @@ public class DeviationsRPC implements RPCRemote {
 
     String departures[] = getDeparturesFrom(request);
     HashSet<String> departureKeys = getDepartureKeys(departures);
-    long t = System.currentTimeMillis();
+    long t = Clock.currentTimeMillis();
 
     for (String key : departureKeys) {
       ArrayList<Deviation> list = deviations.get(key);
@@ -160,7 +161,7 @@ public class DeviationsRPC implements RPCRemote {
 
     String departures[] = getDeparturesFrom(input);
     HashSet<String> departureKeys = getDepartureKeys(departures);
-    long t = System.currentTimeMillis();
+    long t = Clock.currentTimeMillis();
 
     for (String key : departureKeys) {
       ArrayList<Deviation> list = deviations.get(key);

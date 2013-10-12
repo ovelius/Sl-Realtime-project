@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import se.locutus.util.Clock;
 import se.poochoo.proto.Messages.UserFeedbackRequest;
 import se.poochoo.proto.Messages.UserFeedbackResponse;
 
@@ -43,7 +44,7 @@ public class UserFeedbackHandler {
     ensureDirExists();
     DateFormat df = new SimpleDateFormat("yyyy-MM-dd-HH-mm-ss-SSS");
     String fileName = FEEDBACK_DIR +
-        df.format(new Date(System.currentTimeMillis())) +
+        df.format(new Date(Clock.currentTimeMillis())) +
         "-UserFeedbackRequest.proto";
     File file = new File(fileName);
     file.createNewFile();

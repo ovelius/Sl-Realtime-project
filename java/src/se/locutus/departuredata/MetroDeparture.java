@@ -7,6 +7,8 @@ import java.util.regex.Pattern;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
+import se.locutus.util.Clock;
+
 public class MetroDeparture extends Departure {
 
   private String DisplayRow1 = "";
@@ -45,17 +47,17 @@ public class MetroDeparture extends Departure {
         .trim();
 
     if (minutes < Integer.MAX_VALUE) {
-      expireTime = System.currentTimeMillis() +  (minutes > 3 ? (minutes*60*1000)/2 : 30000); 
+      expireTime = Clock.currentTimeMillis() +  (minutes > 3 ? (minutes*60*1000)/2 : 30000); 
     } else {
       // Default to thirty seconds
-      expireTime = System.currentTimeMillis() + (30*1000);
+      expireTime = Clock.currentTimeMillis() + (30*1000);
     }
   }
 
   @Override
   public String getMinutes(long createdTime, boolean small) {
     if (minutes != Integer.MAX_VALUE) {
-      long secs = (System.currentTimeMillis() - createdTime)/1000;
+      long secs = (Clock.currentTimeMillis() - createdTime)/1000;
       int min = minutes;
       min -= secs/60;
       secs -= min*60; 
@@ -92,7 +94,7 @@ public class MetroDeparture extends Departure {
 
   private String replaceLineMinutes(String line, long createdTime, boolean small) {
     for(String smin : this.minReplace.keySet()) {
-      long secs = (System.currentTimeMillis() - createdTime)/1000;
+      long secs = (Clock.currentTimeMillis() - createdTime)/1000;
       int min = minReplace.get(smin);
       min -= secs/60;
       secs -= min*60; 
@@ -194,7 +196,7 @@ public class MetroDeparture extends Departure {
       minReplace.put(s, min);
       if (min < minutes && set) {
         minutes = min;
-        expectedTime = System.currentTimeMillis() + (minutes*60*1000);
+        expectedTime = Clock.currentTimeMillis() + (minutes*60*1000);
         realTime = !s.endsWith(".");
       }
     }

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
 import se.locutus.util.Stat;
@@ -36,7 +37,7 @@ public class SmartRequestHandler {
   }
 
   public SmartResponse handle(SmartRequest request) {
-    long startTime = System.currentTimeMillis();
+    long startTime = Clock.currentTimeMillis();
     int requestId = request.getRequestHeader().getId();
     SmartResponse.Builder response = SmartResponse.newBuilder();
     SmartResponse builtResponse = null;
@@ -53,7 +54,7 @@ public class SmartRequestHandler {
       builtResponse = response.build();
     }
     // Collect response time.
-    Stat.pooChooResponseTime(System.currentTimeMillis() - startTime);
+    Stat.pooChooResponseTime(Clock.currentTimeMillis() - startTime);
     return builtResponse;
   }
 

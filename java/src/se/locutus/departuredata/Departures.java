@@ -21,6 +21,7 @@ import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.TrafficTypes.TrafficType;
+import se.locutus.util.Clock;
 import se.locutus.util.Constants;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
@@ -39,7 +40,7 @@ public class Departures {
     String uri = buildURI(siteId);
     Document doc = DocumentManager.getDocument(uri);
 
-    createTime = System.currentTimeMillis();
+    createTime = Clock.currentTimeMillis();
     NodeList nodes = doc.getElementsByTagName("DPS");
     Node main = nodes.item(0);
     nodes = main.getChildNodes();
@@ -136,7 +137,7 @@ public class Departures {
       HashMap<String, Object> map, int minsec, String tts) {
 
     int scale = 0;
-    long cTime = System.currentTimeMillis();
+    long cTime = Clock.currentTimeMillis();
 
     ArrayList<Departure> dep = new ArrayList<Departure>();
     PositionMapping m = PositionQuery.getAndVerifyMapping(sid);
@@ -200,7 +201,7 @@ public class Departures {
   }
 
   public boolean hasExpired(List<DataSelector> selectors) {
-    long time = System.currentTimeMillis();
+    long time = Clock.currentTimeMillis();
 
     if (departures.size() == 0) {
       return time > createTime + (20*1000);
@@ -228,7 +229,7 @@ public class Departures {
   }
 
   public boolean hasExpired(String[] deps) {
-    long time = System.currentTimeMillis();
+    long time = Clock.currentTimeMillis();
 
     if (departures.size() == 0) {
       return time > createTime + (20*1000);

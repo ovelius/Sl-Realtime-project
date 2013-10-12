@@ -14,6 +14,7 @@ import com.google.gson.Gson;
 
 import se.locutus.connection.RPCStat;
 import se.locutus.db.TrafficTypes.TrafficType;
+import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
 
@@ -119,9 +120,9 @@ public class PositionQuery implements RPCStat {
   private static HashMap<TrafficType, ArrayList<String>> cachedMarkerMap = new HashMap<TrafficType, ArrayList<String>>();
   private static long lastCacheTime;
   public static synchronized HashMap<TrafficType, ArrayList<String>> getDeviationMarkerMap() {
-    if ((System.currentTimeMillis() -  lastCacheTime) >  THREE_MINUTES) {
+    if ((Clock.currentTimeMillis() -  lastCacheTime) >  THREE_MINUTES) {
       cachedMarkerMap = createNewMarkerMap();
-      lastCacheTime = System.currentTimeMillis();
+      lastCacheTime = Clock.currentTimeMillis();
     }
     return cachedMarkerMap;
   }
@@ -138,7 +139,7 @@ public class PositionQuery implements RPCStat {
     ArrayList<String> stops = new ArrayList<String>();
     try {
       Connection connection = SQLWrapper.getConnection();
-      String sql = "SELECT sid,avg(absdiff),max(ts) FROM sl.statistics where trafficType = " + type.mask + " AND ts > " + (System.currentTimeMillis() - THIRTY_MINUTES)+ " group by sid;";
+      String sql = "SELECT sid,avg(absdiff),max(ts) FROM sl.statistics where trafficType = " + type.mask + " AND ts > " + (Clock.currentTimeMillis() - THIRTY_MINUTES)+ " group by sid;";
       ResultSet rs = connection.createStatement().executeQuery(sql);
         while (rs.next()) {
           PositionMapping mapping = PositionQuery.getAndVerifyMapping(rs.getLong("sid"));
@@ -224,7 +225,7 @@ public class PositionQuery implements RPCStat {
         boxes = PosCalc.getLargeBoxes(""+lat, ""+lng);
 
       m = findByBoxQuery(boxes, small);
-      cacheInstance.putBoxSearch(key, m, System.currentTimeMillis() + PositionCache.BOX_CACHE_TIMEOUT);
+      cacheInstance.putBoxSearch(key, m, Clock.currentTimeMillis() + PositionCache.BOX_CACHE_TIMEOUT);
     }
     return m;
   }

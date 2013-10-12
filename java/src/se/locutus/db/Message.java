@@ -8,6 +8,7 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
 
@@ -105,7 +106,7 @@ public class Message {
         openCount = rs.getInt("openCount");
         forceUpdate = rs.getBoolean("forceUpdate");
         this.api = api;
-        this.expires = System.currentTimeMillis() + 10*60*1000;
+        this.expires = Clock.currentTimeMillis() + 10*60*1000;
       }
       connection.close();
     } catch (SQLException e) {
@@ -166,7 +167,7 @@ public class Message {
     return api+" "+longMessage+" "+url;
   }
   public boolean expired() {
-    return System.currentTimeMillis() > expires;
+    return Clock.currentTimeMillis() > expires;
   }
   
   

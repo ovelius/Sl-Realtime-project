@@ -17,6 +17,7 @@ import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.departuredata.Trip;
 import se.locutus.departuredata.Trips;
+import se.locutus.util.Clock;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
 import se.locutus.util.Stat;
@@ -43,7 +44,7 @@ public class TripSerlvet extends HttpServlet {
   @Override
   public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-    long time = System.currentTimeMillis();
+    long time = Clock.currentTimeMillis();
 
     double lat = Double.parseDouble(request.getParameter("lat"));
     double lng = Double.parseDouble(request.getParameter("lng"));
@@ -104,7 +105,7 @@ public class TripSerlvet extends HttpServlet {
     String json = Content.toJSON(map, false);
     Content.setToUTF8JSON(response);
 
-    long ttime = (System.currentTimeMillis()-time);
+    long ttime = (Clock.currentTimeMillis()-time);
     Debug.print(TripSerlvet.class,"trip request served in "+ttime+" ms");
     Stat.responseTime(ttime);
     response.getWriter().print(json);

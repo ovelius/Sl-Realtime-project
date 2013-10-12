@@ -14,6 +14,7 @@ import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
+import se.locutus.util.Clock;
 import se.locutus.util.Constants;
 import se.locutus.util.Debug;
 import se.locutus.util.Entry;
@@ -118,12 +119,12 @@ public class DocumentManager implements RPCStat {
       useSecondaryMethod = true;
     }
     try {
-      long time = System.currentTimeMillis();
+      long time = Clock.currentTimeMillis();
       Document d = null;
   
       if(useSecondaryMethod) {
         d = factory.newDocumentBuilder().parse(Constants.DOMAIN_PREFIX+uri);
-        fetchStatistis.Collect(System.currentTimeMillis()-time);
+        fetchStatistis.Collect(Clock.currentTimeMillis()-time);
         return d;
       } else {
         String logUri = uri;
@@ -133,7 +134,7 @@ public class DocumentManager implements RPCStat {
         String data = getDataForUri(uri);
         // Ugly hack to close connections to bad server.
         d = factory.newDocumentBuilder().parse(new InputSource(new StringReader(data)));
-        if (fetchStatistis.Collect(System.currentTimeMillis()-time)) {
+        if (fetchStatistis.Collect(Clock.currentTimeMillis()-time)) {
           int connectionDelta = connections.createdConnections() - createdConnections;
           if (connectionDelta > 0) {
             fetchStatistis.addEvent("created "+connectionDelta+" connections");
@@ -202,10 +203,10 @@ public class DocumentManager implements RPCStat {
           ExceptionTracker.reportException(e);
           e.printStackTrace();
         }
-        long time = System.currentTimeMillis();
+        long time = Clock.currentTimeMillis();
         Document doc = getDocument(uri);
         System.out.println("Document:"+doc.toString());
-        System.out.println("Time(ms): "+(System.currentTimeMillis()-time));
+        System.out.println("Time(ms): "+(Clock.currentTimeMillis()-time));
       }
     }.start();
   }

@@ -10,6 +10,7 @@ import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.Departures;
 import se.locutus.departuredata.MetroDeparture;
 import se.locutus.departuredata.MetroDepartures;
+import se.locutus.util.Clock;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
@@ -77,7 +78,7 @@ public class SynchronousDataFetcher {
     for (Departure d : deps.getDepartures()) {
       MetroDeparture md = (MetroDeparture)d;
       if( md.getDisplayRow1().contains(name)) {
-        md.putLine1(map, deps.getCreateTime(), System.currentTimeMillis(), false, 0, tts);
+        md.putLine1(map, deps.getCreateTime(), Clock.currentTimeMillis(), false, 0, tts);
         return md;
       }
     }

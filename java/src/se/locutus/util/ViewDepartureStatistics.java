@@ -153,7 +153,7 @@ public class ViewDepartureStatistics {
     long to = Long.valueOf(request.getParameter("to"));
     boolean autoFormat = request.getParameter("autoFormat") != null;
     ViewDepartureStatistics stat = null;
-    long time = System.currentTimeMillis();
+    long time = Clock.currentTimeMillis();
     if(sid != null && departure != null) {
       stat = new ViewDepartureStatistics(sid,departure,from, to);
     } else if(sid!= null) {
@@ -163,7 +163,7 @@ public class ViewDepartureStatistics {
     }
     stat.computeData(map, autoFormat);
     stat.connection.close();
-    time = System.currentTimeMillis()-time;
+    time = Clock.currentTimeMillis()-time;
     map.put("QueryTime", valToNiceS(time, autoFormat));
     Debug.print(ViewDepartureStatistics.class, "Data computed in "+time+" ms");
   }

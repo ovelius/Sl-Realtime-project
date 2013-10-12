@@ -12,6 +12,7 @@ import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.TrafficTypes;
+import se.locutus.util.Clock;
 import se.locutus.util.Constants;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
@@ -27,7 +28,7 @@ public class MetroDepartures extends Departures {
     super();
     try {
       Document doc = DocumentManager.getDocument(buildURI(siteId));
-      createTime = System.currentTimeMillis();
+      createTime = Clock.currentTimeMillis();
 
       NodeList nodes = doc.getElementsByTagName("Departure"); // Root element.
       Node main = nodes.item(0); //"Metros" node
@@ -113,7 +114,7 @@ public class MetroDepartures extends Departures {
     if( departures.size()-1 < index) return true; 
 
     MetroDeparture d = (MetroDeparture)departures.get(index);
-    return d.hasExpired(System.currentTimeMillis());
+    return d.hasExpired(Clock.currentTimeMillis());
   }
 
 

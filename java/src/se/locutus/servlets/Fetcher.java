@@ -27,6 +27,7 @@ import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.RequestType;
 import se.locutus.proto.Messages.ResponseData;
 import se.locutus.udp.UdpTransportMain;
+import se.locutus.util.Clock;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
 import se.locutus.util.Stat;
@@ -111,7 +112,7 @@ public class Fetcher extends HttpServlet {
   @Override
   protected void doGet(HttpServletRequest request,
       HttpServletResponse response) throws ServletException, IOException {
-    long time = System.currentTimeMillis();
+    long time = Clock.currentTimeMillis();
     Debug.print(Fetcher.class,"Got request, working...");
     HashMap<String, Object> map = new HashMap<String,Object>();
 
@@ -124,7 +125,7 @@ public class Fetcher extends HttpServlet {
       return;
     }
     boolean small = request.getParameter("sm") != null;
-    long ttime = (System.currentTimeMillis()-time);
+    long ttime = (Clock.currentTimeMillis()-time);
     Debug.print(Fetcher.class,"request served in "+ttime+" ms ");
     Stat.responseTime(ttime);
     writeResponse(request, response, map, small);  

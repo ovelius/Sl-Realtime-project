@@ -10,6 +10,7 @@ import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.RequestDataWrapper;
 import se.locutus.proto.Messages.RequestType;
 import se.locutus.proto.Messages.ResponseData;
+import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 import se.locutus.util.Stat;
 import se.poochoo.DepartureFetcher;
@@ -72,11 +73,11 @@ public class UdpTransportMain {
       ResponseData.Builder responseBuilder = ResponseData.newBuilder();
       responseBuilder.setId(data.getId());
       if (data.getRequestType() != RequestType.PING) {
-        long time = System.currentTimeMillis();
+        long time = Clock.currentTimeMillis();
         for (RPCRemote handler : registeredHandlers) {
           handler.respondToProtoMessage(data, responseBuilder);
         }
-        Stat.responseTime(System.currentTimeMillis() - time);
+        Stat.responseTime(Clock.currentTimeMillis() - time);
       }
       udpTransport.sendResponse(request.getHeader(), responseBuilder.build());
     }

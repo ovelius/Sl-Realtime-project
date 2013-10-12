@@ -10,6 +10,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 
+import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 
 public class MessageTemp implements Comparable<MessageTemp> {
@@ -45,7 +46,7 @@ public class MessageTemp implements Comparable<MessageTemp> {
       try {
         Connection connection = SQLWrapper.getConnection();
         PreparedStatement p = connection.prepareStatement("SELECT * from messagetemp WHERE stop > ?");
-        p.setLong(1, System.currentTimeMillis());
+        p.setLong(1, Clock.currentTimeMillis());
         ResultSet rs = p.executeQuery();
         while(rs.next()) {
           queue.add(new MessageTemp(rs));
@@ -140,7 +141,7 @@ public class MessageTemp implements Comparable<MessageTemp> {
    */
   public static MessageTemp getCurrentMessage() {
     
-    if( time > System.currentTimeMillis())
+    if( time > Clock.currentTimeMillis())
       return current;
     if( queue == null )
       fillQueue();
@@ -158,7 +159,7 @@ public class MessageTemp implements Comparable<MessageTemp> {
         }
       
         if( queue.size() > 0) {
-          long t = System.currentTimeMillis();
+          long t = Clock.currentTimeMillis();
           time = t+120000;
           current = queue.getFirst();
           if( current.start > t ) {            
@@ -206,7 +207,7 @@ public class MessageTemp implements Comparable<MessageTemp> {
   //public static long MIN_DISPLAY_TIME = 2*60*60*1000;
   
   public boolean valid(){
-    return this.stop > System.currentTimeMillis();
+    return this.stop > Clock.currentTimeMillis();
   }
   
   public static long nextTime(long t){
@@ -229,7 +230,7 @@ public class MessageTemp implements Comparable<MessageTemp> {
     this.initialized = true;
     
     if(queue.size() == 0) {
-      this.start = System.currentTimeMillis();
+      this.start = Clock.currentTimeMillis();
       this.stop = this.start + DEFAULT_VALID_TIME;
       return true;
     } else {

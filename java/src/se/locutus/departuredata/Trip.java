@@ -8,6 +8,7 @@ import se.locutus.MetroRPC;
 import se.locutus.SynchronousDataFetcher;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
+import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 
 
@@ -277,7 +278,7 @@ public class Trip implements Comparable<Trip> {
 
     int index = -1;
 
-    long time = System.currentTimeMillis();
+    long time = Clock.currentTimeMillis();
 
     for( int i =0; i<this.allTransports.size(); i++) {
       Transport t = this.allTransports.get(i);
@@ -355,7 +356,7 @@ public class Trip implements Comparable<Trip> {
     b.append(SHOWSTAMP.format(stopTime));
     b.append(" Resväg:");
 
-    long time = System.currentTimeMillis();
+    long time = Clock.currentTimeMillis();
 
     for( int i =0; i<this.allTransports.size(); i++) {
 

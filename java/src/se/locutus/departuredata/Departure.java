@@ -9,6 +9,7 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 import se.locutus.db.TrafficTypes.TrafficType;
+import se.locutus.util.Clock;
 import se.locutus.util.DepartureStatistics;
 import se.locutus.util.ExceptionTracker;
 
@@ -73,7 +74,7 @@ public class Departure implements Comparable<Departure>{
 
     if (expectedTime != 0 || DisplayTime.contains("min")) {
       if (expectedTime != 0) {
-        long diff = (expectedTime - System.currentTimeMillis())/1000; 
+        long diff = (expectedTime - Clock.currentTimeMillis())/1000; 
         minutes = (int)(diff/60);
       } else if (DisplayTime.contains(" ")) {
         String[] s = DisplayTime.split(" ");
@@ -81,14 +82,14 @@ public class Departure implements Comparable<Departure>{
       }
       //if we have minutes, expire after half the minute-time or if less than 3 minutes, in 35 seconds.
       if (minutes >= 0) {
-        expireTime = System.currentTimeMillis() +  (minutes >=3 ? (minutes*60*1000)/2 : 35000);
+        expireTime = Clock.currentTimeMillis() +  (minutes >=3 ? (minutes*60*1000)/2 : 35000);
       } else {
         expireTime = this.expectedTime + 35000;
       }
     } else {
       minutes = -1;
       //default to five minutes. 
-      expireTime = System.currentTimeMillis() + (5*60*1000);
+      expireTime = Clock.currentTimeMillis() + (5*60*1000);
     }
 
     if(realTime && this.expectedTime != 0 && this.timeTableTime != 0)  {
@@ -206,7 +207,7 @@ public class Departure implements Comparable<Departure>{
   }
 
   public int getTickedMinutes(long createTime) {
-    long secs = (System.currentTimeMillis() - createTime)/1000;
+    long secs = (Clock.currentTimeMillis() - createTime)/1000;
     int min = minutes;
     min -= secs/60;
     secs -= min*60; 

@@ -10,6 +10,7 @@ import javax.net.ssl.SSLSocket;
 import javax.net.ssl.SSLSocketFactory;
 import javax.servlet.http.HttpServletRequest;
 
+import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
 
@@ -52,7 +53,7 @@ public class HTTPSConnection extends Thread {
    }
 
   public long LastUsedMs() {
-   return (System.currentTimeMillis() - lastUsed);
+   return (Clock.currentTimeMillis() - lastUsed);
   }
 
   public boolean isBusy() {
@@ -168,7 +169,7 @@ public class HTTPSConnection extends Thread {
   }
 
   public synchronized String Request(String URI){
-    lastUsed = System.currentTimeMillis();
+    lastUsed = Clock.currentTimeMillis();
     try {
       out.write("GET ");
       out.write(URI);
@@ -198,7 +199,7 @@ public class HTTPSConnection extends Thread {
         e.printStackTrace();
       }
     }
-    lastResponseTime = System.currentTimeMillis()-lastUsed;
+    lastResponseTime = Clock.currentTimeMillis()-lastUsed;
     if (lastResponseTime > 10000) {
       close();
     }
@@ -221,7 +222,7 @@ public class HTTPSConnection extends Thread {
    
    @Override
   public String toString() {
-     return "https://"+this.host+" (Last used ms ago:"+(System.currentTimeMillis()-this.lastUsed)+", response time:"+lastResponseTime+")";
+     return "https://"+this.host+" (Last used ms ago:"+(Clock.currentTimeMillis()-this.lastUsed)+", response time:"+lastResponseTime+")";
    }
    
 

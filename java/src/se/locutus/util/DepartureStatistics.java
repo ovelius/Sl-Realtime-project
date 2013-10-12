@@ -41,7 +41,7 @@ public class DepartureStatistics extends Thread {
       this.departureName = departureName;
       this.scheduleTime = scheduleTime;
       this.absdiff = absdiff;
-      ts = System.currentTimeMillis();
+      ts = Clock.currentTimeMillis();
     }
 
     boolean save() {

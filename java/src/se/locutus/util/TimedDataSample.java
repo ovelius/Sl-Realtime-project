@@ -15,7 +15,7 @@ public class TimedDataSample {
   private LinkedList<Entry<Double>> samples = new LinkedList<Entry<Double>>();
 
   private void AddSample() {
-    long overTime = System.currentTimeMillis() - nextReset;
+    long overTime = Clock.currentTimeMillis() - nextReset;
     int dummySamples = (int)(overTime / CollectTime);
     Entry<Double> e;
     while (dummySamples-- > 0) {
@@ -35,13 +35,13 @@ public class TimedDataSample {
       samples.removeLast();
     }
     event = null;
-    this.nextReset = System.currentTimeMillis() + CollectTime - overTime;
+    this.nextReset = Clock.currentTimeMillis() + CollectTime - overTime;
   }
 
   public TimedDataSample(int MaxSize, long CollectTime) {
     this.MaxSize = MaxSize;
     this.CollectTime = CollectTime;
-    this.nextReset = System.currentTimeMillis() + CollectTime;
+    this.nextReset = Clock.currentTimeMillis() + CollectTime;
   }
 
   public Entry<Double> getFirstSample() {
@@ -52,7 +52,7 @@ public class TimedDataSample {
   }
 
   public synchronized boolean Collect(double sample) {
-    if (System.currentTimeMillis() > nextReset) {
+    if (Clock.currentTimeMillis() > nextReset) {
       AddSample();
       avg = sample;
       count = 1;

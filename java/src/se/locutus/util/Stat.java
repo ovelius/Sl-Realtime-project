@@ -39,7 +39,7 @@ public class Stat implements RPCStat  {
   private Stat(String filename)  {
     Debug.addStat( this );
     Debug.addStat( new MemStatRPC() );
-    started = System.currentTimeMillis();
+    started = Clock.currentTimeMillis();
   }
 
   private static void init() {
@@ -59,7 +59,7 @@ public class Stat implements RPCStat  {
   public static void execption(Throwable e) {
     if( inst == null ) init();
     inst.exceptions++;
-    inst.lastException = System.currentTimeMillis();
+    inst.lastException = Clock.currentTimeMillis();
     inst.exceptionList.add(e);
     if(inst.exceptionList.size() > 10) {
       inst.exceptionList.remove(0);
