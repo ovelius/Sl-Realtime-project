@@ -5,6 +5,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import java.io.File;
+import java.text.ParseException;
 import java.util.List;
 
 import org.junit.Before;
@@ -14,6 +15,8 @@ import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.SQLWrapper;
+import se.locutus.departuredata.Departure;
+import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 import se.locutus.util.DepartureStatistics;
 import se.poochoo.DepartureFetcher;
@@ -67,7 +70,10 @@ public class PooChooRankingTest {
   }
 
   @Test 
-  public void testPromotion() {
+  public void testPromotion() throws ParseException {
+    String mockTime = "2011-12-10T23:50:00";
+    long currentTime = Departure.TIMESTAMP.parse(mockTime).getTime();
+    Clock.setTimeForTest(currentTime);
     mockNextDocumentFromFile("./testdata/deps.XML");
 
     SmartRequest.Builder request = buildStandardSmartRequest();
@@ -91,7 +97,7 @@ public class PooChooRankingTest {
             .setDepartureName("66 Sofia")
             .setStopName("Medborgarplatsen")
             .setTrafficType(TrafficType.BUS)
-            .setMinutesLeft(0)
+            .setMinutesLeft(1)
             .build(),
         responseItems.get(0).getDisplayItem());
     assertEquals(
@@ -100,9 +106,10 @@ public class PooChooRankingTest {
             .setDepartureName("59 Norra Hammarbyhamnen")
             .setStopName("Medborgarplatsen")
             .setTrafficType(TrafficType.BUS)
-            .setMinutesLeft(0) // Test does not allow this :(
+            .setMinutesLeft(15)
             .build(),
         responseItems.get(1).getDisplayItem());
+    Clock.reset();
   }
 
   @Test

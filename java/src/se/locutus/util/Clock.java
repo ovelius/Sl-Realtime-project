@@ -10,4 +10,7 @@ public class Clock {
   public static void setTimeForTest(Long time) {
     timeForTest = time;
   }
+  public static void reset() {
+    timeForTest = null;
+  }
 }
