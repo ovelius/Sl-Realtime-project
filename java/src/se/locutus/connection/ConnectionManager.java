@@ -21,13 +21,26 @@ public class ConnectionManager implements RPCStat {
     return this.created;
   }
 
+  private HTTPSConnection getNewConnection(long expectedResponseTime) {
+    HTTPSConnection con = null;
+    // Make two attempts to establish the HTTPS connection.
+    for (int attempt = 0; attempt < 2; attempt++) {
+      con = new HTTPSConnection("api.trafiklab.se", 443,
+          expectedResponseTime);
+      if (con.isValid()) {
+        break;
+      }
+    }
+    if (con != null && con.isValid()) {
+      con.start();
+    }
+    return con;
+  }
+
   public HTTPSConnection getConnection(long expectedResponseTime) {
     if(!connectionpooling) {
-      HTTPSConnection con = new HTTPSConnection("api.trafiklab.se", 443,
-                                                expectedResponseTime);
-      con.start();
-      return con;
-    }  
+      return getNewConnection(expectedResponseTime);
+    }
     synchronized (connections) {
       if( connections.size() > 0) {
         for( int i = connections.size()-1; i>0; --i) {
@@ -42,14 +55,12 @@ public class ConnectionManager implements RPCStat {
             return con;
           }
         }
-      }  
+      }
+      HTTPSConnection connection = getNewConnection(expectedResponseTime);
       Debug.print(ConnectionManager.class, "Creating new connection");
       created++;
-      HTTPSConnection con = new HTTPSConnection("api.trafiklab.se", 443,
-                                                expectedResponseTime);
-      con.start();
-      connections.add(con);
-      return con;
+      connections.add(connection);
+      return connection;
     }
   }
   

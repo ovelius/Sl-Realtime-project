@@ -19,7 +19,7 @@ public class HTTPSConnection extends Thread {
    private BufferedWriter out;
    private BufferedInputStream in;
    private String host;
-   private boolean closed=true;
+   private boolean closed = true;
    private String requestData = null;
    private long lastUsed;
    private long lastResponseTime = 800;
@@ -80,11 +80,13 @@ public class HTTPSConnection extends Thread {
        this.host = host;
        closed = false;
      } catch (UnknownHostException e) {
-        failed++;
-        e.printStackTrace();
+       ExceptionTracker.reportException(e);
+       failed++;
+       e.printStackTrace();
      } catch (IOException e) {
-         failed++;
-        e.printStackTrace();
+       ExceptionTracker.reportException(e);
+       failed++;
+       e.printStackTrace();
      }
    }
 

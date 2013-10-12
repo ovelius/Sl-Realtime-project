@@ -99,6 +99,20 @@ public class DocumentManager implements RPCStat {
     }
   }
 
+  private String getDataForUri(String uri) {
+    Entry<Double> sample = fetchStatistis.getFirstSample(); 
+    long responseSample = sample == null ? 800 : 
+                          (long)Math.min((long)(double)sample.value, 4000);
+    HTTPSConnection c = connections.getConnection(responseSample);
+    String data = c.Request(uri);
+    if (data.length() < 400) {
+      c.zeroResponse();
+    } else {
+      c.nonZeroResponse();
+    }
+    return data;
+  }
+
   private Document getDocumentForUri(String uri){
     if(ShouldSwitch()) {
       useSecondaryMethod = true;
@@ -116,17 +130,8 @@ public class DocumentManager implements RPCStat {
         if(logUri.contains("key="))
           logUri = logUri.replaceAll("key=\\w+", "key=xxx");
         Debug.print(DocumentManager.class, "Fetching document with uri "+logUri);
-        Entry<Double> sample = fetchStatistis.getFirstSample(); 
-        long responseSample = sample == null ? 800 : 
-                              (long)Math.min((long)(double)sample.value, 4000);
-        HTTPSConnection c = connections.getConnection(responseSample);
-        String data = c.Request(uri);
+        String data = getDataForUri(uri);
         // Ugly hack to close connections to bad server.
-        if (data.length() < 400) {
-          c.zeroResponse();
-        } else {
-          c.nonZeroResponse();
-        }
         d = factory.newDocumentBuilder().parse(new InputSource(new StringReader(data)));
         if (fetchStatistis.Collect(System.currentTimeMillis()-time)) {
           int connectionDelta = connections.createdConnections() - createdConnections;
