@@ -36,10 +36,10 @@ public class SimpleWidgetProvider extends AppWidgetProvider {
 
     private void setListViewPendingIntent(Context context, RemoteViews views) {
         Intent clickIntent = new Intent(context, DialogActivity.class);
+        clickIntent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         PendingIntent pendingIntent = PendingIntent.getActivity(context, 0,
-                clickIntent, PendingIntent.FLAG_UPDATE_CURRENT);
+             clickIntent, PendingIntent.FLAG_UPDATE_CURRENT);
         views.setPendingIntentTemplate(R.id.widgetList, pendingIntent);
-        views.setOnClickFillInIntent(R.id.entireWidget, new Intent());
     }
 
     @Override

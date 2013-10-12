@@ -1,6 +1,7 @@
 package se.poochoo.widget;
 
 import android.content.Context;
+import android.content.Intent;
 import android.util.Log;
 import android.widget.RemoteViews;
 import android.widget.RemoteViewsService;
@@ -9,6 +10,7 @@ import android.widget.Toast;
 import java.util.List;
 
 import se.poochoo.CustomBaseAdapter;
+import se.poochoo.DialogActivity;
 import se.poochoo.R;
 import se.poochoo.RowItem;
 import se.poochoo.db.SelectionUserDataSource;
@@ -39,15 +41,21 @@ public class ViewsFactory implements RemoteViewsService.RemoteViewsFactory {
     @Override
     public int getCount() {
         int count = service.getListData().size();
-        Log.e(this.getClass().toString(), "Getting list size, result: " + count);
         return count;
     }
 
     @Override
     public RemoteViews getViewAt(int i) {
         List<Messages.SmartListData> items = service.getListData();
-        return CustomBaseAdapter.remoteViewsFromRowItem(
+        RemoteViews views = CustomBaseAdapter.remoteViewsFromRowItem(
                 service, RowItem.fromListItemProto(items.get(i).getDisplayItem()));
+        if (items.size() > i) {
+            Intent intent = new Intent();
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            intent.putExtra(DialogActivity.SMART_LIST_DATA_EXTRA, items.get(i).toByteArray());
+            views.setOnClickFillInIntent(R.id.wholerow, intent);
+        }
+        return views;
     }
 
     @Override

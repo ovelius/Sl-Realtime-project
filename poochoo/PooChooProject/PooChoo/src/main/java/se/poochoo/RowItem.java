@@ -15,8 +15,8 @@ public class RowItem {
             listItem.getDepartureTime(),
             listItem.getStopName(),
             listItem.getDepartureName(),
-            "Not supported",
-            listItem.hasScore() ? listItem.getScore().toString() : "No debug text.");
+            null,
+            listItem.hasScore() ? listItem.getScore().toString() : null);
     }
 
     public static Map<ListItem.TrafficType, Integer> TRAFFIC_TYPE_TO_ICON = new HashMap<ListItem.TrafficType, Integer>();

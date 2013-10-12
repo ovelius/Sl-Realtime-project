@@ -88,7 +88,8 @@ public class WidgetService extends RemoteViewsService implements
         if (userTriggered) {
             Log.e(this.getClass().toString(), "Loading items on user request");
             ensureNetworkReady();
-            Messages.SmartResponse response = NetworkInterface.provider.get(this, false).sendRequestSynchronous(buildRequest());
+            Messages.SmartResponse response = NetworkInterface.provider.get(this, false)
+                    .sendRequestSynchronous(buildRequest());
             // TODO: Handle null response
             lastUpdate = System.currentTimeMillis();
             listItems = response.getListDataList();
@@ -135,7 +136,6 @@ public class WidgetService extends RemoteViewsService implements
 
     private void updateWidget(int id) {
         this.userTriggered = true;
-        Toast.makeText(this, "Doing update of!" + id, Toast.LENGTH_SHORT).show();
         RemoteViews views = new RemoteViews(this.getPackageName(), R.layout.widget);
         AppWidgetManager manager = AppWidgetManager.getInstance(this);
         views.setTextViewText(R.id.widgetUpdate, "Update" + System.currentTimeMillis());
