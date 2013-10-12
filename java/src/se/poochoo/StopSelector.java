@@ -2,12 +2,16 @@ package se.poochoo;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+
+import com.google.common.collect.Sets;
 
 import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
+import se.locutus.util.Debug;
 import se.poochoo.RankedStop.Matches;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.comparators.PositionMappingComparator;
@@ -22,18 +26,21 @@ import se.poochoo.proto.Messages.StopDataSelector;
 
 public class StopSelector {
 
-  private void findNearbyStops(Set<RankedStop> currentStops,
+  private void findNearbyStops(Map<Long, RankedStop> currentStops,
       Position position) {
     // TODO: Change this API in PositionCache.
     List<PositionMapping> stops =
         PositionQuery.findByCoordinates(position.getLat(), position.getLng(), 0);
 
     for (PositionMapping mapping : stops) {
-      currentStops.add(new RankedStop(mapping));
+      RankedStop rankedStop = currentStops.containsKey(mapping.getSid())
+          ? currentStops.get(mapping.getSid())
+          : new RankedStop(mapping);
+      currentStops.put(mapping.getSid(), rankedStop);
     }
   }
 
-  private void findStopsByQuery(Set<RankedStop> currentStops,
+  private void findStopsByQuery(Map<Long, RankedStop> currentStops,
       SearchQuery searchQuery) {
     if (searchQuery != null) {
       int limit = VariableValues.getCurrentScoreFor(Variable.SEARCH_QUERY_STOPS_RETURNED);
@@ -41,16 +48,20 @@ public class StopSelector {
       if (queryString.length() > 1) {
         List<PositionMapping> stops = PositionQuery.searchStopsByName(queryString, limit);
         for (PositionMapping mapping : stops) {
-          RankedStop positionRank = new RankedStop(mapping);
+          RankedStop positionRank = currentStops.containsKey(mapping.getSid())
+              ? currentStops.get(mapping.getSid())
+              :  new RankedStop(mapping);
           positionRank.addMatch(Matches.NAME_MATCH);
-          currentStops.add(positionRank);
+          currentStops.put(mapping.getSid(), positionRank);
         }
         if (Character.isDigit(queryString.charAt(0))) {
           stops = PositionQuery.searchStopsForDeparture(queryString, limit);
           for (PositionMapping mapping : stops) {
-            RankedStop positionRank = new RankedStop(mapping);
+            RankedStop positionRank = currentStops.containsKey(mapping.getSid())
+                ? currentStops.get(mapping.getSid())
+                :  new RankedStop(mapping);
             positionRank.addMatch(Matches.DEPARTURE_MATCH);
-            currentStops.add(positionRank);
+            currentStops.put(mapping.getSid(), positionRank);
           }
         }
       }
@@ -60,25 +71,25 @@ public class StopSelector {
   private Set<RankedStop> selectStops(SmartRequest request, SmartResponse.Builder response) {
     SelectionDeviceData deviceData = request.getDeviceData();
     SelectionUserData userData = request.getUserSelection();
-    Set<RankedStop> stops = new HashSet<RankedStop>();
-    if (deviceData.hasPosition()) {
-      findNearbyStops(stops, deviceData.getPosition());
-    }
-
+    Map<Long, RankedStop> stops = new HashMap<Long, RankedStop>();
+    // Select from search query first!
     if (request.hasSearchQuery()) {
       findStopsByQuery(stops, request.getSearchQuery());
     }
-
+    if (deviceData.hasPosition()) {
+      findNearbyStops(stops, deviceData.getPosition());
+    }
+ 
     if (userData != null) {
       // Add our user promotions.
       for (StopDataSelector stopDataSelector : userData.getPromotionsList()) {
         Long sid = stopDataSelector.getSid();
-        RankedStop positionRanking = new RankedStop(PositionQuery.getAndVerifyMapping(sid));
+        RankedStop positionRanking = stops.containsKey(sid) ? stops.get(sid) :  new RankedStop(PositionQuery.getAndVerifyMapping(sid));
         positionRanking.addMatch(Matches.USER_PROMOTION);
-        stops.add(positionRanking);
+        stops.put(sid, positionRanking);
       }
     }
-    return stops;
+    return Sets.newHashSet(stops.values());
   }
 
   private List<RankedStop> selectFromExplicitSelection(List<DataSelector> selectors) {
@@ -100,12 +111,17 @@ public class StopSelector {
     ArrayList<RankedStop> stopList = new ArrayList<RankedStop>();
     stopList.addAll(selectStops(request, response));
 
+    Debug.printFormat(getClass(), "Selected %s stops for sorting", stopList.size());
     Collections.sort(stopList, new PositionMappingComparator(
         userData, deviceData, request.getSearchQuery(), response));
 
     int maxToSelect = VariableValues.getCurrentScoreFor(Variable.MAX_STOPS_TO_SELECT);
     List<RankedStop> stopIds = new ArrayList<RankedStop>();
     for (RankedStop mapping : stopList) {
+      if (mapping.getPositionMapping().nameIsAllNumbers()) {
+        Debug.printFormat(getClass(), "Stop is all numbers %s, dropping", mapping.getPositionMapping());
+        continue;
+      }
       if (stopIds.size() >= maxToSelect) {
         break;
       }

@@ -100,11 +100,6 @@ public class PositionMappingComparator implements Comparator<RankedStop>{
 
   private int score(RankedStop positionRanking) {
     PositionMapping position = positionRanking.getPositionMapping();
-    // Special case
-    if (position.nameIsAllNumbers()) {
-      return -(Integer.MAX_VALUE / 2); 
-    }
-
     StopScore.Builder stopScoreBuilder =
         response == null ? null : StopScore.newBuilder();
 

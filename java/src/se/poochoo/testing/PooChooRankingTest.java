@@ -196,4 +196,5 @@ public class PooChooRankingTest {
         responseItems.get(0).getDisplayItem());
     VariableValues.setEnabledState(Variable.USE_MIXED_TIMES, false);
   }
+
 }

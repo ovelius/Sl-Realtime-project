@@ -10,6 +10,7 @@ import se.locutus.db.PositionMapping;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.Departures;
 import se.locutus.departuredata.MetroDepartures;
+import se.locutus.util.Debug;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.SmartResponse;
@@ -89,6 +90,7 @@ public class DepartureFetcher {
         continue;
       }
       long sid = positionRanking.getPositionMapping().getSid();
+      Debug.printFormat(getClass(), "Grabbing departures for %s", sid);
       resultMap.put(sid, forSingleStop(sid, explicitSelectors));
       if (response != null) {
         setStopLoaded(sid, response);
