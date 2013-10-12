@@ -154,10 +154,19 @@ Messages.SelectionDeviceData.Position origin = debugRequest.getDeviceData().getP
                "</div>";
       }
 
-      function buildStopToolTip(stopItem) {
+	 function buildScoreTypes(stopItem) {
+	   var html = "";
+	   for (var i in stopItem.scores) {
+         html += "<p>" + stopItem.scores[i] + "</p>"
+       }
+       return html;
+	 }
+	 
+     function buildStopToolTip(stopItem) {
           return "<div>" +
                  "  <h3>" + stopItem.stopName + "</h3>" +
                  "  <p><b>Score:</b>" + stopItem.score+ "</p>" +
+                 buildScoreTypes(stopItem) + 
                  "</div>";
       }
 
@@ -176,6 +185,7 @@ Messages.SelectionDeviceData.Position origin = debugRequest.getDeviceData().getP
           return "<div>" +
                  "  <h3>" + stopItem.stopName + "</h3>" +
                  "  <p><b>Score:</b>" + stopItem.score+ "</p>" +
+                 buildScoreTypes(stopItem) +
                  buildDepartureTable(departures) +
                  "</div>";
       }
@@ -204,6 +214,10 @@ Messages.SelectionDeviceData.Position origin = debugRequest.getDeviceData().getP
               lng:<%=position.getLng()%>,
               score:<%=stopScore.getScore()%>,
               stopName:'<%=stopScore.getStopName()%>'};
+          stopItem.scores = []
+          <% for (Messages.ScoreItem item : stopScore.getScoreByItemList())  { %>
+            stopItem.scores.push('<%=item.getScoreType()%> = <%=item.getScore()%>');
+          <% } %>
           stopItem.marker = placeStopMarker(stopItem);
           stopPool[<%=stopScore.getSid()%>] = stopItem;
         <% } %>
