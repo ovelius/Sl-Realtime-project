@@ -16,6 +16,7 @@ import se.locutus.departuredata.Departure;
 
 public class Stat implements RPCStat  {
 
+  private long started = 0;
   private long cacheHit =0;
   private long cacheMiss =0;
   private long threadWait =0;
@@ -38,10 +39,10 @@ public class Stat implements RPCStat  {
   private Stat(String filename)  {
     Debug.addStat( this );
     Debug.addStat( new MemStatRPC() );
+    started = System.currentTimeMillis();
   }
 
   private static void init() {
-
     inst = new Stat("./stats.txt");
   }
 
@@ -144,6 +145,7 @@ public class Stat implements RPCStat  {
     map.put("HitRate", df.format(hitRate)+"%");
      map.put("UserExceptions",""+inst.exceptions);
     map.put("LastUserException",""+Departure.TIMESTAMP.format(inst.lastException));
+    map.put("StartTime", Departure.TIMESTAMP.format(inst.started));
     map.put("RequestPerMin", inst.minuteSamples.toString());
     map.put("RequestPerHour", inst.hourSamples.toString());
     map.put("_cmdShowExceptions", "1");
