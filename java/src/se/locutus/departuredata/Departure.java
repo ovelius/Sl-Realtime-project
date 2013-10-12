@@ -187,13 +187,8 @@ public class Departure implements Comparable<Departure>{
         return getDisplayTime();
       }
     }
-    long secs = (System.currentTimeMillis() - createdTime)/1000;
-    int min = minutes;
-    min -= secs/60;
-    secs -= min*60; 
+    int min = getTickedMinutes(createdTime);
 
-    if( secs > 40 && min > 0)
-      min--;
     if(min < -5)
       expireTime = 0;
 
@@ -208,6 +203,16 @@ public class Departure implements Comparable<Departure>{
     if(!realTime)
       sb.append(".");
     return sb.toString();
+  }
+
+  public int getTickedMinutes(long createTime) {
+    long secs = (System.currentTimeMillis() - createTime)/1000;
+    int min = minutes;
+    min -= secs/60;
+    secs -= min*60; 
+    if( secs > 40 && min > 0)
+      min--;
+    return min;
   }
 
   public String toDisplayText(long createdTime, boolean small) {

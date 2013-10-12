@@ -257,6 +257,9 @@ public class Departures {
     return false;
   }
 
+  /**
+   * When this data was fetched from the server.
+   */
   public long getCreateTime() {
     return createTime;
   }
