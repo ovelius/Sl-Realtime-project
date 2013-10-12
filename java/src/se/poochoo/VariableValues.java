@@ -7,13 +7,13 @@ public class VariableValues {
   public enum Variable {
     MAX_LIST_ITEMS(50, "Max items in the list returned from the server"),
     MAX_STOPS_TO_LOAD(3, "Max stops the server will fetch data from before combining the list"),
-    MAX_STOPS_TO_SELECT(40, "Max stops that will be selected for sorting"),
+    MAX_STOPS_TO_SELECT(30, "Max stops that will be selected for sorting"),
 
-    SEARCH_QUERY_STOPS_RETURNED(20, "How many stops that will be retuned when searching the database"),
+    SEARCH_QUERY_STOPS_RETURNED(50, "How many stops that will be retuned when searching the database"),
 
     SCORE_PER_KM(100, "Negative score per KM distance from stop"),
     PROMOTE_SCORE(200, "How much a list item is promoted for being the users favorite"),
-    PROMOTE_STOP_SCORE(50, "How much to promote a stop with favorites when sorting the stop list"),
+    PROMOTE_STOP_SCORE(150, "How much to promote a stop with favorites when sorting the stop list"),
     DEMOTE_SCORE(-200, "How much a list item is demoted for have been swiped away by the user"),
     SCORE_PER_MINUTE(20, "Negative score per minute for when the departure departs"),
 
