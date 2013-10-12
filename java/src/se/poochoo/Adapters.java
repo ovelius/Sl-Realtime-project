@@ -34,6 +34,9 @@ public class Adapters {
 
   @VisibleForTesting
   public static int minutesLeftFromTime(String hhmm, long baseTime) {
+    if (!hhmm.contains(":")) {
+      return 0;
+    }
     Calendar calendar = new GregorianCalendar();
     calendar.setTimeInMillis(baseTime);
     calendar = new GregorianCalendar(
