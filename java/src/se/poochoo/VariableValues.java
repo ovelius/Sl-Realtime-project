@@ -51,6 +51,10 @@ public class VariableValues {
     return scoreValues.get(type) != 0;
   }
 
+  public static void setEnabledState(Variable type, boolean enabled) {
+    scoreValues.put(type, enabled ? 1 : 0);
+  }
+
   public static void setScoreForType(Variable type, Integer value) {
     scoreValues.put(type, value);
   }

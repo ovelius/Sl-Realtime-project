@@ -8,6 +8,7 @@ import java.io.File;
 import java.text.ParseException;
 import java.util.List;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -23,6 +24,8 @@ import se.poochoo.DepartureFetcher;
 import se.poochoo.DepartureSelector;
 import se.poochoo.SmartRequestHandler;
 import se.poochoo.StopSelector;
+import se.poochoo.VariableValues;
+import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.SelectionDeviceData;
@@ -57,8 +60,11 @@ public class PooChooRankingTest {
   }
 
   @Before
-  public void setup() {
+  public void setup() throws ParseException {
     Debug.enable();
+    String mockTime = "2011-12-10T23:50:00";
+    long currentTime = Departure.TIMESTAMP.parse(mockTime).getTime();
+    Clock.setTimeForTest(currentTime);
     handler = new SmartRequestHandler(
         new StopSelector(), new DepartureFetcher(), new DepartureSelector());
     SQLWrapper.testModeOn();
@@ -69,11 +75,13 @@ public class PooChooRankingTest {
     PositionMapping.injectMappingForTest(1001, "TestStop2", LNG, LAT, 1);
   }
 
+  @After
+  public void tearDown() {
+    Clock.reset();
+  }
+
   @Test 
   public void testPromotion() throws ParseException {
-    String mockTime = "2011-12-10T23:50:00";
-    long currentTime = Departure.TIMESTAMP.parse(mockTime).getTime();
-    Clock.setTimeForTest(currentTime);
     mockNextDocumentFromFile("./testdata/deps.XML");
 
     SmartRequest.Builder request = buildStandardSmartRequest();
@@ -93,7 +101,7 @@ public class PooChooRankingTest {
     assertTrue(responseItems.size() > 0);
     assertEquals(
         ListItem.newBuilder()
-            .setDepartureTime("0 min")
+            .setDepartureTime("1 min")
             .setDepartureName("66 Sofia")
             .setStopName("Medborgarplatsen")
             .setTrafficType(TrafficType.BUS)
@@ -102,7 +110,7 @@ public class PooChooRankingTest {
         responseItems.get(0).getDisplayItem());
     assertEquals(
         ListItem.newBuilder()
-            .setDepartureTime("13 min")
+            .setDepartureTime("15 min")
             .setDepartureName("59 Norra Hammarbyhamnen")
             .setStopName("Medborgarplatsen")
             .setTrafficType(TrafficType.BUS)
@@ -151,12 +159,41 @@ public class PooChooRankingTest {
     assertTrue(responseItems.size() > 0);
     assertEquals(
         ListItem.newBuilder()
-            .setDepartureTime("13 min")
+            .setDepartureTime("15 min")
             .setDepartureName("59 Norra Hammarbyhamnen")
             .setStopName("Medborgarplatsen")
             .setTrafficType(TrafficType.BUS)
-            .setMinutesLeft(0) // Test does not allow this :(
+            .setMinutesLeft(15)
             .build(),
         responseItems.get(0).getDisplayItem());
+  }
+
+  @Test 
+  public void testExplicitSelectionWithNewTimeFormat() {
+    mockNextDocumentFromFile("./testdata/deps.XML");
+    VariableValues.setEnabledState(Variable.USE_MIXED_TIMES, true);
+
+    SmartRequest.Builder request = buildStandardSmartRequest();
+       request.setDeviceData(SelectionDeviceData.getDefaultInstance())
+       .addExplicitSelector(DataSelector.newBuilder()
+           .setSid(1000)
+           .setResourceHash(1879432576)); // 59 Norra Hammarbyhamnen
+
+    SmartResponse response = handler.handle(request.build());
+    assertNotNull(response);
+    System.err.println(response.toString());
+
+    List<SmartListData> responseItems = response.getListDataList();
+    assertTrue(responseItems.size() > 0);
+    assertEquals(
+        ListItem.newBuilder()
+            .setDepartureTime("15 min (00:05)")
+            .setDepartureName("59 Norra Hammarbyhamnen")
+            .setStopName("Medborgarplatsen")
+            .setTrafficType(TrafficType.BUS)
+            .setMinutesLeft(15)
+            .build(),
+        responseItems.get(0).getDisplayItem());
+    VariableValues.setEnabledState(Variable.USE_MIXED_TIMES, false);
   }
 }

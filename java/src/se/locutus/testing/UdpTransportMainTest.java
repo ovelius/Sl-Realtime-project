@@ -5,6 +5,7 @@ import static org.junit.Assert.assertEquals;
 import java.io.IOException;
 import java.net.SocketException;
 import java.net.UnknownHostException;
+import java.text.ParseException;
 import java.util.ArrayList;
 
 import org.junit.After;
@@ -21,7 +22,7 @@ public class UdpTransportMainTest extends UdpProtoSocketTest {
   private UdpTransportMain udpTransportMain;
 
   @Before
-  public void setUp() throws SocketException, UnknownHostException {
+  public void setUp() throws SocketException, UnknownHostException, ParseException {
     super.setUp();
     udpTransportMain = new UdpTransportMain(20, UdpTransportMain.LISTEN_PORT);
     udpTransportMain.registerHandlersAndStart(new DepartureRPC());

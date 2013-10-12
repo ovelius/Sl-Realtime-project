@@ -6,6 +6,7 @@ import java.net.DatagramSocket;
 import java.net.InetAddress;
 import java.net.SocketException;
 import java.net.UnknownHostException;
+import java.text.ParseException;
 
 import org.junit.After;
 import org.junit.Before;
@@ -34,8 +35,9 @@ public abstract class UdpProtoSocketTest {
   protected DatagramSocket socket;
   protected InetAddress localhost;
   protected long startTime;
+
   @Before
-  public void setUp() throws SocketException, UnknownHostException {
+  public void setUp() throws SocketException, UnknownHostException, ParseException {
     Debug.enable();
     SQLWrapper.disable();
     udpTransport = new UdpProtoSocket(TEST_PORT);

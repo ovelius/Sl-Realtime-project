@@ -102,9 +102,9 @@ public class Adapters {
   }
 
   public static SmartListData.Builder fromDeparture(long sid, String stopName, long createTime, Departure departure) {
-     // int minutes = departure.getTickedMinutes(createTime);
-     // String hhmm = hoursAndMinutesFromTimeStamp(departure.getExpectedTime());
-    String departureTime = departure.getDisplayTime(); // TODO: buildDepatureTime(minutes, hhmm);
+    int minutes = departure.getTickedMinutes(createTime);
+    String hhmm = hoursAndMinutesFromTimeStamp(departure.getExpectedTime());
+    String departureTime = buildDepatureTime(minutes, hhmm);
     return SmartListData.newBuilder()
         .setSelector(dataSelectorForDeparture(sid, departure))
         .setDisplayItem(ListItem.newBuilder()

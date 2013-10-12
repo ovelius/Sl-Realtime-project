@@ -7,6 +7,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.SocketException;
 import java.net.UnknownHostException;
+import java.text.ParseException;
 
 import org.junit.After;
 import org.junit.Before;
@@ -28,7 +29,7 @@ public class UdpTransportDepartureTest extends UdpProtoSocketTest {
 
   private UdpTransportMain udpTransportMain;
   @Before
-  public void setUp() throws SocketException, UnknownHostException {
+  public void setUp() throws SocketException, UnknownHostException, ParseException {
     super.setUp();
     Departures.FILTER_EXPIRED_DEPARTURES = false;
     SQLWrapper.disable();

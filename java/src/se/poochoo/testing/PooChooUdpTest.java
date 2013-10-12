@@ -8,6 +8,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.SocketException;
 import java.net.UnknownHostException;
+import java.text.ParseException;
 import java.util.List;
 
 import org.junit.After;
@@ -17,9 +18,11 @@ import org.junit.Test;
 
 import se.locutus.connection.DocumentManager;
 import se.locutus.db.SQLWrapper;
+import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.Departures;
 import se.locutus.testing.UdpProtoSocketTest;
 import se.locutus.udp.UdpTransportMain;
+import se.locutus.util.Clock;
 import se.locutus.util.DepartureStatistics;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.ListItem.TrafficType;
@@ -36,10 +39,13 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
 
   private UdpTransportMain udpTransportMain;
   @Before
-  public void setUp() throws SocketException, UnknownHostException {
+  public void setUp() throws SocketException, UnknownHostException, ParseException {
     // Test against the real server ?
     // localhost = java.net.InetAddress.getByName("anka.locutus.se");
     super.setUp();
+    String mockTime = "2011-12-10T23:50:00";
+    long currentTime = Departure.TIMESTAMP.parse(mockTime).getTime();
+    Clock.setTimeForTest(currentTime);
     Departures.FILTER_EXPIRED_DEPARTURES = false;
     SQLWrapper.testModeOn();
     //PositionCache.di
@@ -52,6 +58,7 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
   public void tearDown() {
     super.tearDown();
     udpTransportMain.stop();
+    Clock.reset();
   }
 
   private void mockNextDocumentFromFile(String fileName) {
@@ -123,20 +130,20 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
     assertTrue(responseItems.size() > 0);
     assertEquals(
         ListItem.newBuilder()
-            .setDepartureTime("0 min")
+            .setDepartureTime("1 min")
             .setDepartureName("66 Sofia")
             .setStopName("Medborgarplatsen")
             .setTrafficType(TrafficType.BUS)
-            .setMinutesLeft(0)
+            .setMinutesLeft(1)
             .build(),
         responseItems.get(0).getDisplayItem());
     assertEquals(
         ListItem.newBuilder()
-            .setDepartureTime("13 min")
+            .setDepartureTime("15 min")
             .setDepartureName("59 Norra Hammarbyhamnen")
             .setStopName("Medborgarplatsen")
             .setTrafficType(TrafficType.BUS)
-            .setMinutesLeft(0) // Does does not allow this.
+            .setMinutesLeft(15)
             .build(),
         responseItems.get(1).getDisplayItem());
   }
