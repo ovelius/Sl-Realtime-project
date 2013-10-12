@@ -2,13 +2,18 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="fill_parent"
     android:layout_height="fill_parent"
-    android:orientation="horizontal" >
+    android:orientation="vertical" >
 
     <TextView
         android:id="@+id/versionName"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
         android:text="Version" />
+
+    <TextView
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="By Theo Franzén and Erik Övelius" />
 
     <TextView
         android:layout_width="fill_parent"

@@ -54,17 +54,23 @@ public class MetroDeparture extends Departure {
     }
   }
 
+  public boolean minutesAvailable() {
+    return minutes != Integer.MAX_VALUE;
+  }
+ 
+  public String timeMatch() {
+    Matcher m = TIMEMATCH.matcher(DisplayRow1);
+    if (m.find()) {
+      return m.group(1);
+    } else {
+      return "";
+    }
+  }
+
   @Override
   public String getMinutes(long createdTime, boolean small) {
-    if (minutes != Integer.MAX_VALUE) {
-      long secs = (Clock.currentTimeMillis() - createdTime)/1000;
-      int min = minutes;
-      min -= secs/60;
-      secs -= min*60; 
-
-      if( secs > 40 && min > 0)
-        min--;
-
+    if (minutesAvailable()) {
+      int min = getTickedMinutes(createdTime);
       if (min == 0)
         return "Nu";
 
@@ -79,13 +85,19 @@ public class MetroDeparture extends Departure {
       }
       return sb.toString();
     } else {
-      Matcher m = TIMEMATCH.matcher(DisplayRow1);
-      if (m.find()) {
-        return m.group(1);
-      } else {
-        return "";
-      }
+      return timeMatch();
     }
+  }
+
+  @Override
+  public int getTickedMinutes(long createTime) {
+    long secs = (Clock.currentTimeMillis() - createTime)/1000;
+    int min = minutes;
+    min -= secs/60;
+    secs -= min*60; 
+    if( secs > 40 && min > 0)
+      min--;
+    return min;
   }
 
   public String getLine()  {

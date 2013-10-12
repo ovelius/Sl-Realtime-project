@@ -16,9 +16,13 @@ import org.junit.Before;
 import org.junit.Test;
 import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionQuery;
+import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.MetroDeparture;
 import se.locutus.departuredata.MetroDepartures;
+import se.locutus.util.Clock;
 import se.poochoo.Adapters;
+import se.poochoo.VariableValues;
+import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.SmartListData;
@@ -102,15 +106,17 @@ public class AdaptersTest {
   }
 
   @Test
-  public void testMultipleMetro() {
+  public void testMultipleMetro() throws ParseException {
+    String mockTime = "2011-12-11T02:52:43";
+    long currentTime = Departure.TIMESTAMP.parse(mockTime).getTime();
+    Clock.setTimeForTest(currentTime);
     mockNextDocumentFromFile("./testdata/metro.XML");
     MetroDepartures metros = new MetroDepartures("11");
     MetroDeparture metro = (MetroDeparture)metros.getDepartures().get(0);
-    long time = System.currentTimeMillis();
-
+ 
     List<SmartListData.Builder> listDataList = new ArrayList<SmartListData.Builder>();
     Adapters.listDataListFromMetroDeparture(
-        SID, "ooga", metro, time, listDataList);
+        SID, "ooga", metro, currentTime, listDataList);
     assertEquals(3, listDataList.size());
     assertEquals(SmartListData.newBuilder()
         .setSelector(DataSelector.newBuilder()
@@ -138,19 +144,75 @@ public class AdaptersTest {
             .setTrafficType(TrafficType.METRO))
         .build(), listDataList.get(1).build());
 
-    int minutes = Adapters.minutesLeftFromTime("03:26", time);
     assertEquals(SmartListData.newBuilder()
         .setSelector(DataSelector.newBuilder()
             .setSid(SID)
             .setResourceHash("18 Farsta strand".hashCode())
             .setMetro(true))
         .setDisplayItem(ListItem.newBuilder()
-            .setDepartureTime("3:26")
+            .setDepartureTime("33 min")
             .setDepartureName("18 Farsta strand")
             .setStopName("ooga")
-          // TODO  .setMinutesLeft(minutes)
+            .setMinutesLeft(33)
             .setTrafficType(TrafficType.METRO))
         .build(), listDataList.get(2).build());
+    Clock.reset();
+  }
+  
+  @Test
+  public void testMultipleMetroMinutesAndTime() throws ParseException {
+    VariableValues.setEnabledState(Variable.USE_MIXED_TIMES, true);
+    String mockTime = "2011-12-11T02:52:43";
+    long currentTime = Departure.TIMESTAMP.parse(mockTime).getTime();
+    Clock.setTimeForTest(currentTime);
+    mockNextDocumentFromFile("./testdata/metro.XML");
+    MetroDepartures metros = new MetroDepartures("11");
+    MetroDeparture metro = (MetroDeparture)metros.getDepartures().get(0);
+ 
+    List<SmartListData.Builder> listDataList = new ArrayList<SmartListData.Builder>();
+    Adapters.listDataListFromMetroDeparture(
+        SID, "ooga", metro, currentTime, listDataList);
+    assertEquals(3, listDataList.size());
+    assertEquals(SmartListData.newBuilder()
+        .setSelector(DataSelector.newBuilder()
+            .setSid(SID)
+            .setResourceHash("18 Farsta strand".hashCode())
+            .setMetro(true))
+        .setDisplayItem(ListItem.newBuilder()
+            .setDepartureTime("3 min (02:55)")
+            .setDepartureName("18 Farsta strand")
+            .setStopName("ooga")
+            .setMinutesLeft(3)
+            .setTrafficType(TrafficType.METRO))
+        .build(), listDataList.get(0).build());
+
+    assertEquals(SmartListData.newBuilder()
+        .setSelector(DataSelector.newBuilder()
+            .setSid(SID)
+            .setResourceHash("19 Hagsätra".hashCode())
+            .setMetro(true))
+        .setDisplayItem(ListItem.newBuilder()
+            .setDepartureTime("18 min (03:10)")
+            .setDepartureName("19 Hagsätra")
+            .setStopName("ooga")
+            .setMinutesLeft(18)
+            .setTrafficType(TrafficType.METRO))
+        .build(), listDataList.get(1).build());
+
+    assertEquals(SmartListData.newBuilder()
+        .setSelector(DataSelector.newBuilder()
+            .setSid(SID)
+            .setResourceHash("18 Farsta strand".hashCode())
+            .setMetro(true))
+        .setDisplayItem(ListItem.newBuilder()
+            .setDepartureTime("33 min (3:26)")
+            .setDepartureName("18 Farsta strand")
+            .setStopName("ooga")
+            .setMinutesLeft(33)
+            .setTrafficType(TrafficType.METRO))
+        .build(), listDataList.get(2).build());
+    Clock.reset();
+    VariableValues.setEnabledState(Variable.USE_MIXED_TIMES, false);
   }
 
   @Test
