@@ -85,9 +85,11 @@ public class DepartureFetcher {
       List<DataSelector> explicitSelectors,
       SmartResponse.Builder response) {
     int maxStops = VariableValues.getCurrentScoreFor(Variable.MAX_STOPS_TO_LOAD);
+    // TODO: Support more threads, make code nicer.
     Thread extraThread = null;
 
-    for (RankedStop positionRanking : stops) {
+    for (int i = 0; i < stops.size(); i++) {
+      RankedStop positionRanking = stops.get(i);
       if (resultMap.size() >= maxStops) {
         break;
       }
@@ -104,7 +106,9 @@ public class DepartureFetcher {
         setStopLoaded(sid, response);
       }
       Debug.printFormat(getClass(), "Grabbing departures for %s", sid);
-      if (extraThread == null && VariableValues.getEnabledState(Variable.USE_EXTRA_WORKER_THREAD)) {
+      if (extraThread == null 
+          && (i != stops.size() -1) // Don't create thread if last stop.
+          && VariableValues.getEnabledState(Variable.USE_EXTRA_WORKER_THREAD)) {
         Debug.printFormat(getClass(), "Created extra worker thread");
         Statistics.report("workerThreadsCreated", 1);
         extraThread = loadStopDataInNewThread(resultMap, sid, explicitSelectors);
