@@ -128,6 +128,10 @@ public class SQLWrapper extends Thread {
     disabled = false;
   }
 
+  public static boolean isEnabled() {
+    return !disabled;
+  }
+
   public static void main(String[] s) {
    // SQLWrapper.testModeOn();
     Debug.enable();

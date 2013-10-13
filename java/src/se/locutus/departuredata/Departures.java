@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Set;
 import java.util.TreeSet;
 
 
@@ -19,6 +20,7 @@ import com.google.common.collect.Sets;
 import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
+import se.locutus.db.SQLWrapper;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.Clock;
 import se.locutus.util.Constants;
@@ -65,6 +67,29 @@ public class Departures {
       int hashCode = (departure.getLineNumber() + " " + departure.getDestination()).hashCode();
       if (departuresMap.get(hashCode) == null) {
         departuresMap.put(hashCode, departure);
+      }
+    }
+    checkForNewDepartures();
+  }
+
+  private void checkForNewDepartures() {
+    if (!SQLWrapper.isEnabled()) {
+      return;
+    }
+    if (departures.size() > 0) {
+      PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
+      if (mapping.getDepartureCount() < departures.size()) {
+        Set<String> departureSet = Sets.newHashSet();
+        for (Departure departure : departures) {
+          String str =
+              "'" + departure.getLineNumber() + " " + departure.getDestination() + "'";
+          departureSet.add(str);
+        }
+        departureSet.remove("' '");
+        if (departureSet.size() > 0) {
+          Statistics.report("updateStopDeparturesOnLoad");
+          mapping.storeDepartures(departureSet);
+        }
       }
     }
   }
@@ -124,6 +149,7 @@ public class Departures {
         update);
 
     if (update) {
+      Statistics.report("updateStopDepartures");
       mapping.storeDepartures(
           Sets.difference(sortedDepartureSet, ImmutableSet.copyOf(cachedDeps)));
     }

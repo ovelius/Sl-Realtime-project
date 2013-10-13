@@ -23,7 +23,9 @@ public class PositionCache implements RPCStat {
   public static final int BOX_CACHE_TIMEOUT = 120*60*1000;
 
   PositionCache() {
-    PositionMapping.createTable();
+    if (SQLWrapper.isEnabled()) {
+      PositionMapping.createTable();
+    }
     Debug.addStat(this);
   }
 
