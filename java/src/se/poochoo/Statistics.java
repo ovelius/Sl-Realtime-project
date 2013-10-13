@@ -19,6 +19,10 @@ public class Statistics {
     i.addAndGet(1);
   }
 
+  public static void report(String key) {
+    report(key, 1);
+  }
+
   public static void report(String key, int count) {
     AtomicInteger i = GENERIC_STATS.get(key);
     if (i == null) {

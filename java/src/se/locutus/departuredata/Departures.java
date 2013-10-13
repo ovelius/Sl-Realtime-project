@@ -24,9 +24,14 @@ import se.locutus.util.Clock;
 import se.locutus.util.Constants;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
+import se.poochoo.Statistics;
+import se.poochoo.VariableValues;
+import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 
 public class Departures {
+
+  private static final int EXPIRE_TIME_HAS_DEPARTURES = 30;
 
   public static boolean FILTER_EXPIRED_DEPARTURES = true;
   protected ArrayList<Departure> departures = new ArrayList<Departure>();
@@ -199,11 +204,23 @@ public class Departures {
     return b.toString();
   }
 
+  private boolean hasExpiresZeroDepartures(long time) {
+    int cacheSeconds = EXPIRE_TIME_HAS_DEPARTURES;
+    PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
+    if (mapping.getDepartureCount() == 0) {
+      Statistics.report("zeroDepartureCountCheckHasNoDepartures");
+      cacheSeconds = VariableValues.getCurrentScoreFor(Variable.CACHE_TIME_NO_DEPARTURES) * 60;
+    } else {
+      Statistics.report("zeroDepartureCountCheckHasDepartures");
+    }
+    return time > createTime + (cacheSeconds * 1000);
+  }
+
   public boolean hasExpired(List<DataSelector> selectors) {
     long time = Clock.currentTimeMillis();
 
     if (departures.size() == 0) {
-      return time > createTime + (20*1000);
+      return hasExpiresZeroDepartures(time);
     }
 
     if (selectors == null || selectors.size() == 0) {
@@ -231,7 +248,7 @@ public class Departures {
     long time = Clock.currentTimeMillis();
 
     if (departures.size() == 0) {
-      return time > createTime + (20*1000);
+      return hasExpiresZeroDepartures(time);
     }
 
     if (deps == null || deps.length == 0) {
