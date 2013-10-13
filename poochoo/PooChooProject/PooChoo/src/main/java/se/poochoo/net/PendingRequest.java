@@ -40,9 +40,7 @@ public class PendingRequest {
             this.response = httpContentLoader.sendRequest(request);
             if (response != null) {
                 status = NetworkInterface.Status.SUCCESS;
-                if (request.getDebug()) {
-                    NetworkInterface.setLastSuccessfulDebugRequest(this);
-                }
+                NetworkInterface.setlastSuccessfulRequest(this);
             } else if (status == NetworkInterface.Status.NOT_FINISHED) {
                 status = NetworkInterface.Status.UNKNOWN_ERROR;
             }

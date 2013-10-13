@@ -64,7 +64,7 @@ public class NetworkInterface extends Thread {
     private HttpContentLoader httpContentLoader = new HttpContentLoader();
     private ArrayList<PendingRequest> pendingRequests = new ArrayList<PendingRequest>();
     private PendingRequest currentRequest = null;
-    private static PendingRequest lastSuccessfulDebugRequest = null;
+    private static PendingRequest lastSuccessfulRequest = null;
     private Context context;
     private boolean open = true;
     private boolean running = false;
@@ -118,7 +118,7 @@ public class NetworkInterface extends Thread {
     }
 
     public boolean canSendFeedback() {
-        return lastSuccessfulDebugRequest != null;
+        return lastSuccessfulRequest != null;
     }
 
     public void sendUserFeedbackRequest(UserFeedbackData userFeedbackData) {
@@ -129,8 +129,8 @@ public class NetworkInterface extends Thread {
             throw new RuntimeException("Feedback not possible. Please check canSendFeedback()!");
         }
         UserFeedbackRequest feedbackRequest = UserFeedbackRequest.newBuilder()
-                .setResponse(lastSuccessfulDebugRequest.getResponse())
-                .setRequest(lastSuccessfulDebugRequest.getRequest())
+                .setResponse(lastSuccessfulRequest.getResponse())
+                .setRequest(lastSuccessfulRequest.getRequest())
                 .setFeedBackData(userFeedbackData)
                 .build();
         addAndNotifyThread(new PendingRequest(feedbackRequest));
@@ -192,7 +192,7 @@ public class NetworkInterface extends Thread {
         return new HttpContentLoader().sendRequest(request.build());
     }
 
-    public static void setLastSuccessfulDebugRequest(PendingRequest lastSuccessfulDebugRequest) {
-        NetworkInterface.lastSuccessfulDebugRequest = lastSuccessfulDebugRequest;
+    public static void setlastSuccessfulRequest(PendingRequest lastSuccessfulRequest) {
+        NetworkInterface.lastSuccessfulRequest = lastSuccessfulRequest;
     }
 }
