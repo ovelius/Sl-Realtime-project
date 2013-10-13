@@ -277,6 +277,7 @@ Messages.SelectionDeviceData.Position origin = debugRequest.getDeviceData().getP
            <tr>
              <td>
                <a href="#" onclick="showStop(<%=selector.getSid()%>)"><%=item.getStopName()%></a>
+               (<a href="./stopdebug.jsp?sid=<%=selector.getSid()%>">debug</a>)
                <pre class="hovershow">
 <%=mapping%>
 Metro: <%=mapping.hasTrafficType(TrafficTypes.TrafficType.METRO)%>

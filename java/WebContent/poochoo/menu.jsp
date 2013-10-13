@@ -36,6 +36,7 @@ $(document).ready(function(){
   <li><a href="./scorekeeper.jsp" target="content">Dynamic variable values</a></li>
   <li><a href="./dashboard.jsp" target="content">Variable dashboard</a></li>
   <li><a href="./graphboard.jsp" target="content">Server graphs</a></li>
+  <li><a href="./stopdebug.jsp" target="content">Debug a stop</a></li>
 </ul>
   <img id="footer" width="200" style="position:aboslute; bottom 5px;">
 </body>

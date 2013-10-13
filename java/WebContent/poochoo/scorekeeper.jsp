@@ -22,7 +22,7 @@ if (request.getMethod() == "POST") {
 <title>SL Realtime Scoreboard</title>
 <style>
 #box-table-a th{font-size: 13px;font-weight: normal;background: #B9C9FE;border-top: 4px solid #AABCFE;border-bottom: 1px solid white;color: #039;padding: 8px;}
-#box-table-a{float:left;font-family:"Lucida Sans Unicode", "Lucida Grande", Sans-Serif;font-size:12px;width:480px;text-align:left;border-collapse:collapse;margin:20px;}
+#box-table-a{float:left;font-family:"Lucida Sans Unicode", "Lucida Grande", Sans-Serif;font-size:12px;width:100%;text-align:left;border-collapse:collapse;margin:20px;}
 #box-table-a th{font-size:13px;font-weight:normal;background:#b9c9fe;border-top:4px solid #aabcfe;border-bottom:1px solid #fff;color:#039;padding:8px;}
 #box-table-a td{background:#e8edff;border-bottom:1px solid #fff;color:#669;border-top:1px solid transparent;padding:8px;}
 #box-table-a tr:hover td{background:#d0dafd;color:#339;}
@@ -34,6 +34,7 @@ if (request.getMethod() == "POST") {
 </head>
 <body>
 <h1>SL Realtime Scoreboard</h1>
+<input type="submit" />
 <table id="box-table-a">
 <form method="post">
 <tr><th>ScoreType</th><th>Value</th><th>Description</th></tr>
