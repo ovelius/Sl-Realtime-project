@@ -5,8 +5,8 @@ import android.view.View;
 
 public abstract class AbstractCard {
 
-	protected int image, typeimage;
-	protected String description, color, titleColor, desc, title, titlePlay, timetext, stationtext, directiontext, messagetext, rowdebugtext;
+	protected int image;
+	protected String description, color, titleColor, desc, title, titlePlay;
 	protected Boolean hasOverflow, isClickable;
 	protected int imageRes;
 	protected Object data;

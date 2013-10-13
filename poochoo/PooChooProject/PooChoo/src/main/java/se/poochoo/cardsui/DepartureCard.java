@@ -33,13 +33,31 @@ public class DepartureCard extends Card implements View.OnClickListener {
                 listItem.hasScore() ? listItem.getScore().toString() : null);
     }
 
-    private final Messages.SmartListData smartListData;
+    private Messages.SmartListData smartListData;
     private OnCardClickListener listener;
     private float swipeSensitivity = 1.0f;
     private int indexInStack;
+    private int typeImage;
+    private String timeText;
+    private String stationText;
+    private String directionText;
+    private String messageText;
+    private String rowdebugtext;
 
-    private DepartureCard(Messages.SmartListData smartListData, int typeimage, String timetext, String stationtext, String directiontext, String messagetext, String rowdebugtext){
-        super(typeimage, timetext, stationtext, directiontext, messagetext, rowdebugtext);
+    private DepartureCard(
+            Messages.SmartListData smartListData,
+            int typeimage,
+            String timetext,
+            String stationtext,
+            String directiontext,
+            String messagetext,
+            String rowdebugtext){
+        this.typeImage = typeimage;
+        this.timeText = timetext;
+        this.stationText = stationtext;
+        this.directionText = directiontext;
+        this.messageText = messagetext;
+        this.rowdebugtext = rowdebugtext;
         this.smartListData = smartListData;
         this.setOnClickListener(this);
    }
@@ -48,14 +66,14 @@ public class DepartureCard extends Card implements View.OnClickListener {
     public View getCardContent(Context context) {
         View view = LayoutInflater.from(context).inflate(R.layout.card_departure, null);
 
-        ((ImageView) view.findViewById(R.id.typeimage)).setImageResource(typeimage);
-        ((TextView) view.findViewById(R.id.timetext)).setText(timetext);
-        ((TextView) view.findViewById(R.id.stationtext)).setText(stationtext);
-        ((TextView) view.findViewById(R.id.directiontext)).setText(directiontext);
-        if(messagetext == null){
+        ((ImageView) view.findViewById(R.id.typeimage)).setImageResource(typeImage);
+        ((TextView) view.findViewById(R.id.timetext)).setText(timeText);
+        ((TextView) view.findViewById(R.id.stationtext)).setText(stationText);
+        ((TextView) view.findViewById(R.id.directiontext)).setText(directionText);
+        if(messageText == null){
             ((TextView) view.findViewById(R.id.messagetext)).setVisibility(View.GONE);
         } else {
-            ((TextView) view.findViewById(R.id.messagetext)).setText(messagetext);
+            ((TextView) view.findViewById(R.id.messagetext)).setText(messageText);
         }
         if(rowdebugtext == null){
             ((TextView) view.findViewById(R.id.rowdebugtext)).setVisibility(View.GONE);
@@ -68,6 +86,10 @@ public class DepartureCard extends Card implements View.OnClickListener {
             view.findViewById(R.id.stardeparture).setVisibility(View.GONE);
         }
         return view;
+    }
+
+    public String getTimeText() {
+        return timeText;
     }
 
     @Override
@@ -85,9 +107,12 @@ public class DepartureCard extends Card implements View.OnClickListener {
         return smartListData;
     }
 
+    public void setListData(Messages.SmartListData listData) {
+        this.smartListData = listData;
+    }
 
-    public Messages.SmartListData getSmartListData() {
-        return smartListData;
+    public void setTimeText(String timeText) {
+        this.timeText = timeText;
     }
 
     public OnCardClickListener getListener() {
