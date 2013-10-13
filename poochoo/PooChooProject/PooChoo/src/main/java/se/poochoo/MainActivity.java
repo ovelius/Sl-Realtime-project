@@ -1,6 +1,8 @@
 package se.poochoo;
 
 import android.app.Activity;
+import android.app.SearchManager;
+import android.content.Context;
 import android.content.Intent;
 import android.content.IntentSender;
 import android.content.SharedPreferences;
@@ -12,6 +14,8 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.ProgressBar;
+import android.widget.SearchView;
 import android.widget.Toast;
 
 import com.fima.cardsui.views.CardUI;
@@ -22,6 +26,7 @@ import com.google.android.gms.location.LocationClient;
 import se.poochoo.cardsui.CardHelper;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
+import se.poochoo.proto.Messages;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SmartRequest;
@@ -126,6 +131,42 @@ public class MainActivity extends Activity implements
         cardHelper.setActivityMenu(menu);
         MenuInflater inflater = getMenuInflater();
         inflater.inflate(R.menu.main, menu);
+
+        MenuItem searchViewItem = menu.findItem(R.id.action_search);
+        SearchView searchView = (SearchView) searchViewItem.getActionView();
+        searchView.setQueryHint("Station name?");
+        searchView.setIconifiedByDefault(true);
+
+        final SearchView.OnQueryTextListener queryTextListener = new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextChange(String newText) {
+                Messages.SmartRequest.Builder request = buildRequest();
+                if (newText.length() > 1) {
+                    request.setSearchQuery(Messages.SearchQuery.newBuilder().setQuery(newText));
+                    cardHelper.loadDataFromServer(request);
+                } else if (newText.length() == 1){
+                    clearList();
+                } else {
+                    clearList();
+                    cardHelper.loadDataFromServer(request);
+                }
+                return true;
+            }
+
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                if (query.length() > 1) {
+                    Messages.SmartRequest.Builder request = buildRequest();
+                    request.setSearchQuery(Messages.SearchQuery.newBuilder().setQuery(query));
+                    cardHelper.loadDataFromServer(request);
+                } else {
+                    clearList();
+                }
+                return true;
+            }
+        };
+        searchView.setOnQueryTextListener(queryTextListener);
+
         return super.onCreateOptionsMenu(menu);
     }
 
@@ -140,7 +181,6 @@ public class MainActivity extends Activity implements
                 cardHelper.loadDataFromServer(buildRequest());
                 break;
             case R.id.action_search:
-                startActivity(new Intent(this, SearchActivity.class));
                 break;
             case R.id.action_settings:
                 startActivity(new Intent(this, SettingsActivity.class));
@@ -235,6 +275,10 @@ public class MainActivity extends Activity implements
                 }
             });
         }
+    }
+
+    private void clearList() {
+        mCardView.clearCards();
     }
 
 }
