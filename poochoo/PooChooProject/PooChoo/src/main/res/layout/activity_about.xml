@@ -2,33 +2,57 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="fill_parent"
     android:layout_height="fill_parent"
-    android:orientation="vertical" >
+    android:orientation="vertical"
+    android:id="@+id/aboutBg">
 
-    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        android:layout_width="wrap_content"
+    <TextView
+        android:layout_width="fill_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal" >
+        android:textAppearance="@android:style/TextAppearance.Holo.Large"
+        android:text="@string/app_name"
+        android:id="@+id/textView2" />
+
+    <LinearLayout
+        android:layout_width="fill_parent"
+        android:layout_height="75dp"
+        android:layout_gravity="left|center_vertical">
+
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="wrap_content"
+            android:layout_height="fill_parent"
+            android:gravity="center_vertical"
+            android:text="Version: "
+            style="@android:style/TextAppearance.Holo.Large" />
+
         <TextView
             android:id="@+id/versionName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
-            android:text="Version" />
+            android:text="Version"
+            android:layout_gravity="center"
+            style="@android:style/TextAppearance.Medium" />
+
         <ImageView
             android:layout_width="48dip"
             android:layout_height="48dip"
             android:gravity="center_vertical"
             android:src="@drawable/alpha"
-            />
+            android:layout_gravity="center_vertical" />
     </LinearLayout>
-    <TextView
-        android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-        android:text="By Theo Franzén and Erik Övelius" />
 
     <TextView
-        android:layout_width="fill_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Apache license for Cardui" />
+        android:text="By Theo Franzén and Erik Övelius"
+        android:layout_gravity="center_horizontal|bottom"
+        style="@android:style/TextAppearance.Holo.Large" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Contains code from CardsUI under Apache license"
+        android:layout_gravity="center_horizontal|bottom" />
 
 </LinearLayout>
