@@ -20,7 +20,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:id="@+id/shareDeparture"
-        android:src="@drawable/action_share"
+        android:src="@drawable/button_share"
         android:background="@null"
         android:layout_alignBottom="@+id/dialogTimeText"
         android:layout_alignParentRight="true"

@@ -24,16 +24,14 @@ import se.poochoo.DialogActivity;
 import se.poochoo.DialogHelper;
 import se.poochoo.MainActivity;
 import se.poochoo.R;
-import se.poochoo.SearchActivity;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
 import se.poochoo.proto.Messages;
 
-
 /**
  * A class to help add and remove cards based on actions and events in the activity.
  */
-public class CardHelper extends Activity implements NetworkInterface.ResponseCallBack,
+public class CardHelper implements NetworkInterface.ResponseCallBack,
         DepartureCard.OnCardClickListener,
         Card.OnCardSwiped {
 
@@ -65,7 +63,6 @@ public class CardHelper extends Activity implements NetworkInterface.ResponseCal
                 } else {
                     createErrorCard(status);
                 }
-                activity.findViewById(R.id.dataLoadProgress).setVisibility(View.GONE);
                 setRefreshActionMenuState(false);
             }
         });
@@ -76,8 +73,6 @@ public class CardHelper extends Activity implements NetworkInterface.ResponseCal
      * @param requestBuilder
      */
     public void loadDataFromServer(Messages.SmartRequest.Builder requestBuilder) {
-        View dataLoadProgress = activity.findViewById(R.id.dataLoadProgress);
-        dataLoadProgress.setVisibility(View.VISIBLE);
         setRefreshActionMenuState(true);
         NetworkInterface.provider.get(activity, true).sendRequest(requestBuilder, 20000, this);
     }
@@ -267,17 +262,24 @@ public class CardHelper extends Activity implements NetworkInterface.ResponseCal
         this.activityMenu = activityMenu;
     }
 
-
     private void setRefreshActionMenuState(final boolean isRefreshing) {
         if (activityMenu != null) {
+
             final MenuItem refreshItem = activityMenu.findItem(R.id.action_refresh);
+
+            View dataLoadProgress = activity.findViewById(R.id.dataLoadProgress);
+
             if (refreshItem != null) {
                 if (isRefreshing) {
                     refreshItem.setActionView(R.layout.menu_refresh_anim);
+                    dataLoadProgress.setVisibility(View.VISIBLE);
                 } else {
                     refreshItem.setActionView(null);
+                    dataLoadProgress.setVisibility(View.GONE);
                 }
+
             }
+
         }
     }
 
