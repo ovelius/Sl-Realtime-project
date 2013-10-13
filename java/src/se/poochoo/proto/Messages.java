@@ -5370,6 +5370,7 @@ public final class Messages {
       USER_DEMOTION(3, 4),
       TIME(4, 5),
       SEARCH_QUERY(5, 6),
+      DEPARTURE_COUNT(6, 7),
       ;
       
       public static final int TRAFFIC_TYPE_VALUE = 1;
@@ -5378,6 +5379,7 @@ public final class Messages {
       public static final int USER_DEMOTION_VALUE = 4;
       public static final int TIME_VALUE = 5;
       public static final int SEARCH_QUERY_VALUE = 6;
+      public static final int DEPARTURE_COUNT_VALUE = 7;
       
       
       public final int getNumber() { return value; }
@@ -5390,6 +5392,7 @@ public final class Messages {
           case 4: return USER_DEMOTION;
           case 5: return TIME;
           case 6: return SEARCH_QUERY;
+          case 7: return DEPARTURE_COUNT;
           default: return null;
         }
       }
@@ -5420,7 +5423,7 @@ public final class Messages {
       }
       
       private static final ScoreType[] VALUES = {
-        TRAFFIC_TYPE, DISTANCE, USER_PROMOTION, USER_DEMOTION, TIME, SEARCH_QUERY, 
+        TRAFFIC_TYPE, DISTANCE, USER_PROMOTION, USER_DEMOTION, TIME, SEARCH_QUERY, DEPARTURE_COUNT, 
       };
       
       public static ScoreType valueOf(
@@ -11804,38 +11807,39 @@ public final class Messages {
       "\0162\035.poochoo.ListItem.TrafficType\022\035\n\005scor",
       "e\030\005 \001(\0132\016.poochoo.Score\022\023\n\013secondsLeft\030\006" +
       " \001(\005\"B\n\013TrafficType\022\t\n\005METRO\020\001\022\t\n\005TRAIN\020" +
-      "\002\022\010\n\004TRAM\020\003\022\007\n\003BUS\020\004\022\n\n\006UNKOWN\020\005\"\273\001\n\tSco" +
+      "\002\022\010\n\004TRAM\020\003\022\007\n\003BUS\020\004\022\n\n\006UNKOWN\020\005\"\321\001\n\tSco" +
       "reItem\022/\n\tscoreType\030\001 \001(\0162\034.poochoo.Scor" +
-      "eItem.ScoreType\022\r\n\005score\030\002 \001(\005\"n\n\tScoreT" +
-      "ype\022\020\n\014TRAFFIC_TYPE\020\001\022\014\n\010DISTANCE\020\002\022\022\n\016U" +
-      "SER_PROMOTION\020\003\022\021\n\rUSER_DEMOTION\020\004\022\010\n\004TI" +
-      "ME\020\005\022\020\n\014SEARCH_QUERY\020\006\"?\n\005Score\022\r\n\005score" +
-      "\030\001 \001(\005\022\'\n\013scoreByItem\030\002 \003(\0132\022.poochoo.Sc" +
-      "oreItem\"\253\001\n\tStopScore\022\020\n\010stopName\030\001 \001(\t\022",
-      "\r\n\005score\030\002 \001(\005\022\'\n\013scoreByItem\030\003 \003(\0132\022.po" +
-      "ochoo.ScoreItem\022\013\n\003sid\030\004 \001(\003\0227\n\010position" +
-      "\030\005 \001(\0132%.poochoo.SelectionDeviceData.Pos" +
-      "ition\022\016\n\006loaded\030\006 \001(\010\"`\n\rSmartListData\022\'" +
-      "\n\010selector\030\001 \001(\0132\025.poochoo.DataSelector\022" +
-      "&\n\013displayItem\030\002 \001(\0132\021.poochoo.ListItem\"" +
-      "\222\002\n\014SmartRequest\0222\n\rrequestHeader\030\001 \001(\0132" +
-      "\033.poochoo.SmartRequestHeader\0220\n\ndeviceDa" +
-      "ta\030\002 \001(\0132\034.poochoo.SelectionDeviceData\0221" +
-      "\n\ruserSelection\030\003 \001(\0132\032.poochoo.Selectio",
-      "nUserData\022)\n\013searchQuery\030\005 \001(\0132\024.poochoo" +
-      ".SearchQuery\022/\n\020explicitSelector\030\006 \003(\0132\025" +
-      ".poochoo.DataSelector\022\r\n\005debug\030\004 \001(\010\"\226\001\n" +
-      "\rSmartResponse\0224\n\016responseHeader\030\001 \001(\0132\034" +
-      ".poochoo.SmartResponseHeader\022(\n\010listData" +
-      "\030\002 \003(\0132\026.poochoo.SmartListData\022%\n\tstopSc" +
-      "ore\030\003 \003(\0132\022.poochoo.StopScore\"2\n\020UserFee" +
-      "dbackData\022\017\n\007message\030\001 \001(\t\022\r\n\005email\030\002 \001(" +
-      "\t\"\230\001\n\023UserFeedbackRequest\022&\n\007request\030\001 \001" +
-      "(\0132\025.poochoo.SmartRequest\022(\n\010response\030\002 ",
-      "\001(\0132\026.poochoo.SmartResponse\022/\n\014feedBackD" +
-      "ata\030\003 \001(\0132\031.poochoo.UserFeedbackData\"\'\n\024" +
-      "UserFeedbackResponse\022\017\n\007success\030\001 \001(\010B\034\n" +
-      "\020se.poochoo.protoB\010Messages"
+      "eItem.ScoreType\022\r\n\005score\030\002 \001(\005\"\203\001\n\tScore" +
+      "Type\022\020\n\014TRAFFIC_TYPE\020\001\022\014\n\010DISTANCE\020\002\022\022\n\016" +
+      "USER_PROMOTION\020\003\022\021\n\rUSER_DEMOTION\020\004\022\010\n\004T" +
+      "IME\020\005\022\020\n\014SEARCH_QUERY\020\006\022\023\n\017DEPARTURE_COU" +
+      "NT\020\007\"?\n\005Score\022\r\n\005score\030\001 \001(\005\022\'\n\013scoreByI" +
+      "tem\030\002 \003(\0132\022.poochoo.ScoreItem\"\253\001\n\tStopSc",
+      "ore\022\020\n\010stopName\030\001 \001(\t\022\r\n\005score\030\002 \001(\005\022\'\n\013" +
+      "scoreByItem\030\003 \003(\0132\022.poochoo.ScoreItem\022\013\n" +
+      "\003sid\030\004 \001(\003\0227\n\010position\030\005 \001(\0132%.poochoo.S" +
+      "electionDeviceData.Position\022\016\n\006loaded\030\006 " +
+      "\001(\010\"`\n\rSmartListData\022\'\n\010selector\030\001 \001(\0132\025" +
+      ".poochoo.DataSelector\022&\n\013displayItem\030\002 \001" +
+      "(\0132\021.poochoo.ListItem\"\222\002\n\014SmartRequest\0222" +
+      "\n\rrequestHeader\030\001 \001(\0132\033.poochoo.SmartReq" +
+      "uestHeader\0220\n\ndeviceData\030\002 \001(\0132\034.poochoo" +
+      ".SelectionDeviceData\0221\n\ruserSelection\030\003 ",
+      "\001(\0132\032.poochoo.SelectionUserData\022)\n\013searc" +
+      "hQuery\030\005 \001(\0132\024.poochoo.SearchQuery\022/\n\020ex" +
+      "plicitSelector\030\006 \003(\0132\025.poochoo.DataSelec" +
+      "tor\022\r\n\005debug\030\004 \001(\010\"\226\001\n\rSmartResponse\0224\n\016" +
+      "responseHeader\030\001 \001(\0132\034.poochoo.SmartResp" +
+      "onseHeader\022(\n\010listData\030\002 \003(\0132\026.poochoo.S" +
+      "martListData\022%\n\tstopScore\030\003 \003(\0132\022.poocho" +
+      "o.StopScore\"2\n\020UserFeedbackData\022\017\n\007messa" +
+      "ge\030\001 \001(\t\022\r\n\005email\030\002 \001(\t\"\230\001\n\023UserFeedback" +
+      "Request\022&\n\007request\030\001 \001(\0132\025.poochoo.Smart",
+      "Request\022(\n\010response\030\002 \001(\0132\026.poochoo.Smar" +
+      "tResponse\022/\n\014feedBackData\030\003 \001(\0132\031.poocho" +
+      "o.UserFeedbackData\"\'\n\024UserFeedbackRespon" +
+      "se\022\017\n\007success\030\001 \001(\010B\034\n\020se.poochoo.protoB" +
+      "\010Messages"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
