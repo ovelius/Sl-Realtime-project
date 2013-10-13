@@ -11,6 +11,7 @@ import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.Departures;
 import se.locutus.departuredata.MetroDepartures;
 import se.locutus.util.Debug;
+import se.locutus.util.ExceptionTracker;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.SmartResponse;
@@ -68,14 +69,23 @@ public class DepartureFetcher {
     }
   }
 
-  public Map<Long, StopDepartures> getDeparturesFor(
-      List<RankedStop> stops,
-      boolean searchQuery,
+  private Thread loadStopDataInNewThread(
+      final HashMap<Long, StopDepartures> resultMap,
+      final long sid, final List<DataSelector> explicitSelectors) {
+    Thread thread = new Thread() {
+      public void run() {
+        resultMap.put(sid, forSingleStop(sid, explicitSelectors));
+      }
+    };
+    thread.start();
+    return thread;
+  }
+
+  private void loadStopData(List<RankedStop> stops, HashMap<Long, StopDepartures> resultMap, boolean searchQuery,
       List<DataSelector> explicitSelectors,
       SmartResponse.Builder response) {
-    HashMap<Long, StopDepartures> resultMap = new HashMap<Long, StopDepartures>();
-
     int maxStops = VariableValues.getCurrentScoreFor(Variable.MAX_STOPS_TO_LOAD);
+    Thread extraThread = null;
 
     for (RankedStop positionRanking : stops) {
       if (resultMap.size() >= maxStops) {
@@ -90,12 +100,37 @@ public class DepartureFetcher {
         continue;
       }
       long sid = positionRanking.getPositionMapping().getSid();
-      Debug.printFormat(getClass(), "Grabbing departures for %s", sid);
-      resultMap.put(sid, forSingleStop(sid, explicitSelectors));
       if (response != null) {
         setStopLoaded(sid, response);
       }
+      Debug.printFormat(getClass(), "Grabbing departures for %s", sid);
+      if (extraThread == null && VariableValues.getEnabledState(Variable.USE_EXTRA_WORKER_THREAD)) {
+        Debug.printFormat(getClass(), "Created extra worker thread");
+        Statistics.report("workerThreadsCreated", 1);
+        extraThread = loadStopDataInNewThread(resultMap, sid, explicitSelectors);
+      } else {
+        resultMap.put(sid, forSingleStop(sid, explicitSelectors));
+      }
     }
+    if (extraThread != null) {
+      try {
+        extraThread.join();
+      } catch (InterruptedException e) {
+        ExceptionTracker.reportException(e);
+        e.printStackTrace();
+      }
+    }
+  }
+
+  public Map<Long, StopDepartures> getDeparturesFor(
+      List<RankedStop> stops,
+      boolean searchQuery,
+      List<DataSelector> explicitSelectors,
+      SmartResponse.Builder response) {
+    HashMap<Long, StopDepartures> resultMap = new HashMap<Long, StopDepartures>();
+
+    loadStopData(stops, resultMap, searchQuery, explicitSelectors, response);
+
     Statistics.report("loadedStops", resultMap.size());
     return resultMap;
   }

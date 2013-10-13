@@ -28,7 +28,8 @@ public class VariableValues {
     DEPARTURE_COUNT_BASE(100, "How many departures we need to get a full score from departure count"),
     SCORE_DEPARTURE_COUNT(100, "Score for having DEPARTURE_COUNT_BASE departures or more"),
 
-    USE_MIXED_TIMES(0, "If we should return all times as 'x min (hh:mm)'");
+    USE_MIXED_TIMES(0, "If we should return all times as 'x min (hh:mm)'"),
+    USE_EXTRA_WORKER_THREAD(1, "If we should load departures with multiple threads");
 
     public final int VALUE;
     public final String COMMENT;
