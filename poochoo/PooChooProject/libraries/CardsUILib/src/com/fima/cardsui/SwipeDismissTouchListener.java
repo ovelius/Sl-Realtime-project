@@ -110,29 +110,7 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
                 }
             }
 			if (dismiss) {
-				mView.animate()
-						.translationX(dismissRight ? mViewWidth : -mViewWidth)
-						.alpha(0).setDuration(mAnimationTime)
-						.setListener(new AnimatorListener() {
-
-							@Override
-							public void onAnimationStart(Animator arg0) {
-							}
-
-							@Override
-							public void onAnimationRepeat(Animator arg0) {
-							}
-
-							@Override
-							public void onAnimationEnd(Animator arg0) {
-								performDismiss();
-							}
-
-							@Override
-							public void onAnimationCancel(Animator arg0) {
-
-							}
-						});
+                dismissCard(dismissRight);
 			} else {
 				// cancel
 				mView.animate().translationX(0).alpha(1)
@@ -190,6 +168,32 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
 		}
 		return false;
 	}
+
+    private void dismissCard(boolean dismissRight) {
+        mView.animate()
+                .translationX(dismissRight ? mViewWidth : -mViewWidth)
+                .alpha(0).setDuration(mAnimationTime)
+                .setListener(new AnimatorListener() {
+
+                    @Override
+                    public void onAnimationStart(Animator arg0) {
+                    }
+
+                    @Override
+                    public void onAnimationRepeat(Animator arg0) {
+                    }
+
+                    @Override
+                    public void onAnimationEnd(Animator arg0) {
+                        performDismiss();
+                    }
+
+                    @Override
+                    public void onAnimationCancel(Animator arg0) {
+
+                    }
+                });
+    }
 
 	private void performDismiss() {
 		// Animate the dismissed view to zero-height and then fire the dismiss
