@@ -18,8 +18,8 @@ import se.locutus.util.ExceptionTracker;
 
 public class PositionMapping {
   private static String DEPARTURES = "SELECT * FROM departures WHERE sid = ?";
-  @SuppressWarnings("unused")
   private static String DEPARTURE_COUNT = "SELECT COUNT(*) FROM departures WHERE sid = ?";
+  private static String DELETE_DEPARTURES = "DELETE FROM departures WHERE sid = ?";
   private static String CREATE = "SELECT * FROM position WHERE sid = ?";
   private static String CREATE_NAME = "SELECT * FROM position WHERE name = ?";
   private static String CREATE_NAME_LIKE = "SELECT * FROM position WHERE name like ?";
@@ -296,6 +296,33 @@ public class PositionMapping {
     return largebox;
   }
 
+  public void deleteAllDepartures() {
+    try {
+      Connection connection = SQLWrapper.getConnection();
+      PreparedStatement insert = connection.prepareStatement(DELETE_DEPARTURES);
+      insert.setLong(1, sid);
+      insert.executeUpdate();
+      connection.close();
+    } catch (SQLException e) {
+      ExceptionTracker.reportException(e);
+      e.printStackTrace();
+    }
+  }
+
+  private void loadDepartureCount() {
+    try {
+      Connection connection = SQLWrapper.getConnection();
+      PreparedStatement insert = connection.prepareStatement(DEPARTURE_COUNT);
+      insert.setLong(1, sid);
+      ResultSet rs = insert.executeQuery();
+      this.departureCount = rs.getInt(1);
+      connection.close();
+    } catch (SQLException e) {
+      ExceptionTracker.reportException(e);
+      e.printStackTrace();
+    }
+  }
+
   public void refresh() {
     try {
       Connection connection = SQLWrapper.getConnection();
@@ -393,11 +420,10 @@ public class PositionMapping {
     return this.specificName+"("+sid+")";
   }
 
-  public boolean hasDepartureCount() {
-    return departureCount != -1;
-  }
-
   public int getDepartureCount() {
+    if (departureCount < 0) {
+      loadDepartureCount();
+    }
     return departureCount;
   }
 
