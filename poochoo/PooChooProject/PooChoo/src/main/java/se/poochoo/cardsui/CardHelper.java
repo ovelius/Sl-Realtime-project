@@ -217,7 +217,6 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
         ticker = new CardTicker(this, listItems, System.currentTimeMillis(), cardUI,
                 TICKER_TIMEOUT, TICK_DELAY);
         ticker.start();
-        cardUI.refresh();
     }
 
     @Override
