@@ -199,6 +199,9 @@ public class PositionMapping {
         String sql = "INSERT INTO departures (sid,name) VALUES("+sid+", '"+dep+"');";
         st.executeUpdate(sql);
         connection.close();
+        if (departureCount < list.size()) {
+          departureCount += list.size();
+        }
       } catch(Exception e) {
         ExceptionTracker.reportException(e);
       }
