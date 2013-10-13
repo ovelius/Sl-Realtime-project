@@ -54,7 +54,7 @@ List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
 <table id="box-table-a">
 <%for (Map.Entry<String, AtomicInteger> entry : Statistics.GENERIC_STATS.entrySet())  { %>
   <tr>
-    <th><%=entry.getKey()%></th>
+    <th><a target="_blank" href="https://github.com/ovelius/Sl-Realtime-project/search?q=<%=entry.getKey()%>&type=Code"><%=entry.getKey()%></a></td>
     <td><%=entry.getValue()%></td>
   <tr>
 <%} %>
