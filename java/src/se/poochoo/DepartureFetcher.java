@@ -96,6 +96,7 @@ public class DepartureFetcher {
         setStopLoaded(sid, response);
       }
     }
+    Statistics.report("loadedStops", resultMap.size());
     return resultMap;
   }
 }

@@ -39,6 +39,8 @@ public class SmartRequestHandler {
   public SmartResponse handle(SmartRequest request) {
     long startTime = Clock.currentTimeMillis();
     int requestId = request.getRequestHeader().getId();
+    Statistics.reportApi(request.getRequestHeader().getApi());
+
     SmartResponse.Builder response = SmartResponse.newBuilder();
     SmartResponse builtResponse = null;
     response.setResponseHeader(SmartResponseHeader.newBuilder().setId(requestId));
@@ -89,6 +91,7 @@ public class SmartRequestHandler {
       }
       response.addListData(smartListDataItem); 
     }
+    Statistics.report("returnedListItems", response.getListDataCount());
     Debug.printFormat(getClass(), "Sorted list of %s departures filtered to %s",
         sortedListData.size(), response.getListDataCount());
 
