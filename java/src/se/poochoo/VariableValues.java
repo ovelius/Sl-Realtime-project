@@ -25,6 +25,9 @@ public class VariableValues {
     SCORE_TRAM(50, "Stops that have trams will be promoted this much"),
     STOP_NEAR_CUTOFF_METERS(7*1000, "Never load any data from stops that are further away than this (m)"),
 
+    DEPARTURE_COUNT_BASE(100, "How many departures we need to get a full score from departure count"),
+    SCORE_DEPARTURE_COUNT(100, "Score for having DEPARTURE_COUNT_BASE departures or more"),
+
     USE_MIXED_TIMES(0, "If we should return all times as 'x min (hh:mm)'");
 
     public final int VALUE;

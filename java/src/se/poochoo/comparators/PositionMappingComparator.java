@@ -66,6 +66,16 @@ public class PositionMappingComparator implements Comparator<RankedStop>{
     return queryScore;
   }
 
+  private int scoreByDepartureCount(PositionMapping position) {
+    double departureCount = position.getDepartureCount();
+    int baseCount = VariableValues.getCurrentScoreFor(Variable.DEPARTURE_COUNT_BASE);
+    // If the stop has more departures than base, the score will still not be higher.
+    double fraction = departureCount / baseCount;
+    return (int) Math.max(
+        fraction * VariableValues.getCurrentScoreFor(Variable.SCORE_DEPARTURE_COUNT),
+        VariableValues.getCurrentScoreFor(Variable.SCORE_DEPARTURE_COUNT)); 
+  }
+
   private int scoreByTrafficType(PositionMapping position) {
     int trafficTypeScore = 0;
     if (position.hasTrafficType(TrafficType.METRO)) {
@@ -122,7 +132,10 @@ public class PositionMappingComparator implements Comparator<RankedStop>{
       positionRanking.addMatch(Matches.TOO_FAR_AWAY);
     }
 
-    int totalScore = userScore + trafficTypeScore + distanceScore + searchQueryScore;
+    int departureCountScore = scoreByDepartureCount(position);
+    addScoreDebug(stopScoreBuilder, ScoreType.DEPARTURE_COUNT, departureCountScore);
+
+    int totalScore = userScore + trafficTypeScore + distanceScore + searchQueryScore + departureCountScore;
 
     if (response != null) {
       stopScoreBuilder.setPosition(Position.newBuilder()
