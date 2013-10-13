@@ -46,7 +46,7 @@ List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
 <%for (Map.Entry<Integer, AtomicInteger> entry : Statistics.API_VERSION_STATS.entrySet())  { %>
   <tr>
     <th><%=entry.getKey()%></th>
-    <th><%=entry.getValue()%></th>
+    <td><%=entry.getValue()%></td>
   <tr>
 <%} %>
 </table>
@@ -55,7 +55,7 @@ List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
 <%for (Map.Entry<String, AtomicInteger> entry : Statistics.GENERIC_STATS.entrySet())  { %>
   <tr>
     <th><%=entry.getKey()%></th>
-    <th><%=entry.getValue()%></th>
+    <td><%=entry.getValue()%></td>
   <tr>
 <%} %>
 </table>

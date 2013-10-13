@@ -40,7 +40,7 @@ public class RankedStop {
   }
 
   public boolean shouldLoadDepartures() {
-    return !rankMatches.contains(Matches.TOO_FAR_AWAY);
+    return !rankMatches.contains(Matches.TOO_FAR_AWAY) || hasSearchMatches();
   }
 
   public boolean hasSearchMatches() {

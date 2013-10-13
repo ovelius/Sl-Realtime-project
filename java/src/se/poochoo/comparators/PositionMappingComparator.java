@@ -71,7 +71,7 @@ public class PositionMappingComparator implements Comparator<RankedStop>{
     int baseCount = VariableValues.getCurrentScoreFor(Variable.DEPARTURE_COUNT_BASE);
     // If the stop has more departures than base, the score will still not be higher.
     double fraction = departureCount / baseCount;
-    return (int) Math.max(
+    return (int) Math.min(
         fraction * VariableValues.getCurrentScoreFor(Variable.SCORE_DEPARTURE_COUNT),
         VariableValues.getCurrentScoreFor(Variable.SCORE_DEPARTURE_COUNT)); 
   }

@@ -315,7 +315,11 @@ public class PositionMapping {
       PreparedStatement insert = connection.prepareStatement(DEPARTURE_COUNT);
       insert.setLong(1, sid);
       ResultSet rs = insert.executeQuery();
-      this.departureCount = rs.getInt(1);
+      if (rs.next()) {
+        departureCount = rs.getInt(1);
+      } else {
+        departureCount = 0;
+      }
       connection.close();
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
