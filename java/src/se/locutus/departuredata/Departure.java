@@ -206,6 +206,11 @@ public class Departure implements Comparable<Departure>{
     return sb.toString();
   }
 
+  public int getTickedSeconds(long createTime) {
+    long secs = (expectedTime - createTime)/1000;
+    return (int)secs;
+  }
+
   public int getTickedMinutes(long createTime) {
     long secs = (Clock.currentTimeMillis() - createTime)/1000;
     int min = minutes;

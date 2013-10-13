@@ -4440,9 +4440,9 @@ public final class Messages {
     se.poochoo.proto.Messages.Score getScore();
     se.poochoo.proto.Messages.ScoreOrBuilder getScoreOrBuilder();
     
-    // optional int32 minutesLeft = 6;
-    boolean hasMinutesLeft();
-    int getMinutesLeft();
+    // optional int32 secondsLeft = 6;
+    boolean hasSecondsLeft();
+    int getSecondsLeft();
   }
   public static final class ListItem extends
       com.google.protobuf.GeneratedMessage
@@ -4670,14 +4670,14 @@ public final class Messages {
       return score_;
     }
     
-    // optional int32 minutesLeft = 6;
-    public static final int MINUTESLEFT_FIELD_NUMBER = 6;
-    private int minutesLeft_;
-    public boolean hasMinutesLeft() {
+    // optional int32 secondsLeft = 6;
+    public static final int SECONDSLEFT_FIELD_NUMBER = 6;
+    private int secondsLeft_;
+    public boolean hasSecondsLeft() {
       return ((bitField0_ & 0x00000020) == 0x00000020);
     }
-    public int getMinutesLeft() {
-      return minutesLeft_;
+    public int getSecondsLeft() {
+      return secondsLeft_;
     }
     
     private void initFields() {
@@ -4686,7 +4686,7 @@ public final class Messages {
       stopName_ = "";
       trafficType_ = se.poochoo.proto.Messages.ListItem.TrafficType.METRO;
       score_ = se.poochoo.proto.Messages.Score.getDefaultInstance();
-      minutesLeft_ = 0;
+      secondsLeft_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -4716,7 +4716,7 @@ public final class Messages {
         output.writeMessage(5, score_);
       }
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
-        output.writeInt32(6, minutesLeft_);
+        output.writeInt32(6, secondsLeft_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -4749,7 +4749,7 @@ public final class Messages {
       }
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(6, minutesLeft_);
+          .computeInt32Size(6, secondsLeft_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -4890,7 +4890,7 @@ public final class Messages {
           scoreBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000010);
-        minutesLeft_ = 0;
+        secondsLeft_ = 0;
         bitField0_ = (bitField0_ & ~0x00000020);
         return this;
       }
@@ -4957,7 +4957,7 @@ public final class Messages {
         if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
           to_bitField0_ |= 0x00000020;
         }
-        result.minutesLeft_ = minutesLeft_;
+        result.secondsLeft_ = secondsLeft_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -4989,8 +4989,8 @@ public final class Messages {
         if (other.hasScore()) {
           mergeScore(other.getScore());
         }
-        if (other.hasMinutesLeft()) {
-          setMinutesLeft(other.getMinutesLeft());
+        if (other.hasSecondsLeft()) {
+          setSecondsLeft(other.getSecondsLeft());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -5060,7 +5060,7 @@ public final class Messages {
             }
             case 48: {
               bitField0_ |= 0x00000020;
-              minutesLeft_ = input.readInt32();
+              secondsLeft_ = input.readInt32();
               break;
             }
           }
@@ -5291,23 +5291,23 @@ public final class Messages {
         return scoreBuilder_;
       }
       
-      // optional int32 minutesLeft = 6;
-      private int minutesLeft_ ;
-      public boolean hasMinutesLeft() {
+      // optional int32 secondsLeft = 6;
+      private int secondsLeft_ ;
+      public boolean hasSecondsLeft() {
         return ((bitField0_ & 0x00000020) == 0x00000020);
       }
-      public int getMinutesLeft() {
-        return minutesLeft_;
+      public int getSecondsLeft() {
+        return secondsLeft_;
       }
-      public Builder setMinutesLeft(int value) {
+      public Builder setSecondsLeft(int value) {
         bitField0_ |= 0x00000020;
-        minutesLeft_ = value;
+        secondsLeft_ = value;
         onChanged();
         return this;
       }
-      public Builder clearMinutesLeft() {
+      public Builder clearSecondsLeft() {
         bitField0_ = (bitField0_ & ~0x00000020);
-        minutesLeft_ = 0;
+        secondsLeft_ = 0;
         onChanged();
         return this;
       }
@@ -11802,7 +11802,7 @@ public final class Messages {
       "departureTime\030\001 \001(\t\022\025\n\rdepartureName\030\002 \001" +
       "(\t\022\020\n\010stopName\030\003 \001(\t\0222\n\013trafficType\030\004 \001(" +
       "\0162\035.poochoo.ListItem.TrafficType\022\035\n\005scor",
-      "e\030\005 \001(\0132\016.poochoo.Score\022\023\n\013minutesLeft\030\006" +
+      "e\030\005 \001(\0132\016.poochoo.Score\022\023\n\013secondsLeft\030\006" +
       " \001(\005\"B\n\013TrafficType\022\t\n\005METRO\020\001\022\t\n\005TRAIN\020" +
       "\002\022\010\n\004TRAM\020\003\022\007\n\003BUS\020\004\022\n\n\006UNKOWN\020\005\"\273\001\n\tSco" +
       "reItem\022/\n\tscoreType\030\001 \001(\0162\034.poochoo.Scor" +
@@ -11919,7 +11919,7 @@ public final class Messages {
           internal_static_poochoo_ListItem_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_poochoo_ListItem_descriptor,
-              new java.lang.String[] { "DepartureTime", "DepartureName", "StopName", "TrafficType", "Score", "MinutesLeft", },
+              new java.lang.String[] { "DepartureTime", "DepartureName", "StopName", "TrafficType", "Score", "SecondsLeft", },
               se.poochoo.proto.Messages.ListItem.class,
               se.poochoo.proto.Messages.ListItem.Builder.class);
           internal_static_poochoo_ScoreItem_descriptor =

@@ -93,7 +93,7 @@ public class Adapters {
             .setStopName(stopName)
             .setDepartureName(departure.getLine1())
             .setDepartureTime(departureTime)
-            .setMinutesLeft(minuteLeft)
+            .setSecondsLeft(minuteLeft * 60)
             .setTrafficType(TrafficType.METRO));
   }
 
@@ -108,9 +108,9 @@ public class Adapters {
   }
 
   public static SmartListData.Builder fromDeparture(long sid, String stopName, long createTime, Departure departure) {
-    int minutes = departure.getTickedMinutes(createTime);
+    int seconds = departure.getTickedSeconds(createTime);
     String hhmm = hoursAndMinutesFromTimeStamp(departure.getExpectedTime());
-    String departureTime = buildDepatureTime(minutes, hhmm);
+    String departureTime = buildDepatureTime(seconds / 60, hhmm);
     return SmartListData.newBuilder()
         .setSelector(dataSelectorForDeparture(sid, departure))
         .setDisplayItem(ListItem.newBuilder()
@@ -118,7 +118,7 @@ public class Adapters {
             .setTrafficType(departure.getTrafficType().trafficTypeProto)
             .setDepartureName(departure.getLineNumber() + " " + departure.getDestination())
             .setDepartureTime(departureTime)
-            .setMinutesLeft(departure.getMinute()));
+            .setSecondsLeft(seconds));
   }
 
   public static void listDataListFromMetroDeparture( 
@@ -139,7 +139,7 @@ public class Adapters {
             .setStopName(stopName)
             .setDepartureName(departure.getLine1())
             .setDepartureTime(departureTime)
-            .setMinutesLeft(minuteLeft)
+            .setSecondsLeft(minuteLeft*60)
             .setTrafficType(TrafficType.METRO)));
 
     String row2 = departure.getDisplayRow2();
@@ -158,7 +158,7 @@ public class Adapters {
           .setDisplayItem(listItem
               .setDepartureTime(departureTime)
               .setStopName(stopName)
-              .setMinutesLeft(minutes)
+              .setSecondsLeft(minutes*60)
               ));
     }
     m = DEPARTURE_MATCH_TIME_MATCHER.matcher(row2);
@@ -174,7 +174,7 @@ public class Adapters {
           .setDisplayItem(listItem
               .setStopName(stopName)
               .setDepartureTime(departureTime)
-              .setMinutesLeft(minutes)
+              .setSecondsLeft(minutes*60)
               ));
     }
   }

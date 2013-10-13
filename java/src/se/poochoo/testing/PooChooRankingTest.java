@@ -105,7 +105,7 @@ public class PooChooRankingTest {
             .setDepartureName("66 Sofia")
             .setStopName("Medborgarplatsen")
             .setTrafficType(TrafficType.BUS)
-            .setMinutesLeft(1)
+            .setSecondsLeft(108)
             .build(),
         responseItems.get(0).getDisplayItem());
     assertEquals(
@@ -114,7 +114,7 @@ public class PooChooRankingTest {
             .setDepartureName("59 Norra Hammarbyhamnen")
             .setStopName("Medborgarplatsen")
             .setTrafficType(TrafficType.BUS)
-            .setMinutesLeft(15)
+            .setSecondsLeft(15*60)
             .build(),
         responseItems.get(1).getDisplayItem());
     Clock.reset();
@@ -163,7 +163,7 @@ public class PooChooRankingTest {
             .setDepartureName("59 Norra Hammarbyhamnen")
             .setStopName("Medborgarplatsen")
             .setTrafficType(TrafficType.BUS)
-            .setMinutesLeft(15)
+            .setSecondsLeft(15 * 60)
             .build(),
         responseItems.get(0).getDisplayItem());
   }
@@ -191,7 +191,7 @@ public class PooChooRankingTest {
             .setDepartureName("59 Norra Hammarbyhamnen")
             .setStopName("Medborgarplatsen")
             .setTrafficType(TrafficType.BUS)
-            .setMinutesLeft(15)
+            .setSecondsLeft(15 * 60)
             .build(),
         responseItems.get(0).getDisplayItem());
     VariableValues.setEnabledState(Variable.USE_MIXED_TIMES, false);

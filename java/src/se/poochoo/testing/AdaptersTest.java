@@ -61,7 +61,7 @@ public class AdaptersTest {
             .setDepartureTime("3 min")
             .setDepartureName("18 Farsta strand")
             .setStopName("ooga")
-            .setMinutesLeft(3)
+            .setSecondsLeft(3 * 60)
             .setTrafficType(TrafficType.METRO))
         .build(), listData);
   }
@@ -127,7 +127,7 @@ public class AdaptersTest {
             .setDepartureTime("3 min")
             .setDepartureName("18 Farsta strand")
             .setStopName("ooga")
-            .setMinutesLeft(3)
+            .setSecondsLeft(3 * 60)
             .setTrafficType(TrafficType.METRO))
         .build(), listDataList.get(0).build());
 
@@ -140,7 +140,7 @@ public class AdaptersTest {
             .setDepartureTime("18 min")
             .setDepartureName("19 Hagsätra")
             .setStopName("ooga")
-            .setMinutesLeft(18)
+            .setSecondsLeft(18 * 60)
             .setTrafficType(TrafficType.METRO))
         .build(), listDataList.get(1).build());
 
@@ -153,7 +153,7 @@ public class AdaptersTest {
             .setDepartureTime("33 min")
             .setDepartureName("18 Farsta strand")
             .setStopName("ooga")
-            .setMinutesLeft(33)
+            .setSecondsLeft(33 * 60)
             .setTrafficType(TrafficType.METRO))
         .build(), listDataList.get(2).build());
     Clock.reset();
@@ -182,7 +182,7 @@ public class AdaptersTest {
             .setDepartureTime("3 min (02:55)")
             .setDepartureName("18 Farsta strand")
             .setStopName("ooga")
-            .setMinutesLeft(3)
+            .setSecondsLeft(3 * 60)
             .setTrafficType(TrafficType.METRO))
         .build(), listDataList.get(0).build());
 
@@ -195,7 +195,7 @@ public class AdaptersTest {
             .setDepartureTime("18 min (03:10)")
             .setDepartureName("19 Hagsätra")
             .setStopName("ooga")
-            .setMinutesLeft(18)
+            .setSecondsLeft(18 * 60)
             .setTrafficType(TrafficType.METRO))
         .build(), listDataList.get(1).build());
 
@@ -208,7 +208,7 @@ public class AdaptersTest {
             .setDepartureTime("33 min (3:26)")
             .setDepartureName("18 Farsta strand")
             .setStopName("ooga")
-            .setMinutesLeft(33)
+            .setSecondsLeft(33 * 60)
             .setTrafficType(TrafficType.METRO))
         .build(), listDataList.get(2).build());
     Clock.reset();
@@ -235,7 +235,7 @@ public class AdaptersTest {
             .setDepartureTime("12 min")
             .setDepartureName("14 Mörby centrum")
             .setStopName("ooga")
-            .setMinutesLeft(12)
+            .setSecondsLeft(12 * 60)
             .setTrafficType(TrafficType.METRO))
         .build(), listDataList.get(0).build());
 

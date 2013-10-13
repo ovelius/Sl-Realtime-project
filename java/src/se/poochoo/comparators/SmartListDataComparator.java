@@ -89,8 +89,9 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
     int minutesLeftScore = 0;
     ListItem listItem = record.getDisplayItem();
     // Demote the more minutes left.
-    if (listItem.hasMinutesLeft()) {
-      minutesLeftScore = -listItem.getMinutesLeft() * VariableValues.getCurrentScoreFor(Variable.SCORE_PER_MINUTE);
+    if (listItem.hasSecondsLeft()) {
+      int minutesLeft = listItem.getSecondsLeft() / 60;
+      minutesLeftScore = -minutesLeft * VariableValues.getCurrentScoreFor(Variable.SCORE_PER_MINUTE);
     }
     return minutesLeftScore;
   }

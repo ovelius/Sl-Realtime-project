@@ -78,7 +78,7 @@ message ListItem {
   }
   optional TrafficType trafficType = 4;
   optional Score score = 5;
-  optional int32 minutesLeft = 6;
+  optional int32 secondsLeft = 6;
 }
 
 message ScoreItem {
