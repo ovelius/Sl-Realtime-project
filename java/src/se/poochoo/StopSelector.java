@@ -7,7 +7,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import com.google.common.collect.Sets;
+import com.google.common.base.Predicate;
+import com.google.common.collect.FluentIterable;
 
 import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
@@ -84,13 +85,22 @@ public class StopSelector {
       // Add our user promotions.
       for (StopDataSelector stopDataSelector : userData.getPromotionsList()) {
         Long sid = stopDataSelector.getSid();
-        RankedStop positionRanking = stops.containsKey(sid) ? stops.get(sid) :  new RankedStop(PositionQuery.getAndVerifyMapping(sid));
+        RankedStop positionRanking = stops.containsKey(sid) 
+            ? stops.get(sid)
+            :  new RankedStop(PositionQuery.getAndVerifyMapping(sid));
         positionRanking.addMatch(Matches.USER_PROMOTION);
         stops.put(sid, positionRanking);
       }
     }
-    return Sets.newHashSet(stops.values());
+
+    return FluentIterable.from(stops.values()).filter(badNamePredicate).toSet();
   }
+
+  private Predicate<RankedStop> badNamePredicate = new Predicate<RankedStop>() {
+    public boolean apply(RankedStop input) {
+      return !input.getPositionMapping().nameIsAllNumbers();
+    }
+  };
 
   private List<RankedStop> selectFromExplicitSelection(List<DataSelector> selectors) {
     ArrayList<RankedStop> stopList = new ArrayList<RankedStop>();
@@ -118,10 +128,6 @@ public class StopSelector {
     int maxToSelect = VariableValues.getCurrentScoreFor(Variable.MAX_STOPS_TO_SELECT);
     List<RankedStop> stopIds = new ArrayList<RankedStop>();
     for (RankedStop mapping : stopList) {
-      if (mapping.getPositionMapping().nameIsAllNumbers()) {
-        Debug.printFormat(getClass(), "Stop is all numbers %s, dropping", mapping.getPositionMapping());
-        continue;
-      }
       if (stopIds.size() >= maxToSelect) {
         break;
       }
