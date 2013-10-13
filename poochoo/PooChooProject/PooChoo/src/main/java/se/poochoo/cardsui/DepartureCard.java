@@ -36,6 +36,7 @@ public class DepartureCard extends Card implements View.OnClickListener {
     private Messages.SmartListData smartListData;
     private OnCardClickListener listener;
     private float swipeSensitivity = 1.0f;
+    private Float alpha = null;
     private int indexInStack;
     private int typeImage;
     private String timeText;
@@ -43,6 +44,8 @@ public class DepartureCard extends Card implements View.OnClickListener {
     private String directionText;
     private String messageText;
     private String rowdebugtext;
+
+    private int minutesLeft;
 
     private DepartureCard(
             Messages.SmartListData smartListData,
@@ -60,6 +63,7 @@ public class DepartureCard extends Card implements View.OnClickListener {
         this.rowdebugtext = rowdebugtext;
         this.smartListData = smartListData;
         this.setOnClickListener(this);
+        this.minutesLeft = smartListData.getDisplayItem().getMinutesLeft() / 60;
    }
 
     @Override
@@ -85,6 +89,9 @@ public class DepartureCard extends Card implements View.OnClickListener {
         } else {
             view.findViewById(R.id.stardeparture).setVisibility(View.GONE);
         }
+        if (alpha != null) {
+            view.setAlpha(alpha);
+        }
         return view;
     }
 
@@ -97,6 +104,10 @@ public class DepartureCard extends Card implements View.OnClickListener {
         if (listener != null) {
             listener.onClick(this);
         }
+    }
+
+    public void setAlpha(Float alpha) {
+        this.alpha = alpha;
     }
 
     public Messages.DataSelector getSelector() {
@@ -134,6 +145,14 @@ public class DepartureCard extends Card implements View.OnClickListener {
 
     public int getIndexInStack() {
         return indexInStack;
+    }
+
+    public int getMinutesLeft() {
+        return minutesLeft;
+    }
+
+    public void setMinutesLeft(int minutesLeft) {
+        this.minutesLeft = minutesLeft;
     }
 
     public void setIndexInStack(int indexInStack) {

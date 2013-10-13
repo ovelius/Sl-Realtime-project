@@ -35,26 +35,40 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
         DepartureCard.OnCardClickListener,
         Card.OnCardSwiped {
 
+    public static interface RequestProvider {
+        public Messages.SmartRequest.Builder get();
+    }
+    private static final int NETWORK_TIMEOUT = 20*1000;
+    // After this amount of time the view will reload.
+    private final static int TICKER_TIMEOUT = 2*60*1000;
+    // How often we should update the list and change the minutes left and stuff.
+    private final static int TICK_DELAY = 20*1000;
+
     public static final int DEPARTURE_DIALOG = 0xdead + 1;
 
     private final CardUI cardUI;
     private final Activity activity; // Should be just Activity.
     private final LocationClient locationClient;
     private final SelectionUserDataSource dataStore;
+    private RequestProvider requestProvider;
+    private CardTicker ticker;
     private List<DepartureCard> listItems = new ArrayList<DepartureCard>();
     private CardUnswipeData lastDismissedCard;
     private Menu activityMenu;
 
-    public CardHelper(CardUI cardUI, Activity activity, LocationClient locationClient, SelectionUserDataSource dataStore) {
+    public CardHelper(CardUI cardUI, Activity activity, LocationClient locationClient, SelectionUserDataSource dataStore, RequestProvider requestProvider) {
         this.cardUI = cardUI;
         this.activity = activity;
         this.locationClient = locationClient;
         this.dataStore = dataStore;
+        this.requestProvider = requestProvider;
     }
-
 
     @Override
     public void handleResponse(final Messages.SmartResponse response, final NetworkInterface.Status status) {
+        if (ticker != null) {
+            ticker.stop();
+        }
         activity.runOnUiThread(new Runnable() {
             @Override
             public void run() {
@@ -70,11 +84,12 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
 
     /**
      * Load data from the server and populate the cards with the result.
-     * @param requestBuilder
      */
-    public void loadDataFromServer(Messages.SmartRequest.Builder requestBuilder) {
+    public void loadDataFromServer() {
+        Messages.SmartRequest.Builder requestBuilder = requestProvider.get();
         setRefreshActionMenuState(true);
-        NetworkInterface.provider.get(activity, true).sendRequest(requestBuilder, 20000, this);
+        NetworkInterface.provider.get(activity, true)
+                .sendRequest(requestBuilder, NETWORK_TIMEOUT, this);
     }
 
     /**
@@ -111,7 +126,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
      */
     public void createErrorCard(NetworkInterface.Status problem){
         if (problem == NetworkInterface.Status.SUCCESS) {
-            throw new RuntimeException("This isn't a problem...");
+            throw new RuntimeException("This isn't a problem...?");
         }
         final NetworkInterface.Status theProblem = problem;
         int errorImage;
@@ -198,10 +213,10 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
                     cardStackBuilder.setSwipeable(!isPromoted)
                             .buildCard(listDataItem));
         }
-
-        //add taxi card
         addTaxiCard();
-
+        ticker = new CardTicker(this, listItems, System.currentTimeMillis(), cardUI,
+                TICKER_TIMEOUT, TICK_DELAY);
+        ticker.start();
         cardUI.refresh();
     }
 
@@ -283,4 +298,20 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
         }
     }
 
+    /**
+     * Remove everything from the card stack.
+     */
+    public void clearCards() {
+        if (ticker != null) {
+            ticker.stop();
+        }
+        // TODO: Should we animate this?
+        cardUI.clearCards();
+    }
+
+    public void pause() {
+        if (ticker != null) {
+            ticker.stop();
+        }
+    }
 }

@@ -9,7 +9,9 @@ import android.content.SharedPreferences;
 import android.location.Location;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
 import android.preference.PreferenceManager;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -33,10 +35,15 @@ import se.poochoo.proto.Messages.SmartRequest;
 
 public class MainActivity extends Activity implements
         GooglePlayServicesClient.ConnectionCallbacks,
-        GooglePlayServicesClient.OnConnectionFailedListener {
+        GooglePlayServicesClient.OnConnectionFailedListener,
+        CardHelper.RequestProvider {
 
+    private final int SEARCH_QUERY_TYPE_DELAY = 700; // Milliseconds to wait before searching.
+    private final int SEARCH_MIN_QUERY_LENGTH = 2; // Minium characters required for search.
     private final int CONNECTION_FAILURE_RESOLUTION_REQUEST = 0xdead;
     private LocationClient locationClient;
+    private String currentSearchQuery;
+    private String lastPerformedSearch;
     @Deprecated
     private SelectionUserDataSource dataStore;
     private boolean debugSetting;
@@ -58,7 +65,7 @@ public class MainActivity extends Activity implements
         // We should not use mCardView.
         mCardView = cardUI;
 
-        cardHelper = new CardHelper(cardUI, this, locationClient, dataStore);
+        cardHelper = new CardHelper(cardUI, this, locationClient, dataStore, this);
     }
 
     @Override
@@ -70,6 +77,7 @@ public class MainActivity extends Activity implements
     @Override
     protected void onStop() {
         super.onStop();
+        cardHelper.clearCards();
         locationClient.disconnect();
     }
 
@@ -111,6 +119,9 @@ public class MainActivity extends Activity implements
             builder.setDeviceData(SelectionDeviceData.newBuilder()
                     .setPosition(position));
         }
+        if (currentSearchQuery != null) {
+            builder.setSearchQuery(Messages.SearchQuery.newBuilder().setQuery(currentSearchQuery));
+        }
         return builder;
     }
 
@@ -140,27 +151,29 @@ public class MainActivity extends Activity implements
         final SearchView.OnQueryTextListener queryTextListener = new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextChange(String newText) {
-                Messages.SmartRequest.Builder request = buildRequest();
-                if (newText.length() > 1) {
-                    request.setSearchQuery(Messages.SearchQuery.newBuilder().setQuery(newText));
-                    cardHelper.loadDataFromServer(request);
-                } else if (newText.length() == 1){
-                    clearList();
-                } else {
-                    clearList();
-                    cardHelper.loadDataFromServer(request);
+                if (currentSearchQuery != null && newText.length() < currentSearchQuery.length()) {
+                    // User is removing characters.
+                    cardHelper.clearCards();
+                } else if (newText.length() >= SEARCH_MIN_QUERY_LENGTH) {
+                    // User is typing new characters, schedule search with some delay.
+                    lastPerformedSearch = null;
+                    preformSearchLater();
+                } else if (newText.length() < SEARCH_MIN_QUERY_LENGTH){
+                    // User needs to type more characters to continue.
+                    cardHelper.clearCards();
                 }
+                currentSearchQuery = newText;
                 return true;
             }
 
             @Override
             public boolean onQueryTextSubmit(String query) {
-                if (query.length() > 1) {
-                    Messages.SmartRequest.Builder request = buildRequest();
-                    request.setSearchQuery(Messages.SearchQuery.newBuilder().setQuery(query));
-                    cardHelper.loadDataFromServer(request);
+                if (query.length() >= SEARCH_MIN_QUERY_LENGTH) {
+                    currentSearchQuery = query;
+                    cardHelper.loadDataFromServer();
                 } else {
-                    clearList();
+                    cardHelper.clearCards();
+                    currentSearchQuery = null;
                 }
                 return true;
             }
@@ -178,7 +191,7 @@ public class MainActivity extends Activity implements
                 break;
             case R.id.action_refresh:
                 mCardView.clearCards();
-                cardHelper.loadDataFromServer(buildRequest());
+                cardHelper.loadDataFromServer();
                 break;
             case R.id.action_search:
                 break;
@@ -221,7 +234,7 @@ public class MainActivity extends Activity implements
         runOnUiThread(new Runnable() {
             @Override
             public void run() {
-                cardHelper.loadDataFromServer(buildRequest());
+                cardHelper.loadDataFromServer();
             }
         });
     }
@@ -271,14 +284,31 @@ public class MainActivity extends Activity implements
             runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
-                    cardHelper.loadDataFromServer(buildRequest());
+                    cardHelper.loadDataFromServer();
                 }
             });
         }
     }
 
-    private void clearList() {
-        mCardView.clearCards();
+    @Override
+    public SmartRequest.Builder get() {
+        return buildRequest();
     }
 
+    private void preformSearchLater() {
+        final Handler handler = new Handler();
+        handler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                // Check that there is a search query.
+                if (currentSearchQuery != null && currentSearchQuery.length() >= SEARCH_MIN_QUERY_LENGTH) {
+                  // Make sure not to perform search twice for the same query.
+                  if (!currentSearchQuery.equals(lastPerformedSearch)) {
+                    cardHelper.loadDataFromServer();
+                    lastPerformedSearch = currentSearchQuery;
+                  }
+                }
+            }
+        }, SEARCH_QUERY_TYPE_DELAY);
+    }
 }
