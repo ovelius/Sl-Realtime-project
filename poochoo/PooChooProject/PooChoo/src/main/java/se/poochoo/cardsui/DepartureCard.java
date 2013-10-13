@@ -63,7 +63,7 @@ public class DepartureCard extends Card implements View.OnClickListener {
         this.rowdebugtext = rowdebugtext;
         this.smartListData = smartListData;
         this.setOnClickListener(this);
-        this.minutesLeft = smartListData.getDisplayItem().getMinutesLeft() / 60;
+        this.minutesLeft = smartListData.getDisplayItem().getSecondsLeft() / 60;
    }
 
     @Override

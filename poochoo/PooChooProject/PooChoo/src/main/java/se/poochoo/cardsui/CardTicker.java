@@ -100,7 +100,7 @@ public class CardTicker {
 
     private boolean tick(DepartureCard card) {
         String departureTime = card.getTimeText();
-        int secondsLeft = card.getListData().getDisplayItem().getMinutesLeft();
+        int secondsLeft = card.getListData().getDisplayItem().getSecondsLeft();
         long now = System.currentTimeMillis();
         String newDepartureTime = getTickedDepartureTime(card, secondsLeft, now);
         if (REMOVE.equals(newDepartureTime)) {

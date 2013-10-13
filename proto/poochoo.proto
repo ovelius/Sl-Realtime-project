@@ -89,6 +89,7 @@ message ScoreItem {
     USER_DEMOTION = 4;
     TIME = 5;
     SEARCH_QUERY = 6;
+    DEPARTURE_COUNT = 7;
   }
   optional ScoreType scoreType = 1;
   optional int32 score = 2;
