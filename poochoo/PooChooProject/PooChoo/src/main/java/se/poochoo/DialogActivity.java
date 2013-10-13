@@ -47,7 +47,16 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         selectedData = new SelectionUserDataSource(DialogActivity.this);
         selectedData.open();
         network = NetworkInterface.provider.get(this, true);
-        Intent intent = getIntent();
+
+        handleIntent(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        handleIntent(intent);
+    }
+
+    private void handleIntent(Intent intent) {
         try {
             listDataItem = SmartListData.parseFrom(intent.getByteArrayExtra(SMART_LIST_DATA_EXTRA));
         } catch (InvalidProtocolBufferException e) {
