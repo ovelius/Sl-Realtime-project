@@ -1,26 +1,34 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
     android:id="@+id/entireWidget"
     android:orientation="vertical"
     >
-    <Button
-            android:id="@+id/widgetUpdate"
-            android:layout_width="fill_parent"
-            android:layout_height="40dip"
-            android:layout_gravity="center_horizontal"
-            android:text="Update" >
-    </Button>
+
     <ListView
         android:id="@+id/widgetList"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        />
-    <TextView
-        android:id="@+id/no_items"
         android:layout_width="fill_parent"
-        android:layout_height="40dip"
-        android:layout_gravity="center_vertical"
-        android:text="Press Update :)" >
-    </TextView>
-</LinearLayout>
+        android:layout_height="fill_parent"
+        />
+    <ImageButton
+        android:id="@+id/widgetUpdate"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:layout_gravity="center_horizontal"
+        android:background="#90000000"
+        android:src="@drawable/navigation_refresh"/>
+    <RelativeLayout
+        android:id="@+id/widgetLoading"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:layout_gravity="center_horizontal"
+        android:background="#90000000"
+        android:src="@drawable/navigation_refresh"
+        android:visibility="gone"
+        >
+        <ProgressBar android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            />
+    </RelativeLayout>
+</RelativeLayout>

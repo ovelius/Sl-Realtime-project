@@ -29,6 +29,7 @@ public class CustomBaseAdapter extends BaseAdapter {
         row.setTextViewText(R.id.timetext, item.gettimeText());
         row.setImageViewResource(R.id.typeimage, item.gettypeImage());
         row.setTextViewText(R.id.rowdebugtext, item.getRowDebugText());
+        row.setViewVisibility(R.id.stardeparture, View.VISIBLE);
         return row;
     }
 

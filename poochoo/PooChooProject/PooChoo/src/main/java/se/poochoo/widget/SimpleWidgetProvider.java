@@ -51,7 +51,7 @@ public class SimpleWidgetProvider extends AppWidgetProvider {
               createPendingIntentAction(context, ACTION_UPDATE_WIDGET, widgetId);
           views.setRemoteAdapter(R.id.widgetList, createRemoteListAdapterIntent(context, widgetId));
           setListViewPendingIntent(context, views);
-          views.setEmptyView(R.id.widgetList, R.id.no_items);
+          //views.setEmptyView(R.id.widgetList, R.id.no_items);
           views.setOnClickPendingIntent(R.id.widgetUpdate, actionPendingIntent);
           appWidgetManager.updateAppWidget(widgetId, views);
         }

@@ -12,6 +12,7 @@ import android.os.Bundle;
 import android.os.IBinder;
 import android.preference.PreferenceManager;
 import android.util.Log;
+import android.view.View;
 import android.widget.RemoteViews;
 import android.widget.RemoteViewsService;
 import android.widget.Toast;
@@ -65,7 +66,8 @@ public class WidgetService extends RemoteViewsService implements
             RemoteViews views = new RemoteViews(this.getPackageName(), R.layout.widget);
             for (int id : getAllWidgetIds(manager)) {
                 views.setRemoteAdapter(R.id.widgetList, SimpleWidgetProvider.createRemoteListAdapterIntent(this, id));
-                manager.notifyAppWidgetViewDataChanged(id, R.id.widgetList);
+                views.setViewVisibility(R.id.widgetUpdate, View.VISIBLE);
+                manager.partiallyUpdateAppWidget(id, views);
             }
             clearingTimer.cancelTimer();
             stopSelf();
@@ -138,7 +140,8 @@ public class WidgetService extends RemoteViewsService implements
         this.userTriggered = true;
         RemoteViews views = new RemoteViews(this.getPackageName(), R.layout.widget);
         AppWidgetManager manager = AppWidgetManager.getInstance(this);
-        views.setTextViewText(R.id.widgetUpdate, "Update" + System.currentTimeMillis());
+        views.setViewVisibility(R.id.widgetUpdate, View.GONE);
+        views.setViewVisibility(R.id.widgetLoading, View.VISIBLE);
         manager.notifyAppWidgetViewDataChanged(id, R.id.widgetList);
         manager.partiallyUpdateAppWidget(id, views);
         setTimer();
@@ -174,6 +177,14 @@ public class WidgetService extends RemoteViewsService implements
             Log.e(this.getClass().toString(), "Cancel previous timer");
             clearingTimer.cancelTimer();
         }
+
+        AppWidgetManager manager = AppWidgetManager.getInstance(this);
+        RemoteViews views = new RemoteViews(this.getPackageName(), R.layout.widget);
+        for (int id : getAllWidgetIds(manager)) {
+            views.setViewVisibility(R.id.widgetLoading, View.GONE);
+            manager.partiallyUpdateAppWidget(id, views);
+        }
+
         clearingTimer = new ClearingTimer(this, STALE_DATA_TIMEOUT);
     }
 
