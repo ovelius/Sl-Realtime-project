@@ -36,7 +36,6 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
 
     private SelectionUserDataSource selectedData;
     private SmartListData listDataItem;
-    private NetworkInterface network;
     private ArrayList<ListViewRow> listData;
     public String stopName;
     public String departureName;
@@ -47,7 +46,6 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         setContentView(R.layout.dialog_departure);
         selectedData = new SelectionUserDataSource(DialogActivity.this);
         selectedData.open();
-        network = NetworkInterface.provider.get(this, true);
 
         handleIntent(getIntent());
     }
@@ -114,7 +112,6 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
     protected void onDestroy() {
         super.onDestroy();
         selectedData.close();
-        network.close();
     }
 
     private ArrayList getIntialListDataAndRequestMore() {
@@ -123,7 +120,7 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         SmartRequest.Builder requestBuilder = SmartRequest.newBuilder()
             .addExplicitSelector(listDataItem.getSelector());
         findViewById(R.id.dataLoadProgress).setVisibility(View.VISIBLE);
-        network.sendRequest(requestBuilder, 5000, this);
+        NetworkInterface.provider.get(this, true).sendRequest(requestBuilder, 5000, this);
         return results;
     }
 

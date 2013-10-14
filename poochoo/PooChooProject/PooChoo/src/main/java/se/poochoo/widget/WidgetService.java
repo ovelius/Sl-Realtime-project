@@ -76,7 +76,6 @@ public class WidgetService extends RemoteViewsService implements
             }
             clearingTimer.cancelTimer();
             stopSelf();
-            Log.e(this.getClass().toString(), "Shutting down service due to stale data  :/");
         }
     }
 
@@ -102,6 +101,12 @@ public class WidgetService extends RemoteViewsService implements
             this.userTriggered = false;
         } else if (listItems.size() > 0) {
             listItems = new ArrayList<Messages.SmartListData>();
+        }
+        AppWidgetManager manager = AppWidgetManager.getInstance(this);
+        RemoteViews views = new RemoteViews(this.getPackageName(), R.layout.widget);
+        for (int id : getAllWidgetIds(manager)) {
+            views.setViewVisibility(R.id.widgetLoading, View.GONE);
+            manager.partiallyUpdateAppWidget(id, views);
         }
     }
 
@@ -174,14 +179,6 @@ public class WidgetService extends RemoteViewsService implements
         if (clearingTimer != null) {
             clearingTimer.cancelTimer();
         }
-
-        AppWidgetManager manager = AppWidgetManager.getInstance(this);
-        RemoteViews views = new RemoteViews(this.getPackageName(), R.layout.widget);
-        for (int id : getAllWidgetIds(manager)) {
-            views.setViewVisibility(R.id.widgetLoading, View.GONE);
-            manager.partiallyUpdateAppWidget(id, views);
-        }
-
         clearingTimer = new ClearingTimer(this, STALE_DATA_TIMEOUT);
     }
 
