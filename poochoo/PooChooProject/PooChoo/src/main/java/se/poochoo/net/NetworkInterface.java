@@ -26,6 +26,15 @@ public class NetworkInterface extends Thread {
         NOT_FINISHED, // Not final state.
         SUCCESS,
     }
+    public static class NetworkException extends RuntimeException {
+        private final Status status;
+        public NetworkException(Status status) {
+            this.status = status;
+        }
+        public Status getStatus() {
+            return status;
+        }
+    }
     public static interface ResponseCallBack {
         public void handleResponse(SmartResponse response, Status status);
     }
@@ -182,14 +191,32 @@ public class NetworkInterface extends Thread {
     }
 
     public SmartResponse sendRequestSynchronous(SmartRequest.Builder request) {
-        if (httpContentLoader == null) {
-            httpContentLoader = new HttpContentLoader();
+        try {
+          return sendRequestSynchronousInternal(request);
+        } catch (NetworkException expected) {
+            throw expected;
+        } catch (Exception unexpected) {
+            throw new NetworkException(Status.UNKNOWN_ERROR);
+        }
+    }
+
+    private SmartResponse sendRequestSynchronousInternal(SmartRequest.Builder request) {
+        if (!NetworkPolicy.isConnectedToAnyNetwork(context)) {
+            throw new NetworkException(Status.NOT_CONNECTED);
         }
         if (!open) {
             throw new RuntimeException("Network is closed.");
         }
         request.setRequestHeader(buildHeader());
-        return new HttpContentLoader().sendRequest(request.build());
+        // TODO respect timeouts.
+        SmartResponse response = new HttpContentLoader().sendRequest(request.build());
+        if (response == null) {
+            throw new NetworkException(Status.TIMEOUT);
+        }
+        if (response.getListDataCount() == 0) {
+            throw new NetworkException(Status.EMPTY_RESPONSE);
+        }
+        return response;
     }
 
     public static void setlastSuccessfulRequest(PendingRequest lastSuccessfulRequest) {
