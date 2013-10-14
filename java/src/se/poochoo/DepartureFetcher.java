@@ -88,9 +88,10 @@ public class DepartureFetcher {
     // TODO: Support more threads, make code nicer.
     Thread extraThread = null;
 
+    int fetched = 0;
     for (int i = 0; i < stops.size(); i++) {
       RankedStop positionRanking = stops.get(i);
-      if (resultMap.size() >= maxStops) {
+      if (fetched >= maxStops) {
         break;
       }
       // For some reason we should not load this stop.
@@ -105,12 +106,13 @@ public class DepartureFetcher {
       if (response != null) {
         setStopLoaded(sid, response);
       }
+      fetched++;
       Debug.printFormat(getClass(), "Grabbing departures for %s", sid);
       if (extraThread == null 
           && (i != stops.size() -1) // Don't create thread if last stop.
           && VariableValues.getEnabledState(Variable.USE_EXTRA_WORKER_THREAD)) {
         Debug.printFormat(getClass(), "Created extra worker thread");
-        Statistics.report("workerThreadsCreated", 1);
+        Statistics.report("workerThreadsCreated");
         extraThread = loadStopDataInNewThread(resultMap, sid, explicitSelectors);
       } else {
         resultMap.put(sid, forSingleStop(sid, explicitSelectors));
