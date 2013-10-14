@@ -3,19 +3,12 @@ package se.poochoo.widget;
 import android.app.Service;
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
-import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.location.Location;
-import android.net.Uri;
 import android.os.Bundle;
-import android.os.IBinder;
-import android.preference.PreferenceManager;
-import android.util.Log;
 import android.view.View;
 import android.widget.RemoteViews;
 import android.widget.RemoteViewsService;
-import android.widget.Toast;
 
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GooglePlayServicesClient;
@@ -27,7 +20,12 @@ import java.util.List;
 import se.poochoo.R;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
-import se.poochoo.proto.Messages;
+import se.poochoo.proto.Messages.SmartResponse;
+import se.poochoo.proto.Messages.SmartRequest;
+import se.poochoo.proto.Messages.SmartListData;
+import se.poochoo.proto.Messages.ListItem;
+import se.poochoo.proto.Messages.DataSelector;
+import se.poochoo.proto.Messages.SelectionDeviceData;
 
 /**
  * Created by Erik on 2013-09-29.
@@ -41,12 +39,16 @@ public class WidgetService extends RemoteViewsService implements
     private SelectionUserDataSource dataStore;
     private LocationClient locationClient;
     private ClearingTimer clearingTimer;
-    private static List<Messages.SmartListData> listItems = new ArrayList<Messages.SmartListData>();
+    private static List<SmartListData> listItems = new ArrayList<SmartListData>();
     private long lastUpdate = 0;
 
     private static boolean userTriggered = false;
     public static void userAction() {
         userTriggered = true;
+    }
+
+    public static boolean isUserTriggered() {
+        return userTriggered;
     }
 
     @Override
@@ -56,7 +58,7 @@ public class WidgetService extends RemoteViewsService implements
         locationClient.connect();
     }
 
-    public boolean isPromoted(Messages.DataSelector selector) {
+    public boolean isPromoted(DataSelector selector) {
         return dataStore.isPromoted(selector);
     }
 
@@ -66,7 +68,7 @@ public class WidgetService extends RemoteViewsService implements
 
     public void maybeClearList() {
         if (needsUpdate()) {
-            listItems = new ArrayList<Messages.SmartListData>();
+            listItems = new ArrayList<SmartListData>();
             AppWidgetManager manager = AppWidgetManager.getInstance(this);
             RemoteViews views = new RemoteViews(this.getPackageName(), R.layout.widget);
             for (int id : getAllWidgetIds(manager)) {
@@ -91,16 +93,20 @@ public class WidgetService extends RemoteViewsService implements
     }
 
     private void loadNewItems() {
+        NetworkInterface.NetworkException savedException = null;
         if (userTriggered) {
             ensureDatabaseReady();
-            Messages.SmartResponse response = NetworkInterface.provider.get(this, false)
-                    .sendRequestSynchronous(buildRequest());
-            // TODO: Handle null response
+            try {
+                SmartResponse response = NetworkInterface.provider.get(this, false)
+                        .sendRequestSynchronous(buildRequest());
+                listItems = response.getListDataList();
+            } catch (NetworkInterface.NetworkException exception) {
+                savedException = exception;
+            }
             lastUpdate = System.currentTimeMillis();
-            listItems = response.getListDataList();
             this.userTriggered = false;
         } else if (listItems.size() > 0) {
-            listItems = new ArrayList<Messages.SmartListData>();
+            listItems = new ArrayList<SmartListData>();
         }
         AppWidgetManager manager = AppWidgetManager.getInstance(this);
         RemoteViews views = new RemoteViews(this.getPackageName(), R.layout.widget);
@@ -108,31 +114,34 @@ public class WidgetService extends RemoteViewsService implements
             views.setViewVisibility(R.id.widgetLoading, View.GONE);
             manager.partiallyUpdateAppWidget(id, views);
         }
+        if (savedException != null) {
+            throw savedException;
+        }
     }
 
-    private Messages.SelectionDeviceData.Position getPosition() {
+    private SelectionDeviceData.Position getPosition() {
         Location location = locationClient.isConnected() ?  locationClient.getLastLocation() : null;
         if (location == null) {
             return null;
         }
-        return Messages.SelectionDeviceData.Position.newBuilder()
+        return SelectionDeviceData.Position.newBuilder()
                 .setLat(location.getLatitude())
                 .setLng(location.getLongitude())
                 .setAccuracy((int) location.getAccuracy())
                 .build();
     }
 
-    private Messages.SmartRequest.Builder buildRequest() {
-        Messages.SelectionDeviceData.Position position = getPosition();
-        Messages.SmartRequest.Builder builder = Messages.SmartRequest.newBuilder()
+    private SmartRequest.Builder buildRequest() {
+        SelectionDeviceData.Position position = getPosition();
+        SmartRequest.Builder builder = SmartRequest.newBuilder()
                 .setUserSelection(dataStore.getAllStoredUserActions());
         if (position != null) {
-            builder.setDeviceData(Messages.SelectionDeviceData.newBuilder().setPosition(position));
+            builder.setDeviceData(SelectionDeviceData.newBuilder().setPosition(position));
         }
         return builder;
     }
 
-    public  List<Messages.SmartListData> getListData() {
+    public  List<SmartListData> getListData() {
         if (needsUpdate()) {
             loadNewItems();
         }
