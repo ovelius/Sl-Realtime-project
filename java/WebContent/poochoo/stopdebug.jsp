@@ -9,7 +9,12 @@ List<PositionMapping> list = null;
 PositionMapping stop = null;
 List<String> departures = null;
 if (request.getParameter("q") != null) {
-  list = PositionQuery.searchStopsByName(request.getParameter("q"), 10);
+  String q = request.getParameter("q");
+  if (q.matches("\\d+")) {
+    stop = PositionQuery.getAndVerifyMapping(Long.valueOf(q));
+  } else {
+    list = PositionQuery.searchStopsByName(q, 10);
+  }
 }
 if (request.getParameter("sid") != null) {
   stop = PositionQuery.getAndVerifyMapping(Long.valueOf(request.getParameter("sid")));
