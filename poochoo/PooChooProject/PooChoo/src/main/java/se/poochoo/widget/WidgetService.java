@@ -83,8 +83,8 @@ public class WidgetService extends RemoteViewsService implements
         return System.currentTimeMillis() - lastUpdate > STALE_DATA_TIMEOUT;
     }
 
-    private void ensureNetworkReady() {
-        if (dataStore == null) {
+    private void ensureDatabaseReady() {
+        if (dataStore == null || dataStore.isClosed()) {
             dataStore = new SelectionUserDataSource(this);
             dataStore.open();
         }
@@ -92,7 +92,7 @@ public class WidgetService extends RemoteViewsService implements
 
     private void loadNewItems() {
         if (userTriggered) {
-            ensureNetworkReady();
+            ensureDatabaseReady();
             Messages.SmartResponse response = NetworkInterface.provider.get(this, false)
                     .sendRequestSynchronous(buildRequest());
             // TODO: Handle null response

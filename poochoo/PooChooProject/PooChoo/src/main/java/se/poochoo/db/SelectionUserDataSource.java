@@ -32,6 +32,10 @@ public class SelectionUserDataSource {
         database = selectionUserDataDb.getWritableDatabase();
     }
 
+    public boolean isClosed() {
+        return !database.isOpen();
+    }
+
     private DepartureDataSelector fromCursor(Cursor cursor) {
         int multiplier = cursor.getInt(4);
         DepartureDataSelector.Builder departureBuilder = DepartureDataSelector.newBuilder();
