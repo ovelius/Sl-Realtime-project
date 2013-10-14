@@ -27,6 +27,7 @@ public class CardTicker {
     private final CountDownTimer timer;
     private final CardUI cardUI;
     private final CardHelper helper;
+    private boolean firstTick = true;
 
     /**
      * Create a ticker to update the cards with new data as time goes by.
@@ -49,8 +50,9 @@ public class CardTicker {
         this.cardUI = cards;
         this.timer = new CountDownTimer(reloadTime, tickDelay) {
             public void onTick(long millisUntilFinished) {
-                if (tick()) {
+                if (tick() || firstTick) {
                     cardUI.refresh();
+                    firstTick = false;
                 }
             }
             public void onFinish() {
@@ -82,13 +84,13 @@ public class CardTicker {
         int newSeconds = currentSeconds - secDiff;
         int newMinutes = newSeconds / 60;
         // TODO: i18n strings!
-        if (currentSeconds >= SECONDS_ABOUT_TO_DEPART && newSeconds <= SECONDS_ABOUT_TO_DEPART) {
-          return "About to depart";
-        } else if (newSeconds < SECONDS_REMOVE_CARD) {
+        if (newSeconds < SECONDS_REMOVE_CARD) {
           card.setTimeText("Departed");
           return REMOVE;
         } else if (newSeconds <= SECONDS_DEPARTED) {
           return "Departed";
+        } else if (newSeconds <= SECONDS_ABOUT_TO_DEPART) {
+          return "About to depart";
         } else if (newMinutes != currentMinutes && newMinutes > 0 && currentDepartureTime.contains(" ")) {
            // Tick down the minutes.
            card.setMinutesLeft(newMinutes);
@@ -99,7 +101,6 @@ public class CardTicker {
     }
 
     private boolean tick(DepartureCard card) {
-        String departureTime = card.getTimeText();
         int secondsLeft = card.getListData().getDisplayItem().getSecondsLeft();
         long now = System.currentTimeMillis();
         String newDepartureTime = getTickedDepartureTime(card, secondsLeft, now);
