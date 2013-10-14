@@ -70,7 +70,7 @@ public class ViewsFactory implements RemoteViewsService.RemoteViewsFactory {
 
         if (items.size() > i) {
             Intent intent = new Intent();
-            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
             intent.putExtra(DialogActivity.SMART_LIST_DATA_EXTRA, listData.toByteArray());
             views.setOnClickFillInIntent(R.id.wholerow, intent);
         }
