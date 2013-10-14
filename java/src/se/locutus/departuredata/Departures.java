@@ -33,7 +33,8 @@ import se.poochoo.proto.Messages.DataSelector;
 
 public class Departures {
 
-  private static final int EXPIRE_TIME_HAS_DEPARTURES = 30;
+  // CacheTime for stops that have no departures right now.
+  private static final int EXPIRE_TIME_HAS_DEPARTURES = 5*60;
 
   public static boolean FILTER_EXPIRED_DEPARTURES = true;
   protected ArrayList<Departure> departures = new ArrayList<Departure>();
