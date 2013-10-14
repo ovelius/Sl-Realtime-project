@@ -47,9 +47,6 @@ public class MainActivity extends Activity implements
     @Deprecated
     private SelectionUserDataSource dataStore;
     private boolean debugSetting;
-
-    @Deprecated
-    private CardUI mCardView;
     private CardHelper cardHelper;
 
     @Override
@@ -62,9 +59,6 @@ public class MainActivity extends Activity implements
 
         CardUI cardUI= (CardUI) findViewById(R.id.cardsview);
         cardUI.setSwipeable(true);
-        // We should not use mCardView.
-        mCardView = cardUI;
-
         cardHelper = new CardHelper(cardUI, this, locationClient, dataStore, this);
     }
 
@@ -190,7 +184,7 @@ public class MainActivity extends Activity implements
                 DialogHelper.showFeedbackDialog(this);
                 break;
             case R.id.action_refresh:
-                mCardView.clearCards();
+                cardHelper.clearCards();
                 cardHelper.loadDataFromServer();
                 break;
             case R.id.action_search:
