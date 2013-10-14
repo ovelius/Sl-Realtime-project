@@ -43,16 +43,21 @@ public class WidgetService extends RemoteViewsService implements
     private ClearingTimer clearingTimer;
     private static List<Messages.SmartListData> listItems = new ArrayList<Messages.SmartListData>();
     private long lastUpdate = 0;
-    private boolean debug = false;
+
     private static boolean userTriggered = false;
+    public static void userAction() {
+        userTriggered = true;
+    }
 
     @Override
     public void onCreate() {
         super.onCreate();
-        SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
-        debug = sharedPrefs.getBoolean("preference_debug", false);
         locationClient = new LocationClient(this, this, this);
         locationClient.connect();
+    }
+
+    public boolean isPromoted(Messages.DataSelector selector) {
+        return dataStore.isPromoted(selector);
     }
 
     private int[] getAllWidgetIds(AppWidgetManager manager) {
@@ -88,7 +93,6 @@ public class WidgetService extends RemoteViewsService implements
 
     private void loadNewItems() {
         if (userTriggered) {
-            Log.e(this.getClass().toString(), "Loading items on user request");
             ensureNetworkReady();
             Messages.SmartResponse response = NetworkInterface.provider.get(this, false)
                     .sendRequestSynchronous(buildRequest());
@@ -98,7 +102,6 @@ public class WidgetService extends RemoteViewsService implements
             this.userTriggered = false;
         } else if (listItems.size() > 0) {
             listItems = new ArrayList<Messages.SmartListData>();
-            Log.e(this.getClass().toString(), "Clearing list because it's too old");
         }
     }
 
@@ -118,9 +121,6 @@ public class WidgetService extends RemoteViewsService implements
         Messages.SelectionDeviceData.Position position = getPosition();
         Messages.SmartRequest.Builder builder = Messages.SmartRequest.newBuilder()
                 .setUserSelection(dataStore.getAllStoredUserActions());
-        if (debug) {
-            builder.setDebug(debug);
-        }
         if (position != null) {
             builder.setDeviceData(Messages.SelectionDeviceData.newBuilder().setPosition(position));
         }
@@ -128,9 +128,7 @@ public class WidgetService extends RemoteViewsService implements
     }
 
     public  List<Messages.SmartListData> getListData() {
-        Log.e(this.getClass().toString(), "Getting list data, user triggered is " + userTriggered);
         if (needsUpdate()) {
-            Log.e(this.getClass().toString(), "Need to update list");
             loadNewItems();
         }
         return listItems;
@@ -174,7 +172,6 @@ public class WidgetService extends RemoteViewsService implements
 
     private void setTimer() {
         if (clearingTimer != null) {
-            Log.e(this.getClass().toString(), "Cancel previous timer");
             clearingTimer.cancelTimer();
         }
 

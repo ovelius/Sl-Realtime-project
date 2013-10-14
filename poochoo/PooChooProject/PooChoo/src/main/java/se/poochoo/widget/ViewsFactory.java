@@ -47,8 +47,11 @@ public class ViewsFactory implements RemoteViewsService.RemoteViewsFactory {
     @Override
     public RemoteViews getViewAt(int i) {
         List<Messages.SmartListData> items = service.getListData();
+        Messages.SmartListData listData = items.get(i);
         RemoteViews views = CustomBaseAdapter.remoteViewsFromRowItem(
-                service, RowItem.fromListItemProto(items.get(i).getDisplayItem()));
+                service,
+                RowItem.fromListItemProto(listData.getDisplayItem()),
+                service.isPromoted(listData.getSelector()));
         if (items.size() > i) {
             Intent intent = new Intent();
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);

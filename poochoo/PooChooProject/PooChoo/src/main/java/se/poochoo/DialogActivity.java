@@ -24,6 +24,7 @@ import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.ListItem;
+import se.poochoo.widget.WidgetService;
 
 /**
  * Created by Theo on 2013-09-18.
@@ -74,6 +75,7 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         Intent result = new Intent();
         result.putExtra(LIST_SELECTOR, listDataItem.getSelector().toByteArray());
         setResult(RESULT_OK, result);
+        WidgetService.userAction();
     }
 
     private void configureBasicViews() {

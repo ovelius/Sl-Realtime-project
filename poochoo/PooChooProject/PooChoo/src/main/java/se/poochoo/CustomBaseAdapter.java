@@ -21,7 +21,7 @@ public class CustomBaseAdapter extends BaseAdapter {
     private Context context;
     private List<RowItem> rowItems;
 
-    public static RemoteViews remoteViewsFromRowItem(Context context, RowItem item) {
+    public static RemoteViews remoteViewsFromRowItem(Context context, RowItem item, boolean promoted) {
         RemoteViews row = new RemoteViews(context.getPackageName(), R.layout.widget_row);
         row.setTextViewText(R.id.directiontext, item.getdirectionText());
         row.setTextViewText(R.id.stationtext, item.getstationText());
@@ -29,7 +29,11 @@ public class CustomBaseAdapter extends BaseAdapter {
         row.setTextViewText(R.id.timetext, item.gettimeText());
         row.setImageViewResource(R.id.typeimage, item.gettypeImage());
         row.setTextViewText(R.id.rowdebugtext, item.getRowDebugText());
-        row.setViewVisibility(R.id.stardeparture, View.VISIBLE);
+        if (promoted) {
+            row.setViewVisibility(R.id.stardeparture, View.VISIBLE);
+        } else {
+            row.setViewVisibility(R.id.stardeparture, View.GONE);
+        }
         return row;
     }
 
