@@ -1,58 +1,82 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="fill_parent"
     android:layout_height="fill_parent"
+    >
+
+<RelativeLayout
+    android:layout_width="fill_parent"
+    android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:id="@+id/aboutBg">
-
-    <TextView
-        android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-        android:textAppearance="@android:style/TextAppearance.Holo.Large"
-        android:text="@string/app_name"
-        android:id="@+id/textView2" />
-
-    <LinearLayout
-        android:layout_width="fill_parent"
-        android:layout_height="75dp"
-        android:layout_gravity="left|center_vertical">
+    android:padding="10dp"
+    >
 
         <TextView
-            android:id="@+id/textView"
+            android:id="@+id/version"
             android:layout_width="wrap_content"
-            android:layout_height="fill_parent"
-            android:gravity="center_vertical"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentLeft="true"
             android:text="Version: "
-            style="@android:style/TextAppearance.Holo.Large" />
+            style="@android:style/TextAppearance.Holo.Medium" />
 
         <TextView
             android:id="@+id/versionName"
+            android:layout_below="@id/version"
+            android:layout_alignParentLeft="true"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
             android:text="Version"
-            android:layout_gravity="center"
-            style="@android:style/TextAppearance.Medium" />
-
-        <ImageView
-            android:layout_width="48dip"
-            android:layout_height="48dip"
-            android:gravity="center_vertical"
-            android:src="@drawable/alpha"
-            android:layout_gravity="center_vertical" />
-    </LinearLayout>
+            style="@android:style/TextAppearance.Large" />
 
     <TextView
+        android:id="@+id/madeBy"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="By Theo Franzén and Erik Övelius"
-        android:layout_gravity="center_horizontal|bottom"
+        android:layout_below="@+id/versionName"
+        android:text="Made by:"
+        style="@android:style/TextAppearance.Holo.Medium"
+        android:layout_marginTop="10dp"
+        />
+
+
+    <TextView
+        android:id="@+id/ownCredits"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/madeBy"
+        android:text="Theo Franzén and Erik Övelius"
         style="@android:style/TextAppearance.Holo.Large" />
 
     <TextView
+        android:id="@+id/otherCredits"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Contains code from CardsUI under Apache license"
-        android:layout_gravity="center_horizontal|bottom" />
+        android:layout_below="@+id/ownCredits"
+        android:text="Credits:"
+        style="@android:style/TextAppearance.Holo.Medium"
+        android:layout_marginTop="10dp"
+        />
 
-</LinearLayout>
+    />
+
+    <TextView
+        android:id="@+id/cardsCredits"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/otherCredits"
+        android:text="Contains code from CardsUI under Apache license"
+        />
+
+</RelativeLayout>
+
+    <ImageView
+        android:layout_width="100px"
+        android:layout_height="100px"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentLeft="true"
+        android:id="@+id/versionImage"
+        android:src="@drawable/alpha"
+        android:onClick="trainPressed"/>
+
+</RelativeLayout>
