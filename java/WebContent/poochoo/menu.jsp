@@ -37,6 +37,7 @@ $(document).ready(function(){
   <li><a href="./dashboard.jsp" target="content">Variable dashboard</a></li>
   <li><a href="./graphboard.jsp" target="content">Server graphs</a></li>
   <li><a href="./stopdebug.jsp" target="content">Debug a stop</a></li>
+  <li><a href="./logs.jsp" target="content">Server logs</a></li>
 </ul>
   <img id="footer" width="200" style="position:aboslute; bottom 5px;">
 </body>

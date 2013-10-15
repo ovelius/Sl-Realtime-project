@@ -41,7 +41,7 @@ public class Debug {
   }
 
   private static boolean debug = false;
-  private static HashSet<String> debugOnly = new HashSet<String>();
+  public static final HashSet<String> debugOnly = new HashSet<String>();
 
   static {
     debugOnly.add(Debug.class.getSimpleName());
@@ -79,6 +79,7 @@ public class Debug {
     }
   }
 
+  @Deprecated
   public static void print(Class<?> logClass, String s) {
     if (logged(logClass)) {
       System.err.println(logClass.getSimpleName()+": "+s);

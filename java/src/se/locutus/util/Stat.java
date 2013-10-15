@@ -97,9 +97,14 @@ public class Stat implements RPCStat  {
     return inst.pooChooMinuteSamples;
   }
 
+  /**
+   * Grab a piece of the server log.
+   * @param map for storing the log.
+   * @param offsetKB how many kB to grab.
+   */
   public static void getTailLog(Map<String,String> map, int offsetKB) {
     File f1 = new File("./logs/catalina.out");
-    File f2 = new File("catallina.out");
+    File f2 = new File("catalina.out");
     File f3 = new File("../logs/catalina.out");
     File logfile = null;
     if(f1.exists()) {
