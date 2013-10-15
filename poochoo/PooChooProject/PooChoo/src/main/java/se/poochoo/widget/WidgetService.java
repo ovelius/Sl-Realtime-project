@@ -170,7 +170,7 @@ public class WidgetService extends RemoteViewsService implements
     @Override
     public RemoteViewsFactory onGetViewFactory(Intent intent) {
         if (viewsFactory == null) {
-            this.viewsFactory = new ViewsFactory(this);
+            this.viewsFactory = new ViewsFactory(this, locationClient);
         }
         return viewsFactory;
     }

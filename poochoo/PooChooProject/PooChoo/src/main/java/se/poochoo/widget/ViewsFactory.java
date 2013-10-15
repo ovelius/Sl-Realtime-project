@@ -9,6 +9,7 @@ import android.widget.RemoteViewsService;
 import android.widget.Toast;
 
 import com.google.android.gms.internal.r;
+import com.google.android.gms.location.LocationClient;
 
 import java.util.List;
 
@@ -26,9 +27,11 @@ import se.poochoo.proto.Messages;
 public class ViewsFactory implements RemoteViewsService.RemoteViewsFactory {
     private WidgetService service;
     private NetworkInterface.NetworkException currentException;
+    private final LocationClient locationClient;
 
-    public ViewsFactory(WidgetService service) {
-      this.service = service;
+    public ViewsFactory(WidgetService service, LocationClient locationClient) {
+        this.service = service;
+        this.locationClient = locationClient;
     }
 
     @Override
@@ -99,14 +102,49 @@ public class ViewsFactory implements RemoteViewsService.RemoteViewsFactory {
 
     public RemoteViews buildErrorViews() {
         RemoteViews row = new RemoteViews(service.getPackageName(), R.layout.widget_row);
+
+        row.setViewVisibility(R.id.directiontext, View.GONE);
+        row.setViewVisibility(R.id.stationtext, View.GONE);
+        row.setViewVisibility(R.id.stardeparture, View.GONE);
+        row.setViewVisibility(R.id.timetext, View.GONE);
+        row.setViewVisibility(R.id.widgeterrormessage, View.VISIBLE);
+
         switch (currentException.getStatus()) {
-            // TODO(Theo): Build all error messages.
-            default:
-                row.setTextViewText(R.id.directiontext, "oogedy boogedy");
-                row.setTextViewText(R.id.stationtext, "boo");
-                row.setTextViewText(R.id.timetext, "if you see arnie");
+            /*case UNKNOWN_ERROR:
+                row.setTextViewText(R.id.timetext, "UNKNOWN_ERROR");
                 row.setImageViewResource(R.id.typeimage, R.drawable.icon_error_bug);
-                row.setViewVisibility(R.id.stardeparture, View.GONE);
+                break;*/
+            case EMPTY_RESPONSE:
+                if (locationClient.isConnected() &&  locationClient.getLastLocation() == null) {
+                    //not even close to a position on the user :/
+                    row.setImageViewResource(R.id.typeimage, R.drawable.icon_error_noposition);
+                    row.setTextViewText(R.id.widgeterrormessage, "We dont seem to be able to locate you. Try again after turning on WiFi and/or GPS, thanks.");
+                    break;
+                } else {
+                    row.setImageViewResource(R.id.typeimage, R.drawable.icon_error_nodepartures);
+                    row.setTextViewText(R.id.widgeterrormessage, "We were not able to find any departures that match you location, the time or your search request. Please try again later");
+                    break;
+                }
+            case TIMEOUT:
+                row.setTextViewText(R.id.widgeterrormessage, "We seem to be having problem talking to the server. Please try again later");
+                row.setImageViewResource(R.id.typeimage, R.drawable.icon_error_serverdown);
+                break;
+            case NOT_CONNECTED:
+                row.setTextViewText(R.id.widgeterrormessage, "Were not able to connect to the internet. Please turn on mobile data/WiFi and try again.");
+                row.setImageViewResource(R.id.typeimage, R.drawable.icon_error_badsignal);
+                break;
+            /*case NOT_FINISHED:
+                row.setTextViewText(R.id.timetext, "NOT_FINISHED");
+                row.setImageViewResource(R.id.typeimage, R.drawable.icon_error_bug);
+                break;*/
+            /*case SUCCESS:
+                row.setTextViewText(R.id.timetext, "SUCCESS");
+                row.setImageViewResource(R.id.typeimage, R.drawable.icon_error_bug);
+                break;*/
+            default:
+                row.setTextViewText(R.id.widgeterrormessage, "We are squaching bugs as they come but seem to have missed this one. Please report or try again later.");
+                row.setImageViewResource(R.id.typeimage, R.drawable.icon_error_bug);
+                break;
         }
         return row;
     }
