@@ -48,17 +48,24 @@ public class VariableValues {
 
   private static HashMap<Variable, Integer> scoreValues = new HashMap<Variable, Integer>();
 
-  static {
+  private static void loadValues() {
     for (Variable type : Variable.values()) {
       scoreValues.put(type, type.VALUE);
     }
+    getScoreValues();
   }
 
   public static int getCurrentScoreFor(Variable type) {
+    if (scoreValues.size() == 0) {
+      loadValues();
+    }
     return scoreValues.get(type);
   }
 
   public static boolean getEnabledState(Variable type) {
+    if (scoreValues.size() == 0) {
+      loadValues();
+    }
     return scoreValues.get(type) != 0;
   }
 
