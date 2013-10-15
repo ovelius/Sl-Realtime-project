@@ -10,11 +10,14 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.google.common.collect.Sets;
+
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.Departure;
 import se.locutus.util.Debug;
 import se.locutus.util.Distance;
 import se.locutus.util.ExceptionTracker;
+import se.poochoo.Statistics;
 
 public class PositionMapping {
   private static String DEPARTURES = "SELECT * FROM departures WHERE sid = ?";
@@ -190,7 +193,16 @@ public class PositionMapping {
     }
   }
 
-  public void storeDepartures(Collection<String> list) {
+  public void storeDepartures(Collection<String> list, boolean dedup) {
+    if (dedup) {
+      int initial = list.size();
+      list = Sets.difference(Sets.newHashSet(list), Sets.newHashSet(getDepartures()));
+      if (list.size() < initial) {
+        Statistics.report("dedupeDeparturesNotSaved", (initial - list.size()));
+      }
+    }
+    Debug.printFormat(getClass(), "Storing departures for %s deduped %s, departures: '%s'",
+        sid, dedup, list);
     for(String dep : list) {
       try{
         Connection connection = SQLWrapper.getConnection();

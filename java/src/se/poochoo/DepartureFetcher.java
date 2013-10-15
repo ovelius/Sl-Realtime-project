@@ -50,10 +50,10 @@ public class DepartureFetcher {
     PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
     MetroDepartures metroDepartures = null;
     boolean loadMetro = loadMetro(sid, explicitSelectors); 
-    // TODO: If this is an explicit selection, we would be able to utilize caching better.
     Departures departures =
         SynchronousDataFetcher.getDepartureInstance().get(String.valueOf(sid), explicitSelectors);
     if (loadMetro && (!mapping.isTrafficSet() || mapping.hasTrafficType(TrafficType.METRO))) {
+      Statistics.report("loadMetroForStop");
       metroDepartures = (MetroDepartures) SynchronousDataFetcher.getMetroInstance()
           .get(String.valueOf(sid));
     }

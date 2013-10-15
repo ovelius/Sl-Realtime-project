@@ -7,8 +7,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 
-
-
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
@@ -89,7 +87,7 @@ public class Departures {
         departureSet.remove("' '");
         if (departureSet.size() > 0) {
           Statistics.report("updateStopDeparturesOnLoad");
-          mapping.storeDepartures(departureSet);
+          mapping.storeDepartures(departureSet, true);
         }
       }
     }
@@ -152,7 +150,8 @@ public class Departures {
     if (update) {
       Statistics.report("updateStopDepartures");
       mapping.storeDepartures(
-          Sets.difference(sortedDepartureSet, ImmutableSet.copyOf(cachedDeps)));
+          Sets.difference(sortedDepartureSet, ImmutableSet.copyOf(cachedDeps)),
+          false);
     }
 
     ArrayList<String> ls = new ArrayList<String>();
