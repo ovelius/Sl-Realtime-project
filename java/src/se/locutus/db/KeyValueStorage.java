@@ -49,6 +49,7 @@ public class KeyValueStorage {
       if (rs.next()) {
         return rs.getString("value");
       }
+      connection.close();
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
       throw new RuntimeException(e);
@@ -71,6 +72,7 @@ public class KeyValueStorage {
           result.put(key, rs.getString("value"));
         }
       }
+      connection.close();
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
       throw new RuntimeException(e);
