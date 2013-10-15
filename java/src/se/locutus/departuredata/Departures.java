@@ -19,6 +19,7 @@ import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.SQLWrapper;
+import se.locutus.db.StopDataDedup;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.Clock;
 import se.locutus.util.Constants;
@@ -42,14 +43,16 @@ public class Departures {
   protected String stopAreaName;
 
   public Departures(String siteId) {
-    String uri = buildURI(siteId);
+    sid = Long.parseLong(siteId);
+    sid = maybeTranslateToOtherSid(sid);
+    String uri = buildURI(sid);
     Document doc = DocumentManager.getDocument(uri);
 
     createTime = Clock.currentTimeMillis();
     NodeList nodes = doc.getElementsByTagName("DPS");
     Node main = nodes.item(0);
     nodes = main.getChildNodes();
-    sid = Long.parseLong(siteId);
+   
 
     for (int i =0; i<nodes.getLength(); i++) {
       Node node = nodes.item(i);
@@ -69,6 +72,13 @@ public class Departures {
       }
     }
     checkForNewDepartures();
+  }
+
+  private long maybeTranslateToOtherSid(long sid) {
+    if (StopDataDedup.getInstance().hasMapping(sid, false)) {
+      sid = StopDataDedup.getInstance().getMapping(sid, false);
+    }
+    return sid;
   }
 
   private void checkForNewDepartures() {
@@ -223,7 +233,7 @@ public class Departures {
     return dep1;
   }
 
-  private static String buildURI(String siteId) {
+  private static String buildURI(long siteId) {
     StringBuilder b = new StringBuilder(Constants.URI_REALTIME);
     b.append(siteId);
     b.append("&timeWindow=60");

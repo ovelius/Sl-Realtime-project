@@ -11,6 +11,7 @@ import org.w3c.dom.NodeList;
 import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
+import se.locutus.db.StopDataDedup;
 import se.locutus.db.TrafficTypes;
 import se.locutus.util.Clock;
 import se.locutus.util.Constants;
@@ -27,7 +28,9 @@ public class MetroDepartures extends Departures {
   public MetroDepartures(String siteId) {
     super();
     try {
-      Document doc = DocumentManager.getDocument(buildURI(siteId));
+      sid = Long.valueOf(siteId);
+      sid = maybeTranslateToOtherSid(sid);
+      Document doc = DocumentManager.getDocument(buildURI(sid));
       createTime = Clock.currentTimeMillis();
 
       NodeList nodes = doc.getElementsByTagName("Departure"); // Root element.
@@ -75,7 +78,14 @@ public class MetroDepartures extends Departures {
     };
   }
 
-  private static String buildURI(String siteId) {
+  private long maybeTranslateToOtherSid(long sid) {
+    if (StopDataDedup.getInstance().hasMapping(sid, true)) {
+      sid = StopDataDedup.getInstance().getMapping(sid, true);
+    }
+    return sid;
+  }
+
+  private static String buildURI(long siteId) {
     StringBuilder b = new StringBuilder(Constants.URI_METRO);
     b.append(siteId);
     return b.toString();
