@@ -18,6 +18,8 @@ if (request.getParameter("q") != null) {
 }
 if (request.getParameter("sid") != null) {
   stop = PositionQuery.getAndVerifyMapping(Long.valueOf(request.getParameter("sid")));
+}
+if (stop != null) {
   departures = stop.getDepartures();
 }
 if (stop != null && request.getParameter("clearTrafficType") != null) {
