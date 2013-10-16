@@ -2,6 +2,7 @@ package se.locutus.db;
 
 import java.util.Map;
 
+import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
 
 import se.locutus.util.Debug;
@@ -51,6 +52,10 @@ public class StopDataDedup {
       }
       Debug.printFormat(getClass(), "Put '%s' -> '%s'", key, entry.getValue());
     }
+  }
+
+  public Map<String, Long> getAll() {
+    return ImmutableMap.copyOf(stopToStopMapping);
   }
 
   public boolean hasMapping(long sid, boolean metro) {

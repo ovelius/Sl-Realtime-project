@@ -28,6 +28,27 @@ if (stop != null && request.getParameter("clearTrafficType") != null) {
 if (stop != null && request.getParameter("clearDepartures") != null) {
   stop.deleteAllDepartures();
 }
+if (stop != null && request.getParameter("toSid") != null) {
+  boolean metro = "on".equals(request.getParameter("metro"));
+  if ("remove".equals(request.getParameter("toSid"))) {
+    StopDataDedup.getInstance().remove(stop.getSid(), metro);
+  } else {
+    Long toSid = Long.valueOf(request.getParameter("toSid"));
+    StopDataDedup.getInstance().add(stop.getSid(), metro, toSid);
+  }
+}
+
+Map<String, Long> allDedupData = null;
+if (stop == null) {
+  allDedupData = StopDataDedup.getInstance().getAll();
+}
+
+Long metroMapped = null;
+Long departureMapped = null;
+if (stop != null) {
+  metroMapped = StopDataDedup.getInstance().getMapping(stop.getSid(), true);
+  departureMapped = StopDataDedup.getInstance().getMapping(stop.getSid(), false);
+}
 %>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -103,6 +124,18 @@ function redirWithConfirm(name, value) {
   <% } %>
 <% } %>
 
+<% if (allDedupData != null) { %>
+<h2>All stop dedup data</h2>
+<table id="box-table-a">
+<%for (Map.Entry<String, Long> entry : allDedupData.entrySet())  { %>
+  <tr>
+    <th><%=entry.getKey()%></th>
+    <td><%=entry.getValue()%></td>
+  <tr>
+<%} %>
+</table>
+<% } %>
+
 <% if (stop != null)  { %>
 <h2>Stop information</h2>
 <script type="text/javascript">
@@ -118,6 +151,15 @@ function showOnMap() {
 <table id="box-table-a">
   <tr>
    <th>Id</th><td><a href="?sid=<%=stop.getSid()%>"><%=stop.getSid()%></a></td>
+  </tr>
+  <tr>
+   <th>Aliases</th>
+     <td>
+       Departure: <a href="?sid=<%=departureMapped%>"><%=departureMapped%></a>
+       (<a href="?toSid=remove&sid=<%=stop.getSid()%>">remove</a>)<br/>
+       Metro: <a href="?sid=<%=metroMapped%>"><%=metroMapped%></a>
+       (<a href="?metro=on&toSid=remove&sid=<%=stop.getSid()%>">remove</a>)<br/>
+     </td>
   </tr>
   <tr>
    <th>Name</th><td><%=stop.getName()%></td>
@@ -172,6 +214,17 @@ function showOnMap() {
    </td>
   </tr>
 </table>
+<h2>Create alias</h2>
+<form method="get">
+<input type="hidden" name="sid" value="<%=stop.getSid()%>" />
+<table id="box-table-a">
+  <tr>
+    <th>To Sid</th><td><input name="toSid" /></td>
+    <th>Metro?</th><td><input type="checkbox" name="metro" /></td>
+  </tr>
+</table>
+<input type="submit"/>
+</form>
 <div id="map"></div>
 <% } %>
 </body>
