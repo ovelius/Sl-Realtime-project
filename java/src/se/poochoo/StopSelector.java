@@ -89,6 +89,7 @@ public class StopSelector {
             ? stops.get(sid)
             :  new RankedStop(PositionQuery.getAndVerifyMapping(sid));
         positionRanking.addMatch(Matches.USER_PROMOTION);
+        StopPopularity.getInstance().reportPromotedPopularity(sid);
         stops.put(sid, positionRanking);
       }
     }
@@ -106,6 +107,7 @@ public class StopSelector {
     ArrayList<RankedStop> stopList = new ArrayList<RankedStop>();
     for (DataSelector selector : selectors) {
       stopList.add(new RankedStop(PositionQuery.getAndVerifyMapping(selector.getSid())));
+      StopPopularity.getInstance().reportPopularity(selector.getSid());
     }
     return stopList;
   }
