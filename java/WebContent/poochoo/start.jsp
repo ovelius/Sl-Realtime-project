@@ -67,7 +67,7 @@ List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
   <tr>
     <td><%=entry.getKey()%></td>
     <td>
-      <a href="./stopdebug?sid=<%=entry.getValue()%>">
+      <a href="./stopdebug.jsp?sid=<%=entry.getValue()%>">
       <%=PositionQuery.getAndVerifyMapping(entry.getValue())%></a>
     </td>
   <tr>
@@ -84,7 +84,7 @@ List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
   <tr>
     <td><%=entry.getKey()%></td>
     <td>
-      <a href="./stopdebug?sid=<%=entry.getValue()%>">
+      <a href="./stopdebug.jsp?sid=<%=entry.getValue()%>">
       <%=PositionQuery.getAndVerifyMapping(entry.getValue())%></a>
     </td>
   <tr>
