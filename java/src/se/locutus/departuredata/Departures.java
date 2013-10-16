@@ -19,7 +19,6 @@ import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.SQLWrapper;
-import se.locutus.db.StopDataDedup;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.Clock;
 import se.locutus.util.Constants;
@@ -42,9 +41,8 @@ public class Departures {
   protected long sid;
   protected String stopAreaName;
 
-  public Departures(String siteId) {
-    sid = Long.parseLong(siteId);
-    sid = maybeTranslateToOtherSid(sid);
+  public Departures(long sid) {
+    this.sid = sid;
     String uri = buildURI(sid);
     Document doc = DocumentManager.getDocument(uri);
 
@@ -72,13 +70,6 @@ public class Departures {
       }
     }
     checkForNewDepartures();
-  }
-
-  private long maybeTranslateToOtherSid(long sid) {
-    if (StopDataDedup.getInstance().hasMapping(sid, false)) {
-      sid = StopDataDedup.getInstance().getMapping(sid, false);
-    }
-    return sid;
   }
 
   private void checkForNewDepartures() {
@@ -153,8 +144,9 @@ public class Departures {
     }
 
     Debug.printFormat(this.getClass(),
-        "Found %s departures. Update: %s",
+        "Found %s departures for %s. Update: %s",
         sortedDepartureSet.size(),
+        sid,
         update);
 
     if (update) {

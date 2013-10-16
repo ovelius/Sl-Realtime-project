@@ -72,7 +72,7 @@ public class PositionMappingTest {
     assertFalse(m.isTrafficSet());
 
     mockNextDocumentFromFile("./testdata/metro.XML");
-    new MetroDepartures("1002");
+    new MetroDepartures(1002);
     m = new PositionMapping(1002);
     assertEquals(3, m.getTrafficTypes());
     SQLWrapper.close();
@@ -89,7 +89,7 @@ public class PositionMappingTest {
     assertFalse(m.isTrafficSet());
 
     mockNextDocumentFromFile("./testdata/deps.XML");
-    new MetroDepartures("1002");
+    new MetroDepartures(1002);
     m = new PositionMapping(1002);
     assertEquals(1, m.getTrafficTypes());
     SQLWrapper.close();

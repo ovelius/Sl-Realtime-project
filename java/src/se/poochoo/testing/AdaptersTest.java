@@ -45,7 +45,7 @@ public class AdaptersTest {
   @Test
   public void testSingleMetro() {
     mockNextDocumentFromFile("./testdata/metro.XML");
-    MetroDepartures metros = new MetroDepartures("11");
+    MetroDepartures metros = new MetroDepartures(11);
     MetroDeparture metro = (MetroDeparture)metros.getDepartures().get(0);
 
     SmartListData listData =
@@ -111,7 +111,7 @@ public class AdaptersTest {
     long currentTime = Departure.TIMESTAMP.parse(mockTime).getTime();
     Clock.setTimeForTest(currentTime);
     mockNextDocumentFromFile("./testdata/metro.XML");
-    MetroDepartures metros = new MetroDepartures("11");
+    MetroDepartures metros = new MetroDepartures(11);
     MetroDeparture metro = (MetroDeparture)metros.getDepartures().get(0);
  
     List<SmartListData.Builder> listDataList = new ArrayList<SmartListData.Builder>();
@@ -166,7 +166,7 @@ public class AdaptersTest {
     long currentTime = Departure.TIMESTAMP.parse(mockTime).getTime();
     Clock.setTimeForTest(currentTime);
     mockNextDocumentFromFile("./testdata/metro.XML");
-    MetroDepartures metros = new MetroDepartures("11");
+    MetroDepartures metros = new MetroDepartures(11);
     MetroDeparture metro = (MetroDeparture)metros.getDepartures().get(0);
  
     List<SmartListData.Builder> listDataList = new ArrayList<SmartListData.Builder>();
@@ -218,7 +218,7 @@ public class AdaptersTest {
   @Test
   public void testMultipleSpaces() {
     mockNextDocumentFromFile("./testdata/metro.XML");
-    MetroDepartures metros = new MetroDepartures("11");
+    MetroDepartures metros = new MetroDepartures(11);
     MetroDeparture metro = (MetroDeparture)metros.getDepartures().get(3);
 
     List<SmartListData.Builder> listDataList = new ArrayList<SmartListData.Builder>();

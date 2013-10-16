@@ -6,6 +6,7 @@ import java.util.Map;
 
 import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
+import se.locutus.db.StopDataDedup;
 import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.Departures;
 import se.locutus.departuredata.MetroDeparture;
@@ -31,13 +32,21 @@ public class SynchronousDataFetcher {
     return metroFetcher;
   }
 
-  private HashMap<String, Object>  locks = new HashMap<String, Object>();
-  private HashMap<String, Departures> cache = new HashMap<String, Departures>();
+  private HashMap<Long, Object>  locks = new HashMap<Long, Object>();
+  private HashMap<Long, Departures> cache = new HashMap<Long, Departures>();
   private int requestCounter = 0;
   private boolean metro = false;
 
   private SynchronousDataFetcher(boolean metro) {
     this.metro = metro;
+  }
+
+  private long maybeTranslateToOtherSid(String siteId) {
+    long sid = Long.valueOf(siteId);
+    if (StopDataDedup.getInstance().hasMapping(sid, metro)) {
+      sid = StopDataDedup.getInstance().getMapping(sid, metro);
+    }
+    return sid;
   }
 
   public void getMetroJSON(HashMap<String, Object> map, String siteId,
@@ -124,15 +133,16 @@ public class SynchronousDataFetcher {
   private Departures getSubwayDeparture(String siteId, int index) {
     return get(siteId, null, index);
   }
-  private Departures get(String siteId, String[] dep, int index) {
-    Departures deps = cache.get(siteId);
+  private Departures get(String oldSiteId, String[] dep, int index) {
+    long sid = maybeTranslateToOtherSid(oldSiteId);
+    Departures deps = cache.get(sid);
     if (deps == null) {
       Stat.miss();
-      return fetchFromRemoteServer(siteId);
+      return fetchFromRemoteServer(sid);
     } else if (metro && ((MetroDepartures)deps).hasExpired(index) ||
               (!metro && deps.hasExpired(dep))) {
       Stat.miss();
-      return fetchFromRemoteServer(siteId);
+      return fetchFromRemoteServer(sid);
     } else {
       Stat.hit();
       return deps;
@@ -140,13 +150,14 @@ public class SynchronousDataFetcher {
   }
 
   public Departures get(String siteId, List<DataSelector> selectors) {
-    Departures deps = cache.get(siteId);
+    long sid = maybeTranslateToOtherSid(siteId);
+    Departures deps = cache.get(sid);
     if (deps == null) {
       Stat.miss();
-      return fetchFromRemoteServer(siteId);
+      return fetchFromRemoteServer(sid);
     } else if (deps.hasExpired(selectors)) {
       Stat.miss();
-      return fetchFromRemoteServer(siteId);
+      return fetchFromRemoteServer(sid);
     } else {
       Stat.hit();
       return deps;
@@ -157,19 +168,19 @@ public class SynchronousDataFetcher {
     cache.clear();
   }
 
-  private Departures fetchFromRemoteServer(String siteId) {
+  private Departures fetchFromRemoteServer(long sid) {
     Debug.print(SynchronousDataFetcher.class, "Getting lock...");
-    Object siteLock = locks.get(siteId);
+    Object siteLock = locks.get(sid);
     if (siteLock == null) {
       siteLock = new Object();
-      locks.put(siteId, siteLock);
+      locks.put(sid, siteLock);
 
       Departures deps = null;
       try {
         if (metro)
-          deps = new MetroDepartures(siteId);
+          deps = new MetroDepartures(sid);
         else 
-          deps = new Departures(siteId);
+          deps = new Departures(sid);
       } catch(Exception e) {
         ExceptionTracker.reportException(e);
         Debug.print(SynchronousDataFetcher.class,
@@ -178,8 +189,8 @@ public class SynchronousDataFetcher {
       }
       requestCounter++;
 
-      cache.put(siteId, deps);
-      locks.remove(siteId);
+      cache.put(sid, deps);
+      locks.remove(sid);
 
       synchronized(siteLock) {
         siteLock.notifyAll();
@@ -195,8 +206,8 @@ public class SynchronousDataFetcher {
           return null;
         }
       }
-      locks.remove(siteId); // Make sure lock is not persisted.
-      return cache.get(siteId);
+      locks.remove(sid); // Make sure lock is not persisted.
+      return cache.get(sid);
     }
   }
 }

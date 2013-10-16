@@ -46,7 +46,7 @@ public class MetroDeparturesTest {
   @Test
   public void testMetroBasics() {
     mockNextDocumentFromFile("./testdata/metro.XML");
-    MetroDepartures md = new MetroDepartures("9999");
+    MetroDepartures md = new MetroDepartures(9999);
     printDeparture(md);
     assertEquals(4, md.getDepartures().size());
     MetroDeparture md1 = (MetroDeparture) md.getDepartures().get(0);
@@ -75,7 +75,7 @@ public class MetroDeparturesTest {
   @Test
   public void testMetroTimes() {
     mockNextDocumentFromFile("./testdata/metro2.XML");
-    MetroDepartures md = new MetroDepartures("9999");
+    MetroDepartures md = new MetroDepartures(9999);
     printDeparture(md);
     assertEquals(2, md.getDepartures().size());
     MetroDeparture md1 = (MetroDeparture) md.getDepartures().get(0);
@@ -94,7 +94,7 @@ public class MetroDeparturesTest {
   @Test
   public void testMetroShortTrain() {
     mockNextDocumentFromFile("./testdata/metro3.XML");
-    MetroDepartures md = new MetroDepartures("9999");
+    MetroDepartures md = new MetroDepartures(9999);
     printDeparture(md);
     assertEquals(2, md.getDepartures().size());
     MetroDeparture md1 = (MetroDeparture) md.getDepartures().get(0);

@@ -11,7 +11,6 @@ import org.w3c.dom.NodeList;
 import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
-import se.locutus.db.StopDataDedup;
 import se.locutus.db.TrafficTypes;
 import se.locutus.util.Clock;
 import se.locutus.util.Constants;
@@ -25,11 +24,10 @@ public class MetroDepartures extends Departures {
     throw new RuntimeException("Dont use this!");
   }
 
-  public MetroDepartures(String siteId) {
+  public MetroDepartures(long sid) {
     super();
     try {
-      sid = Long.valueOf(siteId);
-      sid = maybeTranslateToOtherSid(sid);
+      this.sid = sid;
       Document doc = DocumentManager.getDocument(buildURI(sid));
       createTime = Clock.currentTimeMillis();
 
@@ -58,7 +56,7 @@ public class MetroDepartures extends Departures {
       }
 
       PositionMapping m =
-          PositionQuery.getAndVerifyMapping(Long.parseLong(siteId));
+          PositionQuery.getAndVerifyMapping(sid);
       if (m != null) {
         boolean hasMetro = departures.size() > 0;
         // This stop has metro.
@@ -76,13 +74,6 @@ public class MetroDepartures extends Departures {
           "Error loading metro departures:" + e.getMessage());
       e.printStackTrace();
     };
-  }
-
-  private long maybeTranslateToOtherSid(long sid) {
-    if (StopDataDedup.getInstance().hasMapping(sid, true)) {
-      sid = StopDataDedup.getInstance().getMapping(sid, true);
-    }
-    return sid;
   }
 
   private static String buildURI(long siteId) {

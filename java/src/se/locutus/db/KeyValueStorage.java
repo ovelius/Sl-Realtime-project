@@ -75,7 +75,7 @@ public class KeyValueStorage {
       connection.close();
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
-      throw new RuntimeException(e);
+      e.printStackTrace();
     }
     Debug.printFormat(getClass(), "Fetched %s KV entries", result.size());
     return result;
