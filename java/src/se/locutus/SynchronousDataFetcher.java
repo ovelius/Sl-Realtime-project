@@ -16,6 +16,7 @@ import se.locutus.util.Content;
 import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
 import se.locutus.util.Stat;
+import se.poochoo.Statistics;
 import se.poochoo.proto.Messages.DataSelector;
 
 public class SynchronousDataFetcher {
@@ -44,6 +45,7 @@ public class SynchronousDataFetcher {
   private long maybeTranslateToOtherSid(String siteId) {
     long sid = Long.valueOf(siteId);
     if (StopDataDedup.getInstance().hasMapping(sid, metro)) {
+      Statistics.report("changedLoadedStopDueToAlias");
       sid = StopDataDedup.getInstance().getMapping(sid, metro);
     }
     return sid;
