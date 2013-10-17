@@ -86,7 +86,7 @@ public class MainActivity extends Activity implements
     public void onResume() {
         super.onResume();
         SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
-        debugSetting = sharedPrefs.getBoolean("preference_debug", true);
+        debugSetting = sharedPrefs.getBoolean("preference_debug", false);
     }
 
     private SelectionDeviceData.Position getPosition() {
@@ -207,21 +207,18 @@ public class MainActivity extends Activity implements
                 Intent communityintent = new Intent(Intent.ACTION_VIEW);
                 communityintent.setData(Uri.parse(url));
                 startActivity(communityintent);
-
                 break;
 
             case R.id.action_share:
-                Toast.makeText(this, "Action action_share_app selected", Toast.LENGTH_SHORT)
+                Toast.makeText(this, "Share app selected, but not implemented :)", Toast.LENGTH_SHORT)
                         .show();
                 break;
 
             default:
                 break;
         }
-
         return super.onOptionsItemSelected(item);
     }
-
 
     @Override
     public void onConnected(Bundle bundle) {

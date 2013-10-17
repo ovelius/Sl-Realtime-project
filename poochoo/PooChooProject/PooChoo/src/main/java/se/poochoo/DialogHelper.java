@@ -44,9 +44,8 @@ public class DialogHelper {
                 .setCancelable(true)
                 .setPositiveButton(R.string.betaDialogButtonRight, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
-                        String gotString = gotText.getText().toString();
-                        String wantedString = wantedText.getText().toString();
-                        network.sendUserFeedbackRequest(Messages.UserFeedbackData.newBuilder().setMessage(gotString + wantedString).build());
+                        String feedback = gotText.getText().toString() + "\n" + wantedText.getText().toString();
+                        network.sendUserFeedbackRequest(Messages.UserFeedbackData.newBuilder().setMessage(feedback).build());
                     }
                 })
                 .setNegativeButton(R.string.betaDialogButtonLeft, new DialogInterface.OnClickListener() {
