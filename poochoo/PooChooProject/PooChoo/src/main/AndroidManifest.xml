@@ -33,10 +33,6 @@
             android:label="@string/action_settings"
             android:parentActivityName="se.poochoo.MainActivity"/>
         <activity
-            android:name="se.poochoo.SearchActivity"
-            android:label="@string/action_search"
-            android:parentActivityName="se.poochoo.MainActivity"/>
-        <activity
             android:name="se.poochoo.AboutActivity"
             android:label="@string/action_about"
             android:parentActivityName="se.poochoo.MainActivity"/>
@@ -50,7 +46,7 @@
             />
 
         <service android:name="se.poochoo.widget.WidgetService" android:permission="android.permission.BIND_REMOTEVIEWS"></service>
-        <receiver android:name="se.poochoo.widget.SimpleWidgetProvider" android:label="Poo choo">
+        <receiver android:name="se.poochoo.widget.SimpleWidgetProvider" android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"></action>
             </intent-filter>
