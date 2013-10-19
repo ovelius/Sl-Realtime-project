@@ -1,8 +1,8 @@
 package se.locutus.db;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -13,12 +13,12 @@ import se.locutus.util.Debug;
 public class PositionCache implements RPCStat {
 
   private Autocomplete source = new Autocomplete();
-  private HashMap<Long, PositionMapping> cache = new HashMap<Long, PositionMapping>();
-  private HashMap<String, Long> sidMapping = new HashMap<String,Long>();
+  private ConcurrentHashMap<Long, PositionMapping> cache = new ConcurrentHashMap<Long, PositionMapping>();
+  private ConcurrentHashMap<String, Long> sidMapping = new ConcurrentHashMap<String,Long>();
 
-  private HashMap<String, ArrayList<PositionMapping>> searchCache = new HashMap<String,ArrayList<PositionMapping>>();
-  private HashMap<String, ArrayList<PositionMapping>> boxCache = new HashMap<String,ArrayList<PositionMapping>>();
-  private HashMap<String, Long> boxCacheTimeLong = new HashMap<String,Long>();
+  private ConcurrentHashMap<String, ArrayList<PositionMapping>> searchCache = new ConcurrentHashMap<String,ArrayList<PositionMapping>>();
+  private ConcurrentHashMap<String, ArrayList<PositionMapping>> boxCache = new ConcurrentHashMap<String,ArrayList<PositionMapping>>();
+  private ConcurrentHashMap<String, Long> boxCacheTimeLong = new ConcurrentHashMap<String,Long>();
 
   public static final int BOX_CACHE_TIMEOUT = 120*60*1000;
 
