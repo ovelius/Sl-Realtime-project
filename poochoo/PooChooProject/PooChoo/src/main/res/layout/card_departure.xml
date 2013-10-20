@@ -17,7 +17,7 @@
             android:layout_height="wrap_content"
             android:layout_alignParentLeft="true"
             android:layout_alignParentTop="true"
-            android:src="@drawable/icon_traffic_unknown" />
+            android:src="@drawable/card_unknown" />
 
 
 
@@ -98,7 +98,7 @@
             android:layout_height="wrap_content"
             android:layout_alignParentTop="true"
             android:layout_alignParentRight="true"
-            android:src="@drawable/star_small"
+            android:src="@drawable/icon_star"
             android:layout_alignBottom="@+id/timetext"
             android:visibility="gone"/>
 

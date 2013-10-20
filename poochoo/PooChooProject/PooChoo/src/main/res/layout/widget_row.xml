@@ -7,11 +7,17 @@
 <RelativeLayout
     android:layout_width="fill_parent"
     android:layout_height="wrap_content"
-    android:background="@color/white"
-    android:gravity="center_vertical"
-    android:padding="8dp"
     android:layout_marginBottom="10dp"
     >
+
+    <RelativeLayout
+        android:id="@+id/clickRow"
+        android:layout_height="wrap_content"
+        android:layout_width="fill_parent"
+        android:padding="8dp"
+        android:background="@color/white"
+        >
+
 
 <ImageView
     android:id="@+id/typeimage"
@@ -19,7 +25,7 @@
     android:layout_height="wrap_content"
     android:layout_alignParentLeft="true"
     android:layout_alignParentTop="true"
-    android:src="@drawable/icon_traffic_unknown" />
+    android:src="@drawable/icon_unknown" />
 
 <TextView
     android:id="@+id/widgeterrormessage"
@@ -116,9 +122,11 @@
     android:layout_height="wrap_content"
     android:layout_alignParentTop="true"
     android:layout_alignParentRight="true"
-    android:src="@drawable/star_small"
+    android:src="@drawable/icon_star"
     android:layout_alignBottom="@+id/timetext"
     android:visibility="gone"/>
+
+    </RelativeLayout>
 
 </RelativeLayout>
 
