@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
 xmlns:tools="http://schemas.android.com/tools"
 android:layout_width="match_parent"
-<<<<<<< HEAD
-<<<<<<< HEAD
 android:layout_height="match_parent"
     android:orientation="vertical"
     >
@@ -21,16 +19,7 @@ android:layout_height="match_parent"
         style="@android:style/TextAppearance.Holo.Medium"
         android:text="For those that need help using the application this is supposed to be the place to go to"/>
 
-</LinearLayout>
-=======
-android:layout_height="match_parent" >
+
 <ImageView android:layout_width="match_parent"
     android:layout_height="match_parent" android:src="@drawable/help" />
 </RelativeLayout>
->>>>>>> 7525f17a9e7ea4273ab4e8f554183d148ee831a7
-=======
-android:layout_height="match_parent" >
-<ImageView android:layout_width="match_parent"
-    android:layout_height="match_parent" android:src="@drawable/help" />
-</RelativeLayout>
->>>>>>> b2b23cd0b5c6cc2a70812adecf7df4a1bf59f567
