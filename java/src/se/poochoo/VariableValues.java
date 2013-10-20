@@ -36,6 +36,7 @@ public class VariableValues {
     CACHE_TIME_HAS_DEPARTURES(2 * 60, "How many minues to do negative caching of stops that have no departures right now"),
     CACHE_TIME_NO_DEPARTURES(60 * 60, "How many minues to do negative caching of stops that have no departures registered ever"),
 
+    USE_JSON_DEPARTURES(0, "If we should use JSON when fetching departures from SL. Experimental."),
     USE_MIXED_TIMES(0, "If we should return all times as 'x min (hh:mm)'"),
     USE_EXTRA_WORKER_THREAD(1, "If we should load departures with multiple threads"),
     UPDATE_DEPARTURES_ON_EACH_LOAD(0, "If we should update the list of departures for a stop everytime we load it");

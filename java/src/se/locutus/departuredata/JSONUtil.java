@@ -22,7 +22,11 @@ public class JSONUtil {
   public static List<Object> listFromKey(Map<String, Object> map, String key) {
     Object object = map.get(key);
     if (object != null) {
-      return (List<Object>) object;
+      try {
+        return (List<Object>) object;
+      } catch (ClassCastException e) {
+        System.err.println("Couldn't cast " + object.getClass() + " \n" + object.toString());
+      }
     }
     return ImmutableList.of();
   }

@@ -10,6 +10,7 @@ import se.locutus.db.PositionMapping;
 import se.locutus.db.StopDataDedup;
 import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.Departures;
+import se.locutus.departuredata.DeparturesJSON;
 import se.locutus.departuredata.MetroDeparture;
 import se.locutus.departuredata.MetroDepartures;
 import se.locutus.util.Clock;
@@ -18,6 +19,8 @@ import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
 import se.locutus.util.Stat;
 import se.poochoo.Statistics;
+import se.poochoo.VariableValues;
+import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 
 public class SynchronousDataFetcher {
@@ -171,6 +174,16 @@ public class SynchronousDataFetcher {
     cache.clear();
   }
 
+  private Departures createDepartures(long sid) {
+    if (metro) {
+      return new MetroDepartures(sid);
+    } else if (VariableValues.getEnabledState(Variable.USE_JSON_DEPARTURES)) {
+      return new DeparturesJSON(sid);
+    } else {
+      return new Departures(sid);
+    }
+  }
+
   private Departures fetchFromRemoteServer(long sid) {
     Object siteLock = locks.get(sid);
     if (siteLock == null) {
@@ -179,14 +192,10 @@ public class SynchronousDataFetcher {
 
       Departures deps = null;
       try {
-        if (metro)
-          deps = new MetroDepartures(sid);
-        else 
-          deps = new Departures(sid);
+        deps = createDepartures(sid);
       } catch(Exception e) {
         ExceptionTracker.reportException(e);
-        Debug.print(SynchronousDataFetcher.class,
-            "Error fetching data:"+e.toString());
+        Debug.printFormat(getClass(), "Error fetching data for %s : '%s'", sid, e);
         e.printStackTrace();
       }
       requestCounter++;
@@ -197,7 +206,6 @@ public class SynchronousDataFetcher {
       synchronized(siteLock) {
         siteLock.notifyAll();
       }
-      Debug.print(SynchronousDataFetcher.class, "Finished.");
       return deps;
     } else {
       Stat.thread();
