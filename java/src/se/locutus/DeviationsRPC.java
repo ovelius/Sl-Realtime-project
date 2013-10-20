@@ -118,7 +118,7 @@ public class DeviationsRPC implements RPCRemote {
     @Override
     public void run() {
       try {
-        Document doc = DocumentManager.getDocument(URI);
+        Document doc = DocumentManager.getInstance().getDocumentForUri(URI);
         Node data = doc.getFirstChild().getFirstChild();
         NodeList deviations = data.getChildNodes();
 

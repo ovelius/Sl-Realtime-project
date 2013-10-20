@@ -27,30 +27,111 @@ import se.locutus.util.TimedDataSample;
 
 public class DocumentManager implements RPCStat {
 
+  private static DocumentManager instance;
+  public static DocumentManager getInstance() {
+    if (instance == null) {
+      try {
+        instance = new DocumentManager();
+      } catch (ParserConfigurationException e) {
+        throw new RuntimeException(e);
+      }
+    }
+    return instance;
+  }
+
   private DocumentBuilderFactory factory;
   private ConnectionManager connections;
   private int totalerrors = 0;
   private int errorsample = 0;
   private int documentsample = 0;
-  private int createdConnections = 0;
+  public static boolean useSecondaryMethod = false;
 
   private TimedDataSample fetchStatistis = new TimedDataSample(60, 60*1000);
 
-  public DocumentManager() throws ParserConfigurationException {
+  private DocumentManager() throws ParserConfigurationException {
     factory = DocumentBuilderFactory.newInstance();
-      factory.setIgnoringElementContentWhitespace(true);
-      connections = new ConnectionManager();
-      Debug.addStat(this);
+    factory.setIgnoringElementContentWhitespace(true);
+    connections = new ConnectionManager();
+    Debug.addStat(this);
   }
 
-  private static DocumentManager instance;
-  public static boolean useSecondaryMethod = false;
-
-  public static TimedDataSample getConnectionStats() throws ParserConfigurationException {
-    if (instance == null) {
-      instance = new DocumentManager();
+  public String getDataForUri(String uri) {
+    Entry<Double> sample = fetchStatistis.getFirstSample(); 
+    long responseSample = sample == null ? 800 : 
+                          (long)Math.min((long)(double)sample.value, 4000);
+    HTTPSConnection c = connections.getConnection(responseSample);
+    String data = c.Request(uri);
+    // Ugly hack to close connections to bad server.
+    if (data.length() < 400) {
+      c.zeroResponse();
+    } else {
+      c.nonZeroResponse();
     }
-    return instance.fetchStatistis;
+    return data;
+  }
+
+  public Document getDocumentForUri(String uri){
+    if (!mockedDocuments.isEmpty()) {
+      return mockedDocuments.remove(0);
+    }
+    if(ShouldSwitch()) {
+      useSecondaryMethod = true;
+    }
+    try {
+      long time = Clock.currentTimeMillis();
+      Document d = null;
+  
+      if(useSecondaryMethod) {
+        d = factory.newDocumentBuilder().parse(Constants.DOMAIN_PREFIX+uri);
+        fetchStatistis.Collect(Clock.currentTimeMillis()-time);
+        return d;
+      } else {
+        String logUri = uri;
+        if(logUri.contains("key="))
+          logUri = logUri.replaceAll("key=\\w+", "key=xxx");
+        Debug.printFormat(DocumentManager.class, "Fetching document with uri %s", logUri);
+        String data = getDataForUri(uri);
+        d = factory.newDocumentBuilder().parse(new InputSource(new StringReader(data)));
+        if (fetchStatistis.Collect(Clock.currentTimeMillis()-time)) {
+          // Fixme int connectionDelta = connections.createdConnections() - createdConnections;
+          // if (connectionDelta > 0) {
+//            fetchStatistis.addEvent("created "+connectionDelta+" connections");
+  //      }
+        }
+        return d;
+      }
+    } catch (SAXException e) {
+      ExceptionTracker.reportException(e);
+      Debug.print(DocumentManager.class, "Could not parse document:"+e.toString());
+      e.printStackTrace();
+    } catch (IOException e) {
+      ExceptionTracker.reportException(e);
+      Debug.print(DocumentManager.class, "Could not load document:"+e.toString());
+      e.printStackTrace();
+    } catch (ParserConfigurationException e) {
+      ExceptionTracker.reportException(e);
+      Debug.print(DocumentManager.class, "Bad parser configuration:"+e.toString());
+      e.printStackTrace();
+    }
+    totalerrors++; 
+    errorsample++;
+    return null;
+  }
+
+  @Override
+  public void getStatistics(Map<String, String> map,
+      HttpServletRequest request, boolean write) {
+
+    if(write) {
+      useSecondaryMethod ="true".equals(request.getParameter("UseSecondaryMethod"));
+    }
+
+    map.put("_cmdUseSecondaryMethod", ""+useSecondaryMethod);
+    map.put("DocumentErrors", ""+totalerrors);
+  }
+
+  public TimedDataSample getConnectionStats(){
+    return fetchStatistis;
   }
 
   private boolean ShouldSwitch() {
@@ -103,135 +184,4 @@ public class DocumentManager implements RPCStat {
       e.printStackTrace();
     }
   }
-
-  private String getDataForUri(String uri) {
-    Entry<Double> sample = fetchStatistis.getFirstSample(); 
-    long responseSample = sample == null ? 800 : 
-                          (long)Math.min((long)(double)sample.value, 4000);
-    HTTPSConnection c = connections.getConnection(responseSample);
-    String data = c.Request(uri);
-    if (data.length() < 400) {
-      c.zeroResponse();
-    } else {
-      c.nonZeroResponse();
-    }
-    return data;
-  }
-
-  private Document getDocumentForUri(String uri){
-    if(ShouldSwitch()) {
-      useSecondaryMethod = true;
-    }
-    try {
-      long time = Clock.currentTimeMillis();
-      Document d = null;
-  
-      if(useSecondaryMethod) {
-        d = factory.newDocumentBuilder().parse(Constants.DOMAIN_PREFIX+uri);
-        fetchStatistis.Collect(Clock.currentTimeMillis()-time);
-        return d;
-      } else {
-        String logUri = uri;
-        if(logUri.contains("key="))
-          logUri = logUri.replaceAll("key=\\w+", "key=xxx");
-        Debug.print(DocumentManager.class, "Fetching document with uri "+logUri);
-        String data = getDataForUri(uri);
-        // Ugly hack to close connections to bad server.
-        d = factory.newDocumentBuilder().parse(new InputSource(new StringReader(data)));
-        if (fetchStatistis.Collect(Clock.currentTimeMillis()-time)) {
-          int connectionDelta = connections.createdConnections() - createdConnections;
-          if (connectionDelta > 0) {
-            fetchStatistis.addEvent("created "+connectionDelta+" connections");
-          }
-          createdConnections = connections.createdConnections();
-        }
-        return d;
-      }
-    } catch (SAXException e) {
-      ExceptionTracker.reportException(e);
-      Debug.print(DocumentManager.class, "Could not parse document:"+e.toString());
-      e.printStackTrace();
-    } catch (IOException e) {
-      ExceptionTracker.reportException(e);
-      Debug.print(DocumentManager.class, "Could not load document:"+e.toString());
-      e.printStackTrace();
-    } catch (ParserConfigurationException e) {
-      ExceptionTracker.reportException(e);
-      Debug.print(DocumentManager.class, "Bad parser configuration:"+e.toString());
-      e.printStackTrace();
-    }
-    totalerrors++; 
-    errorsample++;
-    return null;
-  }
-
-  @Override
-  public void getStatistics(Map<String, String> map,
-      HttpServletRequest request, boolean write) {
-
-    if(write) {
-      useSecondaryMethod ="true".equals(request.getParameter("UseSecondaryMethod"));
-    }
-
-    map.put("_cmdUseSecondaryMethod", ""+useSecondaryMethod);
-    map.put("DocumentErrors", ""+totalerrors);
-  }
-
- 
-  public static Document getDocument(String uri) {
-    if (!mockedDocuments.isEmpty()) {
-      return mockedDocuments.remove(0);
-    }
-    if (instance == null) {
-      try {
-        instance = new DocumentManager();
-      } catch (ParserConfigurationException e) {
-        ExceptionTracker.reportException(e);
-        // TODO Auto-generated catch block
-        e.printStackTrace();
-      }
-    }
-    return instance.getDocumentForUri(uri);
-  }
-
-
-  public static void fetchInNewThread(final String uri, final long delay) {
-    new Thread() {
-      @Override
-      public void run() {
-        try {
-          sleep(delay);
-        } catch (InterruptedException e) {
-          ExceptionTracker.reportException(e);
-          e.printStackTrace();
-        }
-        long time = Clock.currentTimeMillis();
-        Document doc = getDocument(uri);
-        System.out.println("Document:"+doc.toString());
-        System.out.println("Time(ms): "+(Clock.currentTimeMillis()-time));
-      }
-    }.start();
-  }
-  /**
-   * @param args
-   */
-  public static void main(String[] args) {
-    fetchInNewThread("/sl/realtid/GetDpsDepartures.XML?key=8fbd90b5dbc153fbbe04a4aa1389f4e2&timeWindow=60&siteId=1002",0);
-    fetchInNewThread("/sl/realtid/GetDpsDepartures.XML?key=8fbd90b5dbc153fbbe04a4aa1389f4e2&timeWindow=60&siteId=9002",100);
-    fetchInNewThread("/sl/realtid/GetDpsDepartures.XML?key=8fbd90b5dbc153fbbe04a4aa1389f4e2&timeWindow=60&siteId=9001",800);
-    fetchInNewThread("/sl/realtid/GetDpsDepartures.XML?key=8fbd90b5dbc153fbbe04a4aa1389f4e2&timeWindow=60&siteId=9200",3000);
-    fetchInNewThread("/sl/realtid/GetDpsDepartures.XML?key=8fbd90b5dbc153fbbe04a4aa1389f4e2&timeWindow=60&siteId=1003",400);
-    fetchInNewThread("/sl/realtid/GetDpsDepartures.XML?key=8fbd90b5dbc153fbbe04a4aa1389f4e2&timeWindow=60&siteId=1002",40);
-    fetchInNewThread("/sl/realtid/GetDpsDepartures.XML?key=8fbd90b5dbc153fbbe04a4aa1389f4e2&timeWindow=60&siteId=9002",100);
-    fetchInNewThread("/sl/realtid/GetDpsDepartures.XML?key=8fbd90b5dbc153fbbe04a4aa1389f4e2&timeWindow=60&siteId=9001",800);
-    fetchInNewThread("/sl/realtid/GetDpsDepartures.XML?key=8fbd90b5dbc153fbbe04a4aa1389f4e2&timeWindow=60&siteId=9200",3000);
-    fetchInNewThread("/sl/realtid/GetDpsDepartures.XML?key=8fbd90b5dbc153fbbe04a4aa1389f4e2&timeWindow=60&siteId=1003",400);
-    fetchInNewThread("/sl/realtid/GetDpsDepartures.XML?key=8fbd90b5dbc153fbbe04a4aa1389f4e2&timeWindow=60&siteId=9200",12000);
-    fetchInNewThread("/sl/realtid/GetDpsDepartures.XML?key=8fbd90b5dbc153fbbe04a4aa1389f4e2&timeWindow=60&siteId=9200",60000);
-    fetchInNewThread("/sl/realtid/GetDpsDepartures.XML?key=8fbd90b5dbc153fbbe04a4aa1389f4e2&timeWindow=60&siteId=9200",80000);
-    fetchInNewThread("/sl/realtid/GetDpsDepartures.XML?key=8fbd90b5dbc153fbbe04a4aa1389f4e2&timeWindow=60&siteId=9200",80100); 
-  }
-
-
-
 }

@@ -28,7 +28,7 @@ public class MetroDepartures extends Departures {
     super();
     try {
       this.sid = sid;
-      Document doc = DocumentManager.getDocument(buildURI(sid));
+      Document doc = DocumentManager.getInstance().getDocumentForUri(buildURI(sid));
       createTime = Clock.currentTimeMillis();
 
       NodeList nodes = doc.getElementsByTagName("Departure"); // Root element.

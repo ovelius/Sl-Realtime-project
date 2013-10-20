@@ -32,7 +32,7 @@ public class Trips {
 	public Trips(long from, long to, double lat, double lng) {
 	    
 	    	String uri = buildURI(from,to);
-	    	Document doc = DocumentManager.getDocument(uri);
+	    	Document doc = DocumentManager.getInstance().getDocumentForUri(uri);
 	    	Node main = doc.getElementsByTagName("HafasResponse").item(0); // get element
 	    	
 	    	NodeList nodes = main.getChildNodes();
