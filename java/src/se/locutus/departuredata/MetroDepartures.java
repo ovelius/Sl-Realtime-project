@@ -24,10 +24,11 @@ public class MetroDepartures extends Departures {
     throw new RuntimeException("Dont use this!");
   }
 
-  public MetroDepartures(String siteId) {
+  public MetroDepartures(long sid) {
     super();
     try {
-      Document doc = DocumentManager.getDocument(buildURI(siteId));
+      this.sid = sid;
+      Document doc = DocumentManager.getDocument(buildURI(sid));
       createTime = Clock.currentTimeMillis();
 
       NodeList nodes = doc.getElementsByTagName("Departure"); // Root element.
@@ -55,7 +56,7 @@ public class MetroDepartures extends Departures {
       }
 
       PositionMapping m =
-          PositionQuery.getAndVerifyMapping(Long.parseLong(siteId));
+          PositionQuery.getAndVerifyMapping(sid);
       if (m != null) {
         boolean hasMetro = departures.size() > 0;
         // This stop has metro.
@@ -75,7 +76,7 @@ public class MetroDepartures extends Departures {
     };
   }
 
-  private static String buildURI(String siteId) {
+  private static String buildURI(long siteId) {
     StringBuilder b = new StringBuilder(Constants.URI_METRO);
     b.append(siteId);
     return b.toString();

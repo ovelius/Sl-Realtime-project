@@ -7,6 +7,7 @@ import java.util.Map;
 import se.locutus.SynchronousDataFetcher;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
+import se.locutus.db.StopDataDedup;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.Departures;
 import se.locutus.departuredata.MetroDepartures;
@@ -37,7 +38,14 @@ public class DepartureFetcher {
     }
   }
 
-  private boolean loadMetro(long sid, List<DataSelector> explicitSelectors) {
+  private long changeToAlias(long sid, boolean metro) {
+    if (StopDataDedup.getInstance().hasMapping(sid, metro)) {
+      sid = StopDataDedup.getInstance().getMapping(sid, metro); 
+    }
+    return sid;
+  }
+
+  private boolean shouldLoadMetro(long sid, List<DataSelector> explicitSelectors) {
     for (DataSelector selector : explicitSelectors) {
       if (selector.getSid() == sid && selector.getMetro()) {
         return true;
@@ -49,7 +57,7 @@ public class DepartureFetcher {
   private StopDepartures forSingleStop(long sid, List<DataSelector> explicitSelectors) {
     PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
     MetroDepartures metroDepartures = null;
-    boolean loadMetro = loadMetro(sid, explicitSelectors); 
+    boolean loadMetro = shouldLoadMetro(sid, explicitSelectors); 
     Departures departures =
         SynchronousDataFetcher.getDepartureInstance().get(String.valueOf(sid), explicitSelectors);
     if (loadMetro && (!mapping.isTrafficSet() || mapping.hasTrafficType(TrafficType.METRO))) {
@@ -81,7 +89,10 @@ public class DepartureFetcher {
     return thread;
   }
 
-  private void loadStopData(List<RankedStop> stops, HashMap<Long, StopDepartures> resultMap, boolean searchQuery,
+  private void loadStopData(
+      List<RankedStop> stops,
+      HashMap<Long, StopDepartures> resultMap,
+      boolean searchQuery,
       List<DataSelector> explicitSelectors,
       SmartResponse.Builder response) {
     int maxStops = VariableValues.getCurrentScoreFor(Variable.MAX_STOPS_TO_LOAD);

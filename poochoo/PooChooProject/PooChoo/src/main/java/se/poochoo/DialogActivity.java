@@ -138,7 +138,7 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
                 if (status == NetworkInterface.Status.SUCCESS) {
                     processServerResponse(response);
                 } else {
-                    Toast.makeText(DialogActivity.this, "Response status != Success", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(DialogActivity.this, "Failure loading data :(", Toast.LENGTH_SHORT).show();
                 }
                 findViewById(R.id.dataLoadProgress).setVisibility(View.GONE);
             }
@@ -146,6 +146,7 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
     }
 
     private void processServerResponse(SmartResponse response) {
+        DialogHelper.showToastWithCount(this, R.string.helpTextStar, Toast.LENGTH_LONG, 2);
         listData.clear();
         for (SmartListData listDataItem :  response.getListDataList()) {
             listData.add(ListViewRow.fromListItemProto(listDataItem.getDisplayItem()));
@@ -166,19 +167,9 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         RelativeLayout parentLayout = (RelativeLayout)view.getParent();
         Intent sendIntent = new Intent();
         sendIntent.setAction(Intent.ACTION_SEND);
-        sendIntent.putExtra(Intent.EXTRA_TEXT,
-                getString(R.string.shareMessageBeginning) +
-                departureName +
-                getString(R.string.shareMessageIn) +
-                (((TextView)parentLayout.findViewById(R.id.dialogTimeText)).getText().toString()) +
-                //Debug and message:
-                //(((TextView)parentLayout.findViewById(R.id.dialogMessageText)).getText().toString()) +
-                //(((TextView)parentLayout.findViewById(R.id.dialogDebugText)).getText().toString()) +
-                //(((TextView)findViewById(R.id.departureDialogHeaderTextView)).getText().toString())
-                getString(R.string.shareMessageFrom) +
-                stopName +
-                getString(R.string.shareMessageEnding)
-        );
+        String time = (((TextView)parentLayout.findViewById(R.id.dialogTimeText)).getText().toString());
+        String shareString = getString(R.string.shareMessage,departureName,time, stopName);
+        sendIntent.putExtra(Intent.EXTRA_TEXT, shareString);
         sendIntent.setType("text/plain");
         startActivity(sendIntent);
 

@@ -7,6 +7,7 @@ import java.util.regex.Pattern;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
+import se.locutus.db.StopDataDedup;
 import se.locutus.util.Clock;
 
 public class MetroDeparture extends Departure {

@@ -9,9 +9,7 @@ if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
 if (request.getMethod() == "POST") {
   for (String param : request.getParameterMap().keySet()) {
     if (param.equals("score")) continue;
-    VariableValues.Variable type = VariableValues.Variable.valueOf(param);
-    Integer value = Integer.parseInt(request.getParameter(param));
-    VariableValues.setScoreForType(type, value);
+    VariableValues.setScoreForType(param, request.getParameter(param));
   }
 }
 %>

@@ -42,13 +42,10 @@ Stat.getTailLog(logMap, kB);
   <input type="submit" value="Add" />
 </form>
 <h1>Poo choo logtail</h1>
-<table id="box-table-a">
+<pre>
 <%for (Map.Entry<String, String> entry : logMap.entrySet())  { %>
-  <tr>
-    <th><%=entry.getKey()%></th>
-    <td><pre><%=entry.getValue()%></pre></td>
-  <tr>
+<%=entry.getValue()%>
 <%} %>
-</table>
+</pre>
 </body>
 </html>

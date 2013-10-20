@@ -41,15 +41,16 @@ public class Departures {
   protected long sid;
   protected String stopAreaName;
 
-  public Departures(String siteId) {
-    String uri = buildURI(siteId);
+  public Departures(long sid) {
+    this.sid = sid;
+    String uri = buildURI(sid);
     Document doc = DocumentManager.getDocument(uri);
 
     createTime = Clock.currentTimeMillis();
     NodeList nodes = doc.getElementsByTagName("DPS");
     Node main = nodes.item(0);
     nodes = main.getChildNodes();
-    sid = Long.parseLong(siteId);
+   
 
     for (int i =0; i<nodes.getLength(); i++) {
       Node node = nodes.item(i);
@@ -143,8 +144,9 @@ public class Departures {
     }
 
     Debug.printFormat(this.getClass(),
-        "Found %s departures. Update: %s",
+        "Found %s departures for %s. Update: %s",
         sortedDepartureSet.size(),
+        sid,
         update);
 
     if (update) {
@@ -223,7 +225,7 @@ public class Departures {
     return dep1;
   }
 
-  private static String buildURI(String siteId) {
+  private static String buildURI(long siteId) {
     StringBuilder b = new StringBuilder(Constants.URI_REALTIME);
     b.append(siteId);
     b.append("&timeWindow=60");

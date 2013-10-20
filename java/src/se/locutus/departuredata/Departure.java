@@ -71,7 +71,10 @@ public class Departure implements Comparable<Departure>{
       }
     }
     realTime = !ExpectedDateTime.equals(TimeTabledDateTime);
+    setProperties(sid);
+  }
 
+  protected void setProperties(long sid) {
     if (expectedTime != 0 || DisplayTime.contains("min")) {
       if (expectedTime != 0) {
         long diff = (expectedTime - Clock.currentTimeMillis())/1000; 

@@ -1,10 +1,13 @@
-<%@ page import="se.locutus.util.*, java.util.concurrent.atomic.AtomicInteger, java.util.*, se.poochoo.*" language="java" contentType="text/html; charset=ISO-8859-1"
+<%@ page import="se.locutus.util.*, se.locutus.db.*, java.util.concurrent.atomic.AtomicInteger, java.util.*, se.poochoo.*" language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
 <% 
 if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
   response.sendRedirect("./login.jsp");
   return;
 }
+int popularStopCount = 10;
+TreeMap<Integer, Long> mostLoaded = StopPopularity.getInstance().getMostLoadedStopsMap(popularStopCount);
+TreeMap<Integer, Long> mostPromoted = StopPopularity.getInstance().getMostPromotedStopsMap(popularStopCount);
 List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
 %>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
@@ -12,7 +15,7 @@ List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
 <head>
 <style>
 #box-table-a th{font-size: 13px;font-weight: normal;background: #B9C9FE;border-top: 4px solid #AABCFE;border-bottom: 1px solid white;color: #039;padding: 8px;}
-#box-table-a{float:left;font-family:"Lucida Sans Unicode", "Lucida Grande", Sans-Serif;font-size:12px;width:100%;text-align:left;border-collapse:collapse;margin:20px;}
+#box-table-a{float:left;font-family:"Lucida Sans Unicode", "Lucida Grande", Sans-Serif;font-size:12px;width:400px;text-align:left;border-collapse:collapse;margin:20px;}
 #box-table-a th{font-size:13px;font-weight:normal;background:#b9c9fe;border-top:4px solid #aabcfe;border-bottom:1px solid #fff;color:#039;padding:8px;}
 #box-table-a td{background:#e8edff;border-bottom:1px solid #fff;color:#669;border-top:1px solid transparent;padding:8px;}
 #box-table-a tr:hover td{background:#d0dafd;color:#339;}
@@ -39,9 +42,12 @@ List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
 </script>
 </head>
 <body>
-<iframe width="420" height="315" src="//www.youtube.com/embed/OelTJ5iJpvo" frameborder="0">
 </iframe>
 <h1>Poo choo client versions</h1>
+<tr>
+<th>Client version</th>
+<th>Request count</th>
+</tr>
 <table id="box-table-a">
 <%for (Map.Entry<Integer, AtomicInteger> entry : Statistics.API_VERSION_STATS.entrySet())  { %>
   <tr>
@@ -50,6 +56,42 @@ List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
   <tr>
 <%} %>
 </table>
+
+<h1>Most user promoted stops</h1>
+<table id="box-table-a">
+<tr>
+<th>Count</th>
+<th>Stop</th>
+</tr>
+<%for (Map.Entry<Integer, Long> entry : mostPromoted.entrySet())  { %>
+  <tr>
+    <td><%=entry.getKey()%></td>
+    <td>
+      <a href="./stopdebug.jsp?sid=<%=entry.getValue()%>">
+      <%=PositionQuery.getAndVerifyMapping(entry.getValue())%></a>
+    </td>
+  <tr>
+<%} %>
+</table>
+
+<h1>Most user clicked stops(touched departure)</h1>
+<table id="box-table-a">
+<tr>
+<th>Count</th>
+<th>Stop</th>
+</tr>
+<%for (Map.Entry<Integer, Long> entry : mostLoaded.entrySet())  { %>
+  <tr>
+    <td><%=entry.getKey()%></td>
+    <td>
+      <a href="./stopdebug.jsp?sid=<%=entry.getValue()%>">
+      <%=PositionQuery.getAndVerifyMapping(entry.getValue())%></a>
+    </td>
+  <tr>
+<%} %>
+</table>
+
+
 <h1>Poo choo stats</h1>
 <table id="box-table-a">
 <%for (Map.Entry<String, AtomicInteger> entry : Statistics.GENERIC_STATS.entrySet())  { %>
@@ -59,8 +101,6 @@ List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
   <tr>
 <%} %>
 </table>
-<h1>Poo choo graph</h1>
-  <div id="responseMinute" style="width: 100%; height: 240px;"></div>
 <h1>Recent user feedback reports</h1>
   <table id="box-table-a">
   <tr><th>Name</th><th>Debug</th></tr>
@@ -75,5 +115,8 @@ List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
   }
   %>
   </table>
+  
+<h1>Poo choo graph</h1>
+<div id="responseMinute" style="width: 50%; float:left; height: 240px;"></div>
 </body>
 </html>

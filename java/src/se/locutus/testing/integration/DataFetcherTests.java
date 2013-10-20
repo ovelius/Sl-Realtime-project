@@ -24,7 +24,7 @@ public class DataFetcherTests {
   @Test
   public void testSimpleLoad() {
 	Debug.enable();
-    MetroDepartures dp = new MetroDepartures("9204");
+    MetroDepartures dp = new MetroDepartures(9204);
     for (Departure d : dp.getDepartures()) {
       System.out.println(d.toString());
     }

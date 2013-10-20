@@ -1,8 +1,13 @@
 package se.poochoo;
 
 import java.util.HashMap;
+import java.util.Map;
+
+import se.locutus.db.KeyValueStorage;
 
 public class VariableValues {
+
+  private static String STORAGE_PREFIX = "_VariableValues";
 
   public enum Variable {
     MAX_LIST_ITEMS(50, "Max items in the list returned from the server"),
@@ -43,17 +48,24 @@ public class VariableValues {
 
   private static HashMap<Variable, Integer> scoreValues = new HashMap<Variable, Integer>();
 
-  static {
+  private static void loadValues() {
     for (Variable type : Variable.values()) {
       scoreValues.put(type, type.VALUE);
     }
+    getScoreValues();
   }
 
   public static int getCurrentScoreFor(Variable type) {
+    if (scoreValues.size() == 0) {
+      loadValues();
+    }
     return scoreValues.get(type);
   }
 
   public static boolean getEnabledState(Variable type) {
+    if (scoreValues.size() == 0) {
+      loadValues();
+    }
     return scoreValues.get(type) != 0;
   }
 
@@ -61,11 +73,22 @@ public class VariableValues {
     scoreValues.put(type, enabled ? 1 : 0);
   }
 
+  public static void setScoreForType(String typeString, String valueString) {
+    Variable type = Variable.valueOf(typeString);
+    Integer value = Integer.valueOf(valueString);
+    setScoreForType(type, value);
+  }
+
   public static void setScoreForType(Variable type, Integer value) {
+    KeyValueStorage.getInstance().storeInDatabase(STORAGE_PREFIX + type.toString(), String.valueOf(value));
     scoreValues.put(type, value);
   }
 
   public static HashMap<Variable, Integer> getScoreValues() {
+    Map<String, String> stored = KeyValueStorage.getInstance().getAll(STORAGE_PREFIX);
+    for (Map.Entry<String, String> entry : stored.entrySet()) {
+      setScoreForType(entry.getKey(), entry.getValue());
+    }
     return scoreValues;
   }
 }

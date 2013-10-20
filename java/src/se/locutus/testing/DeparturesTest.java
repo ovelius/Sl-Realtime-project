@@ -37,7 +37,7 @@ public class DeparturesTest {
   public void testBasic() {
     mockNextDocumentFromFile("./testdata/deps.XML");
 
-    Departures departures = new Departures("1002");
+    Departures departures = new Departures(1002);
     assertEquals(2, departures.getDepartures().size());
 
     Departure departure = departures.getDepartures().get(0);
@@ -86,7 +86,7 @@ public class DeparturesTest {
   public void testBasic2() {
     mockNextDocumentFromFile("./testdata/deps2.XML");
 
-    Departures departures = new Departures("1002");
+    Departures departures = new Departures(1002);
     HashMap<String, Departure> mappedDepartures = 
         new HashMap<String, Departure>();
     for (Departure d : departures.getDepartures()) {
