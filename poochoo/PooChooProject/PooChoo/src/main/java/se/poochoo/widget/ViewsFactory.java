@@ -75,7 +75,7 @@ public class ViewsFactory implements RemoteViewsService.RemoteViewsFactory {
             Intent intent = new Intent();
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
             intent.putExtra(DialogActivity.SMART_LIST_DATA_EXTRA, listData.toByteArray());
-            views.setOnClickFillInIntent(R.id.wholerow, intent);
+            views.setOnClickFillInIntent(R.id.clickRow, intent);
         }
         return views;
     }
@@ -107,6 +107,7 @@ public class ViewsFactory implements RemoteViewsService.RemoteViewsFactory {
         row.setViewVisibility(R.id.stationtext, View.GONE);
         row.setViewVisibility(R.id.stardeparture, View.GONE);
         row.setViewVisibility(R.id.timetext, View.GONE);
+        row.setViewVisibility(R.id.arrow, View.GONE);
         row.setViewVisibility(R.id.widgeterrormessage, View.VISIBLE);
 
         switch (currentException.getStatus()) {
@@ -117,21 +118,21 @@ public class ViewsFactory implements RemoteViewsService.RemoteViewsFactory {
             case EMPTY_RESPONSE:
                 if (locationClient.isConnected() &&  locationClient.getLastLocation() == null) {
                     //not even close to a position on the user :/
-                    row.setImageViewResource(R.id.typeimage, R.drawable.icon_error_noposition);
+                    row.setImageViewResource(R.id.typeimage, R.drawable.card_error_location);
                     row.setTextViewText(R.id.widgeterrormessage, "We dont seem to be able to locate you. Try again after turning on WiFi and/or GPS, thanks.");
                     break;
                 } else {
-                    row.setImageViewResource(R.id.typeimage, R.drawable.icon_error_nodepartures);
+                    row.setImageViewResource(R.id.typeimage, R.drawable.card_error_departures);
                     row.setTextViewText(R.id.widgeterrormessage, "We were not able to find any departures that match you location, the time or your search request. Please try again later");
                     break;
                 }
             case TIMEOUT:
                 row.setTextViewText(R.id.widgeterrormessage, "We seem to be having problem talking to the server. Please try again later");
-                row.setImageViewResource(R.id.typeimage, R.drawable.icon_error_serverdown);
+                row.setImageViewResource(R.id.typeimage, R.drawable.card_error_server);
                 break;
             case NOT_CONNECTED:
                 row.setTextViewText(R.id.widgeterrormessage, "Were not able to connect to the internet. Please turn on mobile data/WiFi and try again.");
-                row.setImageViewResource(R.id.typeimage, R.drawable.icon_error_badsignal);
+                row.setImageViewResource(R.id.typeimage, R.drawable.card_error_signal);
                 break;
             /*case NOT_FINISHED:
                 row.setTextViewText(R.id.timetext, "NOT_FINISHED");
@@ -143,9 +144,10 @@ public class ViewsFactory implements RemoteViewsService.RemoteViewsFactory {
                 break;*/
             default:
                 row.setTextViewText(R.id.widgeterrormessage, "We are squaching bugs as they come but seem to have missed this one. Please report or try again later.");
-                row.setImageViewResource(R.id.typeimage, R.drawable.icon_error_bug);
+                row.setImageViewResource(R.id.typeimage, R.drawable.card_error_bug);
                 break;
         }
+
         return row;
     }
 }

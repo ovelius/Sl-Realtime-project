@@ -15,7 +15,7 @@
 
     <application
         android:allowBackup="true"
-        android:icon="@drawable/poochoo_icon"
+        android:icon="@drawable/icon_traffic_bus"
         android:label="@string/app_name"
         android:theme="@style/AppTheme" >
 

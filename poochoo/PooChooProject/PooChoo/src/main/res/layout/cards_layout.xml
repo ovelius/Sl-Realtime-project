@@ -42,7 +42,7 @@
         <ImageView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:src="@drawable/content_undo"
+            android:src="@drawable/button_undo"
             android:layout_centerVertical="true"
             android:id="@+id/demotedButtonImage" />
 

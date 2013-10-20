@@ -11,7 +11,7 @@
             android:layout_height="wrap_content"
             android:layout_alignParentLeft="true"
             android:layout_alignParentTop="true"
-            android:src="@drawable/icon_traffic_taxi" />
+            android:src="@drawable/card_traffic_taxi" />
 
         <TextView
             android:id="@+id/taxitext"

@@ -135,28 +135,28 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
         switch (problem){
             case NOT_CONNECTED:
                 //network trouble :/
-                errorImage = R.drawable.icon_error_badsignal;
+                errorImage = R.drawable.card_error_signal;
                 errorText = "Were not able to connect to the internet. Please turn on mobile data/WiFi and try again.";
                 break;
             case EMPTY_RESPONSE:
                 if (locationClient.isConnected() &&  locationClient.getLastLocation() == null) {
                     //not even close to a position on the user :/
-                    errorImage = R.drawable.icon_error_noposition;
+                    errorImage = R.drawable.card_error_location;
                     errorText = "We dont seem to be able to locate you. Try again after turning on WiFi and/or GPS, thanks.";
                     break;
                 } else {
-                    errorImage = R.drawable.icon_error_nodepartures;
+                    errorImage = R.drawable.card_error_departures;
                     errorText = "We were not able to find any departures that match you location, the time or your search request. Please try again later";
                     break;
                 }
             case TIMEOUT:
                 //server not reachable outage :/
-                errorImage = R.drawable.icon_error_serverdown;
+                errorImage = R.drawable.card_error_server;
                 errorText = "We seem to be having problem talking to the server. Please try again later";
                 break;
             default:
                 //trouble but no idea why
-                errorImage = R.drawable.icon_error_bug;
+                errorImage = R.drawable.card_error_bug;
                 errorText = "We are squaching bugs as they come but seem to have missed this one. Please report or try again later.";
                 break;
         }

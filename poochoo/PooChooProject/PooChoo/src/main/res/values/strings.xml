@@ -41,9 +41,7 @@
     <string name="betaDialogButtonLeft">Cancel</string>
     <string name="betaDialogButtonRight">Send</string>
 
-    <string name="departureDialogButtonRight">Okey</string>
-    <string name="departureDialogButtonMiddle">Map</string>
-    <string name="departureDialogButtonLeft">Similar</string>
+    <string name="departureDialogButtonLeft">App</string>
 
     <string name="demotedButtonText">Demoted - Undo?</string>
 

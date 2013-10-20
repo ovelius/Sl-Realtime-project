@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:layout_alignParentLeft="true"
         android:layout_alignParentTop="true"
-        android:src="@drawable/icon_error_unknown" />
+        android:src="@drawable/icon_unknown" />
 
     <TextView
         android:id="@+id/errortext"

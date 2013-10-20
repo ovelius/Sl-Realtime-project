@@ -21,11 +21,20 @@ public class RowItem {
 
     public static Map<ListItem.TrafficType, Integer> TRAFFIC_TYPE_TO_ICON = new HashMap<ListItem.TrafficType, Integer>();
     static {
-        TRAFFIC_TYPE_TO_ICON.put(ListItem.TrafficType.BUS, R.drawable.icon_traffic_bus);
-        TRAFFIC_TYPE_TO_ICON.put(ListItem.TrafficType.METRO, R.drawable.icon_traffic_subway);
-        TRAFFIC_TYPE_TO_ICON.put(ListItem.TrafficType.TRAIN, R.drawable.icon_traffic_train);
-        TRAFFIC_TYPE_TO_ICON.put(ListItem.TrafficType.TRAM, R.drawable.icon_traffic_tram);
-        TRAFFIC_TYPE_TO_ICON.put(ListItem.TrafficType.UNKOWN, R.drawable.icon_traffic_unknown);
+        TRAFFIC_TYPE_TO_ICON.put(ListItem.TrafficType.BUS, R.drawable.card_traffic_bus);
+        TRAFFIC_TYPE_TO_ICON.put(ListItem.TrafficType.METRO, R.drawable.card_traffic_subway);
+        TRAFFIC_TYPE_TO_ICON.put(ListItem.TrafficType.TRAIN, R.drawable.card_traffic_train);
+        TRAFFIC_TYPE_TO_ICON.put(ListItem.TrafficType.TRAM, R.drawable.card_traffic_tram);
+        TRAFFIC_TYPE_TO_ICON.put(ListItem.TrafficType.UNKOWN, R.drawable.card_unknown);
+    }
+
+    public static Map<ListItem.TrafficType, Integer> TRAFFIC_TYPE_TO_ICON_SMALL = new HashMap<ListItem.TrafficType, Integer>();
+    static {
+        TRAFFIC_TYPE_TO_ICON_SMALL.put(ListItem.TrafficType.BUS, R.drawable.icon_traffic_bus);
+        TRAFFIC_TYPE_TO_ICON_SMALL.put(ListItem.TrafficType.METRO, R.drawable.icon_traffic_subway);
+        TRAFFIC_TYPE_TO_ICON_SMALL.put(ListItem.TrafficType.TRAIN, R.drawable.icon_traffic_train);
+        TRAFFIC_TYPE_TO_ICON_SMALL.put(ListItem.TrafficType.TRAM, R.drawable.icon_traffic_tram);
+        TRAFFIC_TYPE_TO_ICON_SMALL.put(ListItem.TrafficType.UNKOWN, R.drawable.card_unknown);
     }
 
     private int typeImage;
