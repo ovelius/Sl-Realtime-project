@@ -3,6 +3,7 @@ package se.locutus;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
@@ -33,8 +34,8 @@ public class SynchronousDataFetcher {
     return metroFetcher;
   }
 
-  private HashMap<Long, Object>  locks = new HashMap<Long, Object>();
-  private HashMap<Long, Departures> cache = new HashMap<Long, Departures>();
+  private ConcurrentHashMap<Long, Object>  locks = new ConcurrentHashMap<Long, Object>();
+  private ConcurrentHashMap<Long, Departures> cache = new ConcurrentHashMap<Long, Departures>();
   private int requestCounter = 0;
   private boolean metro = false;
 
@@ -171,7 +172,6 @@ public class SynchronousDataFetcher {
   }
 
   private Departures fetchFromRemoteServer(long sid) {
-    Debug.print(SynchronousDataFetcher.class, "Getting lock...");
     Object siteLock = locks.get(sid);
     if (siteLock == null) {
       siteLock = new Object();
