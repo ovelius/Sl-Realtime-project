@@ -30,10 +30,6 @@ import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 
 public class Departures {
-
-  // CacheTime for stops that have no departures right now.
-  private static final int EXPIRE_TIME_HAS_DEPARTURES = 5*60;
-
   public static boolean FILTER_EXPIRED_DEPARTURES = true;
   protected ArrayList<Departure> departures = new ArrayList<Departure>();
   private HashMap<Integer, Departure> departuresMap = new HashMap<Integer, Departure>();
@@ -44,8 +40,7 @@ public class Departures {
   public Departures(long sid) {
     this.sid = sid;
     String uri = buildURI(sid);
-    Document doc = DocumentManager.getDocument(uri);
-
+    Document doc = DocumentManager.getInstance().getDocumentForUri(uri);
     createTime = Clock.currentTimeMillis();
     NodeList nodes = doc.getElementsByTagName("DPS");
     Node main = nodes.item(0);
@@ -78,7 +73,8 @@ public class Departures {
     }
     if (departures.size() > 0) {
       PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
-      if (mapping.getDepartureCount() < departures.size()) {
+      if (VariableValues.getEnabledState(Variable.UPDATE_DEPARTURES_ON_EACH_LOAD)
+          || mapping.getDepartureCount() < departures.size()) {
         Set<String> departureSet = Sets.newHashSet();
         for (Departure departure : departures) {
           String str =
@@ -233,11 +229,11 @@ public class Departures {
   }
 
   private boolean hasExpiresZeroDepartures(long time) {
-    int cacheSeconds = EXPIRE_TIME_HAS_DEPARTURES;
+    int cacheSeconds = VariableValues.getCurrentScoreFor(Variable.CACHE_TIME_HAS_DEPARTURES);
     PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
     if (mapping.getDepartureCount() == 0) {
       Statistics.report("zeroDepartureCountCheckHasNoDepartures");
-      cacheSeconds = VariableValues.getCurrentScoreFor(Variable.CACHE_TIME_NO_DEPARTURES) * 60;
+      cacheSeconds = VariableValues.getCurrentScoreFor(Variable.CACHE_TIME_NO_DEPARTURES);
     } else {
       Statistics.report("zeroDepartureCountCheckHasDepartures");
     }

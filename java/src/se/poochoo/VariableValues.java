@@ -33,10 +33,12 @@ public class VariableValues {
     DEPARTURE_COUNT_BASE(100, "How many departures we need to get a full score from departure count"),
     SCORE_DEPARTURE_COUNT(100, "Score for having DEPARTURE_COUNT_BASE departures or more"),
 
-    CACHE_TIME_NO_DEPARTURES(60, "How many minues to do negative caching of stops that have no departures registered ever"),
+    CACHE_TIME_HAS_DEPARTURES(2 * 60, "How many minues to do negative caching of stops that have no departures right now"),
+    CACHE_TIME_NO_DEPARTURES(60 * 60, "How many minues to do negative caching of stops that have no departures registered ever"),
 
     USE_MIXED_TIMES(0, "If we should return all times as 'x min (hh:mm)'"),
-    USE_EXTRA_WORKER_THREAD(1, "If we should load departures with multiple threads");
+    USE_EXTRA_WORKER_THREAD(1, "If we should load departures with multiple threads"),
+    UPDATE_DEPARTURES_ON_EACH_LOAD(0, "If we should update the list of departures for a stop everytime we load it");
 
     public final int VALUE;
     public final String COMMENT;
@@ -48,7 +50,7 @@ public class VariableValues {
 
   private static HashMap<Variable, Integer> scoreValues = new HashMap<Variable, Integer>();
 
-  private static void loadValues() {
+  private synchronized static void loadValues() {
     for (Variable type : Variable.values()) {
       scoreValues.put(type, type.VALUE);
     }
