@@ -4,6 +4,8 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.StringReader;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
@@ -13,6 +15,8 @@ import javax.xml.parsers.ParserConfigurationException;
 import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
+
+import com.google.common.collect.Lists;
 
 import se.locutus.util.Clock;
 import se.locutus.util.Constants;
@@ -59,17 +63,17 @@ public class DocumentManager implements RPCStat {
     return false;
   }
 
-  private static Document mockedDocument;
+  private static List<Document> mockedDocuments = Lists.newArrayList();
   public static void mockNextDocumentWith(Document d) {
-    mockedDocument = d;
+    mockedDocuments = Lists.newArrayList(d);
   }
   public static void mockNextDocumentWith(String data) {
     try {
       if (instance == null) {
         instance = new DocumentManager();
       }
-      mockedDocument = instance.factory.newDocumentBuilder()
-          .parse(new InputSource(new StringReader(data)));
+      mockNextDocumentWith(instance.factory.newDocumentBuilder()
+          .parse(new InputSource(new StringReader(data))));
     } catch (ParserConfigurationException e) {
       ExceptionTracker.reportException(e);
       e.printStackTrace();
@@ -86,8 +90,8 @@ public class DocumentManager implements RPCStat {
       if (instance == null) {
         instance = new DocumentManager();
       }
-      mockedDocument = instance.factory.newDocumentBuilder()
-          .parse(new FileInputStream(file));
+      mockNextDocumentWith(instance.factory.newDocumentBuilder()
+          .parse(new FileInputStream(file)));
     } catch (ParserConfigurationException e) {
       ExceptionTracker.reportException(e);
       e.printStackTrace();
@@ -175,10 +179,8 @@ public class DocumentManager implements RPCStat {
 
  
   public static Document getDocument(String uri) {
-    if (mockedDocument != null) {
-      Document d = mockedDocument;
-      mockedDocument = null;
-      return d;
+    if (!mockedDocuments.isEmpty()) {
+      return mockedDocuments.remove(0);
     }
     if (instance == null) {
       try {
