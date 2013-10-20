@@ -4,6 +4,7 @@
 xmlns:tools="http://schemas.android.com/tools"
 android:layout_width="match_parent"
 <<<<<<< HEAD
+<<<<<<< HEAD
 android:layout_height="match_parent"
     android:orientation="vertical"
     >
@@ -27,3 +28,9 @@ android:layout_height="match_parent" >
     android:layout_height="match_parent" android:src="@drawable/help" />
 </RelativeLayout>
 >>>>>>> 7525f17a9e7ea4273ab4e8f554183d148ee831a7
+=======
+android:layout_height="match_parent" >
+<ImageView android:layout_width="match_parent"
+    android:layout_height="match_parent" android:src="@drawable/help" />
+</RelativeLayout>
+>>>>>>> b2b23cd0b5c6cc2a70812adecf7df4a1bf59f567

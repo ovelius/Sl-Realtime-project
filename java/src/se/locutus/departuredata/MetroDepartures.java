@@ -61,11 +61,12 @@ public class MetroDepartures extends Departures {
         boolean hasMetro = departures.size() > 0;
         // This stop has metro.
         if (hasMetro && !m.hasTrafficType(TrafficTypes.TrafficType.METRO)) {
-          m.setTrafficTypeWriteThrough(TrafficTypes.TrafficType.METRO.mask + 1, true);
+          m.setTrafficTypeWriteThrough(TrafficTypes.TrafficType.METRO);
+          m.setTrafficTypeWriteThrough(TrafficTypes.TrafficType.METRO_CHECKED);
         }
         // This stop has been checked for metro, there was none.
-        if (!hasMetro && !m.isTrafficSet()) {
-          m.setTrafficTypeWriteThrough(1, true);
+        if (!hasMetro && !m.hasTrafficType(TrafficTypes.TrafficType.METRO_CHECKED)) {
+          m.setTrafficTypeWriteThrough(TrafficTypes.TrafficType.METRO_CHECKED);
         }
       }
     } catch (Exception e) {
