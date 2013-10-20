@@ -10,6 +10,7 @@ import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.Clock;
 import se.locutus.util.Constants;
 import se.locutus.util.Debug;
+import se.poochoo.Statistics;
 
 public class DeparturesJSON extends Departures {
 
@@ -25,6 +26,7 @@ public class DeparturesJSON extends Departures {
     addOfType(data, "Buses", "DpsBus", TrafficType.BUS);
     addOfType(data, "Trams", "DpsTram", TrafficType.TRAM);
     addOfType(data, "Trains", "DpsTrain", TrafficType.TRAIN);
+    Statistics.report("DeparturesJSONConstructed");
   }
 
   private void addOfType(Map<String, Object> data, String outerKey, String innerKey, TrafficType type) {

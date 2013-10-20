@@ -67,7 +67,7 @@ TreeMap<String,String> connection = data.get("se.locutus.connection.ConnectionMa
     var connectionData = [];
     <% 
     minute = 1;
-    it = se.locutus.connection.DocumentManager.getConnectionStats().getIterator();
+    it = se.locutus.connection.DocumentManager.getInstance().getConnectionStats().getIterator();
     while (it.hasNext()) {
       Entry<Double> entry = it.next();
     %>
