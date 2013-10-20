@@ -5,11 +5,15 @@ import static org.junit.Assert.assertTrue;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.text.ParseException;
 import java.util.Scanner;
 
 import org.junit.Test;
 
+import se.locutus.db.TrafficTypes.TrafficType;
+import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.DeparturesJSON;
+import se.locutus.util.Clock;
 
 public class DeparturesJSONTest {
 
@@ -17,7 +21,7 @@ public class DeparturesJSONTest {
   private String fileContents(String fileName) throws FileNotFoundException {
     File f = new File(fileName);
     assertTrue(f.exists());
-    return new Scanner(f).useDelimiter("\\Z").next();
+    return new Scanner(f, "UTF-8").useDelimiter("\\Z").next();
   }
 
   private DeparturesJSON buildFrom(String fileName) throws FileNotFoundException {
@@ -25,10 +29,31 @@ public class DeparturesJSONTest {
   }
 
   @Test
-  public void testBasic() throws FileNotFoundException {
+  public void testBasicExtraction() throws FileNotFoundException, ParseException {
+    String time = "2013-10-16T23:49:16.3054382+02:00";
+    long timeLong = Departure.TIMESTAMP.parse(time).getTime();
+    Clock.setTimeForTest(timeLong);
+
     DeparturesJSON d = buildFrom("./testdata/deps.json");
     assertEquals(25, d.getDepartures().size());
 
-    System.err.println(d.getDepartures());
+    Departure departure = d.getDepartures().get(0);
+    assertEquals("Henriksdalsberget", departure.getDestination());
+    assertEquals("53", departure.getLineNumber());
+    assertEquals("Centralen", departure.getStopAreaName());
+    assertEquals(TrafficType.BUS, departure.getTrafficType());
+    Clock.setTimeForTest(timeLong - 60*1000);
+    assertEquals(1, departure.getTickedMinutes(d.getCreateTime()));
+    Clock.setTimeForTest(timeLong - 120*1000);
+    assertEquals("2 min", departure.getMinutes(d.getCreateTime(), false));
+
+    departure = d.getDepartures().get(24);
+    assertEquals("Västerhaninge", departure.getDestination());
+    assertEquals("35", departure.getLineNumber());
+    assertEquals(TrafficType.TRAIN, departure.getTrafficType());
+    Clock.setTimeForTest(timeLong);
+    assertEquals(44, departure.getTickedMinutes(d.getCreateTime()));
+
+    Clock.reset();
   }
 }
