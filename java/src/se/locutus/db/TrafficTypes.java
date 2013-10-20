@@ -6,6 +6,7 @@ import se.poochoo.proto.Messages.ListItem;
 
 public class TrafficTypes {
   public enum TrafficType {
+    METRO_CHECKED(ListItem.TrafficType.UNKOWN,  0x1, new String[] {}),
     METRO(ListItem.TrafficType.METRO,  0x2, new String[] {}),
     TRAIN(ListItem.TrafficType.TRAIN, 0x4, new String[] {"34", "35", "36", "37", "38"}),
     TRAM(ListItem.TrafficType.TRAM, 0x8, new String[] {"22", "27", "28", "29"}),
