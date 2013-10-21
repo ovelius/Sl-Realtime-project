@@ -5,9 +5,11 @@ import android.animation.ArgbEvaluator;
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
 import android.app.Activity;
+import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Point;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.Display;
 import android.view.View;
@@ -71,6 +73,13 @@ public class AboutActivity extends Activity {
 
         bouncer.start();
 
+    }
+
+    public void privacyPolicyButtonClicked (View view){
+        String url  = getString(R.string.privacyPolicyUrl);
+        Intent policyIntent = new Intent(Intent.ACTION_VIEW);
+        policyIntent.setData(Uri.parse(url));
+        startActivity(policyIntent);
     }
 
 }

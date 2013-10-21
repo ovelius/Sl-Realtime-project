@@ -49,10 +49,37 @@
         style="@android:style/TextAppearance.Holo.Large" />
 
     <TextView
-        android:id="@+id/otherCredits"
+        android:id="@+id/privacyPolicyTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@+id/ownCredits"
+        android:text="@string/privacyPolicyTitle"
+        style="@android:style/TextAppearance.Holo.Large"
+        android:layout_marginTop="10dp"/>
+
+    <TextView
+        android:id="@+id/privacyPolicyText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/privacyPolicyTitle"
+        android:text="@string/privacyPolicyText"
+        style="@android:style/TextAppearance.Holo.Medium"
+        />
+    privacyPolicyVersion
+    <Button
+        android:id="@+id/privacyPolicyButton"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/privacyPolicyText"
+        android:text="@string/privacyPolicyButton"
+        android:onClick="privacyPolicyButtonClicked"
+        />
+
+    <TextView
+        android:id="@+id/otherCredits"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/privacyPolicyButton"
         android:text="Credits:"
         style="@android:style/TextAppearance.Holo.Medium"
         android:layout_marginTop="10dp"
