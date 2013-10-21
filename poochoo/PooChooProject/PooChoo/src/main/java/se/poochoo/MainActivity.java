@@ -203,7 +203,7 @@ public class MainActivity extends Activity implements
                 break;
 
             case R.id.action_community:
-                String url = "https://plus.google.com/communities/115624354906222791380";
+                String url = "http://bit.ly/sl-appen";
                 Intent communityintent = new Intent(Intent.ACTION_VIEW);
                 communityintent.setData(Uri.parse(url));
                 startActivity(communityintent);

@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="se.poochoo"
-    android:versionCode="1"
+    android:versionCode="2"
     android:versionName="Alphonse Mephisto (Alpha)">
 
     <uses-sdk
