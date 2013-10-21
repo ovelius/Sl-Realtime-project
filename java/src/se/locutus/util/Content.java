@@ -8,6 +8,9 @@ import java.util.Map;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import se.poochoo.VariableValues;
+import se.poochoo.VariableValues.Variable;
+
 public class Content {
 	
   
@@ -119,7 +122,7 @@ public class Content {
 			} else {
 				b.append("':'");
 				String str = o.toString();
-				int lineLength = small ? 15 : 20;
+				int lineLength = small ? 15 : VariableValues.getCurrentScoreFor(Variable.LEGACY_MAX_LINE1_LENGTH);
 				if( key.equals("line1") && str.length() > lineLength) {
 					str = str.substring(0,lineLength);
 				} else if( key.equals("infoText")) {
