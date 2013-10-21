@@ -35,13 +35,14 @@ if (request.getMethod() == "POST") {
 <input type="submit" />
 <table id="box-table-a">
 <form method="post">
-<tr><th>ScoreType</th><th>Value</th><th>Description</th></tr>
+<tr><th>Type</th><th>Name</th><th>Value</th><th>Description</th></tr>
 <%
   HashMap<VariableValues.Variable, Integer> scoreValues = VariableValues.getScoreValues();
 for(VariableValues.Variable key : scoreValues.keySet()) {
 %>
  
    <tr>
+     <td><%=key.TYPE%></td>
      <td><%=key%></td>
      <td><input name="<%=key%>" value="<%=scoreValues.get(key)%>" /></td>
      <td><%=key.COMMENT%></td>
