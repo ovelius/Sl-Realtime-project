@@ -77,6 +77,9 @@ public class MetroDepartures extends Departures {
     };
   }
 
+  public MetroDepartures() {
+  }
+
   private static String buildURI(long siteId) {
     StringBuilder b = new StringBuilder(Constants.URI_METRO);
     b.append(siteId);
