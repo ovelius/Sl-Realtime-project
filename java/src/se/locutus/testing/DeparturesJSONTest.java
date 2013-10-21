@@ -1,6 +1,7 @@
 package se.locutus.testing;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import java.io.File;
@@ -46,6 +47,7 @@ public class DeparturesJSONTest {
     assertEquals(1, departure.getTickedMinutes(d.getCreateTime()));
     Clock.setTimeForTest(timeLong - 120*1000);
     assertEquals("2 min", departure.getMinutes(d.getCreateTime(), false));
+    assertTrue(departure.isRealTime());
 
     departure = d.getDepartures().get(24);
     assertEquals("Västerhaninge", departure.getDestination());
@@ -53,7 +55,40 @@ public class DeparturesJSONTest {
     assertEquals(TrafficType.TRAIN, departure.getTrafficType());
     Clock.setTimeForTest(timeLong);
     assertEquals(44, departure.getTickedMinutes(d.getCreateTime()));
+    assertFalse(departure.isRealTime());
 
     Clock.reset();
   }
+
+  @Test
+  public void testBasicExtraction2() throws FileNotFoundException, ParseException {
+    String time = "2013-10-21T00:35:10";
+    long timeLong = Departure.TIMESTAMP.parse(time).getTime();
+    Clock.setTimeForTest(timeLong);
+
+    DeparturesJSON d = buildFrom("./testdata/deps2.json");
+    assertEquals(27, d.getDepartures().size());
+
+    Departure departure = d.getDepartures().get(0);
+    assertEquals("Tomteboda", departure.getDestination());
+    assertEquals("69", departure.getLineNumber());
+    assertEquals("Centralen", departure.getStopAreaName());
+    assertEquals(TrafficType.BUS, departure.getTrafficType());
+    Clock.setTimeForTest(timeLong - 60*1000);
+    assertEquals(1, departure.getTickedMinutes(d.getCreateTime()));
+    Clock.setTimeForTest(timeLong - 120*1000);
+    assertEquals("2 min", departure.getMinutes(d.getCreateTime(), false));
+    assertTrue(departure.isRealTime());
+
+    departure = d.getDepartures().get(26);
+    assertEquals("Märsta", departure.getDestination());
+    assertEquals("36", departure.getLineNumber());
+    assertEquals(TrafficType.TRAIN, departure.getTrafficType());
+    Clock.setTimeForTest(timeLong);
+    assertEquals(10, departure.getTickedMinutes(d.getCreateTime()));
+    assertFalse(departure.isRealTime());
+
+    Clock.reset();
+  }
+   
 }
