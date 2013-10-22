@@ -5,4 +5,6 @@
     android:initialLayout="@layout/widget"
     android:minWidth="220dip"
     android:resizeMode="horizontal|vertical"
-    android:minHeight="72dip"/>
+    android:minHeight="72dip"
+    android:widgetCategory="keyguard|home_screen"
+    android:previewImage="@drawable/widget_preview"/>
