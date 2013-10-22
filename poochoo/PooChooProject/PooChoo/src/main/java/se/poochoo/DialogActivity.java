@@ -86,20 +86,16 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         departureName = listItem.getDepartureName();
         departureDialogHeaderTextView.setText(stopName + " for " + departureName);
         int departureTypeIcon = RowItem.TRAFFIC_TYPE_TO_ICON_SMALL.get(listItem.getTrafficType());
-
-
-
-
         departureDialogHeaderTypeImageView.setImageResource(departureTypeIcon);
-
     }
 
     private void configureFavouriteSelector() {
         // Configure our star checkbox.
         boolean isPromoted = selectedData.isPromoted(listDataItem.getSelector());
-        int checkBoxDrawable = isPromoted ? R.drawable.button_star_on_default : R.drawable.button_star_off_default;
         final CheckBox starDepartureCheckBox = (CheckBox) findViewById(R.id.starDepartureCheckBox);
-        starDepartureCheckBox.setButtonDrawable(checkBoxDrawable);
+        if (isPromoted){
+            starDepartureCheckBox.setChecked(true);
+        }
         starDepartureCheckBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
@@ -108,8 +104,6 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
                 } else {
                     selectedData.deleteAction(listDataItem.getSelector());
                 }
-                int checkBoxDrawable = b ? R.drawable.button_star_on_default : R.drawable.button_star_off_default;
-                starDepartureCheckBox.setButtonDrawable(checkBoxDrawable);
             }
         });
     }
