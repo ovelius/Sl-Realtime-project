@@ -113,6 +113,9 @@ public class SQLWrapper extends Thread {
   }
 
   public static void makeSureConnected() throws SQLException {
+    if (disabled) {
+      throw new IllegalStateException("Database disabled!");
+    }
     if (sql == null)
       sql = new SQLWrapper(true);
   }

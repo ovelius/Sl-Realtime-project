@@ -104,6 +104,7 @@ public class PooChooRankingTest {
             .setDepartureTime("1 min")
             .setDepartureName("66 Sofia")
             .setStopName("Medborgarplatsen")
+            .setRealtime(false)
             .setTrafficType(TrafficType.BUS)
             .setSecondsLeft(108)
             .build(),
@@ -113,6 +114,7 @@ public class PooChooRankingTest {
             .setDepartureTime("15 min")
             .setDepartureName("59 Norra Hammarbyhamnen")
             .setStopName("Medborgarplatsen")
+            .setRealtime(false)
             .setTrafficType(TrafficType.BUS)
             .setSecondsLeft(15*60)
             .build(),
@@ -162,6 +164,7 @@ public class PooChooRankingTest {
             .setDepartureTime("15 min")
             .setDepartureName("59 Norra Hammarbyhamnen")
             .setStopName("Medborgarplatsen")
+            .setRealtime(false)
             .setTrafficType(TrafficType.BUS)
             .setSecondsLeft(15 * 60)
             .build(),
@@ -190,6 +193,7 @@ public class PooChooRankingTest {
             .setDepartureTime("15 min (00:05)")
             .setDepartureName("59 Norra Hammarbyhamnen")
             .setStopName("Medborgarplatsen")
+            .setRealtime(false)
             .setTrafficType(TrafficType.BUS)
             .setSecondsLeft(15 * 60)
             .build(),
