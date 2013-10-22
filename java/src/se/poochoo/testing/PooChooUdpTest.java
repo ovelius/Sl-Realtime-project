@@ -23,6 +23,7 @@ import se.locutus.departuredata.Departures;
 import se.locutus.testing.UdpProtoSocketTest;
 import se.locutus.udp.UdpTransportMain;
 import se.locutus.util.Clock;
+import se.locutus.util.Debug;
 import se.locutus.util.DepartureStatistics;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.ListItem.TrafficType;
@@ -113,6 +114,7 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
 
   @Test
   public void testDataSelectioNoPosition() throws IOException {
+    Debug.enable();
     mockNextDocumentFromFile("./testdata/deps.XML");
 
     SmartRequest.Builder request = buildStandardSmartRequest();
@@ -134,6 +136,7 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
             .setDepartureName("66 Sofia")
             .setStopName("Medborgarplatsen")
             .setTrafficType(TrafficType.BUS)
+            .setRealtime(false)
             .setSecondsLeft(108)
             .build(),
         responseItems.get(0).getDisplayItem());
@@ -142,6 +145,7 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
             .setDepartureTime("15 min")
             .setDepartureName("59 Norra Hammarbyhamnen")
             .setStopName("Medborgarplatsen")
+            .setRealtime(false)
             .setTrafficType(TrafficType.BUS)
             .setSecondsLeft(15 * 60)
             .build(),

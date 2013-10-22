@@ -12,11 +12,15 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.regex.Matcher;
+
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionQuery;
+import se.locutus.db.SQLWrapper;
 import se.locutus.departuredata.Departure;
+import se.locutus.departuredata.Departures;
 import se.locutus.departuredata.MetroDeparture;
 import se.locutus.departuredata.MetroDepartures;
 import se.locutus.util.Clock;
@@ -40,6 +44,13 @@ public class AdaptersTest {
   @Before
   public void setup() {
     PositionQuery.disable();
+    SQLWrapper.disable();
+  }
+
+  @After
+  public void tearDown() {
+    Clock.reset();
+    SQLWrapper.enable();
   }
 
   @Test
@@ -62,10 +73,37 @@ public class AdaptersTest {
             .setDepartureName("18 Farsta strand")
             .setStopName("ooga")
             .setSecondsLeft(3 * 60)
+            .setRealtime(true)
             .setTrafficType(TrafficType.METRO))
         .build(), listData);
   }
 
+  @Test
+  public void testDepartures() throws ParseException {
+    mockNextDocumentFromFile("./testdata/deps2.XML");
+    String mockTime = "2012-12-21T10:30:43";
+    long currentTime = Departure.TIMESTAMP.parse(mockTime).getTime();
+    Clock.setTimeForTest(currentTime);
+    Departures departures = new Departures(11);
+    Departure departure = departures.getDepartures().get(0);
+
+    SmartListData listData =
+        Adapters.fromDeparture(SID, "ooga", currentTime, departure)
+        .build();
+
+    assertEquals(SmartListData.newBuilder()
+        .setSelector(DataSelector.newBuilder()
+            .setSid(SID)
+            .setResourceHash("69K Tomteboda".hashCode()))
+        .setDisplayItem(ListItem.newBuilder()
+            .setDepartureTime("7 min")
+            .setDepartureName("69K Tomteboda")
+            .setStopName("ooga")
+            .setSecondsLeft(450)
+            .setRealtime(true)
+            .setTrafficType(TrafficType.BUS))
+        .build(), listData);
+  }
 
   @Test
   public void testLine2Parsing() {

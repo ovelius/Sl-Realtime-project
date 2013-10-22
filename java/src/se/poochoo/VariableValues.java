@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import se.locutus.db.KeyValueStorage;
+import se.locutus.db.SQLWrapper;
 
 public class VariableValues {
 
@@ -67,7 +68,9 @@ public class VariableValues {
     for (Variable type : Variable.values()) {
       scoreValues.put(type, type.VALUE);
     }
-    getScoreValues();
+    if (SQLWrapper.isEnabled()) {
+      getScoreValues();
+    }
   }
 
   public static int getCurrentScoreFor(Variable type) {
