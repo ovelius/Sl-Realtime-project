@@ -45,7 +45,7 @@
 
     <string name="demotedButtonText">Demoted - Undo?</string>
 
-    <string name="shareMessage">"Hi! Im headed for %1$s departing in %2$s from %3$s according to SL Appen ( http://tinyurl.com/slappen )."</string>
+    <string name="shareMessage">"Hi! Im headed for %1$s departing in %2$s from %3$s according to SL Appen (http://bit.ly/sl-appen)"</string>
 
     <string name="errorTextNotConnected">"Were not able to connect to the internet. Please turn on mobile data/WiFi and try again."</string>
     <string name="errorTextEmptyResponseNoPosition">"We dont seem to be able to locate you. Try again after turning on WiFi and/or GPS, thanks."</string>
