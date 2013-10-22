@@ -137,6 +137,9 @@ public class MainActivity extends Activity implements
         MenuInflater inflater = getMenuInflater();
         inflater.inflate(R.menu.main, menu);
 
+        final MenuItem refreshItem = menu.findItem(R.id.action_refresh);
+        final MenuItem betaItem = menu.findItem(R.id.action_beta);
+
         MenuItem searchViewItem = menu.findItem(R.id.action_search);
         SearchView searchView = (SearchView) searchViewItem.getActionView();
         searchView.setQueryHint("Station name?");
@@ -173,6 +176,19 @@ public class MainActivity extends Activity implements
             }
         };
         searchView.setOnQueryTextListener(queryTextListener);
+
+        searchView.setOnQueryTextFocusChangeListener(new View.OnFocusChangeListener() {
+            @Override
+            public void onFocusChange(View view, boolean queryTextFocused) {
+                if(!queryTextFocused) {
+                    refreshItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+                    betaItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+                } else {
+                    refreshItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+                    betaItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+                }
+            }
+        });
 
         return super.onCreateOptionsMenu(menu);
     }
