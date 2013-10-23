@@ -4,6 +4,8 @@ import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
+import java.io.StringBufferInputStream;
+
 public class SelectionUserDataDb extends SQLiteOpenHelper {
 
     public static final String TABLE_NAME = "SelectionUserData";
@@ -24,6 +26,29 @@ public class SelectionUserDataDb extends SQLiteOpenHelper {
             SELECTION_COLUMN + " INTEGER NOT NULL," + // Column 3
             MULTIPLIER_COLUMN + " INTEGER DEFAULT 1," + // Column 4
             "PRIMARY KEY (sid, resourceHash, metro));";
+
+    static final String IS_PROMOTED_SQL = "SELECT multiplier, selectionType FROM " +SelectionUserDataDb.TABLE_NAME + " WHERE " +
+        SelectionUserDataDb.SID_COLUMN + "= ? AND " +
+        SelectionUserDataDb.RESOURCE_COLUMN + "= ? AND "+
+        SelectionUserDataDb.SELECTION_COLUMN + "= ? AND " +
+        SelectionUserDataDb.METRO_COLUMN + "= ?;";
+
+    static final String CURRENT_MULTIPLIER_SQL = "SELECT multiplier, selectionType FROM " +SelectionUserDataDb.TABLE_NAME + " WHERE " +
+        SelectionUserDataDb.SID_COLUMN + "= ? AND " +
+        SelectionUserDataDb.RESOURCE_COLUMN + "= ? AND "+
+        SelectionUserDataDb.METRO_COLUMN + "= ?;";
+
+    static final String DELETE_WHERE = SelectionUserDataDb.SID_COLUMN + "= ? AND " +
+        SelectionUserDataDb.RESOURCE_COLUMN + "= ? AND " +
+        SelectionUserDataDb.METRO_COLUMN + "= ?;";
+
+    static final String STORE_ACTION_SQL = "INSERT OR REPLACE INTO " + SelectionUserDataDb.TABLE_NAME + "(" +
+        SelectionUserDataDb.SID_COLUMN + "," +
+        SelectionUserDataDb.RESOURCE_COLUMN + "," +
+        SelectionUserDataDb.METRO_COLUMN + "," +
+        SelectionUserDataDb.SELECTION_COLUMN + "," +
+        SelectionUserDataDb.MULTIPLIER_COLUMN +
+        ") VALUES (?, ?, ?, ?, ?)";
 
     public SelectionUserDataDb(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);

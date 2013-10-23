@@ -1,7 +1,10 @@
 package se.poochoo.test;
 
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
 import android.test.AndroidTestCase;
 
+import se.poochoo.db.SelectionUserDataDb;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.db.SelectionUserDataSource.SelectionType;
 import se.poochoo.proto.Messages.StopDataSelector;
@@ -18,7 +21,7 @@ public class SelectionUserDataTest extends AndroidTestCase {
 
     @Override
     protected void setUp() throws Exception {
-        dataStore = new SelectionUserDataSource(this.getContext());
+        dataStore = new SelectionUserDataSource(getContext());
         dataStore.open();
         dataStore.deleteAllData();
     }
@@ -28,6 +31,19 @@ public class SelectionUserDataTest extends AndroidTestCase {
         dataStore.deleteAllData();
         dataStore.close();
     }
+
+    private SelectionUserData expected = SelectionUserData.newBuilder()
+            .addPromotions(StopDataSelector.newBuilder()
+                    .setSid(ProtoUtil.TEST_SID)
+                    .addDepartureDataSelector(StopDataSelector.DepartureDataSelector.newBuilder()
+                            .setResourceHash(ProtoUtil.TEST_HASH)
+                            .setMetro(true)))
+            .addDemotions(StopDataSelector.newBuilder()
+                    .setSid(ProtoUtil.TEST_SID)
+                    .addDepartureDataSelector(StopDataSelector.DepartureDataSelector.newBuilder()
+                            .setResourceHash(ProtoUtil.TEST_HASH)
+                            .setMultiplier(2)))
+            .build();
 
     public void testStoreAction() {
         dataStore.storeAction(ProtoUtil.testSelector, SelectionType.DEMOTE);
@@ -50,18 +66,6 @@ public class SelectionUserDataTest extends AndroidTestCase {
         dataStore.storeAction(ProtoUtil.testMetroSelector, SelectionType.PROMOTE);
         assertEquals(1, dataStore.getCurrentMultiplier(ProtoUtil.testMetroSelector, SelectionType.PROMOTE));
 
-        SelectionUserData expected = SelectionUserData.newBuilder()
-                .addPromotions(StopDataSelector.newBuilder()
-                        .setSid(ProtoUtil.TEST_SID)
-                        .addDepartureDataSelector(StopDataSelector.DepartureDataSelector.newBuilder()
-                        .setResourceHash(ProtoUtil.TEST_HASH)
-                        .setMetro(true)))
-                .addDemotions(StopDataSelector.newBuilder()
-                        .setSid(ProtoUtil.TEST_SID)
-                        .addDepartureDataSelector(StopDataSelector.DepartureDataSelector.newBuilder()
-                                .setResourceHash(ProtoUtil.TEST_HASH)
-                                .setMultiplier(2)))
-                .build();
         SelectionUserData userData = dataStore.getAllStoredUserActions();
         assertEquals(expected, userData);
     }
@@ -85,5 +89,21 @@ public class SelectionUserDataTest extends AndroidTestCase {
         dataStore.deleteAllActions(SelectionType.DEMOTE);
         assertEquals(1, dataStore.getCurrentMultiplier(ProtoUtil.testMetroSelector, SelectionType.PROMOTE));
         assertEquals(0, dataStore.getCurrentMultiplier(ProtoUtil.testSelector, SelectionType.DEMOTE));
+    }
+
+    public void testProtoCaching() {
+        testStoreAction();
+        // Bypass the helper class.
+        SelectionUserDataDb selectionUserDataDb = new SelectionUserDataDb(this.getContext());
+        SQLiteDatabase database = selectionUserDataDb.getWritableDatabase();
+        database.delete(SelectionUserDataDb.TABLE_NAME, null, null);
+        // Still cached.
+        SelectionUserData userData = dataStore.getAllStoredUserActions();
+        assertEquals(expected, userData);
+        // Preform a mutation from the Interface.
+        dataStore.deleteAllActions(SelectionType.DEMOTE);
+        userData = dataStore.getAllStoredUserActions();
+        // Data is now empty.
+        assertEquals(SelectionUserData.getDefaultInstance(), userData);
     }
 }
