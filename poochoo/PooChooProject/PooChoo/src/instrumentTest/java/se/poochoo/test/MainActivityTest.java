@@ -69,6 +69,10 @@ public class MainActivityTest extends ActivityInstrumentationTestCase2<MainActiv
 
         // Click OK, and we're finished.
         solo.clickOnButton("OK");
+        solo.sleep(3000);
+        // We should now see the star.
+        View starView = solo.getView(R.id.stardeparture);
+        assertTrue(starView.isShown());
 
         //Start taxitest
         solo.scrollListToBottom(0);

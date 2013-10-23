@@ -119,6 +119,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
                 listCard.setSwipeable(!promoted);
             }
         }
+        cardUI.refresh();
     }
 
     /**
