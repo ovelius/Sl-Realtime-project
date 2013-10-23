@@ -46,11 +46,13 @@ public class Stat implements RPCStat  {
     inst = new Stat("./stats.txt");
   }
 
+  @Deprecated
   public static void hit(){
     if( inst == null ) init();
     inst.cacheHit++;
   }
 
+  @Deprecated
   public static void miss() {
     if( inst == null ) init();
     inst.cacheMiss++;

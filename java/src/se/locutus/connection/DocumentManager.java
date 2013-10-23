@@ -24,6 +24,7 @@ import se.locutus.util.Debug;
 import se.locutus.util.Entry;
 import se.locutus.util.ExceptionTracker;
 import se.locutus.util.TimedDataSample;
+import se.poochoo.Statistics;
 
 public class DocumentManager implements RPCStat {
 
@@ -61,6 +62,10 @@ public class DocumentManager implements RPCStat {
                           (long)Math.min((long)(double)sample.value, 4000);
     HTTPSConnection c = connections.getConnection(responseSample);
     String data = c.Request(uri);
+    if (data == null) {
+      Statistics.report("nullResponseFromConnection");
+      System.err.println("Connection returned null response: " + c);
+    }
     // Ugly hack to close connections to bad server.
     if (data.length() < 400) {
       c.zeroResponse();
