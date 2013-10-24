@@ -126,7 +126,7 @@ public class MainActivity extends Activity implements
             builder.setDeviceData(SelectionDeviceData.newBuilder()
                     .setPosition(position));
         }
-        if (currentSearchQuery != null) {
+        if (currentSearchQuery != null && !currentSearchQuery.equals("")) {
             builder.setSearchQuery(Messages.SearchQuery.newBuilder().setQuery(currentSearchQuery));
         }
         return builder;

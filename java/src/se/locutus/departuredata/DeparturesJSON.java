@@ -42,7 +42,7 @@ public class DeparturesJSON extends Departures {
         }
         for (Object object : list) {
           @SuppressWarnings("unchecked")
-          Map<String, String> departureData = (Map<String, String>)object;
+          Map<String, Object> departureData = (Map<String, Object>)object;
           DepartureJSON departure = new DepartureJSON(departureData, sid, stopAreaName == null, type);
           if (departure.hasStopAreaName()) {
             stopAreaName = departure.getStopAreaName();
@@ -63,11 +63,8 @@ public class DeparturesJSON extends Departures {
   }
 
   public static void main(String[] e) {
-    Debug.enable();/*
-    ConnectionManager manager = new ConnectionManager();
-    String data = manager.getConnection(100).Request("/sl/realtid/GetDpsDepartures.json?key=8fbd90b5dbc153fbbe04a4aa1389f4e2&siteId=1002&timeWindow=60");
-    */
-    new DeparturesJSON(1002);
+    Debug.enable();
+    new DeparturesJSON(6000);
   }
 
 }

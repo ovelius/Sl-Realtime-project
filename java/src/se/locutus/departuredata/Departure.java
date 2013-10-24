@@ -55,6 +55,7 @@ public class Departure implements Comparable<Departure>{
         } catch (ParseException e) {
           ExceptionTracker.reportException(e);
           e.printStackTrace();
+          System.err.println("Xml elment:\n '" + n + "'");
         }
       } else if(name.equals("ExpectedDateTime")) {
         ExpectedDateTime = n.getTextContent();
@@ -63,8 +64,9 @@ public class Departure implements Comparable<Departure>{
           d = TIMESTAMP.parse(ExpectedDateTime);
           expectedTime = d.getTime();
         } catch (ParseException e) {
-          // TODO Auto-generated catch block
+          ExceptionTracker.reportException(e);
           e.printStackTrace();
+          System.err.println("Xml elment:\n '" + n + "'");
         }
       } else if (name.equals("DisplayTime")) {
         DisplayTime = n.getTextContent();

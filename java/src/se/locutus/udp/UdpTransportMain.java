@@ -17,6 +17,8 @@ import se.poochoo.DepartureFetcher;
 import se.poochoo.DepartureSelector;
 import se.poochoo.SmartRequestHandler;
 import se.poochoo.StopSelector;
+import se.poochoo.VariableValues;
+import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.SmartResponse;
 
 public class UdpTransportMain {
@@ -78,6 +80,11 @@ public class UdpTransportMain {
           handler.respondToProtoMessage(data, responseBuilder);
         }
         Stat.responseTime(Clock.currentTimeMillis() - time);
+      }
+      String line1 = responseBuilder.getLine1();
+      int maxLength = VariableValues.getCurrentScoreFor(Variable.LEGACY_MAX_LINE1_LENGTH);
+      if (line1 != null && line1.length() > maxLength) {
+        responseBuilder.setLine1(line1.substring(0,maxLength));
       }
       udpTransport.sendResponse(request.getHeader(), responseBuilder.build());
     }

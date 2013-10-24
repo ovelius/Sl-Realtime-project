@@ -143,13 +143,16 @@ public class SynchronousDataFetcher {
     long sid = maybeTranslateToOtherSid(oldSiteId);
     Departures deps = cache.get(sid);
     if (deps == null) {
+      Statistics.report("departureCacheMissLoadNew");
       Stat.miss();
       return fetchFromRemoteServer(sid);
     } else if (metro && ((MetroDepartures)deps).hasExpired(index) ||
               (!metro && deps.hasExpired(dep))) {
+      Statistics.report("departureCacheMiss");
       Stat.miss();
       return fetchFromRemoteServer(sid);
     } else {
+      Statistics.report("departureCacheHit");
       Stat.hit();
       return deps;
     }
@@ -159,12 +162,15 @@ public class SynchronousDataFetcher {
     long sid = maybeTranslateToOtherSid(siteId);
     Departures deps = cache.get(sid);
     if (deps == null) {
+      Statistics.report("departureCacheMissLoadNew");
       Stat.miss();
       return fetchFromRemoteServer(sid);
     } else if (deps.hasExpired(selectors)) {
+      Statistics.report("departureCacheMiss");
       Stat.miss();
       return fetchFromRemoteServer(sid);
     } else {
+      Statistics.report("departureCacheHit");
       Stat.hit();
       return deps;
     }

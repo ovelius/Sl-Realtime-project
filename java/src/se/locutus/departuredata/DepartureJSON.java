@@ -9,18 +9,23 @@ import se.locutus.util.ExceptionTracker;
 
 public class DepartureJSON extends Departure {
 
-  public DepartureJSON(Map<String, String> data,
+  public DepartureJSON(Map<String, Object> data,
       long sid, boolean extractStopArea, TrafficType trafficType) {
     this.trafficType = trafficType;
 
-    Destination = data.get("Destination");
-    LineNumber = data.get("LineNumber");
-    if (extractStopArea) {
-      StopAreaName = data.get("StopAreaName");
+    Destination = (String)data.get("Destination");
+    if (data.get("LineNumber") instanceof String) {
+      LineNumber = (String) data.get("LineNumber");
+    } else {
+      int lineNumber = ((Double)data.get("LineNumber")).intValue();
+      LineNumber = String.valueOf(lineNumber);
     }
-    timeTableTime = tryParseAsTime(data.get("TimeTabledDateTime"));
-    expectedTime = tryParseAsTime(data.get("ExpectedDateTime"));
-    DisplayTime = data.get("DisplayTime");
+    if (extractStopArea) {
+      StopAreaName = (String)data.get("StopAreaName");
+    }
+    timeTableTime = tryParseAsTime((String)data.get("TimeTabledDateTime"));
+    expectedTime = tryParseAsTime((String)data.get("ExpectedDateTime"));
+    DisplayTime = (String)data.get("DisplayTime");
 
     realTime = expectedTime != timeTableTime;
     setProperties(sid);

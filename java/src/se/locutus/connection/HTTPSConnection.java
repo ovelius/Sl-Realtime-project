@@ -16,6 +16,9 @@ import se.locutus.util.ExceptionTracker;
 
 public class HTTPSConnection extends Thread {
 
+   private static final int WAIT_FOR_RESPONSE_TIME = 10000;
+   private static final int ACCEPTABLE_RESPONSE_TIME = 10000;
+
    private SSLSocket socket;
    private BufferedWriter out;
    private BufferedInputStream in;
@@ -24,9 +27,9 @@ public class HTTPSConnection extends Thread {
    private String requestData = null;
    private long lastUsed;
    private long lastResponseTime = 800;
-   
+
    private int zeroResponse = 0;
-   
+
    int bufferpos = 0;
    int inbuffer = 0;
    byte[] buff = new byte[100*1024];
@@ -38,7 +41,9 @@ public class HTTPSConnection extends Thread {
   private String readLine() throws IOException {
     int startposition = bufferpos - inbuffer;
     boolean closed = false;
-    for(closed = in.read(buff, bufferpos++, 1) == -1; !closed && buff[bufferpos-1] != 13;closed = in.read(buff, bufferpos++, 1) == -1);
+    for(closed = in.read(buff, bufferpos++, 1) == -1;
+        !closed && buff[bufferpos-1] != 13;
+        closed = in.read(buff, bufferpos++, 1) == -1);
     if(in.read(buff, bufferpos, 1) != -1 && buff[bufferpos] != 10) {
       ++inbuffer;
     }
@@ -168,18 +173,24 @@ public class HTTPSConnection extends Thread {
     close();
   }
 
+  private String buildHTTPGet(String URI) {
+    StringBuilder sb = new StringBuilder();
+    sb.append("GET ");
+    sb.append(URI);
+    sb.append(" HTTP/1.1\r\n");
+    sb.append("Host: ");
+    sb.append(host);
+    sb.append("\r\n");
+    sb.append("Connection: Keep-Alive\r\n");
+    sb.append("Cache-Control: max-age=0\r\n");
+    sb.append("\r\n"); // end of HTTP request */
+    return sb.toString();
+  }
+
   public synchronized String Request(String URI){
     lastUsed = Clock.currentTimeMillis();
     try {
-      out.write("GET ");
-      out.write(URI);
-      out.write(" HTTP/1.1\r\n");
-      out.write("Host: ");
-      out.write(host);
-      out.write("\r\n");
-      out.write("Connection: Keep-Alive\r\n");
-      out.write("Cache-Control: max-age=0\r\n");
-      out.write("\r\n"); // end of HTTP request */
+      out.write(buildHTTPGet(URI));
       out.flush();
     } catch(IOException e) {
       ExceptionTracker.reportException(e);
@@ -190,8 +201,8 @@ public class HTTPSConnection extends Thread {
     String data = null;
     synchronized (this) {
       try {
-        Debug.print(this.getClass(), "Waiting for response...");
-        wait(15000);
+        Debug.printFormat(this.getClass(), "Waiting for response...");
+        wait(WAIT_FOR_RESPONSE_TIME);
         data = requestData;
       } catch (InterruptedException e) {
         ExceptionTracker.reportException(e);
@@ -200,7 +211,7 @@ public class HTTPSConnection extends Thread {
       }
     }
     lastResponseTime = Clock.currentTimeMillis()-lastUsed;
-    if (lastResponseTime > 10000) {
+    if (lastResponseTime > ACCEPTABLE_RESPONSE_TIME) {
       close();
     }
     return data;
@@ -217,13 +228,11 @@ public class HTTPSConnection extends Thread {
       e.printStackTrace();
     }
    }
-   
 
-   
-   @Override
+  @Override
   public String toString() {
      return "https://"+this.host+" (Last used ms ago:"+(Clock.currentTimeMillis()-this.lastUsed)+", response time:"+lastResponseTime+")";
-   }
+  }
    
 
   public static void getStatistics(Map<String, String> map,

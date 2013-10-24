@@ -23,6 +23,7 @@ public class SelectionUserDataSource {
 
     private SelectionUserDataDb selectionUserDataDb;
     private SQLiteDatabase database;
+    private SelectionUserData cachedSelectionUserData = null;
 
     public SelectionUserDataSource(Context context) {
         selectionUserDataDb = new SelectionUserDataDb(context);
@@ -77,24 +78,15 @@ public class SelectionUserDataSource {
     }
 
     public boolean isPromoted(DataSelector selector) {
-        // TODO optimize cursor builder.
         String metroValue = selector.hasMetro() ? "1" : "0";
-        Cursor cursor = database.rawQuery("SELECT multiplier, selectionType FROM " +SelectionUserDataDb.TABLE_NAME + " WHERE " +
-                SelectionUserDataDb.SID_COLUMN + "= ? AND " +
-                SelectionUserDataDb.RESOURCE_COLUMN + "= ? AND "+
-                SelectionUserDataDb.SELECTION_COLUMN + "= ? AND " +
-                SelectionUserDataDb.METRO_COLUMN + "= ?;",
+        Cursor cursor = database.rawQuery(SelectionUserDataDb.IS_PROMOTED_SQL,
                 new String[] {String.valueOf(selector.getSid()), String.valueOf(selector.getResourceHash()), String.valueOf(SelectionType.PROMOTE.ordinal()) ,metroValue });
-        return (cursor.moveToFirst());
+        return cursor.moveToFirst();
     }
 
     public int getCurrentMultiplier(DataSelector selector, SelectionType type) {
-        // TODO optimize cursor builder.
         String metroValue = selector.hasMetro() ? "1" : "0";
-        Cursor cursor = database.rawQuery("SELECT multiplier, selectionType FROM " +SelectionUserDataDb.TABLE_NAME + " WHERE " +
-                SelectionUserDataDb.SID_COLUMN + "= ? AND " +
-                SelectionUserDataDb.RESOURCE_COLUMN + "= ? AND "+
-                SelectionUserDataDb.METRO_COLUMN + "= ?;",
+        Cursor cursor = database.rawQuery(SelectionUserDataDb.CURRENT_MULTIPLIER_SQL,
                 new String[] {String.valueOf(selector.getSid()), String.valueOf(selector.getResourceHash()), metroValue });
         if (cursor.moveToFirst()) {
             SelectionType typeFromDb = SelectionType.values()[cursor.getInt(1)];
@@ -106,30 +98,26 @@ public class SelectionUserDataSource {
     }
 
     public boolean deleteAction(DataSelector selector) {
+        cachedSelectionUserData = null;
         String metroValue = selector.hasMetro() ? "1" : "0";
-        return 1 == database.delete(SelectionUserDataDb.TABLE_NAME,
-                SelectionUserDataDb.SID_COLUMN + "= ? AND " +
-                        SelectionUserDataDb.RESOURCE_COLUMN + "= ? AND "+
-                        SelectionUserDataDb.METRO_COLUMN + "= ?;",
+        return 1 == database.delete(
+                SelectionUserDataDb.TABLE_NAME,
+                SelectionUserDataDb.DELETE_WHERE,
                 new String[] {String.valueOf(selector.getSid()), String.valueOf(selector.getResourceHash()), metroValue });
 
     }
 
     public void deleteAllActions(SelectionType type) {
+        cachedSelectionUserData = null;
         database.delete(SelectionUserDataDb.TABLE_NAME,
                 SelectionUserDataDb.SELECTION_COLUMN + "= ?",
                 new String[] {String.valueOf(type.ordinal())});
     }
 
     public int storeAction(DataSelector selector, SelectionType type, int multiplier) {
+        cachedSelectionUserData = null;
         String metroValue = selector.hasMetro() ? "1" : "0";
-        database.execSQL("INSERT OR REPLACE INTO " + SelectionUserDataDb.TABLE_NAME + "(" +
-                SelectionUserDataDb.SID_COLUMN + "," +
-                SelectionUserDataDb.RESOURCE_COLUMN + "," +
-                SelectionUserDataDb.METRO_COLUMN + "," +
-                SelectionUserDataDb.SELECTION_COLUMN + "," +
-                SelectionUserDataDb.MULTIPLIER_COLUMN +
-                ") VALUES (?, ?, ?, ?, ?)",
+        database.execSQL(SelectionUserDataDb.STORE_ACTION_SQL,
                 new Object[] {
                         selector.getSid(),
                         selector.getResourceHash(),
@@ -140,29 +128,36 @@ public class SelectionUserDataSource {
     }
 
     public int storeAction(DataSelector selector, SelectionType type) {
+        cachedSelectionUserData = null;
         int multiplier = getCurrentMultiplier(selector, type) + 1;
         return storeAction(selector, type, multiplier);
     }
 
     public SelectionUserData getAllStoredUserActions() {
-        // TODO: Make this nicer. null null null null... ?? Limit ?
-        Cursor cursor = database.query(
-                SelectionUserDataDb.TABLE_NAME, null, null, null, null, null, null);
-        cursor.moveToFirst();
+        SelectionUserData data = cachedSelectionUserData;
+        if (data == null) {
+            // TODO: Make this nicer. null null null null... ?? Limit ?
+            Cursor cursor = database.query(
+                    SelectionUserDataDb.TABLE_NAME, null, null, null, null, null, null);
+            cursor.moveToFirst();
 
-        HashMap<Long, List<DepartureDataSelector>> promotions = new HashMap<Long, List<DepartureDataSelector>>();
-        HashMap<Long, List<DepartureDataSelector>> demotions = new HashMap<Long, List<DepartureDataSelector>>();
-        while (!cursor.isAfterLast()) {
-            SelectionType type = SelectionType.values()[cursor.getInt(3)];
-            addSelectorToStop(type == SelectionType.PROMOTE
-                    ? promotions : demotions, cursor);
-            cursor.moveToNext();
+            HashMap<Long, List<DepartureDataSelector>> promotions = new HashMap<Long, List<DepartureDataSelector>>();
+            HashMap<Long, List<DepartureDataSelector>> demotions = new HashMap<Long, List<DepartureDataSelector>>();
+            while (!cursor.isAfterLast()) {
+                SelectionType type = SelectionType.values()[cursor.getInt(3)];
+                addSelectorToStop(type == SelectionType.PROMOTE
+                        ? promotions : demotions, cursor);
+                cursor.moveToNext();
+            }
+            cursor.close();
+            data = fromMaps(promotions, demotions);
+            cachedSelectionUserData = data;
         }
-        cursor.close();
-        return fromMaps(promotions, demotions);
+        return data;
     }
 
     public void deleteAllData() {
+         cachedSelectionUserData = null;
          database.delete(SelectionUserDataDb.TABLE_NAME, null, null);
     }
 
