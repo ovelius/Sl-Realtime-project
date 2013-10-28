@@ -226,6 +226,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
     public void onClick(DepartureCard card) {
         Intent dialogIntent = new Intent(activity, DialogActivity.class);
         dialogIntent.putExtra(DialogActivity.SMART_LIST_DATA_EXTRA, card.getListData().toByteArray());
+        dialogIntent.putExtra(DialogActivity.CALL_ORGIN, "application");
         activity.startActivityForResult(dialogIntent, DEPARTURE_DIALOG);
     }
 

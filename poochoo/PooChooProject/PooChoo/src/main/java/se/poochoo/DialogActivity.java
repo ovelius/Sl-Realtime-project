@@ -3,7 +3,9 @@ package se.poochoo;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
+import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.ImageView;
@@ -35,6 +37,7 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
 
     public static final String SMART_LIST_DATA_EXTRA = "listData";
     public static final String LIST_SELECTOR = "listSelector";
+    public static final String CALL_ORGIN = "callOrgin";
 
     private SelectionUserDataSource selectedData;
     private SmartListData listDataItem;
@@ -60,6 +63,11 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
     private void handleIntent(Intent intent) {
         try {
             listDataItem = SmartListData.parseFrom(intent.getByteArrayExtra(SMART_LIST_DATA_EXTRA));
+            if(!intent.hasExtra(CALL_ORGIN)){
+                Button dialogDepartureAppButton = (Button) findViewById(R.id.dialogDepartureApp);
+                dialogDepartureAppButton.setVisibility(View.VISIBLE);
+            }
+
         } catch (InvalidProtocolBufferException e) {
             e.printStackTrace();
             throw new RuntimeException(e);
@@ -149,7 +157,7 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         listView.setAdapter(new ListAdapter(this, listData));
     }
 
-    public void cancelClick(View view) {
+    public void appClick(View view) {
         startActivity(new Intent(this, MainActivity.class));
     }
 
