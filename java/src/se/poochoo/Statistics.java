@@ -32,4 +32,15 @@ public class Statistics {
     i.addAndGet(count);
   }
 
+  public static int get(String key) {
+    AtomicInteger i = GENERIC_STATS.get(key);
+    return i == null ? 0 : i.get();
+  }
+
+  public static double ratio(String key1, String key2) {
+    double value1 = get(key1);
+    double value2 = Math.max(get(key2), 1); // No division by zero.
+    return value1 / value2;
+  }
+
 }

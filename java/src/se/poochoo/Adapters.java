@@ -10,6 +10,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import com.google.common.annotations.VisibleForTesting;
+import com.google.common.collect.Lists;
 
 import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.MetroDeparture;
@@ -123,9 +124,10 @@ public class Adapters {
             .setSecondsLeft(seconds));
   }
 
-  public static void listDataListFromMetroDeparture( 
+  public static List<SmartListData.Builder> listDataListFromMetroDeparture( 
       long sid, String stopName, MetroDeparture departure,
-      long createTime, List<SmartListData.Builder> list) {
+      long createTime) {
+    List<SmartListData.Builder> list = Lists.newArrayList();
     int minuteLeft = 0;
     if (departure.minutesAvailable()) {
       minuteLeft = departure.getTickedMinutes(createTime);
@@ -179,6 +181,7 @@ public class Adapters {
               .setSecondsLeft(minutes*60)
               ));
     }
+    return list;
   }
 
   private static ListItem.Builder fromMatcher(Matcher m) {

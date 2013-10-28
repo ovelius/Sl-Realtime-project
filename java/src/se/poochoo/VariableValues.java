@@ -45,12 +45,13 @@ public class VariableValues {
     CACHE_TIME_HAS_DEPARTURES(VariableType.TIME, 2 * 60, "How many minues to do negative caching of stops that have no departures right now"),
     CACHE_TIME_NO_DEPARTURES(VariableType.TIME, 60 * 60, "How many minues to do negative caching of stops that have no departures registered ever"),
 
-    LEGACY_MAX_LINE1_LENGTH(VariableType.INTEGER, 17, "The maximum length of the first line in the legacy widget"),
+    LEGACY_MAX_LINE1_LENGTH(VariableType.INTEGER, 25, "The maximum length of the first line in the legacy widget"),
 
     USE_JSON_DEPARTURES(VariableType.BOOLEAN, 0, "If we should use JSON when fetching departures from SL. Experimental."),
     USE_MIXED_TIMES(VariableType.BOOLEAN, 0, "If we should return all times as 'x min (hh:mm)'"),
     USE_EXTRA_WORKER_THREAD(VariableType.BOOLEAN, 1, "If we should load departures with multiple threads"),
-    UPDATE_DEPARTURES_ON_EACH_LOAD(VariableType.BOOLEAN, 0, "If we should update the list of departures for a stop everytime we load it");
+    UPDATE_DEPARTURES_ON_EACH_LOAD(VariableType.BOOLEAN, 0, "If we should update the list of departures for a stop everytime we load it"),
+    UPDATE_METRODEPARTURES_ON_EACH_LOAD(VariableType.BOOLEAN, 0, "If we should add metro departures to the stop everytime we load it");
 
     public final int VALUE;
     public final String COMMENT;

@@ -4,12 +4,18 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
+import com.google.common.collect.Sets;
+
+import se.locutus.db.PositionMapping;
+import se.locutus.db.PositionQuery;
 import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.Departures;
 import se.locutus.departuredata.MetroDeparture;
 import se.locutus.departuredata.MetroDepartures;
 import se.poochoo.DepartureFetcher.StopDepartures;
+import se.poochoo.VariableValues.Variable;
 import se.poochoo.comparators.SmartListDataComparator;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.SelectionDeviceData;
@@ -29,9 +35,21 @@ public class DepartureSelector {
       ArrayList<Departure> metroDepartureList = metroDepartures.getDepartures();
       for (int i = 0; i < metroDepartureList.size(); i++) {
         // TODO: Fix this nasty cast.
-        Adapters.listDataListFromMetroDeparture(
+        List<SmartListData.Builder> metroList = Adapters.listDataListFromMetroDeparture(
             sid, metroDepartures.getStopAreaName(), (MetroDeparture)metroDepartureList.get(i),
-            metroDepartures.getCreateTime(), list);
+            metroDepartures.getCreateTime());
+
+        if (VariableValues.getEnabledState(Variable.UPDATE_METRODEPARTURES_ON_EACH_LOAD)) {
+          Set<String> metroSet = Sets.newHashSet();
+          PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
+          for (SmartListData.Builder metroItem : metroList) {
+            metroSet.add("'" + metroItem.getDisplayItem().getDepartureName() + "'");
+          }
+          Statistics.report("updateMetroDepartures");
+          mapping.storeDepartures(metroSet, true);
+        }
+
+        list.addAll(metroList);
       }
     }
     if (departures != null) {

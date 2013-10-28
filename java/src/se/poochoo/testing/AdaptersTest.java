@@ -152,9 +152,9 @@ public class AdaptersTest {
     MetroDepartures metros = new MetroDepartures(11);
     MetroDeparture metro = (MetroDeparture)metros.getDepartures().get(0);
  
-    List<SmartListData.Builder> listDataList = new ArrayList<SmartListData.Builder>();
-    Adapters.listDataListFromMetroDeparture(
-        SID, "ooga", metro, currentTime, listDataList);
+    List<SmartListData.Builder> listDataList = Adapters.listDataListFromMetroDeparture(
+        SID, "ooga", metro, currentTime);
+
     assertEquals(3, listDataList.size());
     assertEquals(SmartListData.newBuilder()
         .setSelector(DataSelector.newBuilder()
@@ -207,9 +207,9 @@ public class AdaptersTest {
     MetroDepartures metros = new MetroDepartures(11);
     MetroDeparture metro = (MetroDeparture)metros.getDepartures().get(0);
  
-    List<SmartListData.Builder> listDataList = new ArrayList<SmartListData.Builder>();
-    Adapters.listDataListFromMetroDeparture(
-        SID, "ooga", metro, currentTime, listDataList);
+    List<SmartListData.Builder> listDataList = Adapters.listDataListFromMetroDeparture(
+        SID, "ooga", metro, currentTime);
+
     assertEquals(3, listDataList.size());
     assertEquals(SmartListData.newBuilder()
         .setSelector(DataSelector.newBuilder()
@@ -259,9 +259,8 @@ public class AdaptersTest {
     MetroDepartures metros = new MetroDepartures(11);
     MetroDeparture metro = (MetroDeparture)metros.getDepartures().get(3);
 
-    List<SmartListData.Builder> listDataList = new ArrayList<SmartListData.Builder>();
-    Adapters.listDataListFromMetroDeparture(
-        SID, "ooga", metro, System.currentTimeMillis(), listDataList);
+    List<SmartListData.Builder> listDataList = Adapters.listDataListFromMetroDeparture(
+        SID, "ooga", metro, System.currentTimeMillis());
 
     assertEquals(3, listDataList.size());
     assertEquals(SmartListData.newBuilder()

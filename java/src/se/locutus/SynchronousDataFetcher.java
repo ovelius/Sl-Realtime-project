@@ -39,7 +39,6 @@ public class SynchronousDataFetcher {
 
   private ConcurrentHashMap<Long, Object>  locks = new ConcurrentHashMap<Long, Object>();
   private ConcurrentHashMap<Long, Departures> cache = new ConcurrentHashMap<Long, Departures>();
-  private int requestCounter = 0;
   private boolean metro = false;
 
   private SynchronousDataFetcher(boolean metro) {
@@ -72,7 +71,6 @@ public class SynchronousDataFetcher {
   public void getStatistics(Map<String, String> map) {
     map.put("CachedData",""+cache.size());
     map.put("LockedStops",""+locks.size());
-    map.put("RequestCount", String.valueOf(requestCounter));
   }
 
   public Departure getFirst(String siteId, String[] dep,
@@ -181,13 +179,19 @@ public class SynchronousDataFetcher {
   }
 
   private Departures createDepartures(long sid) {
-    if (metro) {
-      return new MetroDepartures(sid);
-    } else if (VariableValues.getEnabledState(Variable.USE_JSON_DEPARTURES)) {
-      return new DeparturesJSON(sid);
-    } else {
-      return new Departures(sid);
+    try {
+      if (metro) {
+        return new MetroDepartures(sid);
+      } else if (VariableValues.getEnabledState(Variable.USE_JSON_DEPARTURES)) {
+        return new DeparturesJSON(sid);
+      } else {
+        return new Departures(sid);
+      }
+    } catch (Exception e) {
+      ExceptionTracker.reportException(e);
+      Statistics.report("failedDepartureFetch");
     }
+    return null;
   }
 
   private Departures fetchFromRemoteServer(long sid) {
@@ -196,17 +200,13 @@ public class SynchronousDataFetcher {
       siteLock = new Object();
       locks.put(sid, siteLock);
 
-      Departures deps = null;
-      try {
-        deps = createDepartures(sid);
-      } catch(Exception e) {
-        ExceptionTracker.reportException(e);
-        Debug.printFormat(getClass(), "Error fetching data for %s : '%s'", sid, e);
-        e.printStackTrace();
-      }
-      requestCounter++;
+      Departures deps = createDepartures(sid);
 
-      cache.put(sid, deps);
+      if (deps != null) {
+        Statistics.report("successfulDepartureFetch");
+        cache.put(sid, deps);
+      }
+
       locks.remove(sid);
 
       synchronized(siteLock) {
