@@ -23,7 +23,7 @@ public class SelectionUserDataSource {
 
     private SelectionUserDataDb selectionUserDataDb;
     private SQLiteDatabase database;
-    private SelectionUserData cachedSelectionUserData = null;
+    private static SelectionUserData cachedSelectionUserData = null;
 
     public SelectionUserDataSource(Context context) {
         selectionUserDataDb = new SelectionUserDataDb(context);
