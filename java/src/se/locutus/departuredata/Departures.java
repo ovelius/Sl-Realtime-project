@@ -45,7 +45,6 @@ public class Departures {
     NodeList nodes = doc.getElementsByTagName("DPS");
     Node main = nodes.item(0);
     nodes = main.getChildNodes();
-    PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
 
     for (int i =0; i<nodes.getLength(); i++) {
       Node node = nodes.item(i);
@@ -53,9 +52,6 @@ public class Departures {
         // TODO: Save update time?
       } else {
         TrafficType trafficType = fromNodeName(node.getNodeName());
-        if (mapping != null && !mapping.hasTrafficType(trafficType)) {
-          mapping.setTrafficTypeWriteThrough(trafficType);
-        }
         parseDep(nodes.item(i).getChildNodes(), trafficType);
       }
     }
@@ -110,6 +106,7 @@ public class Departures {
   }
 
   private void parseDep(NodeList list, TrafficType type) {
+    PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
     for (int i = 0; i < list.getLength(); i++) {
       Node n = list.item(i);
       if (!n.getNodeName().startsWith("#"))  {
@@ -122,6 +119,9 @@ public class Departures {
           stopAreaName = departure.getStopAreaName();
         }
         departures.add(departure);
+        if (mapping != null && !mapping.hasTrafficType(type)) {
+          mapping.setTrafficTypeWriteThrough(type);
+        }
       }
     }
   }
