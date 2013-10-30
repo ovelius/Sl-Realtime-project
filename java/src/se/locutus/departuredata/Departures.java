@@ -45,7 +45,7 @@ public class Departures {
     NodeList nodes = doc.getElementsByTagName("DPS");
     Node main = nodes.item(0);
     nodes = main.getChildNodes();
-   
+    PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
 
     for (int i =0; i<nodes.getLength(); i++) {
       Node node = nodes.item(i);
@@ -53,6 +53,9 @@ public class Departures {
         // TODO: Save update time?
       } else {
         TrafficType trafficType = fromNodeName(node.getNodeName());
+        if (!mapping.hasTrafficType(trafficType)) {
+          mapping.setTrafficTypeWriteThrough(trafficType.mask, true);
+        }
         parseDep(nodes.item(i).getChildNodes(), trafficType);
       }
     }
