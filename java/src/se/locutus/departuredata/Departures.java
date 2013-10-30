@@ -114,6 +114,7 @@ public class Departures {
           throw new RuntimeException(n.getTextContent()); 
         }
         Departure departure = new Departure(n, sid, stopAreaName == null, type);
+        Debug.printFormat(getClass(), "Type: %s, Departure: %s", type, departure);
         // Extract the StopareaName from a single departure.
         if (departure.hasStopAreaName()) {
           stopAreaName = departure.getStopAreaName();
