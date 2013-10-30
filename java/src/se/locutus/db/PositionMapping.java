@@ -233,22 +233,23 @@ public class PositionMapping {
   }
 
   public void setTrafficTypeWriteThrough(int trafficTypes, boolean mask) {
-    try{
-      Connection connection = SQLWrapper.getConnection();
-      Statement st = connection.createStatement();
-      String sql = null;
-
-      if (mask) {
-        this.trafficTypes = trafficTypes | this.trafficTypes;
-      } else {
-        this.trafficTypes = trafficTypes;
+    if (mask) {
+      this.trafficTypes = trafficTypes | this.trafficTypes;
+    } else {
+      this.trafficTypes = trafficTypes;
+    }
+    if (SQLWrapper.isEnabled()) {
+      try{
+        Connection connection = SQLWrapper.getConnection();
+        Statement st = connection.createStatement();
+        String sql = null;
+        sql = "UPDATE position SET trafficTypes = "+this.trafficTypes+" WHERE sid="+this.sid;
+        st.executeUpdate(sql);
+        connection.close();
+      } catch(Exception e){
+        ExceptionTracker.reportException(e);
+        e.printStackTrace();
       }
-      sql = "UPDATE position SET trafficTypes = "+this.trafficTypes+" WHERE sid="+this.sid;
-      st.executeUpdate(sql);
-      connection.close();
-    } catch(Exception e){
-      ExceptionTracker.reportException(e);
-      e.printStackTrace();
     }
   }
 

@@ -53,8 +53,8 @@ public class Departures {
         // TODO: Save update time?
       } else {
         TrafficType trafficType = fromNodeName(node.getNodeName());
-        if (!mapping.hasTrafficType(trafficType)) {
-          mapping.setTrafficTypeWriteThrough(trafficType.mask, true);
+        if (mapping != null && !mapping.hasTrafficType(trafficType)) {
+          mapping.setTrafficTypeWriteThrough(trafficType);
         }
         parseDep(nodes.item(i).getChildNodes(), trafficType);
       }
