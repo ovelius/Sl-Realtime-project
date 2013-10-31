@@ -14,6 +14,7 @@ import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.SQLWrapper;
 import se.locutus.db.TrafficTypes.TrafficType;
+import se.locutus.departuredata.Departures;
 import se.locutus.departuredata.MetroDepartures;
 import se.locutus.util.Debug;
 
@@ -78,6 +79,24 @@ public class PositionMappingTest {
     assertEquals(3, m.getTrafficTypes());
     SQLWrapper.close();
   }
+
+  @Test
+  public void testSetOtherDepartures() {
+    SQLWrapper.testModeOn();
+    Debug.enable();
+    PositionMapping m = new PositionMapping(1002);
+    m.setTrafficTypeWriteThrough(0, false);
+
+    mockNextDocumentFromFile("./testdata/deps2.XML");
+    new Departures(1002);
+    m = new PositionMapping(1002);
+    assertTrue(m.hasTrafficType(TrafficType.BUS));
+    assertTrue(m.hasTrafficType(TrafficType.TRAIN));
+    assertFalse(m.hasTrafficType(TrafficType.TRAM));
+    assertFalse(m.hasTrafficType(TrafficType.METRO));
+    SQLWrapper.close();
+  }
+
 
   @Test
   public void testMissingMetro() {
