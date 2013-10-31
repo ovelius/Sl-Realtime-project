@@ -60,7 +60,7 @@ public class DepartureFetcher {
     boolean loadMetro = shouldLoadMetro(sid, explicitSelectors); 
     Departures departures =
         SynchronousDataFetcher.getDepartureInstance().get(String.valueOf(sid), explicitSelectors);
-    if (loadMetro && (!mapping.isTrafficSet() || mapping.hasTrafficType(TrafficType.METRO))) {
+    if (loadMetro && (!mapping.hasTrafficType(TrafficType.METRO_CHECKED) || mapping.hasTrafficType(TrafficType.METRO))) {
       Statistics.report("loadMetroForStop");
       metroDepartures = (MetroDepartures) SynchronousDataFetcher.getMetroInstance()
           .get(String.valueOf(sid));

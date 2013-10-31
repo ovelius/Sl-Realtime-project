@@ -220,10 +220,6 @@ public class PositionMapping {
     }
   }
 
-  public boolean isTrafficSet() {
-    return this.trafficTypes != 0;
-  }
-
   public boolean hasTrafficType(TrafficType type) {
     return (trafficTypes & type.mask) == type.mask;
   }

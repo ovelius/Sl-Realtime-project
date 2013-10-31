@@ -13,6 +13,7 @@ import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.SQLWrapper;
+import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.MetroDepartures;
 import se.locutus.util.Debug;
 
@@ -69,7 +70,7 @@ public class PositionMappingTest {
     Debug.enable();
     PositionMapping m = new PositionMapping(1002);
     m.setTrafficTypeWriteThrough(0, false);
-    assertFalse(m.isTrafficSet());
+    assertFalse(m.hasTrafficType(TrafficType.METRO_CHECKED));
 
     mockNextDocumentFromFile("./testdata/metro.XML");
     new MetroDepartures(1002);
@@ -86,7 +87,7 @@ public class PositionMappingTest {
     m.setTrafficTypeWriteThrough(0, false);
     m = new PositionMapping(1002);
     assertEquals(0, m.getTrafficTypes());
-    assertFalse(m.isTrafficSet());
+    assertFalse(m.hasTrafficType(TrafficType.METRO_CHECKED));
 
     mockNextDocumentFromFile("./testdata/deps.XML");
     new MetroDepartures(1002);

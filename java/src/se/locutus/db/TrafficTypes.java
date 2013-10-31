@@ -10,7 +10,7 @@ public class TrafficTypes {
     METRO(ListItem.TrafficType.METRO,  0x2, new String[] {}),
     TRAIN(ListItem.TrafficType.TRAIN, 0x4, new String[] {"34", "35", "36", "37", "38"}),
     TRAM(ListItem.TrafficType.TRAM, 0x8, new String[] {"22", "27", "28", "29"}),
-    BUS(ListItem.TrafficType.BUS, 0x10, new String[] {}),
+    BUS(ListItem.TrafficType.BUS, 0x10, new String[] {}), 
     UNKOWN(ListItem.TrafficType.UNKOWN, 0x0, new String[] {});
 
     public final int mask;

@@ -9,6 +9,7 @@ import org.junit.Test;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.TrafficTypes;
+import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.ContentLoader;
 import se.locutus.util.Debug;
 
@@ -78,7 +79,8 @@ public class Autocomplete {
       }
 
       if( trafficType == 1 && pos != null) {
-        if(pos.hasTrafficType(TrafficTypes.TrafficType.METRO) || !pos.isTrafficSet()) {
+        if(pos.hasTrafficType(TrafficTypes.TrafficType.METRO) ||
+            !pos.hasTrafficType(TrafficType.METRO_CHECKED)) {
           suggestions.add(b.toString());
         }
       } else {
