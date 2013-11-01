@@ -25,6 +25,8 @@ public class MockNetworkInterface extends NetworkInterface {
         NetworkInterface.provider = NetworkInterface.defaultProvider;
     }
 
+    public static SmartRequest lastRequest;
+
     private static class MockedResponse {
         private MockedResponse(SmartResponse response, long delay) {
             this.response = response;
@@ -68,6 +70,7 @@ public class MockNetworkInterface extends NetworkInterface {
 
     @Override
     public void sendRequest(SmartRequest.Builder request,final long timeoutMillis, final ResponseCallBack callBack) {
+        lastRequest = request.build();
         verifyRequestExists();
         new Thread() {
             public void run() {
@@ -84,6 +87,7 @@ public class MockNetworkInterface extends NetworkInterface {
 
     @Override
     public SmartResponse sendRequestSynchronous(SmartRequest.Builder request) {
+        lastRequest = request.build();
         verifyRequestExists();
         return getAndWait();
     }
