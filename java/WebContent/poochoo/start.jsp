@@ -42,7 +42,6 @@ List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
 </script>
 </head>
 <body>
-<h1>SL API failure ratio: <%=Statistics.ratio("failedDepartureFetch", "successfulDepartureFetch") %></h1>
 <h1>Poo choo client versions</h1>
 <tr>
 <th>Client version</th>
