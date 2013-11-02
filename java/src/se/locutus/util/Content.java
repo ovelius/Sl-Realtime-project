@@ -22,7 +22,7 @@ public class Content {
 	public static void noTraffic(HashMap<String,Object> map) {
 		map.put("min", "");
 		map.put("line1", "Ingen trafik");
-		map.put("line2", "Det går ingen trafik närmaste timmen.");
+		map.put("line2", "Det gÃ¥r ingen trafik nÃ¤rmaste timmen.");
 		map.put("dataAge", "45");
 		map.put("notraffic", "true");
 	}
@@ -34,14 +34,14 @@ public class Content {
 	public static void atHome(HashMap<String,Object> map) {
 		map.put("min","");
 		map.put("line1","Redan hemma!");
-		map.put("line2","Du verkar redan vara där eller inom gångavstånd. Hoppas du har det mysigt =)");
+		map.put("line2","Du verkar redan vara dÃ¤r eller inom gÃ¥ngavstÃ¥nd. Hoppas du har det mysigt =)");
 		map.put("dataAge", "45");
 	}
 	
 	public static void noPosition(HashMap<String,Object> map) {
 		map.put("min","");
 		map.put("line1","Ingen position");
-		map.put("line2","Ibland kan det ta en stund för din position att registreras av din telefon. Är positionering avstängd i inställningarna?");
+		map.put("line2","Ibland kan det ta en stund fÃ¶r din position att registreras av din telefon. Ã„r positionering avstÃ¤ngd i instÃ¤llningarna?");
 		map.put("dataAge", "45");
 	}
 	
@@ -49,7 +49,7 @@ public class Content {
 	public static void noTrips(HashMap<String,Object> map) {
 		map.put("min","");
 		map.put("line1","Inga resor till destionation");
-		map.put("line2","Du är nära hållplatser, men det fanns inga resor till vald destination");
+		map.put("line2","Du Ã¤r nÃ¤ra hÃ¥llplatser, men det fanns inga resor till vald destination");
 		map.put("resetTrip", "true");
 		map.put("dataAge", "35");
 	}
@@ -71,8 +71,8 @@ public class Content {
 	
 	public static void noStopClose(HashMap<String,Object> map) {
 		map.put("min","");
-		map.put("line1","Ingen hållplats nära nog");
-		map.put("line2","Det finns ingen spara hållplats nära nog. Ska det finnas än? Konfigurera den i en widget så läggs den till automatiskt");
+		map.put("line1","Ingen hÃ¥llplats nÃ¤ra nog");
+		map.put("line2","Det finns ingen spara hÃ¥llplats nÃ¤ra nog. Ska det finnas Ã¤n? Konfigurera den i en widget sÃ¥ lÃ¤ggs den till automatiskt");
 		map.put("dataAge", "45");
 	}
 	
@@ -81,7 +81,7 @@ public class Content {
 		s = s.replaceAll("Stockholm", "Sthml");
 		s = s.replaceAll("Centralen", "Centr.");
 		s = s.replaceAll("centrum", "centr.");
-		s = s.replaceAll("vägen", "vgn.");
+		s = s.replaceAll("vÃ¤gen", "vgn.");
 		
 		return s;
 	}

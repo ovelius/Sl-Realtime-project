@@ -20,7 +20,7 @@ public class UdpProtoSocketTestProtoParsing extends UdpProtoSocketTest {
     socket.send(packet);
 
     RequestDataWrapper receivedData = udpTransport.getNextRequest();
-    assertEquals(buildRequestWrapper(packet.getAddress().getAddress(), data), receivedData);
+    assertEquals(buildRequestWrapper(socket.getLocalAddress().getAddress(), data), receivedData);
   }
 
   @Test
@@ -31,7 +31,7 @@ public class UdpProtoSocketTestProtoParsing extends UdpProtoSocketTest {
     socket.send(packet);
 
     RequestDataWrapper receivedData = udpTransport.getNextRequest();
-    assertEquals(buildRequestWrapper(packet.getAddress().getAddress(), data), receivedData);
+    assertEquals(buildRequestWrapper(socket.getLocalAddress().getAddress(), data), receivedData);
   }
 
   @Test
@@ -48,6 +48,6 @@ public class UdpProtoSocketTestProtoParsing extends UdpProtoSocketTest {
     socket.send(packet);
 
     RequestDataWrapper receivedData = udpTransport.getNextRequest();
-    assertEquals(buildRequestWrapper(packet.getAddress().getAddress(), data), receivedData);
+    assertEquals(buildRequestWrapper(socket.getLocalAddress().getAddress(), data), receivedData);
   }
 }

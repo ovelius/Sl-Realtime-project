@@ -107,10 +107,10 @@ public class AdaptersTest {
 
   @Test
   public void testLine2Parsing() {
-    String line2 = "19 Hags‰tra  18 min,    18 Farsta strand  3:26";
+    String line2 = "19 Hags√§tra  18 min,    18 Farsta strand  3:26";
     Matcher matcher = Adapters.DEPARTURE_MATCH_MIN.matcher(line2);
     assertTrue(matcher.find());
-    assertEquals("19 Hags‰tra  ", matcher.group(1));
+    assertEquals("19 Hags√§tra  ", matcher.group(1));
     assertEquals("18 min", matcher.group(2));
 
     Matcher matcher2 = Adapters.DEPARTURE_MATCH_TIME_MATCHER.matcher(line2);
@@ -118,10 +118,10 @@ public class AdaptersTest {
     assertEquals("18 Farsta strand  ", matcher2.group(1));
     assertEquals("3:26", matcher2.group(2));
 
-    line2 = "18 H‰sselby str.  26 min,    19 Alvik  3:34";
+    line2 = "18 H√§sselby str.  26 min,    19 Alvik  3:34";
     matcher = Adapters.DEPARTURE_MATCH_MIN.matcher(line2);
     assertTrue(matcher.find());
-    assertEquals("18 H‰sselby str.  ", matcher.group(1));
+    assertEquals("18 H√§sselby str.  ", matcher.group(1));
     assertEquals("26 min", matcher.group(2));
 
     matcher2 = Adapters.DEPARTURE_MATCH_TIME_MATCHER.matcher(line2);
@@ -129,10 +129,10 @@ public class AdaptersTest {
     assertEquals("19 Alvik  ", matcher2.group(1));
     assertEquals("3:34", matcher2.group(2));
 
-    line2 = "18 H‰sselby str.  26 min,    19 Alvik  34 min";
+    line2 = "18 H√§sselby str.  26 min,    19 Alvik  34 min";
     matcher = Adapters.DEPARTURE_MATCH_MIN.matcher(line2);
     assertTrue(matcher.find());
-    assertEquals("18 H‰sselby str.  ", matcher.group(1));
+    assertEquals("18 H√§sselby str.  ", matcher.group(1));
     assertEquals("26 min", matcher.group(2));
 
     assertTrue(matcher.find());
@@ -172,11 +172,11 @@ public class AdaptersTest {
     assertEquals(SmartListData.newBuilder()
         .setSelector(DataSelector.newBuilder()
             .setSid(SID)
-            .setResourceHash("19 Hags‰tra".hashCode())
+            .setResourceHash("19 Hags√§tra".hashCode())
             .setMetro(true))
         .setDisplayItem(ListItem.newBuilder()
             .setDepartureTime("18 min")
-            .setDepartureName("19 Hags‰tra")
+            .setDepartureName("19 Hags√§tra")
             .setStopName("ooga")
             .setSecondsLeft(18 * 60)
             .setTrafficType(TrafficType.METRO))
@@ -227,11 +227,11 @@ public class AdaptersTest {
     assertEquals(SmartListData.newBuilder()
         .setSelector(DataSelector.newBuilder()
             .setSid(SID)
-            .setResourceHash("19 Hags‰tra".hashCode())
+            .setResourceHash("19 Hags√§tra".hashCode())
             .setMetro(true))
         .setDisplayItem(ListItem.newBuilder()
             .setDepartureTime("18 min (03:10)")
-            .setDepartureName("19 Hags‰tra")
+            .setDepartureName("19 Hags√§tra")
             .setStopName("ooga")
             .setSecondsLeft(18 * 60)
             .setTrafficType(TrafficType.METRO))
@@ -266,11 +266,11 @@ public class AdaptersTest {
     assertEquals(SmartListData.newBuilder()
         .setSelector(DataSelector.newBuilder()
             .setSid(SID)
-            .setResourceHash("14 Mˆrby centrum".hashCode())
+            .setResourceHash("14 M√∂rby centrum".hashCode())
             .setMetro(true))
         .setDisplayItem(ListItem.newBuilder()
             .setDepartureTime("12 min")
-            .setDepartureName("14 Mˆrby centrum")
+            .setDepartureName("14 M√∂rby centrum")
             .setStopName("ooga")
             .setSecondsLeft(12 * 60)
             .setTrafficType(TrafficType.METRO))

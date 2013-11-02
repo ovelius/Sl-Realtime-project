@@ -99,8 +99,8 @@ public class UdpTransportDepartureTest extends UdpProtoSocketTest {
     ResponseData response = getResponseData();
 
     assertEquals(request.getId(), response.getId());
-    assertEquals("14 Mörby centrum 12 min", response.getLine1() + " " + response.getMinutes());
-    assertEquals("13 Ropsten  29 min      14 Mörby centrum  03:34", response.getLine2()); // Expired, so no 13m.
+    assertEquals("14 MÃ¶rby centrum 12 min", response.getLine1() + " " + response.getMinutes());
+    assertEquals("13 Ropsten  29 min      14 MÃ¶rby centrum  03:34", response.getLine2()); // Expired, so no 13m.
     // Not used here.
     assertEquals(0, response.getDeparturesCount());
   }

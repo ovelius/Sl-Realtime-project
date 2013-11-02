@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.SocketAddress;
 import java.net.SocketException;
 import java.net.UnknownHostException;
 import java.text.ParseException;
@@ -41,7 +43,7 @@ public abstract class UdpProtoSocketTest {
     Debug.enable();
     SQLWrapper.disable();
     udpTransport = new UdpProtoSocket(TEST_PORT);
-    socket = new DatagramSocket();
+    socket = new DatagramSocket(new InetSocketAddress("127.0.1.2", TEST_PORT + 1));
     if (localhost == null) {
       localhost = InetAddress.getLocalHost();
     }
@@ -52,6 +54,7 @@ public abstract class UdpProtoSocketTest {
   public void tearDown() {
     System.err.println("Testing took " + (System.currentTimeMillis() - startTime) + " ms");
     udpTransport.close();
+    socket.close();
     Debug.disable();
   }
 

@@ -50,7 +50,7 @@ public class DeparturesJSONTest {
     assertTrue(departure.isRealTime());
 
     departure = d.getDepartures().get(24);
-    assertEquals("Västerhaninge", departure.getDestination());
+    assertEquals("VÃ¤sterhaninge", departure.getDestination());
     assertEquals("35", departure.getLineNumber());
     assertEquals(TrafficType.TRAIN, departure.getTrafficType());
     Clock.setTimeForTest(timeLong);
@@ -81,7 +81,7 @@ public class DeparturesJSONTest {
     assertTrue(departure.isRealTime());
 
     departure = d.getDepartures().get(26);
-    assertEquals("Märsta", departure.getDestination());
+    assertEquals("MÃ¤rsta", departure.getDestination());
     assertEquals("36", departure.getLineNumber());
     assertEquals(TrafficType.TRAIN, departure.getTrafficType());
     Clock.setTimeForTest(timeLong);

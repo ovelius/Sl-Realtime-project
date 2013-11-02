@@ -109,7 +109,7 @@ public class MetroDepartures extends Departures {
         }
       }
       else
-        Content.errorMessage(map,"Försök igen. Kunde inte hämta avgång "+index+" för hållplatsen");
+        Content.errorMessage(map,"FÃ¶rsÃ¶k igen. Kunde inte hÃ¤mta avgÃ¥ng "+index+" fÃ¶r hÃ¥llplatsen");
     }
   }
 

@@ -54,22 +54,22 @@ public class MetroDeparturesTest {
     md1.toJSON(md.getCreateTime(), false, data);
     assertEquals("3 min", data.get("min"));
     assertEquals("18 Farsta strand", data.get("line1"));
-    assertEquals("19 Hagsätra  18 min,    18 Farsta strand  3:26", data.get("line2"));
+    assertEquals("19 HagsÃ¤tra  18 min,    18 Farsta strand  3:26", data.get("line2"));
 
     md1.toJSON(md.getCreateTime(), true, data);
     assertEquals("3m", data.get("min"));
     assertEquals("Farsta strand", data.get("line1"));
-    assertEquals("Hagsätra  18m,    Farsta strand  3:26", data.get("line2"));
+    assertEquals("HagsÃ¤tra  18m,    Farsta strand  3:26", data.get("line2"));
 
     md1.toJSON(md.getCreateTime() - 61*1000, false, data);
     assertEquals("2 min", data.get("min"));
-    assertEquals("19 Hagsätra  17 min,    18 Farsta strand  3:26", data.get("line2"));
+    assertEquals("19 HagsÃ¤tra  17 min,    18 Farsta strand  3:26", data.get("line2"));
 
     md1 = (MetroDeparture) md.getDepartures().get(1);
     md1.toJSON(md.getCreateTime() - 61*1000, false, data);
     assertEquals("10 min.", data.get("min"));
     assertEquals("19 Alvik", data.get("line1"));
-    assertEquals("18 Hässelby str.  25 min,    19 Alvik  3:34", data.get("line2"));
+    assertEquals("18 HÃ¤sselby str.  25 min,    19 Alvik  3:34", data.get("line2"));
   }
 
   @Test
@@ -82,13 +82,13 @@ public class MetroDeparturesTest {
 
     md1.toJSON(md.getCreateTime(), false, data);
     assertEquals("05:00", data.get("min"));
-    assertEquals("18 Kungsträdg.", data.get("line1"));
-    assertEquals("19 Hagsätra  05:30,    18 Farsta strand  05:45", data.get("line2"));
+    assertEquals("18 KungstrÃ¤dg.", data.get("line1"));
+    assertEquals("19 HagsÃ¤tra  05:30,    18 Farsta strand  05:45", data.get("line2"));
 
     md1.toJSON(md.getCreateTime(), true, data);
     assertEquals("05:00", data.get("min"));
-    assertEquals("Kungsträdg.", data.get("line1"));
-    assertEquals("Hagsätra  05:30,    Farsta strand  05:45", data.get("line2"));
+    assertEquals("KungstrÃ¤dg.", data.get("line1"));
+    assertEquals("HagsÃ¤tra  05:30,    Farsta strand  05:45", data.get("line2"));
   }
 
   @Test
@@ -101,14 +101,14 @@ public class MetroDeparturesTest {
 
     md1.toJSON(md.getCreateTime(), false, data);
     assertEquals("", data.get("min"));
-    assertEquals("11 Kungsträdg.", data.get("line1"));
-    assertEquals("Korta tåg, vänligen gå mot mitten av plattformen. Short trains, please continue to the middle of the platform.",
+    assertEquals("11 KungstrÃ¤dg.", data.get("line1"));
+    assertEquals("Korta tÃ¥g, vÃ¤nligen gÃ¥ mot mitten av plattformen. Short trains, please continue to the middle of the platform.",
         data.get("line2"));
 
     md1.toJSON(md.getCreateTime(), true, data);
     assertEquals("", data.get("min"));
-    assertEquals("Kungsträdg.", data.get("line1"));
-    assertEquals("Korta tåg, vänligen gå mot mitten av plattformen. Short trains, please continue to the middle of the platform.",
+    assertEquals("KungstrÃ¤dg.", data.get("line1"));
+    assertEquals("Korta tÃ¥g, vÃ¤nligen gÃ¥ mot mitten av plattformen. Short trains, please continue to the middle of the platform.",
         data.get("line2"));
   }
 }

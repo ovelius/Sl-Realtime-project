@@ -58,7 +58,7 @@ public class SynchronousDataFetcher {
                          int index, boolean small, String tts) {
     MetroDepartures deps = (MetroDepartures)getSubwayDeparture(siteId, index);
     if (deps == null)
-      Content.errorMessage(map,"Inga avgångar för tunnelbanan kunde laddas (==null)");
+      Content.errorMessage(map,"Inga avgÃ¥ngar fÃ¶r tunnelbanan kunde laddas (==null)");
     else
       deps.getJSON(index, small, map, tts);
 
@@ -104,7 +104,7 @@ public class SynchronousDataFetcher {
     Departures deps = get(siteId);
     if (deps == null)
       Content.errorMessage(map,
-          "Inga avgångar kunde laddas för hållplatsen(==null)");
+          "Inga avgï¿½ngar kunde laddas fÃ¶r hÃ¥llplatsen(==null)");
     else
       deps.getAllDeparturesJSON(map, realtimeOnly);
 
@@ -118,7 +118,7 @@ public class SynchronousDataFetcher {
     Departures deps = getDepartures(siteId, dep);
     if (deps == null)
       Content.errorMessage(map,
-          "Inga avgångar kunde laddas för hållplatsen(==null)");
+          "Inga avgï¿½ngar kunde laddas fï¿½r hï¿½llplatsen(==null)");
     else
       deps.getJSON(dep,small, map, minsec, tts);
 

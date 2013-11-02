@@ -41,7 +41,7 @@ public class MetroDeparture extends Departure {
     feedMatch(DisplayRow2 , false);
 
     // Sanitize line1.
-    line1 = DisplayRow1.replaceAll("Kort tåg", "")
+    line1 = DisplayRow1.replaceAll("Kort tÃ¥g", "")
         .replaceAll("\\d+ min\\.?", "")
         .replaceAll("\\d\\d:\\d\\d", "")
         .replaceAll(" +", " ")
@@ -166,7 +166,7 @@ public class MetroDeparture extends Departure {
 
   public String getSweTTS(String line,String  dst,String min) {
     if( this.minutes < 0) {
-      return "linje "+line+" mot "+dst+" avgår klockan "+DisplayTime.replace(":",  " och ");
+      return "linje "+line+" mot "+dst+" avgÃ¥r klockan "+DisplayTime.replace(":",  " och ");
     } else {
       if( min.endsWith("m"))
         min = min.substring(0,min.length()-1)+" minuter";
@@ -174,9 +174,9 @@ public class MetroDeparture extends Departure {
         min = min.replace("min", "minuter");
 
       if( min.equals("Nu"))
-        return "linje "+line+" mot "+dst+" avgår "+min;
+        return "linje "+line+" mot "+dst+" avgÃ¥r "+min;
       else
-        return "linje "+line+" mot "+dst+" avgår om "+min;
+        return "linje "+line+" mot "+dst+" avgÃ¥r om "+min;
     }
   }
 
