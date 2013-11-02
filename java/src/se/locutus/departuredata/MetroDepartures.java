@@ -3,14 +3,13 @@ package se.locutus.departuredata;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 import se.locutus.connection.DocumentManager;
-import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.TrafficTypes;
 import se.locutus.util.Clock;
 import se.locutus.util.Constants;
@@ -55,26 +54,29 @@ public class MetroDepartures extends Departures {
         }
       }
 
-      PositionMapping m =
-          PositionQuery.getAndVerifyMapping(sid);
-      if (m != null) {
-        boolean hasMetro = departures.size() > 0;
-        // This stop has metro.
-        if (hasMetro && !m.hasTrafficType(TrafficTypes.TrafficType.METRO)) {
-          m.setTrafficTypeWriteThrough(TrafficTypes.TrafficType.METRO);
-          m.setTrafficTypeWriteThrough(TrafficTypes.TrafficType.METRO_CHECKED);
-        }
-        // This stop has been checked for metro, there was none.
-        if (!hasMetro && !m.hasTrafficType(TrafficTypes.TrafficType.METRO_CHECKED)) {
-          m.setTrafficTypeWriteThrough(TrafficTypes.TrafficType.METRO_CHECKED);
-        }
-      }
+      verifyStopHasMetro();
     } catch (Exception e) {
       ExceptionTracker.reportException(e);
-      Debug.print(getClass(),
-          "Error loading metro departures:" + e.getMessage());
+      Debug.printFormat(getClass(), "Error loading metro departures for %s,  %s", sid, e);
       e.printStackTrace();
     };
+  }
+
+  protected void verifyStopHasMetro() {
+    PositionMapping m =
+        PositionQuery.getAndVerifyMapping(sid);
+    if (m != null) {
+      boolean hasMetro = departures.size() > 0;
+      // This stop has metro.
+      if (hasMetro && !m.hasTrafficType(TrafficTypes.TrafficType.METRO)) {
+        m.setTrafficTypeWriteThrough(TrafficTypes.TrafficType.METRO);
+        m.setTrafficTypeWriteThrough(TrafficTypes.TrafficType.METRO_CHECKED);
+      }
+      // This stop has been checked for metro, there was none.
+      if (!hasMetro && !m.hasTrafficType(TrafficTypes.TrafficType.METRO_CHECKED)) {
+        m.setTrafficTypeWriteThrough(TrafficTypes.TrafficType.METRO_CHECKED);
+      }
+    }
   }
 
   public MetroDepartures() {

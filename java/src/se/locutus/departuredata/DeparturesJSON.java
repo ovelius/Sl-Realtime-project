@@ -1,7 +1,10 @@
 package se.locutus.departuredata;
 
 import java.util.List;
-import java.util.Map;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import com.google.common.collect.Lists;
 
@@ -14,41 +17,43 @@ import se.poochoo.Statistics;
 
 public class DeparturesJSON extends Departures {
 
-  public DeparturesJSON(long sid) {
+  public DeparturesJSON(long sid) throws JSONException {
     this(sid, DocumentManager.getInstance().getDataForUri(buildUri(sid)));
   }
 
-  public DeparturesJSON(long sid, String jsonData) {
+  public DeparturesJSON(long sid, String jsonData) throws JSONException {
     this.sid = sid;
     this.createTime = Clock.currentTimeMillis();
-    Map<String, Object> data =
-        JSONUtil.mapFromKey(JSONUtil.mapFromJSON(jsonData), "DPS");
-    addOfType(data, "Buses", "DpsBus", TrafficType.BUS);
-    addOfType(data, "Trams", "DpsTram", TrafficType.TRAM);
-    addOfType(data, "Trains", "DpsTrain", TrafficType.TRAIN);
+    JSONObject json = new JSONObject(jsonData);
+    json = json.getJSONObject("DPS");
+    addOfType(json, "Buses", "DpsBus", TrafficType.BUS);
+    addOfType(json, "Trams", "DpsTram", TrafficType.TRAM);
+    addOfType(json, "Trains", "DpsTrain", TrafficType.TRAIN);
     Statistics.report("DeparturesJSONConstructed");
   }
 
-  private void addOfType(Map<String, Object> data, String outerKey, String innerKey, TrafficType type) {
-    if (data.containsKey(outerKey)) {
-      Map<String, Object> outerData = JSONUtil.mapFromKey(data, outerKey);
-      if (!outerData.isEmpty()) {
-        Object innerKeyObject = outerData.get(innerKey);
-        List<Object> list = null;
-        if (innerKeyObject instanceof List) {
-          list = JSONUtil.listFromKey(outerData, innerKey);
-        } else {
-          list = Lists.newArrayList(innerKeyObject);
+  private void addOfType(JSONObject json, String outerKey, String innerKey, TrafficType type) throws JSONException {
+    if (json.has(outerKey)) {
+      json = json.getJSONObject(outerKey);
+      if (json.has(innerKey)) {
+      JSONArray departuresJSON = json.optJSONArray(innerKey);
+      JSONObject singleDepartureJSON = json.optJSONObject(innerKey);
+      List<JSONObject> departuresJSONList = Lists.newArrayList();
+      if (departuresJSON != null) {
+        for (int i = 0; i< departuresJSON.length(); i++) {
+          departuresJSONList.add(departuresJSON.getJSONObject(i));
         }
-        for (Object object : list) {
-          @SuppressWarnings("unchecked")
-          Map<String, Object> departureData = (Map<String, Object>)object;
-          DepartureJSON departure = new DepartureJSON(departureData, sid, stopAreaName == null, type);
-          if (departure.hasStopAreaName()) {
-            stopAreaName = departure.getStopAreaName();
-          }
-          departures.add(departure);
+      }
+      if (singleDepartureJSON != null) {
+        departuresJSONList.add(singleDepartureJSON);
+      }
+      for (JSONObject departureJSON : departuresJSONList) {
+        DepartureJSON departure = new DepartureJSON(departureJSON, sid, stopAreaName == null, type);
+        if (departure.hasStopAreaName()) {
+          stopAreaName = departure.getStopAreaName();
         }
+        departures.add(departure);
+      }
       }
     }
   }
@@ -62,7 +67,7 @@ public class DeparturesJSON extends Departures {
     return sb.toString();
   }
 
-  public static void main(String[] e) {
+  public static void main(String[] e) throws JSONException {
     Debug.enable();
     new DeparturesJSON(6000);
   }

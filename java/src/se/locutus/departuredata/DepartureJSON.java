@@ -2,30 +2,28 @@ package se.locutus.departuredata;
 
 import java.text.ParseException;
 import java.util.Date;
-import java.util.Map;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.ExceptionTracker;
 
 public class DepartureJSON extends Departure {
 
-  public DepartureJSON(Map<String, Object> data,
-      long sid, boolean extractStopArea, TrafficType trafficType) {
+  public DepartureJSON(JSONObject json,
+      long sid, boolean extractStopArea, TrafficType trafficType) throws JSONException {
     this.trafficType = trafficType;
 
-    Destination = (String)data.get("Destination");
-    if (data.get("LineNumber") instanceof String) {
-      LineNumber = (String) data.get("LineNumber");
-    } else {
-      int lineNumber = ((Double)data.get("LineNumber")).intValue();
-      LineNumber = String.valueOf(lineNumber);
-    }
+    Destination = json.getString("Destination");
+    LineNumber = String.valueOf(json.getInt("LineNumber"));
+
     if (extractStopArea) {
-      StopAreaName = (String)data.get("StopAreaName");
+      StopAreaName = json.getString("StopAreaName");
     }
-    timeTableTime = tryParseAsTime((String)data.get("TimeTabledDateTime"));
-    expectedTime = tryParseAsTime((String)data.get("ExpectedDateTime"));
-    DisplayTime = (String)data.get("DisplayTime");
+    timeTableTime = tryParseAsTime(json.getString("TimeTabledDateTime"));
+    expectedTime = tryParseAsTime(json.getString("ExpectedDateTime"));
+    DisplayTime = json.getString("DisplayTime");
 
     realTime = expectedTime != timeTableTime;
     setProperties(sid);

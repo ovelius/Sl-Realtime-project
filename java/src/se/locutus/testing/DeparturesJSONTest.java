@@ -5,12 +5,13 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import java.io.File;
-import java.io.FileNotFoundException;
-import java.text.ParseException;
 import java.util.Scanner;
 
+import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
 
+import se.locutus.db.SQLWrapper;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.DeparturesJSON;
@@ -19,18 +20,28 @@ import se.locutus.util.Clock;
 public class DeparturesJSONTest {
 
   @SuppressWarnings("resource")
-  private String fileContents(String fileName) throws FileNotFoundException {
+  private String fileContents(String fileName) throws Exception {
     File f = new File(fileName);
     assertTrue(f.exists());
     return new Scanner(f, "UTF-8").useDelimiter("\\Z").next();
   }
 
-  private DeparturesJSON buildFrom(String fileName) throws FileNotFoundException {
-    return  new DeparturesJSON(1, fileContents(fileName));
+  private DeparturesJSON buildFrom(String fileName) throws Exception {
+    return new DeparturesJSON(1, fileContents(fileName));
+  }
+
+  @Before
+  public void setup() {
+    SQLWrapper.disable();
+  }
+
+  @After
+  public void tearDown() {
+    Clock.reset();
   }
 
   @Test
-  public void testBasicExtraction() throws FileNotFoundException, ParseException {
+  public void testBasicExtraction() throws Exception {
     String time = "2013-10-16T23:49:16.3054382+02:00";
     long timeLong = Departure.TIMESTAMP.parse(time).getTime();
     Clock.setTimeForTest(timeLong);
@@ -56,12 +67,10 @@ public class DeparturesJSONTest {
     Clock.setTimeForTest(timeLong);
     assertEquals(44, departure.getTickedMinutes(d.getCreateTime()));
     assertFalse(departure.isRealTime());
-
-    Clock.reset();
   }
 
   @Test
-  public void testBasicExtraction2() throws FileNotFoundException, ParseException {
+  public void testBasicExtraction2() throws Exception {
     String time = "2013-10-21T00:35:10";
     long timeLong = Departure.TIMESTAMP.parse(time).getTime();
     Clock.setTimeForTest(timeLong);
@@ -87,8 +96,6 @@ public class DeparturesJSONTest {
     Clock.setTimeForTest(timeLong);
     assertEquals(10, departure.getTickedMinutes(d.getCreateTime()));
     assertFalse(departure.isRealTime());
-
-    Clock.reset();
   }
    
 }

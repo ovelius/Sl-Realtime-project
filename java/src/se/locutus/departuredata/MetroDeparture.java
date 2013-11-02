@@ -1,20 +1,20 @@
 package se.locutus.departuredata;
 
 import java.util.HashMap;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-import se.locutus.db.StopDataDedup;
 import se.locutus.util.Clock;
 
 public class MetroDeparture extends Departure {
 
-  private String DisplayRow1 = "";
-  private String DisplayRow2 = "";
-  private String line1 = "";
+  protected String DisplayRow1 = "";
+  protected String DisplayRow2 = "";
+  protected String line1 = "";
 
   public static final Pattern MINMATCH = Pattern.compile("\\s\\d+?\\smin\\.?");
   public static final Pattern TIMEMATCH = Pattern.compile("\\s(\\d?\\d:\\d\\d)");
@@ -24,7 +24,7 @@ public class MetroDeparture extends Departure {
   public MetroDeparture(Node node, boolean extractStationName) {
     super();
     NodeList nodes = node.getChildNodes();
-    realTime = true;
+
     for( int i = 0; i<nodes.getLength(); i++) {
       Node n = nodes.item(i);
       if (n.getNodeName().equals("DisplayRow1")) {
@@ -35,13 +35,17 @@ public class MetroDeparture extends Departure {
         StopAreaName = n.getTextContent();
       }
     }
+    setProperties();
+  }
 
+  protected void setProperties() {
+    realTime = true;
     minutes = Integer.MAX_VALUE;
     feedMatch(DisplayRow1 , true);
     feedMatch(DisplayRow2 , false);
 
     // Sanitize line1.
-    line1 = DisplayRow1.replaceAll("Kort tåg", "")
+    line1 = DisplayRow1.replaceAll("Kort\\s?tåg", "")
         .replaceAll("\\d+ min\\.?", "")
         .replaceAll("\\d\\d:\\d\\d", "")
         .replaceAll(" +", " ")
@@ -53,6 +57,10 @@ public class MetroDeparture extends Departure {
       // Default to thirty seconds
       expireTime = Clock.currentTimeMillis() + (30*1000);
     }
+  }
+
+  public MetroDeparture() {
+    super();
   }
 
   public boolean minutesAvailable() {
@@ -92,6 +100,9 @@ public class MetroDeparture extends Departure {
 
   @Override
   public int getTickedMinutes(long createTime) {
+    if (minutes == Integer.MAX_VALUE) {
+      return 0;
+    }
     long secs = (Clock.currentTimeMillis() - createTime)/1000;
     int min = minutes;
     min -= secs/60;
@@ -188,7 +199,7 @@ public class MetroDeparture extends Departure {
   }
 
   public void toJSON(long createdTime, boolean small,
-                     HashMap<String, Object> map) {
+                     Map<String, Object> map) {
     map.put("min", getMinutes(createdTime, small));
     if (small) {
       map.put("line1", line1.replaceAll("^\\d+\\s*", ""));

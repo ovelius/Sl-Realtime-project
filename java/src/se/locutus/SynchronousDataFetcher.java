@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.StopDataDedup;
 import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.Departures;
@@ -15,7 +15,6 @@ import se.locutus.departuredata.MetroDeparture;
 import se.locutus.departuredata.MetroDepartures;
 import se.locutus.util.Clock;
 import se.locutus.util.Content;
-import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
 import se.locutus.util.Stat;
 import se.poochoo.Statistics;

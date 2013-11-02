@@ -5,16 +5,12 @@ import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
-import java.net.SocketAddress;
 import java.net.SocketException;
 import java.net.UnknownHostException;
 import java.text.ParseException;
 
 import org.junit.After;
 import org.junit.Before;
-
-import com.google.protobuf.AbstractMessageLite;
-import com.google.protobuf.ByteString;
 
 import se.locutus.db.SQLWrapper;
 import se.locutus.proto.Messages.RequestData;
@@ -28,6 +24,9 @@ import se.locutus.util.Debug;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartRequestHeader;
 import se.poochoo.proto.Messages.SmartResponse;
+
+import com.google.protobuf.AbstractMessageLite;
+import com.google.protobuf.ByteString;
 
 public abstract class UdpProtoSocketTest {
 

@@ -1,0 +1,90 @@
+package se.locutus.testing;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
+import java.io.File;
+import java.util.Map;
+import java.util.Scanner;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.Maps;
+
+import se.locutus.db.PositionMapping;
+import se.locutus.db.SQLWrapper;
+import se.locutus.db.TrafficTypes.TrafficType;
+import se.locutus.departuredata.Departure;
+import se.locutus.departuredata.DeparturesJSON;
+import se.locutus.departuredata.MetroDeparture;
+import se.locutus.departuredata.MetroDeparturesJSON;
+import se.locutus.util.Clock;
+
+public class MetroDeparturesJSONTest {
+
+  private static final long SID = 1002;
+
+  @SuppressWarnings("resource")
+  private String fileContents(String fileName) throws Exception {
+    File f = new File(fileName);
+    assertTrue(f.exists());
+    return new Scanner(f, "UTF-8").useDelimiter("\\Z").next();
+  }
+
+  @Before
+  public void setup() {
+    SQLWrapper.disable();
+    PositionMapping.injectMappingForTest(SID, "test", 1.0, 1.0, 2);
+  }
+
+  @After
+  public void tearDown() {
+    Clock.reset();
+  }
+
+  private MetroDeparturesJSON buildFrom(String fileName) throws Exception {
+    return new MetroDeparturesJSON(SID, fileContents(fileName));
+  }
+
+  @Test
+  public void testBasicExtraction() throws Exception {
+    String time = "2013-10-16T23:49:16.3054382+02:00";
+    long timeLong = Departure.TIMESTAMP.parse(time).getTime();
+    Clock.setTimeForTest(timeLong);
+
+    MetroDeparturesJSON d = buildFrom("./testdata/metro.json");
+    assertEquals(4, d.getDepartures().size());
+
+    MetroDeparture departure = (MetroDeparture) d.getDepartures().get(0);
+    assertEquals("17  Skarpnäck Korttåg", departure.getDisplayRow1());
+    assertEquals("Korta tåg. Gå mot mitten av plattformen. Short trains. Continue to the middle of the platform.",
+        departure.getDisplayRow2());
+    assertEquals("17 Skarpnäck", departure.getLine1());
+
+    assertEquals(0, departure.getTickedMinutes(d.getCreateTime()));
+
+    // Test some more extraction stuff.
+    departure = (MetroDeparture) d.getDepartures().get(2);
+    assertEquals("14  Fruängen 12 min", departure.getDisplayRow1());
+    assertEquals("13 Norsborg  18 min.      14 Fruängen  00:49",
+        departure.getDisplayRow2());
+    assertEquals("14 Fruängen", departure.getLine1());
+
+    assertEquals(12, departure.getTickedMinutes(d.getCreateTime()));
+    Clock.setTimeForTest(timeLong + 60000);
+    assertEquals(11, departure.getTickedMinutes(d.getCreateTime()));
+
+    Map<String, Object> jsonMap = Maps.newHashMap();
+    departure.toJSON(d.getCreateTime(), false, jsonMap);
+    assertEquals(ImmutableMap.of(
+        "min", "11 min",
+        "dataAge", "0",
+        "line1", "14 Fruängen",
+        "line2", "13 Norsborg  17 min      14 Fruängen  00:49"), jsonMap);
+  }
+
+}
