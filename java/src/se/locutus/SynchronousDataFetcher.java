@@ -13,6 +13,7 @@ import se.locutus.departuredata.Departures;
 import se.locutus.departuredata.DeparturesJSON;
 import se.locutus.departuredata.MetroDeparture;
 import se.locutus.departuredata.MetroDepartures;
+import se.locutus.departuredata.MetroDeparturesJSON;
 import se.locutus.util.Clock;
 import se.locutus.util.Content;
 import se.locutus.util.ExceptionTracker;
@@ -178,10 +179,15 @@ public class SynchronousDataFetcher {
   }
 
   private Departures createDepartures(long sid) {
+    boolean useJSON = VariableValues.getEnabledState(Variable.USE_JSON_DEPARTURES);
     try {
       if (metro) {
-        return new MetroDepartures(sid);
-      } else if (VariableValues.getEnabledState(Variable.USE_JSON_DEPARTURES)) {
+        if (useJSON) {
+          return new MetroDeparturesJSON(sid);
+        } else {
+          return new MetroDepartures(sid);
+        }
+      } else if (useJSON) {
         return new DeparturesJSON(sid);
       } else {
         return new Departures(sid);

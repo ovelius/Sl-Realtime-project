@@ -1,49 +1,55 @@
 package se.locutus.departuredata;
 
-import static org.junit.Assert.assertTrue;
-
-import java.io.File;
-import java.io.FileNotFoundException;
+import java.text.ParseException;
 import java.util.List;
-import java.util.Scanner;
+import java.util.Map;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Lists;
-import com.google.gson.JsonSyntaxException;
+import com.google.common.collect.Maps;
 
 public class DeviationJSONData {
 
+  private Map<Long, Map<Integer, DeviationJSON>> deviationsMap = Maps.newHashMap();
   private List<DeviationJSON> deviations = Lists.newArrayList(); 
 
-  public DeviationJSONData(String data) throws JSONException {
+  public DeviationJSONData(String data) throws JSONException, ParseException {
     JSONObject root = new JSONObject(data);
     root = root.getJSONObject("GetAllDeviationsRawDataResponse");
     JSONObject getAllDeviationsRawDataResult = root.getJSONObject("GetAllDeviationsRawDataResult");
     JSONArray list = getAllDeviationsRawDataResult.getJSONArray("aWCFDeviationRaw");
     for (int i = 0; i < list.length(); i++) {
-      deviations.add(new DeviationJSON(list.getJSONObject(i)));
+      DeviationJSON deviation = new DeviationJSON(list.getJSONObject(i));
+      if (deviation.isInitialized()) {
+        deviations.add(deviation);
+        putInMap(deviation);
+      }
     }
-    System.err.println(list.length());
-  }
-  @SuppressWarnings("resource")
-  private static String fileContents(String fileName) throws FileNotFoundException {
-    File f = new File(fileName);
-    assertTrue(f.exists());
-    return new Scanner(f, "UTF-8").useDelimiter("\\Z").next();
-  }
-  /**
-   * @param args
-   * @throws FileNotFoundException 
-   * @throws JsonSyntaxException 
-   * @throws JSONException 
-   */
-  public static void main(String[] args) throws JsonSyntaxException, FileNotFoundException, JSONException {
-    DeviationJSONData d = new DeviationJSONData(fileContents("./testdata/deviations.json"));
-    System.err.println(d);
   }
 
+  private void putInMap(DeviationJSON deviation) {
+    Map<Integer, DeviationJSON> stopMap = deviationsMap.get(deviation.getaSiteId());
+    if (stopMap == null) {
+      stopMap = Maps.newHashMap();
+      deviationsMap.put(deviation.getaSiteId(), stopMap);
+    }
+    stopMap.put(deviation.getaLineNumber(), deviation);
+  }
+
+  public List<DeviationJSON> getDeviationsList() {
+    return deviations;
+  }
+
+  public Map<Integer, DeviationJSON> getDeviations(long siteId) {
+    Map<Integer, DeviationJSON> stopMap = deviationsMap.get(siteId);
+    if (stopMap == null) {
+      return ImmutableMap.of();
+    }
+    return stopMap;
+  }
 
 }
