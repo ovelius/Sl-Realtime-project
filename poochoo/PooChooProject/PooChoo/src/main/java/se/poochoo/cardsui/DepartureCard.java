@@ -29,7 +29,7 @@ public class DepartureCard extends Card implements View.OnClickListener {
                 listItem.getDepartureTime(),
                 listItem.getStopName(),
                 listItem.getDepartureName(),
-                null,
+                listItem.hasDepartureMessage() ? listItem.getDepartureMessage() : null,
                 listItem.hasScore() ? listItem.getScore().toString() : null);
     }
 

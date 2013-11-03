@@ -4431,6 +4431,10 @@ public final class Messages {
     boolean hasStopName();
     String getStopName();
     
+    // optional string departureMessage = 8;
+    boolean hasDepartureMessage();
+    String getDepartureMessage();
+    
     // optional .poochoo.ListItem.TrafficType trafficType = 4;
     boolean hasTrafficType();
     se.poochoo.proto.Messages.ListItem.TrafficType getTrafficType();
@@ -4651,11 +4655,43 @@ public final class Messages {
       }
     }
     
+    // optional string departureMessage = 8;
+    public static final int DEPARTUREMESSAGE_FIELD_NUMBER = 8;
+    private java.lang.Object departureMessage_;
+    public boolean hasDepartureMessage() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    public String getDepartureMessage() {
+      java.lang.Object ref = departureMessage_;
+      if (ref instanceof String) {
+        return (String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        String s = bs.toStringUtf8();
+        if (com.google.protobuf.Internal.isValidUtf8(bs)) {
+          departureMessage_ = s;
+        }
+        return s;
+      }
+    }
+    private com.google.protobuf.ByteString getDepartureMessageBytes() {
+      java.lang.Object ref = departureMessage_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8((String) ref);
+        departureMessage_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+    
     // optional .poochoo.ListItem.TrafficType trafficType = 4;
     public static final int TRAFFICTYPE_FIELD_NUMBER = 4;
     private se.poochoo.proto.Messages.ListItem.TrafficType trafficType_;
     public boolean hasTrafficType() {
-      return ((bitField0_ & 0x00000008) == 0x00000008);
+      return ((bitField0_ & 0x00000010) == 0x00000010);
     }
     public se.poochoo.proto.Messages.ListItem.TrafficType getTrafficType() {
       return trafficType_;
@@ -4665,7 +4701,7 @@ public final class Messages {
     public static final int SCORE_FIELD_NUMBER = 5;
     private se.poochoo.proto.Messages.Score score_;
     public boolean hasScore() {
-      return ((bitField0_ & 0x00000010) == 0x00000010);
+      return ((bitField0_ & 0x00000020) == 0x00000020);
     }
     public se.poochoo.proto.Messages.Score getScore() {
       return score_;
@@ -4678,7 +4714,7 @@ public final class Messages {
     public static final int SECONDSLEFT_FIELD_NUMBER = 6;
     private int secondsLeft_;
     public boolean hasSecondsLeft() {
-      return ((bitField0_ & 0x00000020) == 0x00000020);
+      return ((bitField0_ & 0x00000040) == 0x00000040);
     }
     public int getSecondsLeft() {
       return secondsLeft_;
@@ -4688,7 +4724,7 @@ public final class Messages {
     public static final int REALTIME_FIELD_NUMBER = 7;
     private boolean realtime_;
     public boolean hasRealtime() {
-      return ((bitField0_ & 0x00000040) == 0x00000040);
+      return ((bitField0_ & 0x00000080) == 0x00000080);
     }
     public boolean getRealtime() {
       return realtime_;
@@ -4698,6 +4734,7 @@ public final class Messages {
       departureTime_ = "";
       departureName_ = "";
       stopName_ = "";
+      departureMessage_ = "";
       trafficType_ = se.poochoo.proto.Messages.ListItem.TrafficType.METRO;
       score_ = se.poochoo.proto.Messages.Score.getDefaultInstance();
       secondsLeft_ = 0;
@@ -4724,17 +4761,20 @@ public final class Messages {
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         output.writeBytes(3, getStopNameBytes());
       }
-      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
         output.writeEnum(4, trafficType_.getNumber());
       }
-      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
         output.writeMessage(5, score_);
       }
-      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
         output.writeInt32(6, secondsLeft_);
       }
-      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
         output.writeBool(7, realtime_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeBytes(8, getDepartureMessageBytes());
       }
       getUnknownFields().writeTo(output);
     }
@@ -4757,21 +4797,25 @@ public final class Messages {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(3, getStopNameBytes());
       }
-      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(4, trafficType_.getNumber());
       }
-      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(5, score_);
       }
-      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(6, secondsLeft_);
       }
-      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(7, realtime_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(8, getDepartureMessageBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -4904,18 +4948,20 @@ public final class Messages {
         bitField0_ = (bitField0_ & ~0x00000002);
         stopName_ = "";
         bitField0_ = (bitField0_ & ~0x00000004);
-        trafficType_ = se.poochoo.proto.Messages.ListItem.TrafficType.METRO;
+        departureMessage_ = "";
         bitField0_ = (bitField0_ & ~0x00000008);
+        trafficType_ = se.poochoo.proto.Messages.ListItem.TrafficType.METRO;
+        bitField0_ = (bitField0_ & ~0x00000010);
         if (scoreBuilder_ == null) {
           score_ = se.poochoo.proto.Messages.Score.getDefaultInstance();
         } else {
           scoreBuilder_.clear();
         }
-        bitField0_ = (bitField0_ & ~0x00000010);
-        secondsLeft_ = 0;
         bitField0_ = (bitField0_ & ~0x00000020);
-        realtime_ = false;
+        secondsLeft_ = 0;
         bitField0_ = (bitField0_ & ~0x00000040);
+        realtime_ = false;
+        bitField0_ = (bitField0_ & ~0x00000080);
         return this;
       }
       
@@ -4969,21 +5015,25 @@ public final class Messages {
         if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
           to_bitField0_ |= 0x00000008;
         }
-        result.trafficType_ = trafficType_;
+        result.departureMessage_ = departureMessage_;
         if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
           to_bitField0_ |= 0x00000010;
+        }
+        result.trafficType_ = trafficType_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
         }
         if (scoreBuilder_ == null) {
           result.score_ = score_;
         } else {
           result.score_ = scoreBuilder_.build();
         }
-        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
-          to_bitField0_ |= 0x00000020;
-        }
-        result.secondsLeft_ = secondsLeft_;
         if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
           to_bitField0_ |= 0x00000040;
+        }
+        result.secondsLeft_ = secondsLeft_;
+        if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
+          to_bitField0_ |= 0x00000080;
         }
         result.realtime_ = realtime_;
         result.bitField0_ = to_bitField0_;
@@ -5010,6 +5060,9 @@ public final class Messages {
         }
         if (other.hasStopName()) {
           setStopName(other.getStopName());
+        }
+        if (other.hasDepartureMessage()) {
+          setDepartureMessage(other.getDepartureMessage());
         }
         if (other.hasTrafficType()) {
           setTrafficType(other.getTrafficType());
@@ -5075,7 +5128,7 @@ public final class Messages {
               if (value == null) {
                 unknownFields.mergeVarintField(4, rawValue);
               } else {
-                bitField0_ |= 0x00000008;
+                bitField0_ |= 0x00000010;
                 trafficType_ = value;
               }
               break;
@@ -5090,13 +5143,18 @@ public final class Messages {
               break;
             }
             case 48: {
-              bitField0_ |= 0x00000020;
+              bitField0_ |= 0x00000040;
               secondsLeft_ = input.readInt32();
               break;
             }
             case 56: {
-              bitField0_ |= 0x00000040;
+              bitField0_ |= 0x00000080;
               realtime_ = input.readBool();
+              break;
+            }
+            case 66: {
+              bitField0_ |= 0x00000008;
+              departureMessage_ = input.readBytes();
               break;
             }
           }
@@ -5213,10 +5271,46 @@ public final class Messages {
         onChanged();
       }
       
+      // optional string departureMessage = 8;
+      private java.lang.Object departureMessage_ = "";
+      public boolean hasDepartureMessage() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      public String getDepartureMessage() {
+        java.lang.Object ref = departureMessage_;
+        if (!(ref instanceof String)) {
+          String s = ((com.google.protobuf.ByteString) ref).toStringUtf8();
+          departureMessage_ = s;
+          return s;
+        } else {
+          return (String) ref;
+        }
+      }
+      public Builder setDepartureMessage(String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000008;
+        departureMessage_ = value;
+        onChanged();
+        return this;
+      }
+      public Builder clearDepartureMessage() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        departureMessage_ = getDefaultInstance().getDepartureMessage();
+        onChanged();
+        return this;
+      }
+      void setDepartureMessage(com.google.protobuf.ByteString value) {
+        bitField0_ |= 0x00000008;
+        departureMessage_ = value;
+        onChanged();
+      }
+      
       // optional .poochoo.ListItem.TrafficType trafficType = 4;
       private se.poochoo.proto.Messages.ListItem.TrafficType trafficType_ = se.poochoo.proto.Messages.ListItem.TrafficType.METRO;
       public boolean hasTrafficType() {
-        return ((bitField0_ & 0x00000008) == 0x00000008);
+        return ((bitField0_ & 0x00000010) == 0x00000010);
       }
       public se.poochoo.proto.Messages.ListItem.TrafficType getTrafficType() {
         return trafficType_;
@@ -5225,13 +5319,13 @@ public final class Messages {
         if (value == null) {
           throw new NullPointerException();
         }
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000010;
         trafficType_ = value;
         onChanged();
         return this;
       }
       public Builder clearTrafficType() {
-        bitField0_ = (bitField0_ & ~0x00000008);
+        bitField0_ = (bitField0_ & ~0x00000010);
         trafficType_ = se.poochoo.proto.Messages.ListItem.TrafficType.METRO;
         onChanged();
         return this;
@@ -5242,7 +5336,7 @@ public final class Messages {
       private com.google.protobuf.SingleFieldBuilder<
           se.poochoo.proto.Messages.Score, se.poochoo.proto.Messages.Score.Builder, se.poochoo.proto.Messages.ScoreOrBuilder> scoreBuilder_;
       public boolean hasScore() {
-        return ((bitField0_ & 0x00000010) == 0x00000010);
+        return ((bitField0_ & 0x00000020) == 0x00000020);
       }
       public se.poochoo.proto.Messages.Score getScore() {
         if (scoreBuilder_ == null) {
@@ -5261,7 +5355,7 @@ public final class Messages {
         } else {
           scoreBuilder_.setMessage(value);
         }
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000020;
         return this;
       }
       public Builder setScore(
@@ -5272,12 +5366,12 @@ public final class Messages {
         } else {
           scoreBuilder_.setMessage(builderForValue.build());
         }
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000020;
         return this;
       }
       public Builder mergeScore(se.poochoo.proto.Messages.Score value) {
         if (scoreBuilder_ == null) {
-          if (((bitField0_ & 0x00000010) == 0x00000010) &&
+          if (((bitField0_ & 0x00000020) == 0x00000020) &&
               score_ != se.poochoo.proto.Messages.Score.getDefaultInstance()) {
             score_ =
               se.poochoo.proto.Messages.Score.newBuilder(score_).mergeFrom(value).buildPartial();
@@ -5288,7 +5382,7 @@ public final class Messages {
         } else {
           scoreBuilder_.mergeFrom(value);
         }
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000020;
         return this;
       }
       public Builder clearScore() {
@@ -5298,11 +5392,11 @@ public final class Messages {
         } else {
           scoreBuilder_.clear();
         }
-        bitField0_ = (bitField0_ & ~0x00000010);
+        bitField0_ = (bitField0_ & ~0x00000020);
         return this;
       }
       public se.poochoo.proto.Messages.Score.Builder getScoreBuilder() {
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000020;
         onChanged();
         return getScoreFieldBuilder().getBuilder();
       }
@@ -5330,19 +5424,19 @@ public final class Messages {
       // optional int32 secondsLeft = 6;
       private int secondsLeft_ ;
       public boolean hasSecondsLeft() {
-        return ((bitField0_ & 0x00000020) == 0x00000020);
+        return ((bitField0_ & 0x00000040) == 0x00000040);
       }
       public int getSecondsLeft() {
         return secondsLeft_;
       }
       public Builder setSecondsLeft(int value) {
-        bitField0_ |= 0x00000020;
+        bitField0_ |= 0x00000040;
         secondsLeft_ = value;
         onChanged();
         return this;
       }
       public Builder clearSecondsLeft() {
-        bitField0_ = (bitField0_ & ~0x00000020);
+        bitField0_ = (bitField0_ & ~0x00000040);
         secondsLeft_ = 0;
         onChanged();
         return this;
@@ -5351,19 +5445,19 @@ public final class Messages {
       // optional bool realtime = 7;
       private boolean realtime_ ;
       public boolean hasRealtime() {
-        return ((bitField0_ & 0x00000040) == 0x00000040);
+        return ((bitField0_ & 0x00000080) == 0x00000080);
       }
       public boolean getRealtime() {
         return realtime_;
       }
       public Builder setRealtime(boolean value) {
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00000080;
         realtime_ = value;
         onChanged();
         return this;
       }
       public Builder clearRealtime() {
-        bitField0_ = (bitField0_ & ~0x00000040);
+        bitField0_ = (bitField0_ & ~0x00000080);
         realtime_ = false;
         onChanged();
         return this;
@@ -11858,45 +11952,46 @@ public final class Messages {
       "DepartureDataSelector\022\024\n\014resourceHash\030\001 " +
       "\001(\005\022\r\n\005metro\030\002 \001(\010\022\022\n\nmultiplier\030\003 \001(\005\"!" +
       "\n\023SmartResponseHeader\022\n\n\002id\030\001 \001(\005\"\034\n\013Sea" +
-      "rchQuery\022\r\n\005query\030\001 \001(\t\"\210\002\n\010ListItem\022\025\n\r" +
+      "rchQuery\022\r\n\005query\030\001 \001(\t\"\242\002\n\010ListItem\022\025\n\r" +
       "departureTime\030\001 \001(\t\022\025\n\rdepartureName\030\002 \001" +
-      "(\t\022\020\n\010stopName\030\003 \001(\t\0222\n\013trafficType\030\004 \001(" +
-      "\0162\035.poochoo.ListItem.TrafficType\022\035\n\005scor",
-      "e\030\005 \001(\0132\016.poochoo.Score\022\023\n\013secondsLeft\030\006" +
-      " \001(\005\022\020\n\010realtime\030\007 \001(\010\"B\n\013TrafficType\022\t\n" +
-      "\005METRO\020\001\022\t\n\005TRAIN\020\002\022\010\n\004TRAM\020\003\022\007\n\003BUS\020\004\022\n" +
-      "\n\006UNKOWN\020\005\"\321\001\n\tScoreItem\022/\n\tscoreType\030\001 " +
-      "\001(\0162\034.poochoo.ScoreItem.ScoreType\022\r\n\005sco" +
-      "re\030\002 \001(\005\"\203\001\n\tScoreType\022\020\n\014TRAFFIC_TYPE\020\001" +
-      "\022\014\n\010DISTANCE\020\002\022\022\n\016USER_PROMOTION\020\003\022\021\n\rUS" +
-      "ER_DEMOTION\020\004\022\010\n\004TIME\020\005\022\020\n\014SEARCH_QUERY\020" +
-      "\006\022\023\n\017DEPARTURE_COUNT\020\007\"?\n\005Score\022\r\n\005score" +
-      "\030\001 \001(\005\022\'\n\013scoreByItem\030\002 \003(\0132\022.poochoo.Sc",
-      "oreItem\"\253\001\n\tStopScore\022\020\n\010stopName\030\001 \001(\t\022" +
-      "\r\n\005score\030\002 \001(\005\022\'\n\013scoreByItem\030\003 \003(\0132\022.po" +
-      "ochoo.ScoreItem\022\013\n\003sid\030\004 \001(\003\0227\n\010position" +
-      "\030\005 \001(\0132%.poochoo.SelectionDeviceData.Pos" +
-      "ition\022\016\n\006loaded\030\006 \001(\010\"`\n\rSmartListData\022\'" +
-      "\n\010selector\030\001 \001(\0132\025.poochoo.DataSelector\022" +
-      "&\n\013displayItem\030\002 \001(\0132\021.poochoo.ListItem\"" +
-      "\222\002\n\014SmartRequest\0222\n\rrequestHeader\030\001 \001(\0132" +
-      "\033.poochoo.SmartRequestHeader\0220\n\ndeviceDa" +
-      "ta\030\002 \001(\0132\034.poochoo.SelectionDeviceData\0221",
-      "\n\ruserSelection\030\003 \001(\0132\032.poochoo.Selectio" +
-      "nUserData\022)\n\013searchQuery\030\005 \001(\0132\024.poochoo" +
-      ".SearchQuery\022/\n\020explicitSelector\030\006 \003(\0132\025" +
-      ".poochoo.DataSelector\022\r\n\005debug\030\004 \001(\010\"\226\001\n" +
-      "\rSmartResponse\0224\n\016responseHeader\030\001 \001(\0132\034" +
-      ".poochoo.SmartResponseHeader\022(\n\010listData" +
-      "\030\002 \003(\0132\026.poochoo.SmartListData\022%\n\tstopSc" +
-      "ore\030\003 \003(\0132\022.poochoo.StopScore\"2\n\020UserFee" +
-      "dbackData\022\017\n\007message\030\001 \001(\t\022\r\n\005email\030\002 \001(" +
-      "\t\"\230\001\n\023UserFeedbackRequest\022&\n\007request\030\001 \001",
-      "(\0132\025.poochoo.SmartRequest\022(\n\010response\030\002 " +
-      "\001(\0132\026.poochoo.SmartResponse\022/\n\014feedBackD" +
-      "ata\030\003 \001(\0132\031.poochoo.UserFeedbackData\"\'\n\024" +
-      "UserFeedbackResponse\022\017\n\007success\030\001 \001(\010B\034\n" +
-      "\020se.poochoo.protoB\010Messages"
+      "(\t\022\020\n\010stopName\030\003 \001(\t\022\030\n\020departureMessage" +
+      "\030\010 \001(\t\0222\n\013trafficType\030\004 \001(\0162\035.poochoo.Li",
+      "stItem.TrafficType\022\035\n\005score\030\005 \001(\0132\016.pooc" +
+      "hoo.Score\022\023\n\013secondsLeft\030\006 \001(\005\022\020\n\010realti" +
+      "me\030\007 \001(\010\"B\n\013TrafficType\022\t\n\005METRO\020\001\022\t\n\005TR" +
+      "AIN\020\002\022\010\n\004TRAM\020\003\022\007\n\003BUS\020\004\022\n\n\006UNKOWN\020\005\"\321\001\n" +
+      "\tScoreItem\022/\n\tscoreType\030\001 \001(\0162\034.poochoo." +
+      "ScoreItem.ScoreType\022\r\n\005score\030\002 \001(\005\"\203\001\n\tS" +
+      "coreType\022\020\n\014TRAFFIC_TYPE\020\001\022\014\n\010DISTANCE\020\002" +
+      "\022\022\n\016USER_PROMOTION\020\003\022\021\n\rUSER_DEMOTION\020\004\022" +
+      "\010\n\004TIME\020\005\022\020\n\014SEARCH_QUERY\020\006\022\023\n\017DEPARTURE" +
+      "_COUNT\020\007\"?\n\005Score\022\r\n\005score\030\001 \001(\005\022\'\n\013scor",
+      "eByItem\030\002 \003(\0132\022.poochoo.ScoreItem\"\253\001\n\tSt" +
+      "opScore\022\020\n\010stopName\030\001 \001(\t\022\r\n\005score\030\002 \001(\005" +
+      "\022\'\n\013scoreByItem\030\003 \003(\0132\022.poochoo.ScoreIte" +
+      "m\022\013\n\003sid\030\004 \001(\003\0227\n\010position\030\005 \001(\0132%.pooch" +
+      "oo.SelectionDeviceData.Position\022\016\n\006loade" +
+      "d\030\006 \001(\010\"`\n\rSmartListData\022\'\n\010selector\030\001 \001" +
+      "(\0132\025.poochoo.DataSelector\022&\n\013displayItem" +
+      "\030\002 \001(\0132\021.poochoo.ListItem\"\222\002\n\014SmartReque" +
+      "st\0222\n\rrequestHeader\030\001 \001(\0132\033.poochoo.Smar" +
+      "tRequestHeader\0220\n\ndeviceData\030\002 \001(\0132\034.poo",
+      "choo.SelectionDeviceData\0221\n\ruserSelectio" +
+      "n\030\003 \001(\0132\032.poochoo.SelectionUserData\022)\n\013s" +
+      "earchQuery\030\005 \001(\0132\024.poochoo.SearchQuery\022/" +
+      "\n\020explicitSelector\030\006 \003(\0132\025.poochoo.DataS" +
+      "elector\022\r\n\005debug\030\004 \001(\010\"\226\001\n\rSmartResponse" +
+      "\0224\n\016responseHeader\030\001 \001(\0132\034.poochoo.Smart" +
+      "ResponseHeader\022(\n\010listData\030\002 \003(\0132\026.pooch" +
+      "oo.SmartListData\022%\n\tstopScore\030\003 \003(\0132\022.po" +
+      "ochoo.StopScore\"2\n\020UserFeedbackData\022\017\n\007m" +
+      "essage\030\001 \001(\t\022\r\n\005email\030\002 \001(\t\"\230\001\n\023UserFeed",
+      "backRequest\022&\n\007request\030\001 \001(\0132\025.poochoo.S" +
+      "martRequest\022(\n\010response\030\002 \001(\0132\026.poochoo." +
+      "SmartResponse\022/\n\014feedBackData\030\003 \001(\0132\031.po" +
+      "ochoo.UserFeedbackData\"\'\n\024UserFeedbackRe" +
+      "sponse\022\017\n\007success\030\001 \001(\010B\034\n\020se.poochoo.pr" +
+      "otoB\010Messages"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
@@ -11980,7 +12075,7 @@ public final class Messages {
           internal_static_poochoo_ListItem_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_poochoo_ListItem_descriptor,
-              new java.lang.String[] { "DepartureTime", "DepartureName", "StopName", "TrafficType", "Score", "SecondsLeft", "Realtime", },
+              new java.lang.String[] { "DepartureTime", "DepartureName", "StopName", "DepartureMessage", "TrafficType", "Score", "SecondsLeft", "Realtime", },
               se.poochoo.proto.Messages.ListItem.class,
               se.poochoo.proto.Messages.ListItem.Builder.class);
           internal_static_poochoo_ScoreItem_descriptor =

@@ -15,7 +15,7 @@ public class RowItem {
             listItem.getDepartureTime(),
             listItem.getStopName(),
             listItem.getDepartureName(),
-            null,
+            listItem.hasDepartureMessage() ? listItem.getDepartureMessage() : null,
             listItem.hasScore() ? listItem.getScore().toString() : null);
     }
 
