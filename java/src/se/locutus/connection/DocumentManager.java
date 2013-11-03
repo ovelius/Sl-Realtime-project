@@ -4,7 +4,6 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.StringReader;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -16,8 +15,6 @@ import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
-import com.google.common.collect.Lists;
-
 import se.locutus.util.Clock;
 import se.locutus.util.Constants;
 import se.locutus.util.Debug;
@@ -25,6 +22,8 @@ import se.locutus.util.Entry;
 import se.locutus.util.ExceptionTracker;
 import se.locutus.util.TimedDataSample;
 import se.poochoo.Statistics;
+
+import com.google.common.collect.Lists;
 
 public class DocumentManager implements RPCStat {
 
@@ -57,20 +56,28 @@ public class DocumentManager implements RPCStat {
   }
 
   public String getDataForUri(String uri) {
-    Entry<Double> sample = fetchStatistis.getFirstSample(); 
-    long responseSample = sample == null ? 800 : 
-                          (long)Math.min((long)(double)sample.value, 4000);
-    HTTPSConnection c = connections.getConnection(responseSample);
-    String data = c.Request(uri);
+    String data = null;
+    HTTPSConnection c = null;
+    if (mockedData.isEmpty()) {
+      Entry<Double> sample = fetchStatistis.getFirstSample(); 
+      long responseSample = sample == null ? 800 : 
+           (long)Math.min((long)(double)sample.value, 4000);
+      c = connections.getConnection(responseSample);
+      data = c.Request(uri);
+    } else {
+      data = mockedData.remove(0);
+    }
     if (data == null) {
       Statistics.report("nullResponseFromConnection");
       System.err.println("Connection returned null response: " + c);
     }
-    // Ugly hack to close connections to bad server.
-    if (data.length() < 400) {
-      c.zeroResponse();
-    } else {
-      c.nonZeroResponse();
+    if (c != null) {
+      // Ugly hack to close connections to bad server.
+      if (data.length() < 400) {
+        c.zeroResponse();
+      } else {
+        c.nonZeroResponse();
+      }
     }
     return data;
   }
@@ -150,6 +157,10 @@ public class DocumentManager implements RPCStat {
   }
 
   private static List<Document> mockedDocuments = Lists.newArrayList();
+  private static List<String> mockedData = Lists.newArrayList();
+  public static void mockDataFetchWith(String data) {
+    mockedData.add(data);
+  }
   public static void mockNextDocumentWith(Document d) {
     mockedDocuments = Lists.newArrayList(d);
   }

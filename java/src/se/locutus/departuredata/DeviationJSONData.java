@@ -8,14 +8,24 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import se.locutus.connection.DocumentManager;
+import se.locutus.util.Clock;
+import se.poochoo.Statistics;
+
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 
 public class DeviationJSONData {
 
+  private static String URI = "/sl/storningsinfo/GetAllDeviationsRawData.json?key=b52db5ccd8492ad02d646693881be0ae";
   private Map<Long, Map<Integer, DeviationJSON>> deviationsMap = Maps.newHashMap();
-  private List<DeviationJSON> deviations = Lists.newArrayList(); 
+  private List<DeviationJSON> deviations = Lists.newArrayList();
+  private long created;
+
+  public DeviationJSONData() throws JSONException, ParseException {
+    this(DocumentManager.getInstance().getDataForUri(URI));
+  }
 
   public DeviationJSONData(String data) throws JSONException, ParseException {
     JSONObject root = new JSONObject(data);
@@ -29,6 +39,8 @@ public class DeviationJSONData {
         putInMap(deviation);
       }
     }
+    created = Clock.currentTimeMillis();
+    Statistics.report("deviation_data_loaded");
   }
 
   private void putInMap(DeviationJSON deviation) {
@@ -50,6 +62,10 @@ public class DeviationJSONData {
       return ImmutableMap.of();
     }
     return stopMap;
+  }
+
+  public long getCreated() {
+    return created;
   }
 
 }

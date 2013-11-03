@@ -24,15 +24,20 @@ public class SmartRequestHandler {
   private static BucketSaver<SmartRequest, Exception> requestExceptionSaver =
       new BucketSaver<SmartRequest, Exception>(10);
 
-  private StopSelector stopSelector;
-  private DepartureFetcher departureFetcher;
-  private DepartureSelector departureSelector;
+  private final StopSelector stopSelector;
+  private final DepartureFetcher departureFetcher;
+  private final DepartureSelector departureSelector;
+  private final DeviationsHandler deviationsHandler;
 
-  public SmartRequestHandler(StopSelector stopSelector,
-      DepartureFetcher departureFetcher, DepartureSelector departureSelector) {
+  public SmartRequestHandler(
+      StopSelector stopSelector,
+      DepartureFetcher departureFetcher,
+      DepartureSelector departureSelector,
+      DeviationsHandler deviationsHandler) {
     this.stopSelector = stopSelector;
     this.departureFetcher = departureFetcher;
     this.departureSelector = departureSelector;
+    this.deviationsHandler = deviationsHandler;
     instance = this;
   }
 
@@ -88,6 +93,9 @@ public class SmartRequestHandler {
     for (SmartListData.Builder smartListDataItem : sortedListData) {
       if (response.getListDataCount() >= maxItems) {
         break;
+      }
+      if (VariableValues.getEnabledState(Variable.POPULATE_WITH_DEVIATION_DATA)) {
+        deviationsHandler.addDeviationMessage(smartListDataItem);
       }
       response.addListData(smartListDataItem); 
     }

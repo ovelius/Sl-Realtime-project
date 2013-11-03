@@ -7,6 +7,7 @@ import se.locutus.proto.Messages.RequestHeader;
 import se.locutus.util.Debug;
 import se.poochoo.DepartureFetcher;
 import se.poochoo.DepartureSelector;
+import se.poochoo.DeviationsHandler;
 import se.poochoo.SmartRequestHandler;
 import se.poochoo.StopSelector;
 import se.poochoo.proto.Messages.SearchQuery;
@@ -18,7 +19,7 @@ import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 public class ProdTest {
 
   private SmartRequestHandler handler = new SmartRequestHandler(
-      new StopSelector(), new DepartureFetcher(), new DepartureSelector());
+      new StopSelector(), new DepartureFetcher(), new DepartureSelector(), new DeviationsHandler());
 
   @Ignore
   @Test

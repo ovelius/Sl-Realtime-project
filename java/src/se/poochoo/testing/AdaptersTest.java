@@ -8,7 +8,6 @@ import java.io.File;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -16,6 +15,7 @@ import java.util.regex.Matcher;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
+
 import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.SQLWrapper;
@@ -29,8 +29,8 @@ import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
-import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.ListItem.TrafficType;
+import se.poochoo.proto.Messages.SmartListData;
 
 public class AdaptersTest {
 

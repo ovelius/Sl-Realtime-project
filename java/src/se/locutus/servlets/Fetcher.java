@@ -33,6 +33,7 @@ import se.locutus.util.Debug;
 import se.locutus.util.Stat;
 import se.poochoo.DepartureFetcher;
 import se.poochoo.DepartureSelector;
+import se.poochoo.DeviationsHandler;
 import se.poochoo.SmartRequestHandler;
 import se.poochoo.StopSelector;
 import se.poochoo.UserFeedbackHandler;
@@ -72,7 +73,8 @@ public class Fetcher extends HttpServlet {
     smartRequestHandler = new SmartRequestHandler(
         new StopSelector(),
         new DepartureFetcher(),
-        new DepartureSelector());
+        new DepartureSelector(),
+        new DeviationsHandler());
     userFeedbackHandler = new UserFeedbackHandler();
 
     for (RPCRemote r : rpcBundle.getRpcs()) {

@@ -42,11 +42,13 @@ public class VariableValues {
     DEPARTURE_COUNT_BASE(VariableType.INTEGER, 100, "How many departures we need to get a full score from departure count"),
     SCORE_DEPARTURE_COUNT(VariableType.SCORE, 100, "Score for having DEPARTURE_COUNT_BASE departures or more"),
 
-    CACHE_TIME_HAS_DEPARTURES(VariableType.TIME, 2 * 60, "How many minues to do negative caching of stops that have no departures right now"),
-    CACHE_TIME_NO_DEPARTURES(VariableType.TIME, 60 * 60, "How many minues to do negative caching of stops that have no departures registered ever"),
+    CACHE_TIME_HAS_DEPARTURES(VariableType.TIME, 2 * 60, "How many seconds to do negative caching of stops that have no departures right now"),
+    CACHE_TIME_NO_DEPARTURES(VariableType.TIME, 60 * 60, "How many Seconds to do negative caching of stops that have no departures registered ever"),
+    CACHE_TIME_DEVIATIONS(VariableType.TIME, 30 * 60, "How long to cache deviation data before requesting an update"),
 
     LEGACY_MAX_LINE1_LENGTH(VariableType.INTEGER, 25, "The maximum length of the first line in the legacy widget"),
 
+    POPULATE_WITH_DEVIATION_DATA(VariableType.BOOLEAN, 0, "If we should send deviation data with each list data item"),
     USE_JSON_DEPARTURES(VariableType.BOOLEAN, 0, "If we should use JSON when fetching departures from SL. Experimental."),
     USE_MIXED_TIMES(VariableType.BOOLEAN, 0, "If we should return all times as 'x min (hh:mm)'"),
     USE_EXTRA_WORKER_THREAD(VariableType.BOOLEAN, 1, "If we should load departures with multiple threads"),

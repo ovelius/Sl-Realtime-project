@@ -15,6 +15,7 @@ import se.locutus.util.Debug;
 import se.locutus.util.Stat;
 import se.poochoo.DepartureFetcher;
 import se.poochoo.DepartureSelector;
+import se.poochoo.DeviationsHandler;
 import se.poochoo.SmartRequestHandler;
 import se.poochoo.StopSelector;
 import se.poochoo.VariableValues;
@@ -47,7 +48,7 @@ public class UdpTransportMain {
     }
     // TODO: Don't construct inline.
     smartRequestHandler = new SmartRequestHandler(
-        new StopSelector(), new DepartureFetcher(), new DepartureSelector());
+        new StopSelector(), new DepartureFetcher(), new DepartureSelector(), new DeviationsHandler());
     threadPool.start();
   }
 

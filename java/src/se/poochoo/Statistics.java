@@ -3,6 +3,8 @@ package se.poochoo;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import se.locutus.util.Debug;
+
 import com.google.common.collect.Maps;
 
 public class Statistics {
@@ -24,6 +26,9 @@ public class Statistics {
   }
 
   public static void report(String key, int count) {
+    if (Debug.isOn()) {
+      Debug.printFormat(Statistics.class, "%s:%s", key, count);
+    }
     AtomicInteger i = GENERIC_STATS.get(key);
     if (i == null) {
       i = new AtomicInteger();

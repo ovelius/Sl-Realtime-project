@@ -69,6 +69,7 @@ message ListItem {
   optional string departureTime = 1;
   optional string departureName = 2;
   optional string stopName = 3;
+  optional string departureMessage = 8;
   enum TrafficType {
     METRO = 1;
     TRAIN = 2;
@@ -80,6 +81,7 @@ message ListItem {
   optional Score score = 5;
   optional int32 secondsLeft = 6;
   optional bool realtime = 7;
+  // Next id 9.
 }
 
 message ScoreItem {
