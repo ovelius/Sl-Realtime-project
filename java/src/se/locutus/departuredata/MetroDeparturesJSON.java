@@ -4,12 +4,14 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import se.locutus.connection.DocumentManager;
 import se.locutus.util.Clock;
+import se.locutus.util.Constants;
 
 public class MetroDeparturesJSON extends MetroDepartures {
 
-  public MetroDeparturesJSON(long sid) {
-    //this(sid, DocumentManager.getInstance().getDataForUri(buildUri(sid)));
+  public MetroDeparturesJSON(long sid) throws JSONException {
+    this(sid, DocumentManager.getInstance().getDataForUri(buildURI(sid)));
   }
 
   public MetroDeparturesJSON(long sid, String jsonData) throws JSONException {
@@ -31,5 +33,11 @@ public class MetroDeparturesJSON extends MetroDepartures {
       }
     }
     verifyStopHasMetro();
+  }
+
+  private static String buildURI(long siteId) {
+    StringBuilder b = new StringBuilder(Constants.URI_METTRO_JSON);
+    b.append(siteId);
+    return b.toString();
   }
 }
