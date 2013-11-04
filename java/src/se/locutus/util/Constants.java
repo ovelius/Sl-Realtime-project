@@ -12,6 +12,8 @@ public class Constants {
       REALTIME_KEY + "&siteId=";
   public static final String URI_METRO = 
       "/sl/realtid/GetDepartures.xml?key=" + REALTIME_KEY + "&siteId=";
+  public static final String URI_METTRO_JSON =
+      "/sl/realtid/GetDepartures.json?key=" + REALTIME_KEY + "&siteId=";
 
 
   public static final String URL_REALTIME = 

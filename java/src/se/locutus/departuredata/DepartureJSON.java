@@ -16,7 +16,10 @@ public class DepartureJSON extends Departure {
     this.trafficType = trafficType;
 
     Destination = json.getString("Destination");
-    LineNumber = String.valueOf(json.getInt("LineNumber"));
+    LineNumber = json.optString("LineNumber");
+    if (LineNumber == null) {
+      LineNumber = String.valueOf(json.getInt("LineNumber"));
+    }
 
     if (extractStopArea) {
       StopAreaName = json.getString("StopAreaName");
