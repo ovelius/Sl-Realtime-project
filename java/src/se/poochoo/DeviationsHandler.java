@@ -22,12 +22,18 @@ public class DeviationsHandler {
       String name = listDataBuilder.getDisplayItem().getDepartureName();
       String[] lineNumberAndDestination = name.split(" ");
       if (lineNumberAndDestination.length == 2) {
-        int lineNumber = Integer.parseInt(lineNumberAndDestination[0]);
-        DeviationJSON deviation = data.get(lineNumber);
-        if (deviation != null) {
-          listDataBuilder
-              .getDisplayItemBuilder()
-              .setDepartureMessage(formatDeviation(deviation));
+        String lineNumberString = lineNumberAndDestination[0];
+        if (Character.isDigit(lineNumberString.charAt(0))) {
+          if (Character.isAlphabetic(lineNumberString.charAt(lineNumberString.length() - 1))) {
+            lineNumberString = lineNumberString.substring(0, lineNumberString.length() - 1);
+          }
+          int lineNumber = Integer.parseInt(lineNumberString);
+          DeviationJSON deviation = data.get(lineNumber);
+          if (deviation != null) {
+            listDataBuilder
+                .getDisplayItemBuilder()
+                .setDepartureMessage(formatDeviation(deviation));
+          }
         }
       }
     }

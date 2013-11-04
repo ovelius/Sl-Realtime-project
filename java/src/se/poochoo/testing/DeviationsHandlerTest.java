@@ -72,10 +72,16 @@ public class DeviationsHandlerTest {
     assertEquals("Indragna hållplatser",
         builder.getDisplayItem().getDepartureMessage());
 
-    builder = listDataBuilder(1002L, "813 ooga");
+    // x at the end should be removed.
+    builder = listDataBuilder(1002L, "813x ooga");
     handler.addDeviationMessage(builder);
     assertEquals("Indragen hållplats",
         builder.getDisplayItem().getDepartureMessage());
+
+    // This should not parse.
+    builder = listDataBuilder(1002L, "ooga booga");
+    handler.addDeviationMessage(builder);
+    assertFalse(builder.getDisplayItem().hasDepartureMessage());
 
     builder = listDataBuilder(1002L, "196 ooga");
     handler.addDeviationMessage(builder);
