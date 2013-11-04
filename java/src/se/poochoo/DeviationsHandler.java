@@ -24,7 +24,8 @@ public class DeviationsHandler {
       if (lineNumberAndDestination.length == 2) {
         String lineNumberString = lineNumberAndDestination[0];
         if (Character.isDigit(lineNumberString.charAt(0))) {
-          if (Character.isAlphabetic(lineNumberString.charAt(lineNumberString.length() - 1))) {
+          char lastChar = (lineNumberString.charAt(lineNumberString.length() - 1));
+          if (!Character.isDigit(lastChar)) {
             lineNumberString = lineNumberString.substring(0, lineNumberString.length() - 1);
           }
           int lineNumber = Integer.parseInt(lineNumberString);

@@ -7,6 +7,7 @@ import org.json.JSONObject;
 import se.locutus.connection.DocumentManager;
 import se.locutus.util.Clock;
 import se.locutus.util.Constants;
+import se.poochoo.Statistics;
 
 public class MetroDeparturesJSON extends MetroDepartures {
 
@@ -20,19 +21,22 @@ public class MetroDeparturesJSON extends MetroDepartures {
     this.createTime = Clock.currentTimeMillis();
     JSONObject json = new JSONObject(jsonData);
     json = json.getJSONObject("Departure");
-    json = json.getJSONObject("Metros");
-    JSONArray departuresJSON = json.optJSONArray("Metro");
-    if (departuresJSON != null) {
-      for (int i = 0; i < departuresJSON.length(); i++) {
-        MetroDepartureJSON departure = new MetroDepartureJSON(
-            departuresJSON.getJSONObject(i), stopAreaName == null);
-        departures.add(departure);
-        if (departure.hasStopAreaName()) {
-          stopAreaName = departure.getStopAreaName();
+    json = json.optJSONObject("Metros");
+    if (json != null) {
+      JSONArray departuresJSON = json.optJSONArray("Metro");
+      if (departuresJSON != null) {
+        for (int i = 0; i < departuresJSON.length(); i++) {
+          MetroDepartureJSON departure = new MetroDepartureJSON(
+              departuresJSON.getJSONObject(i), stopAreaName == null);
+          departures.add(departure);
+          if (departure.hasStopAreaName()) {
+            stopAreaName = departure.getStopAreaName();
+          }
         }
       }
     }
     verifyStopHasMetro();
+    Statistics.report("MetroDeparturesJSONConstructed");
   }
 
   private static String buildURI(long siteId) {
