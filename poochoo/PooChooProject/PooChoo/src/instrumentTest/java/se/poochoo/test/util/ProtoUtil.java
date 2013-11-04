@@ -11,6 +11,7 @@ import se.poochoo.proto.Messages.SmartListData;
 public class ProtoUtil {
     public static final ListItem.TrafficType TEST_TRAFFIC_TYPE = ListItem.TrafficType.BUS;
     public static final String TEST_STOP_NAME = "Test Stop";
+
     public static final long TEST_SID = 222;
     public static final int TEST_HASH = 2000;
     public static final DataSelector.Builder testSelectorBuilder = DataSelector.newBuilder()
@@ -23,23 +24,24 @@ public class ProtoUtil {
             .setMetro(true);
     public static final DataSelector testMetroSelector = testMetroSelectorBuilder.build();
 
-    public static SmartListData listItemWithName(String departureName, String departureTime) {
-        return listItemBuilderWithName(departureName, departureTime).build();
+    public static SmartListData listItemWithName(String departureName, String departureTime, String departureMessage) {
+        return listItemBuilderWithName(departureName, departureTime, departureMessage).build();
     }
 
-    public static SmartListData.Builder listItemBuilderWithName(String departureName, String departureTime) {
+    public static SmartListData.Builder listItemBuilderWithName(String departureName, String departureTime, String departureMessage) {
         return SmartListData.newBuilder()
                 .setSelector(testSelectorBuilder.setResourceHash(departureName.hashCode()))
                 .setDisplayItem(ListItem.newBuilder()
                         .setDepartureTime(departureTime)
                         .setDepartureName(departureName)
                         .setStopName(TEST_STOP_NAME)
+                        .setDepartureMessage(departureMessage)
                         .setTrafficType(TEST_TRAFFIC_TYPE));
     }
     public static SmartResponse buildInitialServerResponse() {
         return SmartResponse.newBuilder()
-                .addListData(ProtoUtil.listItemWithName("11 Testland", "1 min"))
-                .addListData(ProtoUtil.listItemWithName("12 Testland", "3 min"))
+                .addListData(ProtoUtil.listItemWithName("11 Testland", "1 min", "Test Message in mainview 1"))
+                .addListData(ProtoUtil.listItemWithName("12 Testland", "3 min", "Test Message in mainview 2"))
                 .build();
     }
 }

@@ -9,7 +9,7 @@ public class ListViewRow {
 
     public static ListViewRow fromListItemProto(ListItem item) {
       // TODO: Theo, what should we put here exactly?
-      return new ListViewRow(item.getDepartureTime(), "", "");
+      return new ListViewRow(item.getDepartureTime(), item.getDepartureMessage(), item.getScore().toString());
     }
 
     private ListViewRow(String dialogTimeTextString,

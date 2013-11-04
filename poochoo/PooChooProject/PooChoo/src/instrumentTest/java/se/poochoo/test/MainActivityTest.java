@@ -46,12 +46,19 @@ public class MainActivityTest extends ActivityInstrumentationTestCase2<MainActiv
         solo = new Solo(getInstrumentation(), getActivity());
         solo.sleep(2000);
         solo.searchText("11 Testland");
+        solo.searchText("12 Testland");
+
+        solo.searchText("1 min");
+        solo.searchText("3 min");
+
+        solo.searchText("Test Message in mainview 1");
+        solo.searchText("Test Message in mainview 2");
 
         // The dialog will come up and load additional data, make sure we return some.
         MockNetworkInterface.addMockResponse(SmartResponse.newBuilder()
-                .addListData(ProtoUtil.listItemWithName("11 Testland", "11 min"))
-                .addListData(ProtoUtil.listItemWithName("11 Testland", "12 min"))
-                .addListData(ProtoUtil.listItemWithName("11 Testland", "13 min"))
+                .addListData(ProtoUtil.listItemWithName("11 Testland", "11 min", "Test Message in dialog 1"))
+                .addListData(ProtoUtil.listItemWithName("11 Testland", "12 min", "Test Message in dialog 2"))
+                .addListData(ProtoUtil.listItemWithName("11 Testland", "13 min", "Test Message in dialog 3"))
                 .build(), 3000); // Three second delay to load data.
         solo.clickOnText("11 Testland");
 
@@ -60,6 +67,9 @@ public class MainActivityTest extends ActivityInstrumentationTestCase2<MainActiv
         solo.searchText("13 min");
         solo.searchText("13 min");
         solo.searchText("11 Testland");
+        solo.searchText("Test Message in dialog 1");
+        solo.searchText("Test Message in dialog 2");
+        solo.searchText("Test Message in dialog 3");
         // Star mark the departure.
         solo.clickOnCheckBox(0);
         //share the departure doesn't work since it seems to be in another activity :/
@@ -98,16 +108,30 @@ public class MainActivityTest extends ActivityInstrumentationTestCase2<MainActiv
         // Mock the server response before creating the activity.
         MockNetworkInterface.useMockInterface();
         MockNetworkInterface.addMockResponse(SmartResponse.newBuilder()
-                .addListData(ProtoUtil.listItemWithName("11 Testland", "11 min"))
-                .addListData(ProtoUtil.listItemWithName("11 Testland", "12 min"))
-                .addListData(ProtoUtil.listItemWithName("11 Testland", "13 min"))
-                .addListData(ProtoUtil.listItemWithName("11 Testland", "15 min"))
-                .addListData(ProtoUtil.listItemWithName("11 Testland", "16 min"))
-                .addListData(ProtoUtil.listItemWithName("11 Testland", "17 min"))
+                .addListData(ProtoUtil.listItemWithName("11 Testland", "11 min", "Test Message in mainview 1"))
+                .addListData(ProtoUtil.listItemWithName("11 Testland", "12 min", "Test Message in mainview 2"))
+                .addListData(ProtoUtil.listItemWithName("11 Testland", "13 min", "Test Message in mainview 3"))
+                .addListData(ProtoUtil.listItemWithName("11 Testland", "15 min", "Test Message in mainview 4"))
+                .addListData(ProtoUtil.listItemWithName("11 Testland", "16 min", "Test Message in mainview 5"))
+                .addListData(ProtoUtil.listItemWithName("11 Testland", "17 min", "Test Message in mainview 6"))
                 .build());
         // Create the activity and give it some time to load.
         solo = new Solo(getInstrumentation(), getActivity());
         solo.searchText("11 Testland");
+
+        solo.searchText("11 min");
+        solo.searchText("12 min");
+        solo.searchText("13 min");
+        solo.searchText("14 min");
+        solo.searchText("15 min");
+        solo.searchText("16 min");
+
+        solo.searchText("Test Message in mainview 1");
+        solo.searchText("Test Message in mainview 2");
+        solo.searchText("Test Message in mainview 3");
+        solo.searchText("Test Message in mainview 4");
+        solo.searchText("Test Message in mainview 5");
+        solo.searchText("Test Message in mainview 6");
         solo.sleep(2000);
         int screenWidth = getActivity().getWindowManager().getDefaultDisplay().getWidth();
         int screenHeight = getActivity().getWindowManager().getDefaultDisplay().getHeight();
