@@ -25,7 +25,13 @@ public class CustomBaseAdapter extends BaseAdapter {
         RemoteViews row = new RemoteViews(context.getPackageName(), R.layout.widget_row);
         row.setTextViewText(R.id.directiontext, item.getdirectionText());
         row.setTextViewText(R.id.stationtext, item.getstationText());
-        row.setTextViewText(R.id.messagetext, item.getmessageText());
+
+        if(item.getmessageText() == null){
+            row.setViewVisibility(R.id.messagetext, View.GONE);
+        }else{
+            row.setTextViewText(R.id.messagetext, item.getmessageText());
+        }
+
         row.setTextViewText(R.id.timetext, item.gettimeText());
         row.setImageViewResource(R.id.typeimage, item.gettypeImage());
         row.setTextViewText(R.id.rowdebugtext, item.getRowDebugText());
@@ -71,7 +77,13 @@ public class CustomBaseAdapter extends BaseAdapter {
         RowItem rowItem = (RowItem) getItem(position);
         holder.directionText.setText(rowItem.getdirectionText());
         holder.stationText.setText(rowItem.getstationText());
-        holder.messageText.setText(rowItem.getmessageText());
+
+        if(rowItem.getmessageText() == null){
+            holder.messageText.setVisibility(View.GONE);
+        }else{
+            holder.messageText.setText(rowItem.getmessageText());
+        }
+
         holder.timeText.setText(rowItem.gettimeText());
         holder.rowDebugText.setText(rowItem.getRowDebugText());
         holder.typeImage.setImageResource(rowItem.gettypeImage());
