@@ -81,7 +81,6 @@
             android:layout_alignParentLeft="true"
             android:layout_marginTop="5dp"
             android:text="This is a placeholdertext for whatever message a departure might have."
-            android:visibility="gone"
              />
 
         <TextView
