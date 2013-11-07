@@ -24,6 +24,7 @@ import se.locutus.departuredata.Departures;
 import se.locutus.departuredata.MetroDeparture;
 import se.locutus.departuredata.MetroDepartures;
 import se.locutus.util.Clock;
+import se.locutus.util.Debug;
 import se.poochoo.Adapters;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
@@ -45,12 +46,14 @@ public class AdaptersTest {
   public void setup() {
     PositionQuery.disable();
     SQLWrapper.disable();
+    Debug.enable();
   }
 
   @After
   public void tearDown() {
     Clock.reset();
     SQLWrapper.enable();
+    Debug.disable();
   }
 
   @Test
@@ -72,6 +75,7 @@ public class AdaptersTest {
             .setDepartureTime("3 min")
             .setDepartureName("18 Farsta strand")
             .setStopName("ooga")
+            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.METRO_COLOR_GREEN))
             .setSecondsLeft(3 * 60)
             .setRealtime(true)
             .setTrafficType(TrafficType.METRO))
@@ -99,6 +103,7 @@ public class AdaptersTest {
             .setDepartureTime("7 min")
             .setDepartureName("69K Tomteboda")
             .setStopName("ooga")
+            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.BUS_COLOR_RED))
             .setSecondsLeft(450)
             .setRealtime(true)
             .setTrafficType(TrafficType.BUS))
@@ -164,6 +169,7 @@ public class AdaptersTest {
         .setDisplayItem(ListItem.newBuilder()
             .setDepartureTime("3 min")
             .setDepartureName("18 Farsta strand")
+            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.METRO_COLOR_GREEN))
             .setStopName("ooga")
             .setSecondsLeft(3 * 60)
             .setTrafficType(TrafficType.METRO))
@@ -178,6 +184,7 @@ public class AdaptersTest {
             .setDepartureTime("18 min")
             .setDepartureName("19 Hagsätra")
             .setStopName("ooga")
+            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.METRO_COLOR_GREEN))
             .setSecondsLeft(18 * 60)
             .setTrafficType(TrafficType.METRO))
         .build(), listDataList.get(1).build());
@@ -191,6 +198,7 @@ public class AdaptersTest {
             .setDepartureTime("33 min")
             .setDepartureName("18 Farsta strand")
             .setStopName("ooga")
+            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.METRO_COLOR_GREEN))
             .setSecondsLeft(33 * 60)
             .setTrafficType(TrafficType.METRO))
         .build(), listDataList.get(2).build());
@@ -220,6 +228,7 @@ public class AdaptersTest {
             .setDepartureTime("3 min (02:55)")
             .setDepartureName("18 Farsta strand")
             .setStopName("ooga")
+            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.METRO_COLOR_GREEN))
             .setSecondsLeft(3 * 60)
             .setTrafficType(TrafficType.METRO))
         .build(), listDataList.get(0).build());
@@ -233,6 +242,7 @@ public class AdaptersTest {
             .setDepartureTime("18 min (03:10)")
             .setDepartureName("19 Hagsätra")
             .setStopName("ooga")
+            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.METRO_COLOR_GREEN))
             .setSecondsLeft(18 * 60)
             .setTrafficType(TrafficType.METRO))
         .build(), listDataList.get(1).build());
@@ -246,6 +256,7 @@ public class AdaptersTest {
             .setDepartureTime("33 min (3:26)")
             .setDepartureName("18 Farsta strand")
             .setStopName("ooga")
+            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.METRO_COLOR_GREEN))
             .setSecondsLeft(33 * 60)
             .setTrafficType(TrafficType.METRO))
         .build(), listDataList.get(2).build());
@@ -272,6 +283,7 @@ public class AdaptersTest {
             .setDepartureTime("12 min")
             .setDepartureName("14 Mörby centrum")
             .setStopName("ooga")
+            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.METRO_COLOR_RED))
             .setSecondsLeft(12 * 60)
             .setTrafficType(TrafficType.METRO))
         .build(), listDataList.get(0).build());

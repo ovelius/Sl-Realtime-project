@@ -12,6 +12,7 @@ import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.Clock;
 import se.locutus.util.DepartureStatistics;
 import se.locutus.util.ExceptionTracker;
+import se.poochoo.ColorAdapter;
 
 public class Departure implements Comparable<Departure>{
 
@@ -29,6 +30,7 @@ public class Departure implements Comparable<Departure>{
   protected String DisplayTime = "";
   protected String StopAreaName = null;
   protected TrafficType trafficType;
+  protected int color = ColorAdapter.UNKNOWN_COLOR;
 
   public Departure() {};
   public Departure(Node node, long sid, boolean extractStopArea, TrafficType trafficType) {
@@ -42,6 +44,8 @@ public class Departure implements Comparable<Departure>{
       String name = n.getNodeName();
       if (name.equals("StopAreaName") && extractStopArea) {
         StopAreaName = n.getTextContent();
+      } else if (name.equals("TransportMode")) {
+        color = ColorAdapter.getColorForGroupOf(n.getTextContent());
       } else if (name.equals("Destination")) {
         Destination = n.getTextContent();
       } else if (name.equals("LineNumber")) {
@@ -171,7 +175,7 @@ public class Departure implements Comparable<Departure>{
 
   public String getSweTTS(String min) {
     if( this.minutes < 0) {
-      return "linje "+this.LineNumber+" mot "+this.Destination+" avgår klockan "+this.DisplayTime.replace(":",  " och ");
+      return "linje "+this.LineNumber+" mot "+this.Destination+" avgÃ¥r klockan "+this.DisplayTime.replace(":",  " och ");
     } else {
       if( min.endsWith("m"))
         min = min.substring(0,min.length()-1)+" minuter";
@@ -179,9 +183,9 @@ public class Departure implements Comparable<Departure>{
         min = min.replace("min", "minuter");
 
       if( min.equals("Nu"))
-        return "linje "+this.LineNumber+" mot "+this.Destination+" avgår "+min;
+        return "linje "+this.LineNumber+" mot "+this.Destination+" avgÃ¥r "+min;
       else
-        return "linje "+this.LineNumber+" mot "+this.Destination+" avgår om "+min;
+        return "linje "+this.LineNumber+" mot "+this.Destination+" avgÃ¥r om "+min;
     }
   }
 
@@ -312,5 +316,8 @@ public class Departure implements Comparable<Departure>{
   }
   public TrafficType getTrafficType() {
     return trafficType;
+  }
+  public int getColor() {
+    return color;
   }
 }

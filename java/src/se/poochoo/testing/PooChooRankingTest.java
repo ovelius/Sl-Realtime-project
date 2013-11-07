@@ -68,7 +68,7 @@ public class PooChooRankingTest {
     Clock.setTimeForTest(currentTime);
     handler = new SmartRequestHandler(
         new StopSelector(), new DepartureFetcher(), new DepartureSelector(), new DeviationsHandler());
-    SQLWrapper.testModeOn();
+    SQLWrapper.disable();
     DepartureStatistics.setEnabled(false);
     PositionQuery.enable();
     PositionQuery.clear();
@@ -79,6 +79,7 @@ public class PooChooRankingTest {
   @After
   public void tearDown() {
     Clock.reset();
+    SQLWrapper.enable();
   }
 
   @Test 
@@ -105,6 +106,7 @@ public class PooChooRankingTest {
             .setDepartureTime("1 min")
             .setDepartureName("66 Sofia")
             .setStopName("Medborgarplatsen")
+            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.BUS_COLOR_RED))
             .setRealtime(false)
             .setTrafficType(TrafficType.BUS)
             .setSecondsLeft(108)
@@ -116,6 +118,7 @@ public class PooChooRankingTest {
             .setDepartureName("59 Norra Hammarbyhamnen")
             .setStopName("Medborgarplatsen")
             .setRealtime(false)
+            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.BUS_COLOR_RED))
             .setTrafficType(TrafficType.BUS)
             .setSecondsLeft(15*60)
             .build(),
@@ -167,6 +170,7 @@ public class PooChooRankingTest {
             .setStopName("Medborgarplatsen")
             .setRealtime(false)
             .setTrafficType(TrafficType.BUS)
+            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.BUS_COLOR_RED))
             .setSecondsLeft(15 * 60)
             .build(),
         responseItems.get(0).getDisplayItem());
@@ -195,6 +199,7 @@ public class PooChooRankingTest {
             .setDepartureName("59 Norra Hammarbyhamnen")
             .setStopName("Medborgarplatsen")
             .setRealtime(false)
+            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.BUS_COLOR_RED))
             .setTrafficType(TrafficType.BUS)
             .setSecondsLeft(15 * 60)
             .build(),

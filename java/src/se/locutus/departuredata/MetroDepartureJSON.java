@@ -3,6 +3,8 @@ package se.locutus.departuredata;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import se.poochoo.ColorAdapter;
+
 public class MetroDepartureJSON extends MetroDeparture {
 
   public MetroDepartureJSON(JSONObject json, boolean extractStationName) throws JSONException {
@@ -18,6 +20,7 @@ public class MetroDepartureJSON extends MetroDeparture {
     if (extractStationName) {
       StopAreaName = json.getString("StationName");
     }
+    color = ColorAdapter.getColorForMetro(json.optString("GroupOfLine"));
     setProperties();
   }
 }

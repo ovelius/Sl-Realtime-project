@@ -21,7 +21,7 @@ import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.ListItem.TrafficType;
 
 public class Adapters {
-  // For parsing the second line, "18 Hässelby str.  26 min,    19 Alvik  3:34";
+  // For parsing the second line, "18 Hï¿½sselby str.  26 min,    19 Alvik  3:34";
   public static final Pattern DEPARTURE_MATCH_MIN =
       Pattern.compile("(\\d\\d\\s\\D+)(\\d+?\\smin\\.?)");
   public static final Pattern DEPARTURE_MATCH_TIME_MATCHER =
@@ -91,6 +91,7 @@ public class Adapters {
     return SmartListData.newBuilder()
         .setSelector(dataSelectorForMetroDeparture(sid, departure.getLine1().hashCode()))
         .setDisplayItem(ListItem.newBuilder()
+            .setDepartureColor(departure.getColor())
             .setStopName(stopName)
             .setDepartureName(departure.getLine1())
             .setDepartureTime(departureTime)
@@ -116,6 +117,7 @@ public class Adapters {
     return SmartListData.newBuilder()
         .setSelector(dataSelectorForDeparture(sid, departure))
         .setDisplayItem(ListItem.newBuilder()
+            .setDepartureColor(departure.getColor())
             .setStopName(stopName)
             .setTrafficType(departure.getTrafficType().trafficTypeProto)
             .setDepartureName(departure.getLineNumber() + " " + departure.getDestination())
@@ -140,6 +142,7 @@ public class Adapters {
     addAfterChecks(list, SmartListData.newBuilder()
         .setSelector(dataSelectorForMetroDeparture(sid, departure.getLine1().hashCode()))
         .setDisplayItem(ListItem.newBuilder()
+            .setDepartureColor(departure.getColor())
             .setStopName(stopName)
             .setDepartureName(departure.getLine1())
             .setDepartureTime(departureTime)
@@ -160,6 +163,7 @@ public class Adapters {
       addAfterChecks(list, SmartListData.newBuilder()
           .setSelector(dataSelectorForMetroDeparture(sid, line1.hashCode()))
           .setDisplayItem(listItem
+              .setDepartureColor(departure.getColor())
               .setDepartureTime(departureTime)
               .setStopName(stopName)
               .setSecondsLeft(minutes*60)
@@ -176,6 +180,7 @@ public class Adapters {
       addAfterChecks(list, SmartListData.newBuilder()
           .setSelector(dataSelectorForMetroDeparture(sid, line1.hashCode()))
           .setDisplayItem(listItem
+              .setDepartureColor(departure.getColor())
               .setStopName(stopName)
               .setDepartureTime(departureTime)
               .setSecondsLeft(minutes*60)

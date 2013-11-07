@@ -25,6 +25,8 @@ import se.locutus.udp.UdpTransportMain;
 import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 import se.locutus.util.DepartureStatistics;
+import se.poochoo.VariableValues;
+import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.ListItem.TrafficType;
 import se.poochoo.proto.Messages.ListItem;
@@ -134,6 +136,7 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
         ListItem.newBuilder()
             .setDepartureTime("1 min")
             .setDepartureName("66 Sofia")
+            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.BUS_COLOR_RED))
             .setStopName("Medborgarplatsen")
             .setTrafficType(TrafficType.BUS)
             .setRealtime(false)
@@ -146,6 +149,7 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
             .setDepartureName("59 Norra Hammarbyhamnen")
             .setStopName("Medborgarplatsen")
             .setRealtime(false)
+            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.BUS_COLOR_RED))
             .setTrafficType(TrafficType.BUS)
             .setSecondsLeft(15 * 60)
             .build(),

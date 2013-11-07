@@ -8,6 +8,7 @@ import org.json.JSONObject;
 
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.ExceptionTracker;
+import se.poochoo.ColorAdapter;
 
 public class DepartureJSON extends Departure {
 
@@ -17,6 +18,7 @@ public class DepartureJSON extends Departure {
 
     Destination = json.getString("Destination");
     LineNumber = json.optString("LineNumber");
+    color = ColorAdapter.getColorForGroupOf(json.optString("TransportMode"));
     if (LineNumber == null) {
       LineNumber = String.valueOf(json.getInt("LineNumber"));
     }
