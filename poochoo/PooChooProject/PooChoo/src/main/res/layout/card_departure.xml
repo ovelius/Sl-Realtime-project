@@ -6,9 +6,9 @@
 
 
     <View
-        android:id="@+id/departureColor"
+        android:id="@+id/departurecolor"
         android:layout_height="fill_parent"
-        android:layout_width="20dp"
+        android:layout_width="15dp"
         android:background="@color/DarkGray"
         />
 
