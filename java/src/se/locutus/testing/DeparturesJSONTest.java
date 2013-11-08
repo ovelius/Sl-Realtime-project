@@ -16,6 +16,8 @@ import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.DeparturesJSON;
 import se.locutus.util.Clock;
+import se.poochoo.VariableValues;
+import se.poochoo.VariableValues.Variable;
 
 public class DeparturesJSONTest {
 
@@ -82,6 +84,7 @@ public class DeparturesJSONTest {
     assertEquals("Tomteboda", departure.getDestination());
     assertEquals("69", departure.getLineNumber());
     assertEquals("Centralen", departure.getStopAreaName());
+    assertEquals(VariableValues.getCurrentScoreFor(Variable.BUS_COLOR_RED), departure.getColor());
     assertEquals(TrafficType.BUS, departure.getTrafficType());
     Clock.setTimeForTest(timeLong - 60*1000);
     assertEquals(1, departure.getTickedMinutes(d.getCreateTime()));

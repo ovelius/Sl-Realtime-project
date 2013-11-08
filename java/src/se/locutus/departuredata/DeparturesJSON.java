@@ -33,7 +33,7 @@ public class DeparturesJSON extends Departures {
       addOfType(json, "Trains", "DpsTrain", TrafficType.TRAIN);
       Statistics.report("DeparturesJSONConstructed");
     } catch (JSONException e) {
-      System.err.println("Invalid Json: " + jsonData + " e:" + e);
+      System.err.println("Invalid Json for sid " + sid + ": '" + jsonData + "' e:" + e);
       ExceptionTracker.reportException(e);
       throw new RuntimeException(e);
     }

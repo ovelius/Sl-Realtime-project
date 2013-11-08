@@ -23,6 +23,8 @@ import se.locutus.departuredata.DeparturesJSON;
 import se.locutus.departuredata.MetroDeparture;
 import se.locutus.departuredata.MetroDeparturesJSON;
 import se.locutus.util.Clock;
+import se.poochoo.VariableValues;
+import se.poochoo.VariableValues.Variable;
 
 public class MetroDeparturesJSONTest {
 
@@ -73,6 +75,7 @@ public class MetroDeparturesJSONTest {
     assertEquals("13 Norsborg  18 min.      14 Fruängen  00:49",
         departure.getDisplayRow2());
     assertEquals("14 Fruängen", departure.getLine1());
+    assertEquals(VariableValues.getCurrentScoreFor(Variable.METRO_COLOR_RED), departure.getColor());
 
     assertEquals(12, departure.getTickedMinutes(d.getCreateTime()));
     Clock.setTimeForTest(timeLong + 60000);

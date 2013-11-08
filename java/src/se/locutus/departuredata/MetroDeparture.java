@@ -9,6 +9,7 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 import se.locutus.util.Clock;
+import se.poochoo.ColorAdapter;
 
 public class MetroDeparture extends Departure {
 
@@ -27,7 +28,9 @@ public class MetroDeparture extends Departure {
 
     for( int i = 0; i<nodes.getLength(); i++) {
       Node n = nodes.item(i);
-      if (n.getNodeName().equals("DisplayRow1")) {
+      if (n.getNodeName().equals("GroupOfLine")) {
+        color = ColorAdapter.getColorForMetro(n.getTextContent());
+      } else if (n.getNodeName().equals("DisplayRow1")) {
         DisplayRow1 = n.getTextContent();
       } else if( n.getNodeName().equals("DisplayRow2")) {
         DisplayRow2 = n.getTextContent();

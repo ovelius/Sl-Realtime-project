@@ -5,6 +5,7 @@ import java.util.Map;
 
 import se.locutus.db.KeyValueStorage;
 import se.locutus.db.SQLWrapper;
+import se.locutus.util.Debug;
 
 public class VariableValues {
 
@@ -48,6 +49,12 @@ public class VariableValues {
 
     LEGACY_MAX_LINE1_LENGTH(VariableType.INTEGER, 25, "The maximum length of the first line in the legacy widget"),
 
+    METRO_COLOR_GREEN(VariableType.INTEGER, 0xFF00, "The color to use for the green metro line"),
+    METRO_COLOR_RED(VariableType.INTEGER, 0xFF0000, "The color to use for the green red line"),
+    METRO_COLOR_BLUE(VariableType.INTEGER, 0xFF, "The color to use for the blue metro line"),
+    BUS_COLOR_BLUE(VariableType.INTEGER, 0xFF, "The color to use for blue buses"),
+    BUS_COLOR_RED(VariableType.INTEGER, 0xFF0000, "The color to use for red buses"),
+
     POPULATE_WITH_DEVIATION_DATA(VariableType.BOOLEAN, 0, "If we should send deviation data with each list data item"),
     USE_JSON_DEPARTURES(VariableType.BOOLEAN, 0, "If we should use JSON when fetching departures from SL. Experimental."),
     USE_MIXED_TIMES(VariableType.BOOLEAN, 0, "If we should return all times as 'x min (hh:mm)'"),
@@ -66,31 +73,37 @@ public class VariableValues {
   }
 
   private static HashMap<Variable, Integer> scoreValues = new HashMap<Variable, Integer>();
+  private static boolean loaded = false;
 
   private synchronized static void loadValues() {
     for (Variable type : Variable.values()) {
       scoreValues.put(type, type.VALUE);
+      Debug.printFormat(VariableValues.class, "Putting default value for %s of %s", type, type.VALUE);
     }
     if (SQLWrapper.isEnabled()) {
       getScoreValues();
     }
+    loaded = true;
   }
 
   public static int getCurrentScoreFor(Variable type) {
-    if (scoreValues.size() == 0) {
+    if (!loaded) {
       loadValues();
     }
     return scoreValues.get(type);
   }
 
   public static boolean getEnabledState(Variable type) {
-    if (scoreValues.size() == 0) {
+    if (!loaded) {
       loadValues();
     }
     return scoreValues.get(type) != 0;
   }
 
   public static void setEnabledState(Variable type, boolean enabled) {
+    if (!loaded) {
+      loadValues();
+    }
     scoreValues.put(type, enabled ? 1 : 0);
   }
 
@@ -108,6 +121,7 @@ public class VariableValues {
   public static HashMap<Variable, Integer> getScoreValues() {
     Map<String, String> stored = KeyValueStorage.getInstance().getAll(STORAGE_PREFIX);
     for (Map.Entry<String, String> entry : stored.entrySet()) {
+      Debug.printFormat(VariableValues.class, "Loaded from db %s value %s", entry.getKey(), entry.getValue());
       setScoreForType(entry.getKey(), entry.getValue());
     }
     return scoreValues;
