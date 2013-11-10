@@ -11,6 +11,7 @@ import se.locutus.connection.RPCRemote;
 import se.locutus.db.PositionQuery;
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.ResponseData.Builder;
+import se.locutus.util.ExceptionTracker;
 
 public class PositionRPC implements RPCRemote {
 
@@ -20,10 +21,13 @@ public class PositionRPC implements RPCRemote {
       throws IOException {
 
     if(request.getParameter("sid") != null) {
-      long sid = Long.parseLong(request.getParameter("sid"));
       try {
+        long sid = Long.parseLong(request.getParameter("sid"));
         PositionQuery.getAndVerifyMapping(sid);
-      } catch(Exception e) {e.printStackTrace();};
+      } catch(Exception e) {
+        ExceptionTracker.reportException(e);
+        e.printStackTrace();
+      };
     }
     return false;
   }

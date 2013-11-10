@@ -116,12 +116,12 @@ public class HTTPSConnection extends Thread {
     Debug.print(HTTPSConnection.class, "No content length?");
     return 0;
   }
-   
+
   private void notifyResponseLoaded(String data) {
+    this.requestData = data;
     synchronized(this) {
       this.notify();
     }
-    this.requestData = data;
   }
 
   @Override
@@ -192,6 +192,7 @@ public class HTTPSConnection extends Thread {
   }
 
   public synchronized String Request(String URI){
+    requestData = null;
     lastUsed = Clock.currentTimeMillis();
     try {
       out.write(buildHTTPGet(URI));

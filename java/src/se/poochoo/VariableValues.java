@@ -110,7 +110,7 @@ public class VariableValues {
 
   public static void setScoreForType(String typeString, String valueString) {
     Variable type = Variable.valueOf(typeString);
-    Integer value = Integer.decode(valueString);
+    Integer value = Long.decode(valueString).intValue();
     setScoreForType(type, value);
   }
 
