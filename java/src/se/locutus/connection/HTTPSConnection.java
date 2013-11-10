@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.net.UnknownHostException;
 import java.util.Map;
+
 import javax.net.ssl.SSLSocket;
 import javax.net.ssl.SSLSocketFactory;
 import javax.servlet.http.HttpServletRequest;
@@ -13,6 +14,9 @@ import javax.servlet.http.HttpServletRequest;
 import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
+import se.poochoo.Statistics;
+import se.poochoo.VariableValues;
+import se.poochoo.VariableValues.Variable;
 
 public class HTTPSConnection extends Thread {
 
@@ -196,13 +200,14 @@ public class HTTPSConnection extends Thread {
       ExceptionTracker.reportException(e);
       e.printStackTrace();
       close();
+      Statistics.report("ConnectionWriteException");
       return "";
     }
     String data = null;
     synchronized (this) {
       try {
         Debug.printFormat(this.getClass(), "Waiting for response...");
-        wait(WAIT_FOR_RESPONSE_TIME);
+        wait(VariableValues.getCurrentScoreFor(Variable.WAIT_TIME_HTTP_RESPONSE));
         data = requestData;
       } catch (InterruptedException e) {
         ExceptionTracker.reportException(e);
@@ -211,7 +216,13 @@ public class HTTPSConnection extends Thread {
       }
     }
     lastResponseTime = Clock.currentTimeMillis()-lastUsed;
-    if (lastResponseTime > ACCEPTABLE_RESPONSE_TIME) {
+    if (lastResponseTime > VariableValues.getCurrentScoreFor(Variable.WAIT_TIME_HTTP_RESPONSE)) {
+      Statistics.report("UnacceptableConnectionResponseTime");
+      if (data == null) {
+        Statistics.report("UnacceptableConnectionResponseTimeAndNoData");
+      } else {
+        Statistics.report("UnacceptableConnectionResponseTimeHasData");
+      }
       close();
     }
     return data;
