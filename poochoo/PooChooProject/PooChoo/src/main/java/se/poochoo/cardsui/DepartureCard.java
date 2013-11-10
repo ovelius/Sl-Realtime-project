@@ -4,6 +4,8 @@ package se.poochoo.cardsui;
  * Created by Theo on 2013-09-27.
  */
 import android.content.Context;
+import android.graphics.Color;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.ImageView;
@@ -15,6 +17,8 @@ import se.poochoo.R;
 import se.poochoo.RowItem;
 import se.poochoo.proto.Messages;
 
+import static android.graphics.Color.parseColor;
+
 public class DepartureCard extends Card implements View.OnClickListener {
 
     public static interface OnCardClickListener {
@@ -23,6 +27,7 @@ public class DepartureCard extends Card implements View.OnClickListener {
 
     public static DepartureCard fromSmartListDataProto(Messages.SmartListData listData) {
         Messages.ListItem listItem = listData.getDisplayItem();
+        Log.i("colordebug", "has departure color? " + listItem.hasDepartureColor() + "departurecolor: " + listItem.getDepartureColor());
         return new DepartureCard(
                 listData,
                 RowItem.TRAFFIC_TYPE_TO_ICON.get(listItem.getTrafficType()),
@@ -30,7 +35,10 @@ public class DepartureCard extends Card implements View.OnClickListener {
                 listItem.getStopName(),
                 listItem.getDepartureName(),
                 listItem.hasDepartureMessage() ? listItem.getDepartureMessage() : null,
-                listItem.hasScore() ? listItem.getScore().toString() : null);
+                listItem.hasScore() ? listItem.getScore().toString() : null,
+                //TODO 123: listItem.hasDepartureColor() doesn't seem to work. Always returns true. Also getDepartureColor doesn't resurn correct colorcodes (correct would be AARRGGBB or RRGGBB)
+                listItem.hasDepartureColor() ? listItem.getDepartureColor() : null);
+
     }
 
     private Messages.SmartListData smartListData;
@@ -44,6 +52,7 @@ public class DepartureCard extends Card implements View.OnClickListener {
     private String directionText;
     private String messageText;
     private String rowdebugtext;
+    private int departurecolor;
 
     private int minutesLeft;
 
@@ -54,13 +63,15 @@ public class DepartureCard extends Card implements View.OnClickListener {
             String stationtext,
             String directiontext,
             String messagetext,
-            String rowdebugtext){
+            String rowdebugtext,
+            int departurecolor){
         this.typeImage = typeimage;
         this.timeText = timetext;
         this.stationText = stationtext;
         this.directionText = directiontext;
         this.messageText = messagetext;
         this.rowdebugtext = rowdebugtext;
+        this.departurecolor = departurecolor;
         this.smartListData = smartListData;
         this.setOnClickListener(this);
         this.minutesLeft = smartListData.getDisplayItem().getSecondsLeft() / 60;
@@ -84,6 +95,10 @@ public class DepartureCard extends Card implements View.OnClickListener {
         } else {
             ((TextView) view.findViewById(R.id.rowdebugtext)).setText(rowdebugtext);
         }
+
+        //TODO 123: Here the color resurned from the servern gets a hashtag and it set to the view.
+        ((View) view.findViewById(R.id.departurecolor)).setBackgroundColor((Color.parseColor("#" + (Integer.toString(departurecolor)))));
+
         if (!isSwipeable()) {
             view.findViewById(R.id.stardeparture).setVisibility(View.VISIBLE);
         } else {
