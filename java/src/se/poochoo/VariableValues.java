@@ -46,14 +46,15 @@ public class VariableValues {
     CACHE_TIME_HAS_DEPARTURES(VariableType.TIME, 2 * 60, "How many seconds to do negative caching of stops that have no departures right now"),
     CACHE_TIME_NO_DEPARTURES(VariableType.TIME, 60 * 60, "How many Seconds to do negative caching of stops that have no departures registered ever"),
     CACHE_TIME_DEVIATIONS(VariableType.TIME, 30 * 60, "How long to cache deviation data before requesting an update"),
+    WAIT_TIME_HTTP_RESPONSE(VariableType.TIME, 7*1000, "How long to wait for HTTPs connections to respond to a request"),
 
     LEGACY_MAX_LINE1_LENGTH(VariableType.INTEGER, 25, "The maximum length of the first line in the legacy widget"),
 
-    METRO_COLOR_GREEN(VariableType.INTEGER, 0xFF00, "The color to use for the green metro line"),
-    METRO_COLOR_RED(VariableType.INTEGER, 0xFF0000, "The color to use for the green red line"),
-    METRO_COLOR_BLUE(VariableType.INTEGER, 0xFF, "The color to use for the blue metro line"),
-    BUS_COLOR_BLUE(VariableType.INTEGER, 0xFF, "The color to use for blue buses"),
-    BUS_COLOR_RED(VariableType.INTEGER, 0xFF0000, "The color to use for red buses"),
+    METRO_COLOR_GREEN(VariableType.INTEGER, 0xFF00FF00, "The color to use for the green metro line"),
+    METRO_COLOR_RED(VariableType.INTEGER, 0xFFFF0000, "The color to use for the green red line"),
+    METRO_COLOR_BLUE(VariableType.INTEGER, 0xFF0000FF, "The color to use for the blue metro line"),
+    BUS_COLOR_BLUE(VariableType.INTEGER, 0xFF0000FF, "The color to use for blue buses"),
+    BUS_COLOR_RED(VariableType.INTEGER, 0x00FF0000, "The color to use for red buses"),
 
     POPULATE_WITH_DEVIATION_DATA(VariableType.BOOLEAN, 0, "If we should send deviation data with each list data item"),
     USE_JSON_DEPARTURES(VariableType.BOOLEAN, 0, "If we should use JSON when fetching departures from SL. Experimental."),
@@ -109,7 +110,7 @@ public class VariableValues {
 
   public static void setScoreForType(String typeString, String valueString) {
     Variable type = Variable.valueOf(typeString);
-    Integer value = Integer.valueOf(valueString);
+    Integer value = Integer.decode(valueString);
     setScoreForType(type, value);
   }
 
