@@ -36,7 +36,6 @@ public class DepartureCard extends Card implements View.OnClickListener {
                 listItem.getDepartureName(),
                 listItem.hasDepartureMessage() ? listItem.getDepartureMessage() : null,
                 listItem.hasScore() ? listItem.getScore().toString() : null,
-                //TODO 123: listItem.hasDepartureColor() doesn't seem to work. Always returns true. Also getDepartureColor doesn't resurn correct colorcodes (correct would be AARRGGBB or RRGGBB)
                 listItem.hasDepartureColor() ? listItem.getDepartureColor() : null);
 
     }
@@ -52,7 +51,7 @@ public class DepartureCard extends Card implements View.OnClickListener {
     private String directionText;
     private String messageText;
     private String rowdebugtext;
-    private int departurecolor;
+    private int departureColor;
 
     private int minutesLeft;
 
@@ -71,7 +70,7 @@ public class DepartureCard extends Card implements View.OnClickListener {
         this.directionText = directiontext;
         this.messageText = messagetext;
         this.rowdebugtext = rowdebugtext;
-        this.departurecolor = departurecolor;
+        this.departureColor = departurecolor;
         this.smartListData = smartListData;
         this.setOnClickListener(this);
         this.minutesLeft = smartListData.getDisplayItem().getSecondsLeft() / 60;
@@ -95,9 +94,8 @@ public class DepartureCard extends Card implements View.OnClickListener {
         } else {
             ((TextView) view.findViewById(R.id.rowdebugtext)).setText(rowdebugtext);
         }
-
-        //TODO 123: Here the color resurned from the servern gets a hashtag and it set to the view.
-        ((View) view.findViewById(R.id.departurecolor)).setBackgroundColor((Color.parseColor("#" + (Integer.toString(departurecolor)))));
+        //Below puts the color from the server to the card. format: 0xFF000099
+        ((View) view.findViewById(R.id.departurecolor)).setBackgroundColor(departureColor);
 
         if (!isSwipeable()) {
             view.findViewById(R.id.stardeparture).setVisibility(View.VISIBLE);
