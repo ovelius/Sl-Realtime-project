@@ -55,7 +55,23 @@ public class DocumentManager implements RPCStat {
     Debug.addStat(this);
   }
 
+
   public String getDataForUri(String uri) {
+    return getDataForUriWithRetries(uri, 2);
+  }
+
+  public String getDataForUriWithRetries(String uri, int retries) {
+    String data = null;
+    while (--retries > 0 && data == null) {
+      data = getDataForUriInternal(uri);
+      if (data == null && retries > 0) {
+        Statistics.report("getDataForUriRetry");
+      }
+    }
+    return data;
+  }
+
+  private String getDataForUriInternal(String uri) {
     String data = null;
     HTTPSConnection c = null;
     if (mockedData.isEmpty()) {
@@ -66,10 +82,6 @@ public class DocumentManager implements RPCStat {
       data = c.Request(uri);
     } else {
       data = mockedData.remove(0);
-    }
-    if (data == null) {
-      Statistics.report("nullResponseFromConnection");
-      System.err.println("Connection returned null response: " + c);
     }
     if (c != null) {
       // Ugly hack to close connections to bad server.

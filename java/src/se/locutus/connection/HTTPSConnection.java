@@ -66,7 +66,7 @@ public class HTTPSConnection extends Thread {
   }
 
   public boolean isBusy() {
-    return LastUsedMs() < lastResponseTime;
+    return LastUsedMs() < (lastResponseTime * 2);
   }
 
   public void zeroResponse() {
@@ -118,6 +118,11 @@ public class HTTPSConnection extends Thread {
   }
 
   private void notifyResponseLoaded(String data) {
+    if ("".equals(data)) {
+      Statistics.report("emptyResponseData");
+    } else if (data == null) {
+      Statistics.report("nullResponseData");
+    }
     this.requestData = data;
     synchronized(this) {
       this.notify();
@@ -169,6 +174,7 @@ public class HTTPSConnection extends Thread {
         }
       }
     } catch (Exception e) {
+      notifyResponseLoaded("");
       ExceptionTracker.reportException(e);
       failed++;
       e.printStackTrace();
@@ -225,6 +231,9 @@ public class HTTPSConnection extends Thread {
         Statistics.report("UnacceptableConnectionResponseTimeHasData");
       }
       close();
+    }
+    if (data == null) {
+      Statistics.report("ConnectionReturningNoData");
     }
     return data;
   }
