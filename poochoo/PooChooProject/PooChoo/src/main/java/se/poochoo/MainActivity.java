@@ -16,11 +16,7 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.ProgressBar;
-import android.widget.RelativeLayout;
 import android.widget.SearchView;
 import android.widget.Toast;
 
@@ -48,13 +44,6 @@ public class MainActivity extends Activity implements
     private LocationClient locationClient;
     private String currentSearchQuery;
     private String lastPerformedSearch;
-
-    private LinearLayout search_limiter;
-    private Boolean ToggleFilterSubwayBoolean = false;
-    private Boolean ToggleFilterTrainBoolean = false;
-    private Boolean ToggleFilterTramBoolean = false;
-    private Boolean ToggleFilterBusBoolean = false;
-
     @Deprecated
     private SelectionUserDataSource dataStore;
     private boolean debugSetting;
@@ -71,8 +60,6 @@ public class MainActivity extends Activity implements
         CardUI cardUI= (CardUI) findViewById(R.id.cardsview);
         cardUI.setSwipeable(true);
         cardHelper = new CardHelper(cardUI, this, locationClient, dataStore, this);
-
-        search_limiter = (LinearLayout)findViewById(R.id.search_limiter);
     }
 
     @Override
@@ -196,12 +183,9 @@ public class MainActivity extends Activity implements
                 if(!queryTextFocused) {
                     refreshItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
                     betaItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
-                    search_limiter.setVisibility(View.GONE);
                 } else {
                     refreshItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
                     betaItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
-                    //TODO: this sets the visibility of search limiter
-                    //search_limiter.setVisibility(View.VISIBLE);
                 }
             }
         });
@@ -334,53 +318,4 @@ public class MainActivity extends Activity implements
             }
         }, SEARCH_QUERY_TYPE_DELAY);
     }
-
-    public void onToggleFilterSubwayClicked(View view) {
-        // Is the toggle on?
-        ImageView dkk = (ImageView)view.findViewById(R.id.toggleFilterSubway);
-        if(ToggleFilterSubwayBoolean){
-            dkk.setImageResource(R.drawable.icon_traffic_subway_off);
-            ToggleFilterSubwayBoolean = false;
-        } else {
-            dkk.setImageResource(R.drawable.icon_traffic_subway);
-            ToggleFilterSubwayBoolean = true;
-        }
-    }
-
-    public void onToggleFilterTrainClicked(View view) {
-        // Is the toggle on?
-        ImageView toggleFilterTrain = (ImageView)view.findViewById(R.id.toggleFilterTrain);
-        if(ToggleFilterTrainBoolean){
-            toggleFilterTrain.setImageResource(R.drawable.icon_traffic_train_off);
-            ToggleFilterTrainBoolean = false;
-        } else {
-            toggleFilterTrain.setImageResource(R.drawable.icon_traffic_train);
-            ToggleFilterTrainBoolean = true;
-        }
-    }
-
-    public void onToggleFilterTramClicked(View view) {
-        // Is the toggle on?
-        ImageView toggleFilterTram = (ImageView)view.findViewById(R.id.toggleFilterTram);
-        if(ToggleFilterTramBoolean){
-            toggleFilterTram.setImageResource(R.drawable.icon_traffic_tram_off);
-            ToggleFilterTramBoolean = false;
-        } else {
-            toggleFilterTram.setImageResource(R.drawable.icon_traffic_tram);
-            ToggleFilterTramBoolean = true;
-        }
-    }
-
-    public void onToggleFilterBusClicked(View view) {
-        // Is the toggle on?
-        ImageView toggleFilterBus = (ImageView)view.findViewById(R.id.toggleFilterBus);
-        if(ToggleFilterBusBoolean){
-            toggleFilterBus.setImageResource(R.drawable.icon_traffic_bus_off);
-            ToggleFilterBusBoolean = false;
-        } else {
-            toggleFilterBus.setImageResource(R.drawable.icon_traffic_bus);
-            ToggleFilterBusBoolean = true;
-        }
-    }
-
 }
