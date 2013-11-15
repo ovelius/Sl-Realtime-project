@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="wrap_content"
+    android:layout_width="fill_parent"
     android:layout_height="wrap_content"
     android:id="@+id/departureDialogRelativeLayout"
     android:orientation="vertical"
@@ -18,8 +18,9 @@
             android:layout_height="wrap_content"
             android:id="@+id/departureDialogHeaderTypeImageView"
             android:src="@drawable/icon_unknown"
-            android:layout_alignParentTop="true"
+
             android:layout_alignParentLeft="true"
+            android:layout_centerVertical="true"
             />
 
         <CheckBox
@@ -35,7 +36,7 @@
             android:layout_height="wrap_content"
             android:layout_width="wrap_content"
             android:id="@+id/departureDialogHeaderTextView"
-            style="@android:style/TextAppearance.DeviceDefault.DialogWindowTitle"
+            style="@android:style/TextAppearance.Large"
             android:text="Placeholder for station"
             android:layout_centerVertical="true"
             android:layout_toRightOf="@+id/departureDialogHeaderTypeImageView"
@@ -49,40 +50,52 @@
     <View
         android:layout_width="fill_parent"
         android:layout_height="2dip"
-        android:background="@color/DeepSkyBlue"
-
+        android:background="@color/DarkGray"
         />
 
-    <FrameLayout android:layout_height="wrap_content"
-        android:layout_width="fill_parent">
+    <RelativeLayout android:layout_height="0dp"
+        android:layout_width="fill_parent"
+        android:layout_weight="1">
+
         <LinearLayout
-            android:layout_height="fill_parent"
+            android:layout_height="wrap_content"
             android:layout_width="fill_parent"
             android:id="@+id/dataLoadProgress"
-            android:visibility="gone"
+            android:visibility="visible"
             android:background="#80000000"
             android:clickable="true"
+            android:layout_alignParentTop="true"
+            android:layout_alignBottom="@+id/departureDialogListView"
             >
             <ProgressBar
                 style="?android:attr/progressBarStyleLarge"
                 android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="fill_parent"
                 android:layout_gravity="center_vertical|center_horizontal"
                 />
         </LinearLayout>
-        <ListView
-            android:layout_height="wrap_content"
-            android:layout_width="fill_parent"
-            android:id="@+id/departureDialogListView"
-            />
-    </FrameLayout>
 
+            <ListView
+                android:layout_toRightOf="@+id/dialogDepartureColor"
+                android:layout_height="wrap_content"
+                android:layout_width="fill_parent"
+                android:id="@+id/departureDialogListView"
+                />
 
+            <View
+                android:id="@+id/dialogDepartureColor"
+                android:layout_width="15dp"
+                android:layout_height="wrap_content"
+                android:background="@color/DarkGray"
+                android:layout_alignBottom="@+id/departureDialogListView"
+                />
+    </RelativeLayout>
 
     <RelativeLayout
         android:layout_width="fill_parent"
         android:layout_height="48dp"
-        android:id="@+id/buttonRelativeLayout">
+        android:id="@+id/buttonRelativeLayout"
+        >
         <View
             android:layout_width="fill_parent"
             android:layout_height="1dip"
