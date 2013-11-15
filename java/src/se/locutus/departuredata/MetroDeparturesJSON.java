@@ -34,6 +34,15 @@ public class MetroDeparturesJSON extends MetroDepartures {
           }
         }
       }
+      JSONObject singleMetro = json.optJSONObject("Metro");
+      if (singleMetro != null) {
+        MetroDepartureJSON departure = new MetroDepartureJSON(
+            singleMetro, stopAreaName == null);
+        departures.add(departure);
+        if (departure.hasStopAreaName()) {
+          stopAreaName = departure.getStopAreaName();
+        }
+      }
     }
     verifyStopHasMetro();
     Statistics.report("MetroDeparturesJSONConstructed");

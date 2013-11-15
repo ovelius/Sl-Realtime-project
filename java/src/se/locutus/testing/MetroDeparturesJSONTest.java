@@ -1,7 +1,6 @@
 package se.locutus.testing;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import java.io.File;
@@ -17,9 +16,7 @@ import com.google.common.collect.Maps;
 
 import se.locutus.db.PositionMapping;
 import se.locutus.db.SQLWrapper;
-import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.Departure;
-import se.locutus.departuredata.DeparturesJSON;
 import se.locutus.departuredata.MetroDeparture;
 import se.locutus.departuredata.MetroDeparturesJSON;
 import se.locutus.util.Clock;
@@ -90,4 +87,20 @@ public class MetroDeparturesJSONTest {
         "line2", "13 Norsborg  17 min      14 Fruängen  00:49"), jsonMap);
   }
 
+  @Test
+  public void testSingleExtraction() throws Exception {
+    String time = "2013-10-16T23:49:16.3054382+02:00";
+    long timeLong = Departure.TIMESTAMP.parse(time).getTime();
+    Clock.setTimeForTest(timeLong);
+
+    MetroDeparturesJSON d = buildFrom("./testdata/metro2.json");
+    assertEquals(1, d.getDepartures().size());
+
+    MetroDeparture departure = (MetroDeparture) d.getDepartures().get(0);
+    assertEquals("11 Kungsträdg. *", departure.getDisplayRow1());
+    assertEquals("Pendeltåg: Reducerad trafik t.o.m. vecka 47. se sl.se",
+        departure.getDisplayRow2());
+    assertEquals("11 Kungsträdg. *", departure.getLine1());
+    assertEquals(0, departure.getTickedMinutes(d.getCreateTime()));
+ }
 }
