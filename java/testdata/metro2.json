@@ -1,0 +1,38 @@
+{
+"Departure": {
+"@xmlnsxsi": "http://www.w3.org/2001/XMLSchema-instance",
+"@xmlnsxsd": "http://www.w3.org/2001/XMLSchema",
+"@xmlns": "http://www1.sl.se/realtidws/",
+"LatestUpdate": "2013-11-14T12:07:52.711801+01:00",
+"ExecutionTime": "00:00:00.0156246",
+"Buses": null,
+"Metros": {
+"Metro": {
+"SiteId": 9300,
+"TransportMode": "METRO",
+"StationName": "Akalla",
+"GroupOfLine": "Tunnelbanans blå linje",
+"DisplayRow1": "11 Kungsträdg. *",
+"DisplayRow2": "Pendeltåg: Reducerad trafik t.o.m. vecka 47. se sl.se"
+}
+},
+"Trains": null,
+"Trams": null,
+"TrainError": {
+"HasError": "true",
+"FaultCode": "Client",
+"ErrorLevel": "Error",
+"ErrorCode": 1000,
+"ErrorSource": "/realtidws/RealTimeService.asmx/GetDepartures",
+"ErrorMessage": "Connection string is missing"
+},
+"TramError": {
+"HasError": "true",
+"FaultCode": "Client",
+"ErrorLevel": "Error",
+"ErrorCode": 1000,
+"ErrorSource": "/realtidws/RealTimeService.asmx/GetDepartures",
+"ErrorMessage": "Connection string is missing"
+}
+}
+}
