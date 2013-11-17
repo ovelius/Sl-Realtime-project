@@ -20,27 +20,36 @@ import se.poochoo.VariableValues.Variable;
 
 public class HTTPSConnection extends Thread {
 
-   private static final int WAIT_FOR_RESPONSE_TIME = 10000;
-   private static final int ACCEPTABLE_RESPONSE_TIME = 10000;
+  public static class RequestFailureException extends Exception {
+    private static final long serialVersionUID = 1L;
 
-   private SSLSocket socket;
-   private BufferedWriter out;
-   private BufferedInputStream in;
-   private String host;
-   private boolean closed = true;
-   private String requestData = null;
-   private long lastUsed;
-   private long lastResponseTime = 800;
+    public RequestFailureException(IOException e) {
+      super(e);
+    }
 
-   private int zeroResponse = 0;
+    public RequestFailureException(String string) {
+      super(string);
+    }
+  }
 
-   int bufferpos = 0;
-   int inbuffer = 0;
-   byte[] buff = new byte[100*1024];
-   
-   private static int successful = 0;
-   private static int failed = 0;
-   private static int created = 0;
+  private SSLSocket socket;
+  private BufferedWriter out;
+  private BufferedInputStream in;
+  private String host;
+  private boolean closed = true;
+  private String requestData = null;
+  private long lastUsed;
+  private long lastResponseTime = 800;
+
+  private int zeroResponse = 0;
+
+  int bufferpos = 0;
+  int inbuffer = 0;
+  byte[] buff = new byte[100*1024];
+
+  private static int successful = 0;
+  private static int failed = 0;
+  private static int created = 0;
 
   private String readLine() throws IOException {
     int startposition = bufferpos - inbuffer;
@@ -117,6 +126,17 @@ public class HTTPSConnection extends Thread {
     return 0;
   }
 
+  private void notifyError(String reason) {
+    if (this.requestData != null) {
+      Statistics.report("unexpectedResponseData");
+      this.requestData = null;
+    }
+    Statistics.report(reason);
+    synchronized(this) {
+      this.notify();
+    }
+  }
+
   private void notifyResponseLoaded(String data) {
     if ("".equals(data)) {
       Statistics.report("emptyResponseData");
@@ -140,8 +160,8 @@ public class HTTPSConnection extends Thread {
         } if( line.equals("HTTP/1.1 200 OK")) {
           int contentLength = readContentLength();
           if (contentLength == 0) { 
-            notifyResponseLoaded("content length missing");
-              return;
+            notifyError("zeroContentLength");
+            return;
           }
           Debug.print(HTTPSConnection.class, "Read contentLength:"+contentLength);
           String line2;
@@ -163,18 +183,18 @@ public class HTTPSConnection extends Thread {
           notifyResponseLoaded(data);
         } else if(line.startsWith("HTTP/1.1")) {
           Debug.print(HTTPSConnection.class,"HTTP response code error: "+line);
-          notifyResponseLoaded("");
+          notifyError("HTTPErrorResponseCode");
           failed++;
           break;
         } else {
           Debug.print(HTTPSConnection.class,"Malformed HTTP response line: "+line);
-          notifyResponseLoaded("");
+          notifyError("HTTPErrorMalformedResponse");
           failed++;
           break;
         }
       }
     } catch (Exception e) {
-      notifyResponseLoaded("");
+      notifyError("HTTPErrorException" + e.getMessage());
       ExceptionTracker.reportException(e);
       failed++;
       e.printStackTrace();
@@ -197,7 +217,7 @@ public class HTTPSConnection extends Thread {
     return sb.toString();
   }
 
-  public synchronized String Request(String URI){
+  public synchronized String request(String URI) throws RequestFailureException {
     requestData = null;
     lastUsed = Clock.currentTimeMillis();
     try {
@@ -205,10 +225,9 @@ public class HTTPSConnection extends Thread {
       out.flush();
     } catch(IOException e) {
       ExceptionTracker.reportException(e);
-      e.printStackTrace();
       close();
       Statistics.report("ConnectionWriteException");
-      return "";
+      throw new RequestFailureException(e);
     }
     String data = null;
     synchronized (this) {
@@ -234,6 +253,7 @@ public class HTTPSConnection extends Thread {
     }
     if (data == null) {
       Statistics.report("ConnectionReturningNoData");
+      throw new RequestFailureException("Response is null");
     }
     return data;
   }
