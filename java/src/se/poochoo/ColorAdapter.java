@@ -1,12 +1,19 @@
 package se.poochoo;
 
+import se.locutus.db.TrafficTypes.TrafficType;
 import se.poochoo.VariableValues.Variable;
 
 public class ColorAdapter {
 
   public static final int UNKNOWN_COLOR = 0x0;
 
-  public static int getColorForGroupOf(String TransportMode) {
+  public static int getColorFromDepartureProperties(TrafficType type, String TransportMode) {
+    if (type == TrafficType.TRAM) {
+      return VariableValues.getCurrentScoreFor(Variable.TRAM_COLOR);
+    }
+    if (type == TrafficType.TRAIN) {
+      return VariableValues.getCurrentScoreFor(Variable.TRAIN_COLOR);
+    }
     if ("BLUEBUS".equals(TransportMode)) {
       return VariableValues.getCurrentScoreFor(Variable.BUS_COLOR_BLUE);
     }

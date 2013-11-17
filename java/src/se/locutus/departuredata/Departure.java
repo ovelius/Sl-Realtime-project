@@ -45,7 +45,7 @@ public class Departure implements Comparable<Departure>{
       if (name.equals("StopAreaName") && extractStopArea) {
         StopAreaName = n.getTextContent();
       } else if (name.equals("TransportMode")) {
-        color = ColorAdapter.getColorForGroupOf(n.getTextContent());
+        color = ColorAdapter.getColorFromDepartureProperties(trafficType, n.getTextContent());
       } else if (name.equals("Destination")) {
         Destination = n.getTextContent();
       } else if (name.equals("LineNumber")) {

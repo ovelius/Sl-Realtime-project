@@ -53,6 +53,8 @@ public class VariableValues {
     METRO_COLOR_GREEN(VariableType.INTEGER, 0xFF00FF00, "The color to use for the green metro line"),
     METRO_COLOR_RED(VariableType.INTEGER, 0xFFFF0000, "The color to use for the green red line"),
     METRO_COLOR_BLUE(VariableType.INTEGER, 0xFF0000FF, "The color to use for the blue metro line"),
+    TRAM_COLOR(VariableType.INTEGER, 0xFFC0C0C0, "The color to use for trams"),
+    TRAIN_COLOR(VariableType.INTEGER, 0xFFC0C0C0, "The color to use for trains"),
     BUS_COLOR_BLUE(VariableType.INTEGER, 0xFF0000FF, "The color to use for blue buses"),
     BUS_COLOR_RED(VariableType.INTEGER, 0x00FF0000, "The color to use for red buses"),
 

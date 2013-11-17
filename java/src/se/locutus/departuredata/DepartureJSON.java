@@ -18,7 +18,7 @@ public class DepartureJSON extends Departure {
 
     Destination = json.getString("Destination");
     LineNumber = json.optString("LineNumber");
-    color = ColorAdapter.getColorForGroupOf(json.optString("TransportMode"));
+    color = ColorAdapter.getColorFromDepartureProperties(trafficType, json.optString("TransportMode"));
     if (LineNumber == null) {
       LineNumber = String.valueOf(json.getInt("LineNumber"));
     }
