@@ -108,6 +108,7 @@ public class ViewsFactory implements RemoteViewsService.RemoteViewsFactory {
         row.setViewVisibility(R.id.stardeparture, View.GONE);
         row.setViewVisibility(R.id.timetext, View.GONE);
         row.setViewVisibility(R.id.arrow, View.GONE);
+        row.setViewVisibility(R.id.messagetext, View.GONE);
         row.setViewVisibility(R.id.widgeterrormessage, View.VISIBLE);
 
         switch (currentException.getStatus()) {

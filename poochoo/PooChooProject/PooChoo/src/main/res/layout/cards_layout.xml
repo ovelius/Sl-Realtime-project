@@ -1,141 +1,20 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     tools:context=".MainActivity"
     >
-
-    <LinearLayout
-        android:id="@+id/search_limiter"
-        android:layout_height="wrap_content"
-        android:layout_width="fill_parent"
-        android:layout_alignParentTop="true"
-        android:orientation="horizontal"
-        android:layout_marginLeft="10dp"
-        android:layout_marginRight="10dp"
-        android:layout_marginBottom="-10dp"
-        android:visibility="gone"
-        >
-
-        <RelativeLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="0.2"
-            android:layout_margin="10dp"
-            android:background="@drawable/card_background_shadow"
-            >
-            <RelativeLayout
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/toggle_background"
-                android:clickable="true"
-                android:checked="false"
-                android:onClick="onToggleFilterSubwayClicked"
-                >
-            <ImageView
-                android:id="@+id/toggleFilterSubway"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:padding="5dp"
-                android:src="@drawable/icon_traffic_subway_off"
-                android:layout_centerInParent="true"
-                />
-            </RelativeLayout>
-        </RelativeLayout>
-
-        <RelativeLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="0.2"
-            android:layout_margin="10dp"
-            android:background="@drawable/card_background_shadow"
-            >
-            <RelativeLayout
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/toggle_background"
-                android:clickable="true"
-                android:checked="false"
-                android:onClick="onToggleFilterTrainClicked"
-                >
-                <ImageView
-                    android:id="@+id/toggleFilterTrain"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:padding="5dp"
-                    android:src="@drawable/icon_traffic_train_off"
-                    android:layout_centerInParent="true"
-                    />
-            </RelativeLayout>
-        </RelativeLayout>
-
-        <RelativeLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="0.2"
-            android:layout_margin="10dp"
-            android:background="@drawable/card_background_shadow"
-            >
-            <RelativeLayout
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/toggle_background"
-                android:clickable="true"
-                android:checked="false"
-                android:onClick="onToggleFilterTramClicked"
-                >
-                <ImageView
-                    android:id="@+id/toggleFilterTram"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:padding="5dp"
-                    android:src="@drawable/icon_traffic_tram_off"
-                    android:layout_centerInParent="true"
-                    />
-            </RelativeLayout>
-        </RelativeLayout>
-
-        <RelativeLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="0.2"
-            android:layout_margin="10dp"
-            android:background="@drawable/card_background_shadow"
-            >
-            <RelativeLayout
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/toggle_background"
-                android:clickable="true"
-                android:checked="false"
-                android:onClick="onToggleFilterBusClicked"
-                >
-                <ImageView
-                    android:id="@+id/toggleFilterBus"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:padding="5dp"
-                    android:src="@drawable/icon_traffic_bus_off"
-                    android:layout_centerInParent="true"
-                    />
-            </RelativeLayout>
-        </RelativeLayout>
-
-
-    </LinearLayout>
 
     <com.fima.cardsui.views.CardUI
         android:id="@+id/cardsview"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@+id/definesearch" />
+        android:layout_height="match_parent" />
 
     <LinearLayout
         android:layout_height="fill_parent"
         android:layout_width="fill_parent"
         android:id="@+id/dataLoadProgress"
-        android:visibility="gone"
+        android:visibility="visible"
         android:background="#80000000"
         android:clickable="true"
         >
@@ -178,4 +57,4 @@
 
     </RelativeLayout>
 
-</LinearLayout>
+</RelativeLayout>
