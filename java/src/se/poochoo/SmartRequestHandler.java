@@ -3,6 +3,9 @@ package se.poochoo;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+
+import com.google.common.collect.Sets;
 
 import se.locutus.util.Clock;
 import se.locutus.util.Debug;
@@ -10,6 +13,7 @@ import se.locutus.util.ExceptionTracker;
 import se.locutus.util.Stat;
 import se.poochoo.DepartureFetcher.StopDepartures;
 import se.poochoo.VariableValues.Variable;
+import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
@@ -89,10 +93,17 @@ public class SmartRequestHandler {
         allDepartures, request, debug); 
 
     // Finally build the response.
+    Set<DataSelector> uniqueSelectors = Sets.newHashSet();
     int maxItems = VariableValues.getCurrentScoreFor(Variable.MAX_LIST_ITEMS);
     for (SmartListData.Builder smartListDataItem : sortedListData) {
       if (response.getListDataCount() >= maxItems) {
         break;
+      }
+      if (VariableValues.getEnabledState(Variable.RETURN_UNIQUE_DEPARTURES)) {
+        if (uniqueSelectors.contains(smartListDataItem.getSelector())) {
+          continue;
+        }
+        uniqueSelectors.add(smartListDataItem.getSelector());
       }
       if (VariableValues.getEnabledState(Variable.POPULATE_WITH_DEVIATION_DATA)) {
         deviationsHandler.addDeviationMessage(smartListDataItem);
