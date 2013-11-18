@@ -34,50 +34,54 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_toRightOf="@+id/typeimage"
+            android:layout_alignBottom="@id/typeimage"
             android:layout_marginLeft="8dp"
             android:singleLine="true"
+            android:textColor="@color/black"
             android:text="2 min (12:47)" />
 
         <TextView
-            android:id="@+id/arrow"
+            android:id="@+id/stationtext"
+            android:text="Stockholms T-central"
             style="@android:style/TextAppearance.Holo.Medium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_toRightOf="@+id/typeimage"
-            android:layout_alignBottom="@id/typeimage"
+            android:layout_toRightOf="@id/typeimage"
+            android:singleLine="true"
+            android:textColor="@color/black"
             android:layout_marginLeft="8dp"
-            android:text="→ "/>
+            />
 
         <RelativeLayout
             android:layout_height="wrap_content"
             android:layout_width="wrap_content"
             android:layout_toRightOf="@+id/typeimage"
-            android:layout_alignBottom="@id/arrow"
-            android:layout_alignTop="@id/timetext"
+            android:layout_alignBottom="@id/timetext"
+            android:layout_alignTop="@id/stationtext"
             android:layout_marginLeft="8dp">
 
-        <TextView
-            android:id="@+id/stationtext"
-            style="@android:style/TextAppearance.Holo.Medium"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
-            android:singleLine="true"
-            android:text="Stockholms T-central" />
+            <TextView
+                android:id="@+id/arrow"
+                style="@android:style/TextAppearance.Holo.Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:textColor="@color/black"
+                android:text="→ "/>
+
+            <TextView
+                android:id="@+id/directiontext"
+                android:text="13 Norsborg"
+                style="@android:style/TextAppearance.Holo.Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_toRightOf="@id/arrow"
+                android:singleLine="true"
+                android:textColor="@color/black"
+                />
 
         </RelativeLayout>
-
-
-
-        <TextView
-            android:id="@+id/directiontext"
-            style="@android:style/TextAppearance.Holo.Medium"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_toRightOf="@+id/arrow"
-            android:layout_alignBottom="@id/arrow"
-            android:singleLine="true"
-            android:text="13 Norsborg"/>
 
         <TextView
             android:id="@+id/messagetext"
@@ -86,6 +90,7 @@
             android:layout_height="wrap_content"
             android:layout_below="@+id/typeimage"
             android:layout_alignParentLeft="true"
+            android:textColor="@color/black"
             android:layout_marginTop="5dp"
             android:text="This is a placeholdertext for whatever message a departure might have."
              />
@@ -97,6 +102,7 @@
             android:layout_height="wrap_content"
             android:layout_below="@+id/messagetext"
             android:layout_alignParentLeft="true"
+            android:textColor="@color/black"
             android:text="This is a placeholdertext for whatever debug message a departure might have."
             />
 
@@ -107,7 +113,7 @@
             android:layout_alignParentTop="true"
             android:layout_alignParentRight="true"
             android:src="@drawable/icon_star"
-            android:layout_alignBottom="@+id/timetext"
+            android:layout_alignBottom="@+id/stationtext"
             android:visibility="gone"/>
 
     </RelativeLayout>
