@@ -14,7 +14,7 @@
         android:layout_height="fill_parent"
         android:layout_width="fill_parent"
         android:id="@+id/dataLoadProgress"
-        android:visibility="gone"
+        android:visibility="visible"
         android:background="#80000000"
         android:clickable="true"
         >
