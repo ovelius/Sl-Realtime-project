@@ -27,7 +27,6 @@ public class DepartureCard extends Card implements View.OnClickListener {
 
     public static DepartureCard fromSmartListDataProto(Messages.SmartListData listData) {
         Messages.ListItem listItem = listData.getDisplayItem();
-        Log.i("colordebug", "has departure color? " + listItem.hasDepartureColor() + "departurecolor: " + listItem.getDepartureColor());
         return new DepartureCard(
                 listData,
                 RowItem.TRAFFIC_TYPE_TO_ICON.get(listItem.getTrafficType()),
