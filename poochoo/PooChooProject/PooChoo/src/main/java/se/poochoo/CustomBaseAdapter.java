@@ -10,6 +10,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.RemoteViews;
 import android.widget.TextView;
@@ -23,6 +24,8 @@ public class CustomBaseAdapter extends BaseAdapter {
 
     public static RemoteViews remoteViewsFromRowItem(Context context, RowItem item, boolean promoted) {
         RemoteViews row = new RemoteViews(context.getPackageName(), R.layout.widget_row);
+
+        row.setInt(R.id.widgetdeparturecolor, "setBackgroundColor", item.getcolorInt());
         row.setTextViewText(R.id.directiontext, item.getdirectionText());
         row.setTextViewText(R.id.stationtext, item.getstationText());
 
@@ -49,6 +52,7 @@ public class CustomBaseAdapter extends BaseAdapter {
     }
 
     private class ViewHolder {
+        Button widgetDepartureColor;
         ImageView typeImage;
         TextView timeText;
         TextView stationText;
@@ -64,6 +68,7 @@ public class CustomBaseAdapter extends BaseAdapter {
         if (convertView == null) {
             convertView = mInflater.inflate(R.layout.widget_row, null);
             holder = new ViewHolder();
+            holder.widgetDepartureColor = (Button) convertView.findViewById(R.id.widgetdeparturecolor);
             holder.directionText = (TextView) convertView.findViewById(R.id.directiontext);
             holder.stationText = (TextView) convertView.findViewById(R.id.stationtext);
             holder.messageText = (TextView) convertView.findViewById(R.id.messagetext);
@@ -75,6 +80,9 @@ public class CustomBaseAdapter extends BaseAdapter {
             holder = (ViewHolder) convertView.getTag();
         }
         RowItem rowItem = (RowItem) getItem(position);
+
+        holder.widgetDepartureColor.setBackgroundColor(rowItem.getcolorInt());
+
         holder.directionText.setText(rowItem.getdirectionText());
         holder.stationText.setText(rowItem.getstationText());
 

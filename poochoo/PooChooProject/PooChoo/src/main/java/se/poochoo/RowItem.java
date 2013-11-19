@@ -11,6 +11,7 @@ import se.poochoo.proto.Messages.ListItem;
 public class RowItem {
     public static RowItem fromListItemProto(ListItem listItem) {
         return new RowItem(
+            listItem.hasDepartureColor() ? listItem.getDepartureColor() : null,
             TRAFFIC_TYPE_TO_ICON.get(listItem.getTrafficType()),
             listItem.getDepartureTime(),
             listItem.getStopName(),
@@ -37,6 +38,7 @@ public class RowItem {
         TRAFFIC_TYPE_TO_ICON_SMALL.put(ListItem.TrafficType.UNKOWN, R.drawable.card_unknown);
     }
 
+    private int colorInt;
     private int typeImage;
     private String timeText;
     private String stationText;
@@ -44,13 +46,20 @@ public class RowItem {
     private String messageText;
     private String rowDebugText;
 
-    public RowItem(int typeImage, String timeText, String stationText, String directionText, String messageText, String rowDebugText) {
+    public RowItem(int colorInt, int typeImage, String timeText, String stationText, String directionText, String messageText, String rowDebugText) {
+        this.colorInt = colorInt;
         this.typeImage = typeImage;
         this.timeText = timeText;
         this.stationText = stationText;
         this.directionText = directionText;
         this.messageText = messageText;
         this.rowDebugText = rowDebugText;
+    }
+    public int getcolorInt() {
+        return colorInt;
+    }
+    public void setcolorInt(int colorInt) {
+        this.colorInt = colorInt;
     }
     public int gettypeImage() {
         return typeImage;
