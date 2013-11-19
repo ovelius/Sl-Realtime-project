@@ -99,7 +99,8 @@ public class SmartRequestHandler {
       if (response.getListDataCount() >= maxItems) {
         break;
       }
-      if (VariableValues.getEnabledState(Variable.RETURN_UNIQUE_DEPARTURES)) {
+      if (VariableValues.getEnabledState(Variable.RETURN_UNIQUE_DEPARTURES)
+          && request.getExplicitSelectorCount() == 0) {
         if (uniqueSelectors.contains(smartListDataItem.getSelector())) {
           continue;
         }
