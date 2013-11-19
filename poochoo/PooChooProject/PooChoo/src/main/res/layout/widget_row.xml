@@ -7,14 +7,16 @@
 <RelativeLayout
     android:layout_width="fill_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="10dp"
+    android:layout_marginBottom="8dp"
     >
 
     <RelativeLayout
         android:id="@+id/clickRow"
         android:layout_height="wrap_content"
         android:layout_width="fill_parent"
-        android:padding="8dp"
+        android:paddingTop="8dp"
+        android:paddingRight="8dp"
+        android:paddingBottom="8dp"
         android:background="@color/white"
         >
 
@@ -22,9 +24,10 @@
     android:id="@+id/typeimage"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:layout_alignParentLeft="true"
     android:layout_alignParentTop="true"
-    android:src="@drawable/icon_unknown" />
+    android:src="@drawable/icon_unknown"
+    android:layout_marginLeft="23dp"
+    />
 
 <TextView
     android:id="@+id/widgeterrormessage"
@@ -56,6 +59,7 @@
             style="@android:style/TextAppearance.Holo.Medium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_alignTop="@+id/typeimage"
             android:layout_toRightOf="@id/typeimage"
             android:singleLine="true"
             android:textColor="@color/black"
@@ -99,7 +103,7 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:layout_below="@+id/typeimage"
-    android:layout_alignParentLeft="true"
+    android:layout_alignLeft="@+id/typeimage"
     android:textColor="@color/black"
     android:layout_marginTop="5dp"
     android:text="This is a placeholdertext for whatever message a departure might have."
@@ -111,7 +115,7 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:layout_below="@+id/messagetext"
-    android:layout_alignParentLeft="true"
+    android:layout_alignLeft="@+id/typeimage"
     android:textColor="@color/black"
     android:text="This is a placeholdertext for whatever debug message a departure might have."
     android:visibility="gone"
@@ -128,6 +132,16 @@
     android:visibility="gone"/>
 
     </RelativeLayout>
+
+    <Button
+        android:id="@+id/widgetdeparturecolor"
+        android:layout_width="15dp"
+        android:layout_height="fill_parent"
+        android:layout_alignTop="@+id/clickRow"
+        android:layout_alignBottom="@+id/clickRow"
+        android:background="@color/DarkGray"
+        android:clickable="false"
+        />
 
 </RelativeLayout>
 
