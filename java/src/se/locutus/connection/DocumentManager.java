@@ -15,6 +15,7 @@ import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
+import se.locutus.connection.HTTPSConnection.RequestFailureException;
 import se.locutus.util.Clock;
 import se.locutus.util.Constants;
 import se.locutus.util.Debug;
@@ -79,7 +80,12 @@ public class DocumentManager implements RPCStat {
       long responseSample = sample == null ? 800 : 
            (long)Math.min((long)(double)sample.value, 4000);
       c = connections.getConnection(responseSample);
-      data = c.Request(uri);
+      try {
+        data = c.request(uri);
+      } catch (RequestFailureException e) {
+        Statistics.report("requestFailureExcpetion");
+        return null;
+      }
     } else {
       data = mockedData.remove(0);
     }
