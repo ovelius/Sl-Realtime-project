@@ -77,6 +77,7 @@ public class HTTPSConnection extends Thread {
   public void zeroResponse() {
     zeroResponse++;
     if (zeroResponse > 3) {
+      Statistics.report("droppingConnectionZeroyResponse");
       Debug.print(getClass(), "Dropping connections, too many zero responses");
       close();
     }
