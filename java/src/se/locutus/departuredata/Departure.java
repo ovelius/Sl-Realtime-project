@@ -107,6 +107,10 @@ public class Departure implements Comparable<Departure>{
     }
   }
 
+  public boolean isValid() {
+	  return true;
+  }
+
   public String showText(boolean small) {
     StringBuilder b = new StringBuilder();
     if( small ) {
