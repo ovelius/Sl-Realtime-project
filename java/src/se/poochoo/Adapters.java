@@ -96,7 +96,7 @@ public class Adapters {
             .setDepartureName(departure.getLine1())
             .setDepartureTime(departureTime)
             .setSecondsLeft(minuteLeft * 60)
-            .setRealtime(true)
+            .setRealtime(departure.isRealTime())
             .setTrafficType(TrafficType.METRO));
   }
 
