@@ -96,7 +96,7 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         dialogDepartureColor = listItem.getDepartureColor();
         View dialogDepartureColorView = (View) findViewById(R.id.dialogDepartureColor);
         dialogDepartureColorView.setBackgroundColor(dialogDepartureColor);
-        departureDialogHeaderTextView.setText(stopName + " for " + departureName);
+        departureDialogHeaderTextView.setText(stopName + " → " + departureName);
         int departureTypeIcon = RowItem.TRAFFIC_TYPE_TO_ICON_SMALL.get(listItem.getTrafficType());
         departureDialogHeaderTypeImageView.setImageResource(departureTypeIcon);
     }

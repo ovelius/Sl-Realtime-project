@@ -19,7 +19,7 @@ public class CardTicker {
 
     private final static int SECONDS_ABOUT_TO_DEPART = 45;
     private final static int SECONDS_DEPARTED = 0;
-    private final static int SECONDS_REMOVE_CARD = -30;
+    private final static int SECONDS_REMOVE_CARD = 0;
     private final static String REMOVE = "remove";
 
     private final List<DepartureCard> listItems;
