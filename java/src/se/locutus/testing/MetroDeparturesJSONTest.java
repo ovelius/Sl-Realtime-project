@@ -102,5 +102,16 @@ public class MetroDeparturesJSONTest {
         departure.getDisplayRow2());
     assertEquals("11 Kungsträdg. *", departure.getLine1());
     assertEquals(0, departure.getTickedMinutes(d.getCreateTime()));
- }
+  }
+  
+  @Test
+  public void testBasicExtraction3() throws Exception {
+    String time = "2013-10-16T23:49:16.3054382+02:00";
+    long timeLong = Departure.TIMESTAMP.parse(time).getTime();
+    Clock.setTimeForTest(timeLong);
+
+    MetroDeparturesJSON d = buildFrom("./testdata/metro3.json");
+    // Some messed up data in this JSON object.
+    assertEquals(3, d.getDepartures().size());
+  }
 }

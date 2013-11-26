@@ -38,7 +38,7 @@ public class HTTPSConnection extends Thread {
   private String host;
   private boolean closed = true;
   private String requestData = null;
-  private long lastUsed;
+  private boolean busy = true;
   private long lastResponseTime = 800;
 
   private int zeroResponse = 0;
@@ -70,17 +70,14 @@ public class HTTPSConnection extends Thread {
      return !closed;
    }
 
-  public long LastUsedMs() {
-   return (Clock.currentTimeMillis() - lastUsed);
-  }
-
   public boolean isBusy() {
-    return LastUsedMs() < (lastResponseTime * 2);
+    return busy;
   }
 
   public void zeroResponse() {
     zeroResponse++;
     if (zeroResponse > 3) {
+      Statistics.report("droppingConnectionZeroyResponse");
       Debug.print(getClass(), "Dropping connections, too many zero responses");
       close();
     }
@@ -98,6 +95,7 @@ public class HTTPSConnection extends Thread {
        in = new BufferedInputStream( socket.getInputStream() );
        this.host = host;
        closed = false;
+       busy = false;
      } catch (UnknownHostException e) {
        ExceptionTracker.reportException(e);
        failed++;
@@ -199,7 +197,7 @@ public class HTTPSConnection extends Thread {
       failed++;
       e.printStackTrace();
     }
-    Debug.print(this.getClass(), "Closed due to timeout after " +LastUsedMs());
+    Debug.print(this.getClass(), "Closed due to timeout after");
     close();
   }
 
@@ -218,8 +216,9 @@ public class HTTPSConnection extends Thread {
   }
 
   public synchronized String request(String URI) throws RequestFailureException {
+	busy = true;
     requestData = null;
-    lastUsed = Clock.currentTimeMillis();
+    long lastUsed = Clock.currentTimeMillis();
     try {
       out.write(buildHTTPGet(URI));
       out.flush();
@@ -251,6 +250,7 @@ public class HTTPSConnection extends Thread {
       }
       close();
     }
+    busy = false;
     if (data == null) {
       Statistics.report("ConnectionReturningNoData");
       throw new RequestFailureException("Response is null");
@@ -260,6 +260,7 @@ public class HTTPSConnection extends Thread {
 
    public void close() {
      try {
+      busy = false;
       out.close();
       in.close();
       socket.close();
@@ -272,13 +273,12 @@ public class HTTPSConnection extends Thread {
 
   @Override
   public String toString() {
-     return "https://"+this.host+" (Last used ms ago:"+(Clock.currentTimeMillis()-this.lastUsed)+", response time:"+lastResponseTime+")";
+     return "https://"+this.host+" (response time:"+lastResponseTime+")";
   }
    
 
   public static void getStatistics(Map<String, String> map,
         HttpServletRequest request) {     
-
      map.put("SuccessfulRequestHTTP200", ""+successful);
      map.put("FailedRequests", ""+failed);
      map.put("CreatedHTTPSConnectionObjects", ""+created);

@@ -24,10 +24,17 @@ import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 
 public class SynchronousDataFetcher {
-
+  private static final int OVERFLOW = 50;
+  private static int loaded = 0;
+  private static int failed = 0;
   // Singleton instances.
   private static SynchronousDataFetcher departureFetcher = new SynchronousDataFetcher(false);
   private static SynchronousDataFetcher metroFetcher = new SynchronousDataFetcher(true);
+
+  public static double getFailureRate() {
+    if (loaded == 0) return 0;
+    return (100*failed) / (loaded*1.0);
+  }
 
   public static SynchronousDataFetcher getDepartureInstance() {
     return departureFetcher;
@@ -41,7 +48,7 @@ public class SynchronousDataFetcher {
   private ConcurrentHashMap<Long, Departures> cache = new ConcurrentHashMap<Long, Departures>();
   private boolean metro = false;
 
-  private SynchronousDataFetcher(boolean metro) {
+  private SynchronousDataFetcher(boolean metro) { 
     this.metro = metro;
   }
 
@@ -178,6 +185,17 @@ public class SynchronousDataFetcher {
     cache.clear();
   }
 
+  private void count(boolean fail) {
+    if (loaded >= OVERFLOW) {
+    	loaded = 0;
+    	failed = 0;
+    }
+    loaded++;
+    if (fail) {
+      failed++;
+    }
+  }
+
   private Departures createDepartures(long sid) {
     boolean useJSON = VariableValues.getEnabledState(Variable.USE_JSON_DEPARTURES);
     try {
@@ -207,6 +225,7 @@ public class SynchronousDataFetcher {
 
       Departures deps = createDepartures(sid);
 
+      count(deps == null);
       if (deps != null) {
         Statistics.report("successfulDepartureFetch");
         cache.put(sid, deps);

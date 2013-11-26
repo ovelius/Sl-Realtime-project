@@ -1,4 +1,4 @@
-<%@  page language="java" import="se.poochoo.*" contentType="text/html; charset=ISO-8859-1"
+<%@  page language="java" import="se.poochoo.*, se.locutus.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -31,7 +31,7 @@ $(document).ready(function(){
 </head>
 <body>
 <h1><a href="./start.jsp" target="content">Poo choo</a></h1>
-<h2>SL API failure ratio: <%=Statistics.ratio("failedDepartureFetch", "successfulDepartureFetch") %></h2>
+<h2>SL API failure percent: <%=SynchronousDataFetcher.getFailureRate()%></h2>
 <ul>
   <li><a href="./requesttracker.jsp" target="content">Recent requests</a></li>
   <li><a href="./scorekeeper.jsp" target="content">Dynamic variable values</a></li>

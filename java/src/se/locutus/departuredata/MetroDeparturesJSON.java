@@ -28,9 +28,11 @@ public class MetroDeparturesJSON extends MetroDepartures {
         for (int i = 0; i < departuresJSON.length(); i++) {
           MetroDepartureJSON departure = new MetroDepartureJSON(
               departuresJSON.getJSONObject(i), stopAreaName == null);
-          departures.add(departure);
-          if (departure.hasStopAreaName()) {
-            stopAreaName = departure.getStopAreaName();
+          if (departure.isValid()) {
+            departures.add(departure);
+            if (departure.hasStopAreaName()) {
+              stopAreaName = departure.getStopAreaName();
+            }
           }
         }
       }
@@ -38,9 +40,11 @@ public class MetroDeparturesJSON extends MetroDepartures {
       if (singleMetro != null) {
         MetroDepartureJSON departure = new MetroDepartureJSON(
             singleMetro, stopAreaName == null);
-        departures.add(departure);
-        if (departure.hasStopAreaName()) {
-          stopAreaName = departure.getStopAreaName();
+        if (departure.isValid()) {
+          departures.add(departure);
+	      if (departure.hasStopAreaName()) {
+            stopAreaName = departure.getStopAreaName();
+          }
         }
       }
     }

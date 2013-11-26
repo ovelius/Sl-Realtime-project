@@ -23,4 +23,9 @@ public class MetroDepartureJSON extends MetroDeparture {
     color = ColorAdapter.getColorForMetro(json.optString("GroupOfLine"));
     setProperties();
   }
+
+  @Override
+  public boolean isValid() {
+	  return !"{}".equals(DisplayRow1);
+  }
 }
