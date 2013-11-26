@@ -16,6 +16,7 @@ public class RowItem {
             listItem.getDepartureTime(),
             listItem.getStopName(),
             listItem.getDepartureName(),
+            listItem.hasRealtime() ? listItem.getRealtime() : false,
             listItem.hasDepartureMessage() ? listItem.getDepartureMessage() : null,
             listItem.hasScore() ? listItem.getScore().toString() : null);
     }
@@ -42,16 +43,18 @@ public class RowItem {
     private int typeImage;
     private String timeText;
     private String stationText;
+    private boolean realtimeBoolean;
     private String directionText;
     private String messageText;
     private String rowDebugText;
 
-    public RowItem(int colorInt, int typeImage, String timeText, String stationText, String directionText, String messageText, String rowDebugText) {
+    public RowItem(int colorInt, int typeImage, String timeText, String stationText, String directionText, boolean realtimeBoolean, String messageText, String rowDebugText) {
         this.colorInt = colorInt;
         this.typeImage = typeImage;
         this.timeText = timeText;
         this.stationText = stationText;
         this.directionText = directionText;
+        this.realtimeBoolean = realtimeBoolean;
         this.messageText = messageText;
         this.rowDebugText = rowDebugText;
     }
@@ -84,6 +87,9 @@ public class RowItem {
     }
     public void setstationText(String stationText) {
         this.stationText = stationText;
+    }
+    public boolean getrealtimeBoolean() {
+        return realtimeBoolean;
     }
     public String getmessageText() {
         return messageText;

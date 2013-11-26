@@ -4,7 +4,6 @@
     <string name="app_name">SL Appen</string>
     <string name="hello_world">Hello world!</string>
 
-
     <string name="action_search">Search</string>
     <string name="action_settings">Settings</string>
     <string name="action_about">About</string>
@@ -42,6 +41,8 @@
     <string name="betaDialogButtonRight">Send</string>
 
     <string name="departureDialogButtonLeft">App</string>
+    <string name="is_realtime">Is realtime</string>
+    <string name="not_realtime">Isn\'t realtime</string>
 
     <string name="demotedButtonText">Demoted - Undo?</string>
 

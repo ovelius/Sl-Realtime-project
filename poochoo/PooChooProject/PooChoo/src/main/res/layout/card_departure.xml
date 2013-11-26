@@ -26,14 +26,22 @@
             android:layout_alignParentTop="true"
             android:src="@drawable/card_unknown" />
 
-
+        <ImageView
+            android:id="@+id/realtimedeparturecardimage"
+            android:layout_toRightOf="@+id/typeimage"
+            android:layout_alignBottom="@id/typeimage"
+            android:layout_alignTop="@+id/timetext"
+            android:src="@drawable/icon_realtime_off"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp"/>
 
         <TextView
             android:id="@+id/timetext"
             style="@android:style/TextAppearance.Holo.Medium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_toRightOf="@+id/typeimage"
+            android:layout_toRightOf="@+id/realtimedeparturecardimage"
             android:layout_alignBottom="@id/typeimage"
             android:layout_marginLeft="8dp"
             android:singleLine="true"

@@ -6,13 +6,21 @@
     android:paddingRight="5dp"
     >
 
+    <RelativeLayout
+        android:id="@+id/dialogDepartureMainLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_centerVertical="true"
+        >
+
     <TextView
         android:id="@+id/dialogTimeText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         style="@android:style/TextAppearance.Holo.Large"
         android:layout_alignParentLeft="true"
-        android:layout_centerVertical="true"
+        android:layout_alignParentTop="true"
         android:text="2min"
         />
 
@@ -23,9 +31,30 @@
         android:src="@drawable/button_share"
         android:background="@null"
         android:layout_centerVertical="true"
-
         android:layout_alignParentRight="true"
-        android:onClick="shareAction"/>
+        android:onClick="shareAction"
+        />
+
+
+        <TextView
+            android:id="@+id/dialogRealtimeText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@android:style/TextAppearance.Holo.Small"
+            android:layout_below="@+id/dialogTimeText"
+            android:layout_toRightOf="@+id/dialogRealtimeImage"
+            android:text="Isn't realtime"
+            />
+
+    <ImageView
+        android:id="@+id/dialogRealtimeImage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/icon_realtime_off"
+        android:layout_alignParentLeft="true"
+        android:layout_alignBottom="@id/dialogRealtimeText"
+        android:layout_alignTop="@id/dialogRealtimeText" />
+    </RelativeLayout>
 
     <TextView
         android:id="@+id/dialogMessageText"
@@ -34,7 +63,7 @@
         android:textColor="@color/black"
         android:text="Message placeholer for short messages, no messages and really long messages"
         android:layout_alignParentLeft="true"
-        android:layout_below="@id/shareDeparture"
+        android:layout_below="@id/dialogDepartureMainLayout"
         />
     <TextView
         android:id="@+id/dialogDebugText"

@@ -33,6 +33,7 @@ public class DepartureCard extends Card implements View.OnClickListener {
                 listItem.getDepartureTime(),
                 listItem.getStopName(),
                 listItem.getDepartureName(),
+                listItem.hasRealtime() ? listItem.getRealtime() : false,
                 listItem.hasDepartureMessage() ? listItem.getDepartureMessage() : null,
                 listItem.hasScore() ? listItem.getScore().toString() : null,
                 listItem.hasDepartureColor() ? listItem.getDepartureColor() : null);
@@ -48,6 +49,7 @@ public class DepartureCard extends Card implements View.OnClickListener {
     private String timeText;
     private String stationText;
     private String directionText;
+    private Boolean realtimeBoolean;
     private String messageText;
     private String rowdebugtext;
     private int departureColor;
@@ -60,6 +62,7 @@ public class DepartureCard extends Card implements View.OnClickListener {
             String timetext,
             String stationtext,
             String directiontext,
+            Boolean realtimeboolean,
             String messagetext,
             String rowdebugtext,
             int departurecolor){
@@ -67,6 +70,7 @@ public class DepartureCard extends Card implements View.OnClickListener {
         this.timeText = timetext;
         this.stationText = stationtext;
         this.directionText = directiontext;
+        this.realtimeBoolean = realtimeboolean;
         this.messageText = messagetext;
         this.rowdebugtext = rowdebugtext;
         this.departureColor = departurecolor;
@@ -83,6 +87,11 @@ public class DepartureCard extends Card implements View.OnClickListener {
         ((TextView) view.findViewById(R.id.timetext)).setText(timeText);
         ((TextView) view.findViewById(R.id.stationtext)).setText(stationText);
         ((TextView) view.findViewById(R.id.directiontext)).setText(directionText);
+        if (realtimeBoolean == true) {
+            ((ImageView) view.findViewById(R.id.realtimedeparturecardimage)).setImageResource(R.drawable.icon_realtime_on);
+        } else {
+            ((ImageView) view.findViewById(R.id.realtimedeparturecardimage)).setImageResource(R.drawable.icon_realtime_off);
+        }
         if(messageText == null){
             ((TextView) view.findViewById(R.id.messagetext)).setVisibility(View.GONE);
         } else {

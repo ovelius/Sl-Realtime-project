@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import java.util.ArrayList;
@@ -19,6 +20,8 @@ public class ListAdapter extends BaseAdapter {
 
     private static class ViewHolder {
         TextView dialogTimeTextView;
+        ImageView dialogRealtimeImage;
+        TextView dialogRealtimeText;
         TextView dialogMessageTextView;
         TextView dialogDebugTextView;
     }
@@ -37,6 +40,8 @@ public class ListAdapter extends BaseAdapter {
             convertView = layoutInflater.inflate(R.layout.dialog_departure_row, null);
             holder = new ViewHolder();
             holder.dialogTimeTextView = (TextView) convertView.findViewById(R.id.dialogTimeText);
+            holder.dialogRealtimeImage = (ImageView) convertView.findViewById(R.id.dialogRealtimeImage);
+            holder.dialogRealtimeText = (TextView) convertView.findViewById(R.id.dialogRealtimeText);
             holder.dialogMessageTextView = (TextView) convertView.findViewById(R.id.dialogMessageText);
             holder.dialogDebugTextView = (TextView) convertView.findViewById(R.id.dialogDebugText);
             convertView.setTag(holder);
@@ -44,7 +49,17 @@ public class ListAdapter extends BaseAdapter {
             holder = (ViewHolder) convertView.getTag();
         }
         ListViewRow listViewRow = (ListViewRow)listData.get(position);
+
         holder.dialogTimeTextView.setText(listViewRow.getdialogTimeTextString());
+
+        if (listViewRow.getdialogRealtimeBoolean()){
+            holder.dialogRealtimeImage.setImageResource(R.drawable.icon_realtime_on);
+            holder.dialogRealtimeText.setText(R.string.is_realtime);
+        } else {
+            holder.dialogRealtimeImage.setImageResource(R.drawable.icon_realtime_off);
+            holder.dialogRealtimeText.setText(R.string.not_realtime);
+        }
+
         holder.dialogMessageTextView.setText(listViewRow.getdialogMessageTextString());
         holder.dialogDebugTextView.setText(listViewRow.getdialogDebugTextString());
         return convertView;

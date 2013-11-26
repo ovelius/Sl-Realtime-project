@@ -29,6 +29,8 @@ public class CustomBaseAdapter extends BaseAdapter {
         row.setTextViewText(R.id.directiontext, item.getdirectionText());
         row.setTextViewText(R.id.stationtext, item.getstationText());
 
+        row.setImageViewResource(R.id.realtimewidgetimage, item.getrealtimeBoolean() ? R.drawable.icon_realtime_on: R.drawable.icon_realtime_off);
+
         if(item.getmessageText() == null){
             row.setViewVisibility(R.id.messagetext, View.GONE);
         }else{
@@ -56,6 +58,7 @@ public class CustomBaseAdapter extends BaseAdapter {
         ImageView typeImage;
         TextView timeText;
         TextView stationText;
+        ImageView realtimeWidgetImage;
         TextView directionText;
         TextView messageText;
         TextView rowDebugText;
@@ -71,6 +74,7 @@ public class CustomBaseAdapter extends BaseAdapter {
             holder.widgetDepartureColor = (Button) convertView.findViewById(R.id.widgetdeparturecolor);
             holder.directionText = (TextView) convertView.findViewById(R.id.directiontext);
             holder.stationText = (TextView) convertView.findViewById(R.id.stationtext);
+            holder.realtimeWidgetImage = (ImageView) convertView.findViewById(R.id.realtimewidgetimage);
             holder.messageText = (TextView) convertView.findViewById(R.id.messagetext);
             holder.timeText = (TextView) convertView.findViewById(R.id.timetext);
             holder.typeImage = (ImageView) convertView.findViewById(R.id.typeimage);
@@ -85,6 +89,8 @@ public class CustomBaseAdapter extends BaseAdapter {
 
         holder.directionText.setText(rowItem.getdirectionText());
         holder.stationText.setText(rowItem.getstationText());
+
+        holder.realtimeWidgetImage.setImageResource( rowItem.getrealtimeBoolean() ? R.drawable.icon_realtime_on: R.drawable.icon_realtime_off);
 
         if(rowItem.getmessageText() == null){
             holder.messageText.setVisibility(View.GONE);
