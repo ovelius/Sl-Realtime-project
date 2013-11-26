@@ -103,7 +103,7 @@
         android:layout_alignParentBottom="true"
         android:layout_alignParentLeft="true"
         android:id="@+id/versionImage"
-        android:src="@drawable/alpha"
+        android:src="@drawable/beta"
         android:onClick="trainPressed"/>
 
 </RelativeLayout>
