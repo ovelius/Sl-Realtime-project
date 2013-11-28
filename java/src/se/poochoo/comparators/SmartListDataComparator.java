@@ -19,7 +19,7 @@ import se.poochoo.proto.Messages.SmartListData;
 
 public class SmartListDataComparator implements Comparator<SmartListData.Builder> {
 
-  private static final int MINIUM_SCORE_FOR_INCLUSION = -(Integer.MAX_VALUE / 0xFF);
+  public static final int MINIUM_SCORE_FOR_INCLUSION = -(Integer.MAX_VALUE / 0xFFFF);
   private SelectionTypeMap selectionTypeMap;
   private final SelectionDeviceData deviceData;
   private final SearchQuery searchQuery;
@@ -135,8 +135,8 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
       record.getDisplayItemBuilder().setScore(scoreBuilder);
     }
     if (totalScore < MINIUM_SCORE_FOR_INCLUSION) {
-      // Clearing the record invalidates it.
-      record.clear();
+      // Clearing the displayItem invalidates the record.
+      record.clearDisplayItem();
     }
     return totalScore;
   }
