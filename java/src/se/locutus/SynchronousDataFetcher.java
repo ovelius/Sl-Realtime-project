@@ -24,7 +24,7 @@ import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 
 public class SynchronousDataFetcher {
-  private static final int OVERFLOW = 50;
+  private static int OVERFLOW = 50;
   private static int loaded = 0;
   private static int failed = 0;
   // Singleton instances.
@@ -187,8 +187,9 @@ public class SynchronousDataFetcher {
 
   private void count(boolean fail) {
     if (loaded >= OVERFLOW) {
-    	loaded = 0;
-    	failed = 0;
+      loaded = 0;
+      failed = 0;
+      OVERFLOW = VariableValues.getCurrentScoreFor(Variable.OVERFLOW_REQUEST_FAILURE_RATIO);
     }
     loaded++;
     if (fail) {

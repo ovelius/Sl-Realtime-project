@@ -58,6 +58,7 @@ public class VariableValues {
     BUS_COLOR_BLUE(VariableType.INTEGER, 0xFF0000FF, "The color to use for blue buses"),
     BUS_COLOR_RED(VariableType.INTEGER, 0x00FF0000, "The color to use for red buses"),
 
+    OVERFLOW_REQUEST_FAILURE_RATIO(VariableType.INTEGER, 100, "The value for overflowing the request failure ratio counter"),
     RETURN_UNIQUE_DEPARTURES(VariableType.BOOLEAN, 0, "If we should make sure the list contains unique departures before being sent to the client"),
     POPULATE_WITH_DEVIATION_DATA(VariableType.BOOLEAN, 0, "If we should send deviation data with each list data item"),
     USE_JSON_DEPARTURES(VariableType.BOOLEAN, 0, "If we should use JSON when fetching departures from SL. Experimental."),

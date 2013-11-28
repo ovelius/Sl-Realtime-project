@@ -96,6 +96,11 @@ public class SmartRequestHandler {
     Set<DataSelector> uniqueSelectors = Sets.newHashSet();
     int maxItems = VariableValues.getCurrentScoreFor(Variable.MAX_LIST_ITEMS);
     for (SmartListData.Builder smartListDataItem : sortedListData) {
+      if (!smartListDataItem.hasSelector()
+          || !smartListDataItem.hasDisplayItem()) {
+        // Make sure never to send bad data to the client.
+        continue;
+      }
       if (response.getListDataCount() >= maxItems) {
         break;
       }
