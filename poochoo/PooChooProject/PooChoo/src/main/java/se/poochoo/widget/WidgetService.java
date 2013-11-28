@@ -153,8 +153,13 @@ public class WidgetService extends RemoteViewsService implements
         this.userTriggered = true;
         RemoteViews views = new RemoteViews(this.getPackageName(), R.layout.widget);
         AppWidgetManager manager = AppWidgetManager.getInstance(this);
-        views.setViewVisibility(R.id.widgetUpdate, View.GONE);
-        views.setViewVisibility(R.id.widgetLoading, View.VISIBLE);
+        if (needsUpdate()) {
+          views.setViewVisibility(R.id.widgetUpdate, View.GONE);
+          views.setViewVisibility(R.id.widgetLoading, View.VISIBLE);
+        } else {
+          views.setViewVisibility(R.id.widgetUpdate, View.GONE);
+          views.setViewVisibility(R.id.widgetLoading, View.GONE);
+        }
         manager.notifyAppWidgetViewDataChanged(id, R.id.widgetList);
         manager.partiallyUpdateAppWidget(id, views);
         setTimer();
