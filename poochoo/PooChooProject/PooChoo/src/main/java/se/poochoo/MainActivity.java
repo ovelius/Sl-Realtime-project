@@ -1,8 +1,6 @@
 package se.poochoo;
 
 import android.app.Activity;
-import android.app.SearchManager;
-import android.content.Context;
 import android.content.Intent;
 import android.content.IntentSender;
 import android.content.SharedPreferences;
@@ -11,12 +9,10 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.preference.PreferenceManager;
-import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.ProgressBar;
 import android.widget.SearchView;
 import android.widget.Toast;
 
@@ -44,6 +40,7 @@ public class MainActivity extends Activity implements
     private LocationClient locationClient;
     private String currentSearchQuery;
     private String lastPerformedSearch;
+    private long nextAllowedSearch = 0;
     @Deprecated
     private SelectionUserDataSource dataStore;
     private boolean debugSetting;
@@ -153,6 +150,7 @@ public class MainActivity extends Activity implements
                     cardHelper.clearCards();
                 } else if (newText.length() >= SEARCH_MIN_QUERY_LENGTH) {
                     // User is typing new characters, schedule search with some delay.
+                    nextAllowedSearch = System.currentTimeMillis() + SEARCH_QUERY_TYPE_DELAY;
                     lastPerformedSearch = null;
                     preformSearchLater();
                 } else if (newText.length() < SEARCH_MIN_QUERY_LENGTH){
@@ -307,6 +305,10 @@ public class MainActivity extends Activity implements
         handler.postDelayed(new Runnable() {
             @Override
             public void run() {
+                // Only allow fresh queries.
+                if (System.currentTimeMillis() >= nextAllowedSearch) {
+                    return;
+                }
                 // Check that there is a search query.
                 if (currentSearchQuery != null && currentSearchQuery.length() >= SEARCH_MIN_QUERY_LENGTH) {
                   // Make sure not to perform search twice for the same query.
