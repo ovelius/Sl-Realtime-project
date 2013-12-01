@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="se.poochoo"
     android:versionCode="9"
-    android:versionName="Alphonse Mephisto (Alpha)">
+    android:versionName="Barbrady (Beta)">
 
     <uses-sdk
         android:minSdkVersion="14"
@@ -51,7 +51,6 @@
     </compatible-screens>
 
     <application
-        android:debuggable="false"
         android:allowBackup="true"
         android:icon="@drawable/icon_traffic_bus"
         android:label="@string/app_name"
