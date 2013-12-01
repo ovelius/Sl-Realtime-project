@@ -1,15 +1,12 @@
 package se.poochoo.cardsui;
 
 import android.os.CountDownTimer;
-import android.util.Log;
-import android.view.View;
 
 import com.fima.cardsui.views.CardUI;
 
 import java.util.List;
 
-import se.poochoo.proto.Messages.ListItem;
-import se.poochoo.proto.Messages.SmartListData;
+import se.poochoo.R;
 
 /**
  * Created by Erik on 2013-10-13.
@@ -20,7 +17,7 @@ public class CardTicker {
     private final static int SECONDS_ABOUT_TO_DEPART = 45;
     private final static int SECONDS_DEPARTED = 0;
     private final static int SECONDS_REMOVE_CARD = 0;
-    private final static String REMOVE = "remove";
+    private final static String INVALIDATE = "invalidate_card";
 
     private final List<DepartureCard> listItems;
     private final long loadTime;
@@ -83,14 +80,14 @@ public class CardTicker {
         int currentMinutes = card.getMinutesLeft();
         int newSeconds = currentSeconds - secDiff;
         int newMinutes = newSeconds / 60;
-        // TODO: i18n strings!
+
         if (newSeconds < SECONDS_REMOVE_CARD) {
-          card.setTimeText("Departed");
-          return REMOVE;
+          card.setTimeText(helper.getI18nString(R.string.tickerDepartured));
+          return INVALIDATE;
         } else if (newSeconds <= SECONDS_DEPARTED) {
-          return "Departed";
+          return helper.getI18nString(R.string.tickerDepartured);
         } else if (newSeconds <= SECONDS_ABOUT_TO_DEPART) {
-          return "About to depart";
+          return helper.getI18nString(R.string.tickerAboutToDepart);
         } else if (newMinutes != currentMinutes && newMinutes > 0 && currentDepartureTime.contains(" ")) {
            // Tick down the minutes.
            card.setMinutesLeft(newMinutes);
@@ -104,7 +101,7 @@ public class CardTicker {
         int secondsLeft = card.getListData().getDisplayItem().getSecondsLeft();
         long now = System.currentTimeMillis();
         String newDepartureTime = getTickedDepartureTime(card, secondsLeft, now);
-        if (REMOVE.equals(newDepartureTime)) {
+        if (INVALIDATE.equals(newDepartureTime)) {
           markDepartureCardAsDeparted(card);
           return true;
         } else if (newDepartureTime != null) {

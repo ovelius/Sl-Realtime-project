@@ -2,7 +2,6 @@
 <resources>
 
     <string name="app_name">SL Appen</string>
-    <string name="hello_world">Hello world!</string>
 
     <string name="action_search">Search</string>
     <string name="action_settings">Settings</string>
@@ -26,6 +25,10 @@
     <string name="image">Image thumbnail</string>
     <string name="title">title</string>
 
+
+    <string name="tickerAboutToDepart">About to depart</string>
+    <string name="tickerDepartured">Departed</string>
+
     <string name="title_activity_main">CardsUI</string>
     <string name="desc">Description</string>
     <string name="overflow">Menu Overflow</string>
@@ -41,7 +44,7 @@
     <string name="betaDialogButtonRight">Send</string>
 
     <string name="departureDialogButtonLeft">App</string>
-    <string name="is_realtime">Is realtime</string>
+    <string name="is_realtime">Realtime</string>
     <string name="not_realtime">Isn\'t realtime</string>
 
     <string name="demotedButtonText">Demoted - Undo?</string>

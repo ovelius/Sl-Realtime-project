@@ -317,4 +317,8 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
             ticker.stop();
         }
     }
+
+    public String getI18nString(int id) {
+        return activity.getString(id);
+    }
 }
