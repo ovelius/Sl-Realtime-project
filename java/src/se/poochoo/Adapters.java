@@ -142,6 +142,7 @@ public class Adapters {
     addAfterChecks(list, SmartListData.newBuilder()
         .setSelector(dataSelectorForMetroDeparture(sid, departure.getLine1().hashCode()))
         .setDisplayItem(ListItem.newBuilder()
+            .setRealtime(departure.isRealTime())
             .setDepartureColor(departure.getColor())
             .setStopName(stopName)
             .setDepartureName(departure.getLine1())
@@ -155,7 +156,9 @@ public class Adapters {
       ListItem.Builder listItem = fromMatcher(m);
       String line1 = listItem.getDepartureName();
       int minutes = 0;
+      boolean realtimeMinutes = false;
       if (listItem.getDepartureTime().contains(" ")) {
+        realtimeMinutes = !listItem.getDepartureTime().endsWith(".");
         minutes = Integer.parseInt(listItem.getDepartureTime().split(" ")[0]);
       }
       hhmm = hoursAndMinutesFromTimeStamp(createTime + (minutes * 1000 *60));
@@ -163,6 +166,7 @@ public class Adapters {
       addAfterChecks(list, SmartListData.newBuilder()
           .setSelector(dataSelectorForMetroDeparture(sid, line1.hashCode()))
           .setDisplayItem(listItem
+              .setRealtime(realtimeMinutes)
               .setDepartureColor(departure.getColor())
               .setDepartureTime(departureTime)
               .setStopName(stopName)
@@ -180,6 +184,7 @@ public class Adapters {
       addAfterChecks(list, SmartListData.newBuilder()
           .setSelector(dataSelectorForMetroDeparture(sid, line1.hashCode()))
           .setDisplayItem(listItem
+              .setRealtime(false)
               .setDepartureColor(departure.getColor())
               .setStopName(stopName)
               .setDepartureTime(departureTime)
