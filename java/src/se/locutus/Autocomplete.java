@@ -2,6 +2,7 @@ package se.locutus;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.junit.Test;
@@ -12,13 +13,14 @@ import se.locutus.db.TrafficTypes;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.ContentLoader;
 import se.locutus.util.Debug;
+import se.poochoo.Statistics;
 
 import com.google.gson.Gson;
 
 public class Autocomplete {
 
   public static final String URL = "http://sl.se/UI/Additions/GetHafasSuggestions.ashx?tpl=suggest2json&REQ0JourneyStopsS0A=7&REQ0JourneyStopsB=12&js=true&&REQ0JourneyStopsS0G=";
-  private HashMap<String,ArrayList<String>> cache = new HashMap<String,ArrayList<String> >();
+  private HashMap<String, List<String>> cache = new HashMap<String, List<String> >();
 
   public static String toSid(String s) {
     int start = s.indexOf("@L=");
@@ -52,7 +54,7 @@ public class Autocomplete {
     HashMap<String,ArrayList>  m = g.fromJson(data, HashMap.class);
     ArrayList list = m.get("suggestions");
 
-    ArrayList<String> suggestions = new ArrayList<String>();
+    List<String> suggestions = new ArrayList<String>();
 
     for( int i = 0; i< list.size(); i++) {
       Map values = (Map)list.get(i);
@@ -65,6 +67,7 @@ public class Autocomplete {
       try {
        sid = Long.parseLong( toSid((String)values.get("id")));
       } catch (java.lang.NumberFormatException e) {
+        Statistics.report("errorExtractingSidFromSl");
         continue;
       }
       b.append("'sid':'"+sid+"',");
@@ -86,12 +89,37 @@ public class Autocomplete {
       } else {
         suggestions.add(b.toString());
       }
-
-
     }
     loader.shutdown();
+    if (suggestions.isEmpty()) {
+      Statistics.report("emptySuggestionsFromSl");
+      suggestions = loadFromDbFallBack(q, trafficType);
+    }
+    if (!suggestions.isEmpty()) {
+      Statistics.report("emptySuggestionsFromSlLoadedFromFallback");
+    }
     cache.put(key, suggestions);
     map.put("suggestions", suggestions);
+  }
+
+  private List<String> loadFromDbFallBack(String query, int trafficType) {
+    ArrayList<PositionMapping> positions = PositionQuery.searchStopsByName(query, 10);
+    ArrayList<String> suggestions = new ArrayList<String>();
+    for (PositionMapping mapping : positions) {
+      StringBuilder b = new StringBuilder();
+      b.append("{'name':'"+mapping.getName()+"', ");
+      b.append("'sid':'"+mapping.getSid()+"',");
+      b.append("'type':'1'}");
+      if( trafficType == 1 && mapping != null) {
+        if(mapping.hasTrafficType(TrafficTypes.TrafficType.METRO) ||
+            !mapping.hasTrafficType(TrafficType.METRO_CHECKED)) {
+          suggestions.add(b.toString());
+        }
+      } else {
+        suggestions.add(b.toString());
+      }
+    }
+    return suggestions;
   }
 
   @SuppressWarnings({ "rawtypes", "unchecked" })
@@ -113,15 +141,11 @@ public class Autocomplete {
       return null;
   }
 
-  @Test
-  public void test() {
-    /*
+  public static void main(String[] s) {
     Debug.enable();
     HashMap<String, Object> m = new HashMap<String, Object>();
-    buildSuggestions("Kista", m, 3);
+    new Autocomplete().buildSuggestions("Kis", m, 3);
     System.err.println(m.toString());
-    PositionMapping mapping = new PositionMapping()
-    */
   }
 
 }
