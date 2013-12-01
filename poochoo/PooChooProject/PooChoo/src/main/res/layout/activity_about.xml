@@ -65,7 +65,6 @@
         android:text="@string/privacyPolicyText"
         style="@android:style/TextAppearance.Holo.Medium"
         />
-    privacyPolicyVersion
     <Button
         android:id="@+id/privacyPolicyButton"
         android:layout_width="fill_parent"
