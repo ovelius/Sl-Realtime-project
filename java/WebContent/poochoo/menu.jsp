@@ -1,3 +1,4 @@
+<%@page import="se.poochoo.VariableValues.Variable"%>
 <%@  page language="java" import="se.poochoo.*, se.locutus.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
@@ -32,6 +33,7 @@ $(document).ready(function(){
 <body>
 <h1><a href="./start.jsp" target="content">Poo choo</a></h1>
 <h2>SL API failure percent: <%=SynchronousDataFetcher.getFailureRate()%></h2>
+<h2>Based on samples of <%=VariableValues.getCurrentScoreFor(Variable.OVERFLOW_REQUEST_FAILURE_RATIO)%> requests</h2>
 <ul>
   <li><a href="./requesttracker.jsp" target="content">Recent requests</a></li>
   <li><a href="./scorekeeper.jsp" target="content">Dynamic variable values</a></li>

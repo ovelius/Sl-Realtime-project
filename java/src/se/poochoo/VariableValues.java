@@ -6,6 +6,7 @@ import java.util.Map;
 import se.locutus.db.KeyValueStorage;
 import se.locutus.db.SQLWrapper;
 import se.locutus.util.Debug;
+import se.poochoo.comparators.SmartListDataComparator;
 
 public class VariableValues {
 
@@ -29,7 +30,7 @@ public class VariableValues {
     SCORE_PER_KM(VariableType.SCORE, 100, "Negative score per KM distance from stop"),
     PROMOTE_SCORE(VariableType.SCORE, 200, "How much a list item is promoted for being the users favorite"),
     PROMOTE_STOP_SCORE(VariableType.SCORE, 150, "How much to promote a stop with favorites when sorting the stop list"),
-    DEMOTE_SCORE(VariableType.SCORE, -200, "How much a list item is demoted for have been swiped away by the user"),
+    DEMOTE_SCORE(VariableType.SCORE, -200, "How much a list item is demoted for have been swiped away by the user. If below " + SmartListDataComparator.MINIUM_SCORE_FOR_INCLUSION + " departure will not show at all"),
     SCORE_PER_MINUTE(VariableType.SCORE, 20, "Negative score per minute for when the departure departs"),
 
     SCORE_METRO(VariableType.SCORE, 200, "When selecting stops, the stops with metro will be promoted this much"),
