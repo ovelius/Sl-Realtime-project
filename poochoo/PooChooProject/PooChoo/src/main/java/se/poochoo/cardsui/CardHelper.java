@@ -282,11 +282,8 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
 
     private void setRefreshActionMenuState(final boolean isRefreshing) {
         if (activityMenu != null) {
-
             final MenuItem refreshItem = activityMenu.findItem(R.id.action_refresh);
-
             View dataLoadProgress = activity.findViewById(R.id.dataLoadProgress);
-
             if (refreshItem != null) {
                 if (isRefreshing) {
                     refreshItem.setActionView(R.layout.menu_refresh_anim);
