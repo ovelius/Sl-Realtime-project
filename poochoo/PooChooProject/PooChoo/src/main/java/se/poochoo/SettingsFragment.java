@@ -15,8 +15,8 @@ public  class SettingsFragment extends PreferenceFragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        boolean debugRelease = BuildConfig.DEBUG;
         addPreferencesFromResource(R.xml.preferences);
-
         dataStore = new SelectionUserDataSource(this.getActivity());
         dataStore.open();
 
@@ -39,6 +39,13 @@ public  class SettingsFragment extends PreferenceFragment {
                 return true;
             }
         });
+        if (!debugRelease) {
+            hidePref("preference_debug");
+            hidePref("swipe_factor");
+        }
     }
 
+    private void hidePref(String pref) {
+        getPreferenceScreen().removePreference(this.findPreference(pref));
+    }
 }
