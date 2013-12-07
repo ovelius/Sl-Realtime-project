@@ -27,13 +27,13 @@ public class SynchronousDataFetcher {
   private static int OVERFLOW = 50;
   private static int loaded = 0;
   private static int failed = 0;
+  private static double failureRate = -1.0;
   // Singleton instances.
   private static SynchronousDataFetcher departureFetcher = new SynchronousDataFetcher(false);
   private static SynchronousDataFetcher metroFetcher = new SynchronousDataFetcher(true);
 
   public static double getFailureRate() {
-    if (loaded == 0) return 0;
-    return (100*failed) / (loaded*1.0);
+    return failureRate;
   }
 
   public static SynchronousDataFetcher getDepartureInstance() {
@@ -187,6 +187,7 @@ public class SynchronousDataFetcher {
 
   private void count(boolean fail) {
     if (loaded >= OVERFLOW) {
+      failureRate = (100*failed) / (loaded*1.0);
       loaded = 0;
       failed = 0;
       OVERFLOW = VariableValues.getCurrentScoreFor(Variable.OVERFLOW_REQUEST_FAILURE_RATIO);
