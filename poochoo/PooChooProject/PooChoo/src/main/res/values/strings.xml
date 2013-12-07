@@ -74,4 +74,7 @@
     <string name="cabCardText">Order a cab from Taxi Stockholm</string>
     <string name="cabCardTextConfirm">Are you sure you want to call a Cab?</string>
     <string name="cabCardTextConfirmLocation">Your approximately location is %1$s</string>
+
+    <string name="card_guide_string">Swype me away!</string>
+
 </resources>

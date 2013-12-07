@@ -107,12 +107,12 @@
             android:orientation="horizontal">
 
             <Button
-            android:id="@+id/dialogDepartureApp"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-           android:background="?android:attr/selectableItemBackground"
-            android:text="@string/departureDialogButtonLeft"
-            android:onClick="appClick"
+                android:id="@+id/dialogDepartureApp"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="?android:attr/selectableItemBackground"
+                android:text="@string/departureDialogButtonLeft"
+                android:onClick="appClick"
                 android:layout_weight="0.1"
                 android:visibility="gone"
                 />
@@ -124,15 +124,15 @@
                 android:layout_marginTop="1dip"
                 android:background="?android:attr/dividerVertical"/>
 
-        <Button
-            android:id="@+id/dialogDepartureOk"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:background="?android:attr/selectableItemBackground"
-            android:text="@android:string/ok"
-            android:onClick="okClick"
-            android:layout_weight="0.1"
-            />
+            <Button
+                android:id="@+id/dialogDepartureOk"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:background="?android:attr/selectableItemBackground"
+                android:text="@android:string/ok"
+                android:onClick="okClick"
+                android:layout_weight="0.1"
+                />
         </LinearLayout>
     </RelativeLayout>
 

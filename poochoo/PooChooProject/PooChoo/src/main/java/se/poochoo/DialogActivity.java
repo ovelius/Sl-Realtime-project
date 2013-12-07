@@ -9,6 +9,7 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -179,5 +180,22 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         startActivity(sendIntent);
 
     }
+
+    public void dialogActions (View view){
+            LinearLayout dialogActionsHolder = (LinearLayout)view.findViewById(R.id.dialogActionsHolder);
+            ImageView dialogActionsSwitcher = (ImageView)view.findViewById(R.id.dialogActionsSwitcher);
+            if (dialogActionsHolder.getVisibility() == View.GONE){
+                    dialogActionsHolder.setVisibility(View.VISIBLE);
+                    dialogActionsSwitcher.setImageResource(R.drawable.show_toggle);
+                } else {
+                    dialogActionsHolder.setVisibility(View.GONE);
+                    dialogActionsSwitcher.setImageResource(R.drawable.show_toggle);
+                }
+
+                }
+
+    public void remindAction (View view){
+                    Toast.makeText(DialogActivity.this, "Soon you will be able to get reminded, maybe! :D", Toast.LENGTH_SHORT).show();
+        }
 
 }

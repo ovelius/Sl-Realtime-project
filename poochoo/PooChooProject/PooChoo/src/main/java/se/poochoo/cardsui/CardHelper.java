@@ -48,7 +48,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
     public static final int DEPARTURE_DIALOG = 0xdead + 1;
 
     private final CardUI cardUI;
-    private final Activity activity; // Should be just Activity.
+    private final Activity activity;
     private final LocationClient locationClient;
     private final SelectionUserDataSource dataStore;
     private RequestProvider requestProvider;
@@ -141,6 +141,12 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
         cardUI.addCard(taxiCard);
     }
 
+    //Add first time help-guide-demo-card stfu
+    public void addGuideCard() {
+        GuideCard guideCard = new GuideCard(activity);
+        cardUI.addCard(guideCard);
+        }
+
     /**
      * Refresh the promotion status for all cards matching the departure.
      * @param selector
@@ -205,6 +211,9 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
 
         listItems = new ArrayList<DepartureCard>();
         cardUI.clearCards();
+        if(DialogHelper.shouldHandleOneTimeEvent(activity, R.string.card_guide_string, 1)){
+            addGuideCard();
+        }
         CardStackBuilder cardStackBuilder = new CardStackBuilder(cardUI)
                 .setClickListener(this)
                 .setSwipeListener(this)
