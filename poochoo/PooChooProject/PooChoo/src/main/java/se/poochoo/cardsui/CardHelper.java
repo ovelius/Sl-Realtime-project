@@ -199,7 +199,6 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
             createErrorCard(NetworkInterface.Status.EMPTY_RESPONSE);
             return;
         }
-        DialogHelper.showToastWithCount(activity, R.string.helpTextSwipe, Toast.LENGTH_LONG, 2);
         // So we can fine tune it.
         SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(activity);
         Float swipeSensitivity = Float.valueOf(sharedPrefs.getString("swipe_factor", "0.01f"));

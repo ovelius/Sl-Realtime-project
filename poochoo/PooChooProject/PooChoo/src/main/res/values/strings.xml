@@ -47,7 +47,7 @@
     <string name="is_realtime">Realtime</string>
     <string name="not_realtime">Isn\'t realtime</string>
 
-    <string name="demotedButtonText">Demoted - Undo?</string>
+    <string name="demotedButtonText">Gone! Undo?</string>
 
     <string name="shareMessage">"Hi! Im headed for %1$s departing in %2$s from %3$s according to SL Appen (http://bit.ly/sl-appen)"</string>
 
@@ -57,13 +57,13 @@
     <string name="errorTextTimeout">"We seem to be having problem talking to the server. Please try again later."</string>
     <string name="errorTextDefault">"We are squaching bugs as they come but seem to have missed this one. Please report or try again later."</string>
 
-    <!-- only for ALPHA, I sure hope so.... -->
-    <string name="helpTextSwipe">Touch stuff you want, SWIPE away stuff you don\'t want. We do the rest.</string>
-    <string name="helpTextStar">Touch the star if you want to see more of this in the future :)</string>
-
     <string name="privacyPolicyTitle">Privacy policy</string>
     <string name="privacyPolicyText">See our privacy policy for answers to questions about what data we send and store and why.</string>
     <string name="privacyPolicyButton">Privacy policy version 1</string>
     <string name="privacyPolicyUrl">https://docs.google.com/document/d/1nFk8jMsLN-EIo6KHZKQk6eeyhaABoEtROgEYdGyD08A</string>
 
+    <string name="clearFavorites">Forget favorite departures</string>
+    <string name="clearFavoritesSummary">Forget about your stared departures</string>
+    <string name="clearRemoved">Forget removed departures</string>
+    <string name="clearRemovedSummary">Forget about all the departures you have swiped away</string>
 </resources>

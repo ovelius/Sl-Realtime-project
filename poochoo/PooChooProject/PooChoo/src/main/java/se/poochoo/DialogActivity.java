@@ -152,7 +152,6 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
     }
 
     private void processServerResponse(SmartResponse response) {
-        DialogHelper.showToastWithCount(this, R.string.helpTextStar, Toast.LENGTH_LONG, 2);
         listData.clear();
         for (SmartListData listDataItem :  response.getListDataList()) {
             listData.add(ListViewRow.fromListItemProto(listDataItem.getDisplayItem()));
