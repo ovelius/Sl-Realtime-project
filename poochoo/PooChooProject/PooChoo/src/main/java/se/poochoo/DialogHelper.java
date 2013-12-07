@@ -6,12 +6,18 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.location.Address;
+import android.location.Geocoder;
 import android.net.Uri;
 import android.preference.PreferenceManager;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Locale;
 
 import se.poochoo.net.NetworkInterface;
 import se.poochoo.proto.Messages;
@@ -62,21 +68,39 @@ public class DialogHelper {
      * Starts the flow allowing the user to call a cab.
      * @param activity
      */
-    public static void showTaxiDialog(final Activity activity) {
+    public static void showTaxiDialog(final Activity activity,
+                                      Messages.SelectionDeviceData.Position position) {
+        String message = null;
+        if (position != null) {
+            Geocoder geocoder = new Geocoder(activity, Locale.getDefault());
+            List<Address> addresses = null;
+            try {
+                addresses = geocoder.getFromLocation(position.getLat(), position.getLng(), 1);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            if (!addresses.isEmpty()) {
+                message = activity.getString(R.string.cabCardTextConfirmLocation, addresses.get(0).getAddressLine(0));
+            }
+        }
+        if (message == null) {
+            message = activity.getString(R.string.cabCardTextConfirm);
+        }
+
         AlertDialog.Builder taxiDialogBuilder = new AlertDialog.Builder(activity);
         taxiDialogBuilder
                 .setCancelable(true)
                 .setIcon(R.drawable.icon_traffic_taxi)
-                .setTitle("Do you really want to call a cab?")
-                        //.setMessage("cabmessage")
-                .setPositiveButton("Yes",new DialogInterface.OnClickListener() {
+                .setTitle(R.string.cabCardTextConfirm)
+                .setMessage(message)
+                .setPositiveButton(R.string.yes, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog,int id) {
                         Intent callTaxiIntent = new Intent(Intent.ACTION_CALL);
                         callTaxiIntent.setData(Uri.parse("tel:08150000"));
                         activity.startActivity(callTaxiIntent);
                     }
                 })
-                .setNegativeButton("No",new DialogInterface.OnClickListener() {
+                .setNegativeButton(R.string.no, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog,int id) {
                         dialog.cancel();
                     }

@@ -173,7 +173,7 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         Intent sendIntent = new Intent();
         sendIntent.setAction(Intent.ACTION_SEND);
         String time = (((TextView)parentLayout.findViewById(R.id.dialogTimeText)).getText().toString());
-        String shareString = getString(R.string.shareMessage,departureName,time, stopName);
+        String shareString = getString(R.string.shareMessage, departureName, time, stopName);
         sendIntent.putExtra(Intent.EXTRA_TEXT, shareString);
         sendIntent.setType("text/plain");
         startActivity(sendIntent);

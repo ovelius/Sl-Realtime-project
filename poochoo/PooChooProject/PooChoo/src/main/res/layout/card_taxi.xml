@@ -21,6 +21,5 @@
             android:layout_centerVertical="true"
             android:layout_toRightOf="@+id/taxiimage"
             android:layout_marginLeft="8dp"
-            android:text="Order a cab from Taxi Stockholm" />
-
+            android:text="@string/cabCardText" />
     </RelativeLayout>

@@ -24,7 +24,7 @@ public  class SettingsFragment extends PreferenceFragment {
         pref.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
             public boolean onPreferenceClick(Preference preference) {
                 dataStore.deleteAllActions(SelectionUserDataSource.SelectionType.PROMOTE);
-                Toast.makeText(getActivity(), "Favorites have been cleared", Toast.LENGTH_SHORT)
+                Toast.makeText(getActivity(), R.string.clearFavoritesCleared, Toast.LENGTH_SHORT)
                         .show();
                 return true;
             }
@@ -34,7 +34,7 @@ public  class SettingsFragment extends PreferenceFragment {
         pref.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
             public boolean onPreferenceClick(Preference preference) {
                 dataStore.deleteAllActions(SelectionUserDataSource.SelectionType.DEMOTE);
-                Toast.makeText(getActivity(), "Demotions have been cleared", Toast.LENGTH_SHORT)
+                Toast.makeText(getActivity(), R.string.clearRemovedCleared, Toast.LENGTH_SHORT)
                         .show();
                 return true;
             }

@@ -2,6 +2,8 @@
 <resources>
 
     <string name="app_name">SL Appen</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
 
     <string name="action_search">Search</string>
     <string name="action_settings">Settings</string>
@@ -64,6 +66,12 @@
 
     <string name="clearFavorites">Forget favorite departures</string>
     <string name="clearFavoritesSummary">Forget about your stared departures</string>
+    <string name="clearFavoritesCleared">Your favorites have been forgotten!</string>
     <string name="clearRemoved">Forget removed departures</string>
     <string name="clearRemovedSummary">Forget about all the departures you have swiped away</string>
+    <string name="clearRemovedCleared">We just forgot what departures you have removed!</string>
+
+    <string name="cabCardText">Order a cab from Taxi Stockholm</string>
+    <string name="cabCardTextConfirm">Are you sure you want to call a Cab?</string>
+    <string name="cabCardTextConfirmLocation">Your approximately location is %1$s</string>
 </resources>

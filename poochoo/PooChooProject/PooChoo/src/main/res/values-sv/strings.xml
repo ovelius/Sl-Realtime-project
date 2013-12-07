@@ -2,6 +2,8 @@
 <resources>
 
     <string name="app_name">SL Appen</string>
+    <string name="yes">Ja</string>
+    <string name="no">Nej</string>
 
     <string name="action_search">Sök</string>
     <string name="action_settings">Inställningar</string>
@@ -63,6 +65,13 @@
 
     <string name="clearFavorites">Glöm favoriter</string>
     <string name="clearFavoritesSummary">Töm minnet för avgångar du har favoritmarkerat</string>
+    <string name="clearFavoritesCleared">Dina favoriter är nu bortglömda!</string>
     <string name="clearRemoved">Glöm borttagna avgångar</string>
     <string name="clearRemovedSummary">Töm minnet för avgångar du har swept bort</string>
+    <string name="clearRemovedCleared">Glömde bort vad du tagit bort!</string>
+
+    <string name="cabCardText">Ring en taxi från Taxi Stockholm</string>
+    <string name="cabCardTextConfirm">Säkert på att du vill ringa en Taxi?</string>
+    <string name="cabCardTextConfirmLocation">Du befinner dig på %1$s</string>
+
 </resources>

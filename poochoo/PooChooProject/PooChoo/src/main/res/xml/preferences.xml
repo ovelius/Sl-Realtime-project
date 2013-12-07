@@ -2,17 +2,12 @@
 
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <ListPreference
-        android:key="preference_language"
-        android:title="@string/preference_language_title"
-        android:dialogTitle="@string/preference_language_dialog_title"
-        android:summary="@string/preference_language_summary"
-        android:entries="@array/preference_language_entries"
-        android:entryValues="@array/preference_language_values"
-        android:defaultValue="@string/preference_language_default" />
-
-    <Preference android:title="Clear favorites" android:key="clearFavorites"></Preference>
-    <Preference android:title="Clear removed" android:key="clearRemoved"></Preference>
+    <Preference android:title="@string/clearFavorites"
+        android:summary="@string/clearFavoritesSummary"
+        android:key="clearFavorites"></Preference>
+    <Preference android:title="@string/clearRemoved"
+        android:summary="@string/clearRemovedSummary"
+        android:key="clearRemoved"></Preference>
 
     <!-- these below are temporary debug settings built to make it easier to test stuff -->
 
