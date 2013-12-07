@@ -13,8 +13,10 @@ import se.locutus.db.TrafficTypes;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.ContentLoader;
 import se.locutus.util.Debug;
+import se.locutus.util.ExceptionTracker;
 import se.poochoo.Statistics;
 
+import com.google.common.collect.ImmutableList;
 import com.google.gson.Gson;
 
 public class Autocomplete {
@@ -92,6 +94,9 @@ public class Autocomplete {
     }
     loader.shutdown();
     if (suggestions.isEmpty()) {
+      suggestions = loadFromGetSiteFallBack(q, trafficType);
+    }
+    if (suggestions.isEmpty()) {
       Statistics.report("emptySuggestionsFromSl");
       suggestions = loadFromDbFallBack(q, trafficType);
     }
@@ -102,24 +107,52 @@ public class Autocomplete {
     map.put("suggestions", suggestions);
   }
 
+  private List<String> loadFromGetSiteFallBack(String query, int trafficType) {
+    ArrayList<String> suggestions = new ArrayList<String>();
+    try {
+      GetSiteJSON siteJson = new GetSiteJSON(query);
+      for (Map.Entry<Integer, String> searchResult : siteJson.getValues().entrySet()) {
+        PositionMapping mapping = PositionQuery.getAndVerifyMapping(searchResult.getKey());
+        String json = buildStringFromMapping(mapping, trafficType);
+        if (json != null) {
+          suggestions.add(json);
+        }
+      }
+    } catch (Exception e) {
+      ExceptionTracker.reportException(e);
+    }
+    return suggestions;
+  }
+  
   private List<String> loadFromDbFallBack(String query, int trafficType) {
     ArrayList<PositionMapping> positions = PositionQuery.searchStopsByName(query, 10);
     ArrayList<String> suggestions = new ArrayList<String>();
     for (PositionMapping mapping : positions) {
-      StringBuilder b = new StringBuilder();
-      b.append("{'name':'"+mapping.getName()+"', ");
-      b.append("'sid':'"+mapping.getSid()+"',");
-      b.append("'type':'1'}");
-      if( trafficType == 1 && mapping != null) {
-        if(mapping.hasTrafficType(TrafficTypes.TrafficType.METRO) ||
-            !mapping.hasTrafficType(TrafficType.METRO_CHECKED)) {
-          suggestions.add(b.toString());
-        }
-      } else {
-        suggestions.add(b.toString());
+      String json = buildStringFromMapping(mapping, trafficType);
+      if (json != null) {
+        suggestions.add(json);
       }
     }
     return suggestions;
+  }
+
+  private String buildStringFromMapping(PositionMapping mapping, int trafficType) {
+    if (mapping == null) {
+      return null;
+    }
+    StringBuilder b = new StringBuilder();
+    b.append("{'name':'"+mapping.getName()+"', ");
+    b.append("'sid':'"+mapping.getSid()+"',");
+    b.append("'type':'1'}");
+    if (trafficType == 1) {
+      if(mapping.hasTrafficType(TrafficTypes.TrafficType.METRO) ||
+          !mapping.hasTrafficType(TrafficType.METRO_CHECKED)) {
+        return b.toString();
+      }
+    } else {
+      return b.toString();
+    }
+    return null;
   }
 
   @SuppressWarnings({ "rawtypes", "unchecked" })
