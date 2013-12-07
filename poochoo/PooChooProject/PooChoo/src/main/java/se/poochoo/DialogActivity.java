@@ -170,7 +170,7 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
     }
 
     public void shareAction (View view){
-        RelativeLayout parentLayout = (RelativeLayout)view.getParent();
+        RelativeLayout parentLayout = (RelativeLayout)view.getParent().getParent();
         Intent sendIntent = new Intent();
         sendIntent.setAction(Intent.ACTION_SEND);
         String time = (((TextView)parentLayout.findViewById(R.id.dialogTimeText)).getText().toString());
@@ -186,10 +186,10 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
             ImageView dialogActionsSwitcher = (ImageView)view.findViewById(R.id.dialogActionsSwitcher);
             if (dialogActionsHolder.getVisibility() == View.GONE){
                     dialogActionsHolder.setVisibility(View.VISIBLE);
-                    dialogActionsSwitcher.setImageResource(R.drawable.show_toggle);
+                    dialogActionsSwitcher.setImageResource(R.drawable.toggle_hide);
                 } else {
                     dialogActionsHolder.setVisibility(View.GONE);
-                    dialogActionsSwitcher.setImageResource(R.drawable.show_toggle);
+                    dialogActionsSwitcher.setImageResource(R.drawable.toggle_show);
                 }
 
                 }
