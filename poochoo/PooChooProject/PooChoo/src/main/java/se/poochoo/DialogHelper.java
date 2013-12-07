@@ -2,6 +2,7 @@ package se.poochoo;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -19,7 +20,6 @@ import se.poochoo.proto.Messages;
  * Created by Erik on 2013-10-01.
  */
 public class DialogHelper {
-
     /**
      * Opens a dialog that allows the user to send feedback.
      * @param context
@@ -97,14 +97,8 @@ public class DialogHelper {
     }
 
     public static void showToastWithCount(final Activity activity, final int stringResource, final int duration, int count) {
-        String key = "toast_" + String.valueOf(stringResource);
-        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(activity);
-        int showCount = preferences.getInt(key, 0);
-        if (showCount < count) {
-            showCount++;
-            SharedPreferences.Editor edit = preferences.edit();
-            edit.putInt(key, showCount);
-            edit.commit();
+        if (shouldHandleEvent(activity, stringResource, count)) {
+            handleEvent(activity, stringResource);
             activity.runOnUiThread( new Runnable() {
                 @Override
                 public void run() {
@@ -112,5 +106,29 @@ public class DialogHelper {
                 }
             });
         }
+    }
+
+    public static void handleEvent(final Context context, int id) {
+        String key = "eventKey_" + String.valueOf(id);
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);
+        int showCount = preferences.getInt(key, 0);
+        showCount++;
+        SharedPreferences.Editor edit = preferences.edit();
+        edit.putInt(key, showCount);
+        edit.commit();
+    }
+
+    public static boolean shouldHandleOneTimeEvent(final Context context, int id, int count) {
+        return shouldHandleEvent(context, id, 1);
+    }
+
+    public static boolean shouldHandleEvent(final Context context, int id, int count) {
+        String key = "eventKey_" + String.valueOf(id);
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);
+        int showCount = preferences.getInt(key, 0);
+        if (showCount < count) {
+            return true;
+        }
+        return false;
     }
 }
