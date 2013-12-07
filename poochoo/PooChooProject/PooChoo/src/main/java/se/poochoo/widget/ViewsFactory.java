@@ -17,6 +17,7 @@ import se.poochoo.CustomBaseAdapter;
 import se.poochoo.DialogActivity;
 import se.poochoo.R;
 import se.poochoo.RowItem;
+import se.poochoo.cardsui.CardHelper;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
 import se.poochoo.proto.Messages;
@@ -112,44 +113,9 @@ public class ViewsFactory implements RemoteViewsService.RemoteViewsFactory {
         row.setViewVisibility(R.id.realtimewidgetimage, View.GONE);
         row.setViewVisibility(R.id.widgeterrormessage, View.VISIBLE);
 
-        switch (currentException.getStatus()) {
-            /*case UNKNOWN_ERROR:
-                row.setTextViewText(R.id.timetext, "UNKNOWN_ERROR");
-                row.setImageViewResource(R.id.typeimage, R.drawable.icon_error_bug);
-                break;*/
-            case EMPTY_RESPONSE:
-                if (locationClient.isConnected() &&  locationClient.getLastLocation() == null) {
-                    //not even close to a position on the user :/
-                    row.setImageViewResource(R.id.typeimage, R.drawable.card_error_location);
-                    row.setTextViewText(R.id.widgeterrormessage, "We dont seem to be able to locate you. Try again after turning on WiFi and/or GPS, thanks.");
-                    break;
-                } else {
-                    row.setImageViewResource(R.id.typeimage, R.drawable.card_error_departures);
-                    row.setTextViewText(R.id.widgeterrormessage, "We were not able to find any departures that match you location, the time or your search request. Please try again later");
-                    break;
-                }
-            case TIMEOUT:
-                row.setTextViewText(R.id.widgeterrormessage, "We seem to be having problem talking to the server. Please try again later");
-                row.setImageViewResource(R.id.typeimage, R.drawable.card_error_server);
-                break;
-            case NOT_CONNECTED:
-                row.setTextViewText(R.id.widgeterrormessage, "Were not able to connect to the internet. Please turn on mobile data/WiFi and try again.");
-                row.setImageViewResource(R.id.typeimage, R.drawable.card_error_signal);
-                break;
-            /*case NOT_FINISHED:
-                row.setTextViewText(R.id.timetext, "NOT_FINISHED");
-                row.setImageViewResource(R.id.typeimage, R.drawable.icon_error_bug);
-                break;*/
-            /*case SUCCESS:
-                row.setTextViewText(R.id.timetext, "SUCCESS");
-                row.setImageViewResource(R.id.typeimage, R.drawable.icon_error_bug);
-                break;*/
-            default:
-                row.setTextViewText(R.id.widgeterrormessage, "We are squaching bugs as they come but seem to have missed this one. Please report or try again later.");
-                row.setImageViewResource(R.id.typeimage, R.drawable.card_error_bug);
-                break;
-        }
-
+        int[] ids = CardHelper.errorImageAndMessageIds(locationClient, currentException.getStatus());
+        row.setImageViewResource(R.id.typeimage, ids[0]);
+        row.setTextViewText(R.id.widgeterrormessage, service.getText(ids[1]));
         return row;
     }
 }

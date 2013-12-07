@@ -37,7 +37,7 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
 
     public static final String SMART_LIST_DATA_EXTRA = "listData";
     public static final String LIST_SELECTOR = "listSelector";
-    public static final String CALL_ORGIN = "callOrgin";
+    public static final String APPLICATION_CALLED = "applicationCalled";
 
     private SelectionUserDataSource selectedData;
     private SmartListData listDataItem;
@@ -64,7 +64,7 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
     private void handleIntent(Intent intent) {
         try {
             listDataItem = SmartListData.parseFrom(intent.getByteArrayExtra(SMART_LIST_DATA_EXTRA));
-            if(!intent.hasExtra(CALL_ORGIN)){
+            if(!intent.hasExtra(APPLICATION_CALLED)){
                 Button dialogDepartureAppButton = (Button) findViewById(R.id.dialogDepartureApp);
                 dialogDepartureAppButton.setVisibility(View.VISIBLE);
             }

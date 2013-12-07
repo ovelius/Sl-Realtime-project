@@ -195,7 +195,6 @@ public class WidgetService extends RemoteViewsService implements
             clearingTimer.cancelTimer();
         }
         clearingTimer = new ClearingTimer(this, STALE_DATA_TIMEOUT);
-
     }
 
     @Override

@@ -43,5 +43,4 @@ public class HelpActivity extends Activity {
             }
         });
     }
-
 }

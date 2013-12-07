@@ -57,6 +57,39 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
     private CardUnswipeData lastDismissedCard;
     private Menu activityMenu;
 
+    public static int[] errorImageAndMessageIds(LocationClient locationClient, NetworkInterface.Status problem) {
+        int[] ids = new int[2];
+        switch (problem){
+            case NOT_CONNECTED:
+                //network trouble :/
+                ids[0] = R.drawable.card_error_signal;
+                ids[1] = R.string.errorTextNotConnected;
+                break;
+            case EMPTY_RESPONSE:
+                if (locationClient.isConnected() &&  locationClient.getLastLocation() == null) {
+                    //not even close to a position on the user :/
+                    ids[0] = R.drawable.card_error_location;
+                    ids[1] = R.string.errorTextEmptyResponseNoPosition;
+                    break;
+                } else {
+                    ids[0] = R.drawable.card_error_departures;
+                    ids[1] = R.string.errorTextEmptyResponseNoDepartures;
+                    break;
+                }
+            case TIMEOUT:
+                //server not reachable outage :/
+                ids[0] = R.drawable.card_error_server;
+                ids[1] = R.string.errorTextTimeout;
+                break;
+            default:
+                //trouble but no idea why
+                ids[0] = R.drawable.card_error_bug;
+                ids[1] = R.string.errorTextDefault;
+                break;
+        }
+        return ids;
+    }
+
     public CardHelper(CardUI cardUI, Activity activity, LocationClient locationClient, SelectionUserDataSource dataStore, RequestProvider requestProvider) {
         this.cardUI = cardUI;
         this.activity = activity;
@@ -126,50 +159,18 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
      * Try to handle a problem with a user friendly message.
      * @param problem
      */
-    public void createErrorCard(NetworkInterface.Status problem){
+    public void createErrorCard(final NetworkInterface.Status problem){
         if (problem == NetworkInterface.Status.SUCCESS) {
             throw new RuntimeException("This isn't a problem...?");
         }
-        final NetworkInterface.Status theProblem = problem;
-        int errorImage;
-        String errorText;
-        switch (problem){
-            case NOT_CONNECTED:
-                //network trouble :/
-                errorImage = R.drawable.card_error_signal;
-                errorText = "Were not able to connect to the internet. Please turn on mobile data/WiFi and try again.";
-                break;
-            case EMPTY_RESPONSE:
-                if (locationClient.isConnected() &&  locationClient.getLastLocation() == null) {
-                    //not even close to a position on the user :/
-                    errorImage = R.drawable.card_error_location;
-                    errorText = "We dont seem to be able to locate you. Try again after turning on WiFi and/or GPS, thanks.";
-                    break;
-                } else {
-                    errorImage = R.drawable.card_error_departures;
-                    errorText = "We were not able to find any departures that match you location, the time or your search request. Please try again later";
-                    break;
-                }
-            case TIMEOUT:
-                //server not reachable outage :/
-                errorImage = R.drawable.card_error_server;
-                errorText = "We seem to be having problem talking to the server. Please try again later";
-                break;
-            default:
-                //trouble but no idea why
-                errorImage = R.drawable.card_error_bug;
-                errorText = "We are squaching bugs as they come but seem to have missed this one. Please report or try again later.";
-                break;
-        }
-
         cardUI.clearCards();
-
-        ErrorCard errorCard = new ErrorCard(errorText, errorImage);
+        int[] errorImageAndMessage = errorImageAndMessageIds(locationClient, problem);
+        ErrorCard errorCard = new ErrorCard(errorImageAndMessage[0], errorImageAndMessage[1]);
         cardUI.addCard(errorCard);
         errorCard.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                switch (theProblem){
+                switch (problem){
                     case EMPTY_RESPONSE:
                         if (locationClient.isConnected() &&  locationClient.getLastLocation() == null) {
                             activity.startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS));
@@ -226,7 +227,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
     public void onClick(DepartureCard card) {
         Intent dialogIntent = new Intent(activity, DialogActivity.class);
         dialogIntent.putExtra(DialogActivity.SMART_LIST_DATA_EXTRA, card.getListData().toByteArray());
-        dialogIntent.putExtra(DialogActivity.CALL_ORGIN, "application");
+        dialogIntent.putExtra(DialogActivity.APPLICATION_CALLED, DialogActivity.APPLICATION_CALLED);
         activity.startActivityForResult(dialogIntent, DEPARTURE_DIALOG);
     }
 

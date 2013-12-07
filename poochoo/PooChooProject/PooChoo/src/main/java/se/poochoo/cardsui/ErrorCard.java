@@ -15,24 +15,24 @@ import se.poochoo.R;
 
 public class ErrorCard extends Card {
 
-
-    public ErrorCard(String title, int image){
-        super(title, image);
+    final int message;
+    final int image;
+    public ErrorCard(int image, int message){
+        this.message = message;
+        this.image = image;
     }
 
     @Override
     public View getCardContent(Context context) {
         View view = LayoutInflater.from(context).inflate(R.layout.card_error, null);
-
         ((ImageView) view.findViewById(R.id.errorimage)).setImageResource(image);
-        ((TextView) view.findViewById(R.id.errortext)).setText(title);
-
+        ((TextView) view.findViewById(R.id.errortext)).setText(message);
         return view;
     }
 
     @Override
     public boolean isSwipeable() {
-        // Errors can't be swiped away.
+        // Errors can't be swiped.
         return false;
     }
 }

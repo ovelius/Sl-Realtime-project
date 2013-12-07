@@ -60,5 +60,4 @@ public class ListViewRow {
         return "[ dialogTimeTextString=" + dialogTimeTextString + ", dialogMessageTextString=" +
                 dialogMessageTextString + " , dialogDebugTextString=" + dialogDebugTextString + "]";
     }
-
 }
