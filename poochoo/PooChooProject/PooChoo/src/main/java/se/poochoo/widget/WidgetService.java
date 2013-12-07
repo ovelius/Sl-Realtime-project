@@ -6,6 +6,8 @@ import android.content.ComponentName;
 import android.content.Intent;
 import android.location.Location;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.RemoteViews;
 import android.widget.RemoteViewsService;
@@ -41,9 +43,10 @@ public class WidgetService extends RemoteViewsService implements
     private LocationClient locationClient;
     private ClearingTimer clearingTimer;
     private static List<SmartListData> listItems = new ArrayList<SmartListData>();
-    private long lastUpdate = 0;
+    private static long lastUpdate = 0;
 
     private static boolean userTriggered = false;
+
     public static void userAction() {
         userTriggered = true;
     }
