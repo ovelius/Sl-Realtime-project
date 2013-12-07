@@ -74,4 +74,5 @@
     <string name="cabCardTextConfirm">Säkert på att du vill ringa en Taxi?</string>
     <string name="cabCardTextConfirmLocation">Du befinner dig på %1$s</string>
 
+    <string name="card_guide_string">Svep bort mig!</string>
 </resources>

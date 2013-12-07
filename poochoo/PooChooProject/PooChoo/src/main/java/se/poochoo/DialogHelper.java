@@ -26,6 +26,7 @@ import se.poochoo.proto.Messages;
  * Created by Erik on 2013-10-01.
  */
 public class DialogHelper {
+    private final static int ACCURACY_TAXI_REVERSE_GEOCODE_METERS = 200;
     /**
      * Opens a dialog that allows the user to send feedback.
      * @param context
@@ -71,7 +72,7 @@ public class DialogHelper {
     public static void showTaxiDialog(final Activity activity,
                                       Messages.SelectionDeviceData.Position position) {
         String message = null;
-        if (position != null) {
+        if (position != null && position.getAccuracy() < ACCURACY_TAXI_REVERSE_GEOCODE_METERS) {
             Geocoder geocoder = new Geocoder(activity, Locale.getDefault());
             List<Address> addresses = null;
             try {

@@ -130,11 +130,17 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
      * Add a card that brings up the call taxi flow when touched.
      */
     public void addTaxiCard() {
+        Messages.SmartRequest.Builder requestBuilder = requestProvider.get();
+        Messages.SelectionDeviceData.Position position = null;
+        if (requestBuilder.hasDeviceData() && requestBuilder.getDeviceData().hasPosition()) {
+            position = requestBuilder.getDeviceData().getPosition();
+        }
+        final Messages.SelectionDeviceData.Position setPosition = position;
         TaxiCard taxiCard = new TaxiCard();
         taxiCard.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                DialogHelper.showTaxiDialog(activity);
+                DialogHelper.showTaxiDialog(activity, setPosition);
             }
         });
         taxiCard.setSwipeable(false);
