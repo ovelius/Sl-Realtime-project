@@ -9,6 +9,8 @@ import org.json.JSONObject;
 import com.google.common.collect.Lists;
 
 import se.locutus.connection.DocumentManager;
+import se.locutus.db.PositionMapping;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.Clock;
 import se.locutus.util.Constants;
@@ -23,14 +25,15 @@ public class DeparturesJSON extends Departures {
   }
 
   public DeparturesJSON(long sid, String jsonData) {
+    PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
     this.sid = sid;
     this.createTime = Clock.currentTimeMillis();
     try {
       JSONObject json = new JSONObject(jsonData);
       json = json.getJSONObject("DPS");
-      addOfType(json, "Buses", "DpsBus", TrafficType.BUS);
-      addOfType(json, "Trams", "DpsTram", TrafficType.TRAM);
-      addOfType(json, "Trains", "DpsTrain", TrafficType.TRAIN);
+      addOfType(mapping, json, "Buses", "DpsBus", TrafficType.BUS);
+      addOfType(mapping, json, "Trams", "DpsTram", TrafficType.TRAM);
+      addOfType(mapping, json, "Trains", "DpsTrain", TrafficType.TRAIN);
       Statistics.report("DeparturesJSONConstructed");
     } catch (JSONException e) {
       System.err.println("Invalid Json for sid " + sid + ": '" + jsonData + "' e:" + e);
@@ -39,8 +42,9 @@ public class DeparturesJSON extends Departures {
     }
   }
 
-  private void addOfType(JSONObject json, String outerKey, String innerKey, TrafficType type)
+  private boolean addOfType(PositionMapping mapping, JSONObject json, String outerKey, String innerKey, TrafficType type)
       throws JSONException {
+    boolean added = false;
     if (json.optJSONObject(outerKey) != null) {
       json = json.getJSONObject(outerKey);
       if (json.has(innerKey)) {
@@ -54,6 +58,7 @@ public class DeparturesJSON extends Departures {
         }
         if (singleDepartureJSON != null) {
           departuresJSONList.add(singleDepartureJSON);
+          added = true;
         }
         for (JSONObject departureJSON : departuresJSONList) {
           DepartureJSON departure = new DepartureJSON(
@@ -62,9 +67,17 @@ public class DeparturesJSON extends Departures {
             stopAreaName = departure.getStopAreaName();
           }
           departures.add(departure);
+          added = true;
         }
       }
     }
+    if (added) {
+      if (!mapping.hasTrafficType(type)) {
+        Statistics.report("updateTrafficTypeOnDepatureJSONLoad");
+        mapping.setTrafficTypeWriteThrough(type);
+      }
+    }
+    return added;
   }
 
   private static String buildUri(long sid) {
