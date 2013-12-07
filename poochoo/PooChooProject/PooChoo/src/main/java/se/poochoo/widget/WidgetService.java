@@ -75,6 +75,7 @@ public class WidgetService extends RemoteViewsService implements
             for (int id : getAllWidgetIds(manager)) {
                 views.setRemoteAdapter(R.id.widgetList, SimpleWidgetProvider.createRemoteListAdapterIntent(this, id));
                 views.setViewVisibility(R.id.widgetUpdate, View.VISIBLE);
+                views.setViewVisibility(R.id.widgetLoading, View.GONE);
                 manager.partiallyUpdateAppWidget(id, views);
             }
             clearingTimer.cancelTimer();
