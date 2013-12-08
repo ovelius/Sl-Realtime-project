@@ -306,7 +306,7 @@ public class MainActivity extends Activity implements
             @Override
             public void run() {
                 // Only allow fresh queries.
-                if (System.currentTimeMillis() >= nextAllowedSearch) {
+                if (System.currentTimeMillis() < nextAllowedSearch) {
                     return;
                 }
                 // Check that there is a search query.

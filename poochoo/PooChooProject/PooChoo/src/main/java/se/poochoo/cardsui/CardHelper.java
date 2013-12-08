@@ -250,9 +250,6 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
         final View undoButton = activity.findViewById(R.id.undoButton);
         DepartureCard departureCard = (DepartureCard) card;
         storeDismissData(departureCard);
-        int multiplier = dataStore.storeAction(departureCard.getSelector(),
-                SelectionUserDataSource.SelectionType.DEMOTE);
-
         undoButton.setVisibility(View.VISIBLE);
         new CountDownTimer(7000, 1000) {
             public void onTick(long millisUntilFinished) {

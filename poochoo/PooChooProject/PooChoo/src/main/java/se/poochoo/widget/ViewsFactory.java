@@ -66,19 +66,20 @@ public class ViewsFactory implements RemoteViewsService.RemoteViewsFactory {
             return buildErrorViews();
         }
         List<Messages.SmartListData> items = service.getListData();
-        Messages.SmartListData listData = items.get(i);
-        RemoteViews views = CustomBaseAdapter.remoteViewsFromRowItem(
+        if (items.size() > i) {
+            Messages.SmartListData listData = items.get(i);
+            RemoteViews views = CustomBaseAdapter.remoteViewsFromRowItem(
                 service,
                 RowItem.fromListItemProto(listData.getDisplayItem()),
                 service.isPromoted(listData.getSelector()));
 
-        if (items.size() > i) {
             Intent intent = new Intent();
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
             intent.putExtra(DialogActivity.SMART_LIST_DATA_EXTRA, listData.toByteArray());
             views.setOnClickFillInIntent(R.id.clickRow, intent);
-    }
-        return views;
+            return views;
+        }
+        return new RemoteViews(service.getPackageName(), R.layout.widget_row);
     }
 
     @Override
