@@ -39,7 +39,7 @@
 
     <string name="betaDialogTitle">Beta app feedback</string>
     <string name="betaDialogTextView">Beskriv ditt problem. Vi lägger automatiskt till tekniskt information. Vi skickar inte med information som används för att identifiera dig, men din aktuella position kommer att skickas med.</string>
-    <string name="betaDialogEditTextGot">Vad är det det du ser men inte vill se just nu?</string>
+    <string name="betaDialogEditTextGot">Vad är det du ser men inte vill se just nu?</string>
     <string name="betaDialogEditTextWanted">Vilken information vill du se men som saknas?</string>
     <string name="betaDialogButtonLeft">Avbryt</string>
     <string name="betaDialogButtonRight">Skicka</string>
