@@ -28,7 +28,9 @@ public class MetroDeparture extends Departure {
 
     for( int i = 0; i<nodes.getLength(); i++) {
       Node n = nodes.item(i);
-      if (n.getNodeName().equals("GroupOfLine")) {
+      if (n.getNodeName().equals("SiteId")) {
+        SiteId = Integer.parseInt(n.getTextContent());
+      } else if (n.getNodeName().equals("GroupOfLine")) {
         color = ColorAdapter.getColorForMetro(n.getTextContent());
       } else if (n.getNodeName().equals("DisplayRow1")) {
         DisplayRow1 = n.getTextContent();

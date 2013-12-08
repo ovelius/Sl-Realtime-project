@@ -20,12 +20,13 @@ public class MetroDepartureJSON extends MetroDeparture {
     if (extractStationName) {
       StopAreaName = json.getString("StationName");
     }
+    SiteId = json.optInt("SiteId");
     color = ColorAdapter.getColorForMetro(json.optString("GroupOfLine"));
     setProperties();
   }
 
   @Override
-  public boolean isValid() {
-	  return !"{}".equals(DisplayRow1);
+  public boolean isValid(Integer expectedSiteId) {
+	  return !"{}".equals(DisplayRow1) && expectedSiteId.equals(SiteId);
   }
 }

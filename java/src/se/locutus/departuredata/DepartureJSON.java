@@ -29,7 +29,7 @@ public class DepartureJSON extends Departure {
     timeTableTime = tryParseAsTime(json.getString("TimeTabledDateTime"));
     expectedTime = tryParseAsTime(json.getString("ExpectedDateTime"));
     DisplayTime = json.getString("DisplayTime");
-
+    SiteId = json.optInt("SiteId");
     realTime = expectedTime != timeTableTime;
     setProperties(sid);
   }

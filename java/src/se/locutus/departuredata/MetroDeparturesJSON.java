@@ -15,7 +15,7 @@ public class MetroDeparturesJSON extends MetroDepartures {
     this(sid, DocumentManager.getInstance().getDataForUri(buildURI(sid)));
   }
 
-  public MetroDeparturesJSON(long sid, String jsonData) throws JSONException {
+  public MetroDeparturesJSON(Long sid, String jsonData) throws JSONException {
     super();
     this.sid = sid;
     this.createTime = Clock.currentTimeMillis();
@@ -28,7 +28,7 @@ public class MetroDeparturesJSON extends MetroDepartures {
         for (int i = 0; i < departuresJSON.length(); i++) {
           MetroDepartureJSON departure = new MetroDepartureJSON(
               departuresJSON.getJSONObject(i), stopAreaName == null);
-          if (departure.isValid()) {
+          if (departure.isValid(sid.intValue())) {
             departures.add(departure);
             if (departure.hasStopAreaName()) {
               stopAreaName = departure.getStopAreaName();
@@ -40,7 +40,7 @@ public class MetroDeparturesJSON extends MetroDepartures {
       if (singleMetro != null) {
         MetroDepartureJSON departure = new MetroDepartureJSON(
             singleMetro, stopAreaName == null);
-        if (departure.isValid()) {
+        if (departure.isValid(sid.intValue())) {
           departures.add(departure);
 	      if (departure.hasStopAreaName()) {
             stopAreaName = departure.getStopAreaName();

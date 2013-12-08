@@ -28,18 +28,20 @@ public class DeparturesJSON extends Departures {
     PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
     this.sid = sid;
     this.createTime = Clock.currentTimeMillis();
+    boolean added = false;
     try {
       JSONObject json = new JSONObject(jsonData);
       json = json.getJSONObject("DPS");
-      addOfType(mapping, json, "Buses", "DpsBus", TrafficType.BUS);
-      addOfType(mapping, json, "Trams", "DpsTram", TrafficType.TRAM);
-      addOfType(mapping, json, "Trains", "DpsTrain", TrafficType.TRAIN);
+      added = addOfType(mapping, json, "Buses", "DpsBus", TrafficType.BUS)
+          || addOfType(mapping, json, "Trams", "DpsTram", TrafficType.TRAM)
+          || addOfType(mapping, json, "Trains", "DpsTrain", TrafficType.TRAIN);
       Statistics.report("DeparturesJSONConstructed");
     } catch (JSONException e) {
       System.err.println("Invalid Json for sid " + sid + ": '" + jsonData + "' e:" + e);
       ExceptionTracker.reportException(e);
       throw new RuntimeException(e);
     }
+    checkForNewDepartures(added);
   }
 
   private boolean addOfType(PositionMapping mapping, JSONObject json, String outerKey, String innerKey, TrafficType type)
@@ -58,7 +60,6 @@ public class DeparturesJSON extends Departures {
         }
         if (singleDepartureJSON != null) {
           departuresJSONList.add(singleDepartureJSON);
-          added = true;
         }
         for (JSONObject departureJSON : departuresJSONList) {
           DepartureJSON departure = new DepartureJSON(
@@ -66,7 +67,9 @@ public class DeparturesJSON extends Departures {
           if (departure.hasStopAreaName()) {
             stopAreaName = departure.getStopAreaName();
           }
-          departures.add(departure);
+          if (departure.isValid((int) sid)) {
+            departures.add(departure);
+          }
           added = true;
         }
       }
@@ -75,9 +78,10 @@ public class DeparturesJSON extends Departures {
       if (!mapping.hasTrafficType(type)) {
         Statistics.report("updateTrafficTypeOnDepatureJSONLoad");
         mapping.setTrafficTypeWriteThrough(type);
+        return true;
       }
     }
-    return added;
+    return false;
   }
 
   private static String buildUri(long sid) {

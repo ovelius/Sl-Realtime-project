@@ -13,6 +13,7 @@ import se.locutus.util.Clock;
 import se.locutus.util.DepartureStatistics;
 import se.locutus.util.ExceptionTracker;
 import se.poochoo.ColorAdapter;
+import se.poochoo.Statistics;
 
 public class Departure implements Comparable<Departure>{
 
@@ -31,6 +32,7 @@ public class Departure implements Comparable<Departure>{
   protected String StopAreaName = null;
   protected TrafficType trafficType;
   protected int color = ColorAdapter.UNKNOWN_COLOR;
+  protected Integer SiteId = null;
 
   public Departure() {};
   public Departure(Node node, long sid, boolean extractStopArea, TrafficType trafficType) {
@@ -44,6 +46,8 @@ public class Departure implements Comparable<Departure>{
       String name = n.getNodeName();
       if (name.equals("StopAreaName") && extractStopArea) {
         StopAreaName = n.getTextContent();
+      } else if (name.equals("SiteId")) {
+        SiteId = Integer.parseInt(n.getTextContent());
       } else if (name.equals("TransportMode")) {
         color = ColorAdapter.getColorFromDepartureProperties(trafficType, n.getTextContent());
       } else if (name.equals("Destination")) {
@@ -107,8 +111,13 @@ public class Departure implements Comparable<Departure>{
     }
   }
 
-  public boolean isValid() {
-	  return true;
+  public boolean isValid(Integer expectedSiteId) {
+    if (expectedSiteId.equals(SiteId)) {
+      return true;
+    } else {
+      Statistics.report("departureSiteIdMisMatch");
+      return false;
+    }
   }
 
   public String showText(boolean small) {

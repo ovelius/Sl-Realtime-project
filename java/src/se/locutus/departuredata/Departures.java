@@ -46,13 +46,15 @@ public class Departures {
     Node main = nodes.item(0);
     nodes = main.getChildNodes();
 
+    boolean addedTrafficType = false;
     for (int i =0; i<nodes.getLength(); i++) {
       Node node = nodes.item(i);
       if (node.getNodeName().equals("LatestUpdate")) {
         // TODO: Save update time?
       } else {
         TrafficType trafficType = fromNodeName(node.getNodeName());
-        parseDep(nodes.item(i).getChildNodes(), trafficType);
+        addedTrafficType = addedTrafficType
+            || parseDep(nodes.item(i).getChildNodes(), trafficType);
       }
     }
     // TODO: There is no need to do this...
@@ -63,16 +65,17 @@ public class Departures {
         departuresMap.put(hashCode, departure);
       }
     }
-    checkForNewDepartures();
+    checkForNewDepartures(addedTrafficType);
   }
 
-  private void checkForNewDepartures() {
+  protected void checkForNewDepartures(boolean force) {
     if (!SQLWrapper.isEnabled()) {
       return;
     }
     if (departures.size() > 0) {
       PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
-      if (VariableValues.getEnabledState(Variable.UPDATE_DEPARTURES_ON_EACH_LOAD)
+      if (force 
+          || VariableValues.getEnabledState(Variable.UPDATE_DEPARTURES_ON_EACH_LOAD)
           || mapping.getDepartureCount() < departures.size()) {
         Set<String> departureSet = Sets.newHashSet();
         for (Departure departure : departures) {
@@ -105,7 +108,7 @@ public class Departures {
   protected Departures() {
   }
 
-  private void parseDep(NodeList list, TrafficType type) {
+  private boolean parseDep(NodeList list, TrafficType type) {
     PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
     for (int i = 0; i < list.getLength(); i++) {
       Node n = list.item(i);
@@ -122,9 +125,11 @@ public class Departures {
         departures.add(departure);
         if (mapping != null && !mapping.hasTrafficType(type)) {
           mapping.setTrafficTypeWriteThrough(type);
+          return true;
         }
       }
     }
+    return false;
   }
 
   public void getAllDeparturesJSON(HashMap<String, Object> map, boolean rtonly) {
