@@ -25,18 +25,23 @@ public class ReminderHelper {
         return listItem.getDepartureName() + " "+ listItem.getDepartureTime();
     }
 
+    static String buildTextContent(Messages.ListItem listItem) {
+        return listItem.getStopName();
+    }
+
     public static void scheduleReminderFor(
             Context context,
             Messages.SmartListData listDataItem,
-            int remindMinutesBeforeDeparture) {
+            int departsInSeconds) {
         showNotificationFor(context, listDataItem);
-        int departsInSeconds = listDataItem.getDisplayItem().getSecondsLeft();
         new ReminderTask(context, listDataItem.getSelector(), departsInSeconds);
     }
 
     static void showNotificationFor(Context context, Messages.SmartListData listDataItem) {
         Messages.ListItem displayItem = listDataItem.getDisplayItem();
         String title = buildTitle(displayItem);
+        String textContent = buildTextContent(displayItem);
+
         NotificationManager mNotificationManager = (NotificationManager)context.getSystemService(
                 Context.NOTIFICATION_SERVICE);
         Intent intent = new Intent(context, DialogActivity.class);
@@ -49,7 +54,7 @@ public class ReminderHelper {
                 .setSmallIcon(R.drawable.icon_realtime_on)
                 .setContentTitle(title)
                 .setContentIntent(contentIntent)
-                .setContentText(displayItem.toString())
+                .setContentText(textContent)
                 .getNotification();
         mNotificationManager.notify(listDataItem.getSelector().hashCode(), not);
     }

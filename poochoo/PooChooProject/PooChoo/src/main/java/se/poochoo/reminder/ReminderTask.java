@@ -15,9 +15,10 @@ import se.poochoo.proto.Messages;
  * Created by Erik on 2013-12-08.
  */
 public class ReminderTask extends TimerTask {
+    private static final int AUTO_CORRECTION_THRESHOLD = 70000;
     private final Context context;
     private final Messages.DataSelector departure;
-    private final long expireTime;
+    private long expireTime;
     private Timer timer;
 
     public ReminderTask(Context context,
@@ -25,11 +26,15 @@ public class ReminderTask extends TimerTask {
                         int departsInSeconds) {
         this.context = context;
         this.departure = departure;
-        this.expireTime = System.currentTimeMillis() + (departsInSeconds * 1000);
         this.timer = new Timer();
+        setExpireTime(departsInSeconds);
         timer.scheduleAtFixedRate(this,
                 ReminderHelper.UPDATE_NOTIFICATION_INTERVAL,
                 ReminderHelper.UPDATE_NOTIFICATION_INTERVAL);
+    }
+
+    private void setExpireTime(int departsInSeconds) {
+        this.expireTime = System.currentTimeMillis() + (departsInSeconds * 1000);
     }
 
     @Override
@@ -57,6 +62,9 @@ public class ReminderTask extends TimerTask {
         }
 
         if (closeListData != null) {
+            if (minDiff < AUTO_CORRECTION_THRESHOLD) {
+                setExpireTime(closeListData.getDisplayItem().getSecondsLeft());
+            }
             ReminderHelper.showNotificationFor(context, closeListData);
         }
     }

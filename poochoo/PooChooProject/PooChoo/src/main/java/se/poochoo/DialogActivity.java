@@ -17,6 +17,8 @@ import android.widget.Toast;
 import com.google.protobuf.InvalidProtocolBufferException;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 import se.poochoo.DepartureDialog.ListAdapter;
 import se.poochoo.DepartureDialog.ListViewRow;
@@ -41,6 +43,7 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
     private SelectionUserDataSource selectedData;
     private SmartListData listDataItem;
     private ArrayList<ListViewRow> listData;
+    private Map<String, Integer> timeStringToSecondsLeft = new HashMap<String, Integer>();
     public String stopName;
     public String departureName;
     public int dialogDepartureColor;
@@ -151,8 +154,12 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
 
     private void processServerResponse(SmartResponse response) {
         listData.clear();
+        timeStringToSecondsLeft.clear();
         for (SmartListData listDataItem :  response.getListDataList()) {
             listData.add(ListViewRow.fromListItemProto(listDataItem.getDisplayItem()));
+            timeStringToSecondsLeft.put(
+                    listDataItem.getDisplayItem().getDepartureTime(),
+                    listDataItem.getDisplayItem().getSecondsLeft());
         }
         ListView listView = (ListView) findViewById(R.id.departureDialogListView);
         listView.setAdapter(new ListAdapter(this, listData));
@@ -166,16 +173,25 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         finish();
     }
 
+    private String getDepartureTimeFromParentLayout(View view) {
+        RelativeLayout parentLayout = (RelativeLayout)view.getParent().getParent();
+        return (((TextView)parentLayout.findViewById(R.id.dialogTimeText)).getText().toString());
+    }
+
     public void showTrackingNotification(View view) {
-        ReminderHelper.scheduleReminderFor(this, listDataItem, 5);
+        String time = getDepartureTimeFromParentLayout(view);
+        Integer secondsLeft = timeStringToSecondsLeft.get(time);
+        if (secondsLeft == null) {
+            secondsLeft = listDataItem.getDisplayItem().getSecondsLeft();
+        }
+        ReminderHelper.scheduleReminderFor(this, listDataItem, secondsLeft);
     }
 
     public void shareAction (View view){
-        RelativeLayout parentLayout = (RelativeLayout)view.getParent().getParent();
+        String time = getDepartureTimeFromParentLayout(view);
+        String shareString = getString(R.string.shareMessage, departureName, time, stopName);
         Intent sendIntent = new Intent();
         sendIntent.setAction(Intent.ACTION_SEND);
-        String time = (((TextView)parentLayout.findViewById(R.id.dialogTimeText)).getText().toString());
-        String shareString = getString(R.string.shareMessage, departureName, time, stopName);
         sendIntent.putExtra(Intent.EXTRA_TEXT, shareString);
         sendIntent.setType("text/plain");
         startActivity(sendIntent);
