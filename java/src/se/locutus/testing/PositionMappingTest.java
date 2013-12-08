@@ -4,8 +4,10 @@ import static org.junit.Assert.*;
 
 import java.io.File;
 import java.util.HashSet;
+import java.util.Scanner;
 import java.util.Set;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -15,10 +17,20 @@ import se.locutus.db.PositionMapping;
 import se.locutus.db.SQLWrapper;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.Departures;
+import se.locutus.departuredata.DeparturesJSON;
 import se.locutus.departuredata.MetroDepartures;
+import se.locutus.departuredata.MetroDeparturesJSON;
 import se.locutus.util.Debug;
+import se.locutus.util.DepartureStatistics;
 
 public class PositionMappingTest {
+
+  @SuppressWarnings("resource")
+  private String fileContents(String fileName) throws Exception {
+    File f = new File(fileName);
+    assertTrue(f.exists());
+    return new Scanner(f, "UTF-8").useDelimiter("\\Z").next();
+  }
 
   private void mockNextDocumentFromFile(String fileName) {
     File sourceData = new File(fileName);
@@ -26,10 +38,20 @@ public class PositionMappingTest {
     DocumentManager.mockNextDocumentWith(sourceData);
   }
 
+  private DeparturesJSON buildFrom(Long sid, String fileName) throws Exception {
+    return new DeparturesJSON(sid, fileContents(fileName));
+  }
+
   @Before 
   public void clearCache() {
+    DepartureStatistics.setEnabled(false);
     SQLWrapper.testModeOn();
     PositionQuery.clear();
+  }
+
+  @After
+  public void tearDown() {
+    DepartureStatistics.setEnabled(true);
   }
 
   @Test
@@ -84,12 +106,12 @@ public class PositionMappingTest {
   public void testSetOtherDepartures() {
     SQLWrapper.testModeOn();
     Debug.enable();
-    PositionMapping m = new PositionMapping(1002);
+    PositionMapping m = new PositionMapping(9002);
     m.setTrafficTypeWriteThrough(0, false);
 
     mockNextDocumentFromFile("./testdata/deps2.XML");
-    new Departures(1002);
-    m = new PositionMapping(1002);
+    new Departures(9002);
+    m = new PositionMapping(9002);
     assertTrue(m.hasTrafficType(TrafficType.BUS));
     assertTrue(m.hasTrafficType(TrafficType.TRAIN));
     assertFalse(m.hasTrafficType(TrafficType.TRAM));
@@ -97,6 +119,23 @@ public class PositionMappingTest {
     SQLWrapper.close();
   }
 
+  @Test
+  public void testSetOtherDeparturesJson() throws Exception {
+    SQLWrapper.testModeOn();
+    Debug.enable();
+    PositionMapping m = new PositionMapping(9002L);
+    m.setTrafficTypeWriteThrough(0, false);
+
+   // mockNextDocumentFromFile("./testdata/deps2.XML");
+    buildFrom(9002L, "./testdata/deps2.json");
+  //  new Departures(9002);
+    m = new PositionMapping(9002);
+    assertTrue(m.hasTrafficType(TrafficType.BUS));
+    assertTrue(m.hasTrafficType(TrafficType.TRAIN));
+    assertFalse(m.hasTrafficType(TrafficType.TRAM));
+    assertFalse(m.hasTrafficType(TrafficType.METRO));
+    SQLWrapper.close();
+  }
 
   @Test
   public void testMissingMetro() {

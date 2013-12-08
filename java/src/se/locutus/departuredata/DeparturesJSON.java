@@ -32,9 +32,9 @@ public class DeparturesJSON extends Departures {
     try {
       JSONObject json = new JSONObject(jsonData);
       json = json.getJSONObject("DPS");
-      added = addOfType(mapping, json, "Buses", "DpsBus", TrafficType.BUS)
-          || addOfType(mapping, json, "Trams", "DpsTram", TrafficType.TRAM)
-          || addOfType(mapping, json, "Trains", "DpsTrain", TrafficType.TRAIN);
+      added |= addOfType(mapping, json, "Buses", "DpsBus", TrafficType.BUS);
+      added |= addOfType(mapping, json, "Trams", "DpsTram", TrafficType.TRAM);
+      added |= addOfType(mapping, json, "Trains", "DpsTrain", TrafficType.TRAIN);
       Statistics.report("DeparturesJSONConstructed");
     } catch (JSONException e) {
       System.err.println("Invalid Json for sid " + sid + ": '" + jsonData + "' e:" + e);
@@ -74,7 +74,7 @@ public class DeparturesJSON extends Departures {
         }
       }
     }
-    if (added) {
+    if (added && mapping != null) {
       if (!mapping.hasTrafficType(type)) {
         Statistics.report("updateTrafficTypeOnDepatureJSONLoad");
         mapping.setTrafficTypeWriteThrough(type);

@@ -11,11 +11,14 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
+import se.locutus.db.PositionMapping;
 import se.locutus.db.SQLWrapper;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.DeparturesJSON;
 import se.locutus.util.Clock;
+import se.locutus.util.Debug;
+import se.locutus.util.DepartureStatistics;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
 
@@ -28,18 +31,23 @@ public class DeparturesJSONTest {
     return new Scanner(f, "UTF-8").useDelimiter("\\Z").next();
   }
 
-  private DeparturesJSON buildFrom(String fileName) throws Exception {
-    return new DeparturesJSON(1, fileContents(fileName));
+  private DeparturesJSON buildFrom(Long sid, String fileName) throws Exception {
+    PositionMapping.injectMappingForTest(sid, "test", 1.0, 1.0, 2);
+    return new DeparturesJSON(sid, fileContents(fileName));
   }
 
   @Before
   public void setup() {
+    Debug.enable();
     SQLWrapper.disable();
+    DepartureStatistics.setEnabled(false);
   }
 
   @After
   public void tearDown() {
     Clock.reset();
+    Debug.disable();
+    DepartureStatistics.setEnabled(true);
   }
 
   @Test
@@ -48,7 +56,7 @@ public class DeparturesJSONTest {
     long timeLong = Departure.TIMESTAMP.parse(time).getTime();
     Clock.setTimeForTest(timeLong);
 
-    DeparturesJSON d = buildFrom("./testdata/deps.json");
+    DeparturesJSON d = buildFrom(1002L, "./testdata/deps.json");
     assertEquals(25, d.getDepartures().size());
 
     Departure departure = d.getDepartures().get(0);
@@ -77,7 +85,7 @@ public class DeparturesJSONTest {
     long timeLong = Departure.TIMESTAMP.parse(time).getTime();
     Clock.setTimeForTest(timeLong);
 
-    DeparturesJSON d = buildFrom("./testdata/deps2.json");
+    DeparturesJSON d = buildFrom(1002L, "./testdata/deps2.json");
     assertEquals(27, d.getDepartures().size());
 
     Departure departure = d.getDepartures().get(0);

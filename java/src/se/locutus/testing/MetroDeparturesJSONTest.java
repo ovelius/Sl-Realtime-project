@@ -37,7 +37,6 @@ public class MetroDeparturesJSONTest {
   @Before
   public void setup() {
     SQLWrapper.disable();
-    PositionMapping.injectMappingForTest(SID, "test", 1.0, 1.0, 2);
   }
 
   @After
@@ -45,8 +44,9 @@ public class MetroDeparturesJSONTest {
     Clock.reset();
   }
 
-  private MetroDeparturesJSON buildFrom(String fileName) throws Exception {
-    return new MetroDeparturesJSON(SID, fileContents(fileName));
+  private MetroDeparturesJSON buildFrom(Long sid, String fileName) throws Exception {
+    PositionMapping.injectMappingForTest(sid, "test", 1.0, 1.0, 2);
+    return new MetroDeparturesJSON(sid, fileContents(fileName));
   }
 
   @Test
@@ -55,7 +55,7 @@ public class MetroDeparturesJSONTest {
     long timeLong = Departure.TIMESTAMP.parse(time).getTime();
     Clock.setTimeForTest(timeLong);
 
-    MetroDeparturesJSON d = buildFrom("./testdata/metro.json");
+    MetroDeparturesJSON d = buildFrom(9192L, "./testdata/metro.json");
     assertEquals(4, d.getDepartures().size());
 
     MetroDeparture departure = (MetroDeparture) d.getDepartures().get(0);
@@ -93,7 +93,7 @@ public class MetroDeparturesJSONTest {
     long timeLong = Departure.TIMESTAMP.parse(time).getTime();
     Clock.setTimeForTest(timeLong);
 
-    MetroDeparturesJSON d = buildFrom("./testdata/metro2.json");
+    MetroDeparturesJSON d = buildFrom(9300L, "./testdata/metro2.json");
     assertEquals(1, d.getDepartures().size());
 
     MetroDeparture departure = (MetroDeparture) d.getDepartures().get(0);
@@ -110,7 +110,7 @@ public class MetroDeparturesJSONTest {
     long timeLong = Departure.TIMESTAMP.parse(time).getTime();
     Clock.setTimeForTest(timeLong);
 
-    MetroDeparturesJSON d = buildFrom("./testdata/metro3.json");
+    MetroDeparturesJSON d = buildFrom(9294L, "./testdata/metro3.json");
     // Some messed up data in this JSON object.
     assertEquals(3, d.getDepartures().size());
   }

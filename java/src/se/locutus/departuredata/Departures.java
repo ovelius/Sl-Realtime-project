@@ -53,8 +53,7 @@ public class Departures {
         // TODO: Save update time?
       } else {
         TrafficType trafficType = fromNodeName(node.getNodeName());
-        addedTrafficType = addedTrafficType
-            || parseDep(nodes.item(i).getChildNodes(), trafficType);
+        addedTrafficType |= parseDep(nodes.item(i).getChildNodes(), trafficType);
       }
     }
     // TODO: There is no need to do this...
