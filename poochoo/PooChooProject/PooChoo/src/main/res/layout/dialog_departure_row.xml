@@ -101,7 +101,7 @@
             android:src="@drawable/action_settings"
             android:background="@drawable/selectable_background_cardbank"
             android:layout_weight=".1"
-            android:onClick="remindAction"
+            android:onClick="showTrackingNotification"
             />
         </LinearLayout>
 

@@ -3,7 +3,6 @@ package se.poochoo;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -18,8 +17,6 @@ import android.widget.Toast;
 import com.google.protobuf.InvalidProtocolBufferException;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
 
 import se.poochoo.DepartureDialog.ListAdapter;
 import se.poochoo.DepartureDialog.ListViewRow;
@@ -29,6 +26,7 @@ import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.ListItem;
+import se.poochoo.reminder.ReminderHelper;
 import se.poochoo.widget.WidgetService;
 
 /**
@@ -69,7 +67,6 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
                 Button dialogDepartureAppButton = (Button) findViewById(R.id.dialogDepartureApp);
                 dialogDepartureAppButton.setVisibility(View.VISIBLE);
             }
-
         } catch (InvalidProtocolBufferException e) {
             e.printStackTrace();
             throw new RuntimeException(e);
@@ -112,11 +109,11 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         starDepartureCheckBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
-                if (b) {
-                    selectedData.storeAction(listDataItem.getSelector(), SelectionUserDataSource.SelectionType.PROMOTE);
-                } else {
-                    selectedData.deleteAction(listDataItem.getSelector());
-                }
+            if (b) {
+                selectedData.storeAction(listDataItem.getSelector(), SelectionUserDataSource.SelectionType.PROMOTE);
+            } else {
+                selectedData.deleteAction(listDataItem.getSelector());
+            }
             }
         });
     }
@@ -169,6 +166,10 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         finish();
     }
 
+    public void showTrackingNotification(View view) {
+        ReminderHelper.scheduleReminderFor(this, listDataItem, 5);
+    }
+
     public void shareAction (View view){
         RelativeLayout parentLayout = (RelativeLayout)view.getParent().getParent();
         Intent sendIntent = new Intent();
@@ -178,24 +179,17 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         sendIntent.putExtra(Intent.EXTRA_TEXT, shareString);
         sendIntent.setType("text/plain");
         startActivity(sendIntent);
-
     }
 
     public void dialogActions (View view){
-            LinearLayout dialogActionsHolder = (LinearLayout)view.findViewById(R.id.dialogActionsHolder);
-            ImageView dialogActionsSwitcher = (ImageView)view.findViewById(R.id.dialogActionsSwitcher);
-            if (dialogActionsHolder.getVisibility() == View.GONE){
-                    dialogActionsHolder.setVisibility(View.VISIBLE);
-                    dialogActionsSwitcher.setImageResource(R.drawable.toggle_hide);
-                } else {
-                    dialogActionsHolder.setVisibility(View.GONE);
-                    dialogActionsSwitcher.setImageResource(R.drawable.toggle_show);
-                }
-
-                }
-
-    public void remindAction (View view){
-                    Toast.makeText(DialogActivity.this, "Soon you will be able to get reminded, maybe! :D", Toast.LENGTH_SHORT).show();
+        LinearLayout dialogActionsHolder = (LinearLayout)view.findViewById(R.id.dialogActionsHolder);
+        ImageView dialogActionsSwitcher = (ImageView)view.findViewById(R.id.dialogActionsSwitcher);
+        if (dialogActionsHolder.getVisibility() == View.GONE){
+            dialogActionsHolder.setVisibility(View.VISIBLE);
+            dialogActionsSwitcher.setImageResource(R.drawable.toggle_hide);
+        } else {
+            dialogActionsHolder.setVisibility(View.GONE);
+            dialogActionsSwitcher.setImageResource(R.drawable.toggle_show);
         }
-
+    }
 }
