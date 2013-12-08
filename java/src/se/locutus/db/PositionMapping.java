@@ -203,19 +203,36 @@ public class PositionMapping {
     }
     Debug.printFormat(getClass(), "Storing departures for %s deduped %s, departures: '%s'",
         sid, dedup, list);
-    for(String dep : list) {
-      try{
-        Connection connection = SQLWrapper.getConnection();
-        dep = dep.replace("'", "\\'");
-        Statement st = connection.createStatement();
-        String sql = "INSERT INTO departures (sid,name) VALUES("+sid+", '"+dep+"');";
-        st.executeUpdate(sql);
-        connection.close();
-        if (departureCount < list.size()) {
-          departureCount += list.size();
+    storeDeparturesInternal(list);
+  }
+
+  private void storeDeparturesInternal(Collection<String> departures) {
+    Connection connection = null;
+    try{
+      connection = SQLWrapper.getConnection();
+      if (connection != null) {
+        for(String dep : departures) { 
+            dep = dep.replace("'", "\\'");
+            Statement st = connection.createStatement();
+            String sql = "INSERT INTO departures (sid,name) VALUES("+sid+", '"+dep+"');";
+            try {
+              st.executeUpdate(sql);
+            } catch (SQLException e1) {
+              Statistics.report("errorStoringDeparture");
+            }
         }
-      } catch(Exception e) {
-        ExceptionTracker.reportException(e);
+        if (departureCount < departures.size()) {
+          departureCount += departures.size();
+        }
+      }
+    } catch(Exception e) {
+      ExceptionTracker.reportException(e);
+      if (connection != null) {
+        try {
+          connection.close();
+        } catch (SQLException e1) {
+
+        }
       }
     }
   }
