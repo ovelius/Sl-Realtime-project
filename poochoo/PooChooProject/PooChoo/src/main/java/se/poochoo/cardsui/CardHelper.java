@@ -217,7 +217,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
 
         listItems = new ArrayList<DepartureCard>();
         cardUI.clearCards();
-        if(DialogHelper.shouldHandleOneTimeEvent(activity, R.string.card_guide_string, 1)){
+        if(DialogHelper.shouldHandleOneTimeEvent(activity, R.string.card_guide_string_title, 1)){
             addGuideCard();
         }
         CardStackBuilder cardStackBuilder = new CardStackBuilder(cardUI)

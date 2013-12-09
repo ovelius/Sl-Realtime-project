@@ -32,6 +32,6 @@ public class GuideCard extends Card implements Card.OnCardSwiped {
 
     @Override
     public void onCardSwiped(Card card, View layout) {
-        DialogHelper.handleEvent(context, R.string.card_guide_string);
+        DialogHelper.handleEvent(context, R.string.card_guide_string_title);
     }
 }

@@ -75,6 +75,7 @@
     <string name="cabCardTextConfirm">Are you sure you want to call a Cab?</string>
     <string name="cabCardTextConfirmLocation">Your approximately location is %1$s</string>
 
-    <string name="card_guide_string">Delete cards by swyping them away!</string>
+    <string name="card_guide_string_title">Swype me away!</string>
+    <string name="card_guide_string_body">Swipe away cards with departures you have no interest in. Try it now by swiping away this card!</string>
 
 </resources>

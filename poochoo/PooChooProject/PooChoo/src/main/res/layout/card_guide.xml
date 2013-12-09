@@ -26,17 +26,31 @@
             android:layout_alignParentTop="true"
             android:src="@drawable/card_guide_arrow" />
 
-        <TextView
-            android:id="@+id/guidetext"
-            style="@android:style/TextAppearance.Holo.Medium"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="fill_parent"
             android:layout_height="wrap_content"
-            android:layout_toRightOf="@+id/guideimage"
             android:layout_centerVertical="true"
             android:layout_marginLeft="8dp"
-            android:singleLine="true"
-            android:textColor="@color/black"
-            android:text="@string/card_guide_string" />
+            android:layout_toRightOf="@+id/guideimage"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/guidetext"
+                style="@android:style/TextAppearance.Holo.Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/black"
+                android:text="@string/card_guide_string_title" />
+
+            <TextView
+                android:id="@+id/guidetext"
+                style="@android:style/TextAppearance.Holo.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/black"
+                android:text="@string/card_guide_string_body" />
+
+        </LinearLayout>
 
     </RelativeLayout>
 
