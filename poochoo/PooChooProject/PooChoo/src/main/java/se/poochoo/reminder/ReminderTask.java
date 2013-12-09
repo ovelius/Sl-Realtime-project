@@ -15,17 +15,21 @@ import se.poochoo.proto.Messages;
  * Created by Erik on 2013-12-08.
  */
 public class ReminderTask extends TimerTask {
+    private static final int NO_DATA_ERROR_TIME = 90000;
     private static final int AUTO_CORRECTION_THRESHOLD = 70000;
     private final Context context;
-    private final Messages.DataSelector departure;
+    private final Messages.SmartListData listData;
     private long expireTime;
+    private long lastSuccessFulLoadTime;
     private Timer timer;
 
     public ReminderTask(Context context,
-                        Messages.DataSelector departure,
+                        Messages.SmartListData listData,
+                        long loadTime,
                         int departsInSeconds) {
+        this.lastSuccessFulLoadTime = loadTime;
         this.context = context;
-        this.departure = departure;
+        this.listData = listData;
         this.timer = new Timer();
         setExpireTime(departsInSeconds);
         timer.scheduleAtFixedRate(this,
@@ -40,24 +44,31 @@ public class ReminderTask extends TimerTask {
     @Override
     public void run() {
         if (System.currentTimeMillis() >= expireTime ) {
-            ReminderHelper.cancelNotification(context, departure);
+            ReminderHelper.cancelNotification(context, listData.getSelector());
             timer.cancel();
             return;
         }
         Messages.SmartRequest.Builder requestBuilder = Messages.SmartRequest.newBuilder()
-                .addExplicitSelector(departure);
-        Messages.SmartResponse response = NetworkInterface.provider.get(context, false)
+                .addExplicitSelector(listData.getSelector());
+        Messages.SmartResponse response = null;
+        try {
+            response = NetworkInterface.provider.get(context, false)
                 .sendRequestSynchronous(requestBuilder);
-
-        long currentTime = System.currentTimeMillis();
-        int minDiff = Integer.MAX_VALUE;
+            lastSuccessFulLoadTime = System.currentTimeMillis();
+        } catch (NetworkInterface.NetworkException exception) {
+            Log.e(getClass().toString(), exception.toString());
+        }
         Messages.SmartListData closeListData = null;
-        for (Messages.SmartListData listData : response.getListDataList()) {
-            long expectedTime = currentTime + (listData.getDisplayItem().getSecondsLeft() * 1000);
-            int diff = (int)(Math.abs(expireTime - expectedTime));
-            if (diff < minDiff) {
-                minDiff = Math.abs(diff);
-                closeListData = listData;
+        int minDiff = Integer.MAX_VALUE;
+        if (response != null) {
+            long currentTime = System.currentTimeMillis();
+            for (Messages.SmartListData listData : response.getListDataList()) {
+                long expectedTime = currentTime + (listData.getDisplayItem().getSecondsLeft() * 1000);
+                int diff = (int)(Math.abs(expireTime - expectedTime));
+                if (diff < minDiff) {
+                    minDiff = Math.abs(diff);
+                    closeListData = listData;
+                }
             }
         }
 
@@ -65,7 +76,9 @@ public class ReminderTask extends TimerTask {
             if (minDiff < AUTO_CORRECTION_THRESHOLD) {
                 setExpireTime(closeListData.getDisplayItem().getSecondsLeft());
             }
-            ReminderHelper.showNotificationFor(context, closeListData);
+            ReminderHelper.showNotificationFor(context, closeListData, lastSuccessFulLoadTime);
+        } else if ((System.currentTimeMillis() - lastSuccessFulLoadTime)  >= NO_DATA_ERROR_TIME) {
+            ReminderHelper.showErrorNotification(context, listData);
         }
     }
 }

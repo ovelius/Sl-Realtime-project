@@ -14,9 +14,9 @@ import se.poochoo.R;
  */
 public class CardTicker {
 
-    private final static int SECONDS_ABOUT_TO_DEPART = 45;
-    private final static int SECONDS_DEPARTED = 0;
-    private final static int SECONDS_REMOVE_CARD = 0;
+    public final static int SECONDS_ABOUT_TO_DEPART = 45;
+    public final static int SECONDS_DEPARTED = 0;
+    public final static int SECONDS_REMOVE_CARD = 0;
     private final static String INVALIDATE = "invalidate_card";
 
     private final List<DepartureCard> listItems;

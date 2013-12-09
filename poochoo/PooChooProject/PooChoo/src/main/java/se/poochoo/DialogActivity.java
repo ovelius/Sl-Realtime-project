@@ -9,8 +9,6 @@ import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.ExpandableListView;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.ListView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -48,6 +46,7 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
     public String stopName;
     public String departureName;
     public int dialogDepartureColor;
+    private long dataLoadedAt;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -79,7 +78,8 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         configureBasicViews();
         configureFavouriteSelector();
 
-        listData = getIntialListDataAndRequestMore();
+        dataLoadedAt = System.currentTimeMillis();
+        listData = getInitialListDataAndRequestMore();
         ExpandableListView expandableListView = (ExpandableListView) findViewById(R.id.departureDialogListView);
         expandableListView.setAdapter(new ExpandableListAdapter(this, listData));
 
@@ -128,7 +128,7 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         selectedData.close();
     }
 
-    private ArrayList getIntialListDataAndRequestMore() {
+    private ArrayList<ListViewRow> getInitialListDataAndRequestMore() {
         ArrayList<ListViewRow> results = new ArrayList<ListViewRow>();
         results.add(ListViewRow.fromListItemProto(listDataItem.getDisplayItem()));
         SmartRequest.Builder requestBuilder = SmartRequest.newBuilder()
@@ -140,6 +140,7 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
 
     @Override
     public void handleResponse(final SmartResponse response, final NetworkInterface.Status status) {
+        dataLoadedAt = System.currentTimeMillis();
         runOnUiThread(new Runnable() {
             @Override
             public void run() {
@@ -174,22 +175,17 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         finish();
     }
 
-    private String getDepartureTimeFromParentLayout(View view) {
-        RelativeLayout parentLayout = (RelativeLayout)view.getParent().getParent();
-        return (((TextView)parentLayout.findViewById(R.id.dialogTimeText)).getText().toString());
-    }
-
-    public void showTrackingNotification(View view) {
-        String time = getDepartureTimeFromParentLayout(view);
+    public void showTrackingNotification(int index) {
+        String time = listData.get(index).getdialogTimeTextString();
         Integer secondsLeft = timeStringToSecondsLeft.get(time);
         if (secondsLeft == null) {
             secondsLeft = listDataItem.getDisplayItem().getSecondsLeft();
         }
-        ReminderHelper.scheduleReminderFor(this, listDataItem, secondsLeft);
+        ReminderHelper.scheduleReminderFor(this, listDataItem, secondsLeft, dataLoadedAt);
     }
 
-    public void shareAction (View view){
-        String time = getDepartureTimeFromParentLayout(view);
+    public void shareAction(int index){
+        String time = listData.get(index).getdialogTimeTextString();
         String shareString = getString(R.string.shareMessage, departureName, time, stopName);
         Intent sendIntent = new Intent();
         sendIntent.setAction(Intent.ACTION_SEND);

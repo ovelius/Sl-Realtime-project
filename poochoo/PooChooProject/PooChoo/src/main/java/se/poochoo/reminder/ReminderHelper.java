@@ -12,6 +12,7 @@ import java.util.Timer;
 
 import se.poochoo.DialogActivity;
 import se.poochoo.R;
+import se.poochoo.cardsui.CardTicker;
 import se.poochoo.proto.Messages;
 
 /**
@@ -21,25 +22,71 @@ public class ReminderHelper {
 
     static final long UPDATE_NOTIFICATION_INTERVAL = 30000;
 
-    static String buildTitle(Messages.ListItem listItem) {
-        return listItem.getDepartureTime() + " " + listItem.getDepartureName();
+    static String buildTitle(Context context, Messages.ListItem listItem, long loadTime) {
+        int loadTimeDiffSeconds = (int)((System.currentTimeMillis() - loadTime) / 1000);
+        int secondsLeft = listItem.getSecondsLeft() - loadTimeDiffSeconds;
+        String departureTime = buildTickedDepartureTime(
+                context, listItem.getDepartureTime(), secondsLeft);
+        return departureTime + " " + listItem.getDepartureName();
+    }
+
+    static String buildErrorTitle(Messages.ListItem listItem) {
+        return "?? " + listItem.getDepartureName();
     }
 
     static String buildTextContent(Messages.ListItem listItem) {
         return listItem.getStopName();
     }
 
+    static String buildTickedDepartureTime(Context context, String currentDepartureText, int secondsLeft) {
+        if (secondsLeft <= CardTicker.SECONDS_DEPARTED) {
+            return context.getString(R.string.tickerDepartured);
+        } else if (secondsLeft <= CardTicker.SECONDS_ABOUT_TO_DEPART) {
+            return context.getString(R.string.tickerAboutToDepart);
+        } else if (currentDepartureText.contains(" ")) {
+            int newMinutes = secondsLeft / 60;
+            String newDepartureTime = currentDepartureText.substring(currentDepartureText.indexOf(" "));
+            return newMinutes + newDepartureTime;
+        }
+        return currentDepartureText;
+    }
+
     public static void scheduleReminderFor(
             Context context,
             Messages.SmartListData listDataItem,
-            int departsInSeconds) {
-        showNotificationFor(context, listDataItem);
-        new ReminderTask(context, listDataItem.getSelector(), departsInSeconds);
+            int departsInSeconds,
+            long loadTime) {
+        showNotificationFor(context, listDataItem, loadTime);
+        new ReminderTask(context, listDataItem, loadTime, departsInSeconds);
     }
 
-    static void showNotificationFor(Context context, Messages.SmartListData listDataItem) {
+    static void showErrorNotification(Context context, Messages.SmartListData listDataItem) {
         Messages.ListItem displayItem = listDataItem.getDisplayItem();
-        String title = buildTitle(displayItem);
+        String title = buildErrorTitle(listDataItem.getDisplayItem());
+        String textContent = buildTextContent(displayItem);
+
+        NotificationManager mNotificationManager = (NotificationManager)context.getSystemService(
+                Context.NOTIFICATION_SERVICE);
+        Intent intent = new Intent(context, DialogActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        intent.putExtra(DialogActivity.SMART_LIST_DATA_EXTRA, listDataItem.toByteArray());
+
+        PendingIntent contentIntent = PendingIntent.getActivity(
+                context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | Notification.FLAG_ONGOING_EVENT);
+        Notification not = new Notification.Builder(context)
+                .setSmallIcon(R.drawable.icon_error_server)
+                .setContentTitle(title)
+                .setContentIntent(contentIntent)
+                .setTicker("Errors stuff and shit")
+                .setContentText(textContent)
+                .getNotification();
+        mNotificationManager.notify(listDataItem.getSelector().hashCode(), not);
+    }
+
+    static void showNotificationFor(
+            Context context, Messages.SmartListData listDataItem, long loadTime) {
+        Messages.ListItem displayItem = listDataItem.getDisplayItem();
+        String title = buildTitle(context, displayItem, loadTime);
         String textContent = buildTextContent(displayItem);
 
         NotificationManager mNotificationManager = (NotificationManager)context.getSystemService(
@@ -56,6 +103,7 @@ public class ReminderHelper {
                 .setSmallIcon(icon)
                 .setContentTitle(title)
                 .setContentIntent(contentIntent)
+                .setTicker("Tacking bla stuff and shit")
                 .setContentText(textContent)
                 .getNotification();
         mNotificationManager.notify(listDataItem.getSelector().hashCode(), not);

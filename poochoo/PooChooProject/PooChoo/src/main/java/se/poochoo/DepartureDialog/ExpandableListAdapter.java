@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+import se.poochoo.DialogActivity;
 import se.poochoo.R;
 
 /**
@@ -28,18 +29,15 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
         TextView dialogDebugTextView;
     }
 
-    private ArrayList listData;
+    private ArrayList<ListViewRow> listData;
     private LayoutInflater layoutInflater;
+    private DialogActivity dialogActivity;
 
-    private Context _context;
-    private List<String> _listDataHeader; // header titles
-
-    public ExpandableListAdapter(Context context, ArrayList listData) {
-        this._context = context;
-        layoutInflater = LayoutInflater.from(context);
+    public ExpandableListAdapter(DialogActivity dialogActivity, ArrayList<ListViewRow> listData) {
+        this.dialogActivity = dialogActivity;
+        this.layoutInflater = LayoutInflater.from(dialogActivity);
         this.listData = listData;
     }
-
 
     @Override
     public long getChildId(int groupPosition, int childPosition) {
@@ -49,23 +47,24 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
     @Override
     public View getChildView(int groupPosition, final int childPosition,
                              boolean isLastChild, View convertView, ViewGroup parent) {
-
-        final String childText = (String) getChild(groupPosition, childPosition);
-
         if (convertView == null) {
-            LayoutInflater infalInflater = (LayoutInflater) this._context
-                    .getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-            convertView = infalInflater.inflate(R.layout.dialog_departure_row_child, null);
+            convertView = layoutInflater.inflate(R.layout.dialog_departure_row_child, null);
         }
-
-        //TextView txtListChild = (TextView) convertView
-        //        .findViewById(R.id.lblListItem);
-
-        //txtListChild.setText(childText);
+        final int indexForClick = groupPosition;
+        convertView.findViewById(R.id.shareDeparture).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialogActivity.shareAction(indexForClick);
+            }
+        });
+        convertView.findViewById(R.id.trackDeparture).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialogActivity.showTrackingNotification(indexForClick);
+            }
+        });
         return convertView;
     }
-
-
 
     @Override
     public Object getGroup(int groupPosition) {
@@ -108,8 +107,7 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
         } else {
             holder = (ViewHolder) convertView.getTag();
         }
-        ListViewRow listViewRow = (ListViewRow)listData.get(groupPosition);
-
+        ListViewRow listViewRow = listData.get(groupPosition);
         holder.dialogTimeTextView.setText(listViewRow.getdialogTimeTextString());
 
         if (listViewRow.getdialogRealtimeBoolean()){
@@ -134,5 +132,4 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
     public boolean isChildSelectable(int groupPosition, int childPosition) {
         return false;
     }
-
 }
