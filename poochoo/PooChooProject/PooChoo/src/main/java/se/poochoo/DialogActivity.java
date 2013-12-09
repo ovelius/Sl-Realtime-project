@@ -7,6 +7,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
+import android.widget.ExpandableListView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
@@ -20,7 +21,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-import se.poochoo.DepartureDialog.ListAdapter;
+import se.poochoo.DepartureDialog.ExpandableListAdapter;
 import se.poochoo.DepartureDialog.ListViewRow;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
@@ -79,8 +80,8 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         configureFavouriteSelector();
 
         listData = getIntialListDataAndRequestMore();
-        ListView listView = (ListView) findViewById(R.id.departureDialogListView);
-        listView.setAdapter(new ListAdapter(this, listData));
+        ExpandableListView expandableListView = (ExpandableListView) findViewById(R.id.departureDialogListView);
+        expandableListView.setAdapter(new ExpandableListAdapter(this, listData));
 
         Intent result = new Intent();
         result.putExtra(LIST_SELECTOR, listDataItem.getSelector().toByteArray());
@@ -161,8 +162,8 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
                     listDataItem.getDisplayItem().getDepartureTime(),
                     listDataItem.getDisplayItem().getSecondsLeft());
         }
-        ListView listView = (ListView) findViewById(R.id.departureDialogListView);
-        listView.setAdapter(new ListAdapter(this, listData));
+        ExpandableListView expandableListView = (ExpandableListView) findViewById(R.id.departureDialogListView);
+        expandableListView.setAdapter(new ExpandableListAdapter(this, listData));
     }
 
     public void appClick(View view) {
@@ -195,17 +196,5 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         sendIntent.putExtra(Intent.EXTRA_TEXT, shareString);
         sendIntent.setType("text/plain");
         startActivity(sendIntent);
-    }
-
-    public void dialogActions (View view){
-        LinearLayout dialogActionsHolder = (LinearLayout)view.findViewById(R.id.dialogActionsHolder);
-        ImageView dialogActionsSwitcher = (ImageView)view.findViewById(R.id.dialogActionsSwitcher);
-        if (dialogActionsHolder.getVisibility() == View.GONE){
-            dialogActionsHolder.setVisibility(View.VISIBLE);
-            dialogActionsSwitcher.setImageResource(R.drawable.toggle_hide);
-        } else {
-            dialogActionsHolder.setVisibility(View.GONE);
-            dialogActionsSwitcher.setImageResource(R.drawable.toggle_show);
-        }
     }
 }

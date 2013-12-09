@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    >
+
+    <ImageButton
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:id="@+id/shareDeparture"
+        android:src="@drawable/action_share"
+        android:background="@drawable/selectable_background_cardbank"
+        android:onClick="shareAction"
+        android:layout_weight=".1"
+        />
+
+    <ImageButton
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:id="@+id/jfrjfjf"
+        android:src="@drawable/action_settings"
+        android:background="@drawable/selectable_background_cardbank"
+        android:onClick="showTrackingNotification"
+        android:layout_weight=".1"
+        />
+
+</LinearLayout>

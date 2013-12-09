@@ -75,7 +75,7 @@
                 />
         </LinearLayout>
 
-            <ListView
+            <ExpandableListView
                 android:layout_toRightOf="@+id/dialogDepartureColor"
                 android:layout_height="wrap_content"
                 android:layout_width="fill_parent"
