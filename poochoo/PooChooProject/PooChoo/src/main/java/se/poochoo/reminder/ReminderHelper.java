@@ -22,7 +22,7 @@ public class ReminderHelper {
     static final long UPDATE_NOTIFICATION_INTERVAL = 30000;
 
     static String buildTitle(Messages.ListItem listItem) {
-        return listItem.getDepartureName() + " "+ listItem.getDepartureTime();
+        return listItem.getDepartureTime() + " " + listItem.getDepartureName();
     }
 
     static String buildTextContent(Messages.ListItem listItem) {
@@ -48,10 +48,12 @@ public class ReminderHelper {
         intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
         intent.putExtra(DialogActivity.SMART_LIST_DATA_EXTRA, listDataItem.toByteArray());
 
+        int icon = displayItem.getRealtime() ? R.drawable.icon_realtime_on : R.drawable.icon_realtime_off;
+
         PendingIntent contentIntent = PendingIntent.getActivity(
                 context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | Notification.FLAG_ONGOING_EVENT);
         Notification not = new Notification.Builder(context)
-                .setSmallIcon(R.drawable.icon_realtime_on)
+                .setSmallIcon(icon)
                 .setContentTitle(title)
                 .setContentIntent(contentIntent)
                 .setContentText(textContent)
