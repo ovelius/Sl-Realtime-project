@@ -35,6 +35,8 @@ message SelectionDeviceData {
     optional int64 time = 4;
   }
   optional Position position = 1;
+  // We may provide additional positions and extrapolate the current position from that.
+  repeated Position previousPosition = 2;
 }
 
 // Every SmartSelectionUserData corresponds to some user actions, e.g. favorite or swipe away.
@@ -82,7 +84,21 @@ message ListItem {
   optional Score score = 5;
   optional int32 secondsLeft = 6;
   optional bool realtime = 7;
-  // Next id 10.
+  // An estimation of how we need to act to travel with this
+  // Departure.
+  enum ProximityAssessment {
+    // So close we don't care about time and distance.
+    // This is set because of proximity, not time.
+    RELAXED = 1;
+    // User should start moving towards the stop.
+    MOVE_YOUR_ASS = 2;
+    // User can still make if hurrying towards stop.
+    RUN_FOR_IT = 3;
+    // User can stay at home a while longer and still make it.
+    STAY_PUT = 4;
+  }
+  optional ProximityAssessment proximityAssessment = 10;
+  // Next id 11.
 }
 
 message ScoreItem {
@@ -134,6 +150,7 @@ message SmartRequest {
   repeated DataSelector explicitSelector = 6;
   // Return additional debug data.
   optional bool debug = 4;
+  // Next id 7
 }
 
 // Server responds with a SmartResponse object.
@@ -145,6 +162,7 @@ message SmartResponse {
   // If debug is enabled, additional score data
   // about the stop selection process might be returned.
   repeated StopScore stopScore = 3;
+  // Next id 6
 }
 
 // Below is the extended poochoo API for user feedback.
