@@ -4853,26 +4853,32 @@ public final class Messages {
     
     public enum ProximityAssessment
         implements com.google.protobuf.ProtocolMessageEnum {
-      RELAXED(0, 1),
-      MOVE_YOUR_ASS(1, 2),
-      RUN_FOR_IT(2, 3),
-      STAY_PUT(3, 4),
+      UNKNOWN(0, 0),
+      RELAXED(1, 1),
+      MOVE_YOUR_ASS(2, 2),
+      RUN_FOR_IT(3, 3),
+      STAY_PUT(4, 4),
+      IMPOSSIBLE(5, 5),
       ;
       
+      public static final int UNKNOWN_VALUE = 0;
       public static final int RELAXED_VALUE = 1;
       public static final int MOVE_YOUR_ASS_VALUE = 2;
       public static final int RUN_FOR_IT_VALUE = 3;
       public static final int STAY_PUT_VALUE = 4;
+      public static final int IMPOSSIBLE_VALUE = 5;
       
       
       public final int getNumber() { return value; }
       
       public static ProximityAssessment valueOf(int value) {
         switch (value) {
+          case 0: return UNKNOWN;
           case 1: return RELAXED;
           case 2: return MOVE_YOUR_ASS;
           case 3: return RUN_FOR_IT;
           case 4: return STAY_PUT;
+          case 5: return IMPOSSIBLE;
           default: return null;
         }
       }
@@ -4903,7 +4909,7 @@ public final class Messages {
       }
       
       private static final ProximityAssessment[] VALUES = {
-        RELAXED, MOVE_YOUR_ASS, RUN_FOR_IT, STAY_PUT, 
+        UNKNOWN, RELAXED, MOVE_YOUR_ASS, RUN_FOR_IT, STAY_PUT, IMPOSSIBLE, 
       };
       
       public static ProximityAssessment valueOf(
@@ -5128,7 +5134,7 @@ public final class Messages {
       score_ = se.poochoo.proto.Messages.Score.getDefaultInstance();
       secondsLeft_ = 0;
       realtime_ = false;
-      proximityAssessment_ = se.poochoo.proto.Messages.ListItem.ProximityAssessment.RELAXED;
+      proximityAssessment_ = se.poochoo.proto.Messages.ListItem.ProximityAssessment.UNKNOWN;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -5368,7 +5374,7 @@ public final class Messages {
         bitField0_ = (bitField0_ & ~0x00000080);
         realtime_ = false;
         bitField0_ = (bitField0_ & ~0x00000100);
-        proximityAssessment_ = se.poochoo.proto.Messages.ListItem.ProximityAssessment.RELAXED;
+        proximityAssessment_ = se.poochoo.proto.Messages.ListItem.ProximityAssessment.UNKNOWN;
         bitField0_ = (bitField0_ & ~0x00000200);
         return this;
       }
@@ -5923,7 +5929,7 @@ public final class Messages {
       }
       
       // optional .poochoo.ListItem.ProximityAssessment proximityAssessment = 10;
-      private se.poochoo.proto.Messages.ListItem.ProximityAssessment proximityAssessment_ = se.poochoo.proto.Messages.ListItem.ProximityAssessment.RELAXED;
+      private se.poochoo.proto.Messages.ListItem.ProximityAssessment proximityAssessment_ = se.poochoo.proto.Messages.ListItem.ProximityAssessment.UNKNOWN;
       public boolean hasProximityAssessment() {
         return ((bitField0_ & 0x00000200) == 0x00000200);
       }
@@ -5941,7 +5947,7 @@ public final class Messages {
       }
       public Builder clearProximityAssessment() {
         bitField0_ = (bitField0_ & ~0x00000200);
-        proximityAssessment_ = se.poochoo.proto.Messages.ListItem.ProximityAssessment.RELAXED;
+        proximityAssessment_ = se.poochoo.proto.Messages.ListItem.ProximityAssessment.UNKNOWN;
         onChanged();
         return this;
       }
@@ -12437,7 +12443,7 @@ public final class Messages {
       "DataSelector\022\024\n\014resourceHash\030\001 \001(\005\022\r\n\005me" +
       "tro\030\002 \001(\010\022\022\n\nmultiplier\030\003 \001(\005\"!\n\023SmartRe" +
       "sponseHeader\022\n\n\002id\030\001 \001(\005\"\034\n\013SearchQuery\022" +
-      "\r\n\005query\030\001 \001(\t\"\323\003\n\010ListItem\022\025\n\rdeparture" +
+      "\r\n\005query\030\001 \001(\t\"\360\003\n\010ListItem\022\025\n\rdeparture" +
       "Time\030\001 \001(\t\022\025\n\rdepartureName\030\002 \001(\t\022\020\n\010sto",
       "pName\030\003 \001(\t\022\030\n\020departureMessage\030\010 \001(\t\022\026\n" +
       "\016departureColor\030\t \001(\r\0222\n\013trafficType\030\004 \001" +
@@ -12447,40 +12453,41 @@ public final class Messages {
       "ssment\030\n \001(\0162%.poochoo.ListItem.Proximit" +
       "yAssessment\"B\n\013TrafficType\022\t\n\005METRO\020\001\022\t\n" +
       "\005TRAIN\020\002\022\010\n\004TRAM\020\003\022\007\n\003BUS\020\004\022\n\n\006UNKOWN\020\005\"" +
-      "S\n\023ProximityAssessment\022\013\n\007RELAXED\020\001\022\021\n\rM" +
-      "OVE_YOUR_ASS\020\002\022\016\n\nRUN_FOR_IT\020\003\022\014\n\010STAY_P",
-      "UT\020\004\"\321\001\n\tScoreItem\022/\n\tscoreType\030\001 \001(\0162\034." +
-      "poochoo.ScoreItem.ScoreType\022\r\n\005score\030\002 \001" +
-      "(\005\"\203\001\n\tScoreType\022\020\n\014TRAFFIC_TYPE\020\001\022\014\n\010DI" +
-      "STANCE\020\002\022\022\n\016USER_PROMOTION\020\003\022\021\n\rUSER_DEM" +
-      "OTION\020\004\022\010\n\004TIME\020\005\022\020\n\014SEARCH_QUERY\020\006\022\023\n\017D" +
-      "EPARTURE_COUNT\020\007\"?\n\005Score\022\r\n\005score\030\001 \001(\005" +
-      "\022\'\n\013scoreByItem\030\002 \003(\0132\022.poochoo.ScoreIte" +
-      "m\"\253\001\n\tStopScore\022\020\n\010stopName\030\001 \001(\t\022\r\n\005sco" +
-      "re\030\002 \001(\005\022\'\n\013scoreByItem\030\003 \003(\0132\022.poochoo." +
-      "ScoreItem\022\013\n\003sid\030\004 \001(\003\0227\n\010position\030\005 \001(\013",
-      "2%.poochoo.SelectionDeviceData.Position\022" +
-      "\016\n\006loaded\030\006 \001(\010\"`\n\rSmartListData\022\'\n\010sele" +
-      "ctor\030\001 \001(\0132\025.poochoo.DataSelector\022&\n\013dis" +
-      "playItem\030\002 \001(\0132\021.poochoo.ListItem\"\222\002\n\014Sm" +
-      "artRequest\0222\n\rrequestHeader\030\001 \001(\0132\033.pooc" +
-      "hoo.SmartRequestHeader\0220\n\ndeviceData\030\002 \001" +
-      "(\0132\034.poochoo.SelectionDeviceData\0221\n\ruser" +
-      "Selection\030\003 \001(\0132\032.poochoo.SelectionUserD" +
-      "ata\022)\n\013searchQuery\030\005 \001(\0132\024.poochoo.Searc" +
-      "hQuery\022/\n\020explicitSelector\030\006 \003(\0132\025.pooch",
-      "oo.DataSelector\022\r\n\005debug\030\004 \001(\010\"\226\001\n\rSmart" +
-      "Response\0224\n\016responseHeader\030\001 \001(\0132\034.pooch" +
-      "oo.SmartResponseHeader\022(\n\010listData\030\002 \003(\013" +
-      "2\026.poochoo.SmartListData\022%\n\tstopScore\030\003 " +
-      "\003(\0132\022.poochoo.StopScore\"2\n\020UserFeedbackD" +
-      "ata\022\017\n\007message\030\001 \001(\t\022\r\n\005email\030\002 \001(\t\"\230\001\n\023" +
-      "UserFeedbackRequest\022&\n\007request\030\001 \001(\0132\025.p" +
-      "oochoo.SmartRequest\022(\n\010response\030\002 \001(\0132\026." +
-      "poochoo.SmartResponse\022/\n\014feedBackData\030\003 " +
-      "\001(\0132\031.poochoo.UserFeedbackData\"\'\n\024UserFe",
-      "edbackResponse\022\017\n\007success\030\001 \001(\010B\034\n\020se.po" +
-      "ochoo.protoB\010Messages"
+      "p\n\023ProximityAssessment\022\013\n\007UNKNOWN\020\000\022\013\n\007R" +
+      "ELAXED\020\001\022\021\n\rMOVE_YOUR_ASS\020\002\022\016\n\nRUN_FOR_I",
+      "T\020\003\022\014\n\010STAY_PUT\020\004\022\016\n\nIMPOSSIBLE\020\005\"\321\001\n\tSc" +
+      "oreItem\022/\n\tscoreType\030\001 \001(\0162\034.poochoo.Sco" +
+      "reItem.ScoreType\022\r\n\005score\030\002 \001(\005\"\203\001\n\tScor" +
+      "eType\022\020\n\014TRAFFIC_TYPE\020\001\022\014\n\010DISTANCE\020\002\022\022\n" +
+      "\016USER_PROMOTION\020\003\022\021\n\rUSER_DEMOTION\020\004\022\010\n\004" +
+      "TIME\020\005\022\020\n\014SEARCH_QUERY\020\006\022\023\n\017DEPARTURE_CO" +
+      "UNT\020\007\"?\n\005Score\022\r\n\005score\030\001 \001(\005\022\'\n\013scoreBy" +
+      "Item\030\002 \003(\0132\022.poochoo.ScoreItem\"\253\001\n\tStopS" +
+      "core\022\020\n\010stopName\030\001 \001(\t\022\r\n\005score\030\002 \001(\005\022\'\n" +
+      "\013scoreByItem\030\003 \003(\0132\022.poochoo.ScoreItem\022\013",
+      "\n\003sid\030\004 \001(\003\0227\n\010position\030\005 \001(\0132%.poochoo." +
+      "SelectionDeviceData.Position\022\016\n\006loaded\030\006" +
+      " \001(\010\"`\n\rSmartListData\022\'\n\010selector\030\001 \001(\0132" +
+      "\025.poochoo.DataSelector\022&\n\013displayItem\030\002 " +
+      "\001(\0132\021.poochoo.ListItem\"\222\002\n\014SmartRequest\022" +
+      "2\n\rrequestHeader\030\001 \001(\0132\033.poochoo.SmartRe" +
+      "questHeader\0220\n\ndeviceData\030\002 \001(\0132\034.poocho" +
+      "o.SelectionDeviceData\0221\n\ruserSelection\030\003" +
+      " \001(\0132\032.poochoo.SelectionUserData\022)\n\013sear" +
+      "chQuery\030\005 \001(\0132\024.poochoo.SearchQuery\022/\n\020e",
+      "xplicitSelector\030\006 \003(\0132\025.poochoo.DataSele" +
+      "ctor\022\r\n\005debug\030\004 \001(\010\"\226\001\n\rSmartResponse\0224\n" +
+      "\016responseHeader\030\001 \001(\0132\034.poochoo.SmartRes" +
+      "ponseHeader\022(\n\010listData\030\002 \003(\0132\026.poochoo." +
+      "SmartListData\022%\n\tstopScore\030\003 \003(\0132\022.pooch" +
+      "oo.StopScore\"2\n\020UserFeedbackData\022\017\n\007mess" +
+      "age\030\001 \001(\t\022\r\n\005email\030\002 \001(\t\"\230\001\n\023UserFeedbac" +
+      "kRequest\022&\n\007request\030\001 \001(\0132\025.poochoo.Smar" +
+      "tRequest\022(\n\010response\030\002 \001(\0132\026.poochoo.Sma" +
+      "rtResponse\022/\n\014feedBackData\030\003 \001(\0132\031.pooch",
+      "oo.UserFeedbackData\"\'\n\024UserFeedbackRespo" +
+      "nse\022\017\n\007success\030\001 \001(\010B\034\n\020se.poochoo.proto" +
+      "B\010Messages"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
