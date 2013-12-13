@@ -6,6 +6,8 @@ import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.media.RingtoneManager;
+import android.net.Uri;
 
 import com.google.android.gms.internal.di;
 
@@ -143,6 +145,10 @@ public class ReminderHelper extends BroadcastReceiver {
             Integer actionMessage = PROXIMITY_MESSAGES.get(listDataItem.getDisplayItem().getProximityAssessment());
             if (actionMessage != null) {
                 not.setTicker(context.getText(actionMessage));
+                if (displayItem.getProximityAssessment() == Messages.ListItem.ProximityAssessment.MOVE_YOUR_ASS) {
+                    Uri alarmSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
+                    not.setSound(alarmSound);
+                }
             }
         }
         mNotificationManager.notify(listDataItem.getSelector().hashCode(), not.getNotification());

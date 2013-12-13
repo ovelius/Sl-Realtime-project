@@ -4,6 +4,8 @@ import android.content.Context;
 import android.util.Log;
 import android.view.View;
 
+import com.google.android.gms.location.LocationClient;
+
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -16,8 +18,8 @@ import se.poochoo.proto.Messages;
  * Created by Erik on 2013-12-08.
  */
 public class ReminderTask extends TimerTask {
-    private static final int NO_DATA_ERROR_TIME = 90000;
-    private static final int AUTO_CORRECTION_THRESHOLD = 70000;
+    private static final int NO_DATA_ERROR_TIME = 100000;
+    private static final int AUTO_CORRECTION_THRESHOLD = 80000;
     private final Context context;
     private final Messages.SmartListData listData;
     private Messages.ListItem.ProximityAssessment assessment = null;
@@ -48,6 +50,13 @@ public class ReminderTask extends TimerTask {
         this.expireTime = System.currentTimeMillis() + (departsInSeconds * 1000);
     }
 
+    private void requestLocationUpdate(Context context) {
+        LocationHelper helper = new LocationHelper();
+        LocationClient client = new LocationClient(context, helper, helper);
+        helper.setLocationClient(client);
+        client.connect();
+    }
+
     @Override
     public void run() {
         if (System.currentTimeMillis() >= expireTime ) {
@@ -55,6 +64,7 @@ public class ReminderTask extends TimerTask {
             timer.cancel();
             return;
         }
+        requestLocationUpdate(context);
         Messages.SmartRequest.Builder requestBuilder = Messages.SmartRequest.newBuilder()
                 .addExplicitSelector(listData.getSelector());
         LocationHelper.addLocationsToRequest(null, requestBuilder.getDeviceDataBuilder());
@@ -80,10 +90,8 @@ public class ReminderTask extends TimerTask {
             }
         }
 
-        if (closeListData != null) {
-            if (minDiff < AUTO_CORRECTION_THRESHOLD) {
-                setExpireTime(closeListData.getDisplayItem().getSecondsLeft());
-            }
+        if (closeListData != null && minDiff < AUTO_CORRECTION_THRESHOLD) {
+            setExpireTime(closeListData.getDisplayItem().getSecondsLeft());
             boolean showActionMessage = false;
             if (closeListData.getDisplayItem().hasProximityAssessment()) {
                 showActionMessage = assessment.equals(closeListData.getDisplayItem().getProximityAssessment());
