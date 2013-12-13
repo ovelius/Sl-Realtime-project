@@ -82,6 +82,12 @@
             android:theme="@android:style/Theme.DeviceDefault.Light.Dialog.NoActionBar"
             />
 
+        <receiver
+            android:name=".reminder.ReminderHelper"
+            android:enabled="true"
+            android:exported="false" >
+        </receiver>
+
         <service android:name="se.poochoo.widget.WidgetService" android:permission="android.permission.BIND_REMOTEVIEWS"></service>
         <receiver android:name="se.poochoo.widget.SimpleWidgetProvider" android:label="@string/app_name">
             <intent-filter>

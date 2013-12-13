@@ -19,6 +19,7 @@ public class ReminderTask extends TimerTask {
     private static final int AUTO_CORRECTION_THRESHOLD = 70000;
     private final Context context;
     private final Messages.SmartListData listData;
+    private Messages.ListItem.ProximityAssessment assessment = null;
     private long expireTime;
     private long lastSuccessFulLoadTime;
     private Timer timer;
@@ -32,6 +33,11 @@ public class ReminderTask extends TimerTask {
         this.listData = listData;
         this.timer = new Timer();
         setExpireTime(departsInSeconds);
+        if (listData.getDisplayItem().hasProximityAssessment()) {
+          this.assessment = listData.getDisplayItem().getProximityAssessment();
+        } else {
+          this.assessment = Messages.ListItem.ProximityAssessment.UNKNOWN;
+        }
         timer.scheduleAtFixedRate(this,
                 ReminderHelper.UPDATE_NOTIFICATION_INTERVAL,
                 ReminderHelper.UPDATE_NOTIFICATION_INTERVAL);
@@ -76,7 +82,12 @@ public class ReminderTask extends TimerTask {
             if (minDiff < AUTO_CORRECTION_THRESHOLD) {
                 setExpireTime(closeListData.getDisplayItem().getSecondsLeft());
             }
-            ReminderHelper.showNotificationFor(context, closeListData, lastSuccessFulLoadTime);
+            boolean showActionMessage = false;
+            if (closeListData.getDisplayItem().hasProximityAssessment()) {
+                showActionMessage = assessment.equals(closeListData.getDisplayItem().getProximityAssessment());
+                assessment = closeListData.getDisplayItem().getProximityAssessment();
+            }
+            ReminderHelper.showNotificationFor(context, closeListData, lastSuccessFulLoadTime, showActionMessage);
         } else if ((System.currentTimeMillis() - lastSuccessFulLoadTime)  >= NO_DATA_ERROR_TIME) {
             ReminderHelper.showErrorNotification(context, listData);
         }
