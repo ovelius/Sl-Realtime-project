@@ -1,5 +1,9 @@
 package se.poochoo;
 
+import java.util.Map;
+
+import com.google.common.collect.Maps;
+
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
 import se.poochoo.proto.Messages;
@@ -10,29 +14,39 @@ import se.poochoo.proto.Messages.SmartListData;
 
 public class ProximityCalculator {
 
-  private static final float WALKING_SPEED_MS = 1.5f;
-  private static final float RUNNING_SPEED_MS = 4.0f;
+  private static final float WALKING_SPEED_MS = 1.6f;
+  private static final float RUNNING_SPEED_MS = 3.8f;
   private static final int VERY_CLOSE = 200;
   private final SelectionDeviceData.Position position;
+  // Avoid calculating distances to the same stop twice.
+  private final Map<Long, Float> stopDistances;
 
   public ProximityCalculator(Messages.SmartRequest request) {
     if (request.hasDeviceData() && request.getDeviceData().hasPosition()) {
       this.position = request.getDeviceData().getPosition();
+      stopDistances = Maps.newHashMap();
     } else {
       this.position = null;
+      this.stopDistances = null;
     }
   }
 
   public void attachProximityDataToItem(SmartListData.Builder item)  {
     if (position != null) {
-      DataSelector selector = item.getSelector();
-      PositionMapping mapping = PositionQuery.getAndVerifyMapping(selector.getSid());
       int secondsLeft = item.getDisplayItem().getSecondsLeft();
       attachProximityDataToItemInternal(
           secondsLeft,
-          mapping.getRealDistance(position.getLat(), position.getLng()),
+          getDistanceFromStop(item.getSelector()),
           item);
     }
+  }
+
+  private float getDistanceFromStop(DataSelector selector) {
+    if (!stopDistances.containsKey(selector.getSid())) {
+      PositionMapping mapping = PositionQuery.getAndVerifyMapping(selector.getSid());
+      stopDistances.put(selector.getSid(), mapping.getRealDistance(position.getLat(), position.getLng()));
+    }
+    return stopDistances.get(selector.getSid());
   }
 
   private float walkingSeconds(float distance) {
@@ -52,8 +66,8 @@ public class ProximityCalculator {
       item.getDisplayItemBuilder().setProximityAssessment(ProximityAssessment.UNKNOWN);
     } else {
       float walkingTimeMin = walkingSeconds(uncertainDistance);
-      float walkingTimeMax = walkingTimeMin * 1.1f;
-      float runningTimeMax = runningSeconds(uncertainDistance) * 1.1f;
+      float walkingTimeMax = walkingTimeMin * 1.2f;
+      float runningTimeMax = runningSeconds(uncertainDistance) * 1.05f;
       if (secondsLeft < runningTimeMax) {
         item.getDisplayItemBuilder().setProximityAssessment(ProximityAssessment.IMPOSSIBLE);
       } else if (secondsLeft < walkingTimeMin) {
