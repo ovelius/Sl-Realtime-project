@@ -94,7 +94,7 @@ public class ReminderTask extends TimerTask {
             setExpireTime(closeListData.getDisplayItem().getSecondsLeft());
             boolean showActionMessage = false;
             if (closeListData.getDisplayItem().hasProximityAssessment()) {
-                showActionMessage = assessment.equals(closeListData.getDisplayItem().getProximityAssessment());
+                showActionMessage = !assessment.equals(closeListData.getDisplayItem().getProximityAssessment());
                 assessment = closeListData.getDisplayItem().getProximityAssessment();
             }
             ReminderHelper.showNotificationFor(context, closeListData, lastSuccessFulLoadTime, showActionMessage);
