@@ -7,6 +7,7 @@ import android.view.View;
 import java.util.Timer;
 import java.util.TimerTask;
 
+import se.poochoo.LocationHelper;
 import se.poochoo.R;
 import se.poochoo.net.NetworkInterface;
 import se.poochoo.proto.Messages;
@@ -56,6 +57,7 @@ public class ReminderTask extends TimerTask {
         }
         Messages.SmartRequest.Builder requestBuilder = Messages.SmartRequest.newBuilder()
                 .addExplicitSelector(listData.getSelector());
+        LocationHelper.addLocationsToRequest(null, requestBuilder.getDeviceDataBuilder());
         Messages.SmartResponse response = null;
         try {
             response = NetworkInterface.provider.get(context, false)

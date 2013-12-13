@@ -78,4 +78,8 @@
     <string name="card_guide_string_title">Swype me away!</string>
     <string name="card_guide_string_body">Swipe away cards with departures you have no interest in. Try it now by swiping away this card!</string>
 
+    <string name="proximityTimeToLeave">You need to leave now to make it</string>
+    <string name="proximityRunForIt">You might make it if you run for it</string>
+    <string name="proximityImpossible">You\'re going to miss it</string>
+    <string name="proximityRelax">You can wait a bit longer</string>
 </resources>

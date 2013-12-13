@@ -23,12 +23,13 @@ import se.poochoo.proto.Messages;
  */
 public class ReminderHelper extends BroadcastReceiver {
 
-    public static final Map<Messages.ListItem.ProximityAssessment, String> PROXIMITY_MESSAGES = new HashMap<Messages.ListItem.ProximityAssessment, String>();
+    public static final Map<Messages.ListItem.ProximityAssessment, Integer> PROXIMITY_MESSAGES =
+            new HashMap<Messages.ListItem.ProximityAssessment, Integer>();
     static {
-        PROXIMITY_MESSAGES.put(Messages.ListItem.ProximityAssessment.IMPOSSIBLE, "You are going to miss it");
-        PROXIMITY_MESSAGES.put(Messages.ListItem.ProximityAssessment.MOVE_YOUR_ASS, "Get going to make it");
-        PROXIMITY_MESSAGES.put(Messages.ListItem.ProximityAssessment.RUN_FOR_IT, "You might make it if you run");
-        PROXIMITY_MESSAGES.put(Messages.ListItem.ProximityAssessment.STAY_PUT, "You can stay a while longer");
+        PROXIMITY_MESSAGES.put(Messages.ListItem.ProximityAssessment.IMPOSSIBLE, R.string.proximityImpossible);
+        PROXIMITY_MESSAGES.put(Messages.ListItem.ProximityAssessment.MOVE_YOUR_ASS, R.string.proximityTimeToLeave);
+        PROXIMITY_MESSAGES.put(Messages.ListItem.ProximityAssessment.RUN_FOR_IT, R.string.proximityRunForIt);
+        PROXIMITY_MESSAGES.put(Messages.ListItem.ProximityAssessment.STAY_PUT, R.string.proximityRelax);
     }
 
     private static final String INTENT_EXTRA_SELECTOR_ID = "SelectorId";
@@ -47,7 +48,13 @@ public class ReminderHelper extends BroadcastReceiver {
         return "?? " + listItem.getDepartureName();
     }
 
-    static String buildTextContent(Messages.ListItem listItem) {
+    static String buildTextContent(Context context, Messages.ListItem listItem) {
+        if (listItem.hasProximityAssessment()) {
+            Integer actionMessage = PROXIMITY_MESSAGES.get(listItem.getProximityAssessment());
+            if (actionMessage != null) {
+                return listItem.getStopName() + " - " + context.getString(actionMessage);
+            }
+        }
         return listItem.getStopName();
     }
 
@@ -82,7 +89,7 @@ public class ReminderHelper extends BroadcastReceiver {
     static void showErrorNotification(Context context, Messages.SmartListData listDataItem) {
         Messages.ListItem displayItem = listDataItem.getDisplayItem();
         String title = buildErrorTitle(listDataItem.getDisplayItem());
-        String textContent = buildTextContent(displayItem);
+        String textContent = buildTextContent(context, displayItem);
 
         NotificationManager mNotificationManager = (NotificationManager)context.getSystemService(
                 Context.NOTIFICATION_SERVICE);
@@ -114,7 +121,7 @@ public class ReminderHelper extends BroadcastReceiver {
             boolean showActionMessage) {
         Messages.ListItem displayItem = listDataItem.getDisplayItem();
         String title = buildTitle(context, displayItem, loadTime);
-        String textContent = buildTextContent(displayItem);
+        String textContent = buildTextContent(context, displayItem);
 
         NotificationManager mNotificationManager = (NotificationManager)context.getSystemService(
                 Context.NOTIFICATION_SERVICE);
@@ -133,9 +140,9 @@ public class ReminderHelper extends BroadcastReceiver {
                 .setContentIntent(contentIntent)
                 .setContentText(textContent);
         if (showActionMessage && displayItem.hasProximityAssessment()) {
-            String actionMessage = PROXIMITY_MESSAGES.get(listDataItem.getDisplayItem().getProximityAssessment());
+            Integer actionMessage = PROXIMITY_MESSAGES.get(listDataItem.getDisplayItem().getProximityAssessment());
             if (actionMessage != null) {
-                not.setTicker(actionMessage);
+                not.setTicker(context.getText(actionMessage));
             }
         }
         mNotificationManager.notify(listDataItem.getSelector().hashCode(), not.getNotification());
