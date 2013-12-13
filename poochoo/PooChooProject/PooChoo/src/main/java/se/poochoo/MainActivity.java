@@ -86,30 +86,11 @@ public class MainActivity extends Activity implements
         debugSetting = sharedPrefs.getBoolean("preference_debug", false);
     }
 
-    private SelectionDeviceData.Position getPosition() {
-        Location location = locationClient.isConnected() ?  locationClient.getLastLocation() : null;
-        if (location == null) {
-            return null;
-        }
-        long now = System.currentTimeMillis();
-        long locationAgeSeconds = (now - location.getTime());
-        return SelectionDeviceData.Position.newBuilder()
-                .setLat(location.getLatitude())
-                .setLng(location.getLongitude())
-                .setAccuracy((int) location.getAccuracy())
-                .setTime(locationAgeSeconds)
-                .build();
-    }
-
     private SmartRequest.Builder buildRequest() {
-        SelectionDeviceData.Position position = getPosition();
         SmartRequest.Builder builder = SmartRequest.newBuilder()
             .setDebug(debugSetting)
             .setUserSelection(dataStore.getAllStoredUserActions());
-        if (position != null) {
-            builder.setDeviceData(SelectionDeviceData.newBuilder()
-                    .setPosition(position));
-        }
+        LocationHelper.addLocationsToRequest(locationClient, builder.getDeviceDataBuilder());
         if (currentSearchQuery != null && !currentSearchQuery.equals("")) {
             builder.setSearchQuery(Messages.SearchQuery.newBuilder().setQuery(currentSearchQuery));
         }

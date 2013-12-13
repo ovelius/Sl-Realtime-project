@@ -20,6 +20,8 @@ import com.google.android.gms.location.LocationClient;
 import java.util.ArrayList;
 import java.util.List;
 
+import se.poochoo.LocationHelper;
+import se.poochoo.MainActivity;
 import se.poochoo.R;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
@@ -124,25 +126,10 @@ public class WidgetService extends RemoteViewsService implements
         }
     }
 
-    private SelectionDeviceData.Position getPosition() {
-        Location location = locationClient.isConnected() ?  locationClient.getLastLocation() : null;
-        if (location == null) {
-            return null;
-        }
-        return SelectionDeviceData.Position.newBuilder()
-                .setLat(location.getLatitude())
-                .setLng(location.getLongitude())
-                .setAccuracy((int) location.getAccuracy())
-                .build();
-    }
-
     private SmartRequest.Builder buildRequest() {
-        SelectionDeviceData.Position position = getPosition();
         SmartRequest.Builder builder = SmartRequest.newBuilder()
                 .setUserSelection(dataStore.getAllStoredUserActions());
-        if (position != null) {
-            builder.setDeviceData(SelectionDeviceData.newBuilder().setPosition(position));
-        }
+        LocationHelper.addLocationsToRequest(locationClient, builder.getDeviceDataBuilder());
         return builder;
     }
 
