@@ -1,7 +1,6 @@
 package se.poochoo.cardsui;
 
 import android.app.Activity;
-import android.os.Bundle;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.CountDownTimer;
@@ -10,20 +9,16 @@ import android.provider.Settings;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.app.Activity;
-import android.widget.Toast;
-
 
 import com.fima.cardsui.objects.Card;
 import com.fima.cardsui.views.CardUI;
-import com.google.android.gms.location.LocationClient;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import se.poochoo.DialogActivity;
 import se.poochoo.DialogHelper;
-import se.poochoo.MainActivity;
+import se.poochoo.LocationHelper;
 import se.poochoo.R;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
@@ -49,7 +44,6 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
 
     private final CardUI cardUI;
     private final Activity activity;
-    private final LocationClient locationClient;
     private final SelectionUserDataSource dataStore;
     private RequestProvider requestProvider;
     private CardTicker ticker;
@@ -57,7 +51,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
     private CardUnswipeData lastDismissedCard;
     private Menu activityMenu;
 
-    public static int[] errorImageAndMessageIds(LocationClient locationClient, NetworkInterface.Status problem) {
+    public static int[] errorImageAndMessageIds(NetworkInterface.Status problem) {
         int[] ids = new int[2];
         switch (problem){
             case NOT_CONNECTED:
@@ -66,7 +60,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
                 ids[1] = R.string.errorTextNotConnected;
                 break;
             case EMPTY_RESPONSE:
-                if (locationClient.isConnected() &&  locationClient.getLastLocation() == null) {
+                if (!LocationHelper.hasFreshLocation()) {
                     //not even close to a position on the user :/
                     ids[0] = R.drawable.card_error_location;
                     ids[1] = R.string.errorTextEmptyResponseNoPosition;
@@ -90,10 +84,9 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
         return ids;
     }
 
-    public CardHelper(CardUI cardUI, Activity activity, LocationClient locationClient, SelectionUserDataSource dataStore, RequestProvider requestProvider) {
+    public CardHelper(CardUI cardUI, Activity activity, SelectionUserDataSource dataStore, RequestProvider requestProvider) {
         this.cardUI = cardUI;
         this.activity = activity;
-        this.locationClient = locationClient;
         this.dataStore = dataStore;
         this.requestProvider = requestProvider;
     }
@@ -176,7 +169,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
             throw new RuntimeException("This isn't a problem...?");
         }
         cardUI.clearCards();
-        int[] errorImageAndMessage = errorImageAndMessageIds(locationClient, problem);
+        int[] errorImageAndMessage = errorImageAndMessageIds(problem);
         ErrorCard errorCard = new ErrorCard(errorImageAndMessage[0], errorImageAndMessage[1]);
         cardUI.addCard(errorCard);
         errorCard.setOnClickListener(new View.OnClickListener() {
@@ -184,7 +177,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
             public void onClick(View v) {
                 switch (problem){
                     case EMPTY_RESPONSE:
-                        if (locationClient.isConnected() &&  locationClient.getLastLocation() == null) {
+                        if (LocationHelper.hasFreshLocation()) {
                             activity.startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS));
                             break;
                         } else {

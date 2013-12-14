@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.IntentSender;
 import android.content.SharedPreferences;
-import android.location.Location;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -17,27 +16,18 @@ import android.widget.SearchView;
 import android.widget.Toast;
 
 import com.fima.cardsui.views.CardUI;
-import com.google.android.gms.common.ConnectionResult;
-import com.google.android.gms.common.GooglePlayServicesClient;
-import com.google.android.gms.location.LocationClient;
 
 import se.poochoo.cardsui.CardHelper;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
 import se.poochoo.proto.Messages;
 import se.poochoo.proto.Messages.DataSelector;
-import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SmartRequest;
 
-public class MainActivity extends Activity implements
-        GooglePlayServicesClient.ConnectionCallbacks,
-        GooglePlayServicesClient.OnConnectionFailedListener,
-        CardHelper.RequestProvider {
-
+public class MainActivity extends Activity implements CardHelper.RequestProvider, LocationHelper.LocationCallBack {
     private final int SEARCH_QUERY_TYPE_DELAY = 700; // Milliseconds to wait before searching.
     private final int SEARCH_MIN_QUERY_LENGTH = 2; // Minium characters required for search.
-    private final int CONNECTION_FAILURE_RESOLUTION_REQUEST = 0xdead;
-    private LocationClient locationClient;
+    private LocationHelper locationHelper;
     private String currentSearchQuery;
     private String lastPerformedSearch;
     private long nextAllowedSearch = 0;
@@ -52,24 +42,23 @@ public class MainActivity extends Activity implements
         setContentView(R.layout.cards_layout);
         dataStore = new SelectionUserDataSource(this);
         dataStore.open();
-        locationClient = new LocationClient(this, this, this);
-
+        locationHelper = LocationHelper.create(this, this);
         CardUI cardUI= (CardUI) findViewById(R.id.cardsview);
         cardUI.setSwipeable(true);
-        cardHelper = new CardHelper(cardUI, this, locationClient, dataStore, this);
+        cardHelper = new CardHelper(cardUI, this, dataStore, this);
     }
 
     @Override
     public void onStart() {
         super.onStart();
-        locationClient.connect();
+        locationHelper.connect();
     }
 
     @Override
     protected void onStop() {
         super.onStop();
         cardHelper.clearCards();
-        locationClient.disconnect();
+        locationHelper.disconnect();
     }
 
     @Override
@@ -90,7 +79,7 @@ public class MainActivity extends Activity implements
         SmartRequest.Builder builder = SmartRequest.newBuilder()
             .setDebug(debugSetting)
             .setUserSelection(dataStore.getAllStoredUserActions());
-        LocationHelper.addLocationsToRequest(locationClient, builder.getDeviceDataBuilder());
+        locationHelper.addLocationsToRequest(builder.getDeviceDataBuilder());
         if (currentSearchQuery != null && !currentSearchQuery.equals("")) {
             builder.setSearchQuery(Messages.SearchQuery.newBuilder().setQuery(currentSearchQuery));
         }
@@ -216,28 +205,8 @@ public class MainActivity extends Activity implements
     }
 
     @Override
-    public void onConnected(Bundle bundle) {
-        runOnUiThread(new Runnable() {
-            @Override
-            public void run() {
-                cardHelper.loadDataFromServer();
-            }
-        });
-    }
-
-    @Override
-    public void onDisconnected() {
-    }
-
-    @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         switch (requestCode) {
-            case CONNECTION_FAILURE_RESOLUTION_REQUEST:
-                switch (resultCode) {
-                    case Activity.RESULT_OK :
-                        break;
-                }
-                break;
             case CardHelper.DEPARTURE_DIALOG:
                 try {
                     DataSelector selector = DataSelector.parseFrom(data.getByteArrayExtra(DialogActivity.LIST_SELECTOR));
@@ -254,26 +223,6 @@ public class MainActivity extends Activity implements
 
     public void undoAction(View view) {
         cardHelper.undoAction(view);
-    }
-
-    @Override
-    public void onConnectionFailed(ConnectionResult connectionResult) {
-        if (connectionResult.hasResolution()) {
-            try {
-                connectionResult.startResolutionForResult(
-                        this,
-                        CONNECTION_FAILURE_RESOLUTION_REQUEST);
-            } catch (IntentSender.SendIntentException e) {
-                e.printStackTrace();
-            }
-        } else {
-            runOnUiThread(new Runnable() {
-                @Override
-                public void run() {
-                    cardHelper.loadDataFromServer();
-                }
-            });
-        }
     }
 
     @Override
@@ -300,5 +249,15 @@ public class MainActivity extends Activity implements
                 }
             }
         }, SEARCH_QUERY_TYPE_DELAY);
+    }
+
+    @Override
+    public void locationInitialized() {
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                cardHelper.loadDataFromServer();
+            }
+        });
     }
 }

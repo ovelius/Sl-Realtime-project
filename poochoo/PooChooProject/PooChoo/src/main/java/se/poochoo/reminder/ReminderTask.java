@@ -50,13 +50,6 @@ public class ReminderTask extends TimerTask {
         this.expireTime = System.currentTimeMillis() + (departsInSeconds * 1000);
     }
 
-    private void requestLocationUpdate(Context context) {
-        LocationHelper helper = new LocationHelper();
-        LocationClient client = new LocationClient(context, helper, helper);
-        helper.setLocationClient(client);
-        client.connect();
-    }
-
     @Override
     public void run() {
         if (System.currentTimeMillis() >= expireTime ) {
@@ -64,10 +57,10 @@ public class ReminderTask extends TimerTask {
             timer.cancel();
             return;
         }
-        requestLocationUpdate(context);
+        LocationHelper.createForSingleUpdate(context);
         Messages.SmartRequest.Builder requestBuilder = Messages.SmartRequest.newBuilder()
                 .addExplicitSelector(listData.getSelector());
-        LocationHelper.addLocationsToRequest(null, requestBuilder.getDeviceDataBuilder());
+        LocationHelper.addLocationToRequestStatic(requestBuilder.getDeviceDataBuilder());
         Messages.SmartResponse response = null;
         try {
             response = NetworkInterface.provider.get(context, false)

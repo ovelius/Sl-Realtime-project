@@ -1,5 +1,6 @@
 package se.poochoo;
 
+import android.content.Context;
 import android.location.Location;
 import android.os.Bundle;
 
@@ -7,10 +8,8 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GooglePlayServicesClient;
 import com.google.android.gms.location.LocationClient;
 
-import java.io.PipedOutputStream;
-
-import se.poochoo.proto.Messages;
-import se.poochoo.proto.Messages.SmartRequest;
+import se.poochoo.proto.Messages.SelectionDeviceData.Position;
+import se.poochoo.proto.Messages.SelectionDeviceData;
 
 /**
  * Created by Erik on 2013-12-13.
@@ -18,14 +17,56 @@ import se.poochoo.proto.Messages.SmartRequest;
 public class LocationHelper implements
         GooglePlayServicesClient.ConnectionCallbacks,
         GooglePlayServicesClient.OnConnectionFailedListener {
-    private static final int MIN_TIME_BETWEEN_STORE_POSITION = 70000;
-    private static Messages.SelectionDeviceData.Position currentPosition = null;
-    private static Messages.SelectionDeviceData.Position previousPosition = null;
+    public static interface LocationCallBack {
+        public void locationInitialized();
+    }
+    private static final int MIN_TIME_BETWEEN_STORE_POSITION = 100000;
+    private static Position currentPosition = null;
+    private static Position previousPosition = null;
     private static long lastSuccessFulTime = 0;
 
-    private static Messages.SelectionDeviceData.Position toPosition(Location location) {
+    public static LocationHelper create(Context context, LocationCallBack callBack) {
+        return createAndConnectClient(false, context, callBack);
+    }
+
+    public static LocationHelper createForSingleUpdate(Context context) {
+        return createAndConnectClient(true, context, null);
+    }
+
+    public void addLocationsToRequest(SelectionDeviceData.Builder requestBuilder) {
+        if (locationClient.isConnected()) {
+            getPositionFromLocationClient();
+        }
+        addLocationToRequestStatic(requestBuilder);
+    }
+
+    public static void addLocationToRequestStatic(SelectionDeviceData.Builder requestBuilder) {
+        if (hasFreshLocation()) {
+            requestBuilder.setPosition(currentPosition);
+            if (previousPosition != null) {
+                requestBuilder.addPreviousPosition(previousPosition);
+            }
+        }
+    }
+
+    public static boolean hasFreshLocation() {
+        return currentPosition != null
+                && (System.currentTimeMillis() - lastSuccessFulTime) < MIN_TIME_BETWEEN_STORE_POSITION;
+    }
+
+    private static LocationHelper createAndConnectClient(
+            boolean requestSingleUpdate, Context context, LocationCallBack callBack) {
+        LocationHelper helper = new LocationHelper(requestSingleUpdate);
+        helper.setLocationCallBack(callBack);
+        LocationClient client = new LocationClient(context, helper, helper);
+        helper.locationClient = client;
+        client.connect();
+        return helper;
+    }
+
+    private static Position toPosition(Location location) {
         long locationAgeMillis = (lastSuccessFulTime - location.getTime());
-        return Messages.SelectionDeviceData.Position.newBuilder()
+        return Position.newBuilder()
                 .setLat(location.getLatitude())
                 .setLng(location.getLongitude())
                 .setAccuracy((int) location.getAccuracy())
@@ -33,67 +74,60 @@ public class LocationHelper implements
                 .build();
     }
 
-    private static Messages.SelectionDeviceData.Position getPositionFromLocationClient(LocationClient client) {
-        if (client == null) {
-            return null;
-        }
-        Location location = client.isConnected() ?  client.getLastLocation() : null;
-        if (location == null) {
-            return null;
-        }
-        lastSuccessFulTime = System.currentTimeMillis();
-        return toPosition(location);
+    private void getPositionFromLocationClient() {
+        Location location = locationClient.isConnected() ?  locationClient.getLastLocation() : null;
+        feedLocation(location);
     }
 
     private static void feedLocation(Location location) {
         if (location != null) {
-            currentPosition = toPosition(location);
+            Position newPosition = toPosition(location);
+            if (currentPosition != null && currentPosition.getTime() != newPosition.getTime()) {
+                previousPosition = lastPositionWithDelay(currentPosition);
+            }
+            currentPosition = newPosition;
+            lastSuccessFulTime = System.currentTimeMillis();
         }
     }
 
-    private static Messages.SelectionDeviceData.Position lastPositionWithDelay() {
+    private static Position lastPositionWithDelay(Position previousPosition) {
         long readAgeMillis = (System.currentTimeMillis() - lastSuccessFulTime);
         return previousPosition.toBuilder().setTime(previousPosition.getTime() + readAgeMillis)
                 .build();
     }
 
-    public static void addLocationsToRequest(
-            LocationClient client, Messages.SelectionDeviceData.Builder requestBuilder) {
-        if (client != null) {
-            addByRequestingNewLocation(client, requestBuilder);
-        } else if (currentPosition != null) {
-          if ((System.currentTimeMillis() - lastSuccessFulTime) < MIN_TIME_BETWEEN_STORE_POSITION) {
-              requestBuilder.setPosition(currentPosition);
-          }
-        }
-    }
-
-    private static void addByRequestingNewLocation(
-            LocationClient client, Messages.SelectionDeviceData.Builder requestBuilder) {
-        currentPosition = getPositionFromLocationClient(client);
-        if (previousPosition != null) {
-            if (currentPosition != null && currentPosition.getTime() != previousPosition.getTime()) {
-                requestBuilder.addPreviousPosition(previousPosition);
-            }
-        }
-        if (currentPosition != null) {
-            requestBuilder.setPosition(currentPosition);
-            previousPosition = currentPosition;
-        } else if(previousPosition != null) {
-            requestBuilder.setPosition(lastPositionWithDelay());
-        }
-    }
-
+    private final boolean requestSingleUpdate;
+    private LocationCallBack locationCallBack;
     private LocationClient locationClient;
 
-    public void setLocationClient(LocationClient client) {
-        this.locationClient = client;
+    private LocationHelper(boolean requestSingleUpdate) {
+        this.requestSingleUpdate = requestSingleUpdate;
     }
 
+    public void setLocationCallBack(LocationCallBack locationCallBack) {
+        this.locationCallBack = locationCallBack;
+    }
     @Override
     public void onConnected(Bundle bundle) {
         feedLocation(locationClient.getLastLocation());
-        locationClient.disconnect();
+        if (requestSingleUpdate) {
+            locationClient.disconnect();
+        }
+        if (locationCallBack != null) {
+            locationCallBack.locationInitialized();
+        }
+    }
+
+    public void disconnect() {
+        if (locationClient != null && locationClient.isConnected()) {
+            locationClient.disconnect();
+        }
+    }
+
+    public void connect() {
+        if (locationClient != null && !locationClient.isConnected()) {
+            locationClient.connect();
+        }
     }
 
     @Override
@@ -103,6 +137,8 @@ public class LocationHelper implements
 
     @Override
     public void onConnectionFailed(ConnectionResult connectionResult) {
-
+        if (locationCallBack != null) {
+            locationCallBack.locationInitialized();
+        }
     }
 }

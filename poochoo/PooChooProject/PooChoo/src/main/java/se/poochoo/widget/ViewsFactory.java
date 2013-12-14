@@ -28,11 +28,9 @@ import se.poochoo.proto.Messages;
 public class ViewsFactory implements RemoteViewsService.RemoteViewsFactory {
     private WidgetService service;
     private NetworkInterface.NetworkException currentException;
-    private final LocationClient locationClient;
 
-    public ViewsFactory(WidgetService service, LocationClient locationClient) {
+    public ViewsFactory(WidgetService service) {
         this.service = service;
-        this.locationClient = locationClient;
     }
 
     @Override
@@ -114,7 +112,7 @@ public class ViewsFactory implements RemoteViewsService.RemoteViewsFactory {
         row.setViewVisibility(R.id.realtimewidgetimage, View.GONE);
         row.setViewVisibility(R.id.widgeterrormessage, View.VISIBLE);
 
-        int[] ids = CardHelper.errorImageAndMessageIds(locationClient, currentException.getStatus());
+        int[] ids = CardHelper.errorImageAndMessageIds(currentException.getStatus());
         row.setImageViewResource(R.id.typeimage, ids[0]);
         row.setTextViewText(R.id.widgeterrormessage, service.getText(ids[1]));
         return row;
