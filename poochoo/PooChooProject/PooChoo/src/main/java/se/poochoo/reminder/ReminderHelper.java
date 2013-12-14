@@ -106,7 +106,7 @@ public class ReminderHelper extends BroadcastReceiver {
                 .setContentTitle(title)
                 .setDeleteIntent(cancelIntent(context, listDataItem.getSelector()))
                 .setContentIntent(contentIntent)
-                .setTicker("Errors stuff and shit")
+                .setTicker(context.getText(R.string.errorTextTimeout))
                 .setContentText(textContent)
                 .getNotification();
         mNotificationManager.notify(listDataItem.getSelector().hashCode(), not);
