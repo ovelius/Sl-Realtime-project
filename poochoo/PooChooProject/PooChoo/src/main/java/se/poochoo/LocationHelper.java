@@ -82,7 +82,9 @@ public class LocationHelper implements
     private static void feedLocation(Location location) {
         if (location != null) {
             Position newPosition = toPosition(location);
-            if (currentPosition != null && currentPosition.getTime() != newPosition.getTime()) {
+            if (currentPosition != null
+                    && currentPosition.getLat() != newPosition.getLat()
+                    && currentPosition.getLng() != newPosition.getLng()) {
                 previousPosition = lastPositionWithDelay(currentPosition);
             }
             currentPosition = newPosition;
