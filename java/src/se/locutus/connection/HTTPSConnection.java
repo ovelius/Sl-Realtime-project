@@ -45,7 +45,7 @@ public class HTTPSConnection extends Thread {
 
   int bufferpos = 0;
   int inbuffer = 0;
-  byte[] buff = new byte[100*1024];
+  byte[] buff = new byte[200*1024];
 
   private static int successful = 0;
   private static int failed = 0;
