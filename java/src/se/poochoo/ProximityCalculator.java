@@ -15,7 +15,7 @@ import se.poochoo.proto.Messages.SmartListData;
 public class ProximityCalculator {
 
   private static final float WALKING_SPEED_MS = 1.6f;
-  private static final float RUNNING_SPEED_MS = 3.8f;
+  private static final float RUNNING_SPEED_MS = 3.6f;
   private static final int VERY_CLOSE = 200;
   private final SelectionDeviceData.Position position;
   // Avoid calculating distances to the same stop twice.
@@ -66,7 +66,7 @@ public class ProximityCalculator {
       item.getDisplayItemBuilder().setProximityAssessment(ProximityAssessment.UNKNOWN);
     } else {
       float walkingTimeMin = walkingSeconds(uncertainDistance);
-      float walkingTimeMax = walkingTimeMin * 1.2f;
+      float walkingTimeMax = walkingTimeMin * 1.4f;
       float runningTimeMax = runningSeconds(uncertainDistance) * 1.05f;
       if (secondsLeft < runningTimeMax) {
         item.getDisplayItemBuilder().setProximityAssessment(ProximityAssessment.IMPOSSIBLE);

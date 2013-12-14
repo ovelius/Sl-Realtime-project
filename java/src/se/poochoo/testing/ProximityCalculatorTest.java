@@ -92,6 +92,7 @@ public class ProximityCalculatorTest {
     assertFilledWith(12*60, position(LAT + DIFF_1111M, LNG, 20), ProximityAssessment.MOVE_YOUR_ASS);
     // User should start moving.
     assertFilledWith(13*60, position(LAT + DIFF_1111M, LNG, 20), ProximityAssessment.MOVE_YOUR_ASS);
+    assertFilledWith(16*60, position(LAT + DIFF_1111M, LNG, 20), ProximityAssessment.MOVE_YOUR_ASS);
     // User can wait a bit longer.
     assertFilledWith(20*60, position(LAT + DIFF_1111M, LNG, 20), ProximityAssessment.STAY_PUT);
   }
