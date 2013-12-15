@@ -96,6 +96,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
         if (ticker != null) {
             ticker.stop();
         }
+        loading = false;
         activity.runOnUiThread(new Runnable() {
             @Override
             public void run() {
@@ -112,11 +113,15 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
     /**
      * Load data from the server and populate the cards with the result.
      */
-    public void loadDataFromServer() {
-        Messages.SmartRequest.Builder requestBuilder = requestProvider.get();
-        setRefreshActionMenuState(true);
-        NetworkInterface.provider.get(activity, true)
-                .sendRequest(requestBuilder, NETWORK_TIMEOUT, this);
+    private boolean loading = false;
+    public synchronized void loadDataFromServer() {
+        if (!loading) {
+            loading = true;
+            Messages.SmartRequest.Builder requestBuilder = requestProvider.get();
+            setRefreshActionMenuState(true);
+            NetworkInterface.provider.get(activity, true)
+                    .sendRequest(requestBuilder, NETWORK_TIMEOUT, this);
+        }
     }
 
     /**
