@@ -26,6 +26,7 @@ public class ReminderTask extends TimerTask {
     private long expireTime;
     private long lastSuccessFulLoadTime;
     private Timer timer;
+    private boolean active = true;
 
     public ReminderTask(Context context,
                         Messages.SmartListData listData,
@@ -50,6 +51,17 @@ public class ReminderTask extends TimerTask {
         this.expireTime = System.currentTimeMillis() + (departsInSeconds * 1000);
     }
 
+    public boolean isActive() {
+        return active;
+    }
+
+    @Override
+    public boolean cancel() {
+        boolean superCancel = super.cancel();
+        active = false;
+        return superCancel;
+    }
+
     @Override
     public void run() {
         if (System.currentTimeMillis() >= expireTime ) {
@@ -69,30 +81,32 @@ public class ReminderTask extends TimerTask {
         } catch (NetworkInterface.NetworkException exception) {
             Log.e(getClass().toString(), exception.toString());
         }
-        Messages.SmartListData closeListData = null;
-        int minDiff = Integer.MAX_VALUE;
-        if (response != null) {
-            long currentTime = System.currentTimeMillis();
-            for (Messages.SmartListData listData : response.getListDataList()) {
-                long expectedTime = currentTime + (listData.getDisplayItem().getSecondsLeft() * 1000);
-                int diff = (int)(Math.abs(expireTime - expectedTime));
-                if (diff < minDiff) {
-                    minDiff = Math.abs(diff);
-                    closeListData = listData;
+        if (active) {
+            Messages.SmartListData closeListData = null;
+            int minDiff = Integer.MAX_VALUE;
+            if (response != null) {
+                long currentTime = System.currentTimeMillis();
+                for (Messages.SmartListData listData : response.getListDataList()) {
+                    long expectedTime = currentTime + (listData.getDisplayItem().getSecondsLeft() * 1000);
+                    int diff = (int)(Math.abs(expireTime - expectedTime));
+                    if (diff < minDiff) {
+                        minDiff = Math.abs(diff);
+                        closeListData = listData;
+                    }
                 }
             }
-        }
 
-        if (closeListData != null && minDiff < AUTO_CORRECTION_THRESHOLD) {
-            setExpireTime(closeListData.getDisplayItem().getSecondsLeft());
-            boolean showActionMessage = false;
-            if (closeListData.getDisplayItem().hasProximityAssessment()) {
-                showActionMessage = !assessment.equals(closeListData.getDisplayItem().getProximityAssessment());
-                assessment = closeListData.getDisplayItem().getProximityAssessment();
+            if (closeListData != null && minDiff < AUTO_CORRECTION_THRESHOLD) {
+                setExpireTime(closeListData.getDisplayItem().getSecondsLeft());
+                boolean showActionMessage = false;
+                if (closeListData.getDisplayItem().hasProximityAssessment()) {
+                    showActionMessage = !assessment.equals(closeListData.getDisplayItem().getProximityAssessment());
+                    assessment = closeListData.getDisplayItem().getProximityAssessment();
+                }
+                ReminderHelper.showNotificationFor(context, closeListData, lastSuccessFulLoadTime, showActionMessage);
+            } else if ((System.currentTimeMillis() - lastSuccessFulLoadTime)  >= NO_DATA_ERROR_TIME) {
+                ReminderHelper.showErrorNotification(context, listData);
             }
-            ReminderHelper.showNotificationFor(context, closeListData, lastSuccessFulLoadTime, showActionMessage);
-        } else if ((System.currentTimeMillis() - lastSuccessFulLoadTime)  >= NO_DATA_ERROR_TIME) {
-            ReminderHelper.showErrorNotification(context, listData);
         }
     }
 }

@@ -38,6 +38,14 @@ public class ReminderHelper extends BroadcastReceiver {
     private static final Map<Integer, ReminderTask> tasks = new HashMap<Integer, ReminderTask>();
     static final long UPDATE_NOTIFICATION_INTERVAL = 30000;
 
+    public static boolean hasActiveNotification(Messages.DataSelector selector) {
+        ReminderTask task = tasks.get(selector.hashCode());
+        if (task != null) {
+            return task.isActive();
+        }
+        return false;
+    }
+
     static String buildTitle(Context context, Messages.ListItem listItem, long loadTime) {
         int loadTimeDiffSeconds = (int)((System.currentTimeMillis() - loadTime) / 1000);
         int secondsLeft = listItem.getSecondsLeft() - loadTimeDiffSeconds;
@@ -80,7 +88,7 @@ public class ReminderHelper extends BroadcastReceiver {
             long loadTime) {
         showNotificationFor(context, listDataItem, loadTime, false);
         ReminderTask current = tasks.get(listDataItem.getSelector().hashCode());
-        if (current != null) {
+        if (current != null && current.isActive()) {
             current.cancel();
             cancelNotification(context, listDataItem.getSelector());
         }

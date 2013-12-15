@@ -27,7 +27,7 @@
     <string name="image">Image thumbnail</string>
     <string name="title">Titel</string>
 
-    <string name="tickerAboutToDepart">Avgår närsom</string>
+    <string name="tickerAboutToDepart">Avgår strax</string>
     <string name="tickerDepartured">Avgått</string>
 
     <string name="title_activity_main">CardsUI</string>
@@ -81,4 +81,7 @@
     <string name="proximityRunForIt">Du hinner kanske om du springer</string>
     <string name="proximityImpossible">Du kommer att missa den</string>
     <string name="proximityRelax">Du kan vänta lite längre</string>
+
+    <string name="trackingEnabled">Skapade en notis för avgången</string>
+    <string name="trackingError">Det finns redan en notis för denna avång!</string>
 </resources>

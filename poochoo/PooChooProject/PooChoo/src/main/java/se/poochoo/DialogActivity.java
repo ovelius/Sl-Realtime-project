@@ -181,7 +181,12 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         if (secondsLeft == null) {
             secondsLeft = listDataItem.getDisplayItem().getSecondsLeft();
         }
-        ReminderHelper.scheduleReminderFor(this, listDataItem, secondsLeft, dataLoadedAt);
+        if (ReminderHelper.hasActiveNotification(listDataItem.getSelector())) {
+            Toast.makeText(this, R.string.trackingError, Toast.LENGTH_SHORT).show();
+        } else {
+            ReminderHelper.scheduleReminderFor(this, listDataItem, secondsLeft, dataLoadedAt);
+            Toast.makeText(this, R.string.trackingEnabled, Toast.LENGTH_SHORT).show();
+        }
     }
 
     public void shareAction(int index){

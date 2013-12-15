@@ -82,4 +82,7 @@
     <string name="proximityRunForIt">You might make it if you run for it</string>
     <string name="proximityImpossible">You\'re going to miss it</string>
     <string name="proximityRelax">You can wait a bit longer</string>
+
+    <string name="trackingEnabled">Created a tracking notification</string>
+    <string name="trackingError">Departure already tracked!</string>
 </resources>
