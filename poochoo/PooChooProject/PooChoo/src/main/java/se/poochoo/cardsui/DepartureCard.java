@@ -33,11 +33,10 @@ public class DepartureCard extends Card implements View.OnClickListener {
                 listItem.getDepartureTime(),
                 listItem.getStopName(),
                 listItem.getDepartureName(),
-                listItem.hasRealtime() ? listItem.getRealtime() : false,
+                listItem.getRealtime(),
                 listItem.hasDepartureMessage() ? listItem.getDepartureMessage() : null,
                 listItem.hasScore() ? listItem.getScore().toString() : null,
-                listItem.hasDepartureColor() ? listItem.getDepartureColor() : null);
-
+                listItem.getDepartureColor());
     }
 
     private Messages.SmartListData smartListData;
