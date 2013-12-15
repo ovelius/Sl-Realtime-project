@@ -1,8 +1,8 @@
 package se.locutus.util;
 
 public class Constants {
-  // The two API-keys
-  public static final String REALTIME_KEY = "8fbd90b5dbc153fbbe04a4aa1389f4e2";
+   // "tf4MEFaQYSFRx2PR8zaEIsJZwVhWT35E";  
+  public static final String REALTIME_KEY =  "8fbd90b5dbc153fbbe04a4aa1389f4e2";
   public static final String REALTIME2_KEY = "OwBrGdrL20KGSSsz537JAd377wZrYE8A";
   private static final String PLANNER_KEY = "8dd2b16fe42e672468a7e4aa869c6a78";
 

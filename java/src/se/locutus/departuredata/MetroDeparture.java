@@ -256,6 +256,11 @@ public class MetroDeparture extends Departure {
   public void setLine2CreateTime(Long createTime) {
     this.line2CreateTime = createTime;
   }
+  
+  public void copyLine2From(MetroDeparture departure) {
+    this.DisplayRow2 = departure.DisplayRow2;
+    this.minReplace = departure.minReplace;
+  }
 
   public String getLine1() {
     return line1;
