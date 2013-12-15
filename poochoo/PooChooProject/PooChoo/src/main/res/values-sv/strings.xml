@@ -77,4 +77,8 @@
     <string name="card_guide_string_title">Svep bort mig!</string>
     <string name="card_guide_string_body">Svep bort kort du inte är intresserad av. Prova genom att svepa bort mig!</string>
 
+    <string name="proximityTimeToLeave">Gå nu för att hinna</string>
+    <string name="proximityRunForIt">Du hinner kanske om du springer</string>
+    <string name="proximityImpossible">Du kommer att missa den</string>
+    <string name="proximityRelax">Du kan vänta lite längre</string>
 </resources>

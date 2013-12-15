@@ -4,9 +4,12 @@ import android.content.Context;
 import android.util.Log;
 import android.view.View;
 
+import com.google.android.gms.location.LocationClient;
+
 import java.util.Timer;
 import java.util.TimerTask;
 
+import se.poochoo.LocationHelper;
 import se.poochoo.R;
 import se.poochoo.net.NetworkInterface;
 import se.poochoo.proto.Messages;
@@ -15,10 +18,11 @@ import se.poochoo.proto.Messages;
  * Created by Erik on 2013-12-08.
  */
 public class ReminderTask extends TimerTask {
-    private static final int NO_DATA_ERROR_TIME = 90000;
-    private static final int AUTO_CORRECTION_THRESHOLD = 70000;
+    private static final int NO_DATA_ERROR_TIME = 100000;
+    private static final int AUTO_CORRECTION_THRESHOLD = 80000;
     private final Context context;
     private final Messages.SmartListData listData;
+    private Messages.ListItem.ProximityAssessment assessment = null;
     private long expireTime;
     private long lastSuccessFulLoadTime;
     private Timer timer;
@@ -32,6 +36,11 @@ public class ReminderTask extends TimerTask {
         this.listData = listData;
         this.timer = new Timer();
         setExpireTime(departsInSeconds);
+        if (listData.getDisplayItem().hasProximityAssessment()) {
+          this.assessment = listData.getDisplayItem().getProximityAssessment();
+        } else {
+          this.assessment = Messages.ListItem.ProximityAssessment.UNKNOWN;
+        }
         timer.scheduleAtFixedRate(this,
                 ReminderHelper.UPDATE_NOTIFICATION_INTERVAL,
                 ReminderHelper.UPDATE_NOTIFICATION_INTERVAL);
@@ -48,8 +57,10 @@ public class ReminderTask extends TimerTask {
             timer.cancel();
             return;
         }
+        LocationHelper.createForSingleUpdate(context);
         Messages.SmartRequest.Builder requestBuilder = Messages.SmartRequest.newBuilder()
                 .addExplicitSelector(listData.getSelector());
+        LocationHelper.addLocationToRequestStatic(requestBuilder.getDeviceDataBuilder());
         Messages.SmartResponse response = null;
         try {
             response = NetworkInterface.provider.get(context, false)
@@ -72,11 +83,14 @@ public class ReminderTask extends TimerTask {
             }
         }
 
-        if (closeListData != null) {
-            if (minDiff < AUTO_CORRECTION_THRESHOLD) {
-                setExpireTime(closeListData.getDisplayItem().getSecondsLeft());
+        if (closeListData != null && minDiff < AUTO_CORRECTION_THRESHOLD) {
+            setExpireTime(closeListData.getDisplayItem().getSecondsLeft());
+            boolean showActionMessage = false;
+            if (closeListData.getDisplayItem().hasProximityAssessment()) {
+                showActionMessage = !assessment.equals(closeListData.getDisplayItem().getProximityAssessment());
+                assessment = closeListData.getDisplayItem().getProximityAssessment();
             }
-            ReminderHelper.showNotificationFor(context, closeListData, lastSuccessFulLoadTime);
+            ReminderHelper.showNotificationFor(context, closeListData, lastSuccessFulLoadTime, showActionMessage);
         } else if ((System.currentTimeMillis() - lastSuccessFulLoadTime)  >= NO_DATA_ERROR_TIME) {
             ReminderHelper.showErrorNotification(context, listData);
         }

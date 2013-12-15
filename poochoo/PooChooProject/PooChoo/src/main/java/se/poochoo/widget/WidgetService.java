@@ -20,6 +20,8 @@ import com.google.android.gms.location.LocationClient;
 import java.util.ArrayList;
 import java.util.List;
 
+import se.poochoo.LocationHelper;
+import se.poochoo.MainActivity;
 import se.poochoo.R;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
@@ -33,14 +35,12 @@ import se.poochoo.proto.Messages.SelectionDeviceData;
 /**
  * Created by Erik on 2013-09-29.
  */
-public class WidgetService extends RemoteViewsService implements
-        GooglePlayServicesClient.ConnectionCallbacks,
-        GooglePlayServicesClient.OnConnectionFailedListener {
+public class WidgetService extends RemoteViewsService implements LocationHelper.LocationCallBack {
 
     private static final long STALE_DATA_TIMEOUT = 30*1000;
     private ViewsFactory viewsFactory;
     private SelectionUserDataSource dataStore;
-    private LocationClient locationClient;
+    private LocationHelper locationHelper;
     private ClearingTimer clearingTimer;
     private static List<SmartListData> listItems = new ArrayList<SmartListData>();
     private static long lastUpdate = 0;
@@ -58,8 +58,7 @@ public class WidgetService extends RemoteViewsService implements
     @Override
     public void onCreate() {
         super.onCreate();
-        locationClient = new LocationClient(this, this, this);
-        locationClient.connect();
+        locationHelper = LocationHelper.create(this, this);
     }
 
     public boolean isPromoted(DataSelector selector) {
@@ -124,25 +123,10 @@ public class WidgetService extends RemoteViewsService implements
         }
     }
 
-    private SelectionDeviceData.Position getPosition() {
-        Location location = locationClient.isConnected() ?  locationClient.getLastLocation() : null;
-        if (location == null) {
-            return null;
-        }
-        return SelectionDeviceData.Position.newBuilder()
-                .setLat(location.getLatitude())
-                .setLng(location.getLongitude())
-                .setAccuracy((int) location.getAccuracy())
-                .build();
-    }
-
     private SmartRequest.Builder buildRequest() {
-        SelectionDeviceData.Position position = getPosition();
         SmartRequest.Builder builder = SmartRequest.newBuilder()
                 .setUserSelection(dataStore.getAllStoredUserActions());
-        if (position != null) {
-            builder.setDeviceData(SelectionDeviceData.newBuilder().setPosition(position));
-        }
+        LocationHelper.addLocationToRequestStatic(builder.getDeviceDataBuilder());
         return builder;
     }
 
@@ -180,7 +164,7 @@ public class WidgetService extends RemoteViewsService implements
     @Override
     public RemoteViewsFactory onGetViewFactory(Intent intent) {
         if (viewsFactory == null) {
-            this.viewsFactory = new ViewsFactory(this, locationClient);
+            this.viewsFactory = new ViewsFactory(this);
         }
         return viewsFactory;
     }
@@ -192,6 +176,7 @@ public class WidgetService extends RemoteViewsService implements
         if (dataStore != null) {
           dataStore.close();
         }
+        locationHelper.disconnect();
     }
 
     private void setTimer() {
@@ -202,17 +187,7 @@ public class WidgetService extends RemoteViewsService implements
     }
 
     @Override
-    public void onConnected(Bundle bundle) {
-
-    }
-
-    @Override
-    public void onDisconnected() {
-
-    }
-
-    @Override
-    public void onConnectionFailed(ConnectionResult connectionResult) {
+    public void locationInitialized() {
 
     }
 }

@@ -87,6 +87,7 @@ message ListItem {
   // An estimation of how we need to act to travel with this
   // Departure.
   enum ProximityAssessment {
+    UNKNOWN = 0;
     // So close we don't care about time and distance.
     // This is set because of proximity, not time.
     RELAXED = 1;
@@ -96,6 +97,8 @@ message ListItem {
     RUN_FOR_IT = 3;
     // User can stay at home a while longer and still make it.
     STAY_PUT = 4;
+    // We are confident the user can't make it.
+    IMPOSSIBLE = 5;
   }
   optional ProximityAssessment proximityAssessment = 10;
   // Next id 11.

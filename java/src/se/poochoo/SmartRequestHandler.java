@@ -93,6 +93,7 @@ public class SmartRequestHandler {
         allDepartures, request, debug); 
 
     // Finally build the response.
+    ProximityCalculator proximityCalculator = new ProximityCalculator(request);
     Set<DataSelector> uniqueSelectors = Sets.newHashSet();
     int maxItems = VariableValues.getCurrentScoreFor(Variable.MAX_LIST_ITEMS);
     for (SmartListData.Builder smartListDataItem : sortedListData) {
@@ -114,6 +115,7 @@ public class SmartRequestHandler {
       if (VariableValues.getEnabledState(Variable.POPULATE_WITH_DEVIATION_DATA)) {
         deviationsHandler.addDeviationMessage(smartListDataItem);
       }
+      proximityCalculator.attachProximityDataToItem(smartListDataItem);
       response.addListData(smartListDataItem); 
     }
     Statistics.report("returnedListItems", response.getListDataCount());
