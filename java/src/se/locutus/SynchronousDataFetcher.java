@@ -198,15 +198,40 @@ public class SynchronousDataFetcher {
     }
   }
 
+  private void maybeTransferMetroDepartures(MetroDepartures oldDepartures, MetroDepartures newDepartures) {
+    if (!VariableValues.getEnabledState(Variable.USE_RECYCLED_METRO_DEPARTURES)) {
+      return;
+    }
+    if (oldDepartures != null) {
+      if (oldDepartures.getDepartures().size() == newDepartures.getDepartures().size()) {
+        int size = oldDepartures.getDepartures().size();
+        for (int i = 0; i < size; i++) {
+          MetroDeparture oldM = (MetroDeparture) oldDepartures.getDepartures().get(i);
+          MetroDeparture newM = (MetroDeparture) newDepartures.getDepartures().get(i);
+          if (!newM.hasLine2Minutes() && oldM.hasLine2Minutes()) {
+            if (oldM.minLine2Minutes() > 2) {
+              newM.setLine2CreateTime(oldDepartures.getCreateTime());
+              newM.copyLine2From(oldM);
+              Statistics.report("recycledMetroDeparture");
+            }
+          }
+        }
+      }
+    }
+  }
+
   private Departures createDepartures(long sid) {
     boolean useJSON = VariableValues.getEnabledState(Variable.USE_JSON_DEPARTURES);
     try {
       if (metro) {
+        MetroDepartures departures = null;
         if (useJSON) {
-          return new MetroDeparturesJSON(sid);
+          departures = new MetroDeparturesJSON(sid);
         } else {
-          return new MetroDepartures(sid);
+          departures = new MetroDepartures(sid);
         }
+        maybeTransferMetroDepartures((MetroDepartures) cache.get(sid), departures);
+        return departures;
       } else if (useJSON) {
         return new DeparturesJSON(sid);
       } else {

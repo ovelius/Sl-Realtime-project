@@ -16,6 +16,7 @@ public class MetroDeparture extends Departure {
   protected String DisplayRow1 = "";
   protected String DisplayRow2 = "";
   protected String line1 = "";
+  protected Long line2CreateTime;
 
   public static final Pattern MINMATCH = Pattern.compile("\\s\\d+?\\smin\\.?");
   public static final Pattern TIMEMATCH = Pattern.compile("\\s(\\d?\\d:\\d\\d)");
@@ -121,7 +122,11 @@ public class MetroDeparture extends Departure {
     return this.DisplayRow1+" "+this.DisplayRow2;
   }
 
-  private String replaceLineMinutes(String line, long createdTime, boolean small) {
+  private String replaceLine2Minutes(long createdTime, boolean small) {
+    String line = DisplayRow2;
+    if (hasLine2CreateTime()) {
+      createdTime = line2CreateTime;
+    }
     for(String smin : this.minReplace.keySet()) {
       long secs = (Clock.currentTimeMillis() - createdTime)/1000;
       int min = minReplace.get(smin);
@@ -136,7 +141,7 @@ public class MetroDeparture extends Departure {
       line =  line.replaceAll(smin, rmin);
     }
 
-    if( small ) {
+    if (small) {
       line = line.replaceAll("\\smin", "m");
       line = line.replaceAll("[^\\s]\\d+\\s", "");
     }
@@ -211,8 +216,20 @@ public class MetroDeparture extends Departure {
     } else {
       map.put("line1", line1);
     }
-    map.put("line2", replaceLineMinutes(DisplayRow2, createdTime, small));
+    map.put("line2", replaceLine2Minutes(createdTime, small));
     map.put("dataAge", "0");
+  }
+
+  public boolean hasLine2Minutes() {
+    return !minReplace.isEmpty();
+  }
+
+  public int minLine2Minutes() {
+    int v = Integer.MAX_VALUE;
+    for (Integer i : minReplace.values()) {
+      v = Math.min(i, v);
+    }
+    return v;
   }
 
   private void feedMatch(String data, boolean set) {
@@ -222,13 +239,22 @@ public class MetroDeparture extends Departure {
       String[] ss = s.split(" ");
 
       int min = Integer.parseInt(ss[0]);
-      minReplace.put(s, min);
       if (min < minutes && set) {
         minutes = min;
         expectedTime = Clock.currentTimeMillis() + (minutes*60*1000);
         realTime = !s.endsWith(".");
+      } else {
+        minReplace.put(s, min);   
       }
     }
+  }
+
+  public boolean hasLine2CreateTime() {
+    return this.line2CreateTime != null;
+  }
+
+  public void setLine2CreateTime(Long createTime) {
+    this.line2CreateTime = createTime;
   }
 
   public String getLine1() {

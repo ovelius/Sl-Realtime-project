@@ -64,6 +64,7 @@ public class VariableValues {
     POPULATE_WITH_DEVIATION_DATA(VariableType.BOOLEAN, 0, "If we should send deviation data with each list data item"),
     USE_JSON_DEPARTURES(VariableType.BOOLEAN, 0, "If we should use JSON when fetching departures from SL. Experimental."),
     USE_MIXED_TIMES(VariableType.BOOLEAN, 0, "If we should return all times as 'x min (hh:mm)'"),
+    USE_RECYCLED_METRO_DEPARTURES(VariableType.BOOLEAN, 0, "If we should attempt to recycle line2 departures from metros hidden by messages"),
     USE_EXTRA_WORKER_THREAD(VariableType.BOOLEAN, 1, "If we should load departures with multiple threads"),
     UPDATE_DEPARTURES_ON_EACH_LOAD(VariableType.BOOLEAN, 0, "If we should update the list of departures for a stop everytime we load it"),
     UPDATE_METRODEPARTURES_ON_EACH_LOAD(VariableType.BOOLEAN, 0, "If we should add metro departures to the stop everytime we load it");
