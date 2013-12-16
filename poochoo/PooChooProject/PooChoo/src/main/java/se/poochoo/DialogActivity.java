@@ -16,8 +16,7 @@ import android.widget.Toast;
 import com.google.protobuf.InvalidProtocolBufferException;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.List;
 
 import se.poochoo.DepartureDialog.ExpandableListAdapter;
 import se.poochoo.DepartureDialog.ListViewRow;
@@ -42,7 +41,7 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
     private SelectionUserDataSource selectedData;
     private SmartListData listDataItem;
     private ArrayList<ListViewRow> listData;
-    private Map<String, Integer> timeStringToSecondsLeft = new HashMap<String, Integer>();
+    private List<SmartListData> listDataList;
     public String stopName;
     public String departureName;
     public int dialogDepartureColor;
@@ -130,7 +129,9 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
 
     private ArrayList<ListViewRow> getInitialListDataAndRequestMore() {
         ArrayList<ListViewRow> results = new ArrayList<ListViewRow>();
+        listDataList = new ArrayList<SmartListData>();
         results.add(ListViewRow.fromListItemProto(listDataItem.getDisplayItem()));
+        listDataList.add(listDataItem);
         SmartRequest.Builder requestBuilder = SmartRequest.newBuilder()
             .addExplicitSelector(listDataItem.getSelector());
         findViewById(R.id.dataLoadProgress).setVisibility(View.VISIBLE);
@@ -156,12 +157,9 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
 
     private void processServerResponse(SmartResponse response) {
         listData.clear();
-        timeStringToSecondsLeft.clear();
+        listDataList = response.getListDataList();
         for (SmartListData listDataItem :  response.getListDataList()) {
             listData.add(ListViewRow.fromListItemProto(listDataItem.getDisplayItem()));
-            timeStringToSecondsLeft.put(
-                    listDataItem.getDisplayItem().getDepartureTime(),
-                    listDataItem.getDisplayItem().getSecondsLeft());
         }
         ExpandableListView expandableListView = (ExpandableListView) findViewById(R.id.departureDialogListView);
         expandableListView.setAdapter(new ExpandableListAdapter(this, listData));
@@ -176,11 +174,8 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
     }
 
     public void showTrackingNotification(int index) {
-        String time = listData.get(index).getdialogTimeTextString();
-        Integer secondsLeft = timeStringToSecondsLeft.get(time);
-        if (secondsLeft == null) {
-            secondsLeft = listDataItem.getDisplayItem().getSecondsLeft();
-        }
+        SmartListData listDataItem = listDataList.get(index);
+        int secondsLeft = listDataItem.getDisplayItem().getSecondsLeft();
         if (ReminderHelper.hasActiveNotification(listDataItem.getSelector())) {
             Toast.makeText(this, R.string.trackingError, Toast.LENGTH_SHORT).show();
         } else {

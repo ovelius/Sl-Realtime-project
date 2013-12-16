@@ -33,8 +33,8 @@ public class SelectionUserDataSource {
         database = selectionUserDataDb.getWritableDatabase();
     }
 
-    public boolean isClosed() {
-        return !database.isOpen();
+    public boolean isOpen() {
+        return database != null && database.isOpen();
     }
 
     private DepartureDataSelector fromCursor(Cursor cursor) {

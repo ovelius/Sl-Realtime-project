@@ -90,7 +90,7 @@ public class WidgetService extends RemoteViewsService implements LocationHelper.
     }
 
     private void ensureDatabaseReady() {
-        if (dataStore == null || dataStore.isClosed()) {
+        if (dataStore == null || !dataStore.isOpen()) {
             dataStore = new SelectionUserDataSource(this);
             dataStore.open();
         }

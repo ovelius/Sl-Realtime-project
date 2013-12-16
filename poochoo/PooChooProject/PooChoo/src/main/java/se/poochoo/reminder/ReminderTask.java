@@ -22,7 +22,8 @@ public class ReminderTask extends TimerTask {
     private static final int AUTO_CORRECTION_THRESHOLD = 80000;
     private final Context context;
     private final Messages.SmartListData listData;
-    private Messages.ListItem.ProximityAssessment assessment = null;
+    private Messages.ListItem.ProximityAssessment assessment =
+            Messages.ListItem.ProximityAssessment.UNKNOWN;
     private long expireTime;
     private long lastSuccessFulLoadTime;
     private Timer timer;
@@ -39,8 +40,6 @@ public class ReminderTask extends TimerTask {
         setExpireTime(departsInSeconds);
         if (listData.getDisplayItem().hasProximityAssessment()) {
           this.assessment = listData.getDisplayItem().getProximityAssessment();
-        } else {
-          this.assessment = Messages.ListItem.ProximityAssessment.UNKNOWN;
         }
         timer.scheduleAtFixedRate(this,
                 ReminderHelper.UPDATE_NOTIFICATION_INTERVAL,
@@ -62,6 +61,14 @@ public class ReminderTask extends TimerTask {
         return superCancel;
     }
 
+    private void trySingleLocationUpdate(Context context) {
+        try {
+            LocationHelper.createForSingleUpdate(context);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     @Override
     public void run() {
         if (System.currentTimeMillis() >= expireTime ) {
@@ -69,7 +76,7 @@ public class ReminderTask extends TimerTask {
             timer.cancel();
             return;
         }
-        LocationHelper.createForSingleUpdate(context);
+        trySingleLocationUpdate(context);
         Messages.SmartRequest.Builder requestBuilder = Messages.SmartRequest.newBuilder()
                 .addExplicitSelector(listData.getSelector());
         LocationHelper.addLocationToRequestStatic(requestBuilder.getDeviceDataBuilder());
@@ -79,7 +86,7 @@ public class ReminderTask extends TimerTask {
                 .sendRequestSynchronous(requestBuilder);
             lastSuccessFulLoadTime = System.currentTimeMillis();
         } catch (NetworkInterface.NetworkException exception) {
-            Log.e(getClass().toString(), exception.toString());
+            exception.printStackTrace();
         }
         if (active) {
             Messages.SmartListData closeListData = null;
@@ -104,7 +111,7 @@ public class ReminderTask extends TimerTask {
                     assessment = closeListData.getDisplayItem().getProximityAssessment();
                 }
                 ReminderHelper.showNotificationFor(context, closeListData, lastSuccessFulLoadTime, showActionMessage);
-            } else if ((System.currentTimeMillis() - lastSuccessFulLoadTime)  >= NO_DATA_ERROR_TIME) {
+            } else if ((System.currentTimeMillis() - lastSuccessFulLoadTime) >= NO_DATA_ERROR_TIME) {
                 ReminderHelper.showErrorNotification(context, listData);
             }
         }
