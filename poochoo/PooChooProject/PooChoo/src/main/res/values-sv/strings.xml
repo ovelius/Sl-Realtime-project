@@ -38,7 +38,7 @@
     <string name="timehelptext">" "</string>
 
     <string name="betaDialogTitle">Beta app feedback</string>
-    <string name="betaDialogTextView">Beskriv ditt problem. Vi lägger automatiskt till tekniskt information. Vi skickar inte med information som används för att identifiera dig, men din aktuella position kommer att skickas med.</string>
+    <string name="betaDialogTextView">Beskriv ditt problem. Vi lägger automatiskt till tekniskt information. Vi samlar inte information som används för att identifiera dig, men din aktuella position kommer att skickas med.</string>
     <string name="betaDialogEditTextGot">Vad är det du ser men inte vill se just nu?</string>
     <string name="betaDialogEditTextWanted">Vilken information vill du se men som saknas?</string>
     <string name="betaDialogButtonLeft">Avbryt</string>
@@ -59,7 +59,7 @@
     <string name="errorTextDefault">Pinsamt! Ett onväntat problem uppstod. Var god försök igen.</string>
 
     <string name="privacyPolicyTitle">Integritetspolicy</string>
-    <string name="privacyPolicyText">Läs vår integritetspolicy för att få reda på hur vi använder data från din enhet används</string>
+    <string name="privacyPolicyText">Läs vår integritetspolicy för att få reda på hur vi använder data från din enhet</string>
     <string name="privacyPolicyButton">Integritetspolicy version 1</string>
     <string name="privacyPolicyUrl">https://docs.google.com/document/d/1nFk8jMsLN-EIo6KHZKQk6eeyhaABoEtROgEYdGyD08A</string>
 
