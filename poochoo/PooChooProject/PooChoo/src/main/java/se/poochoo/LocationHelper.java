@@ -54,6 +54,10 @@ public class LocationHelper implements
                 && (System.currentTimeMillis() - lastSuccessFulTime) < MIN_TIME_BETWEEN_STORE_POSITION;
     }
 
+    public boolean isConnected() {
+        return locationClient != null && locationClient.isConnected();
+    }
+
     private static LocationHelper createAndConnectClient(
             boolean requestSingleUpdate, Context context, LocationCallBack callBack) {
         LocationHelper helper = new LocationHelper(requestSingleUpdate);

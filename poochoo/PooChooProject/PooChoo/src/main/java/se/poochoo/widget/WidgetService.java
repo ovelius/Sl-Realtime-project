@@ -58,7 +58,6 @@ public class WidgetService extends RemoteViewsService implements LocationHelper.
     @Override
     public void onCreate() {
         super.onCreate();
-        locationHelper = LocationHelper.create(this, this);
     }
 
     public boolean isPromoted(DataSelector selector) {
@@ -137,26 +136,32 @@ public class WidgetService extends RemoteViewsService implements LocationHelper.
         return listItems;
     }
 
-    private void updateWidget(int id) {
+    private void updateWidgets() {
         this.userTriggered = true;
         RemoteViews views = new RemoteViews(this.getPackageName(), R.layout.widget);
         AppWidgetManager manager = AppWidgetManager.getInstance(this);
         if (needsUpdate()) {
-          views.setViewVisibility(R.id.widgetUpdate, View.GONE);
-          views.setViewVisibility(R.id.widgetLoading, View.VISIBLE);
+            views.setViewVisibility(R.id.widgetUpdate, View.GONE);
+            views.setViewVisibility(R.id.widgetLoading, View.VISIBLE);
         } else {
-          views.setViewVisibility(R.id.widgetUpdate, View.GONE);
-          views.setViewVisibility(R.id.widgetLoading, View.GONE);
+            views.setViewVisibility(R.id.widgetUpdate, View.GONE);
+            views.setViewVisibility(R.id.widgetLoading, View.GONE);
         }
-        manager.notifyAppWidgetViewDataChanged(id, R.id.widgetList);
-        manager.partiallyUpdateAppWidget(id, views);
+        for (int id : getAllWidgetIds(manager)) {
+            manager.notifyAppWidgetViewDataChanged(id, R.id.widgetList);
+            manager.partiallyUpdateAppWidget(id, views);
+        }
         setTimer();
     }
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         if (intent != null && intent.hasExtra(AppWidgetManager.EXTRA_APPWIDGET_ID)) {
-            updateWidget(intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID));
+            if (locationHelper == null || !locationHelper.isConnected()) {
+                locationHelper = LocationHelper.create(this, this);
+            } else {
+                updateWidgets();
+            }
         }
         return Service.START_STICKY; // Maybe START_REDELIVER_INTENT instead.
     }
@@ -174,9 +179,11 @@ public class WidgetService extends RemoteViewsService implements LocationHelper.
         super.onDestroy();
         NetworkInterface.close();
         if (dataStore != null) {
-          dataStore.close();
+            dataStore.close();
         }
-        locationHelper.disconnect();
+        if (locationHelper != null) {
+            locationHelper.disconnect();
+        }
     }
 
     private void setTimer() {
@@ -188,6 +195,8 @@ public class WidgetService extends RemoteViewsService implements LocationHelper.
 
     @Override
     public void locationInitialized() {
-
+        if (needsUpdate()) {
+            updateWidgets();
+        }
     }
 }
