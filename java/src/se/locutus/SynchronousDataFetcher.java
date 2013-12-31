@@ -125,7 +125,7 @@ public class SynchronousDataFetcher {
     Departures deps = getDepartures(siteId, dep);
     if (deps == null)
       Content.errorMessage(map,
-          "Inga avg�ngar kunde laddas f�r h�llplatsen(==null)");
+          "Inga avgångar kunde laddas för hållplatsen(==null)");
     else
       deps.getJSON(dep,small, map, minsec, tts);
 
