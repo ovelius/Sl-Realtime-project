@@ -2,7 +2,6 @@ package se.poochoo;
 
 import android.app.Activity;
 import android.content.Intent;
-import android.content.IntentSender;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
@@ -15,7 +14,7 @@ import android.view.View;
 import android.widget.SearchView;
 import android.widget.Toast;
 
-import com.fima.cardsui.views.CardUI;
+import se.poochoo.cardsui.views.CardUI;
 
 import se.poochoo.cardsui.CardHelper;
 import se.poochoo.db.SelectionUserDataSource;

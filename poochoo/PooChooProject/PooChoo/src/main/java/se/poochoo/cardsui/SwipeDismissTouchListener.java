@@ -14,7 +14,7 @@
  * limitations under the License.
  */
  
-package com.fima.cardsui;
+package se.poochoo.cardsui;
 
 import android.view.MotionEvent;
 import android.view.VelocityTracker;
@@ -22,7 +22,7 @@ import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 
-import com.fima.cardsui.objects.Card;
+import se.poochoo.cardsui.objects.Card;
 import android.animation.Animator;
 import android.animation.Animator.AnimatorListener;
 import android.animation.ValueAnimator;

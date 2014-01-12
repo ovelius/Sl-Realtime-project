@@ -1,4 +1,4 @@
-package com.fima.cardsui.objects;
+package se.poochoo.cardsui.objects;
 
 import android.content.Context;
 import android.view.View;

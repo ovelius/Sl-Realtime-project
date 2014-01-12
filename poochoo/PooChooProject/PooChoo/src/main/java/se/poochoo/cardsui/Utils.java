@@ -1,4 +1,4 @@
-package com.fima.cardsui;
+package se.poochoo.cardsui;
 
 import android.content.Context;
 import android.util.DisplayMetrics;

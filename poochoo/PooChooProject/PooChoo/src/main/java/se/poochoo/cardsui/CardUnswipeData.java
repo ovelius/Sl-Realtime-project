@@ -1,7 +1,5 @@
 package se.poochoo.cardsui;
 
-import com.fima.cardsui.objects.Card;
-
 import se.poochoo.db.SelectionUserDataSource;
 
 /**

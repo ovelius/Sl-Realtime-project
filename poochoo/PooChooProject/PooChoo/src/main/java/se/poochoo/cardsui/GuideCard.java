@@ -7,7 +7,7 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 
-import com.fima.cardsui.objects.Card;
+import se.poochoo.cardsui.objects.Card;
 
 import se.poochoo.DialogHelper;
 import se.poochoo.R;

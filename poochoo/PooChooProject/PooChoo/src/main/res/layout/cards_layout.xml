@@ -5,7 +5,7 @@
     tools:context=".MainActivity"
     >
 
-    <com.fima.cardsui.views.CardUI
+    <se.poochoo.cardsui.views.CardUI
         android:id="@+id/cardsview"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />

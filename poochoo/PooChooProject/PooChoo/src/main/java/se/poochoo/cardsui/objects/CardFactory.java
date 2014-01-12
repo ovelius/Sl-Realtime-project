@@ -1,4 +1,4 @@
-package com.fima.cardsui.objects;
+package se.poochoo.cardsui.objects;
 
 import java.lang.reflect.Field;
 import java.util.HashMap;

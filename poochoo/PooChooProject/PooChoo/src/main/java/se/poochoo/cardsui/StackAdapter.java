@@ -1,4 +1,4 @@
-package com.fima.cardsui;
+package se.poochoo.cardsui;
 
 import java.util.ArrayList;
 
@@ -7,8 +7,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 
-import com.fima.cardsui.objects.AbstractCard;
-import com.fima.cardsui.objects.CardStack;
+import se.poochoo.cardsui.objects.AbstractCard;
+import se.poochoo.cardsui.objects.CardStack;
 
 public class StackAdapter extends BaseAdapter {
 

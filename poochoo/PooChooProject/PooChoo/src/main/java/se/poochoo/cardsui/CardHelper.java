@@ -10,8 +10,8 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 
-import com.fima.cardsui.objects.Card;
-import com.fima.cardsui.views.CardUI;
+import se.poochoo.cardsui.objects.Card;
+import se.poochoo.cardsui.views.CardUI;
 
 import java.util.ArrayList;
 import java.util.List;

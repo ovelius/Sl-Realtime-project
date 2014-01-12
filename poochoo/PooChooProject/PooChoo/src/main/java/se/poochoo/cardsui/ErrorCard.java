@@ -9,7 +9,7 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.fima.cardsui.objects.Card;
+import se.poochoo.cardsui.objects.Card;
 
 import se.poochoo.R;
 

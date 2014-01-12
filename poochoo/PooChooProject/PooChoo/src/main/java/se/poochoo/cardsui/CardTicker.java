@@ -2,7 +2,7 @@ package se.poochoo.cardsui;
 
 import android.os.CountDownTimer;
 
-import com.fima.cardsui.views.CardUI;
+import se.poochoo.cardsui.views.CardUI;
 
 import java.util.List;
 

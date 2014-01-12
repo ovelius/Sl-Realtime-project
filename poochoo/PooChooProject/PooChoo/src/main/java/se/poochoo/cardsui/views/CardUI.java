@@ -1,4 +1,4 @@
-package com.fima.cardsui.views;
+package se.poochoo.cardsui.views;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -16,11 +16,11 @@ import android.widget.Space;
 import android.widget.TableLayout;
 import android.widget.TableRow;
 
-import com.fima.cardsui.R;
-import com.fima.cardsui.StackAdapter;
-import com.fima.cardsui.objects.AbstractCard;
-import com.fima.cardsui.objects.Card;
-import com.fima.cardsui.objects.CardStack;
+import se.poochoo.R;
+import se.poochoo.cardsui.StackAdapter;
+import se.poochoo.cardsui.objects.AbstractCard;
+import se.poochoo.cardsui.objects.Card;
+import se.poochoo.cardsui.objects.CardStack;
 
 import java.util.ArrayList;
 

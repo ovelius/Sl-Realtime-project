@@ -1,4 +1,4 @@
-package com.fima.cardsui.objects;
+package se.poochoo.cardsui.objects;
 
 import java.util.ArrayList;
 
@@ -12,16 +12,14 @@ import android.view.View.OnClickListener;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-import com.fima.cardsui.R;
-import com.fima.cardsui.StackAdapter;
-import com.fima.cardsui.SwipeDismissTouchListener;
-import com.fima.cardsui.SwipeDismissTouchListener.OnDismissCallback;
-import com.fima.cardsui.Utils;
+import se.poochoo.R;
+import se.poochoo.cardsui.StackAdapter;
+import se.poochoo.cardsui.SwipeDismissTouchListener;
+import se.poochoo.cardsui.SwipeDismissTouchListener.OnDismissCallback;
+import se.poochoo.cardsui.Utils;
 import android.animation.Animator;
 import android.animation.ObjectAnimator;
 import android.animation.Animator.AnimatorListener;
-import android.animation.ValueAnimator;
-import android.animation.AnimatorListenerAdapter;
 
 public class CardStack extends AbstractCard {
 	private static final float _12F = 12f;
@@ -288,7 +286,7 @@ public class CardStack extends AbstractCard {
 					handleFirstCard(newFirstCard);
 				} else {
 					clickedCard
-							.setBackgroundResource(com.fima.cardsui.R.drawable.card_background);
+							.setBackgroundResource(se.poochoo.R.drawable.card_background);
 				}
 				frameLayout.removeView(clickedCard);
 				frameLayout.addView(clickedCard);
@@ -297,7 +295,7 @@ public class CardStack extends AbstractCard {
 
 			private void handleFirstCard(View newFirstCard) {
 				newFirstCard
-						.setBackgroundResource(com.fima.cardsui.R.drawable.card_background);
+						.setBackgroundResource(se.poochoo.R.drawable.card_background);
 				RelativeLayout.LayoutParams lp = new RelativeLayout.LayoutParams(
 						RelativeLayout.LayoutParams.MATCH_PARENT,
 						RelativeLayout.LayoutParams.WRAP_CONTENT);

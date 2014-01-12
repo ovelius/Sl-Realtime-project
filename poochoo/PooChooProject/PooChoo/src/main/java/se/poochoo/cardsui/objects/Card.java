@@ -1,4 +1,4 @@
-package com.fima.cardsui.objects;
+package se.poochoo.cardsui.objects;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -8,8 +8,8 @@ import android.view.View.OnLongClickListener;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 
-import com.fima.cardsui.R;
-import com.fima.cardsui.Utils;
+import se.poochoo.R;
+import se.poochoo.cardsui.Utils;
 
 public abstract class Card extends AbstractCard {
 
