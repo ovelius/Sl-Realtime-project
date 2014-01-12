@@ -16,7 +16,7 @@ public class SelectionUserDataDb extends SQLiteOpenHelper {
     public static final String SELECTION_COLUMN = "selectionType";
     public static final String MULTIPLIER_COLUMN = "multiplier";
 
-    private static final String DATABASE_NAME = "SelectionUserDataDb";
+    public static final String DATABASE_NAME = "SelectionUserDataDb";
     private static final int DATABASE_VERSION = 1;
     private static final String DATABASE_CREATE =
             "CREATE TABLE " + TABLE_NAME + " (" +
