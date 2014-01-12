@@ -7,6 +7,7 @@ import java.util.Set;
 
 import com.google.common.collect.Sets;
 
+import se.locutus.SynchronousDataFetcher;
 import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
@@ -63,6 +64,12 @@ public class SmartRequestHandler {
       requestExceptionSaver.addSample(request, exception);
       exception.printStackTrace();
       builtResponse = response.build();
+    }
+    // TODO: Make this nicer.
+    if (builtResponse != null
+        && builtResponse.getListDataCount() == 0
+        && SynchronousDataFetcher.getFailureRate() > 80.0d) {
+      throw new RuntimeException("Sl is down?");
     }
     // Collect response time.
     Stat.pooChooResponseTime(Clock.currentTimeMillis() - startTime);
