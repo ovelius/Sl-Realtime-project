@@ -4,6 +4,7 @@ import java.util.Comparator;
 
 import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
+import se.poochoo.RankedStop;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.SelectionTypeMap;
@@ -117,7 +118,7 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
     addScoreDebug(scoreBuilder, ScoreType.TIME, minutesLeftScore);
 
     int distanceScore = PositionMappingComparator.scoreByDistance(
-        deviceData, mapping, false, null);
+        deviceData, new RankedStop(mapping), false, null);
     addScoreDebug(scoreBuilder, ScoreType.DISTANCE, distanceScore);
 
     int searchQueryScore = searchQueryScore(record);
