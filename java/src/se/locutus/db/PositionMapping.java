@@ -225,6 +225,7 @@ public class PositionMapping {
           departureCount += departures.size();
         }
       }
+      connection.close();
     } catch(Exception e) {
       ExceptionTracker.reportException(e);
       if (connection != null) {
