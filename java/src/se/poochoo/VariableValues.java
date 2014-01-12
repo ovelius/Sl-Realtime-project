@@ -82,7 +82,7 @@ public class VariableValues {
   private static HashMap<Variable, Integer> scoreValues = new HashMap<Variable, Integer>();
   private static boolean loaded = false;
 
-  private synchronized static void loadValues() {
+  public synchronized static void loadValues() {
     for (Variable type : Variable.values()) {
       scoreValues.put(type, type.VALUE);
       Debug.printFormat(VariableValues.class, "Putting default value for %s of %s", type, type.VALUE);
@@ -123,6 +123,10 @@ public class VariableValues {
   public static void setScoreForType(Variable type, Integer value) {
     KeyValueStorage.getInstance().storeInDatabase(STORAGE_PREFIX + type.toString(), String.valueOf(value));
     scoreValues.put(type, value);
+  }
+
+  public static void setValueForTest(Variable variable, Integer value) {
+    scoreValues.put(variable,  value);
   }
 
   public static HashMap<Variable, Integer> getScoreValues() {

@@ -253,6 +253,10 @@ public class MetroDeparture extends Departure {
     return this.line2CreateTime != null;
   }
 
+  public Long getLine2CreateTime() {
+    return this.line2CreateTime;
+  }
+
   public void setLine2CreateTime(Long createTime) {
     this.line2CreateTime = createTime;
   }

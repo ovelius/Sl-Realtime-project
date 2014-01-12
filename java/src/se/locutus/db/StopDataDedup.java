@@ -43,6 +43,9 @@ public class StopDataDedup {
   }
 
   private void loadAll() {
+    if (!SQLWrapper.isEnabled()) {
+      return;
+    }
     Map<String, String> allSettings = KeyValueStorage.getInstance().getAll(STOP_DATA_KEY_PREFIX);
     for (Map.Entry<String, String> entry : allSettings.entrySet()) {
       String key = entry.getKey();

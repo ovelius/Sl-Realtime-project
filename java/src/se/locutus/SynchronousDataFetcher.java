@@ -125,7 +125,7 @@ public class SynchronousDataFetcher {
     Departures deps = getDepartures(siteId, dep);
     if (deps == null)
       Content.errorMessage(map,
-          "Inga avg�ngar kunde laddas f�r h�llplatsen(==null)");
+          "Inga avgångar kunde laddas för hållplatsen(==null)");
     else
       deps.getJSON(dep,small, map, minsec, tts);
 
@@ -198,6 +198,9 @@ public class SynchronousDataFetcher {
     }
   }
 
+  private static final int MIN_RECYCLE_MINUTES = 2;
+  private static final int MAX_RECYCLE_TIME_MS = 3 * 60 * 1000;
+
   private void maybeTransferMetroDepartures(MetroDepartures oldDepartures, MetroDepartures newDepartures) {
     if (!VariableValues.getEnabledState(Variable.USE_RECYCLED_METRO_DEPARTURES)) {
       return;
@@ -209,10 +212,18 @@ public class SynchronousDataFetcher {
           MetroDeparture oldM = (MetroDeparture) oldDepartures.getDepartures().get(i);
           MetroDeparture newM = (MetroDeparture) newDepartures.getDepartures().get(i);
           if (!newM.hasLine2Minutes() && oldM.hasLine2Minutes()) {
-            if (oldM.minLine2Minutes() > 2) {
-              newM.setLine2CreateTime(oldDepartures.getCreateTime());
-              newM.copyLine2From(oldM);
-              Statistics.report("recycledMetroDeparture");
+            if (oldM.minLine2Minutes() > MIN_RECYCLE_MINUTES) {
+              long time = 0;
+              if (oldM.hasLine2CreateTime()) {
+                time = oldM.getLine2CreateTime();
+              } else {
+                time = oldDepartures.getCreateTime();
+              }
+              if (Clock.currentTimeMillis() - time < MAX_RECYCLE_TIME_MS) {
+                newM.setLine2CreateTime(time);
+                newM.copyLine2From(oldM);
+                Statistics.report("recycledMetroDeparture");
+              }
             }
           }
         }

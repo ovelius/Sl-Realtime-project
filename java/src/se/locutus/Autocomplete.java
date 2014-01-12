@@ -141,7 +141,7 @@ public class Autocomplete {
       return null;
     }
     StringBuilder b = new StringBuilder();
-    b.append("{'name':'"+mapping.getName()+"', ");
+    b.append("{'name':'"+mapping.getSpecificName()+"', ");
     b.append("'sid':'"+mapping.getSid()+"',");
     b.append("'type':'1'}");
     if (trafficType == 1) {

@@ -91,13 +91,16 @@ public class PositionMappingComparator implements Comparator<RankedStop>{
   }
 
   public static int scoreByDistance(SelectionDeviceData deviceData,
-      PositionMapping mapping, boolean cutoffEnabled, Score.Builder scoreBuilder) {
+      RankedStop positionRanking, boolean cutoffEnabled, Score.Builder scoreBuilder) {
     int locationScore = 0;
     if (deviceData.hasPosition()) {
+      PositionMapping mapping = positionRanking.getPositionMapping();
       // TODO: Decrease with accuracy.
       Position userPosition = deviceData.getPosition();
       int distanceInMeters = (int) mapping.getRealDistance(userPosition.getLat(), userPosition.getLng());
-      if (cutoffEnabled && distanceInMeters > VariableValues.getCurrentScoreFor(Variable.STOP_NEAR_CUTOFF_METERS)) {
+      if (!positionRanking.hasSearchMatches()  && 
+          cutoffEnabled &&
+          distanceInMeters > VariableValues.getCurrentScoreFor(Variable.STOP_NEAR_CUTOFF_METERS)) {
         return CUTOFF_SCORE;
       } else {
         // Assign negative score according to distance.
@@ -126,7 +129,7 @@ public class PositionMappingComparator implements Comparator<RankedStop>{
     int searchQueryScore = scoreBySearchQuery(positionRanking);
     addScoreDebug(stopScoreBuilder, ScoreType.SEARCH_QUERY, searchQueryScore);
 
-    int distanceScore = scoreByDistance(deviceData, position, searchQueryScore <=0, null);
+    int distanceScore = scoreByDistance(deviceData, positionRanking, searchQueryScore <=0, null);
     addScoreDebug(stopScoreBuilder, ScoreType.DISTANCE, distanceScore);
     if (distanceScore == CUTOFF_SCORE) {
       positionRanking.addMatch(Matches.TOO_FAR_AWAY);
