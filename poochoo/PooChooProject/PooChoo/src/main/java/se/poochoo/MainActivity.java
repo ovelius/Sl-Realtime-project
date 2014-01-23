@@ -1,5 +1,9 @@
 package se.poochoo;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -10,7 +14,10 @@ import android.preference.PreferenceManager;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.ScaleAnimation;
 import android.widget.SearchView;
 import android.widget.Toast;
 
@@ -51,6 +58,7 @@ public class MainActivity extends Activity implements CardHelper.RequestProvider
     public void onStart() {
         super.onStart();
         locationHelper.connect();
+
     }
 
     @Override
@@ -193,8 +201,7 @@ public class MainActivity extends Activity implements CardHelper.RequestProvider
                 break;
 
             case R.id.action_share:
-                Toast.makeText(this, "Share app selected, but not implemented :)", Toast.LENGTH_SHORT)
-                        .show();
+                Toast.makeText(this, "Share app selected, but not implemented :)", Toast.LENGTH_SHORT).show();
                 break;
 
             default:

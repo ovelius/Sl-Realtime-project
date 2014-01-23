@@ -8,13 +8,14 @@
     <se.poochoo.cardsui.views.CardUI
         android:id="@+id/cardsview"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        />
 
     <LinearLayout
         android:layout_height="fill_parent"
         android:layout_width="fill_parent"
         android:id="@+id/dataLoadProgress"
-        android:visibility="visible"
+        android:visibility="gone"
         android:background="#80000000"
         android:clickable="true"
         >
@@ -56,5 +57,14 @@
             android:layout_toRightOf="@+id/demotedButtonImage" />
 
     </RelativeLayout>
+
+    <View
+        android:id="@+id/actionBarDivider"
+        android:layout_alignParentTop="true"
+        android:layout_width="fill_parent"
+        android:layout_height="3dp"
+        android:background="@color/HotPink"
+
+        />
 
 </RelativeLayout>
