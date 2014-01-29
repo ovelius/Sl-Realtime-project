@@ -1,25 +1,40 @@
- <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/selectable_background_cardbank"
-        android:gravity="center_vertical"
-        android:padding="8dp">
+<LinearLayout
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:android="http://schemas.android.com/apk/res/android" >
 
-        <ImageView
-            android:id="@+id/taxiimage"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentLeft="true"
-            android:layout_alignParentTop="true"
-            android:src="@drawable/card_traffic_taxi" />
+    <View
+        android:id="@+id/taxiecolor"
+        android:layout_height="fill_parent"
+        android:layout_width="15dp"
+        android:background="@color/yellow"
+        />
 
-        <TextView
-            android:id="@+id/taxitext"
-            style="@android:style/TextAppearance.Holo.Medium"
-            android:layout_width="wrap_content"
+    <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
-            android:layout_toRightOf="@+id/taxiimage"
-            android:layout_marginLeft="8dp"
-            android:text="@string/cabCardText" />
+            android:background="@drawable/selectable_background_cardbank"
+            android:gravity="center_vertical"
+            android:padding="8dp">
+
+            <ImageView
+                android:id="@+id/taxiimage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentTop="true"
+                android:src="@drawable/card_traffic_taxi"
+                />
+
+            <TextView
+                android:id="@+id/taxitext"
+                style="@android:style/TextAppearance.Holo.Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_toRightOf="@+id/taxiimage"
+                android:layout_marginLeft="8dp"
+                android:text="@string/cabCardText" />
     </RelativeLayout>
+</LinearLayout>
