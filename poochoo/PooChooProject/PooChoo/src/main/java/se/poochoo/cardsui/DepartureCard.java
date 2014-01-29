@@ -101,9 +101,10 @@ public class DepartureCard extends Card implements View.OnClickListener {
         ((View) view.findViewById(R.id.departurecolor)).setBackgroundColor(departureColor);
 
         if (!isSwipeable()) {
-            view.findViewById(R.id.stardeparture).setVisibility(View.VISIBLE);
+            ImageView temp = (ImageView) view.findViewById(R.id.stardeparture);
+            temp.setImageResource(R.drawable.icon_star_on);
         } else {
-            view.findViewById(R.id.stardeparture).setVisibility(View.GONE);
+            //view.findViewById(R.id.stardeparture).setVisibility(View.GONE);
         }
         if (alpha != null) {
             view.setAlpha(alpha);

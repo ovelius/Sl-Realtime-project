@@ -120,9 +120,8 @@
             android:layout_height="wrap_content"
             android:layout_alignParentTop="true"
             android:layout_alignParentRight="true"
-            android:src="@drawable/icon_star"
-            android:layout_alignBottom="@+id/stationtext"
-            android:visibility="gone"/>
+            android:src="@drawable/icon_star_off"
+            android:layout_alignBottom="@+id/stationtext"/>
 
     </RelativeLayout>
 
