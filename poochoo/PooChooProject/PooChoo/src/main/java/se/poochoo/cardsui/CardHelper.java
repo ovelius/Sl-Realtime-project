@@ -396,14 +396,14 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
 
         //Start of turn to transparant animation
         ObjectAnimator turnToTransparantAnimation = ObjectAnimator.ofFloat(actionBarDivider, "alpha", 0.0f ,1.0f );
-        turnToTransparantAnimation.setDuration(500);
+        turnToTransparantAnimation.setDuration(250);
 
         turnToTransparantAnimationHolder.play(turnToTransparantAnimation);
         //End of turn to transparant animation
 
         //Start of turn to solid animation
         ObjectAnimator turnToSolidAnimation = ObjectAnimator.ofFloat(actionBarDivider, "alpha",0.0f );
-        turnToSolidAnimation.setDuration(500);
+        turnToSolidAnimation.setDuration(250);
 
         turnToSolidAnimationHolder.play(turnToSolidAnimation);
         //End of turn to solid animation
