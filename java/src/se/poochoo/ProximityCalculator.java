@@ -16,14 +16,14 @@ public class ProximityCalculator {
 
   private static final float WALKING_SPEED_MS = 1.6f;
   private static final float RUNNING_SPEED_MS = 3.6f;
-  private static final int VERY_CLOSE = 200;
+  private static final int VERY_CLOSE = 250;
   private final SelectionDeviceData.Position position;
   // Avoid calculating distances to the same stop twice.
   private final Map<Long, Float> stopDistances;
 
   public ProximityCalculator(Messages.SmartRequest request) {
     if (request.hasDeviceData() && request.getDeviceData().hasPosition()) {
-      this.position = request.getDeviceData().getPosition();
+      this.position = PositionExtractor.fromRequest(request);
       stopDistances = Maps.newHashMap();
     } else {
       this.position = null;
@@ -31,14 +31,15 @@ public class ProximityCalculator {
     }
   }
 
-  public void attachProximityDataToItem(SmartListData.Builder item)  {
+  public ProximityAssessment attachProximityDataToItem(SmartListData.Builder item)  {
     if (position != null) {
       int secondsLeft = item.getDisplayItem().getSecondsLeft();
-      attachProximityDataToItemInternal(
+      return attachProximityDataToItemInternal(
           secondsLeft,
           getDistanceFromStop(item.getSelector()),
           item);
     }
+    return ProximityAssessment.UNKNOWN;
   }
 
   private float getDistanceFromStop(DataSelector selector) {
@@ -57,26 +58,33 @@ public class ProximityCalculator {
     return (distance / RUNNING_SPEED_MS);
   }
 
-  public void attachProximityDataToItemInternal(
+  private ProximityAssessment attachProximityDataToItemInternal(
       int secondsLeft, float distance, SmartListData.Builder item) {
+    ProximityAssessment proximity = getProximityAssessment(secondsLeft, distance);
+    item.getDisplayItemBuilder().setProximityAssessment(proximity);
+    return proximity;
+  }
+
+  private ProximityAssessment getProximityAssessment(int secondsLeft, float distance) {
     float uncertainDistance = distance + position.getAccuracy() / 2;
     if (uncertainDistance < VERY_CLOSE) {
-      item.getDisplayItemBuilder().setProximityAssessment(ProximityAssessment.RELAXED);
+      return ProximityAssessment.RELAXED;
     } else if (position.getAccuracy() > (distance / 2)) {
-      item.getDisplayItemBuilder().setProximityAssessment(ProximityAssessment.UNKNOWN);
+      return ProximityAssessment.UNKNOWN;
     } else {
       float walkingTimeMin = walkingSeconds(uncertainDistance);
       float walkingTimeMax = walkingTimeMin * 1.4f;
       float runningTimeMax = runningSeconds(uncertainDistance) * 1.05f;
       if (secondsLeft < runningTimeMax) {
-        item.getDisplayItemBuilder().setProximityAssessment(ProximityAssessment.IMPOSSIBLE);
+        return ProximityAssessment.IMPOSSIBLE;
       } else if (secondsLeft < walkingTimeMin) {
-        item.getDisplayItemBuilder().setProximityAssessment(ProximityAssessment.RUN_FOR_IT);
+        return ProximityAssessment.RUN_FOR_IT;
       } else if (secondsLeft <= walkingTimeMax) {
-        item.getDisplayItemBuilder().setProximityAssessment(ProximityAssessment.MOVE_YOUR_ASS);
+        return ProximityAssessment.MOVE_YOUR_ASS;
       } else if (secondsLeft > walkingTimeMax) {
-        item.getDisplayItemBuilder().setProximityAssessment(ProximityAssessment.STAY_PUT);
+        return ProximityAssessment.STAY_PUT;
       }
     }
+    return ProximityAssessment.UNKNOWN;
   }
 }
