@@ -38,11 +38,13 @@ public abstract class UdpProtoSocketTest {
   protected long startTime;
 
   @Before
-  public void setUp() throws SocketException, UnknownHostException, ParseException {
+  public void setUp() throws Exception {
     Debug.enable();
     SQLWrapper.disable();
     udpTransport = new UdpProtoSocket(TEST_PORT);
-    socket = new DatagramSocket(new InetSocketAddress("127.0.1.2", TEST_PORT + 1));
+    // May need to bind to specific address.
+    // socket = new DatagramSocket(new InetSocketAddress("127.0.2.1", TEST_PORT + 1));
+    socket = new DatagramSocket(TEST_PORT + 1);
     if (localhost == null) {
       localhost = InetAddress.getLocalHost();
     }

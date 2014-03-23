@@ -29,7 +29,7 @@ public class UdpTransportDepartureTest extends UdpProtoSocketTest {
 
   private UdpTransportMain udpTransportMain;
   @Before
-  public void setUp() throws SocketException, UnknownHostException, ParseException {
+  public void setUp() throws Exception {
     super.setUp();
     Departures.FILTER_EXPIRED_DEPARTURES = false;
     SQLWrapper.disable();

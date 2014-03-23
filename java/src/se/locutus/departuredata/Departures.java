@@ -53,7 +53,7 @@ public class Departures {
         // TODO: Save update time?
       } else {
         TrafficType trafficType = fromNodeName(node.getNodeName());
-        addedTrafficType |= parseDep(nodes.item(i).getChildNodes(), trafficType);
+        addedTrafficType |= parseDep(node.getChildNodes(), trafficType);
       }
     }
     // TODO: There is no need to do this...
@@ -108,6 +108,7 @@ public class Departures {
   }
 
   private boolean parseDep(NodeList list, TrafficType type) {
+    boolean addedTrafficType = false;
     PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
     for (int i = 0; i < list.getLength(); i++) {
       Node n = list.item(i);
@@ -124,11 +125,11 @@ public class Departures {
         departures.add(departure);
         if (mapping != null && !mapping.hasTrafficType(type)) {
           mapping.setTrafficTypeWriteThrough(type);
-          return true;
+          addedTrafficType = true;
         }
       }
     }
-    return false;
+    return addedTrafficType;
   }
 
   public void getAllDeparturesJSON(HashMap<String, Object> map, boolean rtonly) {

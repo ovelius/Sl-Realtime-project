@@ -122,7 +122,9 @@ public class UdpProtoSocket implements RPCStat {
       trySetRequestTypeFromData(request, actual);
       rxBytes.addAndGet(packet.getLength());
       rx.getAndIncrement();
-      return request.build();
+      RequestDataWrapper requestData = request.build();
+      Debug.printFormat(getClass(), "Got request:\\n %s", requestData);
+      return requestData;
     } catch (java.net.SocketException e) {
       errors.getAndIncrement();
       return null;
