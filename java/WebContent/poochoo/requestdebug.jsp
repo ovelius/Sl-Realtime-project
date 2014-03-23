@@ -68,6 +68,12 @@ debugResponse = Messages.SmartResponse.newBuilder()
 
 boolean hasDebug = debugRequest.hasDebug() && debugRequest.getDebug(); 
 Messages.SelectionDeviceData.Position origin = debugRequest.getDeviceData().getPosition();
+Messages.SelectionDeviceData.Position secondary = null;
+Messages.SelectionDeviceData.Position extraPosition = null;
+if (debugRequest.getDeviceData().getPreviousPositionCount() > 0) {
+  secondary = debugRequest.getDeviceData().getPreviousPosition(0);
+  extraPosition = PositionExtractor.fromRequest(debugRequest);
+}
 %>
 <!DOCTYPE>
 <html>
@@ -113,7 +119,25 @@ Messages.SelectionDeviceData.Position origin = debugRequest.getDeviceData().getP
           'center': new google.maps.LatLng(59.327585, 18.064957),
           'mapTypeId': google.maps.MapTypeId.ROADMAP
         });
-        addOriginMarker();
+        addPositionMarker(
+            <%=origin.getLat()%>,
+            <%=origin.getLng()%>,
+            <%=origin.getAccuracy()%>,
+            "User most recent position");
+        <% if (secondary != null) { %>
+        addPositionMarker(
+                <%=secondary.getLat()%>,
+                <%=secondary.getLng()%>,
+                <%=secondary.getAccuracy()%>,
+                "User previous position");
+        <%}%>
+        <% if (extraPosition != null) { %>
+        addPositionMarker(
+                <%=extraPosition.getLat()%>,
+                <%=extraPosition.getLng()%>,
+                <%=extraPosition.getAccuracy()%>,
+                "User extrapolated position");
+        <%}%>
         placeMarkersForStops();
         populateStopsWithListData();
       }
@@ -123,19 +147,19 @@ Messages.SelectionDeviceData.Position origin = debugRequest.getDeviceData().getP
         infowindow.setContent(stop.content);
         infowindow.open(map, stop.marker);
       }
-      function addOriginMarker() {
+      function addPositionMarker(lat, lng, acc, name) {
         originMarker = new google.maps.Marker({
               map: map,
-              position: new google.maps.LatLng(<%=origin.getLat()%>, <%=origin.getLng()%>)
+              position: new google.maps.LatLng(lat, lng)
               //icon: okIcon
           });
         var circle = new google.maps.Circle({
           map: map,
-          radius: <%=origin.getAccuracy()%>,
+          radius: acc,
           fillColor: '#0000AA'
         });
         circle.bindTo('center', originMarker, 'position');
-        markerInfoTip(originMarker, buildOriginToolTip());
+        markerInfoTip(originMarker, buildOriginToolTip(name));
       }
 
       function markerInfoTip(marker, content) {
@@ -145,9 +169,9 @@ Messages.SelectionDeviceData.Position origin = debugRequest.getDeviceData().getP
         });
       }
 
-      function buildOriginToolTip() {
+      function buildOriginToolTip(name) {
         return "<div>" +
-               "  <h3>User position</h3>" +
+               "  <h3>" + name + "</h3>" +
                "  <p><b>Lat:</b><%=origin.getLat()%></p>" +
                "  <p><b>Lng:</b><%=origin.getLng()%></p>" +
                "  <p><b>Accuracy:</b><%=origin.getAccuracy()%></p>" +
