@@ -16,6 +16,7 @@ import se.poochoo.DepartureFetcher.StopDepartures;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
+import se.poochoo.proto.Messages.ListItem.ProximityAssessment;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartResponse;
@@ -122,7 +123,13 @@ public class SmartRequestHandler {
       if (VariableValues.getEnabledState(Variable.POPULATE_WITH_DEVIATION_DATA)) {
         deviationsHandler.addDeviationMessage(smartListDataItem);
       }
-      proximityCalculator.attachProximityDataToItem(smartListDataItem);
+      ProximityAssessment proximity = proximityCalculator.attachProximityDataToItem(smartListDataItem);
+      // Maybe remove stuff that the user can't possible make it to. 
+      if (VariableValues.getEnabledState(Variable.REMOVE_IMPOSSIBLE_DEPARTURES) &&
+          request.getExplicitSelectorCount() == 0 && 
+          proximity == ProximityAssessment.IMPOSSIBLE) {
+        continue;
+      }
       response.addListData(smartListDataItem); 
     }
     Statistics.report("returnedListItems", response.getListDataCount());

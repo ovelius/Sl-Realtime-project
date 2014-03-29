@@ -70,15 +70,15 @@ public class StopSelector {
   }
 
   private Set<RankedStop> selectStops(SmartRequest request, SmartResponse.Builder response) {
-    SelectionDeviceData deviceData = request.getDeviceData();
+    SelectionDeviceData.Position position = PositionExtractor.fromRequest(request);
     SelectionUserData userData = request.getUserSelection();
     Map<Long, RankedStop> stops = new HashMap<Long, RankedStop>();
     // Select from search query first!
     if (request.hasSearchQuery()) {
       findStopsByQuery(stops, request.getSearchQuery());
     }
-    if (deviceData.hasPosition()) {
-      findNearbyStops(stops, deviceData.getPosition());
+    if (position != null) {
+      findNearbyStops(stops, position);
     }
  
     if (userData != null) {

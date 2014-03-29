@@ -42,7 +42,7 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
 
   private UdpTransportMain udpTransportMain;
   @Before
-  public void setUp() throws SocketException, UnknownHostException, ParseException {
+  public void setUp() throws Exception {
     // Test against the real server ?
     // localhost = java.net.InetAddress.getByName("anka.locutus.se");
     super.setUp();
@@ -55,6 +55,7 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
     DepartureStatistics.setEnabled(false);
     udpTransportMain = new UdpTransportMain(20, UdpTransportMain.LISTEN_PORT);
     udpTransportMain.registerHandlersAndStart();
+    Thread.sleep(200);
   }
 
   @After
