@@ -21,12 +21,11 @@ public class ConnectionManager implements RPCStat {
     return this.created;
   }
 
-  private HTTPSConnection getNewConnection(long expectedResponseTime) {
+  private HTTPSConnection getNewConnection() {
     HTTPSConnection con = null;
     // Make two attempts to establish the HTTPS connection.
     for (int attempt = 0; attempt < 2; attempt++) {
-      con = new HTTPSConnection("api.trafiklab.se", 443,
-          expectedResponseTime);
+      con = new HTTPSConnection("api.trafiklab.se", 443);
       if (con.isValid()) {
         break;
       }
@@ -37,27 +36,24 @@ public class ConnectionManager implements RPCStat {
     return con;
   }
 
-  public HTTPSConnection getConnection(long expectedResponseTime) {
+  public HTTPSConnection getConnection() {
     if(!connectionpooling) {
-      return getNewConnection(expectedResponseTime);
+      return getNewConnection();
     }
     synchronized (connections) {
       if( connections.size() > 0) {
         for( int i = connections.size()-1; i>0; --i) {
           HTTPSConnection con = connections.get(i);
           if(!con.isValid()) {
-            Debug.print(ConnectionManager.class, "Dropping invalid connection: "+con);
             connections.remove(i); continue;
           }
           if(!con.isBusy()) {
-            Debug.print(ConnectionManager.class, "Reusing connection: "+con);
             reused++;
             return con;
           }
         }
       }
-      HTTPSConnection connection = getNewConnection(expectedResponseTime);
-      Debug.print(ConnectionManager.class, "Creating new connection");
+      HTTPSConnection connection = getNewConnection();
       created++;
       connections.add(connection);
       return connection;

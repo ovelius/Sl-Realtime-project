@@ -39,7 +39,7 @@ public class HTTPSConnection extends Thread {
   private boolean closed = true;
   private String requestData = null;
   private boolean busy = true;
-  private long lastResponseTime = 800;
+  private long lastResponseTime = 0;
 
   private int zeroResponse = 0;
 
@@ -85,10 +85,9 @@ public class HTTPSConnection extends Thread {
   public void nonZeroResponse() {
     this.zeroResponse = 0;
   }
-   public HTTPSConnection(String host, int port, long expectedResponseTime) {
+   public HTTPSConnection(String host, int port) {
      SSLSocketFactory f = (SSLSocketFactory) SSLSocketFactory.getDefault();
      created++;
-     lastResponseTime = expectedResponseTime;
      try {
        socket = (SSLSocket) f.createSocket(host, port);
        out = new BufferedWriter(new OutputStreamWriter( socket.getOutputStream()));
@@ -151,9 +150,8 @@ public class HTTPSConnection extends Thread {
   public void run() {
     String line = null;
     try {
-      while( !closed && (line=readLine())!= null) {
+      while(!closed && (line=readLine())!= null) {
         if( "".equals(line)) {
-          Debug.print(HTTPSConnection.class,"Connection closed due to empty line");
           close();
         } if( line.equals("HTTP/1.1 200 OK")) {
           int contentLength = readContentLength();
@@ -161,7 +159,6 @@ public class HTTPSConnection extends Thread {
             notifyError("zeroContentLength");
             return;
           }
-          Debug.print(HTTPSConnection.class, "Read contentLength:"+contentLength);
           String line2;
           while (true) {
             line2 = readLine();
@@ -195,7 +192,6 @@ public class HTTPSConnection extends Thread {
       notifyError("HTTPErrorException" + e.getMessage());
       ExceptionTracker.reportException(e);
       failed++;
-      e.printStackTrace();
     }
     Debug.print(this.getClass(), "Closed due to timeout after");
     close();
@@ -216,7 +212,7 @@ public class HTTPSConnection extends Thread {
   }
 
   public synchronized String request(String URI) throws RequestFailureException {
-	busy = true;
+	  busy = true;
     requestData = null;
     long lastUsed = Clock.currentTimeMillis();
     try {
@@ -241,7 +237,7 @@ public class HTTPSConnection extends Thread {
       }
     }
     lastResponseTime = Clock.currentTimeMillis()-lastUsed;
-    if (lastResponseTime > VariableValues.getCurrentScoreFor(Variable.WAIT_TIME_HTTP_RESPONSE)) {
+    if (lastResponseTime >= VariableValues.getCurrentScoreFor(Variable.WAIT_TIME_HTTP_RESPONSE)) {
       Statistics.report("UnacceptableConnectionResponseTime");
       if (data == null) {
         Statistics.report("UnacceptableConnectionResponseTimeAndNoData");
@@ -249,6 +245,7 @@ public class HTTPSConnection extends Thread {
         Statistics.report("UnacceptableConnectionResponseTimeHasData");
       }
       close();
+      return null;
     }
     busy = false;
     if (data == null) {

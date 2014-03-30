@@ -76,10 +76,7 @@ public class DocumentManager implements RPCStat {
     String data = null;
     HTTPSConnection c = null;
     if (mockedData.isEmpty()) {
-      Entry<Double> sample = fetchStatistis.getFirstSample(); 
-      long responseSample = sample == null ? 800 : 
-           (long)Math.min((long)(double)sample.value, 4000);
-      c = connections.getConnection(responseSample);
+      c = connections.getConnection();
       try {
         data = c.request(uri);
       } catch (RequestFailureException e) {
