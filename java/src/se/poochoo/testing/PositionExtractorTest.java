@@ -6,7 +6,9 @@ import org.junit.Test;
 
 import se.poochoo.PositionExtractor;
 import se.poochoo.proto.Messages.SelectionDeviceData;
+import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 import se.poochoo.proto.Messages.SmartRequest;
+import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 
 public class PositionExtractorTest {
 
@@ -74,5 +76,33 @@ public class PositionExtractorTest {
     assertEquals(FOURTH, PositionExtractor.fromRequest(requestWithPosition(
         SECOND,
         FIRST.toBuilder().setTime(SECOND.getTime() - 1000).build())));
+  }
+
+  @Test
+  public void testRealExample() {
+   Position current = Position.newBuilder()
+       .setAccuracy(24)
+       .setLat(59.2787316)
+       .setLng(17.8770232)
+       .setTime(1396218508637L)
+       .build();
+
+   Position previous = Position.newBuilder()
+       .setAccuracy(27)
+       .setLat(59.2786345)
+       .setLng(17.8772241)
+       .setTime(1396218223629L)
+       .build();
+  
+   Position expected = Position.newBuilder()
+       .setAccuracy(24)
+       .setLat(59.2788287)
+       .setLng(17.8768223)
+       .setTime(-1)
+       .build();
+
+   assertEquals(expected, PositionExtractor.fromRequest(requestWithPosition(
+       current,
+       previous)));
   }
 }
