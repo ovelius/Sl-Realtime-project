@@ -29,14 +29,14 @@ public class PositionExtractorTest {
       .setAccuracy(80)
       .setLat(1.0)
       .setLng(1.0)
-      .setTime(-1000)
+      .setTime(2000)
       .build();
 
   private SelectionDeviceData.Position SECOND = SelectionDeviceData.Position.newBuilder()
       .setAccuracy(85)
       .setLat(2.0)
       .setLng(2.0)
-      .setTime(-2000)
+      .setTime(1000)
       .build();
 
   private SelectionDeviceData.Position THIRD = SelectionDeviceData.Position.newBuilder()
@@ -60,7 +60,7 @@ public class PositionExtractorTest {
     assertEquals(FIRST, PositionExtractor.fromRequest(requestWithPosition(FIRST, null)));
     assertEquals(FIRST, PositionExtractor.fromRequest(requestWithPosition(
         FIRST,
-        SECOND.toBuilder().setTime(10).build())));
+        SECOND.toBuilder().setTime(3000).build())));
     assertEquals(FIRST, PositionExtractor.fromRequest(requestWithPosition(
         FIRST,
         SECOND.toBuilder().setAccuracy(110).build())));
