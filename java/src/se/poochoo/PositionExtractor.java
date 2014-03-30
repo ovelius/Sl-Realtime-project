@@ -15,7 +15,7 @@ public class PositionExtractor {
       SelectionDeviceData.Position first, SelectionDeviceData.Position second) {
     double deltaT = first.getTime() - second.getTime();
     double latPerMs = (first.getLat() - second.getLat()) / deltaT;
-    double lngPerMs = (first.getLat() - second.getLat()) / deltaT;
+    double lngPerMs = (first.getLng() - second.getLng()) / deltaT;
     return SelectionDeviceData.Position.newBuilder()
         .setAccuracy(first.getAccuracy())
         .setLat(first.getLat() + (latPerMs * deltaT))

@@ -2,7 +2,6 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/libraries/CardsUILib/CardsUILib.iml" filepath="$PROJECT_DIR$/libraries/CardsUILib/CardsUILib.iml" />
       <module fileurl="file://$PROJECT_DIR$/PooChoo/PooChoo.iml" filepath="$PROJECT_DIR$/PooChoo/PooChoo.iml" />
       <module fileurl="file://$PROJECT_DIR$/PooChooProject.iml" filepath="$PROJECT_DIR$/PooChooProject.iml" />
     </modules>

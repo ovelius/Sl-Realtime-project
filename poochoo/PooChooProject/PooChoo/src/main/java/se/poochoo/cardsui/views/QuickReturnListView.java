@@ -2,6 +2,7 @@ package se.poochoo.cardsui.views;
 
 import android.content.Context;
 import android.util.AttributeSet;
+import android.util.Log;
 import android.view.View;
 import android.widget.ListView;
 
@@ -25,6 +26,7 @@ public class QuickReturnListView extends ListView {
 	}
 
 	public void computeScrollY() {
+
 		mHeight = 0;
 		try {
 			mItemCount = getAdapter().getCount();
@@ -57,6 +59,7 @@ public class QuickReturnListView extends ListView {
 		view = getChildAt(0);
 		nItemY = view.getTop();
 		nScrollY = mItemOffsetY[pos] - nItemY;
+
 		return nScrollY;
 	}
 }

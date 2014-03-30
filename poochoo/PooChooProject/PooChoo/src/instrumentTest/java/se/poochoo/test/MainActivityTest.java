@@ -13,7 +13,7 @@ import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.test.util.MockNetworkInterface;
 import se.poochoo.test.util.ProtoUtil;
 
-import com.jayway.android.robotium.solo.Solo;
+import com.robotium.solo.Solo;
 
 
 import static android.test.ViewAsserts.assertOnScreen;
@@ -59,7 +59,11 @@ public class MainActivityTest extends ActivityInstrumentationTestCase2<MainActiv
                 .addListData(ProtoUtil.listItemWithName("11 Testland", "11 min", "Test Message in dialog 1"))
                 .addListData(ProtoUtil.listItemWithName("11 Testland", "12 min", "Test Message in dialog 2"))
                 .addListData(ProtoUtil.listItemWithName("11 Testland", "13 min", "Test Message in dialog 3"))
-                .build(), 3000); // Three second delay to load data.
+                .build()); // Three second delay to load data.
+
+        MockNetworkInterface.addMockResponse(ProtoUtil.buildInitialServerResponse());
+        MockNetworkInterface.addMockResponse(ProtoUtil.buildInitialServerResponse());
+
         solo.clickOnText("11 Testland");
 
         // Wait for dialog to open.
@@ -70,12 +74,14 @@ public class MainActivityTest extends ActivityInstrumentationTestCase2<MainActiv
         solo.searchText("Test Message in dialog 1");
         solo.searchText("Test Message in dialog 2");
         solo.searchText("Test Message in dialog 3");
+
+
+        MockNetworkInterface.addMockResponse(ProtoUtil.buildInitialServerResponse());
+        MockNetworkInterface.addMockResponse(ProtoUtil.buildInitialServerResponse());
+        MockNetworkInterface.addMockResponse(ProtoUtil.buildInitialServerResponse());
+
         // Star mark the departure.
         solo.clickOnCheckBox(0);
-        //share the departure doesn't work since it seems to be in another activity :/
-        /*solo.clickOnImageButton(0);
-        solo.sleep(5000);
-        solo.clickOnText("Bluetooth");*/
 
         // Click OK, and we're finished.
         solo.clickOnButton("OK");
@@ -91,19 +97,9 @@ public class MainActivityTest extends ActivityInstrumentationTestCase2<MainActiv
         solo.searchText("Do you really want to call a cab");
         solo.clickOnText("No");
         //End taxitest
-
-        /*//searchactivitytest
-        solo.sleep(1000);
-        solo.clickOnView(getActivity().findViewById(R.id.action_search));
-        solo.sleep(1000);
-
-        solo.sleep(2000);
-        solo.hideSoftKeyboard();
-        solo.sleep(1000);
-        solo.searchText("T-Centralen");
-        solo.sleep(2000);*/
     }
 
+    /*
     public void testSwipe() {
         // Mock the server response before creating the activity.
         MockNetworkInterface.useMockInterface();
@@ -141,5 +137,5 @@ public class MainActivityTest extends ActivityInstrumentationTestCase2<MainActiv
         // for (int i = 0; i < 5; i++) {
           // solo.drag(offset, screenWidth-offset, i*10 + y, i*10 + y,  screenWidth-offset);
         // }
-    }
+    } */
 }

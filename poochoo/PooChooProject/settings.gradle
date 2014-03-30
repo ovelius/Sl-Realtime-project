@@ -1,1 +1,1 @@
-include ':PooChoo', ':libraries:CardsUILib'
+include ':PooChoo'

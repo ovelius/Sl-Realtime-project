@@ -203,5 +203,8 @@
     <color name="YellowGreen">#9ACD32</color>
     <!-- z -->
 
+    <!-- Own colors! -->
+    <color name="OwnGrey">#33333360</color>
+
 
 </resources>

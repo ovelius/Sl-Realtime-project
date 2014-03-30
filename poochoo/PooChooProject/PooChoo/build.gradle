@@ -3,7 +3,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:0.6.+'
+        classpath 'com.android.tools.build:gradle:0.8.+'
     }
 }
 apply plugin: 'android'
@@ -16,8 +16,8 @@ android {
     // Previous version was:
     // compileSdkVersion 18
     // buildToolsVersion "18.0.1"
-    compileSdkVersion 17
-    buildToolsVersion "18.1.1"
+    compileSdkVersion 19
+    buildToolsVersion '19.0.0'
 
     defaultConfig {
         minSdkVersion 14
@@ -28,8 +28,7 @@ android {
 }
 
 dependencies {
-    compile files('libs/protobuf-java-2.4.1.jar','libs/google-play-services.jar')
-    compile project(':libraries:CardsUILib')
-    // For robotium.
-    instrumentTestCompile 'com.jayway.android.robotium:robotium-solo:4.3'
+    compile files('libs/protobuf-java-2.4.1.jar')
+    compile files('libs/google-play-services.jar')
+    compile files('libs/robotium-solo-5.1.jar')
 }

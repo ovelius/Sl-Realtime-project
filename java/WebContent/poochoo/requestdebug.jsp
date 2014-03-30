@@ -131,7 +131,7 @@ if (debugRequest.getDeviceData().getPreviousPositionCount() > 0) {
                 <%=secondary.getAccuracy()%>,
                 "User previous position");
         <%}%>
-        <% if (extraPosition != null) { %>
+        <% if (extraPosition != null && !extraPosition.equals(origin)) { %>
         addPositionMarker(
                 <%=extraPosition.getLat()%>,
                 <%=extraPosition.getLng()%>,
@@ -159,7 +159,7 @@ if (debugRequest.getDeviceData().getPreviousPositionCount() > 0) {
           fillColor: '#0000AA'
         });
         circle.bindTo('center', originMarker, 'position');
-        markerInfoTip(originMarker, buildOriginToolTip(name));
+        markerInfoTip(originMarker, buildOriginToolTip(name, lat, lng));
       }
 
       function markerInfoTip(marker, content) {
@@ -169,11 +169,11 @@ if (debugRequest.getDeviceData().getPreviousPositionCount() > 0) {
         });
       }
 
-      function buildOriginToolTip(name) {
+      function buildOriginToolTip(name, lat, lng) {
         return "<div>" +
                "  <h3>" + name + "</h3>" +
-               "  <p><b>Lat:</b><%=origin.getLat()%></p>" +
-               "  <p><b>Lng:</b><%=origin.getLng()%></p>" +
+               "  <p><b>Lat:</b>" + lat + "</p>" +
+               "  <p><b>Lng:</b>" + lng + "</p>" +
                "  <p><b>Accuracy:</b><%=origin.getAccuracy()%></p>" +
                "</div>";
       }
