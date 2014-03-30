@@ -131,7 +131,7 @@ if (debugRequest.getDeviceData().getPreviousPositionCount() > 0) {
                 <%=secondary.getAccuracy()%>,
                 "User previous position");
         <%}%>
-        <% if (extraPosition != null) { %>
+        <% if (extraPosition != null && !extraPosition.equals(origin)) { %>
         addPositionMarker(
                 <%=extraPosition.getLat()%>,
                 <%=extraPosition.getLng()%>,
