@@ -126,8 +126,11 @@ public class SmartRequestHandler {
       ProximityAssessment proximity = proximityCalculator.attachProximityDataToItem(smartListDataItem);
       // Maybe remove stuff that the user can't possible make it to. 
       if (VariableValues.getEnabledState(Variable.REMOVE_IMPOSSIBLE_DEPARTURES) &&
+          !request.hasSearchQuery() &&
           request.getExplicitSelectorCount() == 0 && 
           proximity == ProximityAssessment.IMPOSSIBLE) {
+        // Allow a later departures to show instead.
+        uniqueSelectors.remove(smartListDataItem.getSelector());
         continue;
       }
       response.addListData(smartListDataItem); 
