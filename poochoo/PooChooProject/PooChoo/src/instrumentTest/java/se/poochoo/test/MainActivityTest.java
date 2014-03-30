@@ -13,7 +13,7 @@ import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.test.util.MockNetworkInterface;
 import se.poochoo.test.util.ProtoUtil;
 
-import com.jayway.android.robotium.solo.Solo;
+import com.robotium.solo.Solo;
 
 
 import static android.test.ViewAsserts.assertOnScreen;
