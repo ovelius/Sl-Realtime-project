@@ -69,12 +69,11 @@ public class LocationHelper implements
     }
 
     private static Position toPosition(Location location) {
-        long locationAgeMillis = (lastSuccessFulTime - location.getTime());
         return Position.newBuilder()
                 .setLat(location.getLatitude())
                 .setLng(location.getLongitude())
                 .setAccuracy((int) location.getAccuracy())
-                .setTime(locationAgeMillis)
+                .setTime(location.getTime())
                 .build();
     }
 
@@ -83,23 +82,17 @@ public class LocationHelper implements
         feedLocation(location);
     }
 
-    private static void feedLocation(Location location) {
+    static void feedLocation(Location location) {
         if (location != null) {
             Position newPosition = toPosition(location);
             if (currentPosition != null
                     && currentPosition.getLat() != newPosition.getLat()
                     && currentPosition.getLng() != newPosition.getLng()) {
-                previousPosition = lastPositionWithDelay(currentPosition);
+                previousPosition = currentPosition;
             }
             currentPosition = newPosition;
             lastSuccessFulTime = System.currentTimeMillis();
         }
-    }
-
-    private static Position lastPositionWithDelay(Position previousPosition) {
-        long readAgeMillis = (System.currentTimeMillis() - lastSuccessFulTime);
-        return previousPosition.toBuilder().setTime(previousPosition.getTime() + readAgeMillis)
-                .build();
     }
 
     private final boolean requestSingleUpdate;
