@@ -11,6 +11,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.preference.PreferenceManager;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -18,12 +19,14 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.ScaleAnimation;
+import android.widget.ListView;
 import android.widget.SearchView;
 import android.widget.Toast;
 
 import se.poochoo.cardsui.views.CardUI;
 
 import se.poochoo.cardsui.CardHelper;
+import se.poochoo.cardsui.views.QuickReturnListView;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
 import se.poochoo.proto.Messages;
@@ -37,6 +40,10 @@ public class MainActivity extends Activity implements CardHelper.RequestProvider
     private String currentSearchQuery;
     private String lastPerformedSearch;
     private long nextAllowedSearch = 0;
+
+    //part of pull down to update
+    boolean firstTouch = true;
+
     @Deprecated
     private SelectionUserDataSource dataStore;
     private boolean debugSetting;
@@ -52,6 +59,10 @@ public class MainActivity extends Activity implements CardHelper.RequestProvider
         CardUI cardUI= (CardUI) findViewById(R.id.cardsview);
         cardUI.setSwipeable(true);
         cardHelper = new CardHelper(cardUI, this, dataStore, this);
+
+        //pull-down-to-refresh listener and action
+        pullDownToRefreshFunction();
+
     }
 
     @Override
@@ -266,4 +277,24 @@ public class MainActivity extends Activity implements CardHelper.RequestProvider
             }
         });
     }
+
+    private void pullDownToRefreshFunction() {
+        QuickReturnListView mListView = (QuickReturnListView) findViewById(R.id.listView);
+        mListView.setOnOverScrolledListener(new QuickReturnListView.OnOverScrolledListener() {
+            @Override
+            public void onOverScrolled(ListView listView, int scrollX, int scrollY, boolean clampedX, boolean clampedY) {
+                //Log.v("Pulldown", "At " + scrollY + "/300.");
+
+                if ((scrollY < -300) && (firstTouch)) {
+                    //Log.v("Pulldown", "Threshhold reached: Updating");
+                    cardHelper.clearCards();
+                    cardHelper.loadDataFromServer();
+                    firstTouch = false;
+                } else if (scrollY > - 100) {
+                    firstTouch = true;
+                }
+            }
+        });
+    }
+
 }

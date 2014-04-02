@@ -15,11 +15,43 @@ public class QuickReturnListView extends ListView {
 
 	public QuickReturnListView(Context context) {
 		super(context);
+        setOverScrollMode(OVER_SCROLL_ALWAYS);
 	}
 
 	public QuickReturnListView(Context context, AttributeSet attrs) {
 		super(context, attrs);
+        setOverScrollMode(OVER_SCROLL_ALWAYS);
 	}
+
+    public interface OnOverScrolledListener {
+        void onOverScrolled(ListView listView,
+                            int scrollX, int scrollY, boolean clampedX, boolean clampedY);
+    }
+
+    private OnOverScrolledListener mOnOverScrolledListener;
+
+    @Override
+    protected boolean overScrollBy(int deltaX, int deltaY, int scrollX,
+                                   int scrollY, int scrollRangeX, int scrollRangeY,
+                                   int maxOverScrollX, int maxOverScrollY, boolean isTouchEvent) {
+
+        return super.overScrollBy(0, deltaY, 0, scrollY, 0, scrollRangeY, 0, 350, isTouchEvent);
+    }
+
+    @Override
+    protected void onOverScrolled(int scrollX, int scrollY, boolean clampedX, boolean clampedY) {
+        super.onOverScrolled(scrollX, scrollY, clampedX, clampedY);
+
+            mOnOverScrolledListener.onOverScrolled(this, scrollX, scrollY, clampedX, clampedY);
+    }
+
+    public OnOverScrolledListener getOnOverScrolledListener() {
+        return mOnOverScrolledListener;
+    }
+
+    public void setOnOverScrolledListener(OnOverScrolledListener onOverScrolledListener) {
+        this.mOnOverScrolledListener = onOverScrolledListener;
+    }
 
 	public int getListHeight() {
 		return mHeight;
