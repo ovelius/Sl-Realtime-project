@@ -25,9 +25,9 @@ public class Autocomplete {
   private HashMap<String, List<String>> cache = new HashMap<String, List<String> >();
 
   public static String toSid(String s) {
-    int start = s.indexOf("@L=");
-    int stop = s.lastIndexOf("@B=1@");
-    return s.substring(start+8,stop);
+    int start = s.indexOf("@S=");
+    int stop = s.lastIndexOf("@");
+    return s.substring(start+3,stop);
   }
 
   @SuppressWarnings({ "rawtypes", "unchecked" })
@@ -177,7 +177,7 @@ public class Autocomplete {
   public static void main(String[] s) {
     Debug.enable();
     HashMap<String, Object> m = new HashMap<String, Object>();
-    new Autocomplete().buildSuggestions("Kis", m, 3);
+    new Autocomplete().buildSuggestions("solna", m, 3);
     System.err.println(m.toString());
   }
 
