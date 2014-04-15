@@ -21,6 +21,7 @@ import android.view.animation.Animation;
 import android.view.animation.ScaleAnimation;
 import android.widget.ListView;
 import android.widget.SearchView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import se.poochoo.cardsui.views.CardUI;
@@ -42,7 +43,9 @@ public class MainActivity extends Activity implements CardHelper.RequestProvider
     private long nextAllowedSearch = 0;
 
     //part of pull down to update
-    boolean firstTouch = true;
+    QuickReturnListView mListView;
+    int lastUpdateHappendAt = 0;
+    int calculatedScroll = 0;
 
     @Deprecated
     private SelectionUserDataSource dataStore;
@@ -61,6 +64,7 @@ public class MainActivity extends Activity implements CardHelper.RequestProvider
         cardHelper = new CardHelper(cardUI, this, dataStore, this);
 
         //pull-down-to-refresh listener and action
+        mListView = (QuickReturnListView) findViewById(R.id.listView);
         pullDownToRefreshFunction();
 
     }
@@ -118,7 +122,6 @@ public class MainActivity extends Activity implements CardHelper.RequestProvider
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        cardHelper.setActivityMenu(menu);
         MenuInflater inflater = getMenuInflater();
         inflater.inflate(R.menu.main, menu);
 
@@ -279,19 +282,23 @@ public class MainActivity extends Activity implements CardHelper.RequestProvider
     }
 
     private void pullDownToRefreshFunction() {
-        QuickReturnListView mListView = (QuickReturnListView) findViewById(R.id.listView);
+        //Set listener
         mListView.setOnOverScrolledListener(new QuickReturnListView.OnOverScrolledListener() {
             @Override
-            public void onOverScrolled(ListView listView, int scrollX, int scrollY, boolean clampedX, boolean clampedY) {
-                //Log.v("Pulldown", "At " + scrollY + "/300.");
+            public void onOverScrolled(ListView listView, int scrollX, int scrollY, boolean clampedX, boolean clampedY, int deltaScrollY) {
 
-                if ((scrollY < -300) && (firstTouch)) {
-                    //Log.v("Pulldown", "Threshhold reached: Updating");
-                    cardHelper.clearCards();
-                    cardHelper.loadDataFromServer();
-                    firstTouch = false;
-                } else if (scrollY > - 100) {
-                    firstTouch = true;
+                //Make overscroll on top or bottom irrelevant
+                if(deltaScrollY < 0){
+                    calculatedScroll += deltaScrollY;
+                } else {
+                    calculatedScroll -= deltaScrollY;
+                }
+
+                //if the overscrollamount currently overscrolled is smaller than -100 update send the amount to cardhelper.changeTimer function
+                if((calculatedScroll - lastUpdateHappendAt) < -100){
+                    cardHelper.changeTimer(((calculatedScroll - lastUpdateHappendAt)*-1)*20);
+
+                    lastUpdateHappendAt = calculatedScroll;
                 }
             }
         });

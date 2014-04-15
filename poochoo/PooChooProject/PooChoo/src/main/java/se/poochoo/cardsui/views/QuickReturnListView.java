@@ -12,6 +12,7 @@ public class QuickReturnListView extends ListView {
 	private int mItemOffsetY[];
 	private boolean scrollIsComputed = false;
 	private int mHeight;
+    private int deltaScrollY;
 
 	public QuickReturnListView(Context context) {
 		super(context);
@@ -25,7 +26,7 @@ public class QuickReturnListView extends ListView {
 
     public interface OnOverScrolledListener {
         void onOverScrolled(ListView listView,
-                            int scrollX, int scrollY, boolean clampedX, boolean clampedY);
+                            int scrollX, int scrollY, boolean clampedX, boolean clampedY, int deltaScrollY);
     }
 
     private OnOverScrolledListener mOnOverScrolledListener;
@@ -34,15 +35,15 @@ public class QuickReturnListView extends ListView {
     protected boolean overScrollBy(int deltaX, int deltaY, int scrollX,
                                    int scrollY, int scrollRangeX, int scrollRangeY,
                                    int maxOverScrollX, int maxOverScrollY, boolean isTouchEvent) {
-
-        return super.overScrollBy(0, deltaY, 0, scrollY, 0, scrollRangeY, 0, 350, isTouchEvent);
+        deltaScrollY = deltaY;
+        return super.overScrollBy(0, deltaY, 0, scrollY, 0, scrollRangeY, 0, maxOverScrollY, isTouchEvent);
     }
 
     @Override
     protected void onOverScrolled(int scrollX, int scrollY, boolean clampedX, boolean clampedY) {
         super.onOverScrolled(scrollX, scrollY, clampedX, clampedY);
 
-            mOnOverScrolledListener.onOverScrolled(this, scrollX, scrollY, clampedX, clampedY);
+            mOnOverScrolledListener.onOverScrolled(this, scrollX, scrollY, clampedX, clampedY, deltaScrollY);
     }
 
     public OnOverScrolledListener getOnOverScrolledListener() {

@@ -1,6 +1,7 @@
 package se.poochoo.cardsui;
 
 import android.os.CountDownTimer;
+import android.util.Log;
 
 import se.poochoo.cardsui.views.CardUI;
 
@@ -26,6 +27,15 @@ public class CardTicker {
     private final CardHelper helper;
     private boolean firstTick = true;
 
+    //For saving the time of the last update
+    private long oldTimeLeft = 0;
+    //The duration until the timerview is refreshed
+    private int redrawTimerTime;
+    //For calculating the number of times the timerview is refreshed before the cards are refreshed
+    private int timerRedrawsPerUiRedraws = 0;
+    //For counting how many times the timerview has been refreshed since last cardrefresh.
+    private int countingRedraws = 0;
+
     /**
      * Create a ticker to update the cards with new data as time goes by.
      * @param cardHelper
@@ -34,23 +44,43 @@ public class CardTicker {
      * @param cards
      * @param reloadTime how long time it takes for the ticker to finish and we reload all cards.
      * @param tickDelay how often to tick.
+     * @param redrawTimerTime The duration until the timerview is refreshed.
      */
     public CardTicker(CardHelper cardHelper,
                       List<DepartureCard> listItems,
                       long loadTime,
                       CardUI cards,
                       int reloadTime,
-                      int tickDelay) {
+                      int tickDelay,
+                      int redrawTimerTime) {
         this.helper = cardHelper;
         this.listItems = listItems;
         this.loadTime = loadTime;
         this.cardUI = cards;
-        this.timer = new CountDownTimer(reloadTime, tickDelay) {
+        this.redrawTimerTime = redrawTimerTime;
+
+        //calculate the number of times the
+        timerRedrawsPerUiRedraws = tickDelay/redrawTimerTime;
+        //Make sure that the timer updates the cards when enough time has passed, begin with updating.
+        countingRedraws = timerRedrawsPerUiRedraws-1;
+
+        this.timer = new CountDownTimer(reloadTime, redrawTimerTime) {
             public void onTick(long millisUntilFinished) {
-                if (tick() || firstTick) {
-                    cardUI.refresh();
-                    firstTick = false;
+
+                //count the number of times the timerview is refreshed until the cards are refreshed.
+                if(countingRedraws++ == timerRedrawsPerUiRedraws){
+                    if (tick() || firstTick) {
+                        cardUI.refresh();
+                        firstTick = false;
+                    }
+                    //since fired, reset.
+                    countingRedraws = 0;
                 }
+
+                //save the time until finished for later comparison
+                oldTimeLeft = millisUntilFinished;
+                //Update the timerview to match the new time.
+                helper.animationControl(1,(double)oldTimeLeft);
             }
             public void onFinish() {
                 helper.loadDataFromServer();
@@ -62,8 +92,10 @@ public class CardTicker {
         timer.start();
     }
 
-    public void stop() {
+    public long stop() {
         timer.cancel();
+        //make sure that we return the latest timestamp available for creating a new timer from it if wanted.
+        return oldTimeLeft;
     }
 
     public boolean tick() {

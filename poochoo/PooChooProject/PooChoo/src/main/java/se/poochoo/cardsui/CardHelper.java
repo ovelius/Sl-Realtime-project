@@ -1,18 +1,27 @@
 package se.poochoo.cardsui;
 
 import android.animation.Animator;
+import android.animation.AnimatorInflater;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.CountDownTimer;
 import android.preference.PreferenceManager;
 import android.provider.Settings;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.animation.AccelerateDecelerateInterpolator;
+import android.view.animation.Animation;
+import android.view.animation.AnimationSet;
+import android.view.animation.AnimationUtils;
+import android.view.animation.TranslateAnimation;
+import android.widget.Button;
 import android.widget.Toast;
 
 import se.poochoo.cardsui.objects.Card;
@@ -44,8 +53,9 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
     //private final static int TICKER_TIMEOUT = 2*60*1000;
     private final static int TICKER_TIMEOUT = 20*1000;
     // How often we should update the list and change the minutes left and stuff.
-    //TODO: Stupid blinking that occurs when the cards content update.
     private final static int TICK_DELAY = 5*1000;
+    // How often we should update the timer (in ms).
+    private final static int REDRAW_TIMER_TIME = 50;
 
     public static final int DEPARTURE_DIALOG = 0xdead + 1;
 
@@ -56,13 +66,17 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
     private CardTicker ticker;
     private List<DepartureCard> listItems = new ArrayList<DepartureCard>();
     private CardUnswipeData lastDismissedCard;
-    private Menu activityMenu;
 
     //Animationdeclaration start
     AnimatorSet loadingDataAnimationHolder = new AnimatorSet();
-    AnimatorSet timeTickerAnimationHolder = new AnimatorSet();
     AnimatorSet turnToTransparantAnimationHolder = new AnimatorSet();
     AnimatorSet turnToSolidAnimationHolder = new AnimatorSet();
+
+    //animation variables initiated in factorymethod
+    View actionBarDivider; //the timerview
+    int screenWidthInt; //pixels wide the users screen is as int
+    double screenWidthDouble; //pixels wide the users screen is as double
+    int oldCalculatedTimeTickerInt = 0;  //Variable for holding the last position of the timerview.
     //Animationdeclaration end
 
     public static int[] errorImageAndMessageIds(NetworkInterface.Status problem) {
@@ -103,6 +117,11 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
         this.activity = activity;
         this.dataStore = dataStore;
         this.requestProvider = requestProvider;
+
+        actionBarDivider = activity.findViewById(R.id.actionBarDivider);
+        screenWidthInt = activity.getResources().getDisplayMetrics().widthPixels;
+        screenWidthDouble = activity.getResources().getDisplayMetrics().widthPixels;
+        setupAnimations();
     }
 
     @Override
@@ -119,7 +138,6 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
                 } else {
                     createErrorCard(status);
                 }
-                setRefreshActionMenuState(false);
             }
         });
     }
@@ -132,9 +150,10 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
         if (!loading) {
             loading = true;
             Messages.SmartRequest.Builder requestBuilder = requestProvider.get();
-            setRefreshActionMenuState(true);
             NetworkInterface.provider.get(activity, true)
                     .sendRequest(requestBuilder, NETWORK_TIMEOUT, this);
+            //start the loadinganimation
+            animationControl(2,0);
         }
     }
 
@@ -184,7 +203,10 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
      * @param problem
      */
     public void createErrorCard(final NetworkInterface.Status problem){
-        animationControl(4);
+
+        //Fade out the actionbar devider since error.
+        animationControl(4,0);
+
         if (problem == NetworkInterface.Status.SUCCESS) {
             throw new RuntimeException("This isn't a problem...?");
         }
@@ -247,7 +269,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
 
         addTaxiCard();
         ticker = new CardTicker(this, listItems, System.currentTimeMillis(), cardUI,
-                TICKER_TIMEOUT, TICK_DELAY);
+                TICKER_TIMEOUT, TICK_DELAY, REDRAW_TIMER_TIME);
         ticker.start();
     }
 
@@ -301,33 +323,6 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
         }
     }
 
-    public void setActivityMenu(Menu activityMenu) {
-        this.activityMenu = activityMenu;
-    }
-
-    private void setRefreshActionMenuState(final boolean isRefreshing) {
-        //Prepare the animations - start
-        setupAnimations();
-        //Prepare the animations - end
-        if (activityMenu != null) {
-            final MenuItem refreshItem = activityMenu.findItem(R.id.action_refresh);
-            View dataLoadProgress = activity.findViewById(R.id.dataLoadProgress);
-            if (refreshItem != null) {
-                if (isRefreshing) {
-                    refreshItem.setActionView(R.layout.menu_refresh_anim);
-                    //dataLoadProgress.setVisibility(View.VISIBLE);
-                    //Initiate the loadinganimation
-                    animationControl(2);
-                } else {
-                    refreshItem.setActionView(null);
-                    //dataLoadProgress.setVisibility(View.GONE);
-                    //Initiate the countdownanimation
-                    animationControl(1);
-                }
-            }
-        }
-    }
-
     /**
      * Remove everything from the card stack.
      */
@@ -349,11 +344,17 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
         return activity.getString(id);
     }
 
+    public void changeTimer (int overScrolledDistance){
+        //The user has overscrolled and the timer should be updated
+        //Stop the timer and save the returned time
+        int oldTickerTime = (int)ticker.stop();
+        //Create and start a new timer with the updated time.
+        ticker = new CardTicker(CardHelper.this, listItems, System.currentTimeMillis(), cardUI, (oldTickerTime-overScrolledDistance), TICK_DELAY, REDRAW_TIMER_TIME);
+        ticker.start();
+    }
+
     //Animation preparation method
     public void setupAnimations(){
-
-        View actionBarDivider = (View) activity.findViewById(R.id.actionBarDivider);
-        int screenWidthInt = activity.getResources().getDisplayMetrics().widthPixels;
 
         //Start of loading data animation
         ObjectAnimator moreLeft = ObjectAnimator.ofInt(actionBarDivider, "left", screenWidthInt/2,  0);
@@ -387,13 +388,6 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
                 }}});
         //End of loading data animation
 
-        //Start of countdown until new data animation
-        ObjectAnimator timeTickerAnimation = ObjectAnimator.ofInt(actionBarDivider, "left", 0, screenWidthInt);
-        timeTickerAnimation.setDuration(TICKER_TIMEOUT);
-
-        timeTickerAnimationHolder.play(timeTickerAnimation);
-        //End of countdown until new data animation
-
         //Start of turn to transparant animation
         ObjectAnimator turnToTransparantAnimation = ObjectAnimator.ofFloat(actionBarDivider, "alpha", 0.0f ,1.0f );
         turnToTransparantAnimation.setDuration(250);
@@ -410,32 +404,68 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
     }
 
     //Animation control method
-    //TODO: make into enum
-    public void animationControl(int AnimationState){
-        if (AnimationState == 1){
-        //COUNTDOWN
+    //TODO: make into enum if possible
+    public void animationControl(int AnimationState, double loadingLevel){
+
+        if (AnimationState == 1){ //COUNTDOWN
+
+            //get the pixels/per second
+            double timeamount = TICKER_TIMEOUT;
+            double  currentTimerviewPosition = (screenWidthDouble/timeamount)*loadingLevel;
+            int currentTimerviewPositionWidth = (int)screenWidthDouble-(int)currentTimerviewPosition;
+
+            //Create the animationset
+            AnimationSet as = new AnimationSet(true);
+            //Tell the view to keep the state after the animation
+            as.setFillAfter(true);
+            as.setFillEnabled(true);
+            //Set the animation to go from the previous position to the new calculated position
+            TranslateAnimation ta = new TranslateAnimation(oldCalculatedTimeTickerInt, currentTimerviewPositionWidth, 0, 0);
+            //Set the duration to be the same as the refreshrate of the timerview (closest guess for a smooth animation)
+            ta.setDuration(REDRAW_TIMER_TIME);
+            //Tell the view to keep the state after the animation
+            ta.setFillAfter(true);
+            ta.setFillEnabled(true);
+            //Assign and start animation
+            as.addAnimation(ta);
+            actionBarDivider.setAnimation(as);
+
+            //Make sure to cancel all other animations on the same view.
             loadingDataAnimationHolder.cancel();
-            timeTickerAnimationHolder.start();
             turnToTransparantAnimationHolder.cancel();
             turnToSolidAnimationHolder.cancel();
+
+            //Save the position of the view for next iteration
+            oldCalculatedTimeTickerInt = currentTimerviewPositionWidth;
+            
         } else if (AnimationState == 2){
         //LOADING
+
+            //Make sure to reset everything.
+            AnimationSet as = new AnimationSet(true);
+            as.setFillAfter(true);
+            as.setFillEnabled(true);
+            TranslateAnimation ta = new TranslateAnimation(0, 0, 0, 0);
+            ta.setDuration(0);
+            ta.setFillAfter(true);
+            ta.setFillEnabled(true);
+            as.addAnimation(ta);
+            actionBarDivider.setAnimation(as);
+
             loadingDataAnimationHolder.start();
-            timeTickerAnimationHolder.cancel();
-            turnToTransparantAnimationHolder.start();
+            turnToTransparantAnimationHolder.cancel();
             turnToSolidAnimationHolder.cancel();
         } else if (AnimationState == 3){
         //TURN_TO_SOLID
             loadingDataAnimationHolder.cancel();
-            timeTickerAnimationHolder.cancel();
             turnToTransparantAnimationHolder.cancel();
             turnToSolidAnimationHolder.start();
         } else {
             //TURN_TO_TRANSPARANT
             loadingDataAnimationHolder.cancel();
-            timeTickerAnimationHolder.cancel();
             turnToTransparantAnimationHolder.start();
             turnToSolidAnimationHolder.cancel();
         }
     }
+
 }
