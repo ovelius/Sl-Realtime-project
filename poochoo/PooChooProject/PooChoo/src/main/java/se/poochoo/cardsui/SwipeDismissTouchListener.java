@@ -82,7 +82,6 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
 
 		switch (motionEvent.getActionMasked()) {
 		case MotionEvent.ACTION_DOWN: {
-            Log.v("MotionEvent","action down");
 			// TODO: ensure this is a finger, and set a flag
 			mDownX = motionEvent.getRawX();
 			mVelocityTracker = VelocityTracker.obtain();
@@ -91,7 +90,6 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
 		}
 
 		case MotionEvent.ACTION_UP: {
-            Log.v("MotionEvent","action up");
 			if (mVelocityTracker == null) {
 				break;
 			}
@@ -129,7 +127,6 @@ public class SwipeDismissTouchListener implements View.OnTouchListener {
 		}
 
 		case MotionEvent.ACTION_MOVE: {
-            Log.v("MotionEvent","action move");
 			if (mVelocityTracker == null) {
 				break;
 			}
