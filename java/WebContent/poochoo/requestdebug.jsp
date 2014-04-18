@@ -276,7 +276,7 @@ if (debugRequest.getDeviceData().getPreviousPositionCount() > 0) {
     <div style="float:left; width: 30%">
       <% if (feedbackData != null) { %>
       <h3>User feedback</h3>
-      <p><%=feedbackData%></p>
+      <p><%=feedbackData.getMessage()%></p>
       <% } %>
       <h3>Request</h3>
       <div id="warning"><%=hasDebug ? "" : "This request was not executed in debug mode, information is limited. Please add 'debug: true'"%></div>
