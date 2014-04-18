@@ -50,7 +50,7 @@
 
     <string name="demotedButtonText">Entfernt! Rückgängig machen?</string>
 
-    <string name="shareMessage">Hallo! Ich bin auf dem Weg richtung %1$s mit Abfahrt um %2$s von %3$s meint SL Appen (http://bit.ly/sl-appen)</string>
+    <string name="shareMessage">Hallo! Ich bin auf dem Weg richtung %1$s mit Abfahrt um %2$s von %3$s meint SL Appen, http://bit.ly/sl-appen</string>
 
     <string name="errorTextNotConnected">Wir konnten keine Verbindung zum Internet herstellen. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.</string>
     <string name="errorTextEmptyResponseNoPosition">Wir konnten Ihre Position nicht ablesen. Überprüfen Sie Ihre Positions-Einstellungen und versuchen Sie erneut.</string>
