@@ -215,7 +215,12 @@ public class MainActivity extends Activity implements CardHelper.RequestProvider
                 break;
 
             case R.id.action_share:
-                Toast.makeText(this, "Share app selected, but not implemented :)", Toast.LENGTH_SHORT).show();
+                String shareString = getString(R.string.shareApp);
+                Intent sendIntent = new Intent();
+                sendIntent.setAction(Intent.ACTION_SEND);
+                sendIntent.putExtra(Intent.EXTRA_TEXT, shareString);
+                sendIntent.setType("text/plain");
+                startActivity(sendIntent);
                 break;
 
             default:

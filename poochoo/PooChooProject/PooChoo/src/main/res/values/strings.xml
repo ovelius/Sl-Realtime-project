@@ -52,6 +52,7 @@
     <string name="demotedButtonText">Gone! Undo?</string>
 
     <string name="shareMessage">"Hi! Im headed for %1$s departing in %2$s from %3$s according to SL Appen, http://bit.ly/sl-appen"</string>
+    <string name="shareApp">"I'm testing Sl Appen for Android and you can too! Visit http://bit.ly/sl-appen to get started."</string>
 
     <string name="errorTextNotConnected">"We are not able to connect to the internet. Please turn on mobile data/WiFi and try again."</string>
     <string name="errorTextEmptyResponseNoPosition">"We are unable to locate you. Try again after turning on WiFi and/or GPS, thanks."</string>

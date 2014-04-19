@@ -51,6 +51,7 @@
     <string name="demotedButtonText">Borta! Ångra?</string>
 
     <string name="shareMessage">Hej! Jag är påväg mot %1$s som avgår %2$s från %3$s enligt SL Appen, http://bit.ly/sl-appen</string>
+    <string name="shareApp">"Jag testar Sl Appen för Android och det kan du med! Visit http://bit.ly/sl-appen to get started."</string>
 
     <string name="errorTextNotConnected">Vi kunde inte ansluta till Internet. Kontrollera din anslutning och försök igen.</string>
     <string name="errorTextEmptyResponseNoPosition">Vi kunde inte avläsa din position. Kontrollera dina inställningar och försök igen.</string>
