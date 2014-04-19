@@ -1,6 +1,7 @@
 package se.poochoo.test.util;
 
 import android.content.Context;
+import android.util.Log;
 
 import java.util.ArrayList;
 
@@ -12,6 +13,9 @@ import se.poochoo.proto.Messages.SmartResponse;
  * Created by Erik on 2013-10-05.
  */
 public class MockNetworkInterface extends NetworkInterface {
+
+    public static class MissingMockdataException extends RuntimeException {
+    }
 
     public static void useMockInterface() {
         NetworkInterface.provider = new InterfaceProvider() {
@@ -39,7 +43,7 @@ public class MockNetworkInterface extends NetworkInterface {
 
     private static ArrayList<MockedResponse> responses = new ArrayList<MockedResponse>();
     public static void addMockResponse(SmartResponse response) {
-        addMockResponse(response, 0L);
+        addMockResponse(response, 100L);
     }
     public static void addMockResponse(SmartResponse response, long delay) {
         responses.add(new MockedResponse(response, delay));
@@ -51,7 +55,12 @@ public class MockNetworkInterface extends NetworkInterface {
 
     private void verifyRequestExists() {
         if (responses.isEmpty()) {
-            throw new RuntimeException("No responses available, you need to call addMockResponse first!");
+            throw new MissingMockdataException(
+                    "No responses available to handle " +
+                    lastRequest +
+                    ", you need to call addMockResponse first!");
+        } else {
+            Log.i(getClass().getName(), responses.size() + " responses available.");
         }
     }
 
