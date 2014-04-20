@@ -7,6 +7,8 @@ import android.animation.ObjectAnimator;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -66,6 +68,8 @@ public class MainActivity extends Activity implements CardHelper.RequestProvider
         //pull-down-to-refresh listener and action
         mListView = (QuickReturnListView) findViewById(R.id.listView);
         pullDownToRefreshFunction();
+
+        overscrollMethod();
 
     }
 
@@ -170,10 +174,8 @@ public class MainActivity extends Activity implements CardHelper.RequestProvider
             @Override
             public void onFocusChange(View view, boolean queryTextFocused) {
                 if(!queryTextFocused) {
-                    refreshItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
                     betaItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
                 } else {
-                    refreshItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
                     betaItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
                 }
             }
@@ -293,20 +295,30 @@ public class MainActivity extends Activity implements CardHelper.RequestProvider
             public void onOverScrolled(ListView listView, int scrollX, int scrollY, boolean clampedX, boolean clampedY, int deltaScrollY) {
 
                 //Make overscroll on top or bottom irrelevant
-                if(deltaScrollY < 0){
+                if (deltaScrollY < 0) {
                     calculatedScroll += deltaScrollY;
                 } else {
                     calculatedScroll -= deltaScrollY;
                 }
 
                 //if the overscrollamount currently overscrolled is smaller than -100 update send the amount to cardhelper.changeTimer function
-                if((calculatedScroll - lastUpdateHappendAt) < -100){
-                    cardHelper.changeTimer(((calculatedScroll - lastUpdateHappendAt)*-1)*20);
+                if ((calculatedScroll - lastUpdateHappendAt) < -100) {
+                    cardHelper.changeTimer(((calculatedScroll - lastUpdateHappendAt) * -1) * 20);
 
                     lastUpdateHappendAt = calculatedScroll;
                 }
             }
         });
+    }
+
+    private void overscrollMethod() {
+        int glowDrawableId = this.getResources().getIdentifier("overscroll_glow", "drawable", "android");
+        Drawable androidGlow = this.getResources().getDrawable(glowDrawableId);
+        androidGlow.setColorFilter(R.color.DarkGray, PorterDuff.Mode.CLEAR);
+        //edge
+        int edgeDrawableId = this.getResources().getIdentifier("overscroll_edge", "drawable", "android");
+        Drawable androidEdge = this.getResources().getDrawable(edgeDrawableId);
+        androidEdge.setColorFilter(R.color.DarkGray, PorterDuff.Mode.CLEAR);
     }
 
 }
