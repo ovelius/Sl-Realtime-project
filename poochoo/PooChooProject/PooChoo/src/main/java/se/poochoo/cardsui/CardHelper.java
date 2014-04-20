@@ -69,11 +69,11 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
 
     //Animationdeclaration start
     AnimatorSet loadingDataAnimationHolder = new AnimatorSet();
-    AnimatorSet turnToTransparantAnimationHolder = new AnimatorSet();
-    AnimatorSet turnToSolidAnimationHolder = new AnimatorSet();
+    boolean reapeatAnimation = true;
 
     //animation variables initiated in factorymethod
     View actionBarDivider; //the timerview
+    View actionBarDividerItem;
     int screenWidthInt; //pixels wide the users screen is as int
     double screenWidthDouble; //pixels wide the users screen is as double
     int oldCalculatedTimeTickerInt = 0;  //Variable for holding the last position of the timerview.
@@ -118,10 +118,10 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
         this.dataStore = dataStore;
         this.requestProvider = requestProvider;
 
+        actionBarDividerItem = activity.findViewById(R.id.actionBarDividerItem);
         actionBarDivider = activity.findViewById(R.id.actionBarDivider);
         screenWidthInt = activity.getResources().getDisplayMetrics().widthPixels;
         screenWidthDouble = activity.getResources().getDisplayMetrics().widthPixels;
-        setupAnimations();
     }
 
     @Override
@@ -154,6 +154,10 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
                     .sendRequest(requestBuilder, NETWORK_TIMEOUT, this);
             //start the loadinganimation
             animationControl(2,0);
+            if (ticker != null) {
+                ticker.stop();
+            }
+            oldCalculatedTimeTickerInt = 0;
         }
     }
 
@@ -204,8 +208,9 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
      */
     public void createErrorCard(final NetworkInterface.Status problem){
 
+        //TODO: make the view work.
         //Fade out the actionbar devider since error.
-        animationControl(4,0);
+        animationControl(3,0);
 
         if (problem == NetworkInterface.Status.SUCCESS) {
             throw new RuntimeException("This isn't a problem...?");
@@ -330,6 +335,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
     public void clearCards() {
         if (ticker != null) {
             ticker.stop();
+            animationControl(3,0);
         }
         // TODO: Should we animate this?
         cardUI.clearCards();
@@ -338,6 +344,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
     public void pause() {
         if (ticker != null) {
             ticker.stop();
+            animationControl(3,0);
         }
     }
 
@@ -346,62 +353,15 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
     }
 
     public void changeTimer (int overScrolledDistance){
-        //The user has overscrolled and the timer should be updated
-        //Stop the timer and save the returned time
-        int oldTickerTime = (int)ticker.stop();
-        //Create and start a new timer with the updated time.
-        ticker = new CardTicker(CardHelper.this, listItems, System.currentTimeMillis(), cardUI, (oldTickerTime-overScrolledDistance), TICK_DELAY, REDRAW_TIMER_TIME);
-        ticker.start();
-    }
 
-    //Animation preparation method
-    public void setupAnimations(){
-
-        //Start of loading data animation
-        ObjectAnimator moreLeft = ObjectAnimator.ofInt(actionBarDivider, "left", screenWidthInt/2,  0);
-        moreLeft.setDuration(1000);
-        ObjectAnimator moreRight = ObjectAnimator.ofInt(actionBarDivider, "right", screenWidthInt/2,  screenWidthInt);
-        moreRight.setDuration(1000);
-
-        ObjectAnimator lessLeft = ObjectAnimator.ofInt(actionBarDivider, "left", 0, screenWidthInt/2);
-        lessLeft.setDuration(1000);
-        ObjectAnimator lessRight = ObjectAnimator.ofInt(actionBarDivider, "right", screenWidthInt,  screenWidthInt/2);
-        lessRight.setDuration(1000);
-
-        loadingDataAnimationHolder.play(moreLeft).with(moreRight);
-        loadingDataAnimationHolder.play(moreLeft).before(lessLeft);
-        loadingDataAnimationHolder.play(lessLeft).with(lessRight);
-
-        loadingDataAnimationHolder.addListener(new AnimatorListenerAdapter() {
-            private boolean mCanceled;
-            @Override
-            public void onAnimationStart(Animator animation) {
-                mCanceled = false;
-            }
-            @Override
-            public void onAnimationCancel(Animator animation) {
-                mCanceled = true;
-            }
-            @Override
-            public void onAnimationEnd(Animator animation) {
-                if (!mCanceled) {
-                    animation.start();
-                }}});
-        //End of loading data animation
-
-        //Start of turn to transparant animation
-        ObjectAnimator turnToTransparantAnimation = ObjectAnimator.ofFloat(actionBarDivider, "alpha", 0.0f ,1.0f );
-        turnToTransparantAnimation.setDuration(250);
-
-        turnToTransparantAnimationHolder.play(turnToTransparantAnimation);
-        //End of turn to transparant animation
-
-        //Start of turn to solid animation
-        ObjectAnimator turnToSolidAnimation = ObjectAnimator.ofFloat(actionBarDivider, "alpha",0.0f );
-        turnToSolidAnimation.setDuration(250);
-
-        turnToSolidAnimationHolder.play(turnToSolidAnimation);
-        //End of turn to solid animation
+        if (ticker != null) {
+            //The user has overscrolled and the timer should be updated
+            //Stop the timer and save the returned time
+            int oldTickerTime = (int)ticker.stop();
+            //Create and start a new timer with the updated time.
+            ticker = new CardTicker(CardHelper.this, listItems, System.currentTimeMillis(), cardUI, (oldTickerTime-overScrolledDistance), TICK_DELAY, REDRAW_TIMER_TIME);
+            ticker.start();
+        }
     }
 
     //Animation control method
@@ -432,9 +392,8 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
             actionBarDivider.setAnimation(as);
 
             //Make sure to cancel all other animations on the same view.
-            loadingDataAnimationHolder.cancel();
-            turnToTransparantAnimationHolder.cancel();
-            turnToSolidAnimationHolder.cancel();
+            //loadingDataAnimationHolder.cancel();
+            reapeatAnimation = false;
 
             //Save the position of the view for next iteration
             oldCalculatedTimeTickerInt = currentTimerviewPositionWidth;
@@ -443,29 +402,67 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
         //LOADING
 
             //Make sure to reset everything.
-            AnimationSet as = new AnimationSet(true);
-            as.setFillAfter(true);
-            as.setFillEnabled(true);
-            TranslateAnimation ta = new TranslateAnimation(0, 0, 0, 0);
-            ta.setDuration(0);
-            ta.setFillAfter(true);
-            ta.setFillEnabled(true);
-            as.addAnimation(ta);
-            actionBarDivider.setAnimation(as);
+            AnimationSet resetanimationset = new AnimationSet(true);
+            resetanimationset.setFillAfter(true);
+            resetanimationset.setFillEnabled(true);
+            TranslateAnimation resetanimation = new TranslateAnimation(screenWidthInt, 0, 0, 0);
+            resetanimation.setDuration(500);
+            resetanimation.setFillAfter(true);
+            resetanimation.setFillEnabled(true);
+            resetanimationset.addAnimation(resetanimation);
+            actionBarDivider.setAnimation(resetanimationset);
+
+            //Start of loading data animation
+            ObjectAnimator swoosh = ObjectAnimator.ofFloat(actionBarDividerItem, "x", (float)screenWidthInt, 0f);
+            swoosh.setDuration(1000);
+
+            ObjectAnimator toVisible = ObjectAnimator.ofFloat(actionBarDividerItem, "alpha", 0f, 1f);
+            toVisible.setDuration(500);
+
+            ObjectAnimator toInvisible = ObjectAnimator.ofFloat(actionBarDividerItem, "alpha", 1f, 0f);
+            toInvisible.setDuration(500);
+
+            loadingDataAnimationHolder.play(toVisible).with(swoosh);
+            loadingDataAnimationHolder.play(toInvisible).after(toVisible);
+            loadingDataAnimationHolder.play(swoosh);
+
+
+            loadingDataAnimationHolder.addListener(new AnimatorListenerAdapter() {
+                //private boolean mCanceled;
+                @Override
+                public void onAnimationStart(Animator animation) {
+                    //mCanceled = false;
+                    reapeatAnimation = true;
+                }
+                @Override
+                public void onAnimationCancel(Animator animation) {
+                    //mCanceled = true;
+                }
+                @Override
+                public void onAnimationEnd(Animator animation) {
+                    if (reapeatAnimation) {
+                    //if (!mCanceled) {
+                        animation.start();
+                    }}});
+            //End of loading data animation
 
             loadingDataAnimationHolder.start();
-            turnToTransparantAnimationHolder.cancel();
-            turnToSolidAnimationHolder.cancel();
+
         } else if (AnimationState == 3){
-        //TURN_TO_SOLID
-            loadingDataAnimationHolder.cancel();
-            turnToTransparantAnimationHolder.cancel();
-            turnToSolidAnimationHolder.start();
-        } else {
-            //TURN_TO_TRANSPARANT
-            loadingDataAnimationHolder.cancel();
-            turnToTransparantAnimationHolder.start();
-            turnToSolidAnimationHolder.cancel();
+            //Idle state (error and timeout)
+            reapeatAnimation = false;
+
+            //Make sure to reset everything.
+            AnimationSet resetanimationset = new AnimationSet(true);
+            resetanimationset.setFillAfter(true);
+            resetanimationset.setFillEnabled(true);
+            TranslateAnimation resetanimation = new TranslateAnimation(screenWidthInt, screenWidthInt, 0, 0);
+            resetanimation.setDuration(0);
+            resetanimation.setFillAfter(true);
+            resetanimation.setFillEnabled(true);
+            resetanimationset.addAnimation(resetanimation);
+            actionBarDivider.setAnimation(resetanimationset);
+
         }
     }
 
