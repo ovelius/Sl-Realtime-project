@@ -149,11 +149,13 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
     public synchronized void loadDataFromServer() {
         if (!loading) {
             loading = true;
+
+            //start the loadinganimation
+            animationControl(2,0);
+
             Messages.SmartRequest.Builder requestBuilder = requestProvider.get();
             NetworkInterface.provider.get(activity, true)
                     .sendRequest(requestBuilder, NETWORK_TIMEOUT, this);
-            //start the loadinganimation
-            animationControl(2,0);
             if (ticker != null) {
                 ticker.stop();
             }
@@ -208,10 +210,6 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
      */
     public void createErrorCard(final NetworkInterface.Status problem){
 
-        //TODO: make the view work.
-        //Fade out the actionbar devider since error.
-        animationControl(3,0);
-
         if (problem == NetworkInterface.Status.SUCCESS) {
             throw new RuntimeException("This isn't a problem...?");
         }
@@ -240,10 +238,14 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
                 }
             }
         });
-
+//TODO
         //Add taxi card as a alternative for the user.
         addTaxiCard();
+
         cardUI.refresh();
+
+        //Fade out the actionbar devider since error.
+        animationControl(3,0);
     }
 
     private void processSuccessfulServerResponse(Messages.SmartResponse response) {
@@ -397,7 +399,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
 
             //Save the position of the view for next iteration
             oldCalculatedTimeTickerInt = currentTimerviewPositionWidth;
-            
+
         } else if (AnimationState == 2){
         //LOADING
 
@@ -450,18 +452,19 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
 
         } else if (AnimationState == 3){
             //Idle state (error and timeout)
-            reapeatAnimation = false;
 
-            //Make sure to reset everything.
-            AnimationSet resetanimationset = new AnimationSet(true);
-            resetanimationset.setFillAfter(true);
-            resetanimationset.setFillEnabled(true);
-            TranslateAnimation resetanimation = new TranslateAnimation(screenWidthInt, screenWidthInt, 0, 0);
-            resetanimation.setDuration(0);
-            resetanimation.setFillAfter(true);
-            resetanimation.setFillEnabled(true);
-            resetanimationset.addAnimation(resetanimation);
-            actionBarDivider.setAnimation(resetanimationset);
+            //Make sure to remove the view.
+            AnimationSet removeanimationset = new AnimationSet(true);
+            removeanimationset.setFillAfter(true);
+            removeanimationset.setFillEnabled(true);
+            TranslateAnimation removeanimation = new TranslateAnimation(screenWidthInt, screenWidthInt, 0, 0);
+            removeanimation.setDuration(0);
+            removeanimation.setFillAfter(true);
+            removeanimation.setFillEnabled(true);
+            removeanimationset.addAnimation(removeanimation);
+            actionBarDivider.setAnimation(removeanimationset);
+
+            reapeatAnimation = false;
 
         }
     }
