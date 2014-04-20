@@ -15,6 +15,9 @@ import se.poochoo.proto.Messages.SmartResponse;
 public class MockNetworkInterface extends NetworkInterface {
 
     public static class MissingMockdataException extends RuntimeException {
+        public MissingMockdataException(String s) {
+            super(s);
+        }
     }
 
     public static void useMockInterface() {
