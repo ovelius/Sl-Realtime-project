@@ -9,6 +9,7 @@ import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.drawable.AnimationDrawable;
 import android.os.CountDownTimer;
 import android.preference.PreferenceManager;
 import android.provider.Settings;
@@ -73,7 +74,6 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
 
     //animation variables initiated in factorymethod
     View actionBarDivider; //the timerview
-    View actionBarDividerItem;
     int screenWidthInt; //pixels wide the users screen is as int
     double screenWidthDouble; //pixels wide the users screen is as double
     int oldCalculatedTimeTickerInt = 0;  //Variable for holding the last position of the timerview.
@@ -118,7 +118,6 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
         this.dataStore = dataStore;
         this.requestProvider = requestProvider;
 
-        actionBarDividerItem = activity.findViewById(R.id.actionBarDividerItem);
         actionBarDivider = activity.findViewById(R.id.actionBarDivider);
         screenWidthInt = activity.getResources().getDisplayMetrics().widthPixels;
         screenWidthDouble = activity.getResources().getDisplayMetrics().widthPixels;
@@ -372,6 +371,12 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
 
         if (AnimationState == 1){ //COUNTDOWN
 
+            if ( actionBarDivider.getBackground() instanceof AnimationDrawable ) {
+                AnimationDrawable loadinganimationholder = (AnimationDrawable) actionBarDivider.getBackground();
+                if (loadinganimationholder.isRunning()) {loadinganimationholder.stop();}
+                actionBarDivider.setBackgroundResource(R.color.silver);
+            }
+
             //get the pixels/per second
             double timeamount = TICKER_TIMEOUT;
             double  currentTimerviewPosition = (screenWidthDouble/timeamount)*loadingLevel;
@@ -414,44 +419,19 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
             resetanimationset.addAnimation(resetanimation);
             actionBarDivider.setAnimation(resetanimationset);
 
-            //Start of loading data animation
-            ObjectAnimator swoosh = ObjectAnimator.ofFloat(actionBarDividerItem, "x", (float)screenWidthInt, 0f);
-            swoosh.setDuration(1000);
+            actionBarDivider.setBackgroundResource(R.anim.loadinganimation);
 
-            ObjectAnimator toVisible = ObjectAnimator.ofFloat(actionBarDividerItem, "alpha", 0f, 1f);
-            toVisible.setDuration(500);
-
-            ObjectAnimator toInvisible = ObjectAnimator.ofFloat(actionBarDividerItem, "alpha", 1f, 0f);
-            toInvisible.setDuration(500);
-
-            loadingDataAnimationHolder.play(toVisible).with(swoosh);
-            loadingDataAnimationHolder.play(toInvisible).after(toVisible);
-            loadingDataAnimationHolder.play(swoosh);
-
-
-            loadingDataAnimationHolder.addListener(new AnimatorListenerAdapter() {
-                //private boolean mCanceled;
-                @Override
-                public void onAnimationStart(Animator animation) {
-                    //mCanceled = false;
-                    reapeatAnimation = true;
-                }
-                @Override
-                public void onAnimationCancel(Animator animation) {
-                    //mCanceled = true;
-                }
-                @Override
-                public void onAnimationEnd(Animator animation) {
-                    if (reapeatAnimation) {
-                    //if (!mCanceled) {
-                        animation.start();
-                    }}});
-            //End of loading data animation
-
-            loadingDataAnimationHolder.start();
+            AnimationDrawable loadinganimationholder = (AnimationDrawable) actionBarDivider.getBackground();
+            loadinganimationholder.start();
 
         } else if (AnimationState == 3){
             //Idle state (error and timeout)
+
+            if ( actionBarDivider.getBackground() instanceof AnimationDrawable ) {
+                AnimationDrawable loadinganimationholder = (AnimationDrawable) actionBarDivider.getBackground();
+                if (loadinganimationholder.isRunning()) {loadinganimationholder.stop();}
+                actionBarDivider.setBackgroundResource(R.color.silver);
+            }
 
             //Make sure to remove the view.
             AnimationSet removeanimationset = new AnimationSet(true);

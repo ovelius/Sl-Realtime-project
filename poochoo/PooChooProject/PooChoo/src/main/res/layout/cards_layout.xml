@@ -47,18 +47,8 @@
         android:layout_alignParentTop="true"
         android:layout_width="fill_parent"
         android:layout_height="3dp"
-        android:background="@color/silver"
+        android:background="@anim/loadinganimation"
 
-        />
-
-    <View
-        android:id="@+id/actionBarDividerItem"
-        android:layout_alignParentTop="true"
-        android:layout_alignParentRight="true"
-        android:layout_width="10dp"
-        android:layout_height="3dp"
-        android:background="#eeeeee"
-        android:alpha="0.0"
         />
 
 </RelativeLayout>
