@@ -80,6 +80,7 @@
                 android:layout_height="wrap_content"
                 android:layout_width="fill_parent"
                 android:id="@+id/departureDialogListView"
+                android:groupIndicator="@drawable/list_view_state_indicator"
                 />
 
             <View
