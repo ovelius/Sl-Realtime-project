@@ -92,10 +92,10 @@ public class MainActivityTest extends ActivityInstrumentationTestCase2<MainActiv
 
         //Start taxitest
         solo.scrollListToBottom(0);
-        solo.clickOnText("Order a cab from Taxi Stockholm");
+        solo.clickOnText(getActivity().getString(R.string.cabCardText));
         solo.sleep(1000);
-        solo.searchText("Do you really want to call a cab");
-        solo.clickOnText("No");
+        solo.searchText(getActivity().getString(R.string.cabCardTextConfirm));
+        solo.clickOnText(getActivity().getString(R.string.no));
         //End taxitest
     }
 
