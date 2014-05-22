@@ -68,6 +68,12 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
     private List<DepartureCard> listItems = new ArrayList<DepartureCard>();
     private CardUnswipeData lastDismissedCard;
 
+    public enum AnimationStateEnum {
+        COUNTDOWN,
+        LOADING,
+        IDLE
+    }
+
     //Animationdeclaration start
     AnimatorSet loadingDataAnimationHolder = new AnimatorSet();
     boolean reapeatAnimation = true;
@@ -150,7 +156,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
             loading = true;
 
             //start the loadinganimation
-            animationControl(2,0);
+            animationControl(AnimationStateEnum.LOADING,0);
 
             Messages.SmartRequest.Builder requestBuilder = requestProvider.get();
             NetworkInterface.provider.get(activity, true)
@@ -237,14 +243,14 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
                 }
             }
         });
-//TODO
+
         //Add taxi card as a alternative for the user.
         addTaxiCard();
 
         cardUI.refresh();
 
         //Fade out the actionbar devider since error.
-        animationControl(3,0);
+        animationControl(AnimationStateEnum.IDLE, 0);
     }
 
     private void processSuccessfulServerResponse(Messages.SmartResponse response) {
@@ -336,7 +342,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
     public void clearCards() {
         if (ticker != null) {
             ticker.stop();
-            animationControl(3,0);
+            animationControl(AnimationStateEnum.IDLE,0);
         }
         // TODO: Should we animate this?
         cardUI.clearCards();
@@ -345,7 +351,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
     public void pause() {
         if (ticker != null) {
             ticker.stop();
-            animationControl(3,0);
+            animationControl(AnimationStateEnum.IDLE,0);
         }
     }
 
@@ -367,9 +373,9 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
 
     //Animation control method
     //TODO: make into enum if possible
-    public void animationControl(int AnimationState, double loadingLevel){
+    public void animationControl(AnimationStateEnum AnimationState, double loadingLevel){
 
-        if (AnimationState == 1){ //COUNTDOWN
+        if (AnimationState == AnimationStateEnum.COUNTDOWN){ //COUNTDOWN
 
             if ( actionBarDivider.getBackground() instanceof AnimationDrawable ) {
                 AnimationDrawable loadinganimationholder = (AnimationDrawable) actionBarDivider.getBackground();
@@ -405,7 +411,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
             //Save the position of the view for next iteration
             oldCalculatedTimeTickerInt = currentTimerviewPositionWidth;
 
-        } else if (AnimationState == 2){
+        } else if (AnimationState == AnimationStateEnum.LOADING){
         //LOADING
 
             //Make sure to reset everything.
@@ -424,7 +430,7 @@ public class CardHelper implements NetworkInterface.ResponseCallBack,
             AnimationDrawable loadinganimationholder = (AnimationDrawable) actionBarDivider.getBackground();
             loadinganimationholder.start();
 
-        } else if (AnimationState == 3){
+        } else if (AnimationState == AnimationStateEnum.IDLE){
             //Idle state (error and timeout)
 
             if ( actionBarDivider.getBackground() instanceof AnimationDrawable ) {

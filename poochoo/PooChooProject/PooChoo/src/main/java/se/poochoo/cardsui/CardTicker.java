@@ -80,7 +80,7 @@ public class CardTicker {
                 //save the time until finished for later comparison
                 oldTimeLeft = millisUntilFinished;
                 //Update the timerview to match the new time.
-                helper.animationControl(1,(double)oldTimeLeft);
+                helper.animationControl(CardHelper.AnimationStateEnum.COUNTDOWN,(double)oldTimeLeft);
             }
             public void onFinish() {
                 helper.clearCards();
