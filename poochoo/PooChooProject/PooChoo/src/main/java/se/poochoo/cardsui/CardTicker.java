@@ -83,6 +83,7 @@ public class CardTicker {
                 helper.animationControl(1,(double)oldTimeLeft);
             }
             public void onFinish() {
+                helper.clearCards();
                 helper.loadDataFromServer();
             }
         };
