@@ -206,5 +206,7 @@
     <!-- Own colors! -->
     <color name="OwnGrey">#33333360</color>
 
+    <color name="pressed_background">#C0C0C0</color>
+    <color name="focused_background">#33333360</color>
 
 </resources>
