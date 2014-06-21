@@ -9,6 +9,7 @@ import java.util.Set;
 
 import com.google.common.base.Predicate;
 import com.google.common.collect.FluentIterable;
+import com.google.inject.Inject;
 
 import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
@@ -26,6 +27,9 @@ import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.StopDataSelector;
 
 public class StopSelector {
+
+  @Inject
+  public StopSelector() {};
 
   private void findNearbyStops(Map<Long, RankedStop> currentStops,
       Position position) {

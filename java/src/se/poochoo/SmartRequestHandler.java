@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.Set;
 
 import com.google.common.collect.Sets;
+import com.google.inject.Inject;
 
 import se.locutus.SynchronousDataFetcher;
 import se.locutus.util.Clock;
@@ -35,6 +36,7 @@ public class SmartRequestHandler {
   private final DepartureSelector departureSelector;
   private final DeviationsHandler deviationsHandler;
 
+  @Inject
   public SmartRequestHandler(
       StopSelector stopSelector,
       DepartureFetcher departureFetcher,

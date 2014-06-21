@@ -48,7 +48,6 @@
 		</attributes>
 	</classpathentry>
 	<classpathentry exported="true" kind="lib" path="lib/aopalliance.jar"/>
-	<classpathentry kind="lib" path="lib/COPYING"/>
 	<classpathentry exported="true" kind="lib" path="lib/guice-3.0.jar"/>
 	<classpathentry exported="true" kind="lib" path="lib/guice-assistedinject-3.0.jar"/>
 	<classpathentry exported="true" kind="lib" path="lib/guice-grapher-3.0.jar"/>

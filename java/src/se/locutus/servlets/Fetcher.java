@@ -13,6 +13,8 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import com.google.inject.Guice;
+import com.google.inject.Injector;
 import com.google.protobuf.GeneratedMessage;
 import com.google.protobuf.InvalidProtocolBufferException;
 
@@ -53,6 +55,8 @@ public class Fetcher extends HttpServlet {
   private RpcBundle rpcBundle;
   private SmartRequestHandler smartRequestHandler;
   private UserFeedbackHandler userFeedbackHandler;
+  
+  private Injector injector;
 
   public static ArrayList<RPCRemote> getRPCs() {
     if (mInstance != null)
@@ -70,12 +74,10 @@ public class Fetcher extends HttpServlet {
         new MetroRPC(),
         new DepartureRPC());
 
-    smartRequestHandler = new SmartRequestHandler(
-        new StopSelector(),
-        new DepartureFetcher(),
-        new DepartureSelector(),
-        new DeviationsHandler());
-    userFeedbackHandler = new UserFeedbackHandler();
+    injector = Guice.createInjector();
+
+    smartRequestHandler = injector.getInstance(SmartRequestHandler.class);
+    userFeedbackHandler = injector.getInstance(UserFeedbackHandler.class);
 
     for (RPCRemote r : rpcBundle.getRpcs()) {
       Debug.addStat(r);
@@ -115,7 +117,6 @@ public class Fetcher extends HttpServlet {
   protected void doGet(HttpServletRequest request,
       HttpServletResponse response) throws ServletException, IOException {
     long time = Clock.currentTimeMillis();
-    Debug.print(Fetcher.class,"Got request, working...");
     HashMap<String, Object> map = new HashMap<String,Object>();
 
     if(rpcBundle.parseMessage(request, response, map)) {
@@ -128,7 +129,7 @@ public class Fetcher extends HttpServlet {
     }
     boolean small = request.getParameter("sm") != null;
     long ttime = (Clock.currentTimeMillis()-time);
-    Debug.print(Fetcher.class,"request served in "+ttime+" ms ");
+    Debug.printFormat(getClass(), "request served in %s ms ", ttime);
     Stat.responseTime(ttime);
     writeResponse(request, response, map, small);  
   }

@@ -135,9 +135,11 @@ public class DepartureStatistics extends Thread {
     if(shutDownHook == null) {
       shutDownHook = new Thread() { @Override
       public void run() {
-        for(DeviationTemp dt : deviations.values()) {
-          if(!dt.save()) {
-            Debug.print(getClass(), "Unable to save statistic: "+dt);
+        if (SQLWrapper.isEnabled()) {
+          for(DeviationTemp dt : deviations.values()) {
+            if(!dt.save()) {
+              Debug.print(getClass(), "Unable to save statistic: "+dt);
+            }
           }
         }
       }};

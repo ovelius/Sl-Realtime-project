@@ -4,6 +4,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.google.inject.Inject;
+
 import se.locutus.SynchronousDataFetcher;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
@@ -19,6 +21,9 @@ import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.StopScore;
 
 public class DepartureFetcher {
+
+  @Inject
+  public DepartureFetcher() { };
 
   public static class StopDepartures {
     private final Departures departures;

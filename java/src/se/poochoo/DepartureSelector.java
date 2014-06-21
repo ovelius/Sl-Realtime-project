@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.Set;
 
 import com.google.common.collect.Sets;
+import com.google.inject.Inject;
 
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
@@ -24,6 +25,9 @@ import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
 
 public class DepartureSelector {
+
+  @Inject
+  public DepartureSelector() { };
 
   private void populateListWith(
       long sid,

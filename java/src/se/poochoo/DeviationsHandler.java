@@ -2,6 +2,8 @@ package se.poochoo;
 
 import java.util.Map;
 
+import com.google.inject.Inject;
+
 import se.locutus.departuredata.DeviationJSON;
 import se.locutus.departuredata.DeviationJSONData;
 import se.locutus.util.Clock;
@@ -11,6 +13,9 @@ import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.SmartListData;
 
 public class DeviationsHandler {
+
+  @Inject
+  public DeviationsHandler() {}
 
   private DeviationJSONData currentData = null;
   private Thread updateThread = null;

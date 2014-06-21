@@ -43,7 +43,6 @@ public class ProximityCalculatorTest {
   @After
   public void tearDown() {
     SQLWrapper.enable();
-    PositionMapping.createTable();
   }
 
   private Position position(double lat, double lng, int accuracy) {
