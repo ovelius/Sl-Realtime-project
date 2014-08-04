@@ -22,7 +22,6 @@ import se.poochoo.proto.Messages.SmartResponse;
 public class PositionMappingComparator implements Comparator<RankedStop>{
 
   private final static int CUTOFF_SCORE = -Integer.MAX_VALUE / 2;
-  private final SelectionTypeMap selectionTypeMap;
   private final SelectionDeviceData deviceData;
   private final SearchQuery searchQuery;
   // If set attach debug data to the response.
@@ -33,18 +32,16 @@ public class PositionMappingComparator implements Comparator<RankedStop>{
       SelectionDeviceData deviceData,
       SearchQuery searchQuery,
       SmartResponse.Builder response) {
-    selectionTypeMap = new SelectionTypeMap(userData);
     this.deviceData = deviceData;
     this.response = response;
     this.searchQuery = searchQuery;
   }
 
   private int scoreByUserSelection(RankedStop positionRanking) {
-    int userScore = selectionTypeMap.getScoreMultiplierFor(positionRanking.getPositionMapping());
     if (positionRanking.hasMatch(Matches.USER_PROMOTION)) {
-      userScore +=  VariableValues.getCurrentScoreFor(Variable.PROMOTE_STOP_SCORE);
+      return VariableValues.getCurrentScoreFor(Variable.PROMOTE_STOP_SCORE);
     }
-    return userScore;
+    return 0;
   }
 
   private void addScoreDebug(StopScore.Builder  score, ScoreType type, int value) {
