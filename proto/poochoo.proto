@@ -113,6 +113,7 @@ message ScoreItem {
     TIME = 5;
     SEARCH_QUERY = 6;
     DEPARTURE_COUNT = 7;
+    USER_PROMOTION_AT_OTHER_STOP = 8;
   }
   optional ScoreType scoreType = 1;
   optional int32 score = 2;
