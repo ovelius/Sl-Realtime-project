@@ -12,6 +12,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import se.locutus.db.PositionMapping;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.SQLWrapper;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.Departure;
@@ -39,6 +40,7 @@ public class DeparturesJSONTest {
   @Before
   public void setup() {
     Debug.enable();
+    PositionQuery.enable();
     SQLWrapper.disable();
     DepartureStatistics.setEnabled(false);
   }

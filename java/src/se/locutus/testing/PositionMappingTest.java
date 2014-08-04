@@ -45,6 +45,7 @@ public class PositionMappingTest {
   @Before 
   public void clearCache() {
     DepartureStatistics.setEnabled(false);
+    PositionQuery.enable();
     SQLWrapper.testModeOn();
     PositionQuery.clear();
   }

@@ -11,6 +11,7 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
+import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
@@ -72,7 +73,8 @@ public class Departures {
       return;
     }
     if (departures.size() > 0) {
-      PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
+      PositionMapping mapping =
+          Preconditions.checkNotNull(PositionQuery.getAndVerifyMapping(sid));
       if (force 
           || VariableValues.getEnabledState(Variable.UPDATE_DEPARTURES_ON_EACH_LOAD)
           || mapping.getDepartureCount() < departures.size()) {

@@ -9,6 +9,8 @@ import java.io.File;
 import org.junit.Before;
 import org.junit.Test;
 
+import com.google.common.collect.ImmutableList;
+
 import se.locutus.DeviationsRPC;
 import se.locutus.connection.DocumentManager;
 import se.locutus.proto.Messages.Deviation;
@@ -79,11 +81,5 @@ public class DeviationsRPCTest {
 
     deviationsRPC.respondToProtoMessage(request, response);
     assertEquals(3, response.getDeviationsCount());
-    Deviation d1 = response.getDeviations(0);
-    assertEquals(d1.getExpires(), 1364583900000L);
-    Deviation d2 = response.getDeviations(1);
-    assertEquals(d2.getExpires(), 1372629540000L);
-    Deviation d3 = response.getDeviations(1);
-    assertEquals(d3.getExpires(), 1372629540000L);
   }
 }

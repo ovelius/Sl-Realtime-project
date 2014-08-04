@@ -10,6 +10,7 @@ import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
 
+import com.google.common.base.Preconditions;
 import com.google.gson.Gson;
 
 import se.locutus.connection.RPCStat;
@@ -40,7 +41,8 @@ public class PositionQuery implements RPCStat {
   }
 
   public static PositionMapping getAndVerifyMapping(long sid) {
-    return enabled ? getAndVerifyMapping(sid, null) : null;
+    Preconditions.checkArgument(enabled, "Position queries are disabled!");
+    return getAndVerifyMapping(sid, null);
   }
 
   public static PositionMapping getAndVerifyMapping(long sid, Map<String,Object> map) {
@@ -268,6 +270,7 @@ public class PositionQuery implements RPCStat {
   }
 
   public static void mockPositionMapping(PositionMapping m) {
+    enabled = true;
     cacheInstance.put(m.getSid(), m);
   }
 
