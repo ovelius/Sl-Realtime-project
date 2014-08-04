@@ -18,6 +18,11 @@ public class SelectionTypeMap {
       for (DepartureDataSelector selector : stopDataSelector.getDepartureDataSelectorList()) {
         String key = buildKey(stopDataSelector.getSid(), selector);
         userDataSelectionsByKey.put(key, fromSelectionType(selector, true));
+        // Just from the departure - not the stop.
+        String departureKey = buildKey(null, selector);
+        userDataSelectionsByKey.put(departureKey,
+            VariableValues.getCurrentScoreFor(
+                Variable.PROMOTE_SCORE_SAME_DEPARTURE_DIFFERENT_STOP));
       }
     }
     for (StopDataSelector stopDataSelector : userData.getDemotionsList()) {
@@ -37,9 +42,11 @@ public class SelectionTypeMap {
     return score;
   }
 
-  private String buildKey(long sid, DepartureDataSelector selector) {
+  private String buildKey(Long sid, DepartureDataSelector selector) {
     StringBuilder sb = new StringBuilder();
-    sb.append(sid);
+    if (sid != null) {
+      sb.append(sid);
+    }
     if (selector.hasResourceHash()) {
       sb.append("_");
       sb.append(selector.getResourceHash());
@@ -65,11 +72,6 @@ public class SelectionTypeMap {
 
   public int getScoreMultiplierFor(DataSelector selector) {
     Integer value = userDataSelectionsByKey.get(buildKey(selector)); 
-    return value == null ? 0 : value;
-  }
-
-  public int getScoreMultiplierFor(PositionMapping postion) {
-    Integer value = userDataSelectionsByKey.get(String.valueOf(postion.getSid()));
     return value == null ? 0 : value;
   }
 }

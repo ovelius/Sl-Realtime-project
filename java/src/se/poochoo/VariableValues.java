@@ -28,6 +28,7 @@ public class VariableValues {
     SEARCH_QUERY_STOPS_RETURNED(VariableType.INTEGER, 50, "How many stops that will be retuned when searching the database"),
 
     SCORE_PER_KM(VariableType.SCORE, 100, "Negative score per KM distance from stop"),
+    PROMOTE_SCORE_SAME_DEPARTURE_DIFFERENT_STOP(VariableType.SCORE, 50, "Score for favorite departures but on different stops "),
     PROMOTE_SCORE(VariableType.SCORE, 200, "How much a list item is promoted for being the users favorite"),
     PROMOTE_STOP_SCORE(VariableType.SCORE, 150, "How much to promote a stop with favorites when sorting the stop list"),
     DEMOTE_SCORE(VariableType.SCORE, -200, "How much a list item is demoted for have been swiped away by the user. If below " + SmartListDataComparator.MINIUM_SCORE_FOR_INCLUSION + " departure will not show at all"),
