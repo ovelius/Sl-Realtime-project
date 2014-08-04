@@ -57,9 +57,11 @@ public class SelectionTypeMap {
     return sb.toString();
   }
 
-  private String buildKey(DataSelector selector) {
+  private String buildKey(Long sid, DataSelector selector) {
     StringBuilder sb = new StringBuilder();
-    sb.append(selector.getSid());
+    if (sid != null) {
+      sb.append(sid);
+    }
     if (selector.hasResourceHash()) {
       sb.append("_");
       sb.append(selector.getResourceHash());
@@ -71,7 +73,14 @@ public class SelectionTypeMap {
   }
 
   public int getScoreMultiplierFor(DataSelector selector) {
-    Integer value = userDataSelectionsByKey.get(buildKey(selector)); 
+    Integer value = userDataSelectionsByKey.get(
+        buildKey(selector.getSid(), selector)); 
+    return value == null ? 0 : value;
+  }
+
+  public int getScoreMultiplierNoSidFor(DataSelector selector) {
+    Integer value = userDataSelectionsByKey.get(
+        buildKey(null, selector)); 
     return value == null ? 0 : value;
   }
 }

@@ -111,6 +111,13 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
       addScoreDebug(scoreBuilder, ScoreType.USER_DEMOTION, userSelectionScore);
     }
 
+    int sameDepartureDifferentStopScore =
+        selectionTypeMap.getScoreMultiplierNoSidFor(record.getSelector());
+    addScoreDebug(
+        scoreBuilder,
+        ScoreType.USER_PROMOTION_AT_OTHER_STOP,
+        sameDepartureDifferentStopScore);
+
     int trafficTypeScore = scoreByTrafficType(record);
     addScoreDebug(scoreBuilder, ScoreType.TRAFFIC_TYPE, trafficTypeScore);
 
