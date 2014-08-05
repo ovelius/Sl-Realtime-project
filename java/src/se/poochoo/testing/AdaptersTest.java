@@ -17,6 +17,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import se.locutus.connection.DocumentManager;
+import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.SQLWrapper;
 import se.locutus.departuredata.Departure;
@@ -45,6 +46,8 @@ public class AdaptersTest {
   @Before
   public void setup() {
     PositionQuery.disable();
+    PositionMapping.injectMappingForTest(
+        11, "Bla", 11.0, 11.0, 0);
     SQLWrapper.disable();
     Debug.enable();
   }
