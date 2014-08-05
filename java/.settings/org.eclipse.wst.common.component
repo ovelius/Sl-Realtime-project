@@ -1,8 +1,43 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project-modules id="moduleCoreId" project-version="1.5.0">
+<?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
     <wb-module deploy-name="SLRealtime2.0">
         <wb-resource deploy-path="/" source-path="/WebContent"/>
         <wb-resource deploy-path="/WEB-INF/classes" source-path="/src"/>
+        <dependent-module archiveName="guice-multibindings-3.0.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/SLRealtime2.0/lib/guice-multibindings-3.0.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="guice-jmx-3.0.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/SLRealtime2.0/lib/guice-jmx-3.0.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="guice-assistedinject-3.0.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/SLRealtime2.0/lib/guice-assistedinject-3.0.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="guice-servlet-3.0.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/SLRealtime2.0/lib/guice-servlet-3.0.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="guice-throwingproviders-3.0.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/SLRealtime2.0/lib/guice-throwingproviders-3.0.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="guice-struts2-plugin-3.0.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/SLRealtime2.0/lib/guice-struts2-plugin-3.0.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="guice-jndi-3.0.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/SLRealtime2.0/lib/guice-jndi-3.0.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="guice-persist-3.0.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/SLRealtime2.0/lib/guice-persist-3.0.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="guice-grapher-3.0.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/SLRealtime2.0/lib/guice-grapher-3.0.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="javax.inject.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/SLRealtime2.0/lib/javax.inject.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="guice-spring-3.0.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/SLRealtime2.0/lib/guice-spring-3.0.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="guice-3.0.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/SLRealtime2.0/lib/guice-3.0.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
         <property name="context-root" value="SLRealtime2.0"/>
         <property name="java-output-path" value="/SLRealtime2.0/build/classes"/>
     </wb-module>
