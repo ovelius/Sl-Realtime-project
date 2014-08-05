@@ -46,18 +46,18 @@ public class PositionMappingTest {
   public void clearCache() {
     DepartureStatistics.setEnabled(false);
     PositionQuery.enable();
-    SQLWrapper.testModeOn();
+    SQLWrapper.setTestMode(true);
     PositionQuery.clear();
   }
 
   @After
   public void tearDown() {
+    SQLWrapper.setTestMode(false);
     DepartureStatistics.setEnabled(true);
   }
 
   @Test
   public void testSetCompatibility() {
-    SQLWrapper.testModeOn();
     PositionMapping m = PositionMapping.injectMappingForTest(1000, "test", 1.0, 1.0, 2);
     PositionMapping m2 = PositionMapping.injectMappingForTest(1003, "test", 1.0, 2.0, 2);
     PositionMapping m3 = PositionMapping.injectMappingForTest(1003, "test", 1.0, 2.0, 2);
@@ -83,14 +83,12 @@ public class PositionMappingTest {
 
   @Test
   public void testLoadFromTestDatabase() {
-    SQLWrapper.testModeOn();
     PositionMapping m = new PositionMapping(1002);
     assertTrue(m.isInitialized());
   }
 
   @Test
   public void testSetMetro() {
-    SQLWrapper.testModeOn();
     Debug.enable();
     PositionMapping m = new PositionMapping(1002);
     m.setTrafficTypeWriteThrough(0, false);
@@ -105,7 +103,6 @@ public class PositionMappingTest {
 
   @Test
   public void testSetOtherDepartures() {
-    SQLWrapper.testModeOn();
     Debug.enable();
     PositionMapping m = new PositionMapping(9002);
     m.setTrafficTypeWriteThrough(0, false);
@@ -122,7 +119,6 @@ public class PositionMappingTest {
 
   @Test
   public void testSetOtherDeparturesJson() throws Exception {
-    SQLWrapper.testModeOn();
     Debug.enable();
     PositionMapping m = new PositionMapping(9002L);
     m.setTrafficTypeWriteThrough(0, false);
@@ -140,7 +136,6 @@ public class PositionMappingTest {
 
   @Test
   public void testMissingMetro() {
-    SQLWrapper.testModeOn();
     Debug.enable();
     PositionMapping m = new PositionMapping(1002);
     m.setTrafficTypeWriteThrough(0, false);

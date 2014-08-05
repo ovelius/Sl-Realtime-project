@@ -68,10 +68,9 @@ public class PooChooRankingTest {
     Clock.setTimeForTest(currentTime);
     handler = new SmartRequestHandler(
         new StopSelector(), new DepartureFetcher(), new DepartureSelector(), new DeviationsHandler());
-    SQLWrapper.disable();
     DepartureStatistics.setEnabled(false);
-    PositionQuery.enable();
     PositionQuery.clear();
+    SQLWrapper.disable();
     PositionMapping.injectMappingForTest(1000, "TestStop1", 19.2, 18.0, 1);
     PositionMapping.injectMappingForTest(1001, "TestStop2", LNG, LAT, 1);
   }

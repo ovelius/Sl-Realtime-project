@@ -35,7 +35,7 @@ public class StopSelectorTest {
 
   @Before
   public void setup() {
-    SQLWrapper.testModeOn();
+    SQLWrapper.setTestMode(true);
     Debug.enable();
     selector = new StopSelector();
     PositionQuery.clear();
@@ -46,6 +46,7 @@ public class StopSelectorTest {
   @After
   public void tearDown() {
     SQLWrapper.close();
+    SQLWrapper.setTestMode(false);
   }
 
   private boolean containsDepartureLike(PositionMapping mapping, String like) {

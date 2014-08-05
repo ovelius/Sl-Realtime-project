@@ -99,12 +99,12 @@ public class SQLWrapper extends Thread {
     }
   }
 
-  public static void testModeOn() {
-    testMode = true;
-    sql = null;
+  public static void setTestMode(boolean testMode) {
+    SQLWrapper.testMode = testMode;
     if (sql != null) {
       close();
     }
+    sql = null;
     disabled = false;
   }
 

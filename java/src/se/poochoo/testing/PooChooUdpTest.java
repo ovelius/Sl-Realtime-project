@@ -50,7 +50,7 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
     long currentTime = Departure.TIMESTAMP.parse(mockTime).getTime();
     Clock.setTimeForTest(currentTime);
     Departures.FILTER_EXPIRED_DEPARTURES = false;
-    SQLWrapper.testModeOn();
+    SQLWrapper.setTestMode(true);
     //PositionCache.di
     DepartureStatistics.setEnabled(false);
     udpTransportMain = new UdpTransportMain(20, UdpTransportMain.LISTEN_PORT);
@@ -62,6 +62,7 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
   public void tearDown() {
     super.tearDown();
     udpTransportMain.stop();
+    SQLWrapper.setTestMode(false);
     Clock.reset();
   }
 

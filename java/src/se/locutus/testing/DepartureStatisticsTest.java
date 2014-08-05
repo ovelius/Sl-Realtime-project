@@ -25,7 +25,7 @@ public class DepartureStatisticsTest {
   @Before
   public void setUp() {
     Debug.enable();
-    SQLWrapper.testModeOn();
+    SQLWrapper.setTestMode(true);
   }
 
   @Test

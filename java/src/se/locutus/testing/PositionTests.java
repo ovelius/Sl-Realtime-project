@@ -19,7 +19,7 @@ public class PositionTests {
     double lat = 59.331061;
     double lng = 18.057773;
     Debug.enable();
-    SQLWrapper.testModeOn();
+    SQLWrapper.setTestMode(true);
     ArrayList<PositionMapping> stops = 
         PositionQuery.findByCoordinates(lat, lng, 0.0f);
     assertTrue(stops.size() > 0);
