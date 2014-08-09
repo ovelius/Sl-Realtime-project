@@ -64,7 +64,7 @@ public class VariableValues {
     RETURN_UNIQUE_DEPARTURES(VariableType.BOOLEAN, 0, "If we should make sure the list contains unique departures before being sent to the client"),
     POPULATE_WITH_DEVIATION_DATA(VariableType.BOOLEAN, 0, "If we should send deviation data with each list data item"),
     REMOVE_IMPOSSIBLE_DEPARTURES(VariableType.BOOLEAN, 0, "If we should remove departures we are certain the user will not make it to"),
-    USE_JSON_DEPARTURES(VariableType.BOOLEAN, 0, "If we should use JSON when fetching departures from SL. Experimental."),
+    USE_JSON_DEPARTURES(VariableType.BOOLEAN, 1, "UNUSED: If we should use JSON when fetching departures from SL. Experimental."),
     USE_MIXED_TIMES(VariableType.BOOLEAN, 0, "If we should return all times as 'x min (hh:mm)'"),
     USE_RECYCLED_METRO_DEPARTURES(VariableType.BOOLEAN, 0, "If we should attempt to recycle line2 departures from metros hidden by messages"),
     USE_EXTRA_WORKER_THREAD(VariableType.BOOLEAN, 1, "If we should load departures with multiple threads"),

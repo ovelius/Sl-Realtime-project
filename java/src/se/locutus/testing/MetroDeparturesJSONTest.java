@@ -102,7 +102,6 @@ public class MetroDeparturesJSONTest {
     SynchronousDataFetcher fetcher = SynchronousDataFetcher.getMetroInstance();
     VariableValues.loadValues();
     VariableValues.setValueForTest(Variable.USE_RECYCLED_METRO_DEPARTURES, 1);
-    VariableValues.setValueForTest(Variable.USE_JSON_DEPARTURES, 1);
     Debug.enable();
     String time = "2013-10-16T23:49:16.3054382+02:00";
     long timeLong = Departure.TIMESTAMP.parse(time).getTime();

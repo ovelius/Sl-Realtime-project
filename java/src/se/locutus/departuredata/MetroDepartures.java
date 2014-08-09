@@ -3,63 +3,16 @@ package se.locutus.departuredata;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import org.w3c.dom.Document;
-import org.w3c.dom.Node;
-import org.w3c.dom.NodeList;
-
-import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.TrafficTypes;
 import se.locutus.util.Clock;
-import se.locutus.util.Constants;
 import se.locutus.util.Content;
-import se.locutus.util.Debug;
-import se.locutus.util.ExceptionTracker;
 
 public class MetroDepartures extends Departures {
   @Override
   public boolean hasExpired(String[] deps) {
     throw new RuntimeException("Dont use this!");
-  }
-
-  public MetroDepartures(long sid) {
-    super();
-    try {
-      this.sid = sid;
-      Document doc = DocumentManager.getInstance().getDocumentForUri(buildURI(sid));
-      createTime = Clock.currentTimeMillis();
-
-      NodeList nodes = doc.getElementsByTagName("Departure"); // Root element.
-      Node main = nodes.item(0); //"Metros" node
-
-      if (main != null) {
-        nodes = main.getChildNodes();
-        for (int i = 0; i< nodes.getLength(); i++) {
-          if (nodes.item(i).getNodeName().equals("Metros")) {
-            main = nodes.item(i);
-            break;
-          }
-        }
-        nodes = main.getChildNodes(); // the "Metro" nodes
-
-        for (int i =0; i<nodes.getLength(); i++) {  
-          if (nodes.item(i).getNodeName().equals("Metro")) {
-            MetroDeparture metroDeparture = new MetroDeparture(nodes.item(i), stopAreaName == null);
-            if (metroDeparture.hasStopAreaName()) {
-              stopAreaName = metroDeparture.getStopAreaName();
-            }
-            departures.add(metroDeparture);
-          }
-        }
-      }
-
-      verifyStopHasMetro();
-    } catch (Exception e) {
-      ExceptionTracker.reportException(e);
-      Debug.printFormat(getClass(), "Error loading metro departures for %s,  %s", sid, e);
-      e.printStackTrace();
-    };
   }
 
   protected void verifyStopHasMetro() {
@@ -80,12 +33,6 @@ public class MetroDepartures extends Departures {
   }
 
   public MetroDepartures() {
-  }
-
-  private static String buildURI(long siteId) {
-    StringBuilder b = new StringBuilder(Constants.URI_METRO);
-    b.append(siteId);
-    return b.toString();
   }
 
   public void getJSON(int index, boolean small, HashMap<String, Object> map,

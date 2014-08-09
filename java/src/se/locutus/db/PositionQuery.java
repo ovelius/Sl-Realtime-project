@@ -30,12 +30,6 @@ public class PositionQuery implements RPCStat {
     cacheInstance = new PositionCache();
   }
 
-  public static void lowMemory() {
-    clear();
-    System.gc();
-    Debug.print(PositionQuery.class,"Warning:Low memory");
-  }
-
   public static void disable() {
     enabled = false;
   }

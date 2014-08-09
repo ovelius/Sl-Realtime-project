@@ -232,21 +232,13 @@ public class SynchronousDataFetcher {
   }
 
   private Departures createDepartures(long sid) {
-    boolean useJSON = VariableValues.getEnabledState(Variable.USE_JSON_DEPARTURES);
     try {
       if (metro) {
-        MetroDepartures departures = null;
-        if (useJSON) {
-          departures = new MetroDeparturesJSON(sid);
-        } else {
-          departures = new MetroDepartures(sid);
-        }
+        MetroDepartures departures = new MetroDeparturesJSON(sid);
         maybeTransferMetroDepartures((MetroDepartures) cache.get(sid), departures);
         return departures;
-      } else if (useJSON) {
-        return new DeparturesJSON(sid);
       } else {
-        return new Departures(sid);
+        return new DeparturesJSON(sid);
       }
     } catch (Exception e) {
       ExceptionTracker.reportException(e);
