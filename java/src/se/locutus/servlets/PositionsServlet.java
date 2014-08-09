@@ -5,26 +5,26 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import se.locutus.Autocomplete;
 import se.locutus.db.PosCalc;
-import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
+import se.locutus.db.PositionQuery;
 import se.locutus.util.Content;
+
+import com.google.inject.Singleton;
 
 /**
  * Servlet implementation class PositionsServlet
  */
-@WebServlet("/P")
+@Singleton
 public class PositionsServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-       
-	
-	private Autocomplete searcher = new Autocomplete();
+  
+	private final Autocomplete searcher = new Autocomplete();
 	
     /**
      * @see HttpServlet#HttpServlet()

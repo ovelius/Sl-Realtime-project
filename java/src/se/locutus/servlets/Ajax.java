@@ -5,13 +5,11 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.TreeMap;
 
 import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -21,10 +19,12 @@ import se.locutus.db.SQLWrapper;
 import se.locutus.util.Content;
 import se.locutus.util.ViewDepartureStatistics;
 
+import com.google.inject.Singleton;
+
 /**
  * Servlet implementation class Ajax
  */
-@WebServlet("/Ajax")
+@Singleton
 public class Ajax extends HttpServlet {
   private static final long serialVersionUID = 1L;
   /**
@@ -35,7 +35,7 @@ public class Ajax extends HttpServlet {
       // TODO Auto-generated constructor stub
   }
 
-  private Autocomplete searcher = new Autocomplete();
+  private final Autocomplete searcher = new Autocomplete();
   /**
    * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
    */

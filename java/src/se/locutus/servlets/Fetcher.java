@@ -8,15 +8,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-
-import com.google.inject.Guice;
-import com.google.inject.Injector;
-import com.google.protobuf.GeneratedMessage;
-import com.google.protobuf.InvalidProtocolBufferException;
 
 import se.locutus.DepartureRPC;
 import se.locutus.DeviationsRPC;
@@ -25,38 +19,32 @@ import se.locutus.MetroRPC;
 import se.locutus.PositionRPC;
 import se.locutus.connection.RPCRemote;
 import se.locutus.db.SQLWrapper;
-import se.locutus.proto.Messages.RequestData;
-import se.locutus.proto.Messages.RequestType;
-import se.locutus.proto.Messages.ResponseData;
 import se.locutus.udp.UdpTransportMain;
 import se.locutus.util.Clock;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
 import se.locutus.util.Stat;
-import se.poochoo.DepartureFetcher;
-import se.poochoo.DepartureSelector;
-import se.poochoo.DeviationsHandler;
 import se.poochoo.SmartRequestHandler;
-import se.poochoo.StopSelector;
 import se.poochoo.UserFeedbackHandler;
 import se.poochoo.proto.Messages.SmartRequest;
-import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.UserFeedbackRequest;
+
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+import com.google.protobuf.GeneratedMessage;
 
 /**
  * Servlet implementation class Fetcher
  */
-@WebServlet(urlPatterns = {"/F"}, loadOnStartup=1)
+@Singleton
 public class Fetcher extends HttpServlet {
   private static final long serialVersionUID = 1L;
   private static Fetcher mInstance;
   private static UdpTransportMain udpTransport;
 
-  private RpcBundle rpcBundle;
-  private SmartRequestHandler smartRequestHandler;
-  private UserFeedbackHandler userFeedbackHandler;
-  
-  private Injector injector;
+  private final RpcBundle rpcBundle;
+  private final SmartRequestHandler smartRequestHandler;
+  private final UserFeedbackHandler userFeedbackHandler;
 
   public static ArrayList<RPCRemote> getRPCs() {
     if (mInstance != null)
@@ -65,7 +53,8 @@ public class Fetcher extends HttpServlet {
       return null;
   }
 
-  public Fetcher() {
+  @Inject
+  public Fetcher(SmartRequestHandler smartRequestHandler, UserFeedbackHandler userFeedbackHandler) {
     mInstance = this;
     rpcBundle = new RpcBundle(
         new DeviationsRPC(),
@@ -74,10 +63,8 @@ public class Fetcher extends HttpServlet {
         new MetroRPC(),
         new DepartureRPC());
 
-    injector = Guice.createInjector();
-
-    smartRequestHandler = injector.getInstance(SmartRequestHandler.class);
-    userFeedbackHandler = injector.getInstance(UserFeedbackHandler.class);
+    this.smartRequestHandler = smartRequestHandler;
+    this.userFeedbackHandler = userFeedbackHandler;
 
     for (RPCRemote r : rpcBundle.getRpcs()) {
       Debug.addStat(r);
@@ -95,6 +82,7 @@ public class Fetcher extends HttpServlet {
       e.printStackTrace();
     }
     Runtime.getRuntime().addShutdownHook(new Thread() {
+      @Override
       public void run() {
         if (udpTransport != null) {
           udpTransport.stop();

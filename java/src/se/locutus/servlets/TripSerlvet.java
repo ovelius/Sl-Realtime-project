@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -13,8 +12,8 @@ import javax.servlet.http.HttpServletResponse;
 import se.locutus.MessageRPC;
 import se.locutus.SyncrhonousTripFetcher;
 import se.locutus.db.PosCalc;
-import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
+import se.locutus.db.PositionQuery;
 import se.locutus.departuredata.Trip;
 import se.locutus.departuredata.Trips;
 import se.locutus.util.Clock;
@@ -22,11 +21,12 @@ import se.locutus.util.Content;
 import se.locutus.util.Debug;
 import se.locutus.util.Stat;
 
+import com.google.inject.Singleton;
 
-@WebServlet("/T")
+@Singleton
 public class TripSerlvet extends HttpServlet {
   private static final long serialVersionUID = 1L;
-  private MessageRPC messages;
+  private final MessageRPC messages;
 
   /**
    * @see HttpServlet#HttpServlet()

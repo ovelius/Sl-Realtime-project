@@ -5,17 +5,18 @@ import java.io.PrintWriter;
 import java.util.Date;
 
 import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import se.locutus.db.MessageTemp;
 
+import com.google.inject.Singleton;
+
 /**
  * Servlet implementation class SMSServlet
  */
-@WebServlet("/sms")
+@Singleton
 public class SMSServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
@@ -25,11 +26,11 @@ public class SMSServlet extends HttpServlet {
 		PrintWriter out = response.getWriter();
  
 		try {
-			// Plocka ut avsändarnumret
+			// Plocka ut avsï¿½ndarnumret
 			String nr = request.getParameter("nr");
-			// Plocka ut operatören SMS:et skickades in via (för egen vinststatistik)
+			// Plocka ut operatï¿½ren SMS:et skickades in via (fï¿½r egen vinststatistik)
 			//String operator = request.getParameter("operator");
-			// Plocka ut priset slutanvändaren blev debiterad (för egen vinststatistik)
+			// Plocka ut priset slutanvï¿½ndaren blev debiterad (fï¿½r egen vinststatistik)
 			//int tariff = Integer.parseInt(request.getParameter("tariff"));	
 			// Plocka ut SMS-meddelandet
 			String sms = request.getParameter("sms");
@@ -46,17 +47,17 @@ public class SMSServlet extends HttpServlet {
 					sms = sms.substring(0,150);				
 				
 				else if( sms.length() < 2) {
-					out.println("Tack för ditt stöd! http://bit.ly/A6Pz3F ");
+					out.println("Tack fï¿½r ditt stï¿½d! http://bit.ly/A6Pz3F ");
 					return;
 				}
 				
 				
 				MessageTemp t = new MessageTemp(nr, sms);
 				if( MessageTemp.scheduleMessage(t) ) {
-					out.println("Tack för ditt stöd! Ditt meddelande '"+t.getText()+"' kommer visas inom några minuter.");
+					out.println("Tack fï¿½r ditt stï¿½d! Ditt meddelande '"+t.getText()+"' kommer visas inom nï¿½gra minuter.");
 				} else {
 					String time = MessageTemp.PRINTSTAMP.format( new Date(t.getStart()) );
-					out.println("Tack för ditt stöd! Ditt meddelande '"+t.getText()+"' är i kö och visas från och med ca "+time);
+					out.println("Tack fï¿½r ditt stï¿½d! Ditt meddelande '"+t.getText()+"' ï¿½r i kï¿½ och visas frï¿½n och med ca "+time);
 				}
 			}
 		} catch (Exception e) {
