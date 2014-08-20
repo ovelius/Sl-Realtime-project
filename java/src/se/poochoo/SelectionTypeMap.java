@@ -2,17 +2,19 @@ package se.poochoo;
 
 import java.util.HashMap;
 
-import se.locutus.db.PositionMapping;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.SelectionUserData;
 import se.poochoo.proto.Messages.StopDataSelector;
 import se.poochoo.proto.Messages.StopDataSelector.DepartureDataSelector;
 
+import com.google.inject.Inject;
+
 public class SelectionTypeMap {
-  private HashMap<String, Integer> userDataSelectionsByKey =
+  private final HashMap<String, Integer> userDataSelectionsByKey =
       new HashMap<String, Integer>();
 
+  @Inject
   public SelectionTypeMap(SelectionUserData userData) {
     for (StopDataSelector stopDataSelector : userData.getPromotionsList()) {
       for (DepartureDataSelector selector : stopDataSelector.getDepartureDataSelectorList()) {
