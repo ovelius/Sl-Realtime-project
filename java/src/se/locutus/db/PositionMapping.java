@@ -12,6 +12,7 @@ import java.util.Map;
 
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.Departure;
+import se.locutus.departuredata.StopSearchData.SingleStopData;
 import se.locutus.util.Debug;
 import se.locutus.util.Distance;
 import se.locutus.util.ExceptionTracker;
@@ -67,23 +68,18 @@ public class PositionMapping {
   /**
    * Construct a PositionMapping from a JSON parsed map. 
    */
-  public PositionMapping(long sid, Map<String,Object> map) {
+  public PositionMapping(long sid, SingleStopData data) {
     this.sid = sid;
-    String lats = (String)map.get("ycoord");
-    String lngs = (String)map.get("xcoord");
-    lats = lats.substring(0,2)+"."+lats.substring(2,lats.length());
-    lngs = lngs.substring(0,2)+"."+lngs.substring(2,lngs.length());
-    this.lat = Double.parseDouble(lats);
-    this.lng = Double.parseDouble(lngs);
-    String name = (String)map.get("value");
+    this.lat = data.getLat();
+    this.lng = data.getLng();
+    String name = data.getName();
     this.specificName = name;
     if (name.contains("(")) 
       name = name.substring( 0, name.lastIndexOf("(")-1);
     this.name = name;
-
-    Box box = new Box(lats, lngs, false);
+    Box box = new Box(lat, lng, false);
     this.largebox = box.toString();
-    box = new Box(lats, lngs, true);
+    box = new Box(lat, lng, true);
     this.smallbox = box.toString();
   }
 

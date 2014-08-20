@@ -6,15 +6,15 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import javax.servlet.http.HttpServletRequest;
 
-import se.locutus.Autocomplete;
 import se.locutus.connection.RPCStat;
+import se.locutus.departuredata.StopSearchData.SingleStopData;
 import se.locutus.util.Debug;
 
 import com.google.inject.Inject;
 
 public class PositionCache implements RPCStat {
 
-  private final Autocomplete source = new Autocomplete();
+  //private final Autocomplete source;
   private final ConcurrentHashMap<Long, PositionMapping> cache = new ConcurrentHashMap<Long, PositionMapping>();
   private final ConcurrentHashMap<String, Long> sidMapping = new ConcurrentHashMap<String,Long>();
 
@@ -29,6 +29,7 @@ public class PositionCache implements RPCStat {
     if (SQLWrapper.isEnabled()) {
       PositionMapping.createTable();
     }
+   // source = new Autocomplete(this);
     Debug.addStat(this);
   }
 
@@ -58,15 +59,16 @@ public class PositionCache implements RPCStat {
     searchCache.put(q, result);
   }
 
-  PositionMapping getMapping(long sid, Map<String,Object> map) {
+  PositionMapping getMapping(Long sid, SingleStopData data) {
     PositionMapping m = cache.get(sid);
     if (m == null) {
       m = new PositionMapping(sid);
       if (!m.isInitialized()) {
-        if (map == null) {
-          map = source.getData(sid);
+        if (data == null) {
+          throw new IllegalStateException("data can't be null :/");
+          //data = source.getForSingleStop(sid.intValue());
         }
-        m = new PositionMapping(sid, map);
+        m = new PositionMapping(sid, data);
         m.save();
       }
       cache.put(sid, m);

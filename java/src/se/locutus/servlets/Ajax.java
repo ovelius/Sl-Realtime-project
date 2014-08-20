@@ -19,6 +19,7 @@ import se.locutus.db.SQLWrapper;
 import se.locutus.util.Content;
 import se.locutus.util.ViewDepartureStatistics;
 
+import com.google.inject.Inject;
 import com.google.inject.Singleton;
 
 /**
@@ -27,15 +28,8 @@ import com.google.inject.Singleton;
 @Singleton
 public class Ajax extends HttpServlet {
   private static final long serialVersionUID = 1L;
-  /**
-   * @see HttpServlet#HttpServlet()
-   */
-  public Ajax() {
-      super();
-      // TODO Auto-generated constructor stub
-  }
-
-  private final Autocomplete searcher = new Autocomplete();
+  @Inject
+  private Autocomplete searcher;
   /**
    * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
    */

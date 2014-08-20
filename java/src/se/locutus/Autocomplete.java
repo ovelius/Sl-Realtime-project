@@ -1,90 +1,44 @@
 package se.locutus;
 
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+import org.eclipse.jdt.annotation.Nullable;
 
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.TrafficTypes;
 import se.locutus.db.TrafficTypes.TrafficType;
-import se.locutus.util.ContentLoader;
-import se.locutus.util.Debug;
+import se.locutus.departuredata.StopSearchData;
+import se.locutus.departuredata.StopSearchData.SingleStopData;
 import se.locutus.util.ExceptionTracker;
 import se.poochoo.Statistics;
+import se.poochoo.net.DataLoader;
 
-import com.google.gson.Gson;
+import com.google.common.base.Function;
+import com.google.common.base.Throwables;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 
+@Singleton
 public class Autocomplete {
-
-  public static final String URL = "http://sl.se/api/TypeAhead/Find/";
-  private final HashMap<String, List<String>> cache = new HashMap<String, List<String> >();
-
-  @Inject 
-  private PositionQuery positionQuery;
+  private final ConcurrentHashMap<String, List<String>> cache = new ConcurrentHashMap<String, List<String> >();
+  private final PositionQuery positionQuery;
+  private final Function<URI, String> loader;
 
   @Inject
-  public Autocomplete() {}
-
-  public static String toSid(String s) {
-    int start = s.indexOf("@S=");
-    int stop = s.lastIndexOf("@");
-    return s.substring(start+3,stop);
+  public Autocomplete(
+      PositionQuery positionQuery,
+      @DataLoader Function<URI, String> loader) {
+    this.positionQuery = positionQuery;
+    this.loader = loader;
   }
 
-  private List<String> extractFromData(String data, int trafficType) {
-    List<String> suggestions = new ArrayList<String>();
-    try {
-      Gson g = new Gson();
-      HashMap<String,ArrayList> m = g.fromJson(data, HashMap.class);
-      ArrayList list = m.get("data");
-
-      for( int i = 0; i< list.size(); i++) {
-        Map values = (Map)list.get(i);
-        String type = values.get("Type").toString();
-        String name = values.get("Name").toString();
-        if( !type.equals("station")) continue;
-        StringBuilder b = new StringBuilder();
-        b.append("{'name':'"+name+"', ");
-        long sid =-1;
-        try {
-         sid = Long.parseLong( toSid((String)values.get("id")));
-        } catch (java.lang.NumberFormatException e) {
-          Statistics.report("errorExtractingSidFromSl");
-          continue;
-        }
-        b.append("'sid':'"+sid+"',");
-        b.append("'type':'"+type+"'}");
-
-        PositionMapping pos = null;
-        try {
-          pos = positionQuery.getAndVerifyMapping(sid, values);
-
-        } catch(Exception e) {
-          e.printStackTrace();
-        }
-
-        if( trafficType == 1 && pos != null) {
-          if(pos.hasTrafficType(TrafficTypes.TrafficType.METRO) ||
-              !pos.hasTrafficType(TrafficType.METRO_CHECKED)) {
-            suggestions.add(b.toString());
-          }
-        } else {
-          suggestions.add(b.toString());
-        }
-      }
-
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
-    return suggestions;
-  }
-
-  @SuppressWarnings({ "rawtypes", "unchecked" })
   public void buildSuggestions(String q, HashMap<String,Object> map, int trafficType) {
-
     String key = q;
     if( trafficType == 1 ) {
       key = key+"_1";
@@ -94,20 +48,10 @@ public class Autocomplete {
       map.put("suggestions", cache.get(key));
       return;
     }
-
     q = q.replaceAll(" ", "%20").replaceAll("\n", "");
 
-    ContentLoader loader = new ContentLoader();
-    String data = loader.loadUrl(URL+q, true, false);
-
-    List<String> suggestions = extractFromData(data, trafficType);
-    loader.shutdown();
-
+    List<String> suggestions = loadFromGetSiteFallBack(q);
     if (suggestions.isEmpty()) {
-      suggestions = loadFromGetSiteFallBack(q, trafficType);
-    }
-    if (suggestions.isEmpty()) {
-      Statistics.report("emptySuggestionsFromSl");
       suggestions = loadFromDbFallBack(q, trafficType);
     }
     if (!suggestions.isEmpty()) {
@@ -117,16 +61,14 @@ public class Autocomplete {
     map.put("suggestions", suggestions);
   }
 
-  private List<String> loadFromGetSiteFallBack(String query, int trafficType) {
+  private List<String> loadFromGetSiteFallBack(String query) {
+    // TODO(ovelius): Filter by trafficType.
     ArrayList<String> suggestions = new ArrayList<String>();
     try {
-      GetSiteJSON siteJson = new GetSiteJSON(query);
-      for (Map.Entry<Integer, String> searchResult : siteJson.getValues().entrySet()) {
-        PositionMapping mapping = positionQuery.getAndVerifyMapping(searchResult.getKey());
-        String json = buildStringFromMapping(mapping, trafficType);
-        if (json != null) {
-          suggestions.add(json);
-        }
+      StopSearchData siteJson = getDataForQuery(query);
+      for (StopSearchData.SingleStopData data : siteJson.getResponseData()) {
+        positionQuery.getAndVerifyMapping(data.getSiteId(), data);
+        suggestions.add(buildStringFromSingleStopData(data));
       }
     } catch (Exception e) {
       ExceptionTracker.reportException(e);
@@ -165,30 +107,33 @@ public class Autocomplete {
     return null;
   }
 
-  @SuppressWarnings({ "rawtypes", "unchecked" })
-  public Map<String,Object> getData(long sid) {
-    ContentLoader loader = new ContentLoader();
-    String data = loader.loadUrl(URL+sid, true, false);
-    int start =  data.indexOf("{");
-    int stop =  data.lastIndexOf("}");
-    data = data.substring(start,stop+1);
-
-    Gson g = new Gson();
-    HashMap<String,ArrayList>  m = g.fromJson(data, HashMap.class);
-    ArrayList list = m.get("suggestions");
-    loader.shutdown();
-
-    if( list.size() > 0)
-      return (Map<String,Object>)list.get(0);
-    else
-      return null;
+  private String buildStringFromSingleStopData(SingleStopData data) {
+    StringBuilder b = new StringBuilder();
+    b.append("{'name':'"+data.getName()+"', ");
+    b.append("'sid':'"+data.getSiteId()+"',");
+    b.append("'type':'1'}");
+    return b.toString();
   }
 
-  public static void main(String[] s) {
-    Debug.enable();
-    HashMap<String, Object> m = new HashMap<String, Object>();
-    new Autocomplete().buildSuggestions("solna", m, 3);
-    System.err.println(m.toString());
+  public StopSearchData getDataForQuery(String query) {
+    String data;
+    try {
+      data = loader.apply(new URI(StopSearchData.buildURI(query)));
+      return new StopSearchData(data);
+    } catch (URISyntaxException e) {
+      Throwables.propagate(e);
+    }
+    return null;
   }
 
+  @Nullable
+  public StopSearchData.SingleStopData getForSingleStop(int sid) {
+    StopSearchData data = getDataForQuery(String.valueOf(sid));
+    for (SingleStopData singleData : data.getResponseData()) {
+      if (singleData.getSiteId() == sid) {
+        return singleData;
+      }
+    }
+    return null;
+  }
 }

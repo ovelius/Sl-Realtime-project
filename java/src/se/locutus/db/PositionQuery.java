@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import se.locutus.db.TrafficTypes.TrafficType;
+import se.locutus.departuredata.StopSearchData.SingleStopData;
 import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
@@ -32,9 +33,8 @@ public class PositionQuery {
     return getAndVerifyMapping(sid, null);
   }
 
-  // TODO: Hookup to new SLR api.
-  public PositionMapping getAndVerifyMapping(long sid, Map<String,Object> map) {
-    return cacheInstance.getMapping(sid, map);
+  public PositionMapping getAndVerifyMapping(long sid, SingleStopData data) {
+    return cacheInstance.getMapping(sid, data);
   }
 
   public ArrayList<PositionMapping> searchStopsByName(String search, int limit) {
