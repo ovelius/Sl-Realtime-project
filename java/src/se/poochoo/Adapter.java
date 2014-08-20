@@ -1,0 +1,77 @@
+package se.poochoo;
+
+import java.util.concurrent.TimeUnit;
+
+import se.locutus.departuredata.MetroDepartureData;
+import se.locutus.departuredata.StopDepartureData;
+import se.locutus.util.Functions;
+import se.locutus.util.Functions.HoursMinuteFormat;
+import se.locutus.util.Functions.SecondsSinceLoaded;
+import se.locutus.util.Functions.SecondsUntilDepartureFunction;
+import se.poochoo.proto.Messages.DataSelector;
+import se.poochoo.proto.Messages.ListItem;
+import se.poochoo.proto.Messages.SmartListData;
+
+import com.google.common.collect.ImmutableList;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+
+@Singleton
+public class Adapter {
+  private final SecondsUntilDepartureFunction secondsFunction;
+  private final SecondsSinceLoaded secondsLoadTimeFunction;
+  private final HoursMinuteFormat hourMinuteFormat;
+
+  @Inject
+  public Adapter(
+      SecondsUntilDepartureFunction secondsFunction,
+      SecondsSinceLoaded secondsLoadTimeFunction,
+      HoursMinuteFormat hourMinuteFormat) {
+    this.secondsFunction = secondsFunction;
+    this.secondsLoadTimeFunction = secondsLoadTimeFunction;
+    this.hourMinuteFormat = hourMinuteFormat;
+  }
+
+  public ImmutableList<SmartListData.Builder> getAllFrom(
+      StopDepartureData data) {
+    ImmutableList.Builder<SmartListData.Builder> builder =
+        ImmutableList.builder();
+    for (MetroDepartureData departureData : data.getDepartureData()) {
+      builder.add(fromDeparture(departureData));
+    }
+    for (MetroDepartureData departureData : data.getMetroData()) {
+      builder.add(fromDeparture(departureData));
+    }
+    return builder.build();
+  }
+
+  private SmartListData.Builder fromDeparture(MetroDepartureData data) {
+    Long secondsLeft =
+        secondsFunction.apply(data) - secondsLoadTimeFunction.apply(data);
+    String hhmm = hourMinuteFormat.apply(secondsLeft);
+    String departureTime = Adapters.buildDepatureTime(
+        TimeUnit.SECONDS.toMinutes(secondsLeft),
+        hhmm);
+    return SmartListData.newBuilder()
+        .setSelector(dataSelectorForDeparture(data.getSiteId(), data))
+        .setDisplayItem(ListItem.newBuilder()
+           // .setDepartureColor(departure.getColor())
+            .setStopName(data.getStopAreaName())
+            .setTrafficType(data.getTrafficType().trafficTypeProto)
+            .setDepartureName(Functions.DEPARTURE_NAME.apply(data))
+            .setDepartureTime(departureTime)
+           // .setRealtime(departure.isRealTime())
+            .setSecondsLeft(secondsLeft.intValue()));
+  }
+
+  public static DataSelector dataSelectorForDeparture(
+      long sid, MetroDepartureData data) {
+    StringBuilder sb = new StringBuilder(data.getLineNumber());
+    sb.append(" ");
+    sb.append(data.getDestination());
+    return DataSelector.newBuilder()
+        .setSid(sid)
+        .setResourceHash((sb.toString()).hashCode())
+        .build();
+  }
+}

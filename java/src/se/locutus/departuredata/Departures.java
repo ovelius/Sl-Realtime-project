@@ -1,26 +1,14 @@
 package se.locutus.departuredata;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 
-import org.w3c.dom.Document;
-import org.w3c.dom.Node;
-import org.w3c.dom.NodeList;
-
-import com.google.common.base.Preconditions;
-import com.google.common.collect.ImmutableSet;
-import com.google.common.collect.Lists;
-import com.google.common.collect.Sets;
-
-import se.locutus.connection.DocumentManager;
-import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.SQLWrapper;
-import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.Clock;
 import se.locutus.util.Constants;
 import se.locutus.util.Content;
@@ -30,42 +18,24 @@ import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 
+import com.google.common.base.Preconditions;
+import com.google.common.collect.ImmutableSet;
+import com.google.common.collect.Lists;
+import com.google.common.collect.Sets;
+
 public class Departures {
   public static boolean FILTER_EXPIRED_DEPARTURES = true;
-  protected ArrayList<Departure> departures = new ArrayList<Departure>();
-  private HashMap<Integer, Departure> departuresMap = new HashMap<Integer, Departure>();
-  protected long createTime;
-  protected long sid;
+  protected final ArrayList<Departure> departures = new ArrayList<Departure>();
+  private final HashMap<Integer, Departure> departuresMap = new HashMap<Integer, Departure>();
+  protected final long createTime;
+  protected final long sid;
   protected String stopAreaName;
+  final PositionQuery positionQuery;
 
-  public Departures(long sid) {
+  public Departures(long sid, PositionQuery positionQuery) {
     this.sid = sid;
-    String uri = buildURI(sid);
-    Document doc = DocumentManager.getInstance().getDocumentForUri(uri);
-    createTime = Clock.currentTimeMillis();
-    NodeList nodes = doc.getElementsByTagName("DPS");
-    Node main = nodes.item(0);
-    nodes = main.getChildNodes();
-
-    boolean addedTrafficType = false;
-    for (int i =0; i<nodes.getLength(); i++) {
-      Node node = nodes.item(i);
-      if (node.getNodeName().equals("LatestUpdate")) {
-        // TODO: Save update time?
-      } else {
-        TrafficType trafficType = fromNodeName(node.getNodeName());
-        addedTrafficType |= parseDep(node.getChildNodes(), trafficType);
-      }
-    }
-    // TODO: There is no need to do this...
-    Collections.sort(departures);
-    for (Departure departure : departures) {
-      int hashCode = (departure.getLineNumber() + " " + departure.getDestination()).hashCode();
-      if (departuresMap.get(hashCode) == null) {
-        departuresMap.put(hashCode, departure);
-      }
-    }
-    checkForNewDepartures(addedTrafficType);
+    this.positionQuery = positionQuery;
+    this.createTime = Clock.currentTimeMillis();
   }
 
   protected void checkForNewDepartures(boolean force) {
@@ -74,7 +44,7 @@ public class Departures {
     }
     if (departures.size() > 0) {
       PositionMapping mapping =
-          Preconditions.checkNotNull(PositionQuery.getAndVerifyMapping(sid));
+          Preconditions.checkNotNull(positionQuery.getAndVerifyMapping(sid));
       if (force 
           || VariableValues.getEnabledState(Variable.UPDATE_DEPARTURES_ON_EACH_LOAD)
           || mapping.getDepartureCount() < departures.size()) {
@@ -93,49 +63,8 @@ public class Departures {
     }
   }
 
-  private static TrafficType fromNodeName(String name) {
-    if ("Buses".equals(name)) {
-      return TrafficType.BUS;
-    } else if ("Trains".equals(name)) {
-      return TrafficType.TRAIN;
-    } else if ("Trams".equals(name)) {
-      return TrafficType.TRAM;
-    } else if ("Metros".equals(name)) {
-      return TrafficType.METRO;
-    }
-    return TrafficType.UNKOWN;
-  }
-
-  protected Departures() {
-  }
-
-  private boolean parseDep(NodeList list, TrafficType type) {
-    boolean addedTrafficType = false;
-    PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
-    for (int i = 0; i < list.getLength(); i++) {
-      Node n = list.item(i);
-      if (!n.getNodeName().startsWith("#"))  {
-        if( n.getNodeName().equals("fromErrorMessage")) {
-          throw new RuntimeException(n.getTextContent()); 
-        }
-        Departure departure = new Departure(n, sid, stopAreaName == null, type);
-        Debug.printFormat(getClass(), "Type: %s, Departure: %s", type, departure);
-        // Extract the StopareaName from a single departure.
-        if (departure.hasStopAreaName()) {
-          stopAreaName = departure.getStopAreaName();
-        }
-        departures.add(departure);
-        if (mapping != null && !mapping.hasTrafficType(type)) {
-          mapping.setTrafficTypeWriteThrough(type);
-          addedTrafficType = true;
-        }
-      }
-    }
-    return addedTrafficType;
-  }
-
   public void getAllDeparturesJSON(HashMap<String, Object> map, boolean rtonly) {
-    PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
+    PositionMapping mapping = positionQuery.getAndVerifyMapping(sid);
     ArrayList<String> cachedDeps = rtonly ? Lists.<String>newArrayList() :  mapping.getDepartures();
     // We need a TreeSet to keep good sorting.
     TreeSet<String> sortedDepartureSet = Sets.newTreeSet(cachedDeps);
@@ -179,7 +108,7 @@ public class Departures {
     long cTime = Clock.currentTimeMillis();
 
     ArrayList<Departure> dep = new ArrayList<Departure>();
-    PositionMapping m = PositionQuery.getAndVerifyMapping(sid);
+    PositionMapping m = positionQuery.getAndVerifyMapping(sid);
     for (int i = 0; i < departures.size(); i++) {
       Departure departure = departures.get(i);
       if (m != null &&
@@ -241,7 +170,7 @@ public class Departures {
 
   private boolean hasExpiresZeroDepartures(long time) {
     int cacheSeconds = VariableValues.getCurrentScoreFor(Variable.CACHE_TIME_HAS_DEPARTURES);
-    PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
+    PositionMapping mapping = positionQuery.getAndVerifyMapping(sid);
     if (mapping.getDepartureCount() == 0) {
       Statistics.report("zeroDepartureCountCheckHasNoDepartures");
       cacheSeconds = VariableValues.getCurrentScoreFor(Variable.CACHE_TIME_NO_DEPARTURES);

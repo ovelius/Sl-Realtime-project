@@ -55,4 +55,8 @@ public class TrafficTypes {
     }
     return TrafficType.UNKOWN;
   }
+
+  public static TrafficType fromString(String TransportMode) {
+    return TrafficType.valueOf(TransportMode);
+  }
 }

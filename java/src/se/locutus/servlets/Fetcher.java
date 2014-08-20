@@ -1,6 +1,5 @@
 package se.locutus.servlets;
 
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.SocketException;
@@ -24,12 +23,12 @@ import se.locutus.util.Clock;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
 import se.locutus.util.Stat;
-import se.poochoo.SmartRequestHandler;
 import se.poochoo.UserFeedbackHandler;
-import se.poochoo.proto.Messages.SmartRequest;
-import se.poochoo.proto.Messages.UserFeedbackRequest;
+import se.poochoo.proto.Messages.SmartResponse;
 
 import com.google.inject.Inject;
+import com.google.inject.Injector;
+import com.google.inject.Provider;
 import com.google.inject.Singleton;
 import com.google.protobuf.GeneratedMessage;
 
@@ -38,13 +37,16 @@ import com.google.protobuf.GeneratedMessage;
  */
 @Singleton
 public class Fetcher extends HttpServlet {
+  public static Injector injector;
   private static final long serialVersionUID = 1L;
   private static Fetcher mInstance;
   private static UdpTransportMain udpTransport;
 
   private final RpcBundle rpcBundle;
-  private final SmartRequestHandler smartRequestHandler;
-  private final UserFeedbackHandler userFeedbackHandler;
+  @Inject
+  private Provider<SmartResponse> responseProvider;
+  @Inject
+  private UserFeedbackHandler userFeedbackHandler;
 
   public static ArrayList<RPCRemote> getRPCs() {
     if (mInstance != null)
@@ -54,17 +56,15 @@ public class Fetcher extends HttpServlet {
   }
 
   @Inject
-  public Fetcher(SmartRequestHandler smartRequestHandler, UserFeedbackHandler userFeedbackHandler) {
+  public Fetcher(Injector injector) {
+    Fetcher.injector = injector;
     mInstance = this;
     rpcBundle = new RpcBundle(
-        new DeviationsRPC(),
-        new PositionRPC(),
-        new MessageRPC(),
-        new MetroRPC(),
-        new DepartureRPC());
-
-    this.smartRequestHandler = smartRequestHandler;
-    this.userFeedbackHandler = userFeedbackHandler;
+        injector.getInstance(DeviationsRPC.class),
+        injector.getInstance(PositionRPC.class),
+        injector.getInstance(MessageRPC.class),
+        injector.getInstance(MetroRPC.class),
+        injector.getInstance(DepartureRPC.class));
 
     for (RPCRemote r : rpcBundle.getRpcs()) {
       Debug.addStat(r);
@@ -122,36 +122,31 @@ public class Fetcher extends HttpServlet {
     writeResponse(request, response, map, small);  
   }
 
-  public static byte[] readFully(InputStream input) throws IOException {
-      byte[] buffer = new byte[8192];
-      int bytesRead;
-      ByteArrayOutputStream output = new ByteArrayOutputStream();
-      while ((bytesRead = input.read(buffer)) != -1) {
-          output.write(buffer, 0, bytesRead);
-      }
-      return output.toByteArray();
-  }
 
   private GeneratedMessage handleMessage(InputStream input) throws IOException {
-    byte[] bytes = readFully(input);
     try {
-      SmartRequest requestData = SmartRequest.parseFrom(bytes);
-      return smartRequestHandler.handle(requestData);
-    } catch (IOException e) {
+      return this.responseProvider.get();
+    } catch (RuntimeException e) {
       e.printStackTrace();
-      UserFeedbackRequest feedbackRequest = UserFeedbackRequest.parseFrom(bytes);
-      return userFeedbackHandler.handle(feedbackRequest);
+//      UserFeedbackRequest feedbackRequest = UserFeedbackRequest.parseFrom(bytes);
+  //    return userFeedbackHandler.handle(feedbackRequest);
     }
+    return null;
   }
 
   @Override
   protected void doPost(HttpServletRequest request,
       HttpServletResponse response) throws ServletException, IOException {
-
-    GeneratedMessage responseMessage = handleMessage(request.getInputStream());
-
-    response.setContentType("application/octet-stream");
-    response.getOutputStream().write(responseMessage.toByteArray());
+    String asciiData = request.getParameter("ascii");
+    boolean asciiRequest = asciiData != null;
+    GeneratedMessage responseMessage = responseProvider.get();
+    if (asciiRequest) {
+      String responseString = com.google.protobuf.TextFormat.printToString(responseMessage);
+      response.getOutputStream().write(responseString.getBytes());
+    } else {
+      response.setContentType("application/octet-stream");
+      response.getOutputStream().write(responseMessage.toByteArray());
+    }
   }
 
   @Override

@@ -13,8 +13,16 @@ import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.ResponseData.Builder;
 import se.locutus.util.ExceptionTracker;
 
+import com.google.inject.Inject;
+
 public class PositionRPC implements RPCRemote {
 
+  @Inject
+  private PositionQuery positionQuery;
+
+  @Inject
+  public PositionRPC() { }
+  
   @Override
   public boolean parseMessage(HttpServletRequest request,
       HttpServletResponse response, HashMap<String, Object> messages)
@@ -23,7 +31,7 @@ public class PositionRPC implements RPCRemote {
     if(request.getParameter("sid") != null) {
       try {
         long sid = Long.parseLong(request.getParameter("sid"));
-        PositionQuery.getAndVerifyMapping(sid);
+        positionQuery.getAndVerifyMapping(sid);
       } catch(Exception e) {
         ExceptionTracker.reportException(e);
         e.printStackTrace();
@@ -38,7 +46,6 @@ public class PositionRPC implements RPCRemote {
 
   @Override
   public void respondToProtoMessage(RequestData input, Builder output) {
-    PositionQuery.getAndVerifyMapping(input.getSiteId());
+    positionQuery.getAndVerifyMapping(input.getSiteId());
   }
-
 }

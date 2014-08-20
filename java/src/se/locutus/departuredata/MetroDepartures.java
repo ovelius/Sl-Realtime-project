@@ -10,6 +10,10 @@ import se.locutus.util.Clock;
 import se.locutus.util.Content;
 
 public class MetroDepartures extends Departures {
+  public MetroDepartures(long sid, PositionQuery positionQuery) {
+    super(sid, positionQuery);
+  }
+
   @Override
   public boolean hasExpired(String[] deps) {
     throw new RuntimeException("Dont use this!");
@@ -17,7 +21,7 @@ public class MetroDepartures extends Departures {
 
   protected void verifyStopHasMetro() {
     PositionMapping m =
-        PositionQuery.getAndVerifyMapping(sid);
+        positionQuery.getAndVerifyMapping(sid);
     if (m != null) {
       boolean hasMetro = departures.size() > 0;
       // This stop has metro.
@@ -30,9 +34,6 @@ public class MetroDepartures extends Departures {
         m.setTrafficTypeWriteThrough(TrafficTypes.TrafficType.METRO_CHECKED);
       }
     }
-  }
-
-  public MetroDepartures() {
   }
 
   public void getJSON(int index, boolean small, HashMap<String, Object> map,

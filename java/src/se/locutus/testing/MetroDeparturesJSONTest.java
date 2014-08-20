@@ -11,9 +11,6 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
-import com.google.common.collect.ImmutableMap;
-import com.google.common.collect.Maps;
-
 import se.locutus.SynchronousDataFetcher;
 import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionMapping;
@@ -26,6 +23,9 @@ import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
+
+import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.Maps;
 
 public class MetroDeparturesJSONTest {
 
@@ -55,8 +55,12 @@ public class MetroDeparturesJSONTest {
   }
 
   private MetroDeparturesJSON buildFrom(Long sid, String fileName) throws Exception {
-    PositionMapping.injectMappingForTest(sid, "test", 1.0, 1.0, 2);
-    return new MetroDeparturesJSON(sid, fileContents(fileName));
+    return new MetroDeparturesJSON(
+        sid,
+        fileContents(fileName),
+        TestUtil.forTest(
+            PositionMapping.createForTest(sid, "test", 1.0, 1.0, 2))
+);
   }
 
   @Test
@@ -99,7 +103,9 @@ public class MetroDeparturesJSONTest {
 
   @Test
   public void testMetroRecycling() throws Exception {
-    SynchronousDataFetcher fetcher = SynchronousDataFetcher.getMetroInstance();
+    SynchronousDataFetcher fetcher = new SynchronousDataFetcher(true,
+        TestUtil.forTest(
+            PositionMapping.createForTest(9192L, "test", 1.0, 1.0, 2)));
     VariableValues.loadValues();
     VariableValues.setValueForTest(Variable.USE_RECYCLED_METRO_DEPARTURES, 1);
     Debug.enable();
@@ -108,7 +114,6 @@ public class MetroDeparturesJSONTest {
     Clock.setTimeForTest(timeLong);
 
     mockNextDataFromFile("./testdata/metro.json");
-    PositionMapping.injectMappingForTest(9192L, "test", 1.0, 1.0, 2);
 
     MetroDepartures d = (MetroDepartures) fetcher.get("9192");
     assertEquals(4, d.getDepartures().size());
@@ -131,10 +136,10 @@ public class MetroDeparturesJSONTest {
     // Not recycled - too much time has passed.
     timeLong = Departure.TIMESTAMP.parse("2013-10-16T23:59:16.3054382+02:00").getTime();
     Clock.setTimeForTest(timeLong);
-    
+
     mockNextDataFromFile("./testdata/metroLine2.json");
     d = (MetroDepartures) fetcher.get("9192");
-    
+
     departure = (MetroDeparture) d.getDepartures().get(2);
     assertEquals("14  Fruängen 12 min", departure.getDisplayRow1());
     assertEquals("Korta tåg. Gå mot mitten av plattformen. Short trains. Continue to the middle of the platform.",

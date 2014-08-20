@@ -5,20 +5,18 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import se.locutus.connection.DocumentManager;
-import se.locutus.util.Clock;
+import se.locutus.db.PositionQuery;
 import se.locutus.util.Constants;
 import se.poochoo.Statistics;
 
 public class MetroDeparturesJSON extends MetroDepartures {
 
-  public MetroDeparturesJSON(long sid) throws JSONException {
-    this(sid, DocumentManager.getInstance().getDataForUri(buildURI(sid)));
+  public MetroDeparturesJSON(long sid, PositionQuery positionQuery) throws JSONException {
+    this(sid, DocumentManager.getInstance().getDataForUri(buildURI(sid)), positionQuery);
   }
 
-  public MetroDeparturesJSON(Long sid, String jsonData) throws JSONException {
-    super();
-    this.sid = sid;
-    this.createTime = Clock.currentTimeMillis();
+  public MetroDeparturesJSON(Long sid, String jsonData, PositionQuery positionQuery) throws JSONException {
+    super(sid, positionQuery);
     JSONObject json = new JSONObject(jsonData);
     json = json.getJSONObject("Departure");
     json = json.optJSONObject("Metros");

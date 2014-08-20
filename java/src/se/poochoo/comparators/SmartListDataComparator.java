@@ -2,39 +2,43 @@ package se.poochoo.comparators;
 
 import java.util.Comparator;
 
-import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
+import se.locutus.db.PositionQuery;
 import se.poochoo.RankedStop;
+import se.poochoo.SelectionTypeMap;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
-import se.poochoo.SelectionTypeMap;
-import se.poochoo.proto.Messages.ListItem.TrafficType;
 import se.poochoo.proto.Messages.ListItem;
+import se.poochoo.proto.Messages.ListItem.TrafficType;
 import se.poochoo.proto.Messages.Score;
 import se.poochoo.proto.Messages.ScoreItem;
+import se.poochoo.proto.Messages.ScoreItem.ScoreType;
 import se.poochoo.proto.Messages.SearchQuery;
 import se.poochoo.proto.Messages.SelectionDeviceData;
-import se.poochoo.proto.Messages.ScoreItem.ScoreType;
-import se.poochoo.proto.Messages.SelectionUserData;
 import se.poochoo.proto.Messages.SmartListData;
+import se.poochoo.proto.Messages.SmartRequest;
+
+import com.google.inject.Inject;
 
 public class SmartListDataComparator implements Comparator<SmartListData.Builder> {
 
   public static final int MINIUM_SCORE_FOR_INCLUSION = -(Integer.MAX_VALUE / 0xFFFF);
-  private SelectionTypeMap selectionTypeMap;
+  private final SelectionTypeMap selectionTypeMap;
   private final SelectionDeviceData deviceData;
   private final SearchQuery searchQuery;
   private boolean keepScore = false;
+  private final PositionQuery positionQuery;
 
+  @Inject
   public SmartListDataComparator(
-      SelectionUserData userData,
-      SelectionDeviceData deviceData,
-      SearchQuery searchQuery,
+      SmartRequest request,
+      PositionQuery positionQuery,
       boolean keepScore) {
-    selectionTypeMap = new SelectionTypeMap(userData);
-    this.deviceData = deviceData;
+    selectionTypeMap = new SelectionTypeMap(request.getUserSelection());
+    this.deviceData = request.getDeviceData();
     this.keepScore = keepScore;
-    this.searchQuery = searchQuery;
+    this.searchQuery = request.getSearchQuery();
+    this.positionQuery = positionQuery;
   }
 
   private void addScoreDebug(Score.Builder score, ScoreType type, int value) {
@@ -100,7 +104,7 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
 
   private int score(SmartListData.Builder record) {
     long sid = record.getSelector().getSid();
-    PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
+    PositionMapping mapping = positionQuery.getAndVerifyMapping(sid);
 
     Score.Builder scoreBuilder = keepScore ? Score.newBuilder() : null;
 

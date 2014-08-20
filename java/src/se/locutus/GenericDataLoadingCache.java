@@ -1,0 +1,78 @@
+package se.locutus;
+
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
+
+import com.google.common.base.Function;
+import com.google.common.base.Predicate;
+import com.google.inject.Singleton;
+
+@Singleton
+public class GenericDataLoadingCache<K, V> {
+
+  private final long lockTimeMs;
+  private final ConcurrentHashMap<K, Lock>  locks = new ConcurrentHashMap<K, Lock>();
+  private final ConcurrentHashMap<K, V> cache = new ConcurrentHashMap<K, V>();
+  private final Function<K, V> loader;
+
+  public GenericDataLoadingCache(
+      long lockTimeMs, Function<K, V> loader) {
+    this.lockTimeMs = lockTimeMs;
+    this.loader = loader;
+  }
+
+  public V get(
+      K key, Predicate<V> expiredPredicate) {
+    V cacheData = validInCache(key, expiredPredicate);
+    if (cacheData == null) {
+      try {
+        cacheData = lockAndLoad(key, expiredPredicate);
+      } catch (InterruptedException e) {
+        throw new RuntimeException(e);
+      }
+    }
+    return cacheData;
+  }
+
+  /**
+   * Grab the lock for the key and try filling the cache by calling the Function.
+   * There is a small chance that the function will be called twice for the same key.
+   * There is also a small chance that data might be backfilled already when the lock is acquired.
+   */
+  private V lockAndLoad(K key, Predicate<V> expiredPredicate) throws InterruptedException {
+    Lock lock = locks.get(key);
+    if (lock == null) {
+      lock = new ReentrantLock();
+      locks.put(key, lock);
+    }
+    if (!lock.tryLock(lockTimeMs, TimeUnit.MILLISECONDS)) {
+      throw new InterruptedException(
+          "Lock for " + key + " not acquired within " + lockTimeMs);
+    }
+    try {
+      // Try again in case cached was filled while waiting for lock.
+      V data = validInCache(key, expiredPredicate);
+      if (data == null) {
+        data = loader.apply(key);
+        cache.put(key, data);
+      }
+      return data;
+    } finally {
+      lock.unlock();
+    }
+  }
+
+  /**
+   * Try and grab a valid value from cache. Returns null if data in cache is invalid.
+   */
+  private V validInCache(
+      K key, Predicate<V> expiredPredicate) {
+    V data = cache.get(key);
+    if (data != null && !expiredPredicate.apply(data)) {
+      return data;
+    }
+    return null;
+  }
+}

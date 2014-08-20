@@ -15,9 +15,12 @@ import se.locutus.proto.Messages.ResponseData;
 import se.locutus.servlets.Fetcher;
 import se.locutus.util.Debug;
 
+import com.google.inject.Inject;
+
 public class DepartureRPC implements RPCRemote {
 
-  private SynchronousDataFetcher departureFetcher = SynchronousDataFetcher.getDepartureInstance();
+  @Inject
+  private SynchronousDataFetcher departureFetcher;
 
   public static String[] getDeparturesFromRequest(HttpServletRequest request) {
     String d = request.getParameter("d");

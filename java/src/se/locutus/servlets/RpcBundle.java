@@ -12,12 +12,14 @@ import se.locutus.connection.RPCRemote;
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.ResponseData.Builder;
 
+import com.google.common.base.Preconditions;
+
 public class RpcBundle implements RPCRemote {
 
   private final ArrayList<RPCRemote> rpcs = new ArrayList<RPCRemote>();
   public RpcBundle(RPCRemote ... rpcArray) {
     for (RPCRemote rpc : rpcArray) {
-      rpcs.add(rpc);
+      rpcs.add(Preconditions.checkNotNull(rpc));
     }
   }
 

@@ -1,40 +1,58 @@
 package se.locutus.departuredata;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.time.Instant;
+
+import org.eclipse.jdt.annotation.Nullable;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import se.locutus.db.TrafficTypes.TrafficType;
-import se.poochoo.ColorAdapter;
+public class DepartureData extends MetroDepartureData {
+  public static final SimpleDateFormat TIMESTAMP = 
+      new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
 
-public class DepartureData {
+  private final int StopAreaNumber;
+  private final int StopPointNumber;
+  @Nullable
+  private final String StopPointDesignation;
+  private final Instant TimeTabledDateTime;
+  private final Instant ExpectedDateTime;
+  //private Deviations; ??
 
-  private final String departureName;
-  private long departureTime;
-  private boolean realtime;
-  protected TrafficType trafficType;
-  protected int color = ColorAdapter.UNKNOWN_COLOR;
-
-  /**
-   * Constructor for metro data.
-   * {"Destination":"Hagsätra","DisplayTime":"Nu","LineNumber":"19"}
-   * @throws JSONException 
-   */
-  public DepartureData(JSONObject json) throws JSONException {
-    this.departureName = json.getString("LineNumber") + " " + json.getString("Destination"); 
+  public DepartureData(Instant createTime, JSONObject json)
+      throws JSONException, ParseException {
+    super(createTime, json);
+    StopAreaNumber = JSONUtils.getFieldAsInt(json, "StopAreaNumber");
+    StopPointNumber = JSONUtils.getFieldAsInt(json, "StopPointNumber");
+    StopPointDesignation = json.optString("StopPointDesignation");
+    TimeTabledDateTime = TIMESTAMP.parse(json.getString("TimeTabledDateTime")).toInstant();
+    ExpectedDateTime = TIMESTAMP.parse(json.getString("ExpectedDateTime")).toInstant();
+    // Deviations = json....
+  }
+  public static SimpleDateFormat getTimestamp() {
+    return TIMESTAMP;
   }
 
-  /**
-   * For regular departures.
-   * {"Destination":"Roslagstull","Deviations":[], "DisplayTime":"Nu",
-   * "ExpectedDateTime":"\/Date(1387750744000+0100)\/", "LineNumber":"53",
-   * "SiteId":9001,"StopAreaName":"Centralen","StopAreaNumber":10537,"StopPointDesignation":"",
-   * "StopPointNumber":10842,"TimeTabledDateTime":"\/Date(1387750680000+0100)\/","TransportMode":"BUS"}
-   * @throws JSONException 
-   */
-  public DepartureData(JSONObject json, TrafficType trafficType) throws JSONException {
-    this.trafficType = trafficType;
-    this.departureName = json.getString("LineNumber") + " " + json.getString("Destination");
-    
+  public int getStopAreaNumber() {
+    return StopAreaNumber;
+  }
+
+  public int getStopPointNumber() {
+    return StopPointNumber;
+  }
+
+  @Nullable
+  public String getStopPointDesignation() {
+    return StopPointDesignation;
+  }
+
+  public Instant getTimeTabledDateTime() {
+    return TimeTabledDateTime;
+  }
+
+  public Instant getExpectedDateTime() {
+    return ExpectedDateTime;
   }
   
 }

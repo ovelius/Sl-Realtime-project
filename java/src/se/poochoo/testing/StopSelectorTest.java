@@ -10,9 +10,10 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
-import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.SQLWrapper;
+import se.locutus.testing.TestUtil;
 import se.locutus.util.Debug;
 import se.poochoo.RankedStop;
 import se.poochoo.StopSelector;
@@ -25,10 +26,13 @@ import se.poochoo.proto.Messages.SelectionUserData;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.StopDataSelector;
 
+import com.google.inject.AbstractModule;
+import com.google.inject.Guice;
+
 public class StopSelectorTest {
 
   private StopSelector selector;
-  private long TEST_SID = 1000;
+  private final long TEST_SID = 1000;
   private PositionMapping testMapping;
   private final double LAT = 59.327585;
   private final double LNG = 18.064957;
@@ -37,10 +41,17 @@ public class StopSelectorTest {
   public void setup() {
     SQLWrapper.setTestMode(true);
     Debug.enable();
-    selector = new StopSelector();
-    PositionQuery.clear();
-    PositionMapping.injectMappingForTest(TEST_SID + 1, "Centralen", 58.0, 18.0, 2);
-    testMapping = PositionMapping.injectMappingForTest(TEST_SID, "Centralen", 58.0, 18.0, 2);
+    testMapping = PositionMapping.createForTest(TEST_SID, "Centralen", 58.0, 18.0, 2);
+    selector = Guice.createInjector(new AbstractModule() {
+      @Override
+      protected void configure() {
+        bind(PositionQuery.class).toInstance(
+            TestUtil.forTest(
+                testMapping,
+                PositionMapping.createForTest(TEST_SID + 1, "Centralen", 58.0, 18.0, 2)
+            ));
+      }})
+      .getInstance(StopSelector.class);
   }
 
   @After

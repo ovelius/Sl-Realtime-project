@@ -15,6 +15,7 @@ import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
 import se.locutus.util.Content;
 
+import com.google.inject.Inject;
 import com.google.inject.Singleton;
 
 /**
@@ -22,16 +23,12 @@ import com.google.inject.Singleton;
  */
 @Singleton
 public class PositionsServlet extends HttpServlet {
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
   
-	private final Autocomplete searcher = new Autocomplete();
-	
-    /**
-     * @see HttpServlet#HttpServlet()
-     */
-    public PositionsServlet() {
-        super();
-    }
+  @Inject
+  private Autocomplete searcher;
+  @Inject
+  private PositionQuery positionQuery;
 
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
@@ -56,7 +53,7 @@ public class PositionsServlet extends HttpServlet {
 			double lat = Double.valueOf(request.getParameter("lat"));
 			double lng = Double.valueOf(request.getParameter("lng"));
 			float subD = request.getParameter("subD") == null ? 300f : Float.parseFloat(request.getParameter("subD"));
-			ArrayList<PositionMapping> list = PositionQuery.findByBox(lat, lng, false);
+			ArrayList<PositionMapping> list = positionQuery.findByBox(lat, lng, false);
 	    	HashMap<String,Object> map = new HashMap<String,Object>();
 			list =PosCalc.sortToNearest(lat, lng, list,  subD , true);
 			

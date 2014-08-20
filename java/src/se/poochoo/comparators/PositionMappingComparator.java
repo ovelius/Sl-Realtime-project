@@ -8,16 +8,16 @@ import se.poochoo.RankedStop;
 import se.poochoo.RankedStop.Matches;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
-import se.poochoo.SelectionTypeMap;
 import se.poochoo.proto.Messages.Score;
 import se.poochoo.proto.Messages.ScoreItem;
-import se.poochoo.proto.Messages.SearchQuery;
-import se.poochoo.proto.Messages.StopScore;
 import se.poochoo.proto.Messages.ScoreItem.ScoreType;
+import se.poochoo.proto.Messages.SearchQuery;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SelectionDeviceData.Position;
-import se.poochoo.proto.Messages.SelectionUserData;
 import se.poochoo.proto.Messages.SmartResponse;
+import se.poochoo.proto.Messages.StopScore;
+
+import com.google.inject.Inject;
 
 public class PositionMappingComparator implements Comparator<RankedStop>{
 
@@ -27,8 +27,8 @@ public class PositionMappingComparator implements Comparator<RankedStop>{
   // If set attach debug data to the response.
   private final SmartResponse.Builder response;
 
+  @Inject
   public PositionMappingComparator(
-      SelectionUserData userData,
       SelectionDeviceData deviceData,
       SearchQuery searchQuery,
       SmartResponse.Builder response) {

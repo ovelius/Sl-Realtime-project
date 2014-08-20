@@ -1,10 +1,11 @@
-<%@ page import="se.locutus.util.*, se.locutus.db.*, java.util.concurrent.atomic.AtomicInteger, java.util.*, se.poochoo.*" language="java" contentType="text/html; charset=ISO-8859-1"
+<%@ page import="se.locutus.util.*, se.locutus.db.*, java.util.concurrent.atomic.AtomicInteger, java.util.*, se.poochoo.*, se.locutus.servlets.*" language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
 <% 
 if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
   response.sendRedirect("./login.jsp");
   return;
 }
+PositionQuery positionQuery = Fetcher.injector.getInstance(PositionQuery.class);
 int popularStopCount = 10;
 TreeMap<Integer, Long> mostLoaded = StopPopularity.getInstance().getMostLoadedStopsMap(popularStopCount);
 TreeMap<Integer, Long> mostPromoted = StopPopularity.getInstance().getMostPromotedStopsMap(popularStopCount);
@@ -67,7 +68,7 @@ List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
     <td><%=entry.getKey()%></td>
     <td>
       <a href="./stopdebug.jsp?sid=<%=entry.getValue()%>">
-      <%=PositionQuery.getAndVerifyMapping(entry.getValue())%></a>
+      <%=positionQuery.getAndVerifyMapping(entry.getValue())%></a>
     </td>
   <tr>
 <%} %>
@@ -84,7 +85,7 @@ List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
     <td><%=entry.getKey()%></td>
     <td>
       <a href="./stopdebug.jsp?sid=<%=entry.getValue()%>">
-      <%=PositionQuery.getAndVerifyMapping(entry.getValue())%></a>
+      <%=positionQuery.getAndVerifyMapping(entry.getValue())%></a>
     </td>
   <tr>
 <%} %>

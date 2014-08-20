@@ -10,26 +10,29 @@ import se.locutus.Autocomplete;
 import se.locutus.connection.RPCStat;
 import se.locutus.util.Debug;
 
+import com.google.inject.Inject;
+
 public class PositionCache implements RPCStat {
 
-  private Autocomplete source = new Autocomplete();
-  private ConcurrentHashMap<Long, PositionMapping> cache = new ConcurrentHashMap<Long, PositionMapping>();
-  private ConcurrentHashMap<String, Long> sidMapping = new ConcurrentHashMap<String,Long>();
+  private final Autocomplete source = new Autocomplete();
+  private final ConcurrentHashMap<Long, PositionMapping> cache = new ConcurrentHashMap<Long, PositionMapping>();
+  private final ConcurrentHashMap<String, Long> sidMapping = new ConcurrentHashMap<String,Long>();
 
-  private ConcurrentHashMap<String, ArrayList<PositionMapping>> searchCache = new ConcurrentHashMap<String,ArrayList<PositionMapping>>();
-  private ConcurrentHashMap<String, ArrayList<PositionMapping>> boxCache = new ConcurrentHashMap<String,ArrayList<PositionMapping>>();
-  private ConcurrentHashMap<String, Long> boxCacheTimeLong = new ConcurrentHashMap<String,Long>();
+  private final ConcurrentHashMap<String, ArrayList<PositionMapping>> searchCache = new ConcurrentHashMap<String,ArrayList<PositionMapping>>();
+  private final ConcurrentHashMap<String, ArrayList<PositionMapping>> boxCache = new ConcurrentHashMap<String,ArrayList<PositionMapping>>();
+  private final ConcurrentHashMap<String, Long> boxCacheTimeLong = new ConcurrentHashMap<String,Long>();
 
   public static final int BOX_CACHE_TIMEOUT = 120*60*1000;
 
-  PositionCache() {
+  @Inject
+  public PositionCache() {
     if (SQLWrapper.isEnabled()) {
       PositionMapping.createTable();
     }
     Debug.addStat(this);
   }
 
-  void put(long sid, PositionMapping mapping) {
+  public void put(long sid, PositionMapping mapping) {
     cache.put(sid, mapping);
     String name = mapping.getName();
     if (name.contains("(")) {

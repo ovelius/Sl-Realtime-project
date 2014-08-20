@@ -10,14 +10,14 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.google.common.collect.Sets;
-
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.Departure;
 import se.locutus.util.Debug;
 import se.locutus.util.Distance;
 import se.locutus.util.ExceptionTracker;
 import se.poochoo.Statistics;
+
+import com.google.common.collect.Sets;
 
 public class PositionMapping {
   private static String DEPARTURES = "SELECT * FROM departures WHERE sid = ?";
@@ -426,7 +426,7 @@ public class PositionMapping {
   }
 
 
-  public static PositionMapping injectMappingForTest(long sid, String name,
+  public static PositionMapping createForTest(long sid, String name,
       double lng, double lat, int trafficTypes) {
     PositionMapping mapping = new PositionMapping();
     mapping.sid = sid;
@@ -435,7 +435,6 @@ public class PositionMapping {
     mapping.lng = lng;
     mapping.lat = lat;
     mapping.trafficTypes = trafficTypes;
-    PositionQuery.mockPositionMapping(mapping);
     return mapping;
   }
 

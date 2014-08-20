@@ -1,6 +1,6 @@
 package se.locutus.testing.integration;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -10,7 +10,6 @@ import javax.servlet.ServletException;
 import org.junit.Before;
 import org.junit.Test;
 
-import se.locutus.db.PositionQuery;
 import se.locutus.db.SQLWrapper;
 import se.locutus.servlets.TripSerlvet;
 import se.locutus.testing.HttpServletRequestTest;
@@ -23,7 +22,6 @@ public class TripServletTest {
   @Before
   public void setUp() {
     Debug.enable();
-    PositionQuery.enable();
     SQLWrapper.enable();
   }
 

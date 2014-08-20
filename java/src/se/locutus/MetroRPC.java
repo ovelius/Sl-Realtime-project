@@ -12,9 +12,14 @@ import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.RequestType;
 import se.locutus.proto.Messages.ResponseData;
 
+import com.google.inject.Inject;
+import com.google.inject.name.Named;
+
 public class MetroRPC implements RPCRemote {
 
-  private SynchronousDataFetcher metroFetcher = SynchronousDataFetcher.getMetroInstance();
+  @Inject
+  @Named("metro")
+  private SynchronousDataFetcher metroFetcher;
 
   @Override
   public boolean parseMessage(HttpServletRequest request,

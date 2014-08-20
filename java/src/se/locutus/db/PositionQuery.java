@@ -8,42 +8,36 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-import javax.servlet.http.HttpServletRequest;
-
-import com.google.common.base.Preconditions;
-import com.google.gson.Gson;
-
-import se.locutus.connection.RPCStat;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
 
-public class PositionQuery implements RPCStat {
+import com.google.gson.Gson;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 
+@Singleton
+public class PositionQuery {
   private static String SMALL_BOX_QUERY = "SELECT sid FROM position WHERE smallbox = ? OR smallbox = ? OR smallbox = ? OR smallbox = ?";
   private static String LARGE_BOX_QUERY = "SELECT sid FROM position WHERE largebox = ? OR largebox = ? OR largebox = ? OR largebox = ?";
-  private static PositionCache cacheInstance = new PositionCache();
-  private static boolean enabled = true;
+  private final PositionCache cacheInstance;
 
-  public static void clear() {
-    cacheInstance = new PositionCache();
+  @Inject
+  public PositionQuery(PositionCache positionCache) {
+    this.cacheInstance = positionCache;
   }
 
-  public static void disable() {
-    enabled = false;
-  }
-
-  public static PositionMapping getAndVerifyMapping(long sid) {
-    Preconditions.checkArgument(enabled, "Position queries are disabled!");
+  public PositionMapping getAndVerifyMapping(long sid) {
     return getAndVerifyMapping(sid, null);
   }
 
-  public static PositionMapping getAndVerifyMapping(long sid, Map<String,Object> map) {
+  // TODO: Hookup to new SLR api.
+  public PositionMapping getAndVerifyMapping(long sid, Map<String,Object> map) {
     return cacheInstance.getMapping(sid, map);
   }
 
-  public static ArrayList<PositionMapping> searchStopsByName(String search, int limit) {
+  public ArrayList<PositionMapping> searchStopsByName(String search, int limit) {
     ArrayList<PositionMapping> stops = new ArrayList<PositionMapping>();
     String sql =
         "SELECT sid FROM position WHERE specificName like ? LIMIT " + limit;
@@ -65,7 +59,7 @@ public class PositionQuery implements RPCStat {
     return stops;
   }
 
-  public static ArrayList<PositionMapping> searchStopsForDeparture(String search, int limit) {
+  public ArrayList<PositionMapping> searchStopsForDeparture(String search, int limit) {
     ArrayList<PositionMapping> stops = new ArrayList<PositionMapping>();
     String sql =
         "SELECT p.* FROM position p JOIN departures d ON p.sid = d.sid WHERE d.name like ? LIMIT " + limit;
@@ -75,7 +69,6 @@ public class PositionQuery implements RPCStat {
       st.setString(1, "'" + search + "%");
       ResultSet rs = st.executeQuery();
       while (rs.next()) {
-        // PositionMapping mapping = new PositionMapping(rs);
         stops.add(cacheInstance.getMapping(rs.getLong("sid")));
       }
       connection.close();
@@ -86,7 +79,7 @@ public class PositionQuery implements RPCStat {
     return stops;
   }
 
-  public static ArrayList<String> getAllStops(int limit, String search) {
+  public ArrayList<String> getAllStops(int limit, String search) {
     ArrayList<String> stops = new ArrayList<String>();
     String sql = "SELECT * FROM position LIMIT "+limit+";";
     if (search != null) {
@@ -113,9 +106,9 @@ public class PositionQuery implements RPCStat {
 
   private static final long THIRTY_MINUTES = 30*60*1000;
   private static final long THREE_MINUTES = 3*60*1000;
-  private static HashMap<TrafficType, ArrayList<String>> cachedMarkerMap = new HashMap<TrafficType, ArrayList<String>>();
-  private static long lastCacheTime;
-  public static synchronized HashMap<TrafficType, ArrayList<String>> getDeviationMarkerMap() {
+  private HashMap<TrafficType, ArrayList<String>> cachedMarkerMap = new HashMap<TrafficType, ArrayList<String>>();
+  private long lastCacheTime;
+  public synchronized HashMap<TrafficType, ArrayList<String>> getDeviationMarkerMap() {
     if ((Clock.currentTimeMillis() -  lastCacheTime) >  THREE_MINUTES) {
       cachedMarkerMap = createNewMarkerMap();
       lastCacheTime = Clock.currentTimeMillis();
@@ -123,7 +116,7 @@ public class PositionQuery implements RPCStat {
     return cachedMarkerMap;
   }
 
-  private static HashMap<TrafficType, ArrayList<String>> createNewMarkerMap() {
+  private HashMap<TrafficType, ArrayList<String>> createNewMarkerMap() {
     HashMap<TrafficType, ArrayList<String>> markerMap = new HashMap<TrafficType, ArrayList<String>>();
     markerMap.put(TrafficType.BUS, createNewMarkerMap(TrafficType.BUS));
     markerMap.put(TrafficType.TRAIN, createNewMarkerMap(TrafficType.TRAIN));
@@ -131,14 +124,14 @@ public class PositionQuery implements RPCStat {
     return markerMap;
   }
 
-  private static ArrayList<String> createNewMarkerMap(TrafficType type) {
+  private ArrayList<String> createNewMarkerMap(TrafficType type) {
     ArrayList<String> stops = new ArrayList<String>();
     try {
       Connection connection = SQLWrapper.getConnection();
       String sql = "SELECT sid,avg(absdiff),max(ts) FROM sl.statistics where trafficType = " + type.mask + " AND ts > " + (Clock.currentTimeMillis() - THIRTY_MINUTES)+ " group by sid;";
       ResultSet rs = connection.createStatement().executeQuery(sql);
         while (rs.next()) {
-          PositionMapping mapping = PositionQuery.getAndVerifyMapping(rs.getLong("sid"));
+          PositionMapping mapping = getAndVerifyMapping(rs.getLong("sid"));
           if (mapping != null) {
             Map<String, String> asMap = mapping.toMap();
             asMap.put("deviation", String.valueOf(rs.getDouble(2)));
@@ -154,6 +147,7 @@ public class PositionQuery implements RPCStat {
     return stops;
   }
 
+  /*
   public static PositionMapping getByName(double lat, double lng) {
     ArrayList<PositionMapping> list = PositionQuery.findByCoordinates(lat, lng, 0.0f);
     list = PosCalc.sortToNearest(lat, lng, list, 0.0f, false);
@@ -161,10 +155,10 @@ public class PositionQuery implements RPCStat {
       return list.get(0);
     else
       return null;
-  }
+  }*/
 
 
-  public static ArrayList<PositionMapping> findByBoxQuery(Box[] boxes, boolean small) {
+  private ArrayList<PositionMapping> findByBoxQuery(Box[] boxes, boolean small) {
     try {
       Connection connection = SQLWrapper.getConnection();
       PreparedStatement q = null;
@@ -188,12 +182,11 @@ public class PositionQuery implements RPCStat {
       return pos;
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
-      e.printStackTrace();
-      return null;
+      throw new RuntimeException(e);
     }
   }
 
-  public static PositionMapping getByName(String name) {
+  public PositionMapping getByName(String name) {
     Long sid = cacheInstance.getSidForName(name);
     if (sid == null) {
       @SuppressWarnings("deprecation")
@@ -209,7 +202,7 @@ public class PositionQuery implements RPCStat {
     }
   }
 
-  public static ArrayList<PositionMapping> findByBox(double lat, double lng,
+  public ArrayList<PositionMapping> findByBox(double lat, double lng,
                                                      boolean small) {
     String key = new Box(lat, lng, small).toKey();
     ArrayList<PositionMapping> m = null;
@@ -226,54 +219,17 @@ public class PositionQuery implements RPCStat {
     return m;
   }
 
-
-  public static ArrayList<PositionMapping> findByCoordinates(double lat, double lng, float acc) {
-    return findByCoordinates(lat, lng, acc, 0.0f);
-  }
-
-  public static ArrayList<PositionMapping> findByCoordinates(double lat, double lng, float acc, float maxD) {
+  public ArrayList<PositionMapping> findByCoordinates(double lat, double lng, float acc) {
     ArrayList<PositionMapping> m = null;
-    Debug.print(PositionQuery.class,"find by coordinateds:"+lat+" "+lng+" with accuracy "+acc);
+    Debug.printFormat(PositionQuery.class, "Find by coordinateds: %s %s with accuracy %s", lat, lng, acc);
 
-    //if( acc < Box.SMALL_EAST_WEST) { //FIXME
-  //    m = findByBox(lat,lng,true); 
-    //}
+    // TODO: Pontentially search larger area if accuracy is low?
+    // if (acc < Box.SMALL_EAST_WEST) { //FIXME
+    //  m = findByBox(lat,lng,true); 
+    // }
     if( m == null || m.size() == 0) {
       m =  findByBox(lat,lng,false);
     }
     return m;
-  }
-
-
-  public static void main3(String[] args) {
-    Debug.enable();
-    for (PositionMapping m :  searchStopsByName("Ki", 10)) {
-      System.out.println(m.toString());
-    }
-  }
-
-  public static void main(String[] args) {
-    Debug.enable();
-    for (PositionMapping m : searchStopsForDeparture("172", 10)) {
-      System.out.println(m.toString());
-    }
-  }
-
-  public static void enable() {
-    enabled = true;
-  }
-
-  public static void mockPositionMapping(PositionMapping m) {
-    enabled = true;
-    cacheInstance.put(m.getSid(), m);
-  }
-
-  @Override
-  public void getStatistics(Map<String, String> map,
-      HttpServletRequest request, boolean write) {
-    map.put("_cmdClear", "SetMeToClear");
-    if( write && request.getParameter("Clear") != null) {
-      clear();
-    }
   }
 }

@@ -116,14 +116,16 @@ public class VariableValues {
     scoreValues.put(type, enabled ? 1 : 0);
   }
 
-  public static void setScoreForType(String typeString, String valueString) {
+  public static void setScoreForType(String typeString, String valueString, boolean writeThrough) {
     Variable type = Variable.valueOf(typeString);
     Integer value = Long.decode(valueString).intValue();
-    setScoreForType(type, value);
+    setScoreForType(type, value, writeThrough);
   }
 
-  public static void setScoreForType(Variable type, Integer value) {
-    KeyValueStorage.getInstance().storeInDatabase(STORAGE_PREFIX + type.toString(), String.valueOf(value));
+  public static void setScoreForType(Variable type, Integer value, boolean writeThrough) {
+    if (writeThrough) {
+      KeyValueStorage.getInstance().storeInDatabase(STORAGE_PREFIX + type.toString(), String.valueOf(value));
+    }
     scoreValues.put(type, value);
   }
 
@@ -135,7 +137,7 @@ public class VariableValues {
     Map<String, String> stored = KeyValueStorage.getInstance().getAll(STORAGE_PREFIX);
     for (Map.Entry<String, String> entry : stored.entrySet()) {
       Debug.printFormat(VariableValues.class, "Loaded from db %s value %s", entry.getKey(), entry.getValue());
-      setScoreForType(entry.getKey(), entry.getValue());
+      setScoreForType(entry.getKey(), entry.getValue(), false);
     }
     return scoreValues;
   }

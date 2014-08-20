@@ -6,28 +6,25 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import com.google.common.collect.Lists;
-
 import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.TrafficTypes.TrafficType;
-import se.locutus.util.Clock;
 import se.locutus.util.Constants;
-import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
 import se.poochoo.Statistics;
 
+import com.google.common.collect.Lists;
+
 public class DeparturesJSON extends Departures {
 
-  public DeparturesJSON(long sid) throws JSONException {
-    this(sid, DocumentManager.getInstance().getDataForUri(buildUri(sid)));
+  public DeparturesJSON(long sid, PositionQuery positionQuery) throws JSONException {
+    this(sid, DocumentManager.getInstance().getDataForUri(buildUri(sid)), positionQuery);
   }
 
-  public DeparturesJSON(long sid, String jsonData) {
-    PositionMapping mapping = PositionQuery.getAndVerifyMapping(sid);
-    this.sid = sid;
-    this.createTime = Clock.currentTimeMillis();
+  public DeparturesJSON(long sid, String jsonData, PositionQuery positionQuery) {
+    super(sid, positionQuery);
+    PositionMapping mapping = positionQuery.getAndVerifyMapping(sid);
     boolean added = false;
     try {
       JSONObject json = new JSONObject(jsonData);
@@ -92,10 +89,4 @@ public class DeparturesJSON extends Departures {
     sb.append("&timeWindow=60");
     return sb.toString();
   }
-
-  public static void main(String[] e) throws JSONException {
-    Debug.enable();
-    new DeparturesJSON(6000);
-  }
-
 }

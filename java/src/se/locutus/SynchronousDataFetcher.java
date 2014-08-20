@@ -28,28 +28,19 @@ public class SynchronousDataFetcher {
   private static int loaded = 0;
   private static int failed = 0;
   private static double failureRate = -1.0;
-  // Singleton instances.
-  private static SynchronousDataFetcher departureFetcher = new SynchronousDataFetcher(false);
-  private static SynchronousDataFetcher metroFetcher = new SynchronousDataFetcher(true);
 
   public static double getFailureRate() {
     return failureRate;
   }
 
-  public static SynchronousDataFetcher getDepartureInstance() {
-    return departureFetcher;
-  }
-
-  public static SynchronousDataFetcher getMetroInstance() {
-    return metroFetcher;
-  }
-
-  private ConcurrentHashMap<Long, Object>  locks = new ConcurrentHashMap<Long, Object>();
-  private ConcurrentHashMap<Long, Departures> cache = new ConcurrentHashMap<Long, Departures>();
+  private final ConcurrentHashMap<Long, Object>  locks = new ConcurrentHashMap<Long, Object>();
+  private final ConcurrentHashMap<Long, Departures> cache = new ConcurrentHashMap<Long, Departures>();
   private boolean metro = false;
+  private final PositionQuery positionQuery;
 
-  private SynchronousDataFetcher(boolean metro) { 
+  public SynchronousDataFetcher(boolean metro, PositionQuery positionQuery) { 
     this.metro = metro;
+    this.positionQuery = positionQuery;
   }
 
   private long maybeTranslateToOtherSid(String siteId) {
@@ -70,7 +61,7 @@ public class SynchronousDataFetcher {
       deps.getJSON(index, small, map, tts);
 
     if( index == -1) {
-      PositionMapping m = PositionQuery.getAndVerifyMapping(Long.valueOf(siteId),null);
+      PositionMapping m = positionQuery.getAndVerifyMapping(Long.valueOf(siteId),null);
       m.addToMap(map);
     }
   }
@@ -115,7 +106,7 @@ public class SynchronousDataFetcher {
     else
       deps.getAllDeparturesJSON(map, realtimeOnly);
 
-    PositionMapping m = PositionQuery.getAndVerifyMapping(
+    PositionMapping m = positionQuery.getAndVerifyMapping(
         Long.valueOf(siteId));
     m.addToMap(map);
   }
@@ -130,7 +121,7 @@ public class SynchronousDataFetcher {
       deps.getJSON(dep,small, map, minsec, tts);
 
     if (dep == null || dep.length== 0) {
-      PositionMapping m = PositionQuery.getAndVerifyMapping(Long.valueOf(siteId));
+      PositionMapping m = positionQuery.getAndVerifyMapping(Long.valueOf(siteId));
       m.addToMap(map);
     }
   }
@@ -234,11 +225,11 @@ public class SynchronousDataFetcher {
   private Departures createDepartures(long sid) {
     try {
       if (metro) {
-        MetroDepartures departures = new MetroDeparturesJSON(sid);
+        MetroDepartures departures = new MetroDeparturesJSON(sid, positionQuery);
         maybeTransferMetroDepartures((MetroDepartures) cache.get(sid), departures);
         return departures;
       } else {
-        return new DeparturesJSON(sid);
+        return new DeparturesJSON(sid, positionQuery);
       }
     } catch (Exception e) {
       ExceptionTracker.reportException(e);

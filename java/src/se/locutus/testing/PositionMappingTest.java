@@ -16,7 +16,6 @@ import org.junit.Test;
 
 import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionMapping;
-import se.locutus.db.PositionQuery;
 import se.locutus.db.SQLWrapper;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.Departures;
@@ -41,19 +40,25 @@ public class PositionMappingTest {
   }
 
   private DeparturesJSON buildFrom(Long sid, String fileName) throws Exception {
-    return new DeparturesJSON(sid, fileContents(fileName));
+    return new DeparturesJSON(
+        sid,
+        fileContents(fileName),
+        TestUtil.forTest(
+            PositionMapping.createForTest(sid, "test", 1.0, 1.0, 2)));
   }
 
   private MetroDeparturesJSON buildMetroFrom(Long sid, String fileName) throws Exception {
-    return new MetroDeparturesJSON(sid, fileContents(fileName));
+    return new MetroDeparturesJSON(
+        sid,
+        fileContents(fileName),
+        TestUtil.forTest(
+            PositionMapping.createForTest(sid, "test", 1.0, 1.0, 2)));
   }
 
   @Before 
   public void clearCache() {
     DepartureStatistics.setEnabled(false);
-    PositionQuery.enable();
     SQLWrapper.setTestMode(true);
-    PositionQuery.clear();
   }
 
   @After
@@ -64,10 +69,10 @@ public class PositionMappingTest {
 
   @Test
   public void testSetCompatibility() {
-    PositionMapping m = PositionMapping.injectMappingForTest(1000, "test", 1.0, 1.0, 2);
-    PositionMapping m2 = PositionMapping.injectMappingForTest(1003, "test", 1.0, 2.0, 2);
-    PositionMapping m3 = PositionMapping.injectMappingForTest(1003, "test", 1.0, 2.0, 2);
-    PositionMapping m4 = PositionMapping.injectMappingForTest(1002, "test", 1.0, 1.0, 2);
+    PositionMapping m = PositionMapping.createForTest(1000, "test", 1.0, 1.0, 2);
+    PositionMapping m2 = PositionMapping.createForTest(1003, "test", 1.0, 2.0, 2);
+    PositionMapping m3 = PositionMapping.createForTest(1003, "test", 1.0, 2.0, 2);
+    PositionMapping m4 = PositionMapping.createForTest(1002, "test", 1.0, 1.0, 2);
 
     assertEquals(m, m4);
     assertEquals(m2, m3);
@@ -113,7 +118,7 @@ public class PositionMappingTest {
     m.setTrafficTypeWriteThrough(0, false);
 
     mockNextDocumentFromFile("./testdata/deps2.XML");
-    new Departures(9002);
+    new Departures(9002, TestUtil.forTest(m));
     m = new PositionMapping(9002);
     assertTrue(m.hasTrafficType(TrafficType.BUS));
     assertTrue(m.hasTrafficType(TrafficType.TRAIN));

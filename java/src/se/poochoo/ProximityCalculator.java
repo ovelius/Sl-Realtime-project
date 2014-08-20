@@ -2,16 +2,19 @@ package se.poochoo;
 
 import java.util.Map;
 
-import com.google.common.collect.Maps;
-
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
-import se.poochoo.proto.Messages;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem.ProximityAssessment;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SmartListData;
+import se.poochoo.proto.Messages.SmartRequest;
 
+import com.google.common.collect.Maps;
+import com.google.inject.Inject;
+import com.google.inject.servlet.RequestScoped;
+
+@RequestScoped
 public class ProximityCalculator {
 
   private static final float WALKING_SPEED_MS = 1.6f;
@@ -20,8 +23,11 @@ public class ProximityCalculator {
   private final SelectionDeviceData.Position position;
   // Avoid calculating distances to the same stop twice.
   private final Map<Long, Float> stopDistances;
+  private final PositionQuery positionQuery;
 
-  public ProximityCalculator(Messages.SmartRequest request) {
+  @Inject
+  public ProximityCalculator(SmartRequest request, PositionQuery positionQuery) {
+    this.positionQuery = positionQuery;
     if (request.hasDeviceData() && request.getDeviceData().hasPosition()) {
       this.position = PositionExtractor.fromRequest(request);
       stopDistances = Maps.newHashMap();
@@ -44,7 +50,7 @@ public class ProximityCalculator {
 
   private float getDistanceFromStop(DataSelector selector) {
     if (!stopDistances.containsKey(selector.getSid())) {
-      PositionMapping mapping = PositionQuery.getAndVerifyMapping(selector.getSid());
+      PositionMapping mapping = positionQuery.getAndVerifyMapping(selector.getSid());
       stopDistances.put(selector.getSid(), mapping.getRealDistance(position.getLat(), position.getLng()));
     }
     return stopDistances.get(selector.getSid());

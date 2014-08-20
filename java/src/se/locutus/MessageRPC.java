@@ -14,7 +14,12 @@ import se.locutus.db.MessageTemp;
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.ResponseData;
 
+import com.google.inject.Inject;
+
 public class MessageRPC implements RPCRemote {
+
+  @Inject
+  public MessageRPC() {}
 
   private Message getMessage(int api) {
     Message m = msgCache.get(api);  
@@ -24,7 +29,7 @@ public class MessageRPC implements RPCRemote {
     }
     return m;
   }
-  private Hashtable<Integer, Message> msgCache = new Hashtable<Integer,Message>();
+  private final Hashtable<Integer, Message> msgCache = new Hashtable<Integer,Message>();
   @Override
   public boolean parseMessage(HttpServletRequest request,
       HttpServletResponse response, HashMap<String, Object> map) throws IOException {

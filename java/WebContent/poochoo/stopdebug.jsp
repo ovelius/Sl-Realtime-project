@@ -5,19 +5,20 @@ if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
   response.sendRedirect("./login.jsp");
   return;
 }
+PositionQuery positionQuery = Fetcher.injector.getInstance(PositionQuery.class);
 List<PositionMapping> list = null;
 PositionMapping stop = null;
 List<String> departures = null;
 if (request.getParameter("q") != null) {
   String q = request.getParameter("q");
   if (q.matches("\\d+")) {
-    stop = PositionQuery.getAndVerifyMapping(Long.valueOf(q));
+    stop = positionQuery.getAndVerifyMapping(Long.valueOf(q));
   } else {
-    list = PositionQuery.searchStopsByName(q, 10);
+    list = positionQuery.searchStopsByName(q, 10);
   }
 }
 if (request.getParameter("sid") != null) {
-  stop = PositionQuery.getAndVerifyMapping(Long.valueOf(request.getParameter("sid")));
+  stop = positionQuery.getAndVerifyMapping(Long.valueOf(request.getParameter("sid")));
 }
 if (stop != null) {
   departures = stop.getDepartures();

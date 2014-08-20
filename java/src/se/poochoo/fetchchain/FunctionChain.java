@@ -1,0 +1,36 @@
+package se.poochoo.fetchchain;
+
+import java.time.Duration;
+
+import se.locutus.GenericDataLoadingCache;
+import se.locutus.departuredata.StopDepartureData;
+
+import com.google.common.base.Function;
+import com.google.inject.Inject;
+import com.google.inject.Provider;
+
+public class FunctionChain implements Function<Integer, StopDepartureData> {
+  private final AbstractChainedFunction chain;
+
+  @Inject
+  public FunctionChain(DepartureDataLoaderFunction loaderFunction) {
+    this.chain = new StopTrafficTypeAnnotatorFunction().chain(loaderFunction);
+  }
+
+  @Override
+  public StopDepartureData apply(Integer key) {
+    return chain.apply(key);
+  }
+
+  public static final class DepartureCacheProvider implements Provider<GenericDataLoadingCache<Integer, StopDepartureData>> {
+    private final long LOCK_TIME_MILLIS = Duration.ofSeconds(5).toMillis();
+    @Inject
+    private FunctionChain functionChain;
+
+    @Override
+    public GenericDataLoadingCache<Integer, StopDepartureData> get() {
+      return new GenericDataLoadingCache<Integer, StopDepartureData>(
+          LOCK_TIME_MILLIS, functionChain);
+    }
+  }
+}

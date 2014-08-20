@@ -12,7 +12,6 @@ import org.junit.Before;
 import org.junit.Test;
 
 import se.locutus.db.PositionMapping;
-import se.locutus.db.PositionQuery;
 import se.locutus.db.SQLWrapper;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.Departure;
@@ -33,14 +32,16 @@ public class DeparturesJSONTest {
   }
 
   private DeparturesJSON buildFrom(Long sid, String fileName) throws Exception {
-    PositionMapping.injectMappingForTest(sid, "test", 1.0, 1.0, 2);
-    return new DeparturesJSON(sid, fileContents(fileName));
+    return new DeparturesJSON(
+        sid,
+        fileContents(fileName),
+        TestUtil.forTest(
+            PositionMapping.createForTest(sid, "test", 1.0, 1.0, 2)));
   }
 
   @Before
   public void setup() {
     Debug.enable();
-    PositionQuery.enable();
     SQLWrapper.disable();
     DepartureStatistics.setEnabled(false);
   }

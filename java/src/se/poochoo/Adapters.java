@@ -9,16 +9,16 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import com.google.common.annotations.VisibleForTesting;
-import com.google.common.collect.Lists;
-
 import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.MetroDeparture;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
-import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.ListItem.TrafficType;
+import se.poochoo.proto.Messages.SmartListData;
+
+import com.google.common.annotations.VisibleForTesting;
+import com.google.common.collect.Lists;
 
 public class Adapters {
   // For parsing the second line, "18 H�sselby str.  26 min,    19 Alvik  3:34";
@@ -57,7 +57,7 @@ public class Adapters {
     return (int)(actual - baseTime) / 1000 / 60;
   }
 
-  private static String buildDepatureTime(int minutes, String hhmm) {
+  public static String buildDepatureTime(long minutes, String hhmm) {
     StringBuilder sb = new StringBuilder();
     sb.append(minutes);
     sb.append(" min");

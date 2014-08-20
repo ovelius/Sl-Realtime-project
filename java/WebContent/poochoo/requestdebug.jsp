@@ -3,8 +3,9 @@
 <%
 if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
   response.sendRedirect("./login.jsp");
-  return;
+  return; 
 }
+PositionQuery positionQuery = Fetcher.injector.getInstance(PositionQuery.class);
 Messages.UserFeedbackData feedbackData = null;
 Messages.SmartRequest debugRequest = null;
 Messages.SmartResponse debugResponse = null;
@@ -296,7 +297,7 @@ if (debugRequest.getDeviceData().getPreviousPositionCount() > 0) {
         for (Messages.SmartListData listData : debugResponse.getListDataList()) { 
              Messages.ListItem item = listData.getDisplayItem();
              Messages.DataSelector selector = listData.getSelector();
-             PositionMapping mapping = PositionQuery.getAndVerifyMapping(selector.getSid());
+             PositionMapping mapping = positionQuery.getAndVerifyMapping(selector.getSid());
       %>
            <tr>
              <td>

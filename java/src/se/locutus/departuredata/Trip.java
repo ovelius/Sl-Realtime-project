@@ -1,23 +1,18 @@
 package se.locutus.departuredata;
 
-import org.w3c.dom.Node;
-import org.w3c.dom.NodeList;
-
-import se.locutus.DepartureRPC;
-import se.locutus.MetroRPC;
-import se.locutus.SynchronousDataFetcher;
-import se.locutus.db.PositionQuery;
-import se.locutus.db.PositionMapping;
-import se.locutus.util.Clock;
-import se.locutus.util.Debug;
-
-
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+
+import se.locutus.db.PositionMapping;
+import se.locutus.util.Clock;
+import se.locutus.util.Debug;
 
 public class Trip implements Comparable<Trip> {
 
@@ -88,10 +83,10 @@ public class Trip implements Comparable<Trip> {
       if( from != null) {
         if( this.metro) {
           //FIXME test this
-          MetroDeparture d = SynchronousDataFetcher.getMetroInstance().getMatchingMetro(""+from.getSid(), this.destination, map,tts);
+          MetroDeparture d = null; // SynchronousDataFetcher.getMetroInstance().getMatchingMetro(""+from.getSid(), this.destination, map,tts);
           return d;
         } else {
-          Departure d = SynchronousDataFetcher.getDepartureInstance().getFirst(""+from.getSid(), dep, false, 0, tts,map);
+          Departure d = null;// SynchronousDataFetcher.getDepartureInstance().getFirst(""+from.getSid(), dep, false, 0, tts,map);
           return d;
         }
       } else {
@@ -103,9 +98,9 @@ public class Trip implements Comparable<Trip> {
   /*
   <Transport>
   <Type>MET</Type>
-  <Name>tunnelbanans röda linje 14</Name>
+  <Name>tunnelbanans rï¿½da linje 14</Name>
   <Line>14</Line>
-  <Towards>Mörby centrum</Towards>
+  <Towards>Mï¿½rby centrum</Towards>
   </Transport>
   */
 
@@ -119,10 +114,10 @@ public class Trip implements Comparable<Trip> {
 
   private boolean preserve;
 
-  private ArrayList<Transport> allTransports = new ArrayList<Transport>();
+  private final ArrayList<Transport> allTransports = new ArrayList<Transport>();
 
-  private long from,to;
-  private double lat, lng;
+  private final long from,to;
+  private final double lat, lng;
 
   public void preserve() {
     this.preserve = true;
@@ -251,9 +246,9 @@ public class Trip implements Comparable<Trip> {
   <ArrivalTime>03:38</ArrivalTime>
   <Transport>
   <Type>MET</Type>
-  <Name>tunnelbanans röda linje 14</Name>
+  <Name>tunnelbanans rï¿½da linje 14</Name>
   <Line>14</Line>
-  <Towards>Mörby centrum</Towards>
+  <Towards>Mï¿½rby centrum</Towards>
   </Transport>
   <IntermediateStopsQuery>
   http://reseplanerare.sl.se/bin/query.exe/sv?ident=8a.02949952.1323569994&seqnr=1&L=vs_xml&getIntermediateStops=C0-0:0
@@ -296,12 +291,12 @@ public class Trip implements Comparable<Trip> {
   public void toMap(Map<String,Object> map, boolean lock, double lat, double lng, String tts) {
 
 
-    PositionMapping toPos = PositionQuery.getAndVerifyMapping(to);
+    PositionMapping toPos = null;//PositionQuery.getAndVerifyMapping(to);
     Transport t =  this.getNearestTransport(lat, lng);  ;
 
     PositionMapping.putTitle(t.origin, map, toPos, t.lat, t.lng, lat, lng);
 
-    PositionMapping from = PositionQuery.getByName(t.origin);
+    PositionMapping from = null;//PositionQuery.getByName(t.origin);
 
     boolean rtSet = false;
     if( lock ) {
@@ -354,7 +349,7 @@ public class Trip implements Comparable<Trip> {
 
     StringBuilder b = new StringBuilder("Ankomst:");
     b.append(SHOWSTAMP.format(stopTime));
-    b.append(" Resväg:");
+    b.append(" Resvï¿½g:");
 
     long time = Clock.currentTimeMillis();
 
@@ -384,8 +379,8 @@ public class Trip implements Comparable<Trip> {
     int i = this.stopTime.compareTo(arg0.stopTime);
 
     if( i == 0) {
-      Double d =  (double)PositionQuery.getAndVerifyMapping(from).getRealDistance(this.lat, this.lng);
-      Double d2 = (double)PositionQuery.getAndVerifyMapping(arg0.from).getRealDistance(this.lat, this.lng);
+      Double d = 0.0; // (double)PositionQuery.getAndVerifyMapping(from).getRealDistance(this.lat, this.lng);
+      Double d2 = 0.0; //(double)PositionQuery.getAndVerifyMapping(arg0.from).getRealDistance(this.lat, this.lng);
       return d.compareTo(d2);
     } else
     return i; 

@@ -5,11 +5,11 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-import com.mchange.v2.c3p0.ComboPooledDataSource;
-import com.mchange.v2.c3p0.DataSources;
-
 import se.locutus.util.Clock;
 import se.locutus.util.Debug;
+
+import com.mchange.v2.c3p0.ComboPooledDataSource;
+import com.mchange.v2.c3p0.DataSources;
 
 public class SQLWrapper extends Thread {
 
@@ -47,7 +47,7 @@ public class SQLWrapper extends Thread {
         connectionPool.setPassword(password);
         connectionPool.setMaxStatements(50);
         connectionPool.setDebugUnreturnedConnectionStackTraces(true);
-        connectionPool.setUnreturnedConnectionTimeout(2);
+        connectionPool.setUnreturnedConnectionTimeout(8);
       } else {
         Class.forName(driver);
         connection = DriverManager.getConnection(url, userName, password);
@@ -134,12 +134,4 @@ public class SQLWrapper extends Thread {
   public static boolean isEnabled() {
     return !disabled;
   }
-
-  public static void main(String[] s) {
-   // SQLWrapper.testModeOn();
-    Debug.enable();
-    System.out.println(PositionQuery.getAllStops(5, "Ki").toString());
-    //SQLWrapper.createPreparedStatement("SELECT * FROM position WHERE specificName like ? LIMIT 5");
-  }
-
 }

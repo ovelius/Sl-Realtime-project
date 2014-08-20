@@ -2,10 +2,7 @@ package se.locutus.departuredata;
 
 import java.util.ArrayList;
 import java.util.Collections;
-
 import java.util.HashMap;
-
-
 
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
@@ -13,7 +10,6 @@ import org.w3c.dom.NodeList;
 
 import se.locutus.SyncrhonousTripFetcher;
 import se.locutus.connection.DocumentManager;
-import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
 import se.locutus.util.Clock;
 import se.locutus.util.Debug;
@@ -24,9 +20,9 @@ public class Trips {
 	public static final String URL = "https://api.trafiklab.se/sl/reseplanerare.xml?key=8dd2b16fe42e672468a7e4aa869c6a78&S=";
 	public static final String URI = "/sl/reseplanerare.xml?key=8dd2b16fe42e672468a7e4aa869c6a78&S=";
 	
-	private ArrayList<Trip> trips = new ArrayList<Trip>();
-	private HashMap<String,Trip> timeTrip = new HashMap<String,Trip>();
-	private long to,from;
+	private final ArrayList<Trip> trips = new ArrayList<Trip>();
+	private final HashMap<String,Trip> timeTrip = new HashMap<String,Trip>();
+	private final long to,from;
 	private boolean valid = false;
 	
 	public Trips(long from, long to, double lat, double lng) {
@@ -102,7 +98,7 @@ public class Trips {
 		}
 		Trip t = weighTrips(trips);
 		if( t != null) {
-			PositionMapping m = PositionQuery.getAndVerifyMapping(t.getFrom());
+			PositionMapping m = null; //PositionQuery.getAndVerifyMapping(t.getFrom());
 			m.putTitle(map, to, lat, lng);
 		 }
 		return t;

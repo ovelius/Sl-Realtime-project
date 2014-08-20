@@ -10,14 +10,15 @@ import org.junit.Test;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.SQLWrapper;
+import se.locutus.testing.TestUtil;
 import se.poochoo.ProximityCalculator;
+import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.ListItem.ProximityAssessment;
-import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.SelectionDeviceData;
+import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
-import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 
 public class ProximityCalculatorTest {
   // private static final double DIFF_111M = 0.001;
@@ -28,7 +29,8 @@ public class ProximityCalculatorTest {
   private static final double LNG = 17.9415941;
 
   private ProximityCalculator calculator;
-  private SmartListData.Builder builder = SmartListData.newBuilder()
+  private PositionQuery positionQuery;
+  private final SmartListData.Builder builder = SmartListData.newBuilder()
       .setSelector(DataSelector.newBuilder()
           .setSid(SID))
       .setDisplayItem(ListItem.newBuilder()
@@ -37,7 +39,12 @@ public class ProximityCalculatorTest {
   @Before
   public void setup() {
     SQLWrapper.disable();
-    PositionMapping.injectMappingForTest(SID, "Bla", LNG, LAT, 0);
+  }
+
+  private ProximityCalculator forRequest(SmartRequest request) {
+    positionQuery =
+        TestUtil.forTest(PositionMapping.createForTest(SID, "Bla", LNG, LAT, 0));
+    return new ProximityCalculator(request, positionQuery);
   }
 
   @After
@@ -57,13 +64,13 @@ public class ProximityCalculatorTest {
   private void assertFilledWith(int secondsLeft, Position position,
       ProximityAssessment proximity) {
     builder.getDisplayItemBuilder().setSecondsLeft(secondsLeft);
-    calculator = new ProximityCalculator(SmartRequest.newBuilder()
+    calculator = forRequest(SmartRequest.newBuilder()
         .setDeviceData(SelectionDeviceData.newBuilder()
             .setPosition(position)).build());
     builder.getDisplayItemBuilder().clearProximityAssessment();
     calculator.attachProximityDataToItem(builder);
     if (proximity != null) {
-      float distance = PositionQuery.getAndVerifyMapping(SID).getRealDistance(
+      float distance = positionQuery.getAndVerifyMapping(SID).getRealDistance(
           position.getLat(), position.getLng());
       float speed = distance / builder.getDisplayItem().getSecondsLeft();
       assertEquals(

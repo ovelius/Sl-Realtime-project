@@ -3,23 +3,22 @@ package se.poochoo.testing;
 import org.junit.Ignore;
 import org.junit.Test;
 
-import se.locutus.proto.Messages.RequestHeader;
 import se.locutus.util.Debug;
-import se.poochoo.DepartureFetcher;
-import se.poochoo.DepartureSelector;
-import se.poochoo.DeviationsHandler;
+import se.poochoo.PooChooModule;
 import se.poochoo.SmartRequestHandler;
-import se.poochoo.StopSelector;
 import se.poochoo.proto.Messages.SearchQuery;
 import se.poochoo.proto.Messages.SelectionDeviceData;
+import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartRequestHeader;
-import se.poochoo.proto.Messages.SelectionDeviceData.Position;
+
+import com.google.inject.Guice;
 
 public class ProdTest {
 
-  private SmartRequestHandler handler = new SmartRequestHandler(
-      new StopSelector(), new DepartureFetcher(), new DepartureSelector(), new DeviationsHandler());
+  private final SmartRequestHandler handler = 
+      Guice.createInjector(new PooChooModule())
+      .getInstance(SmartRequestHandler.class);
 
   @Ignore
   @Test

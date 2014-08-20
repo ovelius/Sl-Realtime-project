@@ -13,31 +13,32 @@ import org.junit.Before;
 import org.junit.Test;
 
 import se.locutus.connection.DocumentManager;
-import se.locutus.db.PositionQuery;
 import se.locutus.db.PositionMapping;
+import se.locutus.db.PositionQuery;
 import se.locutus.db.SQLWrapper;
 import se.locutus.departuredata.Departure;
+import se.locutus.testing.TestUtil;
 import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 import se.locutus.util.DepartureStatistics;
-import se.poochoo.DepartureFetcher;
-import se.poochoo.DepartureSelector;
-import se.poochoo.DeviationsHandler;
+import se.poochoo.PooChooModule;
 import se.poochoo.SmartRequestHandler;
-import se.poochoo.StopSelector;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
+import se.poochoo.proto.Messages.ListItem.TrafficType;
 import se.poochoo.proto.Messages.SelectionDeviceData;
+import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 import se.poochoo.proto.Messages.SelectionUserData;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartRequestHeader;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.StopDataSelector;
-import se.poochoo.proto.Messages.ListItem.TrafficType;
-import se.poochoo.proto.Messages.SelectionDeviceData.Position;
+
+import com.google.inject.AbstractModule;
+import com.google.inject.Guice;
 
 public class PooChooRankingTest {
 
@@ -66,13 +67,19 @@ public class PooChooRankingTest {
     String mockTime = "2011-12-10T23:50:00";
     long currentTime = Departure.TIMESTAMP.parse(mockTime).getTime();
     Clock.setTimeForTest(currentTime);
-    handler = new SmartRequestHandler(
-        new StopSelector(), new DepartureFetcher(), new DepartureSelector(), new DeviationsHandler());
+    handler = Guice.createInjector(new AbstractModule() {
+      @Override
+      protected void configure() {
+        install(new PooChooModule());
+       // bind(DepartureFetcher.class).toInstance(new TestUtil.TestFetcher());
+        bind(PositionQuery.class).toInstance(TestUtil.forTest(
+            PositionMapping.createForTest(1000, "TestStop1", 19.2, 18.0, 1),
+            PositionMapping.createForTest(1001, "TestStop2", LNG, LAT, 1)));
+
+      }
+    }).getInstance(SmartRequestHandler.class);
     DepartureStatistics.setEnabled(false);
-    PositionQuery.clear();
     SQLWrapper.disable();
-    PositionMapping.injectMappingForTest(1000, "TestStop1", 19.2, 18.0, 1);
-    PositionMapping.injectMappingForTest(1001, "TestStop2", LNG, LAT, 1);
   }
 
   @After

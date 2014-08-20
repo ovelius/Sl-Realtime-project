@@ -21,23 +21,19 @@ import se.locutus.util.Content;
 import se.locutus.util.Debug;
 import se.locutus.util.Stat;
 
+import com.google.inject.Inject;
 import com.google.inject.Singleton;
 
 @Singleton
 public class TripSerlvet extends HttpServlet {
   private static final long serialVersionUID = 1L;
-  private final MessageRPC messages;
+  @Inject
+  private MessageRPC messages;
+  @Inject
+  private PositionQuery positionQuery;
+  @Inject
+  private SyncrhonousTripFetcher fetcher;
 
-  /**
-   * @see HttpServlet#HttpServlet()
-   */
-  public TripSerlvet() {
-    messages = new MessageRPC();
-  }
-  public static SyncrhonousTripFetcher getFetcher() {
-    return fetcher;
-  }
-  private static final SyncrhonousTripFetcher fetcher = new SyncrhonousTripFetcher();
   /**
    * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
    */
@@ -62,12 +58,12 @@ public class TripSerlvet extends HttpServlet {
 
     if (lat != 0.0) {
       if (from == -1)
-        list = PositionQuery.findByCoordinates(lat, lng, acc , walkD+Math.max(acc/2, 200) );
+        list = positionQuery.findByCoordinates(lat, lng, acc); //  walkD+Math.max(acc/2, 200) 
       else {
         list = new ArrayList<PositionMapping>();
-        list.add(PositionQuery.getAndVerifyMapping(from));
+        list.add(positionQuery.getAndVerifyMapping(from));
       }
-      PositionMapping dst = PositionQuery.getAndVerifyMapping(toSid);
+      PositionMapping dst = positionQuery.getAndVerifyMapping(toSid);
 
       if( list == null || list.size() == 0) {
         Content.noStopClose(map);

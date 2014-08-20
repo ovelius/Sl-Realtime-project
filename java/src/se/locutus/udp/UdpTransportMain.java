@@ -13,14 +13,8 @@ import se.locutus.proto.Messages.ResponseData;
 import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 import se.locutus.util.Stat;
-import se.poochoo.DepartureFetcher;
-import se.poochoo.DepartureSelector;
-import se.poochoo.DeviationsHandler;
-import se.poochoo.SmartRequestHandler;
-import se.poochoo.StopSelector;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
-import se.poochoo.proto.Messages.SmartResponse;
 
 public class UdpTransportMain {
 
@@ -28,8 +22,7 @@ public class UdpTransportMain {
   private static final int THREAD_COUNT = 30;
   private final TransportThreadPool threadPool;
   private final UdpProtoSocket udpTransport;
-  private List<RPCRemote> registeredHandlers;
-  private SmartRequestHandler smartRequestHandler;
+  private final List<RPCRemote> registeredHandlers;
 
   public UdpTransportMain() throws SocketException {
     this(THREAD_COUNT, LISTEN_PORT);
@@ -46,9 +39,6 @@ public class UdpTransportMain {
     for (RPCRemote handler : handlers) {
       registeredHandlers.add(handler);
     }
-    // TODO: Don't construct inline.
-    smartRequestHandler = new SmartRequestHandler(
-        new StopSelector(), new DepartureFetcher(), new DepartureSelector(), new DeviationsHandler());
     threadPool.start();
   }
 
@@ -65,7 +55,7 @@ public class UdpTransportMain {
         if (request.hasRequestData()) {
           handleAsRegularRequest(request);
         } else if (request.hasSmartRequestData()) {
-          handleAsSmartRequest(request);
+          throw new RuntimeException("Not implemented");
         }
       }
       return false;
@@ -90,11 +80,5 @@ public class UdpTransportMain {
       udpTransport.sendResponse(request.getHeader(), responseBuilder.build());
     }
 
-    private void handleAsSmartRequest(RequestDataWrapper request) {
-      Debug.print(this.getClass(), "Handling SmartRequest:\n" + request);
-      SmartResponse response = smartRequestHandler.handle(request.getSmartRequestData());
-      Debug.print(this.getClass(), "SmartResponse:\n" + response);
-      udpTransport.sendResponse(request.getHeader(), response);
-    }
   }
 }

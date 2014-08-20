@@ -5,15 +5,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import com.google.common.collect.Sets;
-import com.google.inject.Inject;
-
 import se.locutus.SynchronousDataFetcher;
+import se.locutus.departuredata.StopDepartureData;
 import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
 import se.locutus.util.Stat;
-import se.poochoo.DepartureFetcher.StopDepartures;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
@@ -23,6 +20,11 @@ import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.SmartResponseHeader;
 
+import com.google.common.collect.Sets;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+
+@Singleton
 public class SmartRequestHandler {
 
   private static SmartRequestHandler instance;
@@ -35,17 +37,20 @@ public class SmartRequestHandler {
   private final DepartureFetcher departureFetcher;
   private final DepartureSelector departureSelector;
   private final DeviationsHandler deviationsHandler;
+  private final ProximityCalculator proximityCalculator;
 
   @Inject
   public SmartRequestHandler(
       StopSelector stopSelector,
       DepartureFetcher departureFetcher,
       DepartureSelector departureSelector,
-      DeviationsHandler deviationsHandler) {
+      DeviationsHandler deviationsHandler,
+      ProximityCalculator proximityCalculator) {
     this.stopSelector = stopSelector;
     this.departureFetcher = departureFetcher;
     this.departureSelector = departureSelector;
     this.deviationsHandler = deviationsHandler;
+    this.proximityCalculator = proximityCalculator;
     instance = this;
   }
 
@@ -88,7 +93,7 @@ public class SmartRequestHandler {
     Debug.printFormat(getClass(), "Selected stops %s", stopsToLoadDeparturesFrom);
 
     // Load the departures from the stops we selected.
-    Map<Long, StopDepartures> allDepartures =
+    Map<Integer, StopDepartureData> allDepartures =
         departureFetcher.getDeparturesFor(
             stopsToLoadDeparturesFrom,
             searchQuery,
@@ -103,7 +108,6 @@ public class SmartRequestHandler {
         allDepartures, request, debug); 
 
     // Finally build the response.
-    ProximityCalculator proximityCalculator = new ProximityCalculator(request);
     Set<DataSelector> uniqueSelectors = Sets.newHashSet();
     int maxItems = VariableValues.getCurrentScoreFor(Variable.MAX_LIST_ITEMS);
     for (SmartListData.Builder smartListDataItem : sortedListData) {
