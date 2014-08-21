@@ -8,8 +8,8 @@ import org.json.JSONObject;
 
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.ExceptionTracker;
-import se.poochoo.ColorAdapter;
 
+@Deprecated
 public class DepartureJSON extends Departure {
 
   public DepartureJSON(JSONObject json,
@@ -18,7 +18,7 @@ public class DepartureJSON extends Departure {
 
     Destination = json.getString("Destination");
     LineNumber = json.optString("LineNumber");
-    color = ColorAdapter.getColorFromDepartureProperties(trafficType, json.optString("TransportMode"));
+    //color = ColorAdapter.getColorFromDepartureProperties(trafficType, json.optString("TransportMode"));
     if (LineNumber == null) {
       LineNumber = String.valueOf(json.getInt("LineNumber"));
     }

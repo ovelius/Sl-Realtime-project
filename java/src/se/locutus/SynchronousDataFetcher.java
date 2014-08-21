@@ -140,16 +140,13 @@ public class SynchronousDataFetcher {
     Departures deps = cache.get(sid);
     if (deps == null) {
       Statistics.report("departureCacheMissLoadNew");
-      Stat.miss();
       return fetchFromRemoteServer(sid);
     } else if (metro && ((MetroDepartures)deps).hasExpired(index) ||
               (!metro && deps.hasExpired(dep))) {
       Statistics.report("departureCacheMiss");
-      Stat.miss();
       return fetchFromRemoteServer(sid);
     } else {
       Statistics.report("departureCacheHit");
-      Stat.hit();
       return deps;
     }
   }
@@ -159,15 +156,12 @@ public class SynchronousDataFetcher {
     Departures deps = cache.get(sid);
     if (deps == null) {
       Statistics.report("departureCacheMissLoadNew");
-      Stat.miss();
       return fetchFromRemoteServer(sid);
     } else if (deps.hasExpired(selectors)) {
       Statistics.report("departureCacheMiss");
-      Stat.miss();
       return fetchFromRemoteServer(sid);
     } else {
       Statistics.report("departureCacheHit");
-      Stat.hit();
       return deps;
     }
   }
@@ -225,11 +219,11 @@ public class SynchronousDataFetcher {
   private Departures createDepartures(long sid) {
     try {
       if (metro) {
-        MetroDepartures departures = new MetroDeparturesJSON(sid, positionQuery);
-        maybeTransferMetroDepartures((MetroDepartures) cache.get(sid), departures);
-        return departures;
+  ///      MetroDepartures departures = new MetroDeparturesJSON(sid, positionQuery);
+     //   maybeTransferMetroDepartures((MetroDepartures) cache.get(sid), departures);
+       // return departures;
       } else {
-        return new DeparturesJSON(sid, positionQuery);
+//        return new DeparturesJSON(sid, positionQuery);
       }
     } catch (Exception e) {
       ExceptionTracker.reportException(e);

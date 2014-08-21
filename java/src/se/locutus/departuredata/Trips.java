@@ -9,7 +9,6 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 import se.locutus.SyncrhonousTripFetcher;
-import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionMapping;
 import se.locutus.util.Clock;
 import se.locutus.util.Debug;
@@ -28,7 +27,7 @@ public class Trips {
 	public Trips(long from, long to, double lat, double lng) {
 	    
 	    	String uri = buildURI(from,to);
-	    	Document doc = DocumentManager.getInstance().getDocumentForUri(uri);
+	    	Document doc = null; // DocumentManager.getInstance().getDocumentForUri(uri);
 	    	Node main = doc.getElementsByTagName("HafasResponse").item(0); // get element
 	    	
 	    	NodeList nodes = main.getChildNodes();

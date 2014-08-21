@@ -6,7 +6,6 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.TrafficTypes.TrafficType;
@@ -16,11 +15,8 @@ import se.poochoo.Statistics;
 
 import com.google.common.collect.Lists;
 
+@Deprecated
 public class DeparturesJSON extends Departures {
-
-  public DeparturesJSON(long sid, PositionQuery positionQuery) throws JSONException {
-    this(sid, DocumentManager.getInstance().getDataForUri(buildUri(sid)), positionQuery);
-  }
 
   public DeparturesJSON(long sid, String jsonData, PositionQuery positionQuery) {
     super(sid, positionQuery);

@@ -2,6 +2,7 @@ package se.locutus.util;
 
 public class Clock {
 
+  @Deprecated
   public static long currentTimeMillis() {
     return timeForTest == null ? System.currentTimeMillis() : timeForTest;
   }

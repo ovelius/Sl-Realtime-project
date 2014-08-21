@@ -15,6 +15,7 @@ import se.locutus.util.ExceptionTracker;
 import se.poochoo.ColorAdapter;
 import se.poochoo.Statistics;
 
+@Deprecated
 public class Departure implements Comparable<Departure>{
 
   protected boolean realTime;
@@ -49,7 +50,7 @@ public class Departure implements Comparable<Departure>{
       } else if (name.equals("SiteId")) {
         SiteId = Integer.parseInt(n.getTextContent());
       } else if (name.equals("TransportMode")) {
-        color = ColorAdapter.getColorFromDepartureProperties(trafficType, n.getTextContent());
+        // color = ColorAdapter.getColorFromDepartureProperties(trafficType, n.getTextContent());
       } else if (name.equals("Destination")) {
         Destination = n.getTextContent();
       } else if (name.equals("LineNumber")) {

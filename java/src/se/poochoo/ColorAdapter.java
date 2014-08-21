@@ -1,29 +1,40 @@
 package se.poochoo;
 
 import se.locutus.db.TrafficTypes.TrafficType;
+import se.locutus.departuredata.DepartureData;
+import se.locutus.departuredata.MetroDepartureData;
 import se.poochoo.VariableValues.Variable;
 
 public class ColorAdapter {
 
   public static final int UNKNOWN_COLOR = 0x0;
 
-  public static int getColorFromDepartureProperties(TrafficType type, String TransportMode) {
+  public int colorFor(MetroDepartureData data) {
+    if (data instanceof DepartureData) {
+      return getColorFromDepartureProperties(data.getTrafficType());
+    }
+    return getColorForMetro(data.getGroupOfLine());
+  }
+
+  private int getColorFromDepartureProperties(TrafficType type) {
     if (type == TrafficType.TRAM) {
       return VariableValues.getCurrentScoreFor(Variable.TRAM_COLOR);
     }
     if (type == TrafficType.TRAIN) {
       return VariableValues.getCurrentScoreFor(Variable.TRAIN_COLOR);
     }
+    // TODO: What about buses?
+    /*
     if ("BLUEBUS".equals(TransportMode)) {
       return VariableValues.getCurrentScoreFor(Variable.BUS_COLOR_BLUE);
     }
     if ("BUS".equals(TransportMode)) {
       return VariableValues.getCurrentScoreFor(Variable.BUS_COLOR_RED);
-    }
+    } */
     return UNKNOWN_COLOR;
   }
 
-  public static int getColorForMetro(String GroupOfLine) {
+  private int getColorForMetro(String GroupOfLine) {
     if (GroupOfLine.contains("gröna")) {
       return VariableValues.getCurrentScoreFor(Variable.METRO_COLOR_GREEN);
     }

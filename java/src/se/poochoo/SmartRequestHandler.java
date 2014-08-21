@@ -1,16 +1,16 @@
 package se.poochoo;
 
+import java.time.Clock;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
-import se.locutus.SynchronousDataFetcher;
 import se.locutus.departuredata.StopDepartureData;
-import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
-import se.locutus.util.Stat;
+import se.locutus.util.TimedDataSample;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
@@ -20,6 +20,7 @@ import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.SmartResponseHeader;
 
+import com.google.common.base.Stopwatch;
 import com.google.common.collect.Sets;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
@@ -36,26 +37,26 @@ public class SmartRequestHandler {
   private final StopSelector stopSelector;
   private final DepartureFetcher departureFetcher;
   private final DepartureSelector departureSelector;
-  private final DeviationsHandler deviationsHandler;
   private final ProximityCalculator proximityCalculator;
+  private final TimedDataSample minuteSamples;
 
   @Inject
   public SmartRequestHandler(
       StopSelector stopSelector,
       DepartureFetcher departureFetcher,
       DepartureSelector departureSelector,
-      DeviationsHandler deviationsHandler,
-      ProximityCalculator proximityCalculator) {
+      ProximityCalculator proximityCalculator,
+      Clock clock) {
     this.stopSelector = stopSelector;
     this.departureFetcher = departureFetcher;
     this.departureSelector = departureSelector;
-    this.deviationsHandler = deviationsHandler;
     this.proximityCalculator = proximityCalculator;
-    instance = this;
+    minuteSamples = new TimedDataSample(
+        clock, 120, TimeUnit.MINUTES.toMillis(1));
   }
 
   public SmartResponse handle(SmartRequest request) {
-    long startTime = Clock.currentTimeMillis();
+    Stopwatch watch = Stopwatch.createStarted();
     int requestId = request.getRequestHeader().getId();
     Statistics.reportApi(request.getRequestHeader().getApi());
 
@@ -73,14 +74,8 @@ public class SmartRequestHandler {
       exception.printStackTrace();
       builtResponse = response.build();
     }
-    // TODO: Make this nicer.
-    if (builtResponse != null
-        && builtResponse.getListDataCount() == 0
-        && SynchronousDataFetcher.getFailureRate() > 80.0d) {
-      throw new RuntimeException("Sl is down?");
-    }
-    // Collect response time.
-    Stat.pooChooResponseTime(Clock.currentTimeMillis() - startTime);
+    watch.stop();
+    minuteSamples.collect(watch.elapsed(TimeUnit.MILLISECONDS) / 1000.0);
     return builtResponse;
   }
 
@@ -126,9 +121,10 @@ public class SmartRequestHandler {
         }
         uniqueSelectors.add(smartListDataItem.getSelector());
       }
-      if (VariableValues.getEnabledState(Variable.POPULATE_WITH_DEVIATION_DATA)) {
-        deviationsHandler.addDeviationMessage(smartListDataItem);
-      }
+      // TODO.
+      // if (VariableValues.getEnabledState(Variable.POPULATE_WITH_DEVIATION_DATA)) {
+      //  deviationsHandler.addDeviationMessage(smartListDataItem);
+      // }
       ProximityAssessment proximity = proximityCalculator.attachProximityDataToItem(smartListDataItem);
       // Maybe remove stuff that the user can't possible make it to. 
       if (VariableValues.getEnabledState(Variable.REMOVE_IMPOSSIBLE_DEPARTURES) &&

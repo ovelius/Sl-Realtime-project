@@ -9,6 +9,7 @@ import se.locutus.db.TrafficTypes;
 import se.locutus.util.Clock;
 import se.locutus.util.Content;
 
+@Deprecated
 public class MetroDepartures extends Departures {
   public MetroDepartures(long sid, PositionQuery positionQuery) {
     super(sid, positionQuery);

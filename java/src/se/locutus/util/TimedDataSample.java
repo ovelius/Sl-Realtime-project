@@ -4,19 +4,20 @@ import java.util.Iterator;
 import java.util.LinkedList;
 
 public class TimedDataSample {
-  private final int MaxSize;
-  private final long CollectTime;
+  private final java.time.Clock clock;
+  private final int maxSize;
+  private final long collectTimeMillis;
 
   private String event = null;
   private int count = 0;
   private long nextReset;
   private double avg = 0.0;
 
-  private LinkedList<Entry<Double>> samples = new LinkedList<Entry<Double>>();
+  private final LinkedList<Entry<Double>> samples = new LinkedList<Entry<Double>>();
 
   private void AddSample() {
-    long overTime = Clock.currentTimeMillis() - nextReset;
-    int dummySamples = (int)(overTime / CollectTime);
+    long overTime = clock.millis() - nextReset;
+    int dummySamples = (int)(overTime / collectTimeMillis);
     Entry<Double> e;
     while (dummySamples-- > 0) {
       e = new Entry<Double>(0, 0.0);
@@ -31,17 +32,18 @@ public class TimedDataSample {
       e.event = event;
 
     samples.addFirst(e);
-    while (samples.size() > MaxSize) {
+    while (samples.size() > maxSize) {
       samples.removeLast();
     }
     event = null;
-    this.nextReset = Clock.currentTimeMillis() + CollectTime - overTime;
+    this.nextReset = clock.millis() + collectTimeMillis - overTime;
   }
 
-  public TimedDataSample(int MaxSize, long CollectTime) {
-    this.MaxSize = MaxSize;
-    this.CollectTime = CollectTime;
-    this.nextReset = Clock.currentTimeMillis() + CollectTime;
+  public TimedDataSample(java.time.Clock clock, int MaxSize, long collectTimeMillis) {
+    this.clock = clock;
+    this.maxSize = MaxSize;
+    this.collectTimeMillis = collectTimeMillis;
+    this.nextReset = clock.millis() + collectTimeMillis;
   }
 
   public Entry<Double> getFirstSample() {
@@ -51,18 +53,18 @@ public class TimedDataSample {
       return null;
   }
 
-  public synchronized boolean Collect(double sample) {
-    if (Clock.currentTimeMillis() > nextReset) {
+  public synchronized boolean collect(double sampleSeconds) {
+    if (clock.millis() > nextReset) {
       AddSample();
-      avg = sample;
+      avg = sampleSeconds;
       count = 1;
       return true;
     } else {
-      avg += (sample-avg) / (++count);
+      avg += (sampleSeconds-avg) / (++count);
       return false;
     }
   }
-  
+
   public void addEvent(String event) {
     this.event = event;
   }
@@ -70,7 +72,15 @@ public class TimedDataSample {
   public Iterator<Entry<Double>> getIterator() {
     return samples.iterator();
   }
-  
+
+  public double getCurrentAverage() {
+    return avg;
+  }
+
+  public int getCurrentCount() {
+    return count;
+  }
+
   @Override
   public String toString() {
     Entry<Double> e = samples.size() > 0 ? samples.getFirst() : null;

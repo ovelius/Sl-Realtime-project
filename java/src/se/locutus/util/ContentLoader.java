@@ -15,9 +15,9 @@ import org.apache.http.impl.client.DefaultHttpClient;
 import org.apache.http.message.BasicNameValuePair;
 import org.apache.http.protocol.HTTP;
 
-
+@Deprecated
 public class ContentLoader {
-  private DefaultHttpClient httpclient; 
+  private final DefaultHttpClient httpclient; 
 
   public String postToUrl(String url,boolean saveData, boolean getLocation, Map<String,String> parameters){
     try {

@@ -4,11 +4,10 @@ import java.util.HashMap;
 
 import se.locutus.departuredata.Trips;
 import se.locutus.util.Debug;
-import se.locutus.util.Stat;
 
 public class SyncrhonousTripFetcher {
-	private HashMap<String, Object> locks = new HashMap<String,Object>();
-	private HashMap<String, Trips> cache = new HashMap<String, Trips>();
+	private final HashMap<String, Object> locks = new HashMap<String,Object>();
+	private final HashMap<String, Trips> cache = new HashMap<String, Trips>();
 	
 	
 
@@ -28,13 +27,10 @@ public class SyncrhonousTripFetcher {
 	public Trips get(long from,long to, double lat, double lng) {
 		Trips deps = cache.get( getKey(from,to) );
 		if( deps == null) {
-			Stat.miss();
 			return fetch(from, to, lat,lng);
 		} else if( deps.hasExpired() ) {
-			Stat.miss();
 			return fetch(from, to, lat,lng);
 		} else  {
-			Stat.hit();
 			return deps;
 		}
 	}
@@ -64,7 +60,6 @@ public class SyncrhonousTripFetcher {
 				return null;
 			}
 		} else {
-			Stat.thread();
 			synchronized(o) {
 				try {
 					o.wait(5000);

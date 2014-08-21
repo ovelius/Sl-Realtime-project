@@ -54,5 +54,9 @@ public class DepartureData extends MetroDepartureData {
   public Instant getExpectedDateTime() {
     return ExpectedDateTime;
   }
-  
+
+  @Override
+  public boolean isRealtime() {
+    return !TimeTabledDateTime.equals(ExpectedDateTime);
+  }
 }

@@ -5,6 +5,7 @@ import java.io.InputStream;
 import java.net.SocketException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.concurrent.TimeUnit;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
@@ -12,20 +13,18 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import se.locutus.DepartureRPC;
-import se.locutus.DeviationsRPC;
 import se.locutus.MessageRPC;
 import se.locutus.MetroRPC;
 import se.locutus.PositionRPC;
 import se.locutus.connection.RPCRemote;
 import se.locutus.db.SQLWrapper;
 import se.locutus.udp.UdpTransportMain;
-import se.locutus.util.Clock;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
-import se.locutus.util.Stat;
 import se.poochoo.UserFeedbackHandler;
 import se.poochoo.proto.Messages.SmartResponse;
 
+import com.google.common.base.Stopwatch;
 import com.google.inject.Inject;
 import com.google.inject.Injector;
 import com.google.inject.Provider;
@@ -60,7 +59,6 @@ public class Fetcher extends HttpServlet {
     Fetcher.injector = injector;
     mInstance = this;
     rpcBundle = new RpcBundle(
-        injector.getInstance(DeviationsRPC.class),
         injector.getInstance(PositionRPC.class),
         injector.getInstance(MessageRPC.class),
         injector.getInstance(MetroRPC.class),
@@ -104,7 +102,7 @@ public class Fetcher extends HttpServlet {
   @Override
   protected void doGet(HttpServletRequest request,
       HttpServletResponse response) throws ServletException, IOException {
-    long time = Clock.currentTimeMillis();
+    Stopwatch watch = Stopwatch.createStarted();
     HashMap<String, Object> map = new HashMap<String,Object>();
 
     if(rpcBundle.parseMessage(request, response, map)) {
@@ -116,9 +114,10 @@ public class Fetcher extends HttpServlet {
       return;
     }
     boolean small = request.getParameter("sm") != null;
-    long ttime = (Clock.currentTimeMillis()-time);
-    Debug.printFormat(getClass(), "request served in %s ms ", ttime);
-    Stat.responseTime(ttime);
+    watch.stop();
+    Debug.printFormat(getClass(),
+        "request served in %s ms ",
+        watch.elapsed(TimeUnit.MILLISECONDS));
     writeResponse(request, response, map, small);  
   }
 

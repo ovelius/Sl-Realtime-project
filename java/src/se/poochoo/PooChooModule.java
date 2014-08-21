@@ -3,7 +3,6 @@ package se.poochoo;
 import java.net.URI;
 
 import se.locutus.GenericDataLoadingCache;
-import se.locutus.SynchronousDataFetcher;
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionQuery;
 import se.locutus.departuredata.StopDepartureData;
@@ -17,7 +16,6 @@ import com.google.common.base.Function;
 import com.google.inject.AbstractModule;
 import com.google.inject.Key;
 import com.google.inject.TypeLiteral;
-import com.google.inject.name.Names;
 
 public class PooChooModule extends AbstractModule {
 
@@ -39,12 +37,5 @@ public class PooChooModule extends AbstractModule {
 
    bind(HTTP_LOADER_KEY).to(ConnectionPooledHttpDataLoader.class);
    //ConnectionPooledHttpDataLoader
-
-   // Old bindings.
-   bind(SynchronousDataFetcher.class).toInstance(
-       new SynchronousDataFetcher(false, positionQuery));
-   bind(SynchronousDataFetcher.class)
-       .annotatedWith(Names.named("metro")).toInstance(
-           new SynchronousDataFetcher(true, positionQuery));
    }
 }

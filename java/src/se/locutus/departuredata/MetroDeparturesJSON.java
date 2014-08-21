@@ -4,16 +4,12 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionQuery;
 import se.locutus.util.Constants;
 import se.poochoo.Statistics;
 
+@Deprecated
 public class MetroDeparturesJSON extends MetroDepartures {
-
-  public MetroDeparturesJSON(long sid, PositionQuery positionQuery) throws JSONException {
-    this(sid, DocumentManager.getInstance().getDataForUri(buildURI(sid)), positionQuery);
-  }
 
   public MetroDeparturesJSON(Long sid, String jsonData, PositionQuery positionQuery) throws JSONException {
     super(sid, positionQuery);

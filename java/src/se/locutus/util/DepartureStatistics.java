@@ -126,7 +126,7 @@ public class DepartureStatistics extends Thread {
       return; 
     }
 
-    deviationSamples.Collect(absdiff/1000.0);
+    deviationSamples.collect(absdiff/1000.0);
     DeviationTemp dt = new DeviationTemp(siteId, lineDef,scheduledTime, absdiff);
     deviations.put(siteId+"_"+lineDef+"_"+expected, dt);
     if(deviations.size() > FLUSH_SIZE) {

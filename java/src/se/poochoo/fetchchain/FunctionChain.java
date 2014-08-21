@@ -10,11 +10,16 @@ import com.google.inject.Inject;
 import com.google.inject.Provider;
 
 public class FunctionChain implements Function<Integer, StopDepartureData> {
-  private final AbstractChainedFunction chain;
+  private final AbstractChainedFunction<Integer, StopDepartureData> chain;
 
   @Inject
-  public FunctionChain(DepartureDataLoaderFunction loaderFunction) {
-    this.chain = new StopTrafficTypeAnnotatorFunction().chain(loaderFunction);
+  public FunctionChain(
+      DepartureDataLoaderFunction loaderFunction,
+      LoadTimeReporterFunction loadTimeFunction,
+      StopTrafficTypeAnnotatorFunction stopTrafficTypeFunction) {
+    chain = stopTrafficTypeFunction
+        .chain(loadTimeFunction
+            .chain(loaderFunction));
   }
 
   @Override

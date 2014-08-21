@@ -8,7 +8,6 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import se.locutus.connection.DocumentManager;
 import se.locutus.util.Clock;
 import se.poochoo.Statistics;
 
@@ -16,16 +15,13 @@ import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 
+@Deprecated
 public class DeviationJSONData {
 
   private static String URI = "/sl/storningsinfo/GetAllDeviationsRawData.json?key=b52db5ccd8492ad02d646693881be0ae";
-  private Map<Long, Map<Integer, DeviationJSON>> deviationsMap = Maps.newHashMap();
-  private List<DeviationJSON> deviations = Lists.newArrayList();
-  private long created;
-
-  public DeviationJSONData() throws JSONException, ParseException {
-    this(DocumentManager.getInstance().getDataForUri(URI));
-  }
+  private final Map<Long, Map<Integer, DeviationJSON>> deviationsMap = Maps.newHashMap();
+  private final List<DeviationJSON> deviations = Lists.newArrayList();
+  private final long created;
 
   public DeviationJSONData(String data) throws JSONException, ParseException {
     JSONObject root = new JSONObject(data);

@@ -12,9 +12,28 @@ import se.poochoo.Adapters;
 import se.poochoo.proto.Messages.DataSelector;
 
 import com.google.common.base.Function;
+import com.google.common.base.Predicate;
+import com.google.common.collect.ImmutableSet;
 import com.google.inject.Inject;
 
 public class Functions {
+
+  /**
+   * Predicate for checking if MetroDepartureData matches a set of departure strings
+   * such as "95 Frihamnen".
+   */
+  public static final class MatchesDepartureString implements Predicate<MetroDepartureData>{
+    private final ImmutableSet<String> departureString;
+    public MatchesDepartureString(ImmutableSet<String> departureStrings) {
+      this.departureString = departureStrings;
+    }
+
+    @Override
+    public boolean apply(MetroDepartureData data) {
+      return departureString.contains(
+          String.format("%s %s", data.getLineNumber(), data.getDestination()));
+    }
+  }
 
   /**
    * Function that just grabs the hash from a DataSelector.

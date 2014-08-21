@@ -21,15 +21,18 @@ public class Adapter {
   private final SecondsUntilDepartureFunction secondsFunction;
   private final SecondsSinceLoaded secondsLoadTimeFunction;
   private final HoursMinuteFormat hourMinuteFormat;
+  private final ColorAdapter colorAdapter;
 
   @Inject
   public Adapter(
       SecondsUntilDepartureFunction secondsFunction,
       SecondsSinceLoaded secondsLoadTimeFunction,
-      HoursMinuteFormat hourMinuteFormat) {
+      HoursMinuteFormat hourMinuteFormat,
+      ColorAdapter colorAdapter) {
     this.secondsFunction = secondsFunction;
     this.secondsLoadTimeFunction = secondsLoadTimeFunction;
     this.hourMinuteFormat = hourMinuteFormat;
+    this.colorAdapter = colorAdapter;
   }
 
   public ImmutableList<SmartListData.Builder> getAllFrom(
@@ -55,12 +58,12 @@ public class Adapter {
     return SmartListData.newBuilder()
         .setSelector(dataSelectorForDeparture(data.getSiteId(), data))
         .setDisplayItem(ListItem.newBuilder()
-           // .setDepartureColor(departure.getColor())
+            .setDepartureColor(colorAdapter.colorFor(data))
             .setStopName(data.getStopAreaName())
             .setTrafficType(data.getTrafficType().trafficTypeProto)
             .setDepartureName(Functions.DEPARTURE_NAME.apply(data))
             .setDepartureTime(departureTime)
-           // .setRealtime(departure.isRealTime())
+            .setRealtime(data.isRealtime())
             .setSecondsLeft(secondsLeft.intValue()));
   }
 

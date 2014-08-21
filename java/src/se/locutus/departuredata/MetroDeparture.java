@@ -9,8 +9,8 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 import se.locutus.util.Clock;
-import se.poochoo.ColorAdapter;
 
+@Deprecated
 public class MetroDeparture extends Departure {
 
   protected String DisplayRow1 = "";
@@ -32,7 +32,7 @@ public class MetroDeparture extends Departure {
       if (n.getNodeName().equals("SiteId")) {
         SiteId = Integer.parseInt(n.getTextContent());
       } else if (n.getNodeName().equals("GroupOfLine")) {
-        color = ColorAdapter.getColorForMetro(n.getTextContent());
+        /// color = ColorAdapter.getColorForMetro(n.getTextContent());
       } else if (n.getNodeName().equals("DisplayRow1")) {
         DisplayRow1 = n.getTextContent();
       } else if( n.getNodeName().equals("DisplayRow2")) {

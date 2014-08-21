@@ -19,7 +19,7 @@ public class Content {
     response.setContentType("application/json");
   }
 	
-	public static void noTraffic(HashMap<String,Object> map) {
+	public static void noTraffic(Map<String,Object> map) {
 		map.put("min", "");
 		map.put("line1", "Ingen trafik");
 		map.put("line2", "Det går ingen trafik närmaste timmen.");

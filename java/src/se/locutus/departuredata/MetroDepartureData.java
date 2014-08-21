@@ -98,4 +98,7 @@ public class MetroDepartureData {
   public Instant getCreateTime() {
     return createTime;
   }
+  public boolean isRealtime() {
+    return false;
+  }
 }

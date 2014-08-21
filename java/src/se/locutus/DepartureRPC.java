@@ -12,15 +12,13 @@ import se.locutus.connection.RPCRemote;
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.RequestType;
 import se.locutus.proto.Messages.ResponseData;
-import se.locutus.servlets.Fetcher;
-import se.locutus.util.Debug;
+import se.poochoo.fetchchain.FunctionChain;
 
 import com.google.inject.Inject;
 
 public class DepartureRPC implements RPCRemote {
-
   @Inject
-  private SynchronousDataFetcher departureFetcher;
+  private FunctionChain functionChain;
 
   public static String[] getDeparturesFromRequest(HttpServletRequest request) {
     String d = request.getParameter("d");
@@ -56,7 +54,6 @@ public class DepartureRPC implements RPCRemote {
                    Integer.parseInt(request.getParameter("sec")) : 120;
       boolean rtonly = request.getParameter("rt") != null;
 
-      Debug.print(Fetcher.class,"loading..");
       if (departures == null || departures.length == 0) {
         departureFetcher.getAllDeparturesJSON(map, sid, rtonly);
       } else {
@@ -69,7 +66,7 @@ public class DepartureRPC implements RPCRemote {
 
   @Override
   public void getStatistics(Map<String, String> map,HttpServletRequest request, boolean write) {
-    this.departureFetcher.getStatistics(map);
+    
   }
 
   @Override

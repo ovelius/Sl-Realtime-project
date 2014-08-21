@@ -171,6 +171,13 @@ public class StopDepartureData {
     return departureData;
   }
 
+  public ImmutableList<MetroDepartureData> getAllData() {
+    return ImmutableList.<MetroDepartureData>builder()
+        .addAll(metroData)
+        .addAll(departureData)
+        .build();
+  }
+
   public ImmutableSetMultimap<Integer, MetroDepartureData> getMetroByGroupId() {
     return metroByGroupId;
   }
