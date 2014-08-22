@@ -12,7 +12,6 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
-import se.locutus.connection.DocumentManager;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.SQLWrapper;
@@ -58,7 +57,7 @@ public class PooChooRankingTest {
   private void mockNextDocumentFromFile(String fileName) {
     File sourceData = new File(fileName);
     assertTrue(sourceData.exists());
-    DocumentManager.mockNextDocumentWith(sourceData);
+ //   DocumentManager.mockNextDocumentWith(sourceData);
   }
 
   @Before

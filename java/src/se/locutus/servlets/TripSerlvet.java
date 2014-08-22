@@ -19,7 +19,6 @@ import se.locutus.departuredata.Trips;
 import se.locutus.util.Clock;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
-import se.locutus.util.Stat;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
@@ -103,7 +102,6 @@ public class TripSerlvet extends HttpServlet {
 
     long ttime = (Clock.currentTimeMillis()-time);
     Debug.print(TripSerlvet.class,"trip request served in "+ttime+" ms");
-    Stat.responseTime(ttime);
     response.getWriter().print(json);
   }
 

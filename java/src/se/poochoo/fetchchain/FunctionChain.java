@@ -19,7 +19,7 @@ public class FunctionChain implements Function<Integer, StopDepartureData> {
       StopTrafficTypeAnnotatorFunction stopTrafficTypeFunction) {
     chain = stopTrafficTypeFunction
         .chain(loadTimeFunction
-            .chain(loaderFunction));
+            .chain(loaderFunction)); // Leaf.
   }
 
   @Override

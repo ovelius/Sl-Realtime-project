@@ -17,13 +17,13 @@ public class DepartureStatistics extends Thread {
   private static boolean enabled = true;
   private static HashMap<String, DeviationTemp> deviations = new 
       HashMap<String, DeviationTemp>(); 
-  private HashMap<String, DeviationTemp> flushItems;
+  private final HashMap<String, DeviationTemp> flushItems;
   public static final long MINUTES = 5*60*1000;
-  private static TimedDataSample deviationSamples = new TimedDataSample(240, MINUTES);
+  // private static TimedDataSample deviationSamples = new TimedDataSample(240, MINUTES);
 
-  public static TimedDataSample getDeviationSamples() {
-    return deviationSamples;
-  }
+  // public static TimedDataSample getDeviationSamples() {
+  //   return deviationSamples;
+  // }
 
   public static void setEnabled(boolean enabled) {
     DepartureStatistics.enabled = enabled;
@@ -126,7 +126,7 @@ public class DepartureStatistics extends Thread {
       return; 
     }
 
-    deviationSamples.collect(absdiff/1000.0);
+    // deviationSamples.collect(absdiff/1000.0);
     DeviationTemp dt = new DeviationTemp(siteId, lineDef,scheduledTime, absdiff);
     deviations.put(siteId+"_"+lineDef+"_"+expected, dt);
     if(deviations.size() > FLUSH_SIZE) {

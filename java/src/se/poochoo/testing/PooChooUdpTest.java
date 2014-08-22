@@ -6,9 +6,6 @@ import static org.junit.Assert.assertTrue;
 
 import java.io.File;
 import java.io.IOException;
-import java.net.SocketException;
-import java.net.UnknownHostException;
-import java.text.ParseException;
 import java.util.List;
 
 import org.junit.After;
@@ -16,7 +13,6 @@ import org.junit.Before;
 import org.junit.Ignore;
 import org.junit.Test;
 
-import se.locutus.connection.DocumentManager;
 import se.locutus.db.SQLWrapper;
 import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.Departures;
@@ -27,20 +23,21 @@ import se.locutus.util.Debug;
 import se.locutus.util.DepartureStatistics;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
-import se.poochoo.proto.Messages.SelectionDeviceData;
-import se.poochoo.proto.Messages.ListItem.TrafficType;
 import se.poochoo.proto.Messages.ListItem;
+import se.poochoo.proto.Messages.ListItem.TrafficType;
+import se.poochoo.proto.Messages.SelectionDeviceData;
+import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 import se.poochoo.proto.Messages.SelectionUserData;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.SmartResponseHeader;
 import se.poochoo.proto.Messages.StopDataSelector;
-import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 
 public class PooChooUdpTest extends UdpProtoSocketTest {
 
   private UdpTransportMain udpTransportMain;
+  @Override
   @Before
   public void setUp() throws Exception {
     // Test against the real server ?
@@ -58,6 +55,7 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
     Thread.sleep(200);
   }
 
+  @Override
   @After
   public void tearDown() {
     super.tearDown();
@@ -69,7 +67,7 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
   private void mockNextDocumentFromFile(String fileName) {
     File sourceData = new File(fileName);
     assertTrue(sourceData.exists());
-    DocumentManager.mockNextDocumentWith(sourceData);
+   // DocumentManager.mockNextDocumentWith(sourceData);
   }
 
   @Test

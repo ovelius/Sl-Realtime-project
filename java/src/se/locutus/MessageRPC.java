@@ -41,9 +41,6 @@ public class MessageRPC implements RPCRemote {
       response.sendRedirect(m.getURL());
       return true;
     } else if(request.getParameter("a") != null){
-      if (SynchronousDataFetcher.getFailureRate() > 80.0d)  {
-        map.put("msg", "Problem med SL just nu");
-      } else {
         int api = Integer.parseInt(request.getParameter("a"));
         MessageTemp t = MessageTemp.getCurrentMessage();  
         Message m = getMessage(api);
@@ -52,7 +49,6 @@ public class MessageRPC implements RPCRemote {
         } else if( t != null ) {
           t.toJSON(map);
         }
-      }
     }
     return false;
   }

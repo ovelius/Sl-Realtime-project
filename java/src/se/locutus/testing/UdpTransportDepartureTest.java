@@ -12,7 +12,6 @@ import org.junit.Test;
 
 import se.locutus.DepartureRPC;
 import se.locutus.MetroRPC;
-import se.locutus.connection.DocumentManager;
 import se.locutus.db.SQLWrapper;
 import se.locutus.departuredata.Departures;
 import se.locutus.proto.Messages.RequestData;
@@ -46,7 +45,7 @@ public class UdpTransportDepartureTest extends UdpProtoSocketTest {
   private void mockNextDocumentFromFile(String fileName) {
     File sourceData = new File(fileName);
     assertTrue(sourceData.exists());
-    DocumentManager.mockNextDocumentWith(sourceData);
+   // DocumentManager.mockNextDocumentWith(sourceData);
   }
 
   @Test

@@ -27,6 +27,15 @@ public class Content {
 		map.put("notraffic", "true");
 	}
 	
+	public static void noTrafficMisconfigued(Map<String,Object> map) {
+    map.put("min", "");
+    map.put("line1", "Ingen trafik just nu");
+    map.put("line2", "Eller så kan din widget behöva konfigureras");
+    map.put("dataAge", "45");
+    map.put("notraffic", "true");
+  }
+  
+	
 	public static void missing(HttpServletResponse response) throws IOException {
 		response.getWriter().println("Gee, must've taken a wrong turn at Albuquerque!");
 	}

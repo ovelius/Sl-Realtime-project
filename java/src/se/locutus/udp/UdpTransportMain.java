@@ -10,9 +10,7 @@ import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.RequestDataWrapper;
 import se.locutus.proto.Messages.RequestType;
 import se.locutus.proto.Messages.ResponseData;
-import se.locutus.util.Clock;
 import se.locutus.util.Debug;
-import se.locutus.util.Stat;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
 
@@ -66,11 +64,9 @@ public class UdpTransportMain {
       ResponseData.Builder responseBuilder = ResponseData.newBuilder();
       responseBuilder.setId(data.getId());
       if (data.getRequestType() != RequestType.PING) {
-        long time = Clock.currentTimeMillis();
         for (RPCRemote handler : registeredHandlers) {
           handler.respondToProtoMessage(data, responseBuilder);
         }
-        Stat.responseTime(Clock.currentTimeMillis() - time);
       }
       String line1 = responseBuilder.getLine1();
       int maxLength = VariableValues.getCurrentScoreFor(Variable.LEGACY_MAX_LINE1_LENGTH);

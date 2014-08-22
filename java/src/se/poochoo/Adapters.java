@@ -2,9 +2,7 @@ package se.poochoo;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.Calendar;
 import java.util.Date;
-import java.util.GregorianCalendar;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -33,29 +31,6 @@ public class Adapters {
     return HHMM.format(new Date(ts));
   }
 
-  @VisibleForTesting
-  public static int minutesLeftFromTime(String hhmm, long baseTime) {
-    if (!hhmm.contains(":")) {
-      return 0;
-    }
-    Calendar calendar = new GregorianCalendar();
-    calendar.setTimeInMillis(baseTime);
-    calendar = new GregorianCalendar(
-        calendar.get(Calendar.YEAR),
-        calendar.get(Calendar.MONTH),
-        calendar.get(Calendar.DAY_OF_MONTH));
-    String[] hhmmSplit = hhmm.split(":");
-    int h = Integer.parseInt(hhmmSplit[0]);
-    int m = Integer.parseInt(hhmmSplit[1]);
-    calendar.add(Calendar.MINUTE, m);
-    calendar.add(Calendar.HOUR, h);
-    long actual = calendar.getTimeInMillis();
-    if (actual < baseTime) {
-      calendar.add(Calendar.HOUR, 24);
-      actual = calendar.getTimeInMillis();
-    }
-    return (int)(actual - baseTime) / 1000 / 60;
-  }
 
   public static String buildDepatureTime(long minutes, String hhmm) {
     StringBuilder sb = new StringBuilder();
@@ -84,7 +59,7 @@ public class Adapters {
     if (departure.minutesAvailable()) {
       minuteLeft = departure.getTickedMinutes(createTime);
     } else {
-      minuteLeft = minutesLeftFromTime(departure.timeMatch(), createTime);
+      minuteLeft = 0; //minutesLeftFromTime(departure.timeMatch(), createTime);
     }
     String hhmm = hoursAndMinutesFromTimeStamp(createTime + (minuteLeft * 1000 *60));
     String departureTime = buildDepatureTime(minuteLeft, hhmm);
@@ -134,7 +109,7 @@ public class Adapters {
     if (departure.minutesAvailable()) {
       minuteLeft = departure.getTickedMinutes(createTime);
     } else {
-      minuteLeft = minutesLeftFromTime(departure.timeMatch(), createTime);
+//      minuteLeft  = minutesLeftFromTime(departure.timeMatch(), createTime);
     }
     String hhmm = hoursAndMinutesFromTimeStamp(createTime + (minuteLeft * 1000 *60));
     String departureTime = buildDepatureTime(minuteLeft, hhmm);
@@ -178,7 +153,7 @@ public class Adapters {
       ListItem.Builder listItem = fromMatcher(m);
       String line1 = listItem.getDepartureName();
       departureTime = listItem.getDepartureTime();
-      int minutes = minutesLeftFromTime(departureTime, createTime);
+      int minutes = 0; // minutesLeftFromTime(departureTime, createTime);
       hhmm = departureTime;
       departureTime = buildDepatureTime(minutes, hhmm);
       addAfterChecks(list, SmartListData.newBuilder()

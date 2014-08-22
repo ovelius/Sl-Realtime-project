@@ -6,11 +6,14 @@ import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
 import se.poochoo.Statistics;
 
+import com.google.inject.Inject;
+
 public class StopTrafficTypeAnnotatorFunction
     extends AbstractChainedFunction<Integer, StopDepartureData> {
 
   private final PositionQuery positionQuery;
 
+  @Inject
   public StopTrafficTypeAnnotatorFunction(PositionQuery positionQuery) {
     this.positionQuery = positionQuery;
   }

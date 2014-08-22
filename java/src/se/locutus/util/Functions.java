@@ -1,14 +1,17 @@
 package se.locutus.util;
 
 import java.text.DateFormat;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
+import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
+import java.util.TimeZone;
 import java.util.concurrent.TimeUnit;
 
 import se.locutus.departuredata.DepartureData;
 import se.locutus.departuredata.MetroDepartureData;
-import se.poochoo.Adapters;
 import se.poochoo.proto.Messages.DataSelector;
 
 import com.google.common.base.Function;
@@ -89,34 +92,51 @@ public class Functions {
    */
   public static class SecondsUntilDepartureFunction
       implements Function<MetroDepartureData, Long> {
+    private final DateFormat HHMM;
+
     private final java.time.Clock clock;
+
     @Inject
     public SecondsUntilDepartureFunction(java.time.Clock clock) {
       this.clock = clock;
+      HHMM = new SimpleDateFormat("HH:mm");
+      // DateFormat will use system TimeZone. Should we change this?
+      // if (TimeZone.getTimeZone("CET").inDaylightTime(new Date(clock.millis()))) {
+      // }
+      HHMM.setTimeZone(TimeZone.getTimeZone("CET"));
     }
-    private Long secondsUntilDeparture(DepartureData data) {
-      return ChronoUnit.SECONDS.between(
-          data.getExpectedDateTime(), clock.instant());
-    }
-    private Long secondsUntilDeparture(MetroDepartureData data) {
+
+    private Long secondsUntilDeparture(MetroDepartureData data) throws ParseException {
       String displayTime = data.getDisplayTime();
-      int minutes = 0;
+      if (displayTime.equals("Nu")) {
+        return 0l;
+      }
       if (displayTime.endsWith(" min")) {
-        minutes = Integer.parseInt(displayTime.split(" ")[0]);
+        int minutes = Integer.parseInt(displayTime.split(" ")[0]);
+        return TimeUnit.MINUTES.toSeconds(minutes);
       }
       if (displayTime.contains(":")) {
-        minutes = Adapters.minutesLeftFromTime(
-            displayTime, clock.millis());
+        Instant now = clock.instant();
+        Instant parsed = HHMM.parse(displayTime).toInstant();
+        if (parsed.isBefore(clock.instant())) {
+          parsed = parsed.plus(Duration.ofDays(1));
+        }
+        return ChronoUnit.SECONDS.between(now, parsed);
       }
-      return TimeUnit.MINUTES.toSeconds(minutes);
+      throw new IllegalArgumentException("Invalid displayTime " + displayTime);
     }
 
     @Override
     public Long apply(MetroDepartureData data) {
       if (data instanceof DepartureData) {
-        return secondsUntilDeparture((DepartureData) data);
+        return ChronoUnit.SECONDS.between(
+            clock.instant(), ((DepartureData) data).getExpectedDateTime());
       }
-      return secondsUntilDeparture(data);
+      try {
+        return secondsUntilDeparture(data);
+      } catch (ParseException e) {
+        throw new RuntimeException(e);
+      }
     }
   };
 

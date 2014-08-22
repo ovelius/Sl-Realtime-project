@@ -1,23 +1,24 @@
 package se.poochoo;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeSet;
 
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
-import se.locutus.departuredata.Departure;
-import se.locutus.departuredata.Departures;
 import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
-import se.locutus.util.Clock;
 import se.locutus.util.Content;
 import se.locutus.util.Functions;
+import se.poochoo.comparators.DepartureDataComparator;
 
 import com.google.common.collect.FluentIterable;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
+import com.google.common.collect.ImmutableSetMultimap;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 import com.google.inject.Inject;
@@ -26,7 +27,14 @@ public class LegacyAdapter {
 
   @Inject
   private PositionQuery positionQuery;
+  @Inject
+  private Functions.SecondsUntilDepartureFunction secondsUntilDeparture;
+  @Inject
+  private DepartureDataComparator comparator;
 
+  /**
+   * Puts all departures stored in the stop in the key "allDep" 
+   */
   public void putAllDepartures(StopDepartureData data,
       Map<String, Object> map, boolean realtimeOnly) {
     ArrayList<String> departures = Lists.newArrayList();
@@ -45,51 +53,185 @@ public class LegacyAdapter {
     map.put("allDep", Lists.newArrayList(sortedDepartureSet));
   }
 
+  /**
+   * Format keys for showing in widget.
+   * @param data
+   * @param map
+   * @param dep
+   * @param small
+   * @param minsec
+   * @param tts
+   */
   public void getDeparturesMap(
       StopDepartureData data,
       Map<String, Object> map,
       String[] dep, boolean small, int minsec, String tts) {
-    int scale = 0;
-    long cTime = Clock.currentTimeMillis();
-
     ImmutableList<MetroDepartureData> filteredData = FluentIterable
         .from(data.getAllData())
         .filter(new Functions.MatchesDepartureString(ImmutableSet.copyOf(dep)))
-        .toList(); 
-    PositionMapping m = positionQuery.getAndVerifyMapping(data.getSid());
+        .toSortedList(comparator);
+    buildMapFromDepartureList(filteredData, map, small, minsec, tts);
+  }
 
+  private void buildMapFromDepartureList(
+      ImmutableList<MetroDepartureData> filteredData,
+      Map<String, Object> map,
+      boolean small, int minsec,
+      String tts) {
     if (filteredData.isEmpty()) {
       Content.noTraffic(map);
       return;
     }
 
-    if (dep.size() > 1) {
-      scale = dep.get(1).getMinute()-dep.get(0).getMinute();
-      scale = scale <=6 ? 6 : scale;
+    if (filteredData.size() > 1) {
+      long secondsBetween = secondsBetween(filteredData.get(0), filteredData.get(1));
+      map.put("scale", secondsBetween / 60);
     }
 
-      Departure dep1 = dep.get(0);
-      dep1.putLine1(map, this.createTime, cTime, small, minsec, tts);
+    putLine1(filteredData.get(0), map, small, minsec, tts);
 
-      StringBuilder line2 = new StringBuilder();
-      for (int i = 1; i<dep.size(); i++) {
-        if (i > 4) break;
-
-        line2.append( dep.get(i).toDisplayText(createTime, small));
-        if (i != dep.size()-1 && i != 4) {
-          if (small)
-            line2.append(",");
-          else
-            line2.append(",  ");
-        }
+    StringBuilder line2 = new StringBuilder();
+    for (int i = 1; i<filteredData.size(); i++) {
+      if (i > 4) break;
+      line2.append(toDisplayText(filteredData.get(i), small));
+      if (i != filteredData.size()-1 && i != 4) {
+        if (small)
+          line2.append(",");
+        else
+          line2.append(",  ");
       }
+    }
+    map.put("line2", line2);
+    map.put("dataAge", "0");
+  }
 
-      map.put("line2", line2);
-      if (scale != 0) {
-          map.put("scale", scale);
+  public void getMetroJSON(
+      StopDepartureData data,
+      HashMap<String, Object> map,
+      int index, boolean small, String tts) {
+    ImmutableSetMultimap<Integer, MetroDepartureData> metros = data.getMetroByGroupId();
+    if (index == -1) {
+      ArrayList<String> subwayNames = Lists.newArrayList();
+      ArrayList<Integer> sortedKeys = Lists.newArrayList(metros.keySet());
+      Collections.sort(sortedKeys);
+      for (Integer key : sortedKeys) {
+        subwayNames.add(String.format("'%s'", buildCombinedStringFrom(metros.get(key))));
       }
-      map.put("dataAge", "0");
-      return dep1;
+      map.put("subwayNames", subwayNames);
+    } else {
+      index++;
+      ImmutableSet<MetroDepartureData> items = metros.get(index);
+      if (items != null) {
+        buildMapFromDepartureList(ImmutableList.copyOf(items), map, small, 1, tts);
+      } else {
+        Content.noTraffic(map);
+      }
     }
   }
+
+  private String buildCombinedStringFrom(Collection<MetroDepartureData> items) {
+    StringBuilder sb = new StringBuilder();
+    for (MetroDepartureData item : items) {
+      sb.append(String.format("%s %s, ", item.getLineNumber(), item.getDestination()));
+    }
+    return sb.toString();
+  }
+
+  private void putLine1(MetroDepartureData data,
+      Map<String,Object> map,
+      boolean small, int minsec, String tts) {
+    map.put("min", getMinutes(data, small));
+    //  if (tts != null)
+    //  map.put("tts", this.getTTS(tts, map.get("min").toString()));
+    if (!small) {
+      map.put("line1", String.format("%s %s", data.getLineNumber(), data.getDestination()));
+    } else {
+      map.put("line1", data.getDestination());
+    }
+    if (data.isRealtime()) {
+      long seconds = secondsUntilDeparture.apply(data);
+      if (seconds < minsec && seconds > 0) {
+        if (small)
+          map.put("secs", String.format("%ss", seconds));
+        else
+          map.put("secs", String.format("%s sek", seconds));
+      }
+    }
+  }
+
+  private String getMinutes(MetroDepartureData data, boolean small) {
+    if (data.getDisplayTime().contains(":")) {
+      return data.getDisplayTime();
+    }
+    long minutes = secondsUntilDeparture.apply(data) / 60;
+    StringBuilder sb = new StringBuilder();
+    if (minutes == 0) {
+      return "Nu";
+    }
+    if (small) {
+      sb.append(String.format("%sm", minutes));
+    } else {
+      sb.append(String.format("%s min", minutes));
+    }
+    if (data.isRealtime()) {
+      sb.append(".");
+    }
+    return sb.toString();
+  }
+
+  private String toDisplayText(MetroDepartureData data, boolean small) {
+    String timeString = getMinutes(data, small);
+    return small
+        ? String.format("%s %s", data.getDestination(), timeString)
+        : String.format("%s %s %s", data.getLineNumber(), data.getDestination(), timeString);
+  }
+
+  private long secondsBetween(
+      MetroDepartureData departureData1,
+      MetroDepartureData departureData2) {
+    return secondsUntilDeparture.apply(departureData2)
+        - secondsUntilDeparture.apply(departureData1);
+  }
+
+  /*
+  public String getTTS(String lang, String min){
+    if( lang.equals("sv"))
+      return this.getSweTTS(min);
+    else if( lang.equals("en"))
+      return this.getEngTTS(min);
+    else
+      return this.getEngTTS(min);
+  }
+
+  public String getEngTTS(String min) {
+    if( this.minutes < 0) {
+      return "line "+this.LineNumber+" departs at "+this.DisplayTime.replace(":",  " ");
+    } else {
+      if( min.endsWith("m"))
+        min = min.substring(0,min.length()-1)+" minutes";
+      else
+        min = min.replace("min", "minutes").replace("Nu","now");
+
+      if( min.equals("now"))
+            return "line "+this.LineNumber+" departs "+min;
+          else
+            return "line "+this.LineNumber+" departs in "+min;
+    }
+  }
+
+  public String getSweTTS(String min) {
+    if( this.minutes < 0) {
+      return "linje "+this.LineNumber+" mot "+this.Destination+" avgår klockan "+this.DisplayTime.replace(":",  " och ");
+    } else {
+      if( min.endsWith("m"))
+        min = min.substring(0,min.length()-1)+" minuter";
+      else
+        min = min.replace("min", "minuter");
+
+      if( min.equals("Nu"))
+        return "linje "+this.LineNumber+" mot "+this.Destination+" avgår "+min;
+      else
+        return "linje "+this.LineNumber+" mot "+this.Destination+" avgår om "+min;
+    }
+  } */
 }

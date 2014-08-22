@@ -5,7 +5,6 @@ import java.net.URISyntaxException;
 import java.time.Clock;
 
 import se.locutus.departuredata.StopDepartureData;
-import se.locutus.util.Debug;
 import se.poochoo.net.DataLoader;
 
 import com.google.common.base.Function;
@@ -34,10 +33,7 @@ public class DepartureDataLoaderFunction implements Function<Integer, StopDepart
 
   @Override
   public StopDepartureData apply(Integer sid) {
-    long start = clock.millis();
     String data = getData(sid);
-    long elapsedInMs = clock.millis() - start;
-    Debug.printFormat(getClass(), "HTTP data loaded in %s millis", elapsedInMs);
     StopDepartureData stopDepartureData =
         new StopDepartureData(clock, sid, data);
     return stopDepartureData;

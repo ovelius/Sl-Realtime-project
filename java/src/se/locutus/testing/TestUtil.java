@@ -4,11 +4,15 @@ import static org.junit.Assert.assertTrue;
 
 import java.io.File;
 import java.time.Clock;
+import java.time.Instant;
 import java.util.Scanner;
+
+import org.json.JSONObject;
 
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
+import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
 
 public class TestUtil {
@@ -33,5 +37,15 @@ public class TestUtil {
       throws Exception {
     String data = fileContents("./testdata/realtimedepartures1002.json");
     return new StopDepartureData(clock, 1002, data);
+  }
+
+  public static MetroDepartureData departureDataWithDisplayTime(
+      String displayTime) throws Exception {
+    String jsonString = String.format(
+        "{StopAreaName:'', SiteId:0,JourneyDirection:0,GroupOfLine:'',LineNumber:'%s',Destination:'%s',DisplayTime:'%s',GroupOfLineId:2, TransportMode:'METRO'}",
+        "172",
+        "Somewhere",
+        displayTime);
+    return new MetroDepartureData(Instant.now(), new JSONObject(jsonString));
   }
 }
