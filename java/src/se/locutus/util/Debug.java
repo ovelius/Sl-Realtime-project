@@ -1,46 +1,10 @@
 package se.locutus.util;
 
-import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.Map;
-import java.util.TreeMap;
-
-import javax.servlet.http.HttpServletRequest;
-
-import se.locutus.connection.RPCStat;
 
 public class Debug {
 
-  private static ArrayList<RPCStat> stats = new ArrayList<RPCStat>();
-  public static void messageRPCs(HttpServletRequest req) {
-    TreeMap<String,String>stat = new TreeMap<String,String>();
-    for(RPCStat rpc : stats) {
-      rpc.getStatistics(stat, req, true);
-    }
-    if(req.getParameter("Debug") != null)
-    debug = "true".equals(req.getParameter("Debug"));
-  }
-  public static void addStat(RPCStat st) {
-    stats.add(st);
-  }
-  public static Map<String, TreeMap<String,String>> getAllStats(HttpServletRequest req) {
-    TreeMap<String, TreeMap<String,String>> data = new TreeMap<String, TreeMap<String,String>>();
-    for(RPCStat rpc : stats) {
-      TreeMap<String,String>stat = new TreeMap<String,String>();
-      if(rpc != null) {
-        rpc.getStatistics(stat, req, false);
-        data.put(rpc.getClass().getName(), stat);
-      }
-    }
-    data.put(ExceptionTracker.class.getSimpleName(), ExceptionTracker.getStatistics());
-
-    TreeMap<String,String>stat = new TreeMap<String,String>();
-    stat.put("_cmdDebug", ""+debug);
-    data.put(Debug.class.getName(), stat);
-    return data;
-  }
-
-  private static boolean debug = false;
+  private static boolean debug = true;
   public static final HashSet<String> debugOnly = new HashSet<String>();
 
   static {
