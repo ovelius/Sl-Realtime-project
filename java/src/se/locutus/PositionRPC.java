@@ -6,7 +6,6 @@ import java.util.HashMap;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import se.locutus.connection.RPCRemote;
 import se.locutus.db.PositionQuery;
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.ResponseData.Builder;

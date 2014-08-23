@@ -12,6 +12,7 @@ import org.json.JSONObject;
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
+import se.locutus.db.SQLWrapper;
 import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
 
@@ -22,7 +23,7 @@ public class TestUtil {
     for (PositionMapping mapping : mappings) {
       cache.put(mapping.getSid(), mapping);
     }
-    return new PositionQuery(cache);
+    return new PositionQuery(cache, new SQLWrapper());
   }
 
   @SuppressWarnings("resource")

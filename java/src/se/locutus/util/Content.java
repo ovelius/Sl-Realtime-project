@@ -35,6 +35,14 @@ public class Content {
     map.put("notraffic", "true");
   }
   
+	 public static void deprecated(Map<String,Object> map) {
+	    map.put("min", "");
+	    map.put("line1", "Function borttagen");
+	    map.put("line2", "Den här funktionen är borttagen tills vidare");
+	    map.put("dataAge", "45");
+	    map.put("notraffic", "true");
+	  }
+	  
 	
 	public static void missing(HttpServletResponse response) throws IOException {
 		response.getWriter().println("Gee, must've taken a wrong turn at Albuquerque!");

@@ -1,10 +1,11 @@
 package se.poochoo;
 
 import java.net.URI;
+import java.sql.Connection;
 
 import se.locutus.GenericDataLoadingCache;
-import se.locutus.db.PositionCache;
 import se.locutus.db.PositionQuery;
+import se.locutus.db.SQLWrapper;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.util.Functions;
 import se.poochoo.VariableValues.Variable;
@@ -38,8 +39,10 @@ public class PooChooModule extends AbstractModule {
         SmartRequestProviders.SmartRequestProvider.class);
     bind(SmartResponse.class).toProvider(
         SmartResponseProvider.class);
-    PositionQuery positionQuery = new PositionQuery(new PositionCache());
-    bind(PositionQuery.class).toInstance(positionQuery);
+
+    bind(PositionQuery.class).in(Scopes.SINGLETON);
+    bind(SQLWrapper.class).asEagerSingleton();
+    bind(Connection.class).toProvider(SQLWrapper.class);
 
     bind(new TypeLiteral<GenericDataLoadingCache<Integer, StopDepartureData>>() {})
         .toProvider(FunctionChain.DepartureCacheProvider.class)

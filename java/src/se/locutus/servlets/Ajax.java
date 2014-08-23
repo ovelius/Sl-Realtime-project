@@ -15,12 +15,12 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import se.locutus.Autocomplete;
-import se.locutus.db.SQLWrapper;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.Content;
 import se.locutus.util.ViewDepartureStatistics;
 
 import com.google.inject.Inject;
+import com.google.inject.Provider;
 import com.google.inject.Singleton;
 
 /**
@@ -31,6 +31,8 @@ public class Ajax extends HttpServlet {
   private static final long serialVersionUID = 1L;
   @Inject
   private Autocomplete searcher;
+  @Inject
+  private Provider<Connection> connectionProvider;
 
   @Override
   protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -49,7 +51,7 @@ public class Ajax extends HttpServlet {
     }
     if(d!= null) {
       try {
-        Connection connection = SQLWrapper.getConnection();
+        Connection connection = connectionProvider.get();
         PreparedStatement st = connection.prepareStatement("SELECT DISTINCT name FROM sl.departures WHERE name LIKE ? LIMIT 5");
         st.setString(1, "'"+d+"%");
         ResultSet rs = st.executeQuery();

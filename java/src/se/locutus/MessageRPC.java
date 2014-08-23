@@ -7,7 +7,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import se.locutus.connection.RPCRemote;
 import se.locutus.db.Message;
 import se.locutus.db.MessageTemp;
 import se.locutus.proto.Messages.RequestData;

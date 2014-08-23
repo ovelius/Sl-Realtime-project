@@ -10,14 +10,13 @@ import java.util.Map;
 import javax.servlet.http.HttpServletRequest;
 
 import se.locutus.db.SQLWrapper;
-import se.locutus.departuredata.Departure;
 
 public class ViewDepartureStatistics {
 
   public static final long HOURS = 3*60*60*1000;
   private static final double STD95CONF = 1.96;
-  private ResultSet rs;
-  private Connection connection;
+  private final ResultSet rs;
+  private final Connection connection;
   
   private static DecimalFormat df = new DecimalFormat("#.##");
   private static String valToNiceS(double v, boolean autoFormat) {
@@ -89,8 +88,8 @@ public class ViewDepartureStatistics {
     Debug.print(getClass(), "Processed "+n+" records");
     long mean = sum/n;
   
-    map.put("LastRecord", Departure.TIMESTAMP.format(lastRecord));
-    map.put("FirstRecord", Departure.TIMESTAMP.format(firstRecord));
+   // map.put("LastRecord", Departure.TIMESTAMP.format(lastRecord));
+   // map.put("FirstRecord", Departure.TIMESTAMP.format(firstRecord));
     map.put("Min", valToNiceS(min, autoFormat));
     map.put("Max", valToNiceS(max, autoFormat));
     map.put("Mean", valToNiceS(mean, autoFormat));
@@ -118,7 +117,7 @@ public class ViewDepartureStatistics {
     }
   }
   public ViewDepartureStatistics(long sid,long start, long stop) throws SQLException {
-    connection = SQLWrapper.getConnection();
+    connection = SQLWrapper.PROVIDER.get();
     PreparedStatement st = connection.prepareStatement("SELECT * FROM sl.statistics WHERE sid=? AND scheduleTime > ? AND scheduleTime < ? LIMIT 1000000");
     st.setLong(1, sid);
     st.setLong(2, start);
@@ -127,7 +126,7 @@ public class ViewDepartureStatistics {
   }
 
   public ViewDepartureStatistics(String departure,long start, long stop) throws SQLException {
-    connection = SQLWrapper.getConnection();
+    connection = SQLWrapper.PROVIDER.get();
     PreparedStatement st = connection.prepareStatement("SELECT * FROM sl.statistics WHERE departureName=? AND scheduleTime > ? AND scheduleTime < ? LIMIT 1000000");
     st.setString(1, departure);
     st.setLong(2, start);
@@ -136,7 +135,7 @@ public class ViewDepartureStatistics {
   }
   
   public ViewDepartureStatistics(long sid,String departure,long start, long stop) throws SQLException {
-    connection = SQLWrapper.getConnection();
+    connection = SQLWrapper.PROVIDER.get();
     PreparedStatement st = connection.prepareStatement("SELECT * FROM sl.statistics WHERE sid=? AND departureName=? AND scheduleTime > ? AND scheduleTime < ? LIMIT 1000000");
     st.setLong(1, sid);
     st.setString(2, departure);

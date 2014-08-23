@@ -16,8 +16,7 @@ import se.locutus.DepartureRPC;
 import se.locutus.MessageRPC;
 import se.locutus.MetroRPC;
 import se.locutus.PositionRPC;
-import se.locutus.connection.RPCRemote;
-import se.locutus.db.SQLWrapper;
+import se.locutus.RPCRemote;
 import se.locutus.udp.UdpTransportMain;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
@@ -146,7 +145,5 @@ public class Fetcher extends HttpServlet {
   @Override
   public void destroy() {
     udpTransport.stop();
-    SQLWrapper.close();
   }
-
 }

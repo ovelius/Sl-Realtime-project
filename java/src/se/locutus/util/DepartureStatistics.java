@@ -46,7 +46,7 @@ public class DepartureStatistics extends Thread {
 
     boolean save() {
       try {
-        Connection connection = SQLWrapper.getConnection();
+        Connection connection = SQLWrapper.PROVIDER.get();
         PreparedStatement p = connection.prepareStatement("INSERT INTO `statistics` (sid,departureName,scheduleTime,absdiff,ts,trafficType) VALUES (?,?,?,?,?,?) ON DUPLICATE KEY UPDATE "+
          "sid = VALUES(sid), departureName = VALUES(departureName), scheduleTime=VALUES(scheduleTime),absdiff= VALUES(absdiff),  ts=VALUES(ts), trafficType=VALUES(trafficType)");
 
@@ -69,7 +69,7 @@ public class DepartureStatistics extends Thread {
 
   public static void createTable() {
     try {
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection = SQLWrapper.PROVIDER.get();
       Statement st = connection.createStatement();
       st.executeUpdate("CREATE TABLE IF NOT EXISTS `statistics` (`sid` INT NOT NULL ,"+
            "departureName VARCHAR(100) NOT NULL," +
@@ -164,7 +164,8 @@ public class DepartureStatistics extends Thread {
   }
   public static void clearAllForTest() {
     try {
-      SQLWrapper.getConnection().createStatement().executeUpdate("DELETE FROM `statistics`;");
+      SQLWrapper.PROVIDER.get()
+      .createStatement().executeUpdate("DELETE FROM `statistics`;");
     } catch (SQLException e) {
       e.printStackTrace();
     }

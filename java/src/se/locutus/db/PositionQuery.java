@@ -16,6 +16,7 @@ import se.locutus.util.ExceptionTracker;
 
 import com.google.gson.Gson;
 import com.google.inject.Inject;
+import com.google.inject.Provider;
 import com.google.inject.Singleton;
 
 @Singleton
@@ -23,10 +24,14 @@ public class PositionQuery {
   private static String SMALL_BOX_QUERY = "SELECT sid FROM position WHERE smallbox = ? OR smallbox = ? OR smallbox = ? OR smallbox = ?";
   private static String LARGE_BOX_QUERY = "SELECT sid FROM position WHERE largebox = ? OR largebox = ? OR largebox = ? OR largebox = ?";
   private final PositionCache cacheInstance;
+  private final Provider<Connection> connectionProvider;
 
   @Inject
-  public PositionQuery(PositionCache positionCache) {
+  public PositionQuery(
+      PositionCache positionCache,
+      Provider<Connection> connectionProvider) {
     this.cacheInstance = positionCache;
+    this.connectionProvider = connectionProvider;
   }
 
   public PositionMapping getAndVerifyMapping(long sid) {
@@ -43,7 +48,7 @@ public class PositionQuery {
         "SELECT sid FROM position WHERE specificName like ? LIMIT " + limit;
 
     try {
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection = connectionProvider.get();
       PreparedStatement st = connection.prepareStatement(sql);
       st.setString(1, search + "%");
       ResultSet rs = st.executeQuery();
@@ -64,7 +69,7 @@ public class PositionQuery {
     String sql =
         "SELECT p.* FROM position p JOIN departures d ON p.sid = d.sid WHERE d.name like ? LIMIT " + limit;
     try {
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection = connectionProvider.get();
       PreparedStatement st = connection.prepareStatement(sql);
       st.setString(1, "'" + search + "%");
       ResultSet rs = st.executeQuery();
@@ -88,7 +93,7 @@ public class PositionQuery {
     }
 
     try {
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection = connectionProvider.get();
       ResultSet rs = connection.createStatement().executeQuery(sql);
       while (rs.next()) {
        String q = "new google.maps.Marker({ map: map,"+
@@ -127,7 +132,7 @@ public class PositionQuery {
   private ArrayList<String> createNewMarkerMap(TrafficType type) {
     ArrayList<String> stops = new ArrayList<String>();
     try {
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection = connectionProvider.get();
       String sql = "SELECT sid,avg(absdiff),max(ts) FROM sl.statistics where trafficType = " + type.mask + " AND ts > " + (Clock.currentTimeMillis() - THIRTY_MINUTES)+ " group by sid;";
       ResultSet rs = connection.createStatement().executeQuery(sql);
         while (rs.next()) {
@@ -147,20 +152,9 @@ public class PositionQuery {
     return stops;
   }
 
-  /*
-  public static PositionMapping getByName(double lat, double lng) {
-    ArrayList<PositionMapping> list = PositionQuery.findByCoordinates(lat, lng, 0.0f);
-    list = PosCalc.sortToNearest(lat, lng, list, 0.0f, false);
-    if( list.size() > 0)
-      return list.get(0);
-    else
-      return null;
-  }*/
-
-
   private ArrayList<PositionMapping> findByBoxQuery(Box[] boxes, boolean small) {
     try {
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection = connectionProvider.get();
       PreparedStatement q = null;
       if (small)
         q = connection.prepareStatement(SMALL_BOX_QUERY);

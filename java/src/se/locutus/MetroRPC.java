@@ -6,7 +6,6 @@ import java.util.HashMap;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import se.locutus.connection.RPCRemote;
 import se.locutus.departuredata.DepartureDataExpiredPredicate;
 import se.locutus.departuredata.ExpiredPredicateWithSelectors;
 import se.locutus.departuredata.StopDepartureData;

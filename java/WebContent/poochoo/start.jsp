@@ -1,5 +1,6 @@
-<%@ page import="se.locutus.util.*, se.locutus.db.*, java.util.concurrent.atomic.AtomicInteger, java.util.*, se.poochoo.*, se.locutus.servlets.*" language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
+<%@ page import="java.util.Map, java.util.TreeMap, java.util.List, se.locutus.util.Constants, se.locutus.db.PositionQuery, java.util.concurrent.atomic.AtomicInteger,
+ se.poochoo.StopPopularity, se.poochoo.UserFeedbackHandler,  se.poochoo.Statistics , se.locutus.servlets.Fetcher" language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="UTF8"%>
 <% 
 if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
   response.sendRedirect("./login.jsp");
@@ -29,16 +30,16 @@ List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
   google.setOnLoadCallback(drawCharts);
   function drawCharts() {
 	    var minuteData = [];
-	    <% 
-	        int minute = 1;
-	        Iterator<Entry<Double>> it = se.locutus.util.Stat.getPooChooStats().getIterator();
-	        while (it.hasNext()) {
-	          Entry<Double> entry = it.next();
+	    <%  
+	        // int minute = 1;
+	        // Iterator<Entry<Double>> it = se.locutus.util.Stat.getPooChooStats().getIterator();
+	        // while (it.hasNext()) {
+	        //  Entry<Double> entry = it.next();
+	 //          minuteData.push([minute++, =entry.count,
+     //                  entry.value, '=entry.event']);  // }
 	    %>
-	    minuteData.push([<%=minute++%>, <%=entry.count%>,
-	                     <%=entry.value%>, '<%=entry.event%>']); <%}%>
-	    responseChart(minuteData, 'responseMinute', 
-	                      'Poo choo SmartRequestHandler response time by minute');
+	   // responseChart(minuteData, 'responseMinute', 
+	     //                'Poo choo SmartRequestHandler response time by minute');
   }
 </script>
 </head>

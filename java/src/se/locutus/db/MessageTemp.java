@@ -1,22 +1,19 @@
 package se.locutus.db;
 
-import java.util.Collections;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.LinkedList;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.LinkedList;
 
 import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 
 public class MessageTemp implements Comparable<MessageTemp> {
-
-  
-  
   private String nr;
   private String text;
   private String url;
@@ -44,7 +41,7 @@ public class MessageTemp implements Comparable<MessageTemp> {
     if( queue == null) {
       queue = new LinkedList<MessageTemp>();
       try {
-        Connection connection = SQLWrapper.getConnection();
+        Connection connection =  SQLWrapper.PROVIDER.get();
         PreparedStatement p = connection.prepareStatement("SELECT * from messagetemp WHERE stop > ?");
         p.setLong(1, Clock.currentTimeMillis());
         ResultSet rs = p.executeQuery();
@@ -68,13 +65,13 @@ public class MessageTemp implements Comparable<MessageTemp> {
       badWordsReplace.put("slyna", "hund");
       badWordsReplace.put("satans", "ankans");
       badWordsReplace.put("luder", "kram");
-      badWordsReplace.put("jävla", "kära");
+      badWordsReplace.put("jï¿½vla", "kï¿½ra");
       badWordsReplace.put("helvete", "himmel");
       badWordsReplace.put("piss", "saft");
       badWordsReplace.put("fuck", "fint");
       badWordsReplace.put("knulla", "kramas");
       badWordsReplace.put("bajsa", "kramas");
-      badWordsReplace.put("neger", "sötnos");
+      badWordsReplace.put("neger", "sï¿½tnos");
       badWordsReplace.put("negrer", "ankor");
       badWordsReplace.put("fuckoff", "kramkalas");
       
@@ -292,7 +289,7 @@ public class MessageTemp implements Comparable<MessageTemp> {
     String sql = "INSERT INTO `messagetemp` (message,start,stop,nr) VALUES (?,?,?,?, ?) ON DUPLICATE KEY UPDATE "+
      "message = VALUES(message), start = VALUES(start), stop= VALUES(stop), nr= VALUES(nr), url=VALUES(url);";
     try {
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection =  SQLWrapper.PROVIDER.get();
       PreparedStatement p = connection.prepareStatement(sql);
       p.setString(1, text);    
       p.setLong(2, start);

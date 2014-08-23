@@ -4,15 +4,10 @@ import java.io.IOException;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.InetAddress;
-import java.net.InetSocketAddress;
-import java.net.SocketException;
-import java.net.UnknownHostException;
-import java.text.ParseException;
 
 import org.junit.After;
 import org.junit.Before;
 
-import se.locutus.db.SQLWrapper;
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.RequestDataWrapper;
 import se.locutus.proto.Messages.RequestHeader;
@@ -40,7 +35,6 @@ public abstract class UdpProtoSocketTest {
   @Before
   public void setUp() throws Exception {
     Debug.enable();
-    SQLWrapper.disable();
     udpTransport = new UdpProtoSocket(TEST_PORT);
     // May need to bind to specific address.
     // socket = new DatagramSocket(new InetSocketAddress("127.0.2.1", TEST_PORT + 1));

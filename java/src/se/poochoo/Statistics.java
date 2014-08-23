@@ -21,10 +21,20 @@ public class Statistics {
     i.addAndGet(1);
   }
 
+  public static void report(Class<?> klass, String key) {
+    report(String.format("%s_%s", klass, key), 1);
+  }
+
+  public static void report(Class<?> klass, String key, int count) {
+    report(String.format("%s_%s", klass, key), count);
+  }
+
+  @Deprecated
   public static void report(String key) {
     report(key, 1);
   }
 
+  @Deprecated
   public static void report(String key, int count) {
     AtomicInteger i = GENERIC_STATS.get(key);
     if (i == null) {

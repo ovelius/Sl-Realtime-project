@@ -41,7 +41,7 @@ public class RetryingFunction<K, V> implements Function<K, V> {
         return inner.apply(key);
       } catch (Exception e) {
         ExceptionTracker.reportException(e);
-        Statistics.report("RetryingFunctionFailures");
+        Statistics.report(getClass(), "RetryingFunctionFailures");
         lastThrowable = e;
       }
     }

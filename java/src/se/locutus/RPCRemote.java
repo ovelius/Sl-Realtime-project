@@ -1,4 +1,4 @@
-package se.locutus.connection;
+package se.locutus;
 
 import java.io.IOException;
 import java.util.HashMap;

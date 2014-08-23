@@ -53,7 +53,7 @@ public class Message {
 
   public static void createTable() {
     try {
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection =  SQLWrapper.PROVIDER.get();
       Statement st = connection.createStatement();
       st.executeUpdate("CREATE TABLE IF NOT EXISTS message(api INT NOT NULL ,PRIMARY KEY(api),"+
            "longMessage VARCHAR(30) NOT NULL," +
@@ -94,7 +94,7 @@ public class Message {
   public Message(int api) {
     this.api = -1;
     try {
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection =  SQLWrapper.PROVIDER.get();
       PreparedStatement prep = connection.prepareStatement(SQL);
       prep.setInt(1, api);
 
@@ -144,7 +144,7 @@ public class Message {
 
   public static Message storeMessage(int api, String url, String longMessage, String shortMessage, boolean forceUpdate, int openCount) {
     try {
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection =  SQLWrapper.PROVIDER.get();
       PreparedStatement insert = connection.prepareStatement("INSERT INTO message(api,longMessage,shortMessage,url,forceUpdate,openCount) VALUES (?,?,?,?,? ,?) ON DUPLICATE KEY UPDATE "+
           "api = VALUES(api), longMessage = VALUES(longMessage), shortMessage= VALUES(shortMessage), url= VALUES(url), forceUpdate = VALUES(forceUpdate), openCount=VALUES(openCount);");
       insert.setInt(1, api);
@@ -177,7 +177,7 @@ public class Message {
   
   public static ArrayList<Message> getAll() throws SQLException {
     ArrayList<Message> ls = new ArrayList<Message>();
-    Connection connection = SQLWrapper.getConnection();
+    Connection connection =  SQLWrapper.PROVIDER.get();
     ResultSet rs = connection.createStatement().executeQuery("SELECT api FROM message");
     if( rs != null && rs.first()) {
       do {

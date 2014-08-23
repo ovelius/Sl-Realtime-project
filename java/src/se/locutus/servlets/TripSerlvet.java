@@ -1,7 +1,6 @@
 package se.locutus.servlets;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.HashMap;
 
 import javax.servlet.ServletException;
@@ -10,12 +9,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import se.locutus.MessageRPC;
-import se.locutus.SyncrhonousTripFetcher;
-import se.locutus.db.PosCalc;
-import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
-import se.locutus.departuredata.Trip;
-import se.locutus.departuredata.Trips;
 import se.locutus.util.Clock;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
@@ -30,8 +24,6 @@ public class TripSerlvet extends HttpServlet {
   private MessageRPC messages;
   @Inject
   private PositionQuery positionQuery;
-  @Inject
-  private SyncrhonousTripFetcher fetcher;
 
   /**
    * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
@@ -53,6 +45,9 @@ public class TripSerlvet extends HttpServlet {
     String t= request.getParameter("t");
 
     HashMap<String,Object> map = new HashMap<String,Object>();
+    Content.deprecated(map);
+    
+    /*
     ArrayList<PositionMapping> list;
 
     if (lat != 0.0) {
@@ -93,7 +88,7 @@ public class TripSerlvet extends HttpServlet {
         }
     } else {
       Content.noPosition(map);
-    }
+    } */
 
     messages.parseMessage(request, response, map);
 

@@ -30,14 +30,14 @@ public class GenericDataLoadingCache<K, V> {
       K key, Predicate<V> expiredPredicate) {
     V cacheData = validInCache(key, expiredPredicate);
     if (cacheData == null) {
-      Statistics.report("CacheMiss");
+      Statistics.report(getClass(), "CacheMiss");
       try {
         cacheData = lockAndLoad(key, expiredPredicate);
       } catch (InterruptedException e) {
         throw new RuntimeException(e);
       }
     } else {
-      Statistics.report("CacheHit");
+      Statistics.report(getClass(), "CacheHit");
     }
     return cacheData;
   }
@@ -52,11 +52,11 @@ public class GenericDataLoadingCache<K, V> {
     if (lock == null) {
       lock = new ReentrantLock();
       locks.put(key, lock);
-      Statistics.report("CacheCreatedLock");
+      Statistics.report(getClass(),"CacheCreatedLock");
       Debug.printFormat(getClass(), "Created lock for key %s", key);
     }
     if (!lock.tryLock(lockTimeMs, TimeUnit.MILLISECONDS)) {
-      Statistics.report("CacheLockTimeout");
+      Statistics.report(getClass(), "CacheLockTimeout");
       throw new InterruptedException(
           "Lock for " + key + " not acquired within " + lockTimeMs);
     }
@@ -67,7 +67,7 @@ public class GenericDataLoadingCache<K, V> {
         data = loader.apply(key);
         cache.put(key, data);
       } else {
-        Statistics.report("CacheFilledAfterLockWait");
+        Statistics.report(getClass(), "CacheFilledAfterLockWait");
       }
       return data;
     } finally {

@@ -32,8 +32,6 @@ $(document).ready(function(){
 </head>
 <body>
 <h1><a href="./start.jsp" target="content">Poo choo</a></h1>
-<h2>SL API failure percent: <%=SynchronousDataFetcher.getFailureRate()%></h2>
-<h2>Based on samples of <%=VariableValues.getCurrentScoreFor(Variable.OVERFLOW_REQUEST_FAILURE_RATIO)%> requests</h2>
 <ul>
   <li><a href="./requesttracker.jsp" target="content">Recent requests</a></li>
   <li><a href="./scorekeeper.jsp" target="content">Dynamic variable values</a></li>

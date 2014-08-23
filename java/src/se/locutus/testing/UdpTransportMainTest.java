@@ -3,9 +3,6 @@ package se.locutus.testing;
 import static org.junit.Assert.assertEquals;
 
 import java.io.IOException;
-import java.net.SocketException;
-import java.net.UnknownHostException;
-import java.text.ParseException;
 import java.util.ArrayList;
 
 import org.junit.After;
@@ -21,6 +18,7 @@ public class UdpTransportMainTest extends UdpProtoSocketTest {
 
   private UdpTransportMain udpTransportMain;
 
+  @Override
   @Before
   public void setUp() throws Exception {
     super.setUp();
@@ -29,6 +27,7 @@ public class UdpTransportMainTest extends UdpProtoSocketTest {
     UdpProtoSocket.resetCounters();
   }
 
+  @Override
   @After
   public void tearDown() {
     super.tearDown();
@@ -53,6 +52,7 @@ public class UdpTransportMainTest extends UdpProtoSocketTest {
     ArrayList<Thread> threads = new ArrayList<Thread>();
     for (int i = 0; i < 100; i++) {
       Thread t = new Thread() {
+        @Override
         public void run() {
           for (int k = 0; k < 1000; k++) {
             try {

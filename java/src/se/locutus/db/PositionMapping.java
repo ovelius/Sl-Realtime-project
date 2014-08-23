@@ -11,7 +11,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 import se.locutus.db.TrafficTypes.TrafficType;
-import se.locutus.departuredata.Departure;
 import se.locutus.departuredata.StopSearchData.SingleStopData;
 import se.locutus.util.Debug;
 import se.locutus.util.Distance;
@@ -40,16 +39,13 @@ public class PositionMapping {
   private int trafficTypes;
   private int departureCount = -1;
 
-  // Constructor for tests only.
-  private PositionMapping() { }
-
   /**
    * Load a new PositionMapping from the DataBase. 
    */
   public PositionMapping(long sid) {
     PreparedStatement prep = null;
     try {
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection =  SQLWrapper.PROVIDER.get();
       prep = connection.prepareStatement(CREATE);
       ResultSet rs = null;
       prep.setLong(1, sid);
@@ -91,7 +87,7 @@ public class PositionMapping {
   @Deprecated
   public PositionMapping(String name, boolean like) {
     try {
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection = SQLWrapper.PROVIDER.get();
       this.sid = -1;
       PreparedStatement prep = null;
       if (like)
@@ -119,6 +115,10 @@ public class PositionMapping {
       ExceptionTracker.reportException(e);
       e.printStackTrace();
     }
+  }
+
+  public PositionMapping() {
+    // TODO Auto-generated constructor stub
   }
 
   @Override
@@ -161,7 +161,7 @@ public class PositionMapping {
   public ArrayList<String> getDepartures() {
     ArrayList<String>  dep = new ArrayList<String>();
     try {
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection = SQLWrapper.PROVIDER.get();
       PreparedStatement departures = connection.prepareStatement(DEPARTURES);
       departures.setLong(1, sid);
       ResultSet rs = departures.executeQuery();
@@ -182,13 +182,6 @@ public class PositionMapping {
     return name != null && name.length() > 1 && name.matches("[0-9]+");
   }
 
-  public void checkTrains(Departure departure) {
-    TrafficType trafficType = departure.getTrafficType();
-    if (trafficType != TrafficType.UNKOWN && !hasTrafficType(trafficType)) {
-      setTrafficTypeWriteThrough(trafficType);
-    }
-  }
-
   public void storeDepartures(Collection<String> list, boolean dedup) {
     if (dedup) {
       int initial = list.size();
@@ -205,7 +198,7 @@ public class PositionMapping {
   private void storeDeparturesInternal(Collection<String> departures) {
     Connection connection = null;
     try{
-      connection = SQLWrapper.getConnection();
+      connection = SQLWrapper.PROVIDER.get();
       if (connection != null) {
         for(String dep : departures) { 
             dep = dep.replace("'", "\\'");
@@ -250,7 +243,7 @@ public class PositionMapping {
     }
     if (SQLWrapper.isEnabled()) {
       try{
-        Connection connection = SQLWrapper.getConnection();
+        Connection connection = SQLWrapper.PROVIDER.get();
         Statement st = connection.createStatement();
         String sql = null;
         sql = "UPDATE position SET trafficTypes = "+this.trafficTypes+" WHERE sid="+this.sid;
@@ -266,7 +259,7 @@ public class PositionMapping {
   public static void createTable() {
     Connection connection = null;
     try {
-      connection = SQLWrapper.getConnection();
+      connection = SQLWrapper.PROVIDER.get();
       Statement st = connection.createStatement();
       st.executeUpdate("CREATE TABLE IF NOT EXISTS `position` (`sid` INT NOT NULL ,PRIMARY KEY(sid),"+
            "name VARCHAR(50) NOT NULL," +
@@ -324,7 +317,7 @@ public class PositionMapping {
 
   public void deleteAllDepartures() {
     try {
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection = SQLWrapper.PROVIDER.get();
       PreparedStatement insert = connection.prepareStatement(DELETE_DEPARTURES);
       insert.setLong(1, sid);
       insert.executeUpdate();
@@ -337,7 +330,7 @@ public class PositionMapping {
 
   private void loadDepartureCount() {
     try {
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection = SQLWrapper.PROVIDER.get();
       PreparedStatement insert = connection.prepareStatement(DEPARTURE_COUNT);
       insert.setLong(1, sid);
       ResultSet rs = insert.executeQuery();
@@ -355,7 +348,7 @@ public class PositionMapping {
 
   public void refresh() {
     try {
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection = SQLWrapper.PROVIDER.get();
       PreparedStatement prep = connection.prepareStatement(CREATE);
       ResultSet rs = null;
       prep.setLong(1, sid);
@@ -373,7 +366,7 @@ public class PositionMapping {
 
   public boolean save() {
     try {
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection = SQLWrapper.PROVIDER.get();
       PreparedStatement insert = connection.prepareStatement(INSERT);
       insert.setLong(1, sid);
       insert.setString(2, name);

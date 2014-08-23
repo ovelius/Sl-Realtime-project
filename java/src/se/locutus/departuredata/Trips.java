@@ -8,8 +8,6 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-import se.locutus.SyncrhonousTripFetcher;
-import se.locutus.db.PositionMapping;
 import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 
@@ -79,6 +77,7 @@ public class Trips {
 		}
 	}
 	
+	/*
 	public static Trip getByTime(PositionMapping to,long fromSid, SyncrhonousTripFetcher fetcher,HashMap<String,Object> map, String time, double lat, double lng) {
 		Trips t = fetcher.get(fromSid,to.getSid(), lat,lng);
 		return t.getByTime(time);
@@ -101,7 +100,7 @@ public class Trips {
 			m.putTitle(map, to, lat, lng);
 		 }
 		return t;
-	}
+	} */
 	
 	public static Trip weighTrips(ArrayList<Trips> trips) {
 		long ttime = Clock.currentTimeMillis();

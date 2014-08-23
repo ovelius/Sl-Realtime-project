@@ -22,7 +22,7 @@ public class PositionTests {
     Debug.enable();
     SQLWrapper.setTestMode(true);
     ArrayList<PositionMapping> stops = 
-        new PositionQuery(new PositionCache())
+        new PositionQuery(new PositionCache(), new SQLWrapper())
         .findByCoordinates(lat, lng, 0.0f);
     assertTrue(stops.size() > 0);
     for (PositionMapping p : stops) {

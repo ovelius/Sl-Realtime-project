@@ -14,8 +14,6 @@ import org.junit.Test;
 
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
-import se.locutus.db.SQLWrapper;
-import se.locutus.departuredata.Departure;
 import se.locutus.testing.util.TestUtil;
 import se.locutus.util.Clock;
 import se.locutus.util.Debug;
@@ -64,7 +62,7 @@ public class PooChooRankingTest {
   public void setup() throws ParseException {
     Debug.enable();
     String mockTime = "2011-12-10T23:50:00";
-    long currentTime = Departure.TIMESTAMP.parse(mockTime).getTime();
+    long currentTime = 0;//Departure.TIMESTAMP.parse(mockTime).getTime();
     Clock.setTimeForTest(currentTime);
     handler = Guice.createInjector(new AbstractModule() {
       @Override
@@ -78,13 +76,13 @@ public class PooChooRankingTest {
       }
     }).getInstance(SmartRequestHandler.class);
     DepartureStatistics.setEnabled(false);
-    SQLWrapper.disable();
+   // SQLWrapper.disable();
   }
 
   @After
   public void tearDown() {
     Clock.reset();
-    SQLWrapper.enable();
+   // SQLWrapper.enable();
   }
 
   @Test 

@@ -77,23 +77,24 @@ public class Trip implements Comparable<Trip> {
       return line+" "+destination;
     }
 
+    /*
     public Departure toRealTime(PositionMapping from, String tts,HashMap<String,Object> map) {
       String[] dep = new String[1];
       dep[0] = this.line+" "+this.destination;
       if( from != null) {
         if( this.metro) {
           //FIXME test this
-          MetroDeparture d = null; // SynchronousDataFetcher.getMetroInstance().getMatchingMetro(""+from.getSid(), this.destination, map,tts);
-          return d;
+         // MetroDeparture d = null; // SynchronousDataFetcher.getMetroInstance().getMatchingMetro(""+from.getSid(), this.destination, map,tts);
+        //  return d;
         } else {
-          Departure d = null;// SynchronousDataFetcher.getDepartureInstance().getFirst(""+from.getSid(), dep, false, 0, tts,map);
-          return d;
+        //  Departure d = null;// SynchronousDataFetcher.getDepartureInstance().getFirst(""+from.getSid(), dep, false, 0, tts,map);
+         /// d;
         }
       } else {
         return null;
       }
-    }
-  }
+    }*/
+  } 
 
   /*
   <Transport>
@@ -306,7 +307,7 @@ public class Trip implements Comparable<Trip> {
       if( from != null) {
 
         HashMap<String,Object> rtMap = new HashMap<String,Object>();
-        Departure d = t.toRealTime(from, tts, rtMap);
+       /* Departure d = t.toRealTime(from, tts, rtMap);
 
         if( d != null ) {
           if( Math.abs(t.departure-d.getExpectedTime()) <= 180000) {
@@ -322,8 +323,9 @@ public class Trip implements Comparable<Trip> {
             map.put("line1",rtMap.get("line1"));
             rtSet = true;
           }
-        }
+        } 
         Debug.print(Trip.class,"Realtime available"+d+" from null:"+(from == null)+" departure null:"+(d==null));
+        */
       }
     } else {
       map.put("lng", t.lng);

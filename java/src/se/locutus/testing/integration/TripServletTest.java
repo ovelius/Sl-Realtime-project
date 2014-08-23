@@ -10,7 +10,6 @@ import javax.servlet.ServletException;
 import org.junit.Before;
 import org.junit.Test;
 
-import se.locutus.db.SQLWrapper;
 import se.locutus.servlets.TripSerlvet;
 import se.locutus.testing.HttpServletRequestTest;
 import se.locutus.testing.HttpServletResponseTest;
@@ -22,7 +21,6 @@ public class TripServletTest {
   @Before
   public void setUp() {
     Debug.enable();
-    SQLWrapper.enable();
   }
 
   @Test

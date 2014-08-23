@@ -6,10 +6,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Map;
 
-import com.google.common.collect.Maps;
-
 import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
+
+import com.google.common.collect.Maps;
 
 public class KeyValueStorage {
   private static final String TABLE_NAME = "keyValueStorage";
@@ -31,7 +31,7 @@ public class KeyValueStorage {
 
   public KeyValueStorage() {
     try {
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection = SQLWrapper.PROVIDER.get();
       connection.createStatement().executeUpdate(CREATE_TABLE);
       connection.close();
     } catch (SQLException e) {
@@ -42,7 +42,7 @@ public class KeyValueStorage {
 
   public String get(String key) {
     try {
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection = SQLWrapper.PROVIDER.get();
       PreparedStatement statement = connection.prepareStatement(FETCH);
       statement.setString(1, key);
       ResultSet rs = statement.executeQuery();
@@ -60,7 +60,7 @@ public class KeyValueStorage {
   public Map<String, String> getAll(String prefix) {
     Map<String, String> result = Maps.newHashMap();
     try {
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection =  SQLWrapper.PROVIDER.get();
       PreparedStatement statement = connection.prepareStatement(FETCH_ALL);
       ResultSet rs = statement.executeQuery();
       while (rs.next()) {
@@ -83,7 +83,7 @@ public class KeyValueStorage {
 
   public void deleteFromDatabase(String key) { 
     try{
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection = SQLWrapper.PROVIDER.get();
       PreparedStatement st = connection.prepareStatement(DELETE);
       st.setString(1, key);
       st.executeUpdate();
@@ -97,7 +97,7 @@ public class KeyValueStorage {
 
   public void storeInDatabase(String key, String value) { 
     try{
-      Connection connection = SQLWrapper.getConnection();
+      Connection connection = SQLWrapper.PROVIDER.get();
       PreparedStatement st = connection.prepareStatement(INSERT_OR_UPDATE);
       st.setString(1, key);
       st.setString(2, value);

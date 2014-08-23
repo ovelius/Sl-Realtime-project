@@ -30,7 +30,7 @@ public class ApiHacks {
     Throwable root = Throwables.getRootCause(e);
     Pattern pattern = expectedExcpetions.get(root.getClass());
     if (pattern != null && pattern.matcher(root.getMessage()).find()) {
-      Statistics.report("ApiHackAcceptedException");
+      Statistics.report(ApiHacks.class, "ApiHackAcceptedException");
       return true;
     }
     return false;

@@ -38,7 +38,6 @@ public class ProximityCalculatorTest {
 
   @Before
   public void setup() {
-    SQLWrapper.disable();
   }
 
   private ProximityCalculator forRequest(SmartRequest request) {
@@ -49,7 +48,7 @@ public class ProximityCalculatorTest {
 
   @After
   public void tearDown() {
-    SQLWrapper.enable();
+    SQLWrapper.setDisabled(false);
   }
 
   private Position position(double lat, double lng, int accuracy) {

@@ -14,8 +14,6 @@ import org.junit.Ignore;
 import org.junit.Test;
 
 import se.locutus.db.SQLWrapper;
-import se.locutus.departuredata.Departure;
-import se.locutus.departuredata.Departures;
 import se.locutus.testing.UdpProtoSocketTest;
 import se.locutus.udp.UdpTransportMain;
 import se.locutus.util.Clock;
@@ -44,9 +42,9 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
     // localhost = java.net.InetAddress.getByName("anka.locutus.se");
     super.setUp();
     String mockTime = "2011-12-10T23:50:00";
-    long currentTime = Departure.TIMESTAMP.parse(mockTime).getTime();
+    long currentTime = 0; //Departure.TIMESTAMP.parse(mockTime).getTime();
     Clock.setTimeForTest(currentTime);
-    Departures.FILTER_EXPIRED_DEPARTURES = false;
+   // Departures.FILTER_EXPIRED_DEPARTURES = false;
     SQLWrapper.setTestMode(true);
     //PositionCache.di
     DepartureStatistics.setEnabled(false);

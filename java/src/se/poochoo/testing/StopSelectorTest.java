@@ -56,7 +56,6 @@ public class StopSelectorTest {
 
   @After
   public void tearDown() {
-    SQLWrapper.close();
     SQLWrapper.setTestMode(false);
   }
 
