@@ -78,7 +78,7 @@ public class DepartureFetcher {
       SmartResponse.Builder response) {
     HashMap<Integer, StopDepartureData> resultMap = new HashMap<>();
     loadStopData(stops, resultMap, searchQuery, explicitSelectors, response);
-    Statistics.report("loadedStops", resultMap.size());
+    Statistics.report(getClass(), "loadedStops", resultMap.size());
     return resultMap;
   }
 }

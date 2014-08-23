@@ -6,12 +6,15 @@ import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.TimeZone;
 import java.util.concurrent.TimeUnit;
 
 import se.locutus.departuredata.DepartureData;
 import se.locutus.departuredata.MetroDepartureData;
+import se.locutus.departuredata.StopSearchData;
+import se.locutus.departuredata.StopSearchData.SingleStopData;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
@@ -182,6 +185,9 @@ public class Functions {
     }
   };
 
+  /**
+   * Wraps a VariableValue in a provider.
+   */
   public static class VariableValueProvider implements Provider<Integer> {
     private final Variable variable;
 
@@ -194,4 +200,26 @@ public class Functions {
       return VariableValues.getCurrentScoreFor(variable);
     }
   }
+
+  /**
+   * Comparator for sorting StopSearchData.SingleStopData by name.
+   * We prefer fully qualified names such as "Kista centrum (Stockholm)".
+   */
+  public static final Comparator<StopSearchData.SingleStopData> NAME_SORT_COMPARATOR =
+      new Comparator<StopSearchData.SingleStopData>() {
+        private int scoreName(String name) {
+          int score = name.length();
+          if (name.toUpperCase().equals(name)) {
+            score -= 100;
+          }
+          if (name.contains("(")) {
+            score += 5;
+          }
+          return score;
+        }
+        @Override
+        public int compare(SingleStopData o1, SingleStopData o2) {
+          return scoreName(o2.getName()) - scoreName(o1.getName());
+        }
+  };
 }

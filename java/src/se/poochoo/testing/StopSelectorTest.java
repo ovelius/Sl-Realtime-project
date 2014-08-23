@@ -12,7 +12,6 @@ import org.junit.Test;
 
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
-import se.locutus.db.SQLWrapper;
 import se.locutus.testing.util.TestUtil;
 import se.locutus.util.Debug;
 import se.poochoo.RankedStop;
@@ -39,7 +38,7 @@ public class StopSelectorTest {
 
   @Before
   public void setup() {
-    SQLWrapper.setTestMode(true);
+   // SQLWrapper.setTestMode(true);
     Debug.enable();
     testMapping = PositionMapping.createForTest(TEST_SID, "Centralen", 58.0, 18.0, 2);
     selector = Guice.createInjector(new AbstractModule() {
@@ -56,7 +55,7 @@ public class StopSelectorTest {
 
   @After
   public void tearDown() {
-    SQLWrapper.setTestMode(false);
+   // SQLWrapper.setTestMode(false);
   }
 
   private boolean containsDepartureLike(PositionMapping mapping, String like) {

@@ -58,7 +58,7 @@ public class PositionCache {
       if (!m.isInitialized()) {
         Preconditions.checkArgument(data != null,
             "Data is null, use ensureSingleStopExists instead :/");
-        m = new PositionMapping(sid, data);
+        m = new PositionMapping(data);
         m.save();
       }
       cache.put(sid, m);

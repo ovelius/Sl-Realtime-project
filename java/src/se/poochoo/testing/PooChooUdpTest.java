@@ -13,7 +13,6 @@ import org.junit.Before;
 import org.junit.Ignore;
 import org.junit.Test;
 
-import se.locutus.db.SQLWrapper;
 import se.locutus.testing.UdpProtoSocketTest;
 import se.locutus.udp.UdpTransportMain;
 import se.locutus.util.Clock;
@@ -45,7 +44,7 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
     long currentTime = 0; //Departure.TIMESTAMP.parse(mockTime).getTime();
     Clock.setTimeForTest(currentTime);
    // Departures.FILTER_EXPIRED_DEPARTURES = false;
-    SQLWrapper.setTestMode(true);
+    //SQLWrapper.setTestMode(true);
     //PositionCache.di
     DepartureStatistics.setEnabled(false);
     udpTransportMain = new UdpTransportMain(20, UdpTransportMain.LISTEN_PORT);
@@ -58,7 +57,7 @@ public class PooChooUdpTest extends UdpProtoSocketTest {
   public void tearDown() {
     super.tearDown();
     udpTransportMain.stop();
-    SQLWrapper.setTestMode(false);
+    //SQLWrapper.setTestMode(false);
     Clock.reset();
   }
 

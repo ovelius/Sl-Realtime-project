@@ -24,20 +24,27 @@ public class SQLWrapper extends Thread implements Provider<Connection> {
   public static final String TEST_URL = "jdbc:sqlite:./testdata/sql-data/sl.sqllite";
   public static final String DRIVER = "com.mysql.jdbc.Driver";
   public static final String TEST_DRIVER = "org.sqlite.JDBC";
-  private static boolean testMode = false;
   private static boolean disabled = false;
 
   private ComboPooledDataSource connectionPool;
-  private final String url;
+  private String url;
+  private String driver = DRIVER;
   private final String userName;
   private final String password;
 
   @Inject
   public SQLWrapper() {
-    url = testMode ? TEST_URL : URL;
+    url = URL;
     userName = "slrealtime";
     password = "keytronic";
     PROVIDER = this;
+  }
+
+  public static SQLWrapper withLocalDb(){
+    SQLWrapper w = new SQLWrapper();
+    w.url = TEST_URL;
+    w.driver = TEST_DRIVER;
+    return w;
   }
 
   @Override
@@ -61,7 +68,6 @@ public class SQLWrapper extends Thread implements Provider<Connection> {
       throw new 
           RuntimeException("Database connection programmatically disabled");
     }
-    String driver = testMode ? TEST_DRIVER : DRIVER;
     Stopwatch watch = Stopwatch.createStarted();
     Debug.printFormat(getClass(), "Creating SQL connection to %s", url);
     try {
@@ -96,10 +102,6 @@ public class SQLWrapper extends Thread implements Provider<Connection> {
 
   public void close() {
     run();
-  }
-
-  public static void setTestMode(boolean testMode) {
-    SQLWrapper.testMode = testMode;
   }
 
   public static void setDisabled(boolean disabled) {

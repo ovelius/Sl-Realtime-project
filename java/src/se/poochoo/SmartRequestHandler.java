@@ -137,7 +137,7 @@ public class SmartRequestHandler {
       }
       response.addListData(smartListDataItem); 
     }
-    Statistics.report("returnedListItems", response.getListDataCount());
+    Statistics.report(getClass(), "returnedListItems", response.getListDataCount());
     Debug.printFormat(getClass(), "Sorted list of %s departures filtered to %s",
         sortedListData.size(), response.getListDataCount());
 

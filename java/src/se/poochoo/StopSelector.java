@@ -143,7 +143,7 @@ public class StopSelector {
       }
       stopIds.add(mapping);
     }
-    Statistics.report("selectedStops", stopIds.size());
+    Statistics.report(getClass(), "selectedStops", stopIds.size());
     return stopIds;
   }
 }

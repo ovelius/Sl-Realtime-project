@@ -17,6 +17,7 @@ import se.locutus.util.Distance;
 import se.locutus.util.ExceptionTracker;
 import se.poochoo.Statistics;
 
+import com.google.common.base.Preconditions;
 import com.google.common.collect.Sets;
 
 public class PositionMapping {
@@ -64,8 +65,12 @@ public class PositionMapping {
   /**
    * Construct a PositionMapping from a JSON parsed map. 
    */
-  public PositionMapping(long sid, SingleStopData data) {
-    this.sid = sid;
+  public PositionMapping(SingleStopData data) {
+    setPropertiesFrom(data);
+  }
+
+  private void setPropertiesFrom(SingleStopData data) {
+    this.sid = data.getSiteId();
     this.lat = data.getLat();
     this.lng = data.getLng();
     String name = data.getName();
@@ -187,7 +192,7 @@ public class PositionMapping {
       int initial = list.size();
       list = Sets.difference(Sets.newHashSet(list), Sets.newHashSet(getDepartures()));
       if (list.size() < initial) {
-        Statistics.report("dedupeDeparturesNotSaved", (initial - list.size()));
+        Statistics.report(getClass(), "dedupeDeparturesNotSaved", (initial - list.size()));
       }
     }
     Debug.printFormat(getClass(), "Storing departures for %s deduped %s, departures: '%s'",
@@ -451,5 +456,25 @@ public class PositionMapping {
 
   public String getPosition() {
     return "lat:" + lat + "lng: " + lng;
+  }
+
+  public boolean compareAndVerifyWith(
+      SingleStopData data) {
+    Preconditions.checkArgument(
+        data.getSiteId() == this.sid);
+    boolean propertiesEqual = (specificName.equals(data.getName())
+        && equal(lat, data.getLat())
+        && equal(lng, data.getLng()));
+    if (!propertiesEqual) {
+      Debug.printFormat(getClass(), "PositionMapping needs update! \n Current: %s\n Data: %s", this, data);
+      setPropertiesFrom(data);
+      save();
+      Statistics.report(getClass(), "UpdateFromSingleStopData");
+    }
+    return !propertiesEqual;
+  }
+
+  private boolean equal(double d1, double d2) {
+    return Math.abs(d1 - d2) < 0.000001;
   }
 }

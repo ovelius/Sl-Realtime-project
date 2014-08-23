@@ -15,6 +15,7 @@ import se.locutus.db.PositionQuery;
 import se.locutus.db.SQLWrapper;
 import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
+import se.locutus.departuredata.StopSearchData;
 
 public class TestUtil {
 
@@ -48,5 +49,12 @@ public class TestUtil {
         "Somewhere",
         displayTime);
     return new MetroDepartureData(Instant.now(), new JSONObject(jsonString));
+  }
+
+  public static StopSearchData.SingleStopData singleStopData(String name) throws Exception {
+    String jsonString = String.format(
+        "{\"Name\":\"%s\",\"SiteId\":\"%s\",\"Type\":\"Station\",\"X\":\"%s\",\"Y\":\"%s\"}",
+        name, 1002, "17970290", "59283167");
+    return new StopSearchData.SingleStopData(new JSONObject(jsonString));
   }
 }

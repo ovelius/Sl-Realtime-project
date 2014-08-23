@@ -22,11 +22,11 @@ public class Statistics {
   }
 
   public static void report(Class<?> klass, String key) {
-    report(String.format("%s_%s", klass, key), 1);
+    report(klass, key, 1);
   }
 
   public static void report(Class<?> klass, String key, int count) {
-    report(String.format("%s_%s", klass, key), count);
+    report(String.format("%s$%s", klass.getName(), key), count);
   }
 
   @Deprecated
@@ -35,7 +35,7 @@ public class Statistics {
   }
 
   @Deprecated
-  public static void report(String key, int count) {
+  private static void report(String key, int count) {
     AtomicInteger i = GENERIC_STATS.get(key);
     if (i == null) {
       i = new AtomicInteger();
@@ -57,5 +57,4 @@ public class Statistics {
     double value2 = Math.max(get(key2), 1); // No division by zero.
     return value1 / value2;
   }
-
 }

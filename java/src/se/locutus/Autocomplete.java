@@ -16,12 +16,15 @@ import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.StopSearchData;
 import se.locutus.departuredata.StopSearchData.SingleStopData;
 import se.locutus.util.ExceptionTracker;
+import se.locutus.util.Functions;
 import se.poochoo.Statistics;
 import se.poochoo.net.DataLoader;
 
 import com.google.common.base.Function;
 import com.google.common.base.Throwables;
+import com.google.common.collect.FluentIterable;
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableMultimap;
 import com.google.common.net.UrlEscapers;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
@@ -159,13 +162,34 @@ public class Autocomplete {
     try {
       data = loader.apply(new URI(StopSearchData.buildURI(query)));
       StopSearchData stopSearchData = new StopSearchData(data);
-      for (SingleStopData singleData : stopSearchData.getResponseData()) {
-        positionQuery.getAndVerifyMapping(singleData.getSiteId(), singleData);
-      }
+      updateUniquePositionMappings(stopSearchData);
       return stopSearchData;
     } catch (URISyntaxException e) {
       Throwables.propagate(e);
     }
     return null;
+  }
+
+  /**
+   * One sid might map to multiple names, make sure to always consider
+   * they highest sorted name as the canoical name for a stop.  */
+  private void updateUniquePositionMappings(
+      StopSearchData data) {
+    ImmutableMultimap.Builder<Integer, SingleStopData> builder =
+        ImmutableMultimap.builder();
+    for (SingleStopData singleData : data.getResponseData()) {
+      builder.put(singleData.getSiteId(), singleData);
+    }
+    ImmutableMultimap<Integer, SingleStopData> sidToStop =
+        builder.build();
+    for (Integer sid : sidToStop.keySet()) {
+      ImmutableList<SingleStopData> items = FluentIterable
+          .from(sidToStop.get(sid))
+          .toSortedList(Functions.NAME_SORT_COMPARATOR);
+      SingleStopData singleData = items.get(0);
+      PositionMapping mapping = positionQuery.getAndVerifyMapping(
+          singleData.getSiteId(), singleData);
+      mapping.compareAndVerifyWith(singleData);
+    }
   }
 }

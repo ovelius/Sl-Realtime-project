@@ -11,6 +11,7 @@ import org.apache.http.impl.conn.PoolingHttpClientConnectionManager;
 import org.apache.http.util.EntityUtils;
 
 import se.locutus.util.Debug;
+import se.poochoo.Statistics;
 
 import com.google.common.base.Function;
 import com.google.inject.Inject;
@@ -37,8 +38,11 @@ public class ConnectionPooledHttpDataLoader implements Function<URI, String> {
       HttpGet httpGet = new HttpGet(URL);
       Debug.printFormat(getClass(), "Loading %s", URL);
       HttpResponse response = client.execute(httpGet);
-      return EntityUtils.toString(response.getEntity());
+      String data = EntityUtils.toString(response.getEntity());
+      Statistics.report(getClass(), "HttpDataLoadedSuccessfully");
+      return data;
     } catch (IOException e) {
+      Statistics.report(getClass(), "HttpDataLoadFailure");
       throw new RuntimeException(e);
     }
   }

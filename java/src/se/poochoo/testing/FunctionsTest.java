@@ -7,14 +7,19 @@ import java.text.SimpleDateFormat;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
 import org.junit.Test;
 
+import se.locutus.departuredata.StopSearchData.SingleStopData;
 import se.locutus.testing.util.TestUtil;
 import se.locutus.util.Functions;
+
+import com.google.common.collect.Lists;
 
 public class FunctionsTest {
 
@@ -46,5 +51,21 @@ public class FunctionsTest {
         function.apply(TestUtil.departureDataWithDisplayTime("06:01")));
     assertEquals((Long)0L, 
         function.apply(TestUtil.departureDataWithDisplayTime("Nu")));
+  }
+
+  @Test
+  public void testSingleStopDataSorting() throws Exception {
+    ArrayList<SingleStopData> items = Lists.newArrayList(
+        TestUtil.singleStopData("KISTA"),
+        TestUtil.singleStopData("KIS"),
+        TestUtil.singleStopData("KIS"),
+        TestUtil.singleStopData("Kista centrum (bla)"),
+        TestUtil.singleStopData("Kista super duper uber"));
+    Collections.sort(items, Functions.NAME_SORT_COMPARATOR);
+    assertEquals("Kista centrum (bla)", items.get(0).getName());
+    assertEquals("Kista super duper uber", items.get(1).getName());
+    assertEquals("KISTA", items.get(2).getName());
+    assertEquals("KIS", items.get(3).getName());
+    assertEquals("KIS", items.get(4).getName());
   }
 }
