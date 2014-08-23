@@ -9,7 +9,7 @@ import java.time.ZoneId;
 import org.junit.Test;
 
 import se.locutus.departuredata.StopDepartureData;
-import se.locutus.testing.TestUtil;
+import se.locutus.testing.util.TestUtil;
 
 public class StopDepartureDataTest {
   private final Clock clock = Clock.fixed(

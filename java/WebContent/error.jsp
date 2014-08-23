@@ -1,7 +1,6 @@
 <%@ page isErrorPage="true" import="java.io.*, java.util.Map, se.locutus.util.*" contentType="application/json"%>
 
 <% 
-Stat.execption(exception);
 ExceptionTracker.reportException(exception);
 StackTraceElement[] trace =  exception.getStackTrace();
 Map<String, String[]> parameters = request.getParameterMap();

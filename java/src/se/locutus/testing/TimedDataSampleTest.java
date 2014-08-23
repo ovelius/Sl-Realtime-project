@@ -6,6 +6,7 @@ import java.time.Instant;
 
 import org.junit.Test;
 
+import se.locutus.testing.util.TestClock;
 import se.locutus.util.TimedDataSample;
 
 public class TimedDataSampleTest {

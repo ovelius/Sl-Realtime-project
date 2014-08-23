@@ -16,7 +16,7 @@ import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.SQLWrapper;
 import se.locutus.departuredata.Departure;
-import se.locutus.testing.TestUtil;
+import se.locutus.testing.util.TestUtil;
 import se.locutus.util.Clock;
 import se.locutus.util.Debug;
 import se.locutus.util.DepartureStatistics;

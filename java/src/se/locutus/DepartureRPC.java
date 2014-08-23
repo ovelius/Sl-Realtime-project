@@ -1,46 +1,52 @@
 package se.locutus;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import se.locutus.connection.RPCRemote;
+import se.locutus.departuredata.DepartureDataExpiredPredicate;
+import se.locutus.departuredata.ExpiredPredicateWithSelectors;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.RequestType;
 import se.locutus.proto.Messages.ResponseData;
 import se.poochoo.LegacyAdapter;
-import se.poochoo.fetchchain.FunctionChain;
 
+import com.google.common.collect.ImmutableSet;
 import com.google.inject.Inject;
 
 public class DepartureRPC implements RPCRemote {
   @Inject
-  private FunctionChain functionChain;
+  private GenericDataLoadingCache<Integer, StopDepartureData> dataCache;
+  @Inject
+  private DepartureDataExpiredPredicate departureDataExpired;
   @Inject
   private LegacyAdapter adapter;
 
-  public static String[] getDeparturesFromRequest(HttpServletRequest request) {
+  private StopDepartureData forSingleStop(
+      int sid, ImmutableSet<String> deps) {
+    ExpiredPredicateWithSelectors cachePredicate =
+        ExpiredPredicateWithSelectors.forDepartureLists(deps, departureDataExpired);
+    return dataCache.get(sid, cachePredicate);
+  }
+
+  public static ImmutableSet<String> getDeparturesFromRequest(HttpServletRequest request) {
+    ImmutableSet.Builder<String> builder = ImmutableSet.builder();
     String d = request.getParameter("d");
-    String[] result;
     if (d != null) {
-      result = d.split(",");
+      builder.add(d.split(","));
     } else {
-      ArrayList<String> dp = new ArrayList<String>();
       int c = 1;
-      while( request.getParameter("d" + c) != null) {
+      while (request.getParameter("d" + c) != null) {
         String dd = request.getParameter("d"+c);
-        dp.add(dd);
+        builder.add(dd);
         c++;
       }
-      result = new String[dp.size()];
-      dp.toArray(result);
     }
-    return result;
+    return builder.build();
   }
 
   @Override
@@ -48,7 +54,7 @@ public class DepartureRPC implements RPCRemote {
       HttpServletResponse response, HashMap<String, Object> map)
       throws IOException {
     if("3".equals(request.getParameter("t"))) {
-      String[] departures = getDeparturesFromRequest(request);
+      ImmutableSet<String> departures = getDeparturesFromRequest(request);
       boolean small = request.getParameter("sm") != null;
       int sid = Integer.parseInt(request.getParameter("sid"));
       String tts = request.getParameter("tts");
@@ -56,8 +62,8 @@ public class DepartureRPC implements RPCRemote {
                    Integer.parseInt(request.getParameter("sec")) : 120;
       boolean rtonly = request.getParameter("rt") != null;
 
-      StopDepartureData data = functionChain.apply(sid);
-      if (departures == null || departures.length == 0) {
+      StopDepartureData data = forSingleStop(sid, departures);
+      if (departures.size() == 0) {
         adapter.putAllDepartures(data, map, rtonly);;
       } else {
         adapter.getDeparturesMap(data, map, departures, small, minsec, tts);
@@ -66,22 +72,17 @@ public class DepartureRPC implements RPCRemote {
     return false;
   }
 
-
-  @Override
-  public void getStatistics(Map<String, String> map,HttpServletRequest request, boolean write) {
-    
-  }
-
   @Override
   public void respondToProtoMessage(RequestData input, ResponseData.Builder output) {
     if (input.getRequestType() == RequestType.DEPARTURES) {
       HashMap<String, Object> returnValues = new HashMap<String, Object>();
-      StopDepartureData data = functionChain.apply((int)input.getSiteId());
+      ImmutableSet<String> departures = ImmutableSet.of(input.getDepartures());
+      StopDepartureData data = forSingleStop((int)input.getSiteId(), departures);
       if (input.hasDepartures()) {
         adapter.getDeparturesMap(
             data,
             returnValues,
-            input.getDepartures().split(","),
+            departures,
             input.getShortFormat(),
             input.getSecondsCutoff(),
             input.getTextToSpeachLanguage());

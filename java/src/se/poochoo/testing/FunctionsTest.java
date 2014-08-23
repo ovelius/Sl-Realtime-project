@@ -13,7 +13,7 @@ import java.util.concurrent.TimeUnit;
 
 import org.junit.Test;
 
-import se.locutus.testing.TestUtil;
+import se.locutus.testing.util.TestUtil;
 import se.locutus.util.Functions;
 
 public class FunctionsTest {

@@ -12,12 +12,15 @@ import java.util.concurrent.TimeUnit;
 
 import se.locutus.departuredata.DepartureData;
 import se.locutus.departuredata.MetroDepartureData;
+import se.poochoo.VariableValues;
+import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 
 import com.google.common.base.Function;
 import com.google.common.base.Predicate;
 import com.google.common.collect.ImmutableSet;
 import com.google.inject.Inject;
+import com.google.inject.Provider;
 
 public class Functions {
 
@@ -178,4 +181,17 @@ public class Functions {
               secondsLeft).toEpochMilli()));
     }
   };
+
+  public static class VariableValueProvider implements Provider<Integer> {
+    private final Variable variable;
+
+    public VariableValueProvider(Variable variable) {
+      this.variable = variable;
+    }
+
+    @Override
+    public Integer get() {
+      return VariableValues.getCurrentScoreFor(variable);
+    }
+  }
 }

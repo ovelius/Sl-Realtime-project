@@ -10,7 +10,6 @@ import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.RequestDataWrapper;
 import se.locutus.proto.Messages.RequestType;
 import se.locutus.proto.Messages.ResponseData;
-import se.locutus.util.Debug;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
 
@@ -30,7 +29,6 @@ public class UdpTransportMain {
     udpTransport = new UdpProtoSocket(listen_port);
     registeredHandlers = new ArrayList<RPCRemote>();
     threadPool = new TransportThreadPool(thread_count, new RequestReponseTask());
-    Debug.addStat(udpTransport);
   }
 
   public void registerHandlersAndStart(RPCRemote ... handlers) {
@@ -75,6 +73,5 @@ public class UdpTransportMain {
       }
       udpTransport.sendResponse(request.getHeader(), responseBuilder.build());
     }
-
   }
 }

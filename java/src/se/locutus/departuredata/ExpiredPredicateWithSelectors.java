@@ -40,7 +40,7 @@ public class ExpiredPredicateWithSelectors implements Predicate<StopDepartureDat
   }
 
   public static ExpiredPredicateWithSelectors forDepartureLists(
-      List<String> departureStrings,
+      ImmutableSet<String> departureStrings,
       Predicate<MetroDepartureData> expiredPredicate) {
     return new ExpiredPredicateWithSelectors(FluentIterable
         .from(departureStrings)
@@ -57,7 +57,7 @@ public class ExpiredPredicateWithSelectors implements Predicate<StopDepartureDat
       Iterable<Integer> hashesRequiredFresh, StopDepartureData data) {
     for (Integer checkFresh : hashesRequiredFresh) {
       for (MetroDepartureData dataItem :
-            data.getMetroByGroupId().get(checkFresh)) {
+            data.getDeparturesByHash().get(checkFresh)) {
         // Considered invalid.
         if (expiredPredicate.apply(dataItem)) {
           return true;
@@ -86,7 +86,7 @@ public class ExpiredPredicateWithSelectors implements Predicate<StopDepartureDat
       return checkExplicitItemsForFreshness(data);
     } else {
       // All the departures cached are required to be fresh.
-      return checkFreshness(data.getDeparturesByHash().keys(), data); 
+      return checkFreshness(data.getDeparturesByHash().keySet(), data); 
     }
   }
 }

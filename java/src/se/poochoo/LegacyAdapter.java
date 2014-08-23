@@ -12,6 +12,7 @@ import se.locutus.db.PositionQuery;
 import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.util.Content;
+import se.locutus.util.Debug;
 import se.locutus.util.Functions;
 import se.poochoo.comparators.DepartureDataComparator;
 
@@ -65,11 +66,12 @@ public class LegacyAdapter {
   public void getDeparturesMap(
       StopDepartureData data,
       Map<String, Object> map,
-      String[] dep, boolean small, int minsec, String tts) {
+      ImmutableSet<String> deps, boolean small, int minsec, String tts) {
     ImmutableList<MetroDepartureData> filteredData = FluentIterable
         .from(data.getAllData())
-        .filter(new Functions.MatchesDepartureString(ImmutableSet.copyOf(dep)))
+        .filter(new Functions.MatchesDepartureString(deps))
         .toSortedList(comparator);
+    Debug.printFormat(getClass(), "Filtered data to %s for %s", filteredData.size(), deps);
     buildMapFromDepartureList(filteredData, map, small, minsec, tts);
   }
 
@@ -111,15 +113,16 @@ public class LegacyAdapter {
       int index, boolean small, String tts) {
     ImmutableSetMultimap<Integer, MetroDepartureData> metros = data.getMetroByGroupId();
     if (index == -1) {
+      PositionMapping mapping = positionQuery.getAndVerifyMapping(data.getSid());
       ArrayList<String> subwayNames = Lists.newArrayList();
       ArrayList<Integer> sortedKeys = Lists.newArrayList(metros.keySet());
       Collections.sort(sortedKeys);
       for (Integer key : sortedKeys) {
         subwayNames.add(String.format("'%s'", buildCombinedStringFrom(metros.get(key))));
       }
+      mapping.addToMap(map);
       map.put("subwayNames", subwayNames);
     } else {
-      index++;
       ImmutableSet<MetroDepartureData> items = metros.get(index);
       if (items != null) {
         buildMapFromDepartureList(ImmutableList.copyOf(items), map, small, 1, tts);

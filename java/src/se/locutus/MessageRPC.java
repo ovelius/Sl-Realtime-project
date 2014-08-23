@@ -2,8 +2,7 @@ package se.locutus;
 
 import java.io.IOException;
 import java.util.HashMap;
-import java.util.Hashtable;
-import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -15,7 +14,9 @@ import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.ResponseData;
 
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 
+@Singleton
 public class MessageRPC implements RPCRemote {
 
   @Inject
@@ -29,7 +30,7 @@ public class MessageRPC implements RPCRemote {
     }
     return m;
   }
-  private final Hashtable<Integer, Message> msgCache = new Hashtable<Integer,Message>();
+  private final ConcurrentHashMap<Integer, Message> msgCache = new ConcurrentHashMap<Integer,Message>();
   @Override
   public boolean parseMessage(HttpServletRequest request,
       HttpServletResponse response, HashMap<String, Object> map) throws IOException {
@@ -52,33 +53,7 @@ public class MessageRPC implements RPCRemote {
     }
     return false;
   }
-  @Override
-  public void getStatistics(Map<String, String> map,HttpServletRequest request, boolean write) {
-    for(int key : msgCache.keySet()) {
-      String kkey = "_cmdMessage"+key;
-      Message m = this.msgCache.get(key);
-      if(write && request.getParameter("Message"+key) != null) {
-        m.setLongMessage(request.getParameter("Message"+key));
-        m.save();
-      }
-      map.put(kkey,  m.getLongMessage() );
-      map.put("URL"+key, m.getUrl());
-    }
-    map.put("_cmdNewMessageText", "99:text");
-    if (write && request.getParameter("NewMessageText") != null) {
-      String[] values = request.getParameter("NewMessageText").split(":");
-      String text = values[1];
-      int api = Integer.parseInt(values[0]);
-      Message m = new Message(api);
-      if (m.getApi() == -1) {
-        m = new Message();
-      }
-      m.setLongMessage(text);
-      m.setApi(api);
-      m.setForceUpdate(false);
-      m.save();
-    }
-  }
+
   @Override
   public void respondToProtoMessage(RequestData input, ResponseData.Builder output) {
     int api = input.getApi();

@@ -24,7 +24,7 @@ public class ColorAdapter {
       return VariableValues.getCurrentScoreFor(Variable.TRAIN_COLOR);
     }
     // TODO: What about buses?
-    /*
+    /* GroupOfLine blåbuss
     if ("BLUEBUS".equals(TransportMode)) {
       return VariableValues.getCurrentScoreFor(Variable.BUS_COLOR_BLUE);
     }

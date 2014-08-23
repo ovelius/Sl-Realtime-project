@@ -2,7 +2,6 @@ package se.locutus;
 
 import java.io.IOException;
 import java.util.HashMap;
-import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -38,10 +37,6 @@ public class PositionRPC implements RPCRemote {
       };
     }
     return false;
-  }
-
-  @Override
-  public void getStatistics(Map<String, String> map,HttpServletRequest request, boolean write) {
   }
 
   @Override

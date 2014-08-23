@@ -5,6 +5,9 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
+import se.locutus.util.Debug;
+import se.poochoo.Statistics;
+
 import com.google.common.base.Function;
 import com.google.common.base.Predicate;
 import com.google.inject.Singleton;
@@ -27,11 +30,14 @@ public class GenericDataLoadingCache<K, V> {
       K key, Predicate<V> expiredPredicate) {
     V cacheData = validInCache(key, expiredPredicate);
     if (cacheData == null) {
+      Statistics.report("CacheMiss");
       try {
         cacheData = lockAndLoad(key, expiredPredicate);
       } catch (InterruptedException e) {
         throw new RuntimeException(e);
       }
+    } else {
+      Statistics.report("CacheHit");
     }
     return cacheData;
   }
@@ -46,8 +52,11 @@ public class GenericDataLoadingCache<K, V> {
     if (lock == null) {
       lock = new ReentrantLock();
       locks.put(key, lock);
+      Statistics.report("CacheCreatedLock");
+      Debug.printFormat(getClass(), "Created lock for key %s", key);
     }
     if (!lock.tryLock(lockTimeMs, TimeUnit.MILLISECONDS)) {
+      Statistics.report("CacheLockTimeout");
       throw new InterruptedException(
           "Lock for " + key + " not acquired within " + lockTimeMs);
     }
@@ -57,6 +66,8 @@ public class GenericDataLoadingCache<K, V> {
       if (data == null) {
         data = loader.apply(key);
         cache.put(key, data);
+      } else {
+        Statistics.report("CacheFilledAfterLockWait");
       }
       return data;
     } finally {

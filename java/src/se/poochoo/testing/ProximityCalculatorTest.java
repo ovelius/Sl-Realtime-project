@@ -10,7 +10,7 @@ import org.junit.Test;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
 import se.locutus.db.SQLWrapper;
-import se.locutus.testing.TestUtil;
+import se.locutus.testing.util.TestUtil;
 import se.poochoo.ProximityCalculator;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;

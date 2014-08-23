@@ -51,7 +51,7 @@ public class MetroDepartureData {
     // Ensure DisplayTime is well formed.
     Preconditions.checkState(
         DisplayTime.contains(":") || DisplayTime.endsWith(" min") || DisplayTime.equals("Nu"), 
-        "Malformed DisplayTime %s", DisplayTime);
+        "Malformed DisplayTime '%s'", DisplayTime);
   }
   public String getStopAreaName() {
     return StopAreaName;

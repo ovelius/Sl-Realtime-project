@@ -25,6 +25,7 @@ import se.poochoo.UserFeedbackHandler;
 import se.poochoo.proto.Messages.SmartResponse;
 
 import com.google.common.base.Stopwatch;
+import com.google.common.base.Throwables;
 import com.google.inject.Inject;
 import com.google.inject.Injector;
 import com.google.inject.Provider;
@@ -64,20 +65,14 @@ public class Fetcher extends HttpServlet {
         injector.getInstance(MetroRPC.class),
         injector.getInstance(DepartureRPC.class));
 
-    for (RPCRemote r : rpcBundle.getRpcs()) {
-      Debug.addStat(r);
-    }
-
     if (udpTransport != null) {
       udpTransport.stop();
     }
-
     try {
       udpTransport = new UdpTransportMain();
       udpTransport.registerHandlersAndStart(rpcBundle);
     } catch (SocketException e) {
-      System.err.println("Failed to load UDP transport");
-      e.printStackTrace();
+      Throwables.propagate(e);
     }
     Runtime.getRuntime().addShutdownHook(new Thread() {
       @Override

@@ -1,20 +1,14 @@
 package se.locutus.db;
 
 import java.util.ArrayList;
-import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import javax.servlet.http.HttpServletRequest;
-
-import se.locutus.connection.RPCStat;
 import se.locutus.departuredata.StopSearchData.SingleStopData;
-import se.locutus.util.Debug;
 
+import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 
-public class PositionCache implements RPCStat {
-
-  //private final Autocomplete source;
+public class PositionCache {
   private final ConcurrentHashMap<Long, PositionMapping> cache = new ConcurrentHashMap<Long, PositionMapping>();
   private final ConcurrentHashMap<String, Long> sidMapping = new ConcurrentHashMap<String,Long>();
 
@@ -29,8 +23,6 @@ public class PositionCache implements RPCStat {
     if (SQLWrapper.isEnabled()) {
       PositionMapping.createTable();
     }
-   // source = new Autocomplete(this);
-    Debug.addStat(this);
   }
 
   public void put(long sid, PositionMapping mapping) {
@@ -64,10 +56,8 @@ public class PositionCache implements RPCStat {
     if (m == null) {
       m = new PositionMapping(sid);
       if (!m.isInitialized()) {
-        if (data == null) {
-          throw new IllegalStateException("data can't be null :/");
-          //data = source.getForSingleStop(sid.intValue());
-        }
+        Preconditions.checkArgument(data != null,
+            "Data is null, use ensureSingleStopExists instead :/");
         m = new PositionMapping(sid, data);
         m.save();
       }
@@ -76,12 +66,4 @@ public class PositionCache implements RPCStat {
     }
     return m;
   }
-
-  @Override
-  public void getStatistics(Map<String, String> map,
-      HttpServletRequest request, boolean write) {
-    map.put("CachedPositions", ""+cache.size());
-    map.put("CachedLocationLookups", ""+boxCache.size());
-  }
-
 }

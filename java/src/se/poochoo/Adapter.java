@@ -8,6 +8,7 @@ import se.locutus.util.Functions;
 import se.locutus.util.Functions.HoursMinuteFormat;
 import se.locutus.util.Functions.SecondsSinceLoaded;
 import se.locutus.util.Functions.SecondsUntilDepartureFunction;
+import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.SmartListData;
@@ -52,7 +53,7 @@ public class Adapter {
     Long secondsLeft =
         secondsFunction.apply(data) - secondsLoadTimeFunction.apply(data);
     String hhmm = hourMinuteFormat.apply(secondsLeft);
-    String departureTime = Adapters.buildDepatureTime(
+    String departureTime = buildDepatureTime(
         TimeUnit.SECONDS.toMinutes(secondsLeft),
         hhmm);
     return SmartListData.newBuilder()
@@ -76,5 +77,17 @@ public class Adapter {
         .setSid(sid)
         .setResourceHash((sb.toString()).hashCode())
         .build();
+  }
+
+  private String buildDepatureTime(long minutes, String hhmm) {
+    StringBuilder sb = new StringBuilder();
+    sb.append(minutes);
+    sb.append(" min");
+    if (VariableValues.getEnabledState(Variable.USE_MIXED_TIMES)) {
+      sb.append(" (");
+      sb.append(hhmm);
+      sb.append(")");
+    }
+    return sb.toString();
   }
 }

@@ -49,6 +49,7 @@ public class VariableValues {
     CACHE_TIME_NO_DEPARTURES(VariableType.TIME, 60 * 60, "How many Seconds to do negative caching of stops that have no departures registered ever"),
     CACHE_TIME_DEVIATIONS(VariableType.TIME, 30 * 60, "How long to cache deviation data before requesting an update"),
     WAIT_TIME_HTTP_RESPONSE(VariableType.TIME, 7*1000, "How long to wait for HTTPs connections to respond to a request"),
+    HTTP_RETRIES(VariableType.INTEGER, 3, "How many times to retry loading HTTP data for all connections"),
 
     LEGACY_MAX_LINE1_LENGTH(VariableType.INTEGER, 25, "The maximum length of the first line in the legacy widget"),
 
@@ -66,7 +67,6 @@ public class VariableValues {
     REMOVE_IMPOSSIBLE_DEPARTURES(VariableType.BOOLEAN, 0, "If we should remove departures we are certain the user will not make it to"),
     USE_JSON_DEPARTURES(VariableType.BOOLEAN, 1, "UNUSED: If we should use JSON when fetching departures from SL. Experimental."),
     USE_MIXED_TIMES(VariableType.BOOLEAN, 0, "If we should return all times as 'x min (hh:mm)'"),
-    USE_RECYCLED_METRO_DEPARTURES(VariableType.BOOLEAN, 0, "If we should attempt to recycle line2 departures from metros hidden by messages"),
     USE_EXTRA_WORKER_THREAD(VariableType.BOOLEAN, 1, "If we should load departures with multiple threads"),
     UPDATE_DEPARTURES_ON_EACH_LOAD(VariableType.BOOLEAN, 0, "If we should update the list of departures for a stop everytime we load it"),
     UPDATE_METRODEPARTURES_ON_EACH_LOAD(VariableType.BOOLEAN, 0, "If we should add metro departures to the stop everytime we load it");
@@ -117,7 +117,13 @@ public class VariableValues {
   }
 
   public static void setScoreForType(String typeString, String valueString, boolean writeThrough) {
-    Variable type = Variable.valueOf(typeString);
+    Variable type;
+    try {
+      type = Variable.valueOf(typeString);
+    } catch (IllegalArgumentException e) {
+      System.err.println("Unable to parse variable type " + typeString);
+      return;
+    }
     Integer value = Long.decode(valueString).intValue();
     setScoreForType(type, value, writeThrough);
   }

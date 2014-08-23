@@ -6,17 +6,9 @@ import java.net.DatagramSocket;
 import java.net.InetAddress;
 import java.net.SocketException;
 import java.net.UnknownHostException;
-import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
-import javax.servlet.http.HttpServletRequest;
-
-import com.google.protobuf.AbstractMessageLite;
-import com.google.protobuf.ByteString;
-import com.google.protobuf.InvalidProtocolBufferException;
-
-import se.locutus.connection.RPCStat;
 import se.locutus.proto.Messages;
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.RequestDataWrapper;
@@ -24,7 +16,11 @@ import se.locutus.proto.Messages.RequestHeader;
 import se.locutus.util.Debug;
 import se.poochoo.proto.Messages.SmartRequest;
 
-public class UdpProtoSocket implements RPCStat {
+import com.google.protobuf.AbstractMessageLite;
+import com.google.protobuf.ByteString;
+import com.google.protobuf.InvalidProtocolBufferException;
+
+public class UdpProtoSocket {
 
   private static AtomicInteger rx = new AtomicInteger();
   private static AtomicInteger tx = new AtomicInteger();
@@ -137,15 +133,5 @@ public class UdpProtoSocket implements RPCStat {
 
   public void close() {
     socket.close();
-  }
-
-  @Override
-  public void getStatistics(Map<String, String> map,
-      HttpServletRequest request, boolean write) {
-    map.put("rx", rx.toString());
-    map.put("tx", tx.toString());
-    map.put("rxBytes", rxBytes.toString());
-    map.put("txBytes", txBytes.toString());
-    map.put("errors", errors.toString());
   }
 }

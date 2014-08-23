@@ -2,26 +2,35 @@ package se.locutus;
 
 import java.io.IOException;
 import java.util.HashMap;
-import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import se.locutus.connection.RPCRemote;
+import se.locutus.departuredata.DepartureDataExpiredPredicate;
+import se.locutus.departuredata.ExpiredPredicateWithSelectors;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.RequestType;
 import se.locutus.proto.Messages.ResponseData;
 import se.poochoo.LegacyAdapter;
-import se.poochoo.fetchchain.FunctionChain;
 
 import com.google.inject.Inject;
 
 public class MetroRPC implements RPCRemote {
   @Inject
-  private FunctionChain functionChain;
+  private GenericDataLoadingCache<Integer, StopDepartureData> dataCache;
+  @Inject
+  private DepartureDataExpiredPredicate departureDataExpired;
   @Inject
   private LegacyAdapter adapter;
+
+  private StopDepartureData forSingleStop(
+      int sid) {
+    ExpiredPredicateWithSelectors cachePredicate =
+        ExpiredPredicateWithSelectors.any(departureDataExpired);
+    return dataCache.get(sid, cachePredicate);
+  }
 
   @Override
   public boolean parseMessage(HttpServletRequest request,
@@ -36,14 +45,10 @@ public class MetroRPC implements RPCRemote {
       int index = -1;
       index = request.getParameter("i") == null ? 
           index : Integer.parseInt(request.getParameter("i"));
-      StopDepartureData data = functionChain.apply(sid);
+      StopDepartureData data = forSingleStop(sid);
       adapter.getMetroJSON(data, map, index, small, tts);
     }
     return false;
-  }
-
-  @Override
-  public void getStatistics(Map<String, String> map,HttpServletRequest request, boolean write) {
   }
 
   @Override
@@ -51,7 +56,7 @@ public class MetroRPC implements RPCRemote {
     if (input.getRequestType() == RequestType.METRO) {
       HashMap<String, Object> returnValues = new HashMap<String, Object>();
       int index = input.hasMetroIndex() ? input.getMetroIndex() : -1;
-      StopDepartureData data = functionChain.apply((int)input.getSiteId());
+      StopDepartureData data = forSingleStop((int)input.getSiteId());
       adapter.getMetroJSON(data, returnValues, index, input.getShortFormat(), input.getTextToSpeachLanguage());
       output.setLine1(returnValues.get("line1").toString());
       output.setLine2(returnValues.get("line2").toString());

@@ -16,6 +16,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import se.locutus.Autocomplete;
 import se.locutus.db.SQLWrapper;
+import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.Content;
 import se.locutus.util.ViewDepartureStatistics;
 
@@ -30,9 +31,7 @@ public class Ajax extends HttpServlet {
   private static final long serialVersionUID = 1L;
   @Inject
   private Autocomplete searcher;
-  /**
-   * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
-   */
+
   @Override
   protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
     String q = request.getParameter("q");
@@ -40,9 +39,8 @@ public class Ajax extends HttpServlet {
     if( q != null) {
       response.setCharacterEncoding("UTF-8");
         response.setContentType("text/json");
-
         HashMap<String,Object> map = new HashMap<String,Object>();
-        searcher.buildSuggestions(q.toLowerCase(), map, 0);
+        searcher.buildSuggestions(q.toLowerCase(), TrafficType.UNKOWN, map);
 
         ArrayList<String> suggestions = (ArrayList<String>)map.get("suggestions");
         String data = suggestions.toString().replace('\'', '"');

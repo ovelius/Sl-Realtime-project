@@ -36,6 +36,7 @@ public class StopDepartureData {
 
   // DepartureData.
   private final ImmutableList<MetroDepartureData> metroData;
+  // By DepartureGroupId
   private final ImmutableSetMultimap<Integer, MetroDepartureData> metroByGroupId;
   private final ImmutableList<DepartureData> departureData;
   private final ImmutableSetMultimap<Integer, ? extends MetroDepartureData>
@@ -98,14 +99,19 @@ public class StopDepartureData {
       ImmutableList<MetroDepartureData> dataList) {
     ImmutableSetMultimap.Builder<Integer, MetroDepartureData> builder = ImmutableSetMultimap.builder();
     for (MetroDepartureData data : dataList) {
+      Preconditions.checkState(data.getDepartureGroupId() != Integer.MIN_VALUE,
+          "DepartureGroupId not present on MetroDepartureData %s",
+          data);
       Preconditions.checkState(data.getGroupOfLineId() != Integer.MIN_VALUE,
           "GroupOfLineId not present on MetroDepartureData %s",
           data);
-      builder.put(data.getGroupOfLineId(), data);
+      int zeroIndexGroupOfLine = data.getGroupOfLineId() -1;
+      int zeroIndexDepartureGroup = data.getDepartureGroupId() - 1;
+      int key = zeroIndexGroupOfLine * 2 + zeroIndexDepartureGroup;
+      builder.put(key, data);
     }
     return builder.build();
   }
-
 
   private ImmutableList<DepartureData> extractDepartureData(JSONObject json)
       throws JSONException, ParseException {
@@ -124,14 +130,20 @@ public class StopDepartureData {
       Iterable<JSONObject> jsons,
       ImmutableList.Builder<DepartureData> builder) throws JSONException, ParseException {
     for (JSONObject json : jsons) {
-      DepartureData data = new DepartureData(createTime, json);
-      Preconditions.checkState(data.getSiteId() == sid,
-          "Unexpected SiteId for data, was %s expected %s",
-          data.getSiteId(), sid);
-      Preconditions.checkState(data.getTrafficType() == trafficType,
-          "Unexpected TrafficType, was %s expected %s",
-          data.getTrafficType(), trafficType);
-      builder.add(data);
+      try {
+        DepartureData data = new DepartureData(createTime, json);
+        Preconditions.checkState(data.getSiteId() == sid,
+            "Unexpected SiteId for data, was %s expected %s",
+            data.getSiteId(), sid);
+        Preconditions.checkState(data.getTrafficType() == trafficType,
+            "Unexpected TrafficType, was %s expected %s",
+            data.getTrafficType(), trafficType);
+        builder.add(data);
+      } catch (Exception e) {
+        if (!ApiHacks.isExpectedException(e)) {
+          throw e;
+        }
+      }
     }
   }
 

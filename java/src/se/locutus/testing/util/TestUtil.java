@@ -1,4 +1,4 @@
-package se.locutus.testing;
+package se.locutus.testing.util;
 
 import static org.junit.Assert.assertTrue;
 

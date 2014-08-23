@@ -8,6 +8,7 @@ import se.locutus.departuredata.StopDepartureData;
 import com.google.common.base.Function;
 import com.google.inject.Inject;
 import com.google.inject.Provider;
+import com.google.inject.Singleton;
 
 public class FunctionChain implements Function<Integer, StopDepartureData> {
   private final AbstractChainedFunction<Integer, StopDepartureData> chain;
@@ -27,6 +28,7 @@ public class FunctionChain implements Function<Integer, StopDepartureData> {
     return chain.apply(key);
   }
 
+  @Singleton
   public static final class DepartureCacheProvider implements Provider<GenericDataLoadingCache<Integer, StopDepartureData>> {
     private final long LOCK_TIME_MILLIS = Duration.ofSeconds(5).toMillis();
     @Inject

@@ -4,7 +4,6 @@ import java.time.Clock;
 
 import se.locutus.servlets.Ajax;
 import se.locutus.servlets.Fetcher;
-import se.locutus.servlets.ParameterServlet;
 import se.locutus.servlets.PositionsServlet;
 import se.locutus.servlets.SMSServlet;
 import se.locutus.servlets.TripSerlvet;
@@ -27,7 +26,6 @@ public class GuiceServletConfig extends GuiceServletContextListener {
         serve("/P").with(PositionsServlet.class);
         serve("/T").with(TripSerlvet.class);
         serve("/Ajax").with(Ajax.class);
-        serve("/M").with(ParameterServlet.class);
         serve("/sms").with(SMSServlet.class);
       }
     },

@@ -1,4 +1,4 @@
-package se.locutus.testing;
+package se.locutus.testing.util;
 
 import java.time.Clock;
 import java.time.Instant;

@@ -3,7 +3,6 @@ package se.locutus.servlets;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -20,14 +19,6 @@ public class RpcBundle implements RPCRemote {
   public RpcBundle(RPCRemote ... rpcArray) {
     for (RPCRemote rpc : rpcArray) {
       rpcs.add(Preconditions.checkNotNull(rpc));
-    }
-  }
-
-  @Override
-  public void getStatistics(Map<String, String> map,
-      HttpServletRequest request, boolean write) {
-    for (RPCRemote rpc : rpcs) {
-      rpc.getStatistics(map, request, write);
     }
   }
 

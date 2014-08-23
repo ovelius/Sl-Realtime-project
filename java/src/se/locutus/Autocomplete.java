@@ -21,12 +21,16 @@ import se.poochoo.net.DataLoader;
 
 import com.google.common.base.Function;
 import com.google.common.base.Throwables;
+import com.google.common.collect.ImmutableList;
+import com.google.common.net.UrlEscapers;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 
 @Singleton
 public class Autocomplete {
-  private final ConcurrentHashMap<String, List<String>> cache = new ConcurrentHashMap<String, List<String> >();
+  // TODO use proper Caches.
+  private final ConcurrentHashMap<String, StopSearchData> cache =
+      new ConcurrentHashMap<String, StopSearchData>();
   private final PositionQuery positionQuery;
   private final Function<URI, String> loader;
 
@@ -38,45 +42,57 @@ public class Autocomplete {
     this.loader = loader;
   }
 
-  public void buildSuggestions(String q, HashMap<String,Object> map, int trafficType) {
+  /*
+   * Loads a list of suggests stops based on the search query
+   * and puts them as a list on the key "suggestions".
+   */
+  public void buildSuggestions(String q, TrafficType trafficType, HashMap<String,Object> map) {
+    q = UrlEscapers.urlFormParameterEscaper().escape(q);
     String key = q;
-    if( trafficType == 1 ) {
-      key = key+"_1";
+    if (trafficType == TrafficType.METRO) {
+      key = String.format("%s_%s", q, trafficType);
     }
-
-    if( cache.containsKey(key)) {
-      map.put("suggestions", cache.get(key));
+    // Data is in cache, use it.
+    if (cache.containsKey(key)) {
+      map.put("suggestions", buildSuggestionsList(cache.get(key)));
       return;
     }
-    q = q.replaceAll(" ", "%20").replaceAll("\n", "");
-
-    List<String> suggestions = loadFromGetSiteFallBack(q);
-    if (suggestions.isEmpty()) {
-      suggestions = loadFromDbFallBack(q, trafficType);
-    }
-    if (!suggestions.isEmpty()) {
-      Statistics.report("emptySuggestionsFromSlLoadedFromFallback");
-    }
-    cache.put(key, suggestions);
-    map.put("suggestions", suggestions);
-  }
-
-  private List<String> loadFromGetSiteFallBack(String query) {
-    // TODO(ovelius): Filter by trafficType.
-    ArrayList<String> suggestions = new ArrayList<String>();
     try {
-      StopSearchData siteJson = getDataForQuery(query);
-      for (StopSearchData.SingleStopData data : siteJson.getResponseData()) {
-        positionQuery.getAndVerifyMapping(data.getSiteId(), data);
-        suggestions.add(buildStringFromSingleStopData(data));
-      }
+      StopSearchData data = getDataForQuery(q);
+      cache.put(key, data);
+      map.put("suggestions", buildSuggestionsList(data));
+      return;
     } catch (Exception e) {
+      // In case of excpetion fallback to using the DB.
       ExceptionTracker.reportException(e);
+      Statistics.report("DoingAutoCompleteFromDbFallBack");
+      map.put("suggestions", loadFromDbFallBack(q, trafficType));
     }
-    return suggestions;
   }
-  
-  private List<String> loadFromDbFallBack(String query, int trafficType) {
+
+  /**
+   * Ensure that information about a stop is available in DB, otherwise 
+   * fetch it.
+   */
+  public void ensureSingleStopExists(int sid) {
+    getForSingleStop(sid);
+  }
+
+  /**
+   * Grab the information about the stop with id sid.
+   */
+  @Nullable
+  public StopSearchData.SingleStopData getForSingleStop(int sid) {
+    for (StopSearchData.SingleStopData data : getDataForQuery(sid).getResponseData()) {
+      if (data.getSiteId() == sid) {
+        return data;
+      }
+    }
+    return null;
+  }
+
+  // TODO: Make this return StopSearchData.
+  private List<String> loadFromDbFallBack(String query, TrafficType trafficType) {
     ArrayList<PositionMapping> positions = positionQuery.searchStopsByName(query, 10);
     ArrayList<String> suggestions = new ArrayList<String>();
     for (PositionMapping mapping : positions) {
@@ -88,7 +104,7 @@ public class Autocomplete {
     return suggestions;
   }
 
-  private String buildStringFromMapping(PositionMapping mapping, int trafficType) {
+  private String buildStringFromMapping(PositionMapping mapping, TrafficType trafficType) {
     if (mapping == null) {
       return null;
     }
@@ -96,7 +112,7 @@ public class Autocomplete {
     b.append("{'name':'"+mapping.getSpecificName()+"', ");
     b.append("'sid':'"+mapping.getSid()+"',");
     b.append("'type':'1'}");
-    if (trafficType == 1) {
+    if (trafficType == TrafficType.METRO) {
       if(mapping.hasTrafficType(TrafficTypes.TrafficType.METRO) ||
           !mapping.hasTrafficType(TrafficType.METRO_CHECKED)) {
         return b.toString();
@@ -107,6 +123,15 @@ public class Autocomplete {
     return null;
   }
 
+  private ImmutableList<String> buildSuggestionsList(StopSearchData data) {
+    ImmutableList.Builder<String> builder = ImmutableList.builder();
+    for (StopSearchData.SingleStopData singleData : data.getResponseData()) {
+      builder.add(buildStringFromSingleStopData(singleData));
+    }
+    return builder.build();
+  }
+  
+
   private String buildStringFromSingleStopData(SingleStopData data) {
     StringBuilder b = new StringBuilder();
     b.append("{'name':'"+data.getName()+"', ");
@@ -115,24 +140,31 @@ public class Autocomplete {
     return b.toString();
   }
 
-  public StopSearchData getDataForQuery(String query) {
+  /**
+   * Creates StopSearchData from a siteId search query.
+   */
+  private StopSearchData getDataForQuery(Integer sid) {
+    String key = String.valueOf(sid);
+    if (cache.containsKey(key)) {
+      return cache.get(key);
+    }
+    return getDataForQuery(key);
+  }
+
+  /**
+   * Creates StopSearchData from a search query. Assumes query is escaped.
+   */
+  private StopSearchData getDataForQuery(String query) {
     String data;
     try {
       data = loader.apply(new URI(StopSearchData.buildURI(query)));
-      return new StopSearchData(data);
+      StopSearchData stopSearchData = new StopSearchData(data);
+      for (SingleStopData singleData : stopSearchData.getResponseData()) {
+        positionQuery.getAndVerifyMapping(singleData.getSiteId(), singleData);
+      }
+      return stopSearchData;
     } catch (URISyntaxException e) {
       Throwables.propagate(e);
-    }
-    return null;
-  }
-
-  @Nullable
-  public StopSearchData.SingleStopData getForSingleStop(int sid) {
-    StopSearchData data = getDataForQuery(String.valueOf(sid));
-    for (SingleStopData singleData : data.getResponseData()) {
-      if (singleData.getSiteId() == sid) {
-        return singleData;
-      }
     }
     return null;
   }

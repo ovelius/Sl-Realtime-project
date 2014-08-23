@@ -9,7 +9,7 @@ import java.util.List;
 import org.junit.Test;
 
 import se.locutus.departuredata.MetroDepartureData;
-import se.locutus.testing.TestUtil;
+import se.locutus.testing.util.TestUtil;
 import se.locutus.util.Functions;
 import se.poochoo.comparators.DepartureDataComparator;
 
