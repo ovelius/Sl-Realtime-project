@@ -4,7 +4,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
-import java.io.File;
 import java.text.ParseException;
 import java.util.List;
 
@@ -12,13 +11,11 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
-import se.locutus.db.PositionMapping;
-import se.locutus.db.PositionQuery;
+import se.locutus.testing.util.TestClock;
+import se.locutus.testing.util.TestDataLoader;
 import se.locutus.testing.util.TestUtil;
 import se.locutus.util.Clock;
 import se.locutus.util.Debug;
-import se.locutus.util.DepartureStatistics;
-import se.poochoo.PooChooModule;
 import se.poochoo.SmartRequestHandler;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
@@ -34,12 +31,16 @@ import se.poochoo.proto.Messages.SmartRequestHeader;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.StopDataSelector;
 
-import com.google.inject.AbstractModule;
-import com.google.inject.Guice;
+import com.google.inject.Inject;
 
 public class PooChooRankingTest {
-
+  @Inject
   private SmartRequestHandler handler;
+  @Inject
+  private TestClock clock;
+  @Inject
+  private TestDataLoader loader;
+
   // Nowhere near our regular stops.
   private final double LAT = 29.327585;
   private final double LNG = -18.064957;
@@ -52,42 +53,20 @@ public class PooChooRankingTest {
     return builder;
   }
 
-  private void mockNextDocumentFromFile(String fileName) {
-    File sourceData = new File(fileName);
-    assertTrue(sourceData.exists());
- //   DocumentManager.mockNextDocumentWith(sourceData);
-  }
-
   @Before
   public void setup() throws ParseException {
+    TestUtil.createTestInjector(this);
     Debug.enable();
-    String mockTime = "2011-12-10T23:50:00";
-    long currentTime = 0;//Departure.TIMESTAMP.parse(mockTime).getTime();
-    Clock.setTimeForTest(currentTime);
-    handler = Guice.createInjector(new AbstractModule() {
-      @Override
-      protected void configure() {
-        install(new PooChooModule());
-       // bind(DepartureFetcher.class).toInstance(new TestUtil.TestFetcher());
-        bind(PositionQuery.class).toInstance(TestUtil.forTest(
-            PositionMapping.createForTest(1000, "TestStop1", 19.2, 18.0, 1),
-            PositionMapping.createForTest(1001, "TestStop2", LNG, LAT, 1)));
-
-      }
-    }).getInstance(SmartRequestHandler.class);
-    DepartureStatistics.setEnabled(false);
-   // SQLWrapper.disable();
   }
 
   @After
   public void tearDown() {
-    Clock.reset();
-   // SQLWrapper.enable();
+    Debug.disable();
   }
 
   @Test 
   public void testPromotion() throws ParseException {
-    mockNextDocumentFromFile("./testdata/deps.XML");
+    loader.addResponseFile("./testdata/realtimedepartures9302.json");
 
     SmartRequest.Builder request = buildStandardSmartRequest();
     request.setDeviceData(SelectionDeviceData.getDefaultInstance())
@@ -131,8 +110,7 @@ public class PooChooRankingTest {
 
   @Test
   public void testPromotionCutoffByDistance() {
-    mockNextDocumentFromFile("./testdata/deps2.XML");
-
+    loader.addResponseFile("./testdata/realtimedepartures9302.json");
     SmartRequest.Builder request = buildStandardSmartRequest();
     request.setDeviceData(SelectionDeviceData.newBuilder()
        .setPosition(Position.newBuilder()
@@ -151,7 +129,7 @@ public class PooChooRankingTest {
 
   @Test 
   public void testExplicitSelection() {
-    mockNextDocumentFromFile("./testdata/deps.XML");
+    loader.addResponseFile("./testdata/realtimedepartures9302.json");
 
     SmartRequest.Builder request = buildStandardSmartRequest();
        request.setDeviceData(SelectionDeviceData.getDefaultInstance())
@@ -178,36 +156,4 @@ public class PooChooRankingTest {
             .build(),
         responseItems.get(0).getDisplayItem());
   }
-
-  @Test 
-  public void testExplicitSelectionWithNewTimeFormat() {
-    mockNextDocumentFromFile("./testdata/deps.XML");
-    VariableValues.setEnabledState(Variable.USE_MIXED_TIMES, true);
-
-    SmartRequest.Builder request = buildStandardSmartRequest();
-       request.setDeviceData(SelectionDeviceData.getDefaultInstance())
-       .addExplicitSelector(DataSelector.newBuilder()
-           .setSid(1000)
-           .setResourceHash(1879432576)); // 59 Norra Hammarbyhamnen
-
-    SmartResponse response = handler.handle(request.build());
-    assertNotNull(response);
-    System.err.println(response.toString());
-
-    List<SmartListData> responseItems = response.getListDataList();
-    assertTrue(responseItems.size() > 0);
-    assertEquals(
-        ListItem.newBuilder()
-            .setDepartureTime("15 min (00:05)")
-            .setDepartureName("59 Norra Hammarbyhamnen")
-            .setStopName("Medborgarplatsen")
-            .setRealtime(false)
-            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.BUS_COLOR_RED))
-            .setTrafficType(TrafficType.BUS)
-            .setSecondsLeft(15 * 60)
-            .build(),
-        responseItems.get(0).getDisplayItem());
-    VariableValues.setEnabledState(Variable.USE_MIXED_TIMES, false);
-  }
-
 }

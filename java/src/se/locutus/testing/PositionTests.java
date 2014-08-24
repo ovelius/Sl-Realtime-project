@@ -7,10 +7,7 @@ import java.util.ArrayList;
 import org.junit.Test;
 
 import se.locutus.db.PosCalc;
-import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
-import se.locutus.db.PositionQuery;
-import se.locutus.db.SQLWrapper;
 import se.locutus.util.Debug;
 
 public class PositionTests {
@@ -21,9 +18,9 @@ public class PositionTests {
     double lng = 18.057773;
     Debug.enable();
 //    SQLWrapper.setTestMode(true);
-    ArrayList<PositionMapping> stops = 
-        new PositionQuery(new PositionCache(), new SQLWrapper())
-        .findByCoordinates(lat, lng, 0.0f);
+    ArrayList<PositionMapping> stops = null;
+//        new PositionQuery(new PositionCache(), new SQLWrapper())
+  //      .findByCoordinates(lat, lng, 0.0f);
     assertTrue(stops.size() > 0);
     for (PositionMapping p : stops) {
       System.out.println(p.toString()+ " dst:" +p.getRealDistance(lat, lng));

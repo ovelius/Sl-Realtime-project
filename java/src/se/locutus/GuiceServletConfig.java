@@ -2,12 +2,14 @@ package se.locutus;
 
 import java.time.Clock;
 
+import se.locutus.db.DatabaseConnectionModule;
 import se.locutus.servlets.Ajax;
 import se.locutus.servlets.Fetcher;
 import se.locutus.servlets.PositionsServlet;
 import se.locutus.servlets.SMSServlet;
 import se.locutus.servlets.TripSerlvet;
 import se.poochoo.PooChooModule;
+import se.poochoo.net.HttpLoaderModule;
 
 import com.google.inject.AbstractModule;
 import com.google.inject.Guice;
@@ -30,6 +32,8 @@ public class GuiceServletConfig extends GuiceServletContextListener {
       }
     },
     new PooChooModule(),
+    new HttpLoaderModule(),
+    new DatabaseConnectionModule(),
     new AbstractModule() {
       @Override
       protected void configure() {

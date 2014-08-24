@@ -6,6 +6,8 @@ import java.io.InputStream;
 
 import javax.servlet.http.HttpServletRequest;
 
+import org.eclipse.jdt.annotation.Nullable;
+
 import se.poochoo.proto.Messages.SmartRequest;
 
 import com.google.inject.Inject;
@@ -28,7 +30,7 @@ public class SmartRequestProviders {
   public static class SmartRequestProvider implements Provider<SmartRequest> {
     private final HttpServletRequest request;
     @Inject
-    public SmartRequestProvider(HttpServletRequest request) {
+    public SmartRequestProvider(@Nullable HttpServletRequest request) {
       this.request = request;
     }
     @Override

@@ -13,4 +13,4 @@ import com.google.inject.BindingAnnotation;
 @BindingAnnotation
 @Target({FIELD, PARAMETER, METHOD})
 @Retention(RUNTIME)
-public @interface DataLoaderBackend { }
+@interface DataLoaderBackend { }

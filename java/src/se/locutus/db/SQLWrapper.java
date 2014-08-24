@@ -16,7 +16,7 @@ import com.mchange.v2.c3p0.ComboPooledDataSource;
 import com.mchange.v2.c3p0.DataSources;
 
 @Singleton
-public class SQLWrapper extends Thread implements Provider<Connection> {
+public final class SQLWrapper extends Thread implements Provider<Connection> {
 
   public static Provider<Connection> PROVIDER;
 

@@ -8,7 +8,11 @@ import com.google.inject.Singleton;
 
 @Singleton
 public class TestClock extends java.time.Clock {
-  private  Instant instant = Instant.now();
+  private Instant instant = Instant.now();
+
+  public TestClock() {
+    this.instant = Clock.systemUTC().instant();
+  }
 
   public TestClock(Instant instant) {
     this.instant = instant;

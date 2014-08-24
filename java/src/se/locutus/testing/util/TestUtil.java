@@ -3,9 +3,12 @@ package se.locutus.testing.util;
 import static org.junit.Assert.assertTrue;
 
 import java.io.File;
+import java.sql.Connection;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Scanner;
+
+import javax.servlet.http.HttpServletRequest;
 
 import org.json.JSONObject;
 
@@ -16,6 +19,16 @@ import se.locutus.db.SQLWrapper;
 import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.departuredata.StopSearchData;
+import se.locutus.testing.HttpServletRequestTest;
+import se.poochoo.PooChooModule;
+import se.poochoo.net.HttpLoaderModule;
+
+import com.google.inject.AbstractModule;
+import com.google.inject.Guice;
+import com.google.inject.Injector;
+import com.google.inject.Scopes;
+import com.google.inject.servlet.RequestScoped;
+import com.google.inject.util.Providers;
 
 public class TestUtil {
 
@@ -24,7 +37,7 @@ public class TestUtil {
     for (PositionMapping mapping : mappings) {
       cache.put(mapping.getSid(), mapping);
     }
-    return new PositionQuery(cache, new SQLWrapper());
+    return new PositionQuery(cache, Providers.<Connection>of(null));
   }
 
   @SuppressWarnings("resource")
@@ -56,5 +69,33 @@ public class TestUtil {
         "{\"Name\":\"%s\",\"SiteId\":\"%s\",\"Type\":\"Station\",\"X\":\"%s\",\"Y\":\"%s\"}",
         name, 1002, "17970290", "59283167");
     return new StopSearchData.SingleStopData(new JSONObject(jsonString));
+  }
+
+  public static Instant instantFromLastUpdateTimeOf(String fileName)
+      throws Exception {
+    JSONObject json = new JSONObject(fileContents(fileName));
+    JSONObject responseData = json.getJSONObject("ResponseData");
+    return StopDepartureData.TIMESTAMP.parse(
+        responseData.getString("LatestUpdate")).toInstant();
+  }
+
+  public static Injector createTestInjector(Object test) {
+    Injector i = Guice.createInjector(
+        new PooChooModule(),
+        new AbstractModule() {
+          @Override
+          protected void configure() {
+            bindScope(RequestScoped.class, Scopes.SINGLETON);
+            bind(HttpServletRequest.class).toInstance(
+                new HttpServletRequestTest());
+            bind(HttpLoaderModule.HTTP_LOADER_KEY)
+                .toInstance(new TestDataLoader());
+            bind(Connection.class).toProvider(
+                SQLWrapper.withLocalDb());
+            bind(Clock.class).toInstance(new TestClock());
+          }
+        });
+    i.injectMembers(test);
+    return i;
   }
 }
