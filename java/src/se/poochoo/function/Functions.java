@@ -1,4 +1,4 @@
-package se.locutus.util;
+package se.poochoo.function;
 
 import java.text.DateFormat;
 import java.text.ParseException;

@@ -10,8 +10,8 @@ import org.junit.Test;
 
 import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.testing.util.TestUtil;
-import se.locutus.util.Functions;
 import se.poochoo.comparators.DepartureDataComparator;
+import se.poochoo.function.Functions;
 
 import com.google.common.collect.Lists;
 

@@ -12,7 +12,8 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import se.locutus.db.TrafficTypes.TrafficType;
-import se.locutus.util.Functions;
+import se.locutus.util.JSONUtils;
+import se.poochoo.function.Functions;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;

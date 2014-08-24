@@ -4,6 +4,8 @@ import org.eclipse.jdt.annotation.Nullable;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import se.locutus.util.JSONUtils;
+
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 
@@ -68,7 +70,7 @@ public class StopSearchData {
 
     @Override
     public String toString() {
-      return String.format("%s %s %s %s %s", Name, SiteId, Type, X, Y);
+      return String.format("%s %s %s %s %s", Name, SiteId, Type, Y, X);
     }
   }
 

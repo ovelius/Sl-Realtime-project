@@ -17,7 +17,7 @@ import org.junit.Test;
 
 import se.locutus.departuredata.StopSearchData.SingleStopData;
 import se.locutus.testing.util.TestUtil;
-import se.locutus.util.Functions;
+import se.poochoo.function.Functions;
 
 import com.google.common.collect.Lists;
 

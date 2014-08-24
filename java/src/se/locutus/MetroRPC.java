@@ -6,13 +6,13 @@ import java.util.HashMap;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import se.locutus.departuredata.DepartureDataExpiredPredicate;
-import se.locutus.departuredata.ExpiredPredicateWithSelectors;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.RequestType;
 import se.locutus.proto.Messages.ResponseData;
 import se.poochoo.LegacyAdapter;
+import se.poochoo.function.DepartureDataExpiredPredicate;
+import se.poochoo.function.ExpiredPredicateWithSelectors;
 
 import com.google.inject.Inject;
 

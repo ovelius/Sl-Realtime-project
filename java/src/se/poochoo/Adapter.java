@@ -4,11 +4,11 @@ import java.util.concurrent.TimeUnit;
 
 import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
-import se.locutus.util.Functions;
-import se.locutus.util.Functions.HoursMinuteFormat;
-import se.locutus.util.Functions.SecondsSinceLoaded;
-import se.locutus.util.Functions.SecondsUntilDepartureFunction;
 import se.poochoo.VariableValues.Variable;
+import se.poochoo.function.Functions;
+import se.poochoo.function.Functions.HoursMinuteFormat;
+import se.poochoo.function.Functions.SecondsSinceLoaded;
+import se.poochoo.function.Functions.SecondsUntilDepartureFunction;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.SmartListData;

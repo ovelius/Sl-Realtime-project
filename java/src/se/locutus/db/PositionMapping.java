@@ -444,7 +444,8 @@ public class PositionMapping {
 
   @Override
   public String toString() {
-    return this.specificName+"("+sid+")";
+    return String.format(
+        "%s %s %s %s", specificName, sid, lat, lng);
   }
 
   public int getDepartureCount() {
@@ -462,6 +463,9 @@ public class PositionMapping {
       SingleStopData data) {
     Preconditions.checkArgument(
         data.getSiteId() == this.sid);
+    if (data.getName().toUpperCase().equals(data.getName())) {
+      return false;
+    }
     boolean propertiesEqual = (specificName.equals(data.getName())
         && equal(lat, data.getLat())
         && equal(lng, data.getLng()));

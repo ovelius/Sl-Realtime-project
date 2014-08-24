@@ -8,6 +8,7 @@ import org.json.JSONObject;
 
 import se.locutus.db.TrafficTypes;
 import se.locutus.db.TrafficTypes.TrafficType;
+import se.locutus.util.JSONUtils;
 
 import com.google.common.base.Preconditions;
 

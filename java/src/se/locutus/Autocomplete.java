@@ -16,8 +16,8 @@ import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.StopSearchData;
 import se.locutus.departuredata.StopSearchData.SingleStopData;
 import se.locutus.util.ExceptionTracker;
-import se.locutus.util.Functions;
 import se.poochoo.Statistics;
+import se.poochoo.function.Functions;
 import se.poochoo.net.DataLoader;
 
 import com.google.common.base.Function;

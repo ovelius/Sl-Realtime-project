@@ -24,7 +24,7 @@ public class StopTrafficTypeAnnotatorFunction
     PositionMapping mapping = positionQuery.getAndVerifyMapping(key);
     for (MetroDepartureData departureData : data.getAllData()) {
       if (!mapping.hasTrafficType(departureData.getTrafficType())) {
-        Statistics.report("UpdateStopTrafficType");
+        Statistics.report(getClass(), "UpdateStopTrafficType");
         mapping.setTrafficTypeWriteThrough(departureData.getTrafficType());
       }
     }

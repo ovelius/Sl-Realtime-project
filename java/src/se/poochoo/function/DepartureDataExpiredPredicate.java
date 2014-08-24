@@ -1,6 +1,6 @@
-package se.locutus.departuredata;
+package se.poochoo.function;
 
-import se.locutus.util.Functions;
+import se.locutus.departuredata.MetroDepartureData;
 
 import com.google.common.base.Predicate;
 import com.google.inject.Inject;

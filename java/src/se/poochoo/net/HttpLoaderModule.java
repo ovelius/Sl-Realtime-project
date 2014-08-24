@@ -2,8 +2,8 @@ package se.poochoo.net;
 
 import java.net.URI;
 
-import se.locutus.util.Functions;
 import se.poochoo.VariableValues.Variable;
+import se.poochoo.function.Functions;
 import se.poochoo.net.RetryingFunction.RetryingHttpLoaderProvider;
 
 import com.google.common.base.Function;

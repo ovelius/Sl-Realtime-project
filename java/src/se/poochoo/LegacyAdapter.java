@@ -13,8 +13,8 @@ import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
-import se.locutus.util.Functions;
 import se.poochoo.comparators.DepartureDataComparator;
+import se.poochoo.function.Functions;
 
 import com.google.common.collect.FluentIterable;
 import com.google.common.collect.ImmutableList;

@@ -1,9 +1,10 @@
-package se.locutus.departuredata;
+package se.poochoo.function;
 
 import java.time.Instant;
 import java.util.List;
 
-import se.locutus.util.Functions;
+import se.locutus.departuredata.MetroDepartureData;
+import se.locutus.departuredata.StopDepartureData;
 import se.poochoo.proto.Messages.DataSelector;
 
 import com.google.common.base.Predicate;

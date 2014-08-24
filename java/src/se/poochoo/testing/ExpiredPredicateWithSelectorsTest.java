@@ -6,10 +6,10 @@ import java.time.Clock;
 
 import org.junit.Test;
 
-import se.locutus.departuredata.ExpiredPredicateWithSelectors;
 import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.testing.util.TestUtil;
+import se.poochoo.function.ExpiredPredicateWithSelectors;
 
 import com.google.common.base.Predicates;
 

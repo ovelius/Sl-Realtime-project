@@ -3,8 +3,8 @@ package se.poochoo.comparators;
 import java.util.Comparator;
 
 import se.locutus.departuredata.MetroDepartureData;
-import se.locutus.util.Functions;
-import se.locutus.util.Functions.SecondsUntilDepartureFunction;
+import se.poochoo.function.Functions;
+import se.poochoo.function.Functions.SecondsUntilDepartureFunction;
 
 import com.google.inject.Inject;
 

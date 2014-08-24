@@ -1,4 +1,4 @@
-package se.locutus.departuredata;
+package se.locutus.util;
 
 import org.json.JSONArray;
 import org.json.JSONException;

@@ -5,11 +5,11 @@ import java.util.List;
 import java.util.Map;
 
 import se.locutus.GenericDataLoadingCache;
-import se.locutus.departuredata.DepartureDataExpiredPredicate;
-import se.locutus.departuredata.ExpiredPredicateWithSelectors;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.util.Debug;
 import se.poochoo.VariableValues.Variable;
+import se.poochoo.function.DepartureDataExpiredPredicate;
+import se.poochoo.function.ExpiredPredicateWithSelectors;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.StopScore;

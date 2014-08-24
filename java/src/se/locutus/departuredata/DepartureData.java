@@ -8,6 +8,8 @@ import org.eclipse.jdt.annotation.Nullable;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import se.locutus.util.JSONUtils;
+
 public class DepartureData extends MetroDepartureData {
   public static final SimpleDateFormat TIMESTAMP = 
       new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");

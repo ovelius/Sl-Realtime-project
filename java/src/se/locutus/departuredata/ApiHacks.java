@@ -15,12 +15,9 @@ import com.google.common.collect.ImmutableMap;
 public class ApiHacks {
 
   private static final ImmutableMap<Class<? extends Throwable>, Pattern>
-      expectedExcpetions = 
-          ImmutableMap.<Class<? extends Throwable>, Pattern>of(
-              JSONException.class,
-              Pattern.compile(".*JSONObject\\[\"ExpectedDateTime\"\\] not a string.*"),
-              IllegalStateException.class,
-              Pattern.compile(".*Malformed DisplayTime '-'.*"));
+      expectedExcpetions = ImmutableMap.<Class<? extends Throwable>, Pattern>of(
+          JSONException.class, Pattern.compile(".*JSONObject\\[\"ExpectedDateTime\"\\] not a string.*"),
+          IllegalStateException.class, Pattern.compile(".*Malformed DisplayTime '-'.*"));
 
   /**
    * Called to figure out if exception should be thrown or the departureData should be dropped.
