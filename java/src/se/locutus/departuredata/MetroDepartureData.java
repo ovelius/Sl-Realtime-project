@@ -102,4 +102,10 @@ public class MetroDepartureData {
   public boolean isRealtime() {
     return false;
   }
+  @Override
+  public String toString() {
+    return String.format("%s:%s - %s\n%s %s %s",
+        getClass().getSimpleName(), getSiteId(), createTime, 
+        getLineNumber(), getDestination(), getDisplayTime());
+  }
 }

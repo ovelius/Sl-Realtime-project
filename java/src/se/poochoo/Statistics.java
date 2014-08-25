@@ -9,8 +9,8 @@ import com.google.common.collect.Maps;
 
 public class Statistics {
 
-  public static Map<Integer, AtomicInteger> API_VERSION_STATS = Maps.newHashMap();
-  public static Map<String, AtomicInteger> GENERIC_STATS = Maps.newHashMap();
+  public static Map<Integer, AtomicInteger> API_VERSION_STATS = Maps.newConcurrentMap();
+  public static Map<String, AtomicInteger> GENERIC_STATS = Maps.newConcurrentMap();
 
   public static void reportApi(int api) {
     AtomicInteger i = API_VERSION_STATS.get(api);
@@ -19,6 +19,17 @@ public class Statistics {
       API_VERSION_STATS.put(api, i);
     }
     i.addAndGet(1);
+  }
+
+  public static Map<String, Integer> getAllForClass(Class<?> klass) {
+    String name = klass.getName() + "$";
+    Map<String, Integer> map = Maps.newTreeMap();
+    for (Map.Entry<String, AtomicInteger> entry : GENERIC_STATS.entrySet()) {
+      if (entry.getKey().startsWith(name)) {
+        map.put(entry.getKey(), entry.getValue().get());
+      }
+    }
+    return map;
   }
 
   public static void report(Class<?> klass, String key) {

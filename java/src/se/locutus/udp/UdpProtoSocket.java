@@ -5,15 +5,14 @@ import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.InetAddress;
 import java.net.SocketException;
-import java.net.UnknownHostException;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicLong;
 
 import se.locutus.proto.Messages;
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.RequestDataWrapper;
 import se.locutus.proto.Messages.RequestHeader;
 import se.locutus.util.Debug;
+import se.locutus.util.ExceptionTracker;
+import se.poochoo.Statistics;
 import se.poochoo.proto.Messages.SmartRequest;
 
 import com.google.protobuf.AbstractMessageLite;
@@ -21,42 +20,6 @@ import com.google.protobuf.ByteString;
 import com.google.protobuf.InvalidProtocolBufferException;
 
 public class UdpProtoSocket {
-
-  private static AtomicInteger rx = new AtomicInteger();
-  private static AtomicInteger tx = new AtomicInteger();
-  private static AtomicInteger errors = new AtomicInteger();
-
-  private static AtomicLong rxBytes = new AtomicLong();
-  private static AtomicLong txBytes = new AtomicLong();
-
-  public static void resetCounters() {
-    rx = new AtomicInteger();
-    tx = new AtomicInteger();
-    errors = new AtomicInteger();
-    rxBytes = new AtomicLong();
-    txBytes = new AtomicLong();
-  }
-
-  public static int getReceiveCount() {
-    return rx.get();
-  }
-
-  public static int getSendCount() {
-    return tx.get();
-  }
-
-  public static int getErrorCount() {
-    return errors.get();
-  }
-
-  public static long getTxBytes() {
-    return txBytes.get();
-  }
-
-  public static long getRxBytes() {
-    return rxBytes.get();
-  }
-
   private static final int BUFFER_SIZE = 8192;
   private DatagramPacket packet;
   private byte[] packetBuffer;
@@ -66,7 +29,8 @@ public class UdpProtoSocket {
       socket = new DatagramSocket(port);
       packetBuffer = new byte[BUFFER_SIZE];
       packet = new DatagramPacket(packetBuffer, packetBuffer.length);
-      Debug.print(getClass(), "Created DatagramSocket at " + socket.getLocalAddress() + ":" + socket.getLocalPort());
+      Debug.printFormat(getClass(), "Created DatagramSocket at %s:%s",
+          socket.getLocalAddress(), socket.getLocalPort());
     } catch (SocketException e) {
       throw e;
     }
@@ -79,16 +43,11 @@ public class UdpProtoSocket {
           data, data.length, 
           InetAddress.getByAddress(destination.getSourceAddress().toByteArray()), 
           destination.getSourcePort()));
-      txBytes.addAndGet(data.length);
-      tx.incrementAndGet();
-    } catch (java.net.SocketException e) {
-
-    } catch (UnknownHostException e) {
-      errors.incrementAndGet();
-      e.printStackTrace();
+      Statistics.report(getClass(), "TxBytes", data.length);
+      Statistics.report(getClass(), "Tx");
     } catch (IOException e) {
-      errors.incrementAndGet();
-      e.printStackTrace();
+      ExceptionTracker.reportException(e);
+      Statistics.report(getClass(), "error");
     }
   }
 
@@ -116,17 +75,18 @@ public class UdpProtoSocket {
               .setSourcePort(packet.getPort())
               .setSourceAddress(ByteString.copyFrom(packet.getAddress().getAddress())));
       trySetRequestTypeFromData(request, actual);
-      rxBytes.addAndGet(packet.getLength());
-      rx.getAndIncrement();
+      Statistics.report(getClass(), "RxBytes", packet.getLength());
+      Statistics.report(getClass(), "Rx");
       RequestDataWrapper requestData = request.build();
       Debug.printFormat(getClass(), "Got request:\\n %s", requestData);
       return requestData;
     } catch (java.net.SocketException e) {
-      errors.getAndIncrement();
+      Statistics.report(getClass(), "error");
       return null;
     } catch (Exception e) {
+      ExceptionTracker.reportException(e);
       e.printStackTrace();
-      errors.getAndIncrement();
+      Statistics.report(getClass(), "error");
       return null;
     }
   }

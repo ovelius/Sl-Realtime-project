@@ -73,9 +73,9 @@ public class PooChooRankingTest {
        //.setDebug(true) TODO
        .setUserSelection(SelectionUserData.newBuilder()
            // Will be deduped.
-           .addPromotions(StopDataSelector.newBuilder().setSid(1000))
-           .addPromotions(StopDataSelector.newBuilder().setSid(1000))
-           .addPromotions(StopDataSelector.newBuilder().setSid(1000)));
+           .addPromotions(StopDataSelector.newBuilder().setSid(9302))
+           .addPromotions(StopDataSelector.newBuilder().setSid(9302))
+           .addPromotions(StopDataSelector.newBuilder().setSid(9302)));
 
     SmartResponse response = handler.handle(request.build());
     assertNotNull(response);

@@ -3,13 +3,20 @@ package se.locutus.testing.util;
 import java.net.URI;
 import java.util.List;
 
+import se.locutus.util.Debug;
+
 import com.google.common.base.Function;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Throwables;
 import com.google.common.collect.Lists;
+import com.google.inject.Singleton;
 
+@Singleton
 public class TestDataLoader implements Function<URI, String> {
 
+  public TestDataLoader() {
+    System.err.println("Going once!");
+  }
   private final List<String> nextFromFile = Lists.newArrayList();
 
   public void addResponseFile(String fileName) {
@@ -21,7 +28,9 @@ public class TestDataLoader implements Function<URI, String> {
     Preconditions.checkState(!nextFromFile.isEmpty(),
         "No responses available");
     try {
-      return TestUtil.fileContents(nextFromFile.remove(0));
+      String name = nextFromFile.remove(0);
+      Debug.printFormat(getClass(), "Loading response from %s", name);
+      return TestUtil.fileContents(name);
     } catch (Exception e) {
       Throwables.propagate(e);
       return null;

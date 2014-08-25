@@ -15,7 +15,7 @@ import se.poochoo.VariableValues.Variable;
 
 public class UdpTransportMain {
 
-  public static final int LISTEN_PORT = 1194;
+  public static final int LISTEN_PORT = 1194 + 1; // For transition.
   private static final int THREAD_COUNT = 30;
   private final TransportThreadPool threadPool;
   private final UdpProtoSocket udpTransport;

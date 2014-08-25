@@ -89,7 +89,7 @@ public class TestUtil {
             bind(HttpServletRequest.class).toInstance(
                 new HttpServletRequestTest());
             bind(HttpLoaderModule.HTTP_LOADER_KEY)
-                .toInstance(new TestDataLoader());
+                .to(TestDataLoader.class);
             bind(Connection.class).toProvider(
                 SQLWrapper.withLocalDb());
             bind(Clock.class).toInstance(new TestClock());

@@ -23,6 +23,7 @@ import se.poochoo.proto.Messages.SmartResponseHeader;
 import com.google.common.base.Stopwatch;
 import com.google.common.collect.Sets;
 import com.google.inject.Inject;
+import com.google.inject.Provider;
 import com.google.inject.Singleton;
 
 @Singleton
@@ -37,7 +38,7 @@ public class SmartRequestHandler {
   private final StopSelector stopSelector;
   private final DepartureFetcher departureFetcher;
   private final DepartureSelector departureSelector;
-  private final ProximityCalculator proximityCalculator;
+  private final Provider<ProximityCalculator> proximityCalculator;
   private final TimedDataSample minuteSamples;
 
   @Inject
@@ -45,7 +46,7 @@ public class SmartRequestHandler {
       StopSelector stopSelector,
       DepartureFetcher departureFetcher,
       DepartureSelector departureSelector,
-      ProximityCalculator proximityCalculator,
+      Provider<ProximityCalculator> proximityCalculator,
       Clock clock) {
     this.stopSelector = stopSelector;
     this.departureFetcher = departureFetcher;
@@ -125,7 +126,7 @@ public class SmartRequestHandler {
       // if (VariableValues.getEnabledState(Variable.POPULATE_WITH_DEVIATION_DATA)) {
       //  deviationsHandler.addDeviationMessage(smartListDataItem);
       // }
-      ProximityAssessment proximity = proximityCalculator.attachProximityDataToItem(smartListDataItem);
+      ProximityAssessment proximity = proximityCalculator.get().attachProximityDataToItem(smartListDataItem);
       // Maybe remove stuff that the user can't possible make it to. 
       if (VariableValues.getEnabledState(Variable.REMOVE_IMPOSSIBLE_DEPARTURES) &&
           !request.hasSearchQuery() &&

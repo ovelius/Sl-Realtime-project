@@ -8,15 +8,15 @@ public class Debug {
   public static final HashSet<String> debugOnly = new HashSet<String>();
 
   static {
-    debugOnly.add(Debug.class.getSimpleName());
+    debugOnly.add(Debug.class.getName());
   }
 
   public static void enableDebug(Class<?> c) {
-    debugOnly.add(c.getSimpleName());
+    debugOnly.add(c.getName());
   }
 
   public static void disableDebug(Class<?> c) {
-    debugOnly.remove(c.getSimpleName());
+    debugOnly.remove(c.getName());
   }
 
   public static void enable() {
@@ -34,7 +34,7 @@ public class Debug {
   }
 
   private static boolean logged(Class<?> log) {
-    return debug || debugOnly.contains(log.getSimpleName());
+    return debug || debugOnly.contains(log.getName());
   }
 
   public static void printFormat(Class<?> logClass, String format, Object ... objects) {

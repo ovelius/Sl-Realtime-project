@@ -16,6 +16,7 @@ import se.locutus.util.Debug;
 import se.poochoo.comparators.DepartureDataComparator;
 import se.poochoo.function.Functions;
 
+import com.google.common.base.Preconditions;
 import com.google.common.collect.FluentIterable;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
@@ -81,6 +82,7 @@ public class LegacyAdapter {
       boolean small, int minsec,
       String tts) {
     if (filteredData.isEmpty()) {
+      Statistics.report(getClass(), "NoTraffic");
       Content.noTraffic(map);
       return;
     }
@@ -127,6 +129,7 @@ public class LegacyAdapter {
       if (items != null) {
         buildMapFromDepartureList(ImmutableList.copyOf(items), map, small, 1, tts);
       } else {
+        Statistics.report(getClass(), "NoMetroTraffic");
         Content.noTraffic(map);
       }
     }
@@ -167,6 +170,7 @@ public class LegacyAdapter {
       return data.getDisplayTime();
     }
     long minutes = secondsUntilDeparture.apply(data) / 60;
+    Preconditions.checkState(minutes > -2, "Invalid minutesLeft: %s\n%s", minutes, data);
     StringBuilder sb = new StringBuilder();
     if (minutes == 0) {
       return "Nu";

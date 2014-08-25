@@ -11,7 +11,6 @@ import org.junit.Test;
 
 import se.locutus.DepartureRPC;
 import se.locutus.proto.Messages.RequestData;
-import se.locutus.udp.UdpProtoSocket;
 import se.locutus.udp.UdpTransportMain;
 
 public class UdpTransportMainTest extends UdpProtoSocketTest {
@@ -24,7 +23,6 @@ public class UdpTransportMainTest extends UdpProtoSocketTest {
     super.setUp();
     udpTransportMain = new UdpTransportMain(20, UdpTransportMain.LISTEN_PORT);
     udpTransportMain.registerHandlersAndStart(new DepartureRPC());
-    UdpProtoSocket.resetCounters();
   }
 
   @Override
@@ -73,12 +71,6 @@ public class UdpTransportMainTest extends UdpProtoSocketTest {
       t.join();
     }
     System.err.println("Test took " + (System.currentTimeMillis() - startTime) + " millis");
-    System.err.println(String.format("Rx: %d Tx: %d Errors: %d", 
-        UdpProtoSocket.getReceiveCount(), UdpProtoSocket.getSendCount(), 
-        UdpProtoSocket.getErrorCount()));
-    System.err.println(String.format("RxBytes: %d TxBytes: %d", 
-        UdpProtoSocket.getRxBytes(), UdpProtoSocket.getTxBytes()));
-    assertEquals(0, UdpProtoSocket.getErrorCount());
   }
 
 }
