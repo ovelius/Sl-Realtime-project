@@ -1,23 +1,17 @@
-<%@ page language="java"  import="se.locutus.util.*,se.locutus.servlets.Fetcher,se.locutus.connection.*, java.util.*" contentType="text/html; charset=ISO-8859-1"
+<%@ page language="java"  import="se.locutus.util.*, se.poochoo.Statistics, com.google.common.collect.ImmutableList, se.locutus.GenericDataLoadingCache, se.locutus.servlets.Fetcher, se.poochoo.fetchchain.LoadTimeReporterFunction, java.util.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
 <%
 if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
   response.sendRedirect("./login.jsp");
   return;
 }
-Map<String, TreeMap<String,String>> data = Debug.getAllStats(request);
+LoadTimeReporterFunction loadTimes = Fetcher.injector.getInstance(LoadTimeReporterFunction.class);
+//Map<String, TreeMap<String,String>> data = Debug.getAllStats(request);
 
-TreeMap<String,String> stat = new TreeMap<String,String>();
-HTTPSConnection.getStatistics(stat, request);
-data.put(HTTPSConnection.class.getName(),stat);
 
-stat = new TreeMap<String,String>();
-DepartureStatistics.getStatistics(stat, request);
-data.put(DepartureStatistics.class.getName(),stat);
-
-TreeMap<String, String> caching = data.get("se.locutus.util.Stat");
-TreeMap<String, String> ram = data.get("se.locutus.util.MemStatRPC");
-TreeMap<String,String> connection = data.get("se.locutus.connection.ConnectionManager");
+//TreeMap<String, String> caching = Fetcher.injector.getInstance(MemStatRPC.class).getStatistics(map, request, write).get("se.locutus.util.Stat");
+//TreeMap<String, String> ram = data.get("se.locutus.util.MemStatRPC");
+//TreeMap<String,String> connection = data.get("se.locutus.connection.ConnectionManager");
 %>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -33,10 +27,10 @@ TreeMap<String,String> connection = data.get("se.locutus.connection.ConnectionMa
 
   function drawCharts() {
     cachingChart();
-    var ram_data = [['Used RAM', <%=ram.get("Used RAM")%>],
-                    ['Free RAM', <%=ram.get("Free RAM")%>]];
-    var swap_data = [['Used SWAP', <%=ram.get("Used SWAP")%>],
-                    ['Free SWAP', <%=ram.get("Free SWAP")%>]];
+    var ram_data = [['Used RAM', <%= 0%>],
+                    ['Free RAM', <%= 0%>]];
+    var swap_data = [['Used SWAP', <%=0%>],
+                    ['Free SWAP', <%=0%>]];
     memChart(ram_data, 'ram', 'RAM');
     memChart(swap_data, 'swap', 'SWAP');
     connectionChart();
@@ -44,7 +38,7 @@ TreeMap<String,String> connection = data.get("se.locutus.connection.ConnectionMa
     var minuteData = [];
     <% 
 	    int minute = 1;
-	    Iterator<Entry<Double>> it = se.locutus.util.Stat.getMinutelyStat().getIterator();
+	    Iterator<Entry<Double>> it = loadTimes.getMinuteSamples().getIterator();
 	    while (it.hasNext()) {
 	      Entry<Double> entry = it.next();
     %>
@@ -55,7 +49,7 @@ TreeMap<String,String> connection = data.get("se.locutus.connection.ConnectionMa
     var hourData = [];
     <% 
       int hour = 1;
-      it = se.locutus.util.Stat.getHourlyStat().getIterator();
+      it =  loadTimes.getHourSamples().getIterator();
       while (it.hasNext()) { 
         Entry<Double> entry = it.next();
     %>
@@ -67,7 +61,8 @@ TreeMap<String,String> connection = data.get("se.locutus.connection.ConnectionMa
     var connectionData = [];
     <% 
     minute = 1;
-    it = se.locutus.connection.DocumentManager.getInstance().getConnectionStats().getIterator();
+    // FIXME.
+    it = ImmutableList.<Entry<Double>>of().iterator();
     while (it.hasNext()) {
       Entry<Double> entry = it.next();
     %>
@@ -82,9 +77,9 @@ TreeMap<String,String> connection = data.get("se.locutus.connection.ConnectionMa
     data.addColumn('string', 'Request type');
     data.addColumn('number', 'Request count');
     data.addRows([
-      ['CacheHit', <%=caching.get("CacheHit")%>],
-      ['CacheMiss', <%=caching.get("CacheMiss")%>],
-      ['ThreadWait', <%=caching.get("ThreadWait")%>]
+      ['CacheHit', <%= Statistics.get(GenericDataLoadingCache.class, "CacheHit")%>],
+      ['CacheMiss', <%=Statistics.get(GenericDataLoadingCache.class, "CacheMiss")%>],
+      ['ThreadWait', <%=Statistics.get(GenericDataLoadingCache.class, "CacheFilledAfterLockWait")%>]
     ]);
     var options = {'title':'Requests served form the cache',
                    'width':400,
@@ -98,8 +93,8 @@ TreeMap<String,String> connection = data.get("se.locutus.connection.ConnectionMa
     data.addColumn('string', 'Connections');
     data.addColumn('number', 'Count');
     data.addRows([
-      ['CreatedConnections', <%=connection.get("CreatedConnections")%>],
-      ['ReusedConnections', <%=connection.get("ReusedConnections")%>]
+      ['CreatedConnections', <%= 0%>],
+      ['ReusedConnections', <%= 0%>]
     ]);
     var options = {'title':'Requests by connection type',
                    'width':400,

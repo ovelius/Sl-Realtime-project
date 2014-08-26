@@ -6,8 +6,10 @@ import java.util.Scanner;
 
 import javax.servlet.http.HttpServletRequest;
 
-public class MemStatRPC {
+import com.google.inject.Singleton;
 
+@Singleton
+public class MemStatRPC {
   public void getStatistics(Map<String, String> map,
       HttpServletRequest request, boolean write) {
     String os = System.getProperty("os.name"); 
@@ -22,7 +24,6 @@ public class MemStatRPC {
       try {
         p = Runtime.getRuntime().exec(free);
         Scanner s = new Scanner(p.getInputStream());
-        
         while(s.hasNext()) {
           if("Mem:".equals(s.next())) {  
             map.put("Total RAM", s.next());
@@ -35,6 +36,7 @@ public class MemStatRPC {
             map.put("Free SWAP", s.next());
           }
         }
+        s.close();
       } catch (IOException e) {
         // TODO Auto-generated catch block
         e.printStackTrace();

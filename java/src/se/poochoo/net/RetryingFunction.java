@@ -35,7 +35,7 @@ public class RetryingFunction<K, V> implements Function<K, V> {
 
   @Override
   public V apply(K key) {
-    Throwable lastThrowable = new RuntimeException("Unkown error");
+    Throwable lastThrowable = new RuntimeException("Unknown error");
     for (int attempt = 0; attempt < retries.get() + 1; attempt++) {
       try {
         return inner.apply(key);

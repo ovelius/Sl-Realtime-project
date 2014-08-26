@@ -5,8 +5,10 @@ import java.util.concurrent.TimeUnit;
 
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.util.TimedDataSample;
+import se.poochoo.Statistics;
 
 import com.google.common.base.Stopwatch;
+import com.google.common.base.Throwables;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 
@@ -29,7 +31,13 @@ public class LoadTimeReporterFunction
   @Override
   public StopDepartureData apply(Integer sid) {
     Stopwatch watch = Stopwatch.createStarted();
-    StopDepartureData data = inner.apply(sid);
+    StopDepartureData data = null;
+    try {
+      data = inner.apply(sid);
+    } catch (Exception e) {
+      Statistics.report(getClass(), "ExceptionLoading" +  sid);
+      Throwables.propagate(e);
+    }
     watch.stop();
     double secondsSpent = watch.elapsed(TimeUnit.MILLISECONDS) / 1000.0;
     minuteSamples.collect(secondsSpent);

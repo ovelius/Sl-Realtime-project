@@ -5,6 +5,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import se.locutus.util.Debug;
 
+import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Maps;
 
 public class Statistics {
@@ -19,17 +21,6 @@ public class Statistics {
       API_VERSION_STATS.put(api, i);
     }
     i.addAndGet(1);
-  }
-
-  public static Map<String, Integer> getAllForClass(Class<?> klass) {
-    String name = klass.getName() + "$";
-    Map<String, Integer> map = Maps.newTreeMap();
-    for (Map.Entry<String, AtomicInteger> entry : GENERIC_STATS.entrySet()) {
-      if (entry.getKey().startsWith(name)) {
-        map.put(entry.getKey(), entry.getValue().get());
-      }
-    }
-    return map;
   }
 
   public static void report(Class<?> klass, String key) {
@@ -58,6 +49,12 @@ public class Statistics {
     }
   }
 
+  public static int get(Class<?> klass, String key) {
+    key = String.format("%s$%s", klass.getName(), key);
+    AtomicInteger i = GENERIC_STATS.get(key);
+    return i == null ? 0 : i.get();
+  }
+
   public static int get(String key) {
     AtomicInteger i = GENERIC_STATS.get(key);
     return i == null ? 0 : i.get();
@@ -67,5 +64,36 @@ public class Statistics {
     double value1 = get(key1);
     double value2 = Math.max(get(key2), 1); // No division by zero.
     return value1 / value2;
+  }
+
+
+  public static Map<String, Integer> getAllForClass(Class<?> klass) {
+    String name = klass.getName() + "$";
+    Map<String, Integer> map = Maps.newTreeMap();
+    for (Map.Entry<String, AtomicInteger> entry : GENERIC_STATS.entrySet()) {
+      if (entry.getKey().startsWith(name)) {
+        map.put(entry.getKey(), entry.getValue().get());
+      }
+    }
+    return map;
+  }
+
+  public static Map<String, Map<String, Integer>> getAll() throws ClassNotFoundException {
+    ImmutableMap.Builder<String, Map<String, Integer>> builder = ImmutableMap.builder();
+    for (String key : getClassKeys()) {
+      Class<?> klass = Class.forName(key);
+      builder.put(key,  getAllForClass(klass));
+    }
+    return builder.build();
+  }
+
+  public static ImmutableSet<String> getClassKeys() {
+    ImmutableSet.Builder<String> builder = ImmutableSet.builder();
+    for (Map.Entry<String, AtomicInteger> entry : GENERIC_STATS.entrySet()) {
+      if (entry.getKey().contains("$")) {
+        builder.add(entry.getKey().split("$")[0]);
+      }
+    }
+    return builder.build();
   }
 }

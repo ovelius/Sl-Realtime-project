@@ -2,6 +2,10 @@ package se.locutus.util;
 
 import java.util.HashSet;
 
+import com.google.common.collect.ImmutableSet;
+import com.google.inject.Singleton;
+
+@Singleton
 public class Debug {
 
   private static boolean debug = true;
@@ -11,12 +15,26 @@ public class Debug {
     debugOnly.add(Debug.class.getName());
   }
 
-  public static void enableDebug(Class<?> c) {
+  public void enableDebug(Class<?> c) {
     debugOnly.add(c.getName());
   }
 
-  public static void disableDebug(Class<?> c) {
+  public void disableDebug(Class<?> c) {
     debugOnly.remove(c.getName());
+  }
+
+  public ImmutableSet<String> debugSet() {
+    return ImmutableSet.copyOf(debugOnly);
+  }
+
+  public void enableDebug(String className) throws ClassNotFoundException {
+    Class.forName(className);
+    debugOnly.add(className);
+  }
+
+  public void disableDebug(String className) throws ClassNotFoundException {
+    Class.forName(className);
+    debugOnly.remove(className);
   }
 
   public static void enable() {
@@ -39,7 +57,7 @@ public class Debug {
 
   public static void printFormat(Class<?> logClass, String format, Object ... objects) {
     if (logged(logClass)) {
-      System.err.println(logClass.getSimpleName()+": "+String.format(format, objects));
+      System.err.println(String.format("%s: %s", logClass.getSimpleName(), String.format(format, objects)));
     }
   }
 

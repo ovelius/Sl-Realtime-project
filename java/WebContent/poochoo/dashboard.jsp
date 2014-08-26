@@ -1,34 +1,24 @@
-<%@ page language="java"  import="se.locutus.util.*,se.locutus.servlets.Fetcher,se.locutus.connection.*, java.util.*" contentType="text/html; charset=ISO-8859-1"
+<%@ page language="java"  import="se.locutus.util.*,se.locutus.servlets.Fetcher, se.poochoo.Statistics,java.util.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
 <%
 if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
   response.sendRedirect("./login.jsp");
   return;
 }
-if( request.getParameter("debug") != null) {
-	if( request.getParameter("debug").equals("on"))
-		Debug.enable();
-	else
-		Debug.disable();
-	return;
+Debug debug = Fetcher.injector.getInstance(Debug.class);
+String debugParameter = request.getParameter("debug"); 
+if (debugParameter != null) {
+ if (debugParameter.equals("on")) {
+    Debug.enable();
+ } else if (debugParameter.contains(".")){
+   debug.enableDebug(debugParameter);
+ } else {
+   Debug.disable();
+ }
+ return;
 }
-Map<String, TreeMap<String,String>> data = Debug.getAllStats(request);
-
-TreeMap<String,String> stat = new TreeMap<String,String>();
-HTTPSConnection.getStatistics(stat, request);
-data.put(HTTPSConnection.class.getName(),stat);
-
-stat = new TreeMap<String,String>();
-DepartureStatistics.getStatistics(stat, request);
-data.put(DepartureStatistics.class.getName(),stat);
-
-
-int offsetKB = request.getParameter("logtail") != null ? Integer.parseInt(request.getParameter("logtail")) : 1; 
-stat = new TreeMap<String,String>();
-Stat.getTailLog(stat,offsetKB);
-data.put("LogTail",stat);
-
-%>       
+Map<String, Map<String, Integer>> data = Statistics.getAll();
+%>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 <head>
@@ -61,7 +51,7 @@ function update(value) {
 <h1>SL Realtime DashBoard</h1>
 <% 
 for(String key : data.keySet()) {
-	Map<String,String> values = data.get(key);
+	Map<String, Integer> values = data.get(key);
 	if(values.size() == 0 ) continue;
 %>
 	<table id="box-table-a">
