@@ -11,6 +11,7 @@ import com.google.common.collect.Maps;
 
 public class Statistics {
 
+  public static final String KEY_SEPARATOR = "$";
   public static Map<Integer, AtomicInteger> API_VERSION_STATS = Maps.newConcurrentMap();
   public static Map<String, AtomicInteger> GENERIC_STATS = Maps.newConcurrentMap();
 
@@ -28,15 +29,15 @@ public class Statistics {
   }
 
   public static void report(Class<?> klass, String key, int count) {
-    report(String.format("%s$%s", klass.getName(), key), count);
+    report(
+        new StringBuilder()
+            .append(klass.getName())
+            .append(KEY_SEPARATOR)
+            .append(key)
+            .toString(),
+        count);
   }
 
-  @Deprecated
-  public static void report(String key) {
-    report(key, 1);
-  }
-
-  @Deprecated
   private static void report(String key, int count) {
     AtomicInteger i = GENERIC_STATS.get(key);
     if (i == null) {
@@ -50,7 +51,11 @@ public class Statistics {
   }
 
   public static int get(Class<?> klass, String key) {
-    key = String.format("%s$%s", klass.getName(), key);
+    key = new StringBuilder()
+        .append(klass.getName())
+        .append(KEY_SEPARATOR)
+        .append(key)
+        .toString();
     AtomicInteger i = GENERIC_STATS.get(key);
     return i == null ? 0 : i.get();
   }
@@ -58,6 +63,23 @@ public class Statistics {
   public static int get(String key) {
     AtomicInteger i = GENERIC_STATS.get(key);
     return i == null ? 0 : i.get();
+  }
+
+  public static double ratio(
+      Class<?> klass,
+      String key1,
+      String key2) {
+    return ratio(
+        new StringBuilder()
+            .append(klass.getName())
+            .append(KEY_SEPARATOR)
+            .append(key1)
+            .toString(),
+        new StringBuilder()
+            .append(klass.getName())
+            .append(KEY_SEPARATOR)
+            .append(key2)
+            .toString());
   }
 
   public static double ratio(String key1, String key2) {
@@ -68,7 +90,7 @@ public class Statistics {
 
 
   public static Map<String, Integer> getAllForClass(Class<?> klass) {
-    String name = klass.getName() + "$";
+    String name = klass.getName() + KEY_SEPARATOR;
     Map<String, Integer> map = Maps.newTreeMap();
     for (Map.Entry<String, AtomicInteger> entry : GENERIC_STATS.entrySet()) {
       if (entry.getKey().startsWith(name)) {
@@ -90,8 +112,8 @@ public class Statistics {
   public static ImmutableSet<String> getClassKeys() {
     ImmutableSet.Builder<String> builder = ImmutableSet.builder();
     for (Map.Entry<String, AtomicInteger> entry : GENERIC_STATS.entrySet()) {
-      if (entry.getKey().contains("$")) {
-        builder.add(entry.getKey().split("$")[0]);
+      if (entry.getKey().contains(KEY_SEPARATOR)) {
+        builder.add(entry.getKey().split("\\$")[0]);
       }
     }
     return builder.build();

@@ -17,7 +17,7 @@ if (request.getParameter("requestProto") != null) {
   Messages.SmartRequest.Builder requestBuilder = Messages.SmartRequest.newBuilder(); 
   com.google.protobuf.TextFormat.merge(request.getParameter("requestProto"), requestBuilder);
   debugRequest = requestBuilder.build();
-  debugResponse = SmartRequestHandler.getInstance().handle(debugRequest);
+  debugResponse = Fetcher.injector.getInstance(SmartRequestHandler.class).handle(debugRequest);
 } else if (request.getParameter("file") != null) {
   File file = new File(request.getParameter("file"));
   Messages.UserFeedbackRequest feedbackRequest =

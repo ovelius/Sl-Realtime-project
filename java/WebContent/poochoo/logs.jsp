@@ -10,6 +10,11 @@ String add = request.getParameter("add");
 String remove = request.getParameter("remove");
 if (add != null) {
   Debug.debugOnly.add(add);
+  if ("on".equals(request.getParameter("global"))) {
+    Debug.enable();
+  } else {
+    Debug.disable();
+  }
 }
 if (remove != null) {
   Debug.debugOnly.remove(remove);
@@ -39,6 +44,7 @@ Stat.getTailLog(logMap, kB);
 </table>
 <form method="get" />
   <input name="add" value="" />
+  <input type="checkbox" name="global" value="on" <%=Debug.isOn() ? "checked" : "" %>> Global logging 
   <input type="submit" value="Add" />
 </form>
 <h1>Poo choo logtail</h1>

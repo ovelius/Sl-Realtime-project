@@ -32,14 +32,20 @@ $(document).ready(function(){
 </head>
 <body>
 <h1><a href="./start.jsp" target="content">Poo choo</a></h1>
+<h2>Health overview</h2>
 <ul>
   <li><a href="./requesttracker.jsp" target="content">Recent requests</a></li>
-  <li><a href="./scorekeeper.jsp" target="content">Dynamic variable values</a></li>
-  <li><a href="./dashboard.jsp" target="content">Variable dashboard</a></li>
-  <li><a href="./graphboard.jsp" target="content">Server graphs</a></li>
+  <li><a href="./scorekeeper.jsp" target="content">Variable values</a></li>
+  <li><a href="./dashboard.jsp" target="content">Statistics</a></li>
+  <li><a href="./graphboard.jsp" target="content">Graphs</a></li>
+  <li><a href="./logs.jsp" target="content">Logs</a></li>
+</ul>
+<h2>Debug tools</h2>
+<ul>
+  <li><a href="./requestsender.jsp" target="content">Send custom request</a></li>
   <li><a href="./stopdebug.jsp" target="content">Debug a stop</a></li>
-  <li><a href="./settings.jsp" target="content">Change persistent setting</a></li>
-  <li><a href="./logs.jsp" target="content">Server logs</a></li>
+  <li><a href="./settings.jsp" target="content">Advanced DB settings</a></li>
+  <li><a href="./sql.jsp" target="content">SQL update/query</a></li>
 </ul>
   <img id="footer" width="200" style="position:aboslute; bottom 5px;">
 </body>

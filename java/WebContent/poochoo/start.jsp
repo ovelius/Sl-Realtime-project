@@ -1,11 +1,12 @@
-<%@ page import="java.util.Map, java.util.TreeMap, java.util.List, se.locutus.util.Constants, se.locutus.db.PositionQuery, java.util.concurrent.atomic.AtomicInteger,
- se.poochoo.StopPopularity, se.poochoo.UserFeedbackHandler,  se.poochoo.Statistics , se.locutus.servlets.Fetcher" language="java" contentType="text/html; charset=ISO-8859-1"
+<%@ page import="java.util.Map, java.util.TreeMap, java.util.List, se.locutus.util.Entry, se.locutus.util.Constants, se.locutus.db.PositionQuery, java.util.concurrent.atomic.AtomicInteger,
+ se.poochoo.StopPopularity, se.poochoo.UserFeedbackHandler,  se.poochoo.SmartRequestHandler,se.poochoo.Statistics , se.locutus.servlets.Fetcher" language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="UTF8"%>
 <% 
 if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
   response.sendRedirect("./login.jsp");
   return;
 }
+SmartRequestHandler handler = Fetcher.injector.getInstance(SmartRequestHandler.class);
 PositionQuery positionQuery = Fetcher.injector.getInstance(PositionQuery.class);
 int popularStopCount = 10;
 TreeMap<Integer, Long> mostLoaded = StopPopularity.getInstance().getMostLoadedStopsMap(popularStopCount);
@@ -29,17 +30,16 @@ List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
   google.load('visualization', '1.0', {'packages':['corechart']});
   google.setOnLoadCallback(drawCharts);
   function drawCharts() {
-	    var minuteData = [];
-	    <%  
-	        // int minute = 1;
-	        // Iterator<Entry<Double>> it = se.locutus.util.Stat.getPooChooStats().getIterator();
-	        // while (it.hasNext()) {
-	        //  Entry<Double> entry = it.next();
-	 //          minuteData.push([minute++, =entry.count,
-     //                  entry.value, '=entry.event']);  // }
-	    %>
-	   // responseChart(minuteData, 'responseMinute', 
-	     //                'Poo choo SmartRequestHandler response time by minute');
+      var minuteData = [];
+      <%  
+      int minute = 1;
+      for (Entry<Double> entry : handler.getMinuteSamples().getSamples()) {
+      %>
+        minuteData.push([<%=minute++%>, <%=entry.count%>,
+                         <%=entry.value%>, '<%=entry.event%>']);
+      <% } %>
+     responseChart(minuteData, 'responseMinute', 
+                     'Poo choo SmartRequestHandler response time by minute');
   }
 </script>
 </head>
@@ -92,16 +92,6 @@ List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
 <%} %>
 </table>
 
-
-<h1>Poo choo stats</h1>
-<table id="box-table-a">
-<%for (Map.Entry<String, AtomicInteger> entry : Statistics.GENERIC_STATS.entrySet())  { %>
-  <tr>
-    <th><a target="_blank" href="https://github.com/ovelius/Sl-Realtime-project/search?q=<%=entry.getKey()%>&type=Code"><%=entry.getKey()%></a></th>
-    <td><%=entry.getValue()%></td>
-  <tr>
-<%} %>
-</table>
 <h1>Recent user feedback reports</h1>
   <table id="box-table-a">
   <tr><th>Name</th><th>Debug</th></tr>

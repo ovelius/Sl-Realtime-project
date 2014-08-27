@@ -9,9 +9,7 @@ Debug debug = Fetcher.injector.getInstance(Debug.class);
 String debugParameter = request.getParameter("debug"); 
 if (debugParameter != null) {
  if (debugParameter.equals("on")) {
-    Debug.enable();
- } else if (debugParameter.contains(".")){
-   debug.enableDebug(debugParameter);
+   Debug.enable();
  } else {
    Debug.disable();
  }
@@ -34,16 +32,16 @@ Map<String, Map<String, Integer>> data = Statistics.getAll();
 <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"></script>
 <script>
 function update(value) {
-	var p = prompt("Enter security code", "");
-	var val = $('#'+value).val();
-	var uri = "/M?p="+encodeURIComponent(p)+"&"+encodeURIComponent(value)+"="+encodeURIComponent(val); 
-	$.get(uri, function(data) {
-		if(data == "OK") {
-			location.reload();
-		} else {
-			alert(data);	
-		}
-	});
+  var p = prompt("Enter security code", "");
+  var val = $('#'+value).val();
+  var uri = "/M?p="+encodeURIComponent(p)+"&"+encodeURIComponent(value)+"="+encodeURIComponent(val); 
+  $.get(uri, function(data) {
+    if(data == "OK") {
+      location.reload();
+    } else {
+      alert(data);  
+    }
+  });
 }
 </script>
 </head>
@@ -51,15 +49,22 @@ function update(value) {
 <h1>SL Realtime DashBoard</h1>
 <% 
 for(String key : data.keySet()) {
-	Map<String, Integer> values = data.get(key);
-	if(values.size() == 0 ) continue;
+  Map<String, Integer> values = data.get(key);
+  if(values.size() == 0 ) continue;
 %>
-	<table id="box-table-a">
-	<tr><th>Component</th><th><%=key%></th></tr>
-	<%  if(values != null) { for(String v : values.keySet()) { 
-		if(v.startsWith("_cmd")) {%>
-		<tr><td><%=v.substring(4)%></td><td><input id="<%=v.substring(4)%>" value ="<%=values.get(v)%>"/><input type="button" onclick="update('<%=v.substring(4)%>')" /></td></tr>
-		<%} else {%><tr><td><%=v%></td><td><%=values.get(v)%></td></tr><% } %>
-	<%} %></table><% } }%>
+  <table id="box-table-a">
+  <tr><th>Component</th><th><a href="./logs.jsp?<%=debug.isLogging(key) ? "remove" : "add"%>=<%=key%>" target="content"><%=key%></a></th></tr>
+  <% for(String subkey : values.keySet()) {
+     String value = subkey;
+     if (value.contains("$")) {
+       value = value.split("\\$")[1];
+     }
+  %>
+    <tr>
+      <td><a target="_blank" href="https://github.com/ovelius/Sl-Realtime-project/search?q=<%=value%>&type=Code"><%=value%></a></td>
+      <td><%=values.get(subkey)%></td>
+    </tr>
+  <% } %>
+  </table><% } %>
 </body>
 </html>
