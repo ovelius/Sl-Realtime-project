@@ -86,6 +86,8 @@ public class LegacyAdapter {
       Content.noTraffic(map);
       return;
     }
+    Statistics.report(getClass(), "HasTraffic");
+    Statistics.report(getClass(), "FilteredDataItemsReturned", filteredData.size());
 
     if (filteredData.size() > 1) {
       long secondsBetween = secondsBetween(filteredData.get(0), filteredData.get(1));

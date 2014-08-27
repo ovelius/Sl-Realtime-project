@@ -5,6 +5,7 @@ import java.net.URISyntaxException;
 import java.time.Clock;
 
 import se.locutus.departuredata.StopDepartureData;
+import se.poochoo.Statistics;
 import se.poochoo.net.DataLoader;
 
 import com.google.common.base.Function;
@@ -36,6 +37,7 @@ public class DepartureDataLoaderFunction implements Function<Integer, StopDepart
     String data = getData(sid);
     StopDepartureData stopDepartureData =
         new StopDepartureData(clock, sid, data);
+    Statistics.report(getClass(), "StopDataCreated");
     return stopDepartureData;
   }
 }

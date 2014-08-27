@@ -23,6 +23,10 @@ public class Debug {
     debugOnly.remove(c.getName());
   }
 
+  public boolean isLogging(String klass) {
+    return debugOnly.contains(debugOnly);
+  }
+
   public ImmutableSet<String> debugSet() {
     return ImmutableSet.copyOf(debugOnly);
   }

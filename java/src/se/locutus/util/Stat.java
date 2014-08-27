@@ -15,9 +15,9 @@ public class Stat {
    * @param offsetKB how many kB to grab.
    */
   public static void getTailLog(Map<String,String> map, int offsetKB) {
-    File f1 = new File("./logs/catalina.out");
-    File f2 = new File("catalina.out");
-    File f3 = new File("../logs/catalina.out");
+    File f1 = new File("./logs/stderr.log");
+    File f2 = new File("stderr.log");
+    File f3 = new File("../logs/stderr.log");
     File logfile = null;
     if(f1.exists()) {
       logfile = f1;

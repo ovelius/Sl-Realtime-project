@@ -1,7 +1,6 @@
 package se.locutus.servlets;
 
 import java.io.IOException;
-import java.io.InputStream;
 import java.net.SocketException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -20,8 +19,6 @@ import se.locutus.RPCRemote;
 import se.locutus.udp.UdpTransportMain;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
-import se.poochoo.UserFeedbackHandler;
-import se.poochoo.proto.Messages.SmartResponse;
 
 import com.google.common.base.Stopwatch;
 import com.google.common.base.Throwables;
@@ -43,9 +40,8 @@ public class Fetcher extends HttpServlet {
 
   private final RpcBundle rpcBundle;
   @Inject
-  private Provider<SmartResponse> responseProvider;
-  @Inject
-  private UserFeedbackHandler userFeedbackHandler;
+  private Provider<GeneratedMessage> responseProvider;
+
 
   public static ArrayList<RPCRemote> getRPCs() {
     if (mInstance != null)
@@ -96,6 +92,7 @@ public class Fetcher extends HttpServlet {
   @Override
   protected void doGet(HttpServletRequest request,
       HttpServletResponse response) throws ServletException, IOException {
+    Debug.printFormat(getClass(), "GET: %s", request.getRequestURI());
     Stopwatch watch = Stopwatch.createStarted();
     HashMap<String, Object> map = new HashMap<String,Object>();
 
@@ -115,24 +112,18 @@ public class Fetcher extends HttpServlet {
     writeResponse(request, response, map, small);  
   }
 
-
-  private GeneratedMessage handleMessage(InputStream input) throws IOException {
-    try {
-      return this.responseProvider.get();
-    } catch (RuntimeException e) {
-      e.printStackTrace();
-//      UserFeedbackRequest feedbackRequest = UserFeedbackRequest.parseFrom(bytes);
-  //    return userFeedbackHandler.handle(feedbackRequest);
-    }
-    return null;
-  }
-
   @Override
   protected void doPost(HttpServletRequest request,
       HttpServletResponse response) throws ServletException, IOException {
+    Stopwatch watch = Stopwatch.createStarted();
     String asciiData = request.getParameter("ascii");
     boolean asciiRequest = asciiData != null;
     GeneratedMessage responseMessage = responseProvider.get();
+    watch.stop();
+    Debug.printFormat(getClass(),
+        "%s request served in %s ms ",
+        responseMessage.getClass().getSimpleName(),
+        watch.elapsed(TimeUnit.MILLISECONDS));
     if (asciiRequest) {
       String responseString = com.google.protobuf.TextFormat.printToString(responseMessage);
       response.getOutputStream().write(responseString.getBytes());

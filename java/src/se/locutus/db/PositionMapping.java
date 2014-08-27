@@ -212,7 +212,7 @@ public class PositionMapping {
             try {
               st.executeUpdate(sql);
             } catch (SQLException e1) {
-              Statistics.report("errorStoringDeparture");
+              Statistics.report(getClass(), "errorStoringDeparture");
             }
         }
         if (departureCount < departures.size()) {

@@ -90,4 +90,8 @@ public class TimedDataSample {
       return "No sample available";
     }
   }
+
+  public LinkedList<Entry<Double>> getSamples() {
+    return samples;
+  }
 }

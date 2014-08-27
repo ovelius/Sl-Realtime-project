@@ -8,6 +8,7 @@ import org.apache.http.client.methods.HttpGet;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClients;
 import org.apache.http.impl.conn.PoolingHttpClientConnectionManager;
+import org.apache.http.pool.PoolStats;
 import org.apache.http.util.EntityUtils;
 
 import se.locutus.util.Debug;
@@ -45,5 +46,9 @@ public class ConnectionPooledHttpDataLoader implements Function<URI, String> {
       Statistics.report(getClass(), "HttpDataLoadFailure");
       throw new RuntimeException(e);
     }
+  }
+
+  public PoolStats getStats() {
+    return connectionManager.getTotalStats();
   }
 }
