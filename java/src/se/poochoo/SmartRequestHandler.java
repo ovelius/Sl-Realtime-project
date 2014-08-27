@@ -181,4 +181,8 @@ public class SmartRequestHandler {
   public static SmartRequestHandler getInstance() {
     return instance;
   }
+
+  public TimedDataSample getMinuteSamples() {
+    return minuteSamples;
+  }
 }

@@ -1,21 +1,25 @@
 package se.poochoo;
 
 import se.locutus.GenericDataLoadingCache;
+import se.locutus.RequestMessage;
 import se.locutus.departuredata.StopDepartureData;
 import se.poochoo.fetchchain.FunctionChain;
 import se.poochoo.proto.Messages.SmartRequest;
-import se.poochoo.proto.Messages.SmartResponse;
 
 import com.google.inject.AbstractModule;
+import com.google.inject.Key;
 import com.google.inject.Scopes;
 import com.google.inject.TypeLiteral;
+import com.google.protobuf.GeneratedMessage;
 
 public class PooChooModule extends AbstractModule {
   @Override
   protected void configure() {
+    bind(Key.get(GeneratedMessage.class, RequestMessage.class))
+        .toProvider(SmartRequestProviders.GenericMessageProvider.class);
     bind(SmartRequest.class).toProvider(
         SmartRequestProviders.SmartRequestProvider.class);
-    bind(SmartResponse.class).toProvider(
+    bind(GeneratedMessage.class).toProvider(
         SmartResponseProvider.class);
 
     bind(new TypeLiteral<GenericDataLoadingCache<Integer, StopDepartureData>>() {})

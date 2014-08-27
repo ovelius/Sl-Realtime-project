@@ -6,13 +6,15 @@ import java.io.InputStream;
 
 import javax.servlet.http.HttpServletRequest;
 
-import org.eclipse.jdt.annotation.Nullable;
-
 import se.poochoo.proto.Messages.SmartRequest;
+import se.poochoo.proto.Messages.UserFeedbackRequest;
 
+import com.google.common.base.Throwables;
 import com.google.inject.Inject;
 import com.google.inject.Provider;
 import com.google.inject.servlet.RequestScoped;
+import com.google.protobuf.GeneratedMessage;
+import com.google.protobuf.InvalidProtocolBufferException;
 
 public class SmartRequestProviders {
 
@@ -26,15 +28,25 @@ public class SmartRequestProviders {
     return output.toByteArray();
   }
 
-  @RequestScoped
-  public static class SmartRequestProvider implements Provider<SmartRequest> {
-    private final HttpServletRequest request;
-    @Inject
-    public SmartRequestProvider(@Nullable HttpServletRequest request) {
-      this.request = request;
+  private static GeneratedMessage tryParse(byte[] data) {
+    try {
+      return SmartRequest.parseFrom(data);
+    } catch (InvalidProtocolBufferException e) {
+      try {
+        return UserFeedbackRequest.parseFrom(data);
+      } catch (InvalidProtocolBufferException e1) {
+        Throwables.propagate(e1);
+      }
     }
+    return null;
+  }
+
+  @RequestScoped
+  public static class GenericMessageProvider implements Provider<GeneratedMessage> {
+    @Inject
+    private HttpServletRequest request;
     @Override
-    public SmartRequest get() {
+    public GeneratedMessage get() {
       String asciiData = request.getParameter("ascii");
       boolean asciiRequest = asciiData != null;
       try {
@@ -44,10 +56,21 @@ public class SmartRequestProviders {
           return builder.build();
         }
         byte[] bytes = readFully(request.getInputStream());
-        return SmartRequest.parseFrom(bytes);
+        return tryParse(bytes);
       } catch (IOException e) {
         throw new RuntimeException(e);
       }
+    }
+  }
+
+  @RequestScoped
+  public static class SmartRequestProvider implements Provider<SmartRequest> {
+    @Inject
+    private GeneratedMessage request;
+
+    @Override
+    public SmartRequest get() {
+      return (SmartRequest) request;
     }
   }
 }
