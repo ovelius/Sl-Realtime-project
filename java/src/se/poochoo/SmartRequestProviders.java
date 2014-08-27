@@ -6,6 +6,7 @@ import java.io.InputStream;
 
 import javax.servlet.http.HttpServletRequest;
 
+import se.locutus.RequestMessage;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.UserFeedbackRequest;
 
@@ -66,6 +67,7 @@ public class SmartRequestProviders {
   @RequestScoped
   public static class SmartRequestProvider implements Provider<SmartRequest> {
     @Inject
+    @RequestMessage
     private GeneratedMessage request;
 
     @Override

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
 
 import org.eclipse.jdt.annotation.Nullable;
 
@@ -35,6 +36,7 @@ public class Autocomplete {
       StopMetaDataLoader loadFunction) {
     this.positionQuery = positionQuery;
     cache = CacheBuilder.newBuilder()
+        .expireAfterWrite(7, TimeUnit.DAYS)
         .build(loadFunction);
   }
 
