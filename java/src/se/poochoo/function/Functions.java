@@ -6,8 +6,10 @@ import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.Calendar;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.GregorianCalendar;
 import java.util.TimeZone;
 import java.util.concurrent.TimeUnit;
 
@@ -26,6 +28,17 @@ import com.google.inject.Inject;
 import com.google.inject.Provider;
 
 public class Functions {
+
+  private static TimeZone TIMEZONE = TimeZone.getTimeZone("CET");
+  private static Date getStartOfDay(Instant now) {
+    Calendar cal = new GregorianCalendar(TIMEZONE);
+    cal.setTimeInMillis(now.toEpochMilli());
+    cal.set(Calendar.HOUR_OF_DAY, 0);
+    cal.set(Calendar.MINUTE, 0);
+    cal.set(Calendar.SECOND, 0);
+    cal.set(Calendar.MILLISECOND, 0);
+    return cal.getTime();
+  }
 
   /**
    * Predicate for checking if MetroDepartureData matches a set of departure strings
@@ -106,10 +119,6 @@ public class Functions {
     public SecondsUntilDepartureFunction(java.time.Clock clock) {
       this.clock = clock;
       HHMM = new SimpleDateFormat("HH:mm");
-      // DateFormat will use system TimeZone. Should we change this?
-      // if (TimeZone.getTimeZone("CET").inDaylightTime(new Date(clock.millis()))) {
-      // }
-      HHMM.setTimeZone(TimeZone.getTimeZone("CET"));
     }
 
     private Long secondsUntilDeparture(MetroDepartureData data) throws ParseException {
@@ -123,9 +132,12 @@ public class Functions {
       }
       if (displayTime.contains(":")) {
         Instant now = clock.instant();
-        Instant parsed = HHMM.parse(displayTime).toInstant();
-        if (parsed.isBefore(clock.instant())) {
-          parsed = parsed.plus(Duration.ofDays(1));
+        Instant parsedOrginal = HHMM.parse(displayTime).toInstant();
+        Date startOfDay = getStartOfDay(now);
+        Instant parsed = parsedOrginal.plusMillis(
+            startOfDay.getTime() + TIMEZONE.getOffset(now.toEpochMilli()));
+        if (parsed.isBefore(now)) {
+          parsed = parsed.minus(Duration.ofDays(1));
         }
         return ChronoUnit.SECONDS.between(now, parsed);
       }

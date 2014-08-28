@@ -10,7 +10,6 @@ import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
-import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
 import org.junit.Test;
@@ -22,8 +21,7 @@ import se.poochoo.function.Functions;
 import com.google.common.collect.Lists;
 
 public class FunctionsTest {
-
-  private static DateFormat HHMM = new SimpleDateFormat("HH:mm", Locale.JAPAN);
+  private static DateFormat HHMM = new SimpleDateFormat("HH:mm");
 
   @Test
   public void testHourMinuteFormat() throws Exception {
@@ -49,6 +47,17 @@ public class FunctionsTest {
         function.apply(TestUtil.departureDataWithDisplayTime("06:00")));
     assertEquals((Long)60L, 
         function.apply(TestUtil.departureDataWithDisplayTime("06:01")));
+    assertEquals((Long)0L, 
+        function.apply(TestUtil.departureDataWithDisplayTime("Nu")));
+
+    // Clock to 30 days after epoch.
+    clock = Clock.fixed(Instant.ofEpochSecond(
+        TimeUnit.DAYS.toSeconds(30)), ZoneId.systemDefault());
+    function = new Functions.SecondsUntilDepartureFunction(clock);
+    assertEquals((Long)0L, 
+        function.apply(TestUtil.departureDataWithDisplayTime("01:00")));
+    assertEquals((Long)60L, 
+        function.apply(TestUtil.departureDataWithDisplayTime("01:01")));
     assertEquals((Long)0L, 
         function.apply(TestUtil.departureDataWithDisplayTime("Nu")));
   }
