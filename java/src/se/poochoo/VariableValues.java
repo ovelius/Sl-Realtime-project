@@ -84,7 +84,11 @@ public class VariableValues {
   private static HashMap<Variable, Integer> scoreValues = new HashMap<Variable, Integer>();
   private static boolean loaded = false;
 
-  public synchronized static void loadValues() {
+  private synchronized static void loadValues() {
+    if (loaded) {
+      System.err.println("Trying to reload values...");
+      new Throwable().printStackTrace();
+    }
     for (Variable type : Variable.values()) {
       scoreValues.put(type, type.VALUE);
       Debug.printFormat(VariableValues.class, "Putting default value for %s of %s", type, type.VALUE);

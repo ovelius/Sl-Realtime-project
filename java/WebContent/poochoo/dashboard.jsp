@@ -47,6 +47,14 @@ function update(value) {
 </head>
 <body>
 <h1>SL Realtime DashBoard</h1>
+<table id="box-table-a">
+<tr><th>File:line</th><th>Stack sample</th></tr>
+<%
+Map<String, String> exceptions = ExceptionTracker.getStatistics();
+for(String k : exceptions.keySet()) { %>
+  <tr><td><%=k%></td><td><%=exceptions.get(k)%></td></tr>
+<% } %>
+</table>
 <% 
 for(String key : data.keySet()) {
   Map<String, Integer> values = data.get(key);
