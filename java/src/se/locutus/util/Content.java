@@ -1,8 +1,8 @@
 package se.locutus.util;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
@@ -26,6 +26,14 @@ public class Content {
 		map.put("dataAge", "45");
 		map.put("notraffic", "true");
 	}
+	
+	public static void noTrafficHint(Map<String,Object> map) {
+    map.put("min", "");
+    map.put("line1", "Ingen trafik");
+    map.put("line2", "Pga uppgradering kan du behöva konfigurera om denna widget :/");
+    map.put("dataAge", "45");
+    map.put("notraffic", "true");
+  }
 	
 	public static void noTrafficMisconfigued(Map<String,Object> map) {
     map.put("min", "");
@@ -132,7 +140,7 @@ public class Content {
 			
 			Object o = map.get(key);
 			
-			if( o instanceof ArrayList) {
+			if( o instanceof List) {
 				b.append("':");
 				b.append(o);	
 				//System.out.println("Object: "+o+" to:"+o.toString()+" v:"+new String(o.toString().getBytes()));

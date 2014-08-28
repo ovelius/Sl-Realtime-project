@@ -92,7 +92,7 @@ public class Fetcher extends HttpServlet {
   @Override
   protected void doGet(HttpServletRequest request,
       HttpServletResponse response) throws ServletException, IOException {
-    Debug.printFormat(getClass(), "GET: %s", request.getRequestURI());
+    Debug.printFormat(getClass(), "GET: %s", request.getRequestURL());
     Stopwatch watch = Stopwatch.createStarted();
     HashMap<String, Object> map = new HashMap<String,Object>();
 
