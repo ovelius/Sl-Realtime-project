@@ -99,16 +99,23 @@ public class StopDepartureData {
   private ImmutableSetMultimap<Integer, MetroDepartureData> toGroupedMetroMap(
       ImmutableList<MetroDepartureData> dataList) {
     ImmutableSetMultimap.Builder<Integer, MetroDepartureData> builder = ImmutableSetMultimap.builder();
+    // Find the min metro GroupOfLine from this stop.
+    int minGroupOfLineId = Integer.MAX_VALUE;
     for (MetroDepartureData data : dataList) {
-      Preconditions.checkState(data.getDepartureGroupId() != Integer.MIN_VALUE,
-          "DepartureGroupId not present on MetroDepartureData %s",
+      minGroupOfLineId = Math.min(
+          minGroupOfLineId, data.getGroupOfLineId());
+    }
+    for (MetroDepartureData data : dataList) {
+      Preconditions.checkState(data.getJourneyDirection() != Integer.MIN_VALUE,
+          "JourneyDirection not present on MetroDepartureData %s",
           data);
       Preconditions.checkState(data.getGroupOfLineId() != Integer.MIN_VALUE,
           "GroupOfLineId not present on MetroDepartureData %s",
           data);
-      int zeroIndexGroupOfLine = data.getGroupOfLineId() -1;
-      int zeroIndexDepartureGroup = data.getDepartureGroupId() - 1;
-      int key = zeroIndexGroupOfLine * 2 + zeroIndexDepartureGroup;
+      int zeroIndexGroupOfLine = data.getGroupOfLineId() - minGroupOfLineId;
+      int zeroIndexJounreyDirection = data.getJourneyDirection() - 1;
+      // Each GroupOfLine has two buckets for each direction.
+      int key = zeroIndexGroupOfLine * 2 + zeroIndexJounreyDirection;
       builder.put(key, data);
     }
     return builder.build();

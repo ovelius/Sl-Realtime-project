@@ -91,7 +91,9 @@ public class LegacyAdapter {
 
     if (filteredData.size() > 1) {
       long secondsBetween = secondsBetween(filteredData.get(0), filteredData.get(1));
-      map.put("scale", secondsBetween / 60);
+      if (secondsBetween > 0 && secondsBetween < 3600) {
+        map.put("scale", secondsBetween / 60);
+      }
     }
 
     putLine1(filteredData.get(0), map, small, minsec, tts);
@@ -116,23 +118,31 @@ public class LegacyAdapter {
       HashMap<String, Object> map,
       int index, boolean small, String tts) {
     ImmutableSetMultimap<Integer, MetroDepartureData> metros = data.getMetroByGroupId();
+    ArrayList<Integer> sortedKeys = Lists.newArrayList(metros.keySet());
+    Collections.sort(sortedKeys);
+    int max = sortedKeys.get(sortedKeys.size() - 1);
     if (index == -1) {
       PositionMapping mapping = positionQuery.getAndVerifyMapping(data.getSid());
       ArrayList<String> subwayNames = Lists.newArrayList();
-      ArrayList<Integer> sortedKeys = Lists.newArrayList(metros.keySet());
-      Collections.sort(sortedKeys);
-      for (Integer key : sortedKeys) {
-        subwayNames.add(String.format("'%s'", buildCombinedStringFrom(metros.get(key))));
+      for (int i = 0; i < max + 1; ++i) {
+        subwayNames.add(
+            String.format("'%s'",
+            buildCombinedStringFrom(metros.get(i))));
       }
       mapping.addToMap(map);
       map.put("subwayNames", subwayNames);
     } else {
       ImmutableSet<MetroDepartureData> items = metros.get(index);
-      if (items != null) {
+      if (!items.isEmpty()) {
         buildMapFromDepartureList(ImmutableList.copyOf(items), map, small, 1, tts);
       } else {
-        Statistics.report(getClass(), "NoMetroTraffic");
-        Content.noTraffic(map);
+        if (index > max) {
+          Statistics.report(getClass(), "NoMetroTrafficShowHint");
+          Content.noTrafficHint(map);
+        } else {
+          Statistics.report(getClass(), "NoMetroTraffic");
+          Content.noTraffic(map);
+        }
       }
     }
   }
