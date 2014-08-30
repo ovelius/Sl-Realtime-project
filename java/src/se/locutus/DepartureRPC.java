@@ -75,7 +75,7 @@ public class DepartureRPC implements RPCRemote {
   public void respondToProtoMessage(RequestData input, ResponseData.Builder output) {
     if (input.getRequestType() == RequestType.DEPARTURES) {
       HashMap<String, Object> returnValues = new HashMap<String, Object>();
-      ImmutableSet<String> departures = ImmutableSet.of(input.getDepartures());
+      ImmutableSet<String> departures = ImmutableSet.copyOf(input.getDepartures().split(","));
       StopDepartureData data = forSingleStop((int)input.getSiteId(), departures);
       if (input.hasDepartures()) {
         adapter.getDeparturesMap(
