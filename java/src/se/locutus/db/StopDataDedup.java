@@ -2,11 +2,11 @@ package se.locutus.db;
 
 import java.util.Map;
 
-import com.google.common.collect.ImmutableMap;
-import com.google.common.collect.Maps;
-
 import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
+
+import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.Maps;
 
 /**
  * A class used for mapping stop to each other.
@@ -27,7 +27,7 @@ public class StopDataDedup {
     return instance;
   }
 
-  private Map<String, Long> stopToStopMapping = Maps.newHashMap();
+  private final Map<String, Long> stopToStopMapping = Maps.newHashMap();
 
   public StopDataDedup() {
     try {
@@ -36,10 +36,6 @@ public class StopDataDedup {
       ExceptionTracker.reportException(e);
       e.printStackTrace();
     }
-  }
-
-  private String buildKey(long sid, boolean metro) {
-    return metro ? sid + "_m" : String.valueOf(sid);
   }
 
   private void loadAll() {
@@ -62,22 +58,20 @@ public class StopDataDedup {
   }
 
   public boolean hasMapping(long sid, boolean metro) {
-    return stopToStopMapping.containsKey(buildKey(sid, metro));
+    return stopToStopMapping.containsKey(sid);
   }
 
   public Long getMapping(long sid, boolean metro) {
-    return stopToStopMapping.get(buildKey(sid, metro));
+    return stopToStopMapping.get(sid);
   }
 
   public void remove(long sid, boolean metro) {
-    String key = buildKey(sid, metro);
-    stopToStopMapping.remove(key);
-    KeyValueStorage.getInstance().deleteFromDatabase(STOP_DATA_KEY_PREFIX + key);
+    stopToStopMapping.remove(sid);
+    KeyValueStorage.getInstance().deleteFromDatabase(STOP_DATA_KEY_PREFIX + sid);
   }
 
   public void add(long sid, boolean metro, long toStop) {
-    String key = buildKey(sid, metro);
-    stopToStopMapping.put(key, toStop);
-    KeyValueStorage.getInstance().storeInDatabase(STOP_DATA_KEY_PREFIX + key, String.valueOf(toStop));
+   // stopToStopMapping.put(sid, toStop);
+    KeyValueStorage.getInstance().storeInDatabase(STOP_DATA_KEY_PREFIX + sid, String.valueOf(toStop));
   }
 }
