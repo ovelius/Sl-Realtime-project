@@ -2,6 +2,7 @@ package se.locutus.departuredata;
 
 import java.util.Collection;
 
+import se.locutus.util.Debug;
 import se.poochoo.Statistics;
 import se.poochoo.function.DepartureDataExpiredPredicate;
 import se.poochoo.function.Functions.SecondsUntilDepartureFunction;
@@ -33,6 +34,7 @@ public class MetroDepartureRecycleHack {
           boolean existsInNewData = hasMatchingNewDeparture(newGeneration, oldData);
           if (!existsInNewData) {
             recycled.add(oldData);
+            Debug.printFormat(getClass(), "Recycling %s not present in newData" , oldData);
             Statistics.report(getClass(), "ReycledMetroDeparture");
           }
         }

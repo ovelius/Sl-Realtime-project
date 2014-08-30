@@ -43,7 +43,10 @@ public class StopDepartureData {
   private final ImmutableSetMultimap<Integer, ? extends MetroDepartureData>
       departuresByHash;
 
-  public StopDepartureData(Clock clock, int sid, String jsonData) {
+  public StopDepartureData(Clock clock, int sid, String jsonData,
+      // Hack 
+      @Nullable MetroDepartureRecycleHack metroDepartureRecycleHack,
+      @Nullable StopDepartureData previousData) {
     try {
       JSONObject json = new JSONObject(jsonData);
       this.sid = sid;
@@ -57,7 +60,7 @@ public class StopDepartureData {
       JSONObject responseData = json.getJSONObject("ResponseData");
       LatestUpdate = TIMESTAMP.parse(responseData.getString("LatestUpdate")).toInstant();
       DataAge = JSONUtils.getFieldAsInt(responseData, "DataAge");
-      metroData = extractMetro(responseData);
+      metroData = extractMetro(responseData, metroDepartureRecycleHack, previousData);
       departureData = extractDepartureData(responseData);
       metroByGroupId = toGroupedMetroMap(metroData);
       departuresByHash = buildDepartureHashMap();
@@ -83,7 +86,10 @@ public class StopDepartureData {
   }
 
   private ImmutableList<MetroDepartureData> extractMetro(
-      JSONObject json) throws JSONException {
+      JSONObject json,
+      // For MetroRecycling hack.
+      @Nullable MetroDepartureRecycleHack metroDepartureRecycleHack,
+      @Nullable StopDepartureData previousData) throws JSONException {
     ImmutableList<JSONObject> metros = JSONUtils.getJSONArrayAsList(json, "Metros");
     ImmutableList.Builder<MetroDepartureData> builder = ImmutableList.builder();
     for (JSONObject metroJson : metros) {
@@ -92,6 +98,13 @@ public class StopDepartureData {
           "Unexpected SiteId for metrodata, was %s expected %s",
           metroData.getSiteId(), sid);
       builder.add(metroData);
+    }
+    if (metroDepartureRecycleHack != null && previousData != null) {
+      // Attempt to recycle MetroDepartures from previous data.
+      metroDepartureRecycleHack.recycleMetroDepartures(
+          builder,
+          builder.build(),
+          previousData.getMetroData());
     }
     return builder.build();
   }
@@ -114,7 +127,7 @@ public class StopDepartureData {
           data);
       int zeroIndexGroupOfLine = data.getGroupOfLineId() - minGroupOfLineId;
       int zeroIndexJounreyDirection = data.getJourneyDirection() - 1;
-      // Each GroupOfLine has two buckets for each direction.
+      // Each GroupOfLine has two buckets; one for each direction.
       int key = zeroIndexGroupOfLine * 2 + zeroIndexJounreyDirection;
       builder.put(key, data);
     }

@@ -51,17 +51,22 @@ public class TestUtil {
   public static StopDepartureData freshDepartureData(Clock clock)
       throws Exception {
     String data = fileContents("./testdata/realtimedepartures1002.json");
-    return new StopDepartureData(clock, 1002, data);
+    return new StopDepartureData(clock, 1002, data, null, null);
   }
 
   public static MetroDepartureData departureDataWithDisplayTime(
       String displayTime) throws Exception {
+    return departureDataWithDisplayTime(displayTime, Instant.now());
+  }
+
+  public static MetroDepartureData departureDataWithDisplayTime(
+      String displayTime, Instant createTime) throws Exception {
     String jsonString = String.format(
         "{StopAreaName:'', SiteId:0,JourneyDirection:0,GroupOfLine:'',LineNumber:'%s',Destination:'%s',DisplayTime:'%s',GroupOfLineId:2, TransportMode:'METRO'}",
         "172",
         "Somewhere",
         displayTime);
-    return new MetroDepartureData(Instant.now(), new JSONObject(jsonString));
+    return new MetroDepartureData(createTime, new JSONObject(jsonString));
   }
 
   public static StopSearchData.SingleStopData singleStopData(String name) throws Exception {

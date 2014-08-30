@@ -4,23 +4,33 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.time.Clock;
 
+import se.locutus.GenericDataLoadingCache;
+import se.locutus.departuredata.MetroDepartureRecycleHack;
 import se.locutus.departuredata.StopDepartureData;
 import se.poochoo.Statistics;
 import se.poochoo.net.DataLoader;
 
 import com.google.common.base.Function;
+import com.google.common.base.Predicates;
 import com.google.common.base.Throwables;
 import com.google.inject.Inject;
+import com.google.inject.Provider;
 
 public class DepartureDataLoaderFunction implements Function<Integer, StopDepartureData> {
   private final Clock clock;
   private final Function<URI, String> loader;
+  private final Provider<GenericDataLoadingCache<Integer, StopDepartureData>> cacheProvider;
+  private final MetroDepartureRecycleHack metroDepartureRecycleHack;
 
   @Inject
   public DepartureDataLoaderFunction(Clock clock,
-      @DataLoader Function<URI, String> loader) {
+      @DataLoader Function<URI, String> loader,
+      Provider<GenericDataLoadingCache<Integer, StopDepartureData>> cacheProvider,
+      MetroDepartureRecycleHack metroDepartureRecycleHack) {
     this.clock = clock;
     this.loader = loader;
+    this.cacheProvider = cacheProvider;
+    this.metroDepartureRecycleHack = metroDepartureRecycleHack;
   }
 
   private String getData(Integer sid) {
@@ -36,7 +46,14 @@ public class DepartureDataLoaderFunction implements Function<Integer, StopDepart
   public StopDepartureData apply(Integer sid) {
     String data = getData(sid);
     StopDepartureData stopDepartureData =
-        new StopDepartureData(clock, sid, data);
+        new StopDepartureData(
+            clock,
+            sid,
+            data,
+            metroDepartureRecycleHack,
+            cacheProvider.get().getIfValid(sid, Predicates.<StopDepartureData>alwaysFalse())
+            //null
+            );
     Statistics.report(getClass(), "StopDataCreated");
     return stopDepartureData;
   }
