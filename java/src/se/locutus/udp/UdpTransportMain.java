@@ -4,14 +4,18 @@ import java.net.SocketException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
+import java.util.concurrent.TimeUnit;
 
 import se.locutus.RPCRemote;
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.RequestDataWrapper;
 import se.locutus.proto.Messages.RequestType;
 import se.locutus.proto.Messages.ResponseData;
+import se.locutus.util.Debug;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
+
+import com.google.common.base.Stopwatch;
 
 public class UdpTransportMain {
 
@@ -47,9 +51,13 @@ public class UdpTransportMain {
     @Override
     public Boolean call() {
       RequestDataWrapper request = udpTransport.getNextRequest();
+      Stopwatch watch = Stopwatch.createStarted();
       if (request != null) {
         if (request.hasRequestData()) {
           handleAsRegularRequest(request);
+          watch.stop();
+          Debug.printFormat(getClass(), "Handled UDP request in %s ms",
+              watch.elapsed(TimeUnit.MILLISECONDS));
         } else if (request.hasSmartRequestData()) {
           throw new RuntimeException("Not implemented");
         }
