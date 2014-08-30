@@ -1,0 +1,61 @@
+package se.locutus.departuredata;
+
+import java.util.Collection;
+
+import se.poochoo.Statistics;
+import se.poochoo.function.DepartureDataExpiredPredicate;
+import se.poochoo.function.Functions.SecondsUntilDepartureFunction;
+
+import com.google.common.collect.ImmutableList;
+import com.google.inject.Inject;
+
+/**
+ * When loading in new data sometimes the MetroDepartureData:s 
+ * are not there.
+ * 
+ * This is a utility class for transferring the old MetroDepartureData:s to the 
+ * new StopDepartureData object, if not newer information is available.
+ */
+public class MetroDepartureRecycleHack {
+  @Inject
+  private SecondsUntilDepartureFunction secondsUntilDepartureFunction;
+  @Inject
+  private DepartureDataExpiredPredicate expiredPredicate;
+
+  public void recycleMetroDepartures(
+      ImmutableList.Builder<MetroDepartureData> recycled,
+      Collection<MetroDepartureData> newGeneration,
+      Collection<MetroDepartureData> oldGeneration) {
+    if (newGeneration.size() < oldGeneration.size()) {
+      for (MetroDepartureData oldData : oldGeneration) {
+        // Data has not expired, so consider keeping it.
+        if (!expiredPredicate.apply(oldData)) {
+          boolean existsInNewData = hasMatchingNewDeparture(newGeneration, oldData);
+          if (!existsInNewData) {
+            recycled.add(oldData);
+            Statistics.report(getClass(), "ReycledMetroDeparture");
+          }
+        }
+      }
+    }
+  }
+
+  /**
+   * Check if there is new data matching the old data.
+   * @return true if newGeneration contains data matching oldData.
+   */
+  private boolean hasMatchingNewDeparture(
+      Collection<MetroDepartureData> newGeneration,
+      MetroDepartureData oldData) {
+    for (MetroDepartureData newData : newGeneration) {
+      if (oldData.getDestination().equals(newData.getDestination())
+          && oldData.getLineNumber().equals(newData.getLineNumber())) {
+        long secondsLeftNew = secondsUntilDepartureFunction.apply(newData);
+        long secondsLeftOld = secondsUntilDepartureFunction.apply(oldData);
+        // Consider departures to be equal if the diff is less than three minutes.
+        return Math.abs(secondsLeftOld - secondsLeftNew) < 180;
+      }
+    }
+    return false;
+  }
+}
