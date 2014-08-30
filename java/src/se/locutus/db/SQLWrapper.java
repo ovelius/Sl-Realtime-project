@@ -20,7 +20,7 @@ public final class SQLWrapper extends Thread implements Provider<Connection> {
 
   public static Provider<Connection> PROVIDER;
 
-  public static final String URL = "jdbc:mysql://anka.locutus.se:3307/sl?dontTrackOpenResources=true";
+  public static final String URL = "jdbc:mysql://anka.locutus.se:3307/sl?dontTrackOpenResources=true&autoReconnect=true";
   public static final String TEST_URL = "jdbc:sqlite:./testdata/sql-data/sl.sqllite";
   public static final String DRIVER = "com.mysql.jdbc.Driver";
   public static final String TEST_DRIVER = "org.sqlite.JDBC";
