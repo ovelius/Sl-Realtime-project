@@ -21,7 +21,9 @@ public class StopDepartureDataTest {
     StopDepartureData data = new StopDepartureData(
         clock,
         SID,
-        TestUtil.fileContents("./testdata/realtimedepartures1002.json"));
+        TestUtil.fileContents("./testdata/realtimedepartures1002.json"),
+        null,
+        null);
     assertEquals(SID, data.getSid());
     assertEquals(18, data.getMetroData().size());
     assertEquals(34, data.getDepartureData().size());
@@ -36,7 +38,9 @@ public class StopDepartureDataTest {
         clock,
         SID,
         // This file contains some real world unexpected data.
-        TestUtil.fileContents("./testdata/realtimedepartures1002-2.json"));
+        TestUtil.fileContents("./testdata/realtimedepartures1002-2.json"),
+        null,
+        null);
     assertEquals(SID, data.getSid());
     assertEquals(10, data.getMetroData().size());
     assertEquals(63, data.getDepartureData().size());

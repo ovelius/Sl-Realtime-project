@@ -12,13 +12,16 @@ import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.testing.util.TestUtil;
 import se.poochoo.comparators.DepartureDataComparator;
 import se.poochoo.function.Functions;
+import se.poochoo.function.Functions.SecondsSinceLoaded;
 
 import com.google.common.collect.Lists;
 
 public class DepartureDataComparatorTest {
 
   private final DepartureDataComparator comparator = new DepartureDataComparator(
-      new Functions.SecondsUntilDepartureFunction(Clock.systemUTC()));
+      new Functions.SecondsUntilDepartureFunction(
+          Clock.systemUTC(),
+          new SecondsSinceLoaded(Clock.systemUTC())));
 
   @Test
   public void testSortBasic() throws Exception {
