@@ -17,6 +17,7 @@ import se.locutus.departuredata.StopSearchData.SingleStopData;
 import se.locutus.util.ExceptionTracker;
 import se.poochoo.Statistics;
 
+import com.google.common.base.Function;
 import com.google.common.base.Throwables;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.LoadingCache;
@@ -26,7 +27,7 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 
 @Singleton
-public class Autocomplete {
+public class Autocomplete implements Function<Integer, StopSearchData.SingleStopData> {
   private final LoadingCache<String, StopSearchData> cache;
   private final PositionQuery positionQuery;
 
@@ -60,28 +61,13 @@ public class Autocomplete {
 
   /**
    * Ensure that information about a stop is available in DB, otherwise 
-   * fetch it.
+   * fetches it.
    */
-  public void ensureSingleStopExists(int sid) {
-    try {
-      getForSingleStop(sid);
-    } catch (ExecutionException e) {
-      Throwables.propagate(e);
+  public PositionMapping ensureSingleStopExists(int sid) {
+    if (!positionQuery.stopIsLoaded(sid)) {
+      apply(sid);
     }
-  }
-
-  /**
-   * Grab the information about the stop with id sid.
-   * @throws ExecutionException 
-   */
-  @Nullable
-  public StopSearchData.SingleStopData getForSingleStop(int sid) throws ExecutionException {
-    for (StopSearchData.SingleStopData data : cache.get(String.valueOf(sid)).getResponseData()) {
-      if (data.getSiteId() == sid) {
-        return data;
-      }
-    }
-    return null;
+    return positionQuery.getAndVerifyMapping(sid);
   }
 
   // TODO: Make this return StopSearchData.
@@ -130,5 +116,23 @@ public class Autocomplete {
     b.append("'sid':'"+data.getSiteId()+"',");
     b.append("'type':'1'}");
     return b.toString();
+  }
+
+  /**
+   * Get data for a single stop.
+   */
+  @Override
+  @Nullable
+  public SingleStopData apply(Integer sid) {
+    try {
+      for (StopSearchData.SingleStopData data : cache.get(String.valueOf(sid)).getResponseData()) {
+        if (data.getSiteId() == sid) {
+          return data;
+        }
+      }
+    } catch (ExecutionException e) {
+      Throwables.propagate(e);
+    }
+    return null;
   }
 }

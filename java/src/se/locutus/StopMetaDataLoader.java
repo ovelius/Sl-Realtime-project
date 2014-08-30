@@ -56,8 +56,8 @@ public class StopMetaDataLoader extends CacheLoader<String, StopSearchData> {
           .from(sidToStop.get(sid))
           .toSortedList(Functions.NAME_SORT_COMPARATOR);
       SingleStopData singleData = items.get(0);
-      PositionMapping mapping = positionQuery.getAndVerifyMapping(
-          singleData.getSiteId(), singleData);
+      PositionMapping mapping = positionQuery.getCacheInstance().getMapping(
+          (long) singleData.getSiteId(), singleData);
       mapping.compareAndVerifyWith(singleData);
     }
   }

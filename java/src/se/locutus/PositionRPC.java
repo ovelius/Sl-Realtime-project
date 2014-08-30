@@ -6,17 +6,15 @@ import java.util.HashMap;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import se.locutus.db.PositionQuery;
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.ResponseData.Builder;
-import se.locutus.util.ExceptionTracker;
 
 import com.google.inject.Inject;
 
 public class PositionRPC implements RPCRemote {
 
   @Inject
-  private PositionQuery positionQuery;
+  private Autocomplete autocomplete;
 
   @Inject
   public PositionRPC() { }
@@ -27,19 +25,14 @@ public class PositionRPC implements RPCRemote {
       throws IOException {
 
     if(request.getParameter("sid") != null) {
-      try {
-        long sid = Long.parseLong(request.getParameter("sid"));
-        positionQuery.getAndVerifyMapping(sid);
-      } catch(Exception e) {
-        ExceptionTracker.reportException(e);
-        e.printStackTrace();
-      };
+      int sid = Integer.parseInt(request.getParameter("sid"));
+      autocomplete.ensureSingleStopExists(sid);
     }
     return false;
   }
 
   @Override
   public void respondToProtoMessage(RequestData input, Builder output) {
-    positionQuery.getAndVerifyMapping(input.getSiteId());
+    autocomplete.ensureSingleStopExists((int)input.getSiteId());
   }
 }

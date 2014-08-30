@@ -1,5 +1,6 @@
 package se.poochoo;
 
+import se.locutus.Autocomplete;
 import se.locutus.GenericDataLoadingCache;
 import se.locutus.RequestMessage;
 import se.locutus.departuredata.StopDepartureData;
@@ -21,6 +22,8 @@ public class PooChooModule extends AbstractModule {
         SmartRequestProviders.SmartRequestProvider.class);
     bind(GeneratedMessage.class).toProvider(
         SmartResponseProvider.class);
+
+    bind(Autocomplete.class).in(Scopes.SINGLETON);
 
     bind(new TypeLiteral<GenericDataLoadingCache<Integer, StopDepartureData>>() {})
         .toProvider(FunctionChain.DepartureCacheProvider.class)

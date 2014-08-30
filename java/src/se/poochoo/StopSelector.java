@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import se.locutus.Autocomplete;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
 import se.locutus.util.Debug;
@@ -30,9 +31,8 @@ public class StopSelector {
 
   @Inject
   private PositionQuery positionQuery;
-
   @Inject
-  public StopSelector() {};
+  private Autocomplete autocomplete;
 
   private void findNearbyStops(Map<Long, RankedStop> currentStops,
       Position position) {
@@ -94,7 +94,7 @@ public class StopSelector {
         Long sid = stopDataSelector.getSid();
         RankedStop positionRanking = stops.containsKey(sid) 
             ? stops.get(sid)
-            :  new RankedStop(positionQuery.getAndVerifyMapping(sid));
+            :  new RankedStop(autocomplete.ensureSingleStopExists(sid.intValue()));
         positionRanking.addMatch(Matches.USER_PROMOTION);
         StopPopularity.getInstance().reportPromotedPopularity(sid);
         stops.put(sid, positionRanking);
@@ -114,7 +114,7 @@ public class StopSelector {
   private List<RankedStop> selectFromExplicitSelection(List<DataSelector> selectors) {
     ArrayList<RankedStop> stopList = new ArrayList<RankedStop>();
     for (DataSelector selector : selectors) {
-      stopList.add(new RankedStop(positionQuery.getAndVerifyMapping(selector.getSid())));
+      stopList.add(new RankedStop(autocomplete.ensureSingleStopExists((int)selector.getSid())));
       StopPopularity.getInstance().reportPopularity(selector.getSid());
     }
     return stopList;
@@ -122,8 +122,6 @@ public class StopSelector {
 
   public List<RankedStop> selectStopsFromQuery(SmartRequest request, SmartResponse.Builder response) {
     SelectionDeviceData deviceData = request.getDeviceData();
-    SelectionUserData userData = request.getUserSelection();
-
     if (request.getExplicitSelectorCount() > 0) {
       return selectFromExplicitSelection(request.getExplicitSelectorList());
     }

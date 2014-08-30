@@ -7,7 +7,9 @@ import se.locutus.departuredata.StopSearchData.SingleStopData;
 
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 
+@Singleton
 public class PositionCache {
   private final ConcurrentHashMap<Long, PositionMapping> cache = new ConcurrentHashMap<Long, PositionMapping>();
   private final ConcurrentHashMap<String, Long> sidMapping = new ConcurrentHashMap<String,Long>();
@@ -51,13 +53,21 @@ public class PositionCache {
     searchCache.put(q, result);
   }
 
-  PositionMapping getMapping(Long sid, SingleStopData data) {
+  public boolean isLoadedInCache(long sid) {
+    PositionMapping m = cache.get(sid);
+    if (m == null) {
+      m = new PositionMapping(sid);
+    }
+    return m.isInitialized();
+  }
+
+  public PositionMapping getMapping(Long sid, SingleStopData data) {
     PositionMapping m = cache.get(sid);
     if (m == null) {
       m = new PositionMapping(sid);
       if (!m.isInitialized()) {
         Preconditions.checkArgument(data != null,
-            "Data is null for %s, use ensureSingleStopExists instead :/", sid);
+            "Data is null for %s :/", sid);
         m = new PositionMapping(data);
         m.save();
       }
