@@ -5,6 +5,7 @@ import static org.junit.Assert.assertEquals;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.util.ArrayList;
@@ -17,6 +18,7 @@ import org.junit.Test;
 import se.locutus.departuredata.StopSearchData.SingleStopData;
 import se.locutus.testing.util.TestUtil;
 import se.poochoo.function.Functions;
+import se.poochoo.function.Functions.SecondsSinceLoaded;
 
 import com.google.common.collect.Lists;
 
@@ -41,7 +43,7 @@ public class FunctionsTest {
     Clock clock = Clock.fixed(Instant.ofEpochSecond(
         TimeUnit.HOURS.toSeconds(5)), ZoneId.systemDefault());
     Functions.SecondsUntilDepartureFunction function =
-        new Functions.SecondsUntilDepartureFunction(clock);
+        new Functions.SecondsUntilDepartureFunction(clock, new SecondsSinceLoaded(clock));
     // Time parsing will use CET.
     assertEquals((Long)0L, 
         function.apply(TestUtil.departureDataWithDisplayTime("06:00")));
@@ -53,13 +55,31 @@ public class FunctionsTest {
     // Clock to 30 days after epoch.
     clock = Clock.fixed(Instant.ofEpochSecond(
         TimeUnit.DAYS.toSeconds(30)), ZoneId.systemDefault());
-    function = new Functions.SecondsUntilDepartureFunction(clock);
+    function = new Functions.SecondsUntilDepartureFunction(clock, new SecondsSinceLoaded(clock));
     assertEquals((Long)0L, 
         function.apply(TestUtil.departureDataWithDisplayTime("01:00")));
     assertEquals((Long)60L, 
         function.apply(TestUtil.departureDataWithDisplayTime("01:01")));
     assertEquals((Long)0L, 
         function.apply(TestUtil.departureDataWithDisplayTime("Nu")));
+  }
+
+  @Test
+  public void testSecondsLeftMinutes() throws Exception {
+    // Clock to five hours after epoch.
+    Clock clock = Clock.fixed(Instant.ofEpochSecond(
+        TimeUnit.HOURS.toSeconds(5)), ZoneId.systemDefault());
+    Functions.SecondsUntilDepartureFunction function =
+        new Functions.SecondsUntilDepartureFunction(clock, new SecondsSinceLoaded(clock));
+    // Time parsing will use CET.
+    assertEquals((Long)600L, 
+        function.apply(TestUtil.departureDataWithDisplayTime("10 min", clock.instant())));
+    Instant thirtySecondsEarlier = clock.instant().minus(Duration.ofSeconds(30));
+    assertEquals((Long)570L, 
+        function.apply(TestUtil.departureDataWithDisplayTime("10 min", thirtySecondsEarlier)));
+    Instant fiveMinutesEarlier = clock.instant().minus(Duration.ofMinutes(5));
+    assertEquals((Long)300L, 
+        function.apply(TestUtil.departureDataWithDisplayTime("10 min", fiveMinutesEarlier)));
   }
 
   @Test

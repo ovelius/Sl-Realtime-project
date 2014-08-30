@@ -68,7 +68,7 @@ public class Functions {
         }
   };
 
-  /*
+  /**
    * Function that returns the hashcode of the string.
    * Input string should be of format "123 Departure".
    */
@@ -80,7 +80,7 @@ public class Functions {
         }
   };
 
-  /*
+  /**
    * Function that returns the departure unique name in the format
    * "nn destination".
    */
@@ -95,7 +95,7 @@ public class Functions {
         }
   };
 
-  /*
+  /**
    * Function that returns the hashcode for the departureData.
    */
   public static Function<MetroDepartureData, Integer> DEPARTURE_DATA_HASH =
@@ -106,18 +106,24 @@ public class Functions {
         }
   };
 
-  /*
+  /**
    * Function that returns the amount of seconds until departure.
+   * 1. In the case of the departure time being absolute e.g. "11:05" we just diff that 
+   *    to the current time.
+   * 2. In the case of the departure time being relative e.g. "10 min", we take into account when the
+   *    data was loaded: MinutesInFuture - TimeSinceDataWasLoaded.
    */
   public static class SecondsUntilDepartureFunction
       implements Function<MetroDepartureData, Long> {
     private final DateFormat HHMM;
 
     private final java.time.Clock clock;
+    private final SecondsSinceLoaded secondsSinceLoaded;
 
     @Inject
-    public SecondsUntilDepartureFunction(java.time.Clock clock) {
+    public SecondsUntilDepartureFunction(java.time.Clock clock, SecondsSinceLoaded secondsSinceLoaded) {
       this.clock = clock;
+      this.secondsSinceLoaded = secondsSinceLoaded;
       HHMM = new SimpleDateFormat("HH:mm");
     }
 
@@ -127,8 +133,9 @@ public class Functions {
         return 0l;
       }
       if (displayTime.endsWith(" min")) {
+        // relative time, take into account the current clock when calculating the amount of seconds left.
         int minutes = Integer.parseInt(displayTime.split(" ")[0]);
-        return TimeUnit.MINUTES.toSeconds(minutes);
+        return TimeUnit.MINUTES.toSeconds(minutes) - secondsSinceLoaded.apply(data);
       }
       if (displayTime.contains(":")) {
         Instant now = clock.instant();
@@ -158,7 +165,7 @@ public class Functions {
     }
   };
 
-  /*
+  /**
    * Function that returns the number of seconds since data was loaded.
    */
   public static class SecondsSinceLoaded
