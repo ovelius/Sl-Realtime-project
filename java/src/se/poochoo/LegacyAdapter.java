@@ -119,8 +119,11 @@ public class LegacyAdapter {
       int index, boolean small, String tts) {
     ImmutableSetMultimap<Integer, MetroDepartureData> metros = data.getMetroByGroupId();
     ArrayList<Integer> sortedKeys = Lists.newArrayList(metros.keySet());
-    Collections.sort(sortedKeys);
-    int max = sortedKeys.get(sortedKeys.size() - 1);
+    int max = -1;
+    if (!sortedKeys.isEmpty()) {
+      Collections.sort(sortedKeys);
+      max = sortedKeys.get(sortedKeys.size() - 1);
+    }
     if (index == -1) {
       PositionMapping mapping = positionQuery.getAndVerifyMapping(data.getSid());
       ArrayList<String> subwayNames = Lists.newArrayList();
