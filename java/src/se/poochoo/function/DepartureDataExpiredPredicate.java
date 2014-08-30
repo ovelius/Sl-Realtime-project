@@ -5,6 +5,9 @@ import se.locutus.departuredata.MetroDepartureData;
 import com.google.common.base.Predicate;
 import com.google.inject.Inject;
 
+/**
+ * Predicate returning true if data is expired.
+ */
 public class DepartureDataExpiredPredicate
     implements Predicate<MetroDepartureData> {
   private final Functions.SecondsUntilDepartureFunction untilDepartureFunction;
