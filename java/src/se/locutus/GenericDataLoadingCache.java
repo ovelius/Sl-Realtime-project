@@ -28,7 +28,7 @@ public class GenericDataLoadingCache<K, V> {
 
   public V get(
       K key, Predicate<V> expiredPredicate) {
-    V cacheData = validInCache(key, expiredPredicate);
+    V cacheData = getIfValid(key, expiredPredicate);
     if (cacheData == null) {
       Statistics.report(getClass(), "CacheMiss");
       try {
@@ -62,7 +62,7 @@ public class GenericDataLoadingCache<K, V> {
     }
     try {
       // Try again in case cached was filled while waiting for lock.
-      V data = validInCache(key, expiredPredicate);
+      V data = getIfValid(key, expiredPredicate);
       if (data == null) {
         data = loader.apply(key);
         cache.put(key, data);
@@ -78,7 +78,7 @@ public class GenericDataLoadingCache<K, V> {
   /**
    * Try and grab a valid value from cache. Returns null if data in cache is invalid.
    */
-  private V validInCache(
+  public V getIfValid(
       K key, Predicate<V> expiredPredicate) {
     V data = cache.get(key);
     if (data != null && !expiredPredicate.apply(data)) {
