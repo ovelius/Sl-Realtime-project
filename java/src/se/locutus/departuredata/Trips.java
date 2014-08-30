@@ -45,7 +45,7 @@ public class Trips {
 	}
 	
 	public Trip getByTime(String time) {
-		Debug.print(Trips.class,"Get by in "+timeTrip.toString()+" time:"+time);
+		Debug.printFormat(Trips.class,"Get by in "+timeTrip.toString()+" time:"+time);
 		Trip t = timeTrip.get(time);
 		if( t != null)
 		t.preserve();

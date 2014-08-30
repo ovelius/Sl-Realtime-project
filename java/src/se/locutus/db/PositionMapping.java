@@ -113,7 +113,7 @@ public class PositionMapping {
         largebox = rs.getString("largebox");
         trafficTypes = rs.getInt("trafficTypes");
         this.sid = rs.getLong("sid");
-        Debug.print(PositionMapping.class,"Found!"+rs.getLong("sid"));
+        Debug.printFormat(PositionMapping.class, "Found! %s", rs.getLong("sid"));
       }
       connection.close();
     } catch (SQLException e) {
@@ -277,7 +277,7 @@ public class PositionMapping {
       connection.close();
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
-      Debug.print(PositionMapping.class, "Could not create PositionMapping table");
+      Debug.printFormat(PositionMapping.class, "Could not create PositionMapping table");
     }
     try {
       if (connection != null && !connection.isClosed()) {

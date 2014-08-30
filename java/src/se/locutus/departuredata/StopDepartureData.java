@@ -53,7 +53,7 @@ public class StopDepartureData {
       this.createTime = clock.instant();
       StatusCode = json.getInt("StatusCode");
       Preconditions.checkState(StatusCode == 0,
-          "StatusCode %s loading data, output: %s", StatusCode, jsonData);
+          "StatusCode %s loading data for %s, output: %s", StatusCode, sid, jsonData);
       Message = json.optString("Message");
       ExecutionTime = json.getInt("ExecutionTime");
 

@@ -85,7 +85,7 @@ public class ViewDepartureStatistics {
     map.put("Sum", valToNiceS(sum, autoFormat));
     map.put("DroppedRecords", String.valueOf(dropped));  
     
-    Debug.print(getClass(), "Processed "+n+" records");
+    Debug.printFormat(getClass(), "Processed %s records", n);
     long mean = sum/n;
   
    // map.put("LastRecord", Departure.TIMESTAMP.format(lastRecord));
@@ -103,7 +103,7 @@ public class ViewDepartureStatistics {
          meansum += meandiff*meandiff;
          records++;
       } while(rs.next());
-      Debug.print(getClass(), "Processed "+records+" for StdDev");
+      Debug.printFormat(getClass(), "Processed %s for StdDev", records);
       map.put("Records", String.valueOf(n));
       meansum /= records;
       double stddev = Math.sqrt(meansum);
@@ -164,7 +164,7 @@ public class ViewDepartureStatistics {
     stat.connection.close();
     time = Clock.currentTimeMillis()-time;
     map.put("QueryTime", valToNiceS(time, autoFormat));
-    Debug.print(ViewDepartureStatistics.class, "Data computed in "+time+" ms");
+    Debug.printFormat(ViewDepartureStatistics.class, "Data computed in %s ms", time);
   }
   public static void main(String[] s) throws SQLException {
     //long h24 = 1000*60*60*24;

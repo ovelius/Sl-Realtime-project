@@ -88,11 +88,11 @@ public class DepartureStatistics extends Thread {
   @Override
   public void run() {
     if(flushItems != null) {
-      Debug.print(getClass(), "Flushing departure statistics "+flushItems.size());
+      Debug.printFormat(getClass(), "Flushing departure statistics %s ", flushItems.size());
       if(flushItems.size() > 0) {
         for(DeviationTemp dt : flushItems.values()) {
           if(!dt.save()) {
-            Debug.print(getClass(), "Unable to save statistic: "+dt);
+            Debug.printFormat(getClass(), "Unable to save statistic: %s", dt);
           }
         }
         flushItems.clear();
@@ -122,7 +122,7 @@ public class DepartureStatistics extends Thread {
 
     if (absdiff > 2*ViewDepartureStatistics.HOURS ||
         absdiff < -2*ViewDepartureStatistics.HOURS) {
-      Debug.print(DepartureStatistics.class, "Dropping insane record");
+      Debug.printFormat(DepartureStatistics.class, "Dropping insane record");
       return; 
     }
 
@@ -138,7 +138,7 @@ public class DepartureStatistics extends Thread {
         if (SQLWrapper.isEnabled()) {
           for(DeviationTemp dt : deviations.values()) {
             if(!dt.save()) {
-              Debug.print(getClass(), "Unable to save statistic: "+dt);
+              Debug.printFormat(getClass(), "Unable to save statistic: %s", dt);
             }
           }
         }

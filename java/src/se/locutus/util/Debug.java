@@ -43,11 +43,11 @@ public class Debug {
 
   public static void enable() {
     debug = true;
-    Debug.print(Debug.class, "Verbose debug ON");
+    Debug.printFormat(Debug.class, "Verbose debug ON");
   }
 
   public static void disable() {
-    Debug.print(Debug.class, "Verbose debug OFF");
+    Debug.printFormat(Debug.class, "Verbose debug OFF");
     debug = false;
   }
 
@@ -62,13 +62,6 @@ public class Debug {
   public static void printFormat(Class<?> logClass, String format, Object ... objects) {
     if (logged(logClass)) {
       System.err.println(String.format("%s: %s", logClass.getSimpleName(), String.format(format, objects)));
-    }
-  }
-
-  @Deprecated
-  public static void print(Class<?> logClass, String s) {
-    if (logged(logClass)) {
-      System.err.println(logClass.getSimpleName()+": "+s);
     }
   }
 

@@ -96,7 +96,7 @@ public class TripSerlvet extends HttpServlet {
     Content.setToUTF8JSON(response);
 
     long ttime = (Clock.currentTimeMillis()-time);
-    Debug.print(TripSerlvet.class,"trip request served in "+ttime+" ms");
+    Debug.printFormat(TripSerlvet.class,"trip request served in %s ms", ttime);
     response.getWriter().print(json);
   }
 

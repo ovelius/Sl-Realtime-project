@@ -145,7 +145,7 @@ public class MessageTemp implements Comparable<MessageTemp> {
     
     if( queue.size() == 0) return null;
     
-    Debug.print(MessageTemp.class,"queue of size:"+queue.size()); 
+    Debug.printFormat(MessageTemp.class,"queue of size: %s", queue.size()); 
     
     synchronized( queue ) {    
       

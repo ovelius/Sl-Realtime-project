@@ -50,7 +50,7 @@ public class Trip implements Comparable<Trip> {
     }
 
     public boolean valid(long time) {
-      Debug.print(Trip.class,"valid transport:"+this.departure+" vs "+time);
+      Debug.printFormat(Trip.class,"valid transport:"+this.departure+" vs "+time);
 
       return (this.departure+10*1000) > time;
     }

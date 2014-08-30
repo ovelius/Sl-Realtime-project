@@ -9,7 +9,7 @@ import se.locutus.util.Debug;
 
 public class TransportThreadPool {
 
-  private List<InternalThread> threads;
+  private final List<InternalThread> threads;
   private final Callable<Boolean> callable;
   private AtomicInteger runningThreads;
 
@@ -19,7 +19,7 @@ public class TransportThreadPool {
     for (int i = 0; i <count; ++i) {
       threads.add(new InternalThread(i));
     }
-    Debug.print(getClass(), "Created ThreadPool with " + count + " threads.");
+    Debug.printFormat(getClass(), "Created ThreadPool with %s threads.", count);
   }
 
   public synchronized void start() {
@@ -49,6 +49,7 @@ public class TransportThreadPool {
       running = false;
     }
 
+    @Override
     public void run() {
       while (running) {
         try {
