@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
       package="se.locutus.sl.realtidhem"
       android:installLocation="internalOnly"
-      android:versionName="1.8.1" android:versionCode="48">
+      android:versionName="1.8.2" android:versionCode="49">
 
   <uses-sdk android:minSdkVersion="7" android:targetSdkVersion="7" />
 
@@ -65,13 +65,6 @@
         <action android:name="android.appwidget.action.APPWIDGET_UPDATE"></action>
       </intent-filter>
       <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"></meta-data>
-    </receiver>
-
-    <receiver android:name=".widgetproviders.SLRealtidWidgetHome" android:label="@string/realtidHome">
-      <intent-filter>
-        <action android:name="android.appwidget.action.APPWIDGET_UPDATE"></action>
-      </intent-filter>
-      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widgethome"></meta-data>
     </receiver>
 
     <receiver android:name=".widgetproviders.SLRealtidWidgetSmall" android:label="@string/realtidPytt">

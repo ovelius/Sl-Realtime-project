@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="versionText">Ny inställning för tidsbegränsad automatiskt uppdatering, nytt snabbare läge för datahämtning med UDP, mindre bugfixar</string>
+    <string name="versionText">Mindre buggfix och API uppgradering</string>
     <string name="community">Till community sidan!</string>
     <string name="versionTitle">Ny version!</string>
     <string name="giverating">Lämna omdöme</string>
@@ -101,7 +101,7 @@
     <string name="tooFar2">Du är för långt från närmaste hållplats.</string>
     <string name="addOne">Lägg till hållplats&#8230;</string>
     <string name="setStop">Hållplats:</string>
-    <string name="setType">Trafiktyp:</string>
+    <string name="setType">Skylttyp:</string>
     <string name="setDepartures">Avgång(ar):</string>
     <string name="setLooks">Utseende:</string>
     <string name="setColor">Textfärg:</string>
@@ -163,7 +163,7 @@
     <string name="modesHead">En widget kan visa följande typer av information:</string>
     <string name="modesHelp2">Tunnelbana från valfri perrong,exakt den information som står på skyltarna vid perrongen</string>
     <string name="modesHelp4">Övriga avgångar. Här kan du välja exakt vilka avgångar du vill se. Tyvärr går det inte att välja tunnelbana här just nu. </string>
-    <string name="choosetransport">Välj trafikslag för hållplatsen</string>
+    <string name="choosetransport">Välj konfigurationstyp</string>
     <string name="departureshelper">Om du inte ser just din avgång så se till att du söker en timme inom när avgången faktiskt går. Du kan du lägga till dem senare genom att peta flera gånger på widgeten</string>
     <string name="feedback">Ge feedback om den här funktionen</string>
     <string name="stops">Hållplatser</string>
@@ -213,8 +213,8 @@
         <item>70</item>
     </string-array>
 
-    <string name="type1">Tunnelbana</string>
-    <string name="type3">Pendeltåg, buss eller lokalbana</string>
+    <string name="type1">Enkel skylt med endast Tunnelbana</string>
+    <string name="type3">Skylt med specifika avgångar</string>
 
     <string-array name="trafficTypes">
         <item>@string/type1</item>
