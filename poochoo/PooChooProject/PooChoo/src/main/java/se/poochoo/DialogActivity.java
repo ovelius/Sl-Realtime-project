@@ -35,6 +35,7 @@ import se.poochoo.widget.WidgetService;
 public class DialogActivity extends Activity implements NetworkInterface.ResponseCallBack {
 
     public static final String SMART_LIST_DATA_EXTRA = "listData";
+    public static final String CALL_FROM_WIDGET = "callFromWidget";
     public static final String LIST_SELECTOR = "listSelector";
 
     private SelectionUserDataSource selectedData;
@@ -81,6 +82,11 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         result.putExtra(LIST_SELECTOR, listDataItem.getSelector().toByteArray());
         setResult(RESULT_OK, result);
         WidgetService.userAction();
+        if (intent.getBooleanExtra(CALL_FROM_WIDGET, false)) {
+            if (WidgetService.needsUpdate()) {
+                WidgetService.resetAllWidgets(this);
+            }
+        }
     }
 
     private void configureBasicViews() {

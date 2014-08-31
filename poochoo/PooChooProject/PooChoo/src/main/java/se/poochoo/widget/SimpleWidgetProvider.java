@@ -7,6 +7,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.util.Log;
+import android.view.View;
 import android.widget.RemoteViews;
 import android.widget.Toast;
 
@@ -54,6 +55,10 @@ public class SimpleWidgetProvider extends AppWidgetProvider {
           setListViewPendingIntent(context, views);
           views.setOnClickPendingIntent(R.id.widgetUpdate, actionPendingIntent);
           views.setOnClickPendingIntent(R.id.widgetLoading, actionPendingIntent);
+          if (WidgetService.needsUpdate()) {
+              views.setViewVisibility(R.id.widgetUpdate, View.VISIBLE);
+              views.setViewVisibility(R.id.widgetLoading, View.GONE);
+          }
           appWidgetManager.updateAppWidget(widgetId, views);
         }
     }

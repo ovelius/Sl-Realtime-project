@@ -3,6 +3,7 @@ package se.poochoo.widget;
 import android.app.Service;
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
 import android.location.Location;
 import android.os.Bundle;
@@ -64,27 +65,32 @@ public class WidgetService extends RemoteViewsService implements LocationHelper.
         return dataStore.isPromoted(selector);
     }
 
-    private int[] getAllWidgetIds(AppWidgetManager manager) {
-        return manager.getAppWidgetIds(new ComponentName(this, SimpleWidgetProvider.class));
+    private static int[] getAllWidgetIds(Context context, AppWidgetManager manager) {
+        return manager.getAppWidgetIds(new ComponentName(context, SimpleWidgetProvider.class));
+    }
+
+    public static void resetAllWidgets(Context context) {
+        AppWidgetManager manager = AppWidgetManager.getInstance(context);
+        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget);
+        for (int id : getAllWidgetIds(context, manager)) {
+            views.setRemoteAdapter(R.id.widgetList,
+                    SimpleWidgetProvider.createRemoteListAdapterIntent(context, id));
+            views.setViewVisibility(R.id.widgetUpdate, View.VISIBLE);
+            views.setViewVisibility(R.id.widgetLoading, View.GONE);
+            manager.partiallyUpdateAppWidget(id, views);
+        }
     }
 
     public void maybeClearList() {
         if (needsUpdate()) {
             listItems = new ArrayList<SmartListData>();
-            AppWidgetManager manager = AppWidgetManager.getInstance(this);
-            RemoteViews views = new RemoteViews(this.getPackageName(), R.layout.widget);
-            for (int id : getAllWidgetIds(manager)) {
-                views.setRemoteAdapter(R.id.widgetList, SimpleWidgetProvider.createRemoteListAdapterIntent(this, id));
-                views.setViewVisibility(R.id.widgetUpdate, View.VISIBLE);
-                views.setViewVisibility(R.id.widgetLoading, View.GONE);
-                manager.partiallyUpdateAppWidget(id, views);
-            }
+            resetAllWidgets(this);
             clearingTimer.cancelTimer();
             stopSelf();
         }
     }
 
-    private boolean needsUpdate() {
+    public static boolean needsUpdate() {
         return System.currentTimeMillis() - lastUpdate > STALE_DATA_TIMEOUT;
     }
 
@@ -113,7 +119,7 @@ public class WidgetService extends RemoteViewsService implements LocationHelper.
         }
         AppWidgetManager manager = AppWidgetManager.getInstance(this);
         RemoteViews views = new RemoteViews(this.getPackageName(), R.layout.widget);
-        for (int id : getAllWidgetIds(manager)) {
+        for (int id : getAllWidgetIds(this, manager)) {
             views.setViewVisibility(R.id.widgetLoading, View.GONE);
             manager.partiallyUpdateAppWidget(id, views);
         }
@@ -147,7 +153,7 @@ public class WidgetService extends RemoteViewsService implements LocationHelper.
             views.setViewVisibility(R.id.widgetUpdate, View.GONE);
             views.setViewVisibility(R.id.widgetLoading, View.GONE);
         }
-        for (int id : getAllWidgetIds(manager)) {
+        for (int id : getAllWidgetIds(this, manager)) {
             manager.notifyAppWidgetViewDataChanged(id, R.id.widgetList);
             manager.partiallyUpdateAppWidget(id, views);
         }

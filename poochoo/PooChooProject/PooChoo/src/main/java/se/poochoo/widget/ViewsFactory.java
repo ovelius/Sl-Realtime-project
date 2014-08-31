@@ -74,6 +74,7 @@ public class ViewsFactory implements RemoteViewsService.RemoteViewsFactory {
             Intent intent = new Intent();
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
             intent.putExtra(DialogActivity.SMART_LIST_DATA_EXTRA, listData.toByteArray());
+            intent.putExtra(DialogActivity.CALL_FROM_WIDGET, true);
             views.setOnClickFillInIntent(R.id.clickRow, intent);
             return views;
         }
