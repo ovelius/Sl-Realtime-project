@@ -13,6 +13,7 @@ import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.SmartListData;
 
+import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
@@ -56,7 +57,8 @@ public class Adapter {
     String departureTime = buildDepatureTime(
         TimeUnit.SECONDS.toMinutes(secondsLeft),
         hhmm);
-    return SmartListData.newBuilder()
+    String platformMessage = data.getPlatformMessage();
+    SmartListData.Builder builder = SmartListData.newBuilder()
         .setSelector(dataSelectorForDeparture(data.getSiteId(), data))
         .setDisplayItem(ListItem.newBuilder()
             .setDepartureColor(colorAdapter.colorFor(data))
@@ -66,6 +68,10 @@ public class Adapter {
             .setDepartureTime(departureTime)
             .setRealtime(data.isRealtime())
             .setSecondsLeft(secondsLeft.intValue()));
+    if (!Strings.isNullOrEmpty(platformMessage)) {
+      builder.getDisplayItemBuilder().setDepartureMessage(platformMessage);
+    }
+    return builder;
   }
 
   public static DataSelector dataSelectorForDeparture(
