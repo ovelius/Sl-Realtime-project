@@ -53,9 +53,6 @@ public class SelectionTypeMap {
       sb.append("_");
       sb.append(selector.getResourceHash());
     }
-    if (selector.hasMetro() && selector.getMetro()) {
-      sb.append("M");
-    }
     return sb.toString();
   }
 
@@ -67,9 +64,6 @@ public class SelectionTypeMap {
     if (selector.hasResourceHash()) {
       sb.append("_");
       sb.append(selector.getResourceHash());
-    }
-    if (selector.hasMetro() && selector.getMetro()) {
-      sb.append("M");
     }
     return sb.toString();
   }

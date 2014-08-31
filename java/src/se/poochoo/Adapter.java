@@ -2,12 +2,12 @@ package se.poochoo;
 
 import java.util.concurrent.TimeUnit;
 
+import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.function.Functions;
 import se.poochoo.function.Functions.HoursMinuteFormat;
-import se.poochoo.function.Functions.SecondsSinceLoaded;
 import se.poochoo.function.Functions.SecondsUntilDepartureFunction;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
@@ -21,18 +21,15 @@ import com.google.inject.Singleton;
 @Singleton
 public class Adapter {
   private final SecondsUntilDepartureFunction secondsFunction;
-  private final SecondsSinceLoaded secondsLoadTimeFunction;
   private final HoursMinuteFormat hourMinuteFormat;
   private final ColorAdapter colorAdapter;
 
   @Inject
   public Adapter(
       SecondsUntilDepartureFunction secondsFunction,
-      SecondsSinceLoaded secondsLoadTimeFunction,
       HoursMinuteFormat hourMinuteFormat,
       ColorAdapter colorAdapter) {
     this.secondsFunction = secondsFunction;
-    this.secondsLoadTimeFunction = secondsLoadTimeFunction;
     this.hourMinuteFormat = hourMinuteFormat;
     this.colorAdapter = colorAdapter;
   }
@@ -51,8 +48,7 @@ public class Adapter {
   }
 
   private SmartListData.Builder fromDeparture(MetroDepartureData data) {
-    Long secondsLeft =
-        secondsFunction.apply(data) - secondsLoadTimeFunction.apply(data);
+    Long secondsLeft = secondsFunction.apply(data);
     String hhmm = hourMinuteFormat.apply(secondsLeft);
     String departureTime = buildDepatureTime(
         TimeUnit.SECONDS.toMinutes(secondsLeft),
@@ -79,10 +75,14 @@ public class Adapter {
     StringBuilder sb = new StringBuilder(data.getLineNumber());
     sb.append(" ");
     sb.append(data.getDestination());
-    return DataSelector.newBuilder()
+    DataSelector.Builder builder = DataSelector.newBuilder()
         .setSid(sid)
-        .setResourceHash((sb.toString()).hashCode())
-        .build();
+        .setResourceHash((sb.toString()).hashCode());
+    // This hack can go away when all clients are upgraded.
+    if (data.getTrafficType() == TrafficType.METRO) {
+      builder.setMetro(true);
+    }
+    return builder.build();
   }
 
   private String buildDepatureTime(long minutes, String hhmm) {
