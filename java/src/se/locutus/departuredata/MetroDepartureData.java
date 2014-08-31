@@ -32,6 +32,7 @@ public class MetroDepartureData {
   private final String Destination;
   private final int JourneyDirection;
   private final int SiteId;
+
   public MetroDepartureData(
       Instant createTime,
       JSONObject json) throws JSONException {

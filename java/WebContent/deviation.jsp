@@ -1,4 +1,4 @@
-<%@ page language="java"  import="se.locutus.util.*,se.locutus.servlets.Fetcher,se.locutus.connection.*, java.util.*" contentType="text/html; charset=ISO-8859-1"
+<%@ page language="java"  import="se.locutus.util.*,se.locutus.servlets.Fetcher, java.util.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
 <%
 

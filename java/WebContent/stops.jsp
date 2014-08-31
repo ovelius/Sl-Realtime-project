@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html; UTF-8" import="se.locutus.db.*, java.util.*"
+<%@ page language="java" contentType="text/html; UTF-8" import="se.locutus.db.*, se.locutus.servlets.Fetcher, java.util.*"
     pageEncoding="UTF-8"%>
     
     
@@ -8,7 +8,7 @@
         }
 
         int limit = request.getParameter("limit") == null ? 100 : Integer.parseInt( request.getParameter("limit"));
-        ArrayList<String>  vars = PositionQuery.getAllStops(limit, request.getParameter("q"));
+        ArrayList<String>  vars = Fetcher.injector.getInstance(PositionQuery.class).getAllStops(limit, request.getParameter("q"));
         %>    
     
 <!DOCTYPE>

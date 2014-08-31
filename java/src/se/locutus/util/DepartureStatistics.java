@@ -19,11 +19,11 @@ public class DepartureStatistics extends Thread {
       HashMap<String, DeviationTemp>(); 
   private final HashMap<String, DeviationTemp> flushItems;
   public static final long MINUTES = 5*60*1000;
-  // private static TimedDataSample deviationSamples = new TimedDataSample(240, MINUTES);
+  private static TimedDataSample deviationSamples = new TimedDataSample(java.time.Clock.systemUTC(), 240, MINUTES);
 
-  // public static TimedDataSample getDeviationSamples() {
-  //   return deviationSamples;
-  // }
+  public static TimedDataSample getDeviationSamples() {
+    return deviationSamples;
+  }
 
   public static void setEnabled(boolean enabled) {
     DepartureStatistics.enabled = enabled;

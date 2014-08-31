@@ -51,9 +51,8 @@ public class DepartureDataLoaderFunction implements Function<Integer, StopDepart
             sid,
             data,
             metroDepartureRecycleHack,
-            cacheProvider.get().getIfValid(sid, Predicates.<StopDepartureData>alwaysFalse())
-            //null
-            );
+            cacheProvider.get().getIfValid(
+                sid, Predicates.<StopDepartureData>alwaysFalse()));
     Statistics.report(getClass(), "StopDataCreated");
     return stopDepartureData;
   }
