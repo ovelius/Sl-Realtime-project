@@ -52,9 +52,9 @@ public class StopDepartureData {
       this.sid = sid;
       this.createTime = clock.instant();
       StatusCode = json.getInt("StatusCode");
-      Preconditions.checkState(StatusCode == 0,
-          "StatusCode %s loading data for %s, output: %s", StatusCode, sid, jsonData);
       Message = json.optString("Message");
+      Preconditions.checkState(StatusCode == 0,
+          "%s StatusCode %s SiteId %s, output: %s", Message, StatusCode, sid, jsonData);
       ExecutionTime = json.getInt("ExecutionTime");
 
       JSONObject responseData = json.getJSONObject("ResponseData");
