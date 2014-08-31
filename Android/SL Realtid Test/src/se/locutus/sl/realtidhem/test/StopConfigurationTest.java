@@ -11,10 +11,11 @@ import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
 import android.preference.PreferenceManager;
 import android.test.ActivityInstrumentationTestCase2;
-import com.jayway.android.robotium.solo.Solo;
+
+import com.robotium.solo.Solo;
 
 public class StopConfigurationTest extends ActivityInstrumentationTestCase2<StopConfiguration> {
-  private Solo solo;
+  private com.robotium.solo.Solo solo;
   private final int DUMMY_WIDGET_ID = 99;
 
   @SuppressWarnings("deprecation")
@@ -108,8 +109,6 @@ public class StopConfigurationTest extends ActivityInstrumentationTestCase2<Stop
     setUpDefault();
 
     configureSubway(solo); 
-
-    assertTrue(solo.getCurrentActivity().isFinishing());
     assertTrue(getActivity().isSuccessFul());
 
     assertEquals(2 ,getIntSetting("sindex" + DUMMY_WIDGET_ID));
@@ -148,7 +147,6 @@ public class StopConfigurationTest extends ActivityInstrumentationTestCase2<Stop
 
     addDeparture(getActivity(), solo); 
 
-    assertTrue(solo.getCurrentActivity().isFinishing());
     assertTrue(getActivity().isSuccessFul());
     assertEquals("178%20Jakobsbergs%20station,178%20M%C3%B6rby%20station",
                  getStringSetting("dep" + DUMMY_WIDGET_ID));

@@ -3,9 +3,6 @@ package se.locutus.sl.realtidhem.test;
 import java.lang.reflect.Field;
 
 import se.locutus.sl.realtidhem.popups.CloseConfig;
-
-import com.jayway.android.robotium.solo.Solo;
-
 import android.app.Activity;
 import android.app.Instrumentation;
 import android.appwidget.AppWidgetManager;
@@ -14,9 +11,11 @@ import android.content.SharedPreferences.Editor;
 import android.preference.PreferenceManager;
 import android.test.ActivityInstrumentationTestCase2;
 
+import com.robotium.solo.Solo;
+
 public class CloseConfigTest extends ActivityInstrumentationTestCase2<CloseConfig> {
   private static final int DUMMY_ID = 99;
-  private Solo solo;
+  private com.robotium.solo.Solo solo;
 
   @SuppressWarnings("deprecation")
   public CloseConfigTest() {

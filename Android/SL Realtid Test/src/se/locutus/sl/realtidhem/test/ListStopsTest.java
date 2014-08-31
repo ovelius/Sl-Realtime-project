@@ -2,8 +2,6 @@ package se.locutus.sl.realtidhem.test;
 
 import java.io.File;
 
-import com.jayway.android.robotium.solo.Solo;
-
 import se.locutus.sl.realtidhem.R;
 import se.locutus.sl.realtidhem.activity.ListStops;
 import se.locutus.sl.realtidhem.activity.TabSettingsHost;
@@ -22,8 +20,10 @@ import android.os.Environment;
 import android.preference.PreferenceManager;
 import android.test.ActivityInstrumentationTestCase2;
 
+import com.robotium.solo.Solo;
+
 public class ListStopsTest extends ActivityInstrumentationTestCase2<ListStops> {
-  private Solo solo;
+  private com.robotium.solo.Solo solo;
   private final int DUMMY_WIDGET_ID = 99;
   @SuppressWarnings("deprecation")
   public ListStopsTest() {

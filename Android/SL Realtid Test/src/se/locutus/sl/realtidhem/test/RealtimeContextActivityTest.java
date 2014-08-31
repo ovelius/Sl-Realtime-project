@@ -1,7 +1,5 @@
 package se.locutus.sl.realtidhem.test;
 
-import com.jayway.android.robotium.solo.Solo;
-
 import se.locutus.sl.realtidhem.config.WidgetConfiguration;
 import se.locutus.sl.realtidhem.popups.RealtimeContextActivity;
 import se.locutus.sl.realtidhem.service.UpdateService;
@@ -15,12 +13,14 @@ import android.content.SharedPreferences.Editor;
 import android.preference.PreferenceManager;
 import android.test.ActivityInstrumentationTestCase2;
 
+import com.robotium.solo.Solo;
+
 public class RealtimeContextActivityTest extends ActivityInstrumentationTestCase2<RealtimeContextActivity> {
 
   private static final int DUMMY_ID = 99;
-  private UpdateServiceTester mockService = new UpdateServiceTester();
+  private final UpdateServiceTester mockService = new UpdateServiceTester();
   private WidgetConfiguration config;
-  private Solo solo;
+  private com.robotium.solo.Solo solo;
 
   @SuppressWarnings("deprecation")
   public RealtimeContextActivityTest() {
