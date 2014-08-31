@@ -2,6 +2,7 @@ package se.locutus.sl.realtidhem.config;
 
 
 import java.util.HashMap;
+
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -17,12 +18,12 @@ import se.locutus.sl.realtidhem.popups.RealtimeContextActivity;
 import se.locutus.sl.realtidhem.service.ServiceThreads;
 import se.locutus.sl.realtidhem.service.UpdateService;
 import se.locutus.sl.realtidhem.util.ContentExtractors;
-
 import android.appwidget.AppWidgetManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.location.Location;
+import android.preference.PreferenceManager;
 import android.speech.tts.TextToSpeech;
 import android.widget.RemoteViews;
 import android.widget.Toast;
@@ -80,7 +81,7 @@ public class WidgetConfiguration implements RPCLocal{
   private String tempDep;
   protected final Context ctx;
   protected final int id;
-  private int useSeconds;
+  private final int useSeconds;
   
   /*runtime data*/
   int index;
@@ -121,10 +122,13 @@ public class WidgetConfiguration implements RPCLocal{
   
   public void reconfigure(SharedPreferences settings){
     boolean useShortNames = settings.getBoolean("shortNames", true);
-    bestLocationIndex = 0;
     themeIndex = settings.getInt("theme"+id, 1);
     textColor = settings.getInt("textColor"+id, -1);
     int stops = settings.getInt("stopCount"+id, 1);
+    bestLocationIndex = settings.getInt("bestLocationIndex" + id, 0);
+    if (bestLocationIndex < 0 || bestLocationIndex >= stops) {
+      bestLocationIndex = 0;
+    }
     locations = new LocationMapping[stops];
     locations[0] = new LocationMapping();
     locations[0].sindex= settings.getInt("sindex"+id, 0);
@@ -250,12 +254,14 @@ public class WidgetConfiguration implements RPCLocal{
    return index+1 <= this.locations.length;
   }
 
-  public void translateLocationIndexByOffset(int trans, double la, double ln) {
+  public void translateLocationIndexByOffset(Context context, int trans, double la, double ln) {
     this.bestLocationIndex = this.bestLocationIndex + trans;
     if (this.bestLocationIndex < 0)
       this.bestLocationIndex = locations.length-1;
     if (this.bestLocationIndex >= locations.length)
       this.bestLocationIndex = 0;
+    SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(context);
+    settings.edit().putInt("bestLocationIndex" + id, bestLocationIndex).commit();
     setLocationToIndex(this.bestLocationIndex, la, ln);
   }
 

@@ -30,7 +30,6 @@ import se.locutus.sl.realtidhem.widgetproviders.SLRealtidWidget;
 import se.locutus.sl.realtidhem.widgetproviders.SLRealtidWidgetBall;
 import se.locutus.sl.realtidhem.widgetproviders.SLRealtidWidgetHome;
 import se.locutus.sl.realtidhem.widgetproviders.SLRealtidWidgetSmall;
-
 import android.annotation.SuppressLint;
 import android.app.Service;
 import android.appwidget.AppWidgetManager;
@@ -845,9 +844,9 @@ public class UpdateService extends Service {
     if (config.hasMultipleLocations()) {
       if ((config.isLeftSelect() && translate==-1) || (config.isRightSelect() && translate==1) ) {
         if (locationListener!= null) 
-          config.translateLocationIndexByOffset(translate, locationListener.getLat(), locationListener.getLng());
+          config.translateLocationIndexByOffset(this, translate, locationListener.getLat(), locationListener.getLng());
         else
-          config.translateLocationIndexByOffset(translate, 0.0, 0.0);
+          config.translateLocationIndexByOffset(this, translate, 0.0, 0.0);
         SecThread secThread = config.counter;
         if (secThread != null) {
           secThread.setRunning(false);
