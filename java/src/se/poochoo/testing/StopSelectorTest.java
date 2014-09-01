@@ -4,14 +4,17 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
+import java.sql.Connection;
 import java.util.List;
 
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
+import org.mockito.Mockito;
 
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
+import se.locutus.db.SQLWrapper;
 import se.locutus.testing.util.TestUtil;
 import se.locutus.util.Debug;
 import se.poochoo.RankedStop;
@@ -38,12 +41,13 @@ public class StopSelectorTest {
 
   @Before
   public void setup() {
-   // SQLWrapper.setTestMode(true);
+    SQLWrapper.setDisabled(true);
     Debug.enable();
     testMapping = PositionMapping.createForTest(TEST_SID, "Centralen", 58.0, 18.0, 2);
     selector = Guice.createInjector(new AbstractModule() {
       @Override
       protected void configure() {
+        bind(Connection.class).toInstance(Mockito.mock(Connection.class));
         bind(PositionQuery.class).toInstance(
             TestUtil.forTest(
                 testMapping,
@@ -55,7 +59,7 @@ public class StopSelectorTest {
 
   @After
   public void tearDown() {
-   // SQLWrapper.setTestMode(false);
+    SQLWrapper.setDisabled(false);
   }
 
   private boolean containsDepartureLike(PositionMapping mapping, String like) {

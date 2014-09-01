@@ -8,6 +8,8 @@ import java.time.ZoneId;
 
 import org.junit.Test;
 
+import se.locutus.departuredata.DepartureData;
+import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.testing.util.TestUtil;
 
@@ -47,5 +49,10 @@ public class StopDepartureDataTest {
     assertEquals(73, data.getDeparturesByHash().values().size());
     assertEquals(6, data.getMetroByGroupId().keySet().size());
     assertEquals(30, data.getDeparturesByHash().keySet().size());
+    for (MetroDepartureData dataItem : data.getAllData()) {
+      if (dataItem instanceof DepartureData) {
+        assertEquals(0, ((DepartureData)dataItem).getDeviations().size());
+      }
+    }
   }
 }
