@@ -144,7 +144,7 @@ public class Functions {
         Instant parsed = parsedOrginal.plusMillis(
             startOfDay.getTime() + TIMEZONE.getOffset(now.toEpochMilli()));
         if (parsed.isBefore(now)) {
-          parsed = parsed.minus(Duration.ofDays(1));
+          parsed = parsed.plus(Duration.ofDays(1));
         }
         return ChronoUnit.SECONDS.between(now, parsed);
       }
