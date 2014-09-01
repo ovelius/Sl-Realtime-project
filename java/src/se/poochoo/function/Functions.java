@@ -144,6 +144,8 @@ public class Functions {
         Instant parsed = parsedOrginal.plusMillis(
             startOfDay.getTime() + TIMEZONE.getOffset(now.toEpochMilli()));
         if (parsed.isBefore(now)) {
+          // This is a special case, if current time is 23:55 and the parsed time is 00:05
+          // we append one day to the parsed timestamp to make sure we return a time in the future.
           parsed = parsed.plus(Duration.ofDays(1));
         }
         return ChronoUnit.SECONDS.between(now, parsed);
