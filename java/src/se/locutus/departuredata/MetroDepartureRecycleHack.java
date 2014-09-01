@@ -55,7 +55,10 @@ public class MetroDepartureRecycleHack {
         long secondsLeftNew = secondsUntilDepartureFunction.apply(newData);
         long secondsLeftOld = secondsUntilDepartureFunction.apply(oldData);
         // Consider departures to be equal if the diff is less than three minutes.
-        return Math.abs(secondsLeftOld - secondsLeftNew) < 180;
+        if (Math.abs(secondsLeftOld - secondsLeftNew) < 180) {
+          // This item is matching.
+          return true;
+        }
       }
     }
     return false;
