@@ -38,10 +38,6 @@ public class PositionCache {
 
   public void put(long sid, PositionMapping mapping) {
     cache.put(sid, mapping);
-    String name = mapping.getName();
-    if (name.contains("(")) {
-      name = name.substring(0, name.indexOf("(")).trim();
-    }
   }
 
   PositionMapping getMapping(long sid) {
@@ -61,15 +57,12 @@ public class PositionCache {
   }
 
   public PositionMapping getMapping(Long sid, SingleStopData data) {
-    PositionMapping m = cache.getIfPresent(sid);
+    PositionMapping m = loadAndPutInCache(sid);
     if (m == null) {
-      m = new PositionMapping(sid);
-      if (!m.isInitialized()) {
-        Preconditions.checkArgument(data != null,
-            "Data is null for %s :/", sid);
-        m = new PositionMapping(data);
-        m.save();
-      }
+      Preconditions.checkArgument(data != null,
+          "Data is null for %s :/", sid);
+      m = new PositionMapping(data);
+      m.save();
       cache.put(sid, m);
     }
     return m;
