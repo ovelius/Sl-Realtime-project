@@ -1,27 +1,36 @@
 package se.locutus.db;
 
 import java.util.ArrayList;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
+
+import org.eclipse.jdt.annotation.Nullable;
 
 import se.locutus.departuredata.StopSearchData.SingleStopData;
 
 import com.google.common.base.Preconditions;
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 
 @Singleton
 public class PositionCache {
-  private final ConcurrentHashMap<Long, PositionMapping> cache = new ConcurrentHashMap<Long, PositionMapping>();
-  private final ConcurrentHashMap<String, Long> sidMapping = new ConcurrentHashMap<String,Long>();
+  private final Cache<Long, PositionMapping> cache;
 
-  private final ConcurrentHashMap<String, ArrayList<PositionMapping>> searchCache = new ConcurrentHashMap<String,ArrayList<PositionMapping>>();
-  private final ConcurrentHashMap<String, ArrayList<PositionMapping>> boxCache = new ConcurrentHashMap<String,ArrayList<PositionMapping>>();
-  private final ConcurrentHashMap<String, Long> boxCacheTimeLong = new ConcurrentHashMap<String,Long>();
-
-  public static final int BOX_CACHE_TIMEOUT = 120*60*1000;
+  private final Cache<String, ArrayList<PositionMapping>> searchCache;
+  private final Cache<String, ArrayList<PositionMapping>> boxCache;
 
   @Inject
   public PositionCache() {
+    cache = CacheBuilder.newBuilder()
+        .expireAfterAccess(3, TimeUnit.DAYS)
+        .build();
+    searchCache = CacheBuilder.newBuilder()
+        .expireAfterAccess(3, TimeUnit.DAYS)
+        .build();
+    boxCache = CacheBuilder.newBuilder()
+        .expireAfterWrite(3, TimeUnit.DAYS)
+        .build();
     if (SQLWrapper.isEnabled()) {
       PositionMapping.createTable();
     }
@@ -33,20 +42,14 @@ public class PositionCache {
     if (name.contains("(")) {
       name = name.substring(0, name.indexOf("(")).trim();
     }
-    sidMapping.put(name, sid);
   }
 
   PositionMapping getMapping(long sid) {
     return getMapping( sid, null);
   }
 
-  Long getSidForName(String name) {
-    return sidMapping.get(name);
-  }
-
-  void putBoxSearch(String q, ArrayList<PositionMapping> result, long timeout) {
+  void putBoxSearch(String q, ArrayList<PositionMapping> result) {
     boxCache.put(q, result);
-    boxCacheTimeLong.put(q, timeout);
   }
 
   void putInSearchCache(String q, ArrayList<PositionMapping> result) {
@@ -54,15 +57,11 @@ public class PositionCache {
   }
 
   public boolean isLoadedInCache(long sid) {
-    PositionMapping m = cache.get(sid);
-    if (m == null) {
-      m = new PositionMapping(sid);
-    }
-    return m.isInitialized();
+    return loadAndPutInCache(sid) != null;
   }
 
   public PositionMapping getMapping(Long sid, SingleStopData data) {
-    PositionMapping m = cache.get(sid);
+    PositionMapping m = cache.getIfPresent(sid);
     if (m == null) {
       m = new PositionMapping(sid);
       if (!m.isInitialized()) {
@@ -72,8 +71,20 @@ public class PositionCache {
         m.save();
       }
       cache.put(sid, m);
-      sidMapping.put(m.getName(), sid);
     }
     return m;
+  }
+
+  @Nullable
+  private PositionMapping loadAndPutInCache(Long sid) {
+    PositionMapping value = cache.getIfPresent(sid);
+    if (value == null) {
+      PositionMapping m = new PositionMapping(sid);
+      if (m.isInitialized()) {
+        cache.put(sid, m);
+        return m;
+      }
+    }
+    return null;
   }
 }

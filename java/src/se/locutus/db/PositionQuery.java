@@ -180,22 +180,6 @@ public class PositionQuery {
     }
   }
 
-  public PositionMapping getByName(String name) {
-    Long sid = cacheInstance.getSidForName(name);
-    if (sid == null) {
-      @SuppressWarnings("deprecation")
-      PositionMapping m = new PositionMapping(name, false);
-      if (m.isInitialized()) {
-        cacheInstance.put(m.getSid(), m);
-      } else {
-        return null;
-      }
-      return m;
-    } else {
-      return getAndVerifyMapping(sid);
-    }
-  }
-
   public ArrayList<PositionMapping> findByBox(double lat, double lng,
                                                      boolean small) {
     String key = new Box(lat, lng, small).toKey();
@@ -208,7 +192,7 @@ public class PositionQuery {
         boxes = PosCalc.getLargeBoxes(""+lat, ""+lng);
 
       m = findByBoxQuery(boxes, small);
-      cacheInstance.putBoxSearch(key, m, Clock.currentTimeMillis() + PositionCache.BOX_CACHE_TIMEOUT);
+      cacheInstance.putBoxSearch(key, m);
     }
     return m;
   }
