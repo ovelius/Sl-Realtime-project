@@ -50,7 +50,7 @@ List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
 <th>Request count</th>
 </tr>
 <table id="box-table-a">
-<%for (Map.Entry<Integer, AtomicInteger> entry : Statistics.API_VERSION_STATS.entrySet())  { %>
+<%for (Map.Entry<String, AtomicInteger> entry : Statistics.API_VERSION_STATS.entrySet())  { %>
   <tr>
     <th><%=entry.getKey()%></th>
     <td><%=entry.getValue()%></td>

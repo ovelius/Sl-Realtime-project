@@ -4,6 +4,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import se.locutus.util.Debug;
+import se.poochoo.proto.Messages.SmartRequestHeader;
 
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
@@ -12,14 +13,19 @@ import com.google.common.collect.Maps;
 public class Statistics {
 
   public static final String KEY_SEPARATOR = "$";
-  public static Map<Integer, AtomicInteger> API_VERSION_STATS = Maps.newConcurrentMap();
+  public static Map<String, AtomicInteger> API_VERSION_STATS = Maps.newConcurrentMap();
   public static Map<String, AtomicInteger> GENERIC_STATS = Maps.newConcurrentMap();
 
-  public static void reportApi(int api) {
-    AtomicInteger i = API_VERSION_STATS.get(api);
+  public static void reportApi(SmartRequestHeader header) {
+    String key = new StringBuilder()
+        .append(header.getClientId())
+        .append("_")
+        .append(header.getApi())
+        .toString();
+    AtomicInteger i = API_VERSION_STATS.get(key);
     if (i == null) {
       i = new AtomicInteger();
-      API_VERSION_STATS.put(api, i);
+      API_VERSION_STATS.put(key, i);
     }
     i.addAndGet(1);
   }

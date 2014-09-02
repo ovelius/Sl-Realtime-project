@@ -16,6 +16,7 @@ BucketSaver<Messages.SmartRequest, Messages.SmartResponse> requestReponseSave =
 if (request.getParameter("requestProto") != null) {
   Messages.SmartRequest.Builder requestBuilder = Messages.SmartRequest.newBuilder(); 
   com.google.protobuf.TextFormat.merge(request.getParameter("requestProto"), requestBuilder);
+  requestBuilder.getRequestHeaderBuilder().setClientId(Messages.SmartRequestHeader.ClientId.WEB_DEBUG);
   debugRequest = requestBuilder.build();
   debugResponse = Fetcher.injector.getInstance(SmartRequestHandler.class).handle(debugRequest);
 } else if (request.getParameter("file") != null) {

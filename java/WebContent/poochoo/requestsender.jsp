@@ -34,6 +34,7 @@
         requestHeader {
   api: 16
   id: 9
+  clientId: WEB_DEBUG
 }
 deviceData {
   position {
