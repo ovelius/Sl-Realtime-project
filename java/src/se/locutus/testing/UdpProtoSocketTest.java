@@ -26,7 +26,7 @@ import com.google.protobuf.ByteString;
 public abstract class UdpProtoSocketTest {
 
   private static int id = 1;
-  protected static final int TEST_PORT = 1195;
+  protected static final int TEST_PORT = 1196;
   protected UdpProtoSocket udpTransport;
   protected DatagramSocket socket;
   protected InetAddress localhost;
@@ -47,7 +47,6 @@ public abstract class UdpProtoSocketTest {
 
   @After
   public void tearDown() {
-    System.err.println("Testing took " + (System.currentTimeMillis() - startTime) + " ms");
     udpTransport.close();
     socket.close();
     Debug.disable();
