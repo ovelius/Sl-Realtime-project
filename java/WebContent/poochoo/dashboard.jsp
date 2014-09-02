@@ -5,6 +5,7 @@ if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
   response.sendRedirect("./login.jsp");
   return;
 }
+int cutoff = request.getParameter("cutoff") == null ? 2 : Integer.valueOf(request.getParameter("cutoff"));
 Debug debug = Fetcher.injector.getInstance(Debug.class);
 String debugParameter = request.getParameter("debug"); 
 if (debugParameter != null) {
@@ -46,7 +47,7 @@ function update(value) {
 </script>
 </head>
 <body>
-<h1>SL Realtime DashBoard</h1>
+<h1>SL Realtime DashBoard (cutoff: <%=cutoff%>)</h1>
 <table id="box-table-a">
 <tr><th>File:line</th><th>Stack sample</th></tr>
 <%
@@ -63,6 +64,9 @@ for(String key : data.keySet()) {
   <table id="box-table-a">
   <tr><th>Component</th><th><a href="./logs.jsp?<%=debug.isLogging(key) ? "remove" : "add"%>=<%=key%>" target="content"><%=key%></a></th></tr>
   <% for(String subkey : values.keySet()) {
+     if (values.get(subkey) < cutoff) {
+       continue;
+     }
      String value = subkey;
      if (value.contains("$")) {
        value = value.split("\\$")[1];

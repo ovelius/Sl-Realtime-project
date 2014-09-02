@@ -292,6 +292,7 @@ if (debugRequest.getDeviceData().getPreviousPositionCount() > 0) {
           <th>Departure time</th>
           <th>Departure name</th>
           <th>List score</th>
+          <th>Assessment</th>
         </tr>
       <%
         for (Messages.SmartListData listData : debugResponse.getListDataList()) { 
@@ -319,6 +320,9 @@ Bus: <%=mapping.hasTrafficType(TrafficTypes.TrafficType.BUS)%>
              <td>
                <a href="#"><%=item.getScore().getScore()%></a>
                <pre class="hovershow"><%=item.getScore()%></pre>
+             </td>
+             <td>
+               <%=item.getProximityAssessment()%>
              </td>
            </tr>
       <% } %>
