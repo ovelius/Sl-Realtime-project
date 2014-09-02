@@ -4,18 +4,16 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
-import java.sql.Connection;
 import java.util.List;
 
 import org.junit.After;
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
-import org.mockito.Mockito;
 
 import se.locutus.db.PositionMapping;
-import se.locutus.db.PositionQuery;
 import se.locutus.db.SQLWrapper;
-import se.locutus.testing.util.TestUtil;
+import se.locutus.testing.util.PooChooTestModule;
 import se.locutus.util.Debug;
 import se.poochoo.RankedStop;
 import se.poochoo.StopSelector;
@@ -28,12 +26,17 @@ import se.poochoo.proto.Messages.SelectionUserData;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.StopDataSelector;
 
-import com.google.inject.AbstractModule;
-import com.google.inject.Guice;
+import com.google.guiceberry.junit4.GuiceBerryRule;
+import com.google.inject.Inject;
 
 public class StopSelectorTest {
+  @Rule
+  public final GuiceBerryRule guiceBerry =
+      new GuiceBerryRule(PooChooTestModule.class);
 
+  @Inject
   private StopSelector selector;
+
   private final long TEST_SID = 1000;
   private PositionMapping testMapping;
   private final double LAT = 59.327585;
@@ -44,17 +47,6 @@ public class StopSelectorTest {
     SQLWrapper.setDisabled(true);
     Debug.enable();
     testMapping = PositionMapping.createForTest(TEST_SID, "Centralen", 58.0, 18.0, 2);
-    selector = Guice.createInjector(new AbstractModule() {
-      @Override
-      protected void configure() {
-        bind(Connection.class).toInstance(Mockito.mock(Connection.class));
-        bind(PositionQuery.class).toInstance(
-            TestUtil.forTest(
-                testMapping,
-                PositionMapping.createForTest(TEST_SID + 1, "Centralen", 58.0, 18.0, 2)
-            ));
-      }})
-      .getInstance(StopSelector.class);
   }
 
   @After
