@@ -6,6 +6,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import se.locutus.util.Debug;
+import se.locutus.util.ExceptionTracker;
 
 public class TransportThreadPool {
 
@@ -57,8 +58,8 @@ public class TransportThreadPool {
             stopThread();
           }
         } catch (Exception e) {
+          ExceptionTracker.reportException(e);
           e.printStackTrace();
-          // Do something useful.
         }
       }
       TransportThreadPool.this.runningThreads.decrementAndGet();
