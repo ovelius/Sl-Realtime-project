@@ -78,6 +78,6 @@ public class PositionCache {
         return m;
       }
     }
-    return null;
+    return value;
   }
 }
