@@ -12,9 +12,7 @@ import se.poochoo.proto.Messages.SmartRequest;
 
 import com.google.common.collect.Maps;
 import com.google.inject.Inject;
-import com.google.inject.servlet.RequestScoped;
 
-@RequestScoped
 public class ProximityCalculator {
 
   private static final float WALKING_SPEED_MS = 1.6f;

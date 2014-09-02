@@ -13,7 +13,6 @@ import se.poochoo.proto.Messages.UserFeedbackRequest;
 import com.google.common.base.Throwables;
 import com.google.inject.Inject;
 import com.google.inject.Provider;
-import com.google.inject.servlet.RequestScoped;
 import com.google.protobuf.GeneratedMessage;
 import com.google.protobuf.InvalidProtocolBufferException;
 
@@ -42,7 +41,6 @@ public class SmartRequestProviders {
     return null;
   }
 
-  @RequestScoped
   public static class GenericMessageProvider implements Provider<GeneratedMessage> {
     @Inject
     private HttpServletRequest request;
@@ -64,7 +62,6 @@ public class SmartRequestProviders {
     }
   }
 
-  @RequestScoped
   public static class SmartRequestProvider implements Provider<SmartRequest> {
     @Inject
     @RequestMessage

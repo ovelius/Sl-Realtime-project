@@ -4,19 +4,15 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
-import java.text.ParseException;
 import java.util.List;
 
-import org.junit.After;
-import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
 
-import se.locutus.testing.util.TestClock;
+import se.locutus.testing.MockHttpServletRequest;
+import se.locutus.testing.util.PooChooTestModule;
 import se.locutus.testing.util.TestDataLoader;
-import se.locutus.testing.util.TestUtil;
 import se.locutus.util.Clock;
-import se.locutus.util.Debug;
-import se.poochoo.SmartRequestHandler;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
@@ -31,15 +27,21 @@ import se.poochoo.proto.Messages.SmartRequestHeader;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.StopDataSelector;
 
+import com.google.guiceberry.junit4.GuiceBerryRule;
 import com.google.inject.Inject;
+import com.google.inject.Provider;
+import com.google.protobuf.GeneratedMessage;
 
 public class PooChooRankingTest {
+  @Rule
+  public final GuiceBerryRule guiceBerry =
+      new GuiceBerryRule(PooChooTestModule.class);
   @Inject
-  private SmartRequestHandler handler;
-  @Inject
-  private TestClock clock;
+  private Provider<GeneratedMessage> responseProvider;
   @Inject
   private TestDataLoader loader;
+  @Inject
+  private MockHttpServletRequest request;
 
   // Nowhere near our regular stops.
   private final double LAT = 29.327585;
@@ -53,19 +55,13 @@ public class PooChooRankingTest {
     return builder;
   }
 
-  @Before
-  public void setup() throws ParseException {
-    TestUtil.createTestInjector(this);
-    Debug.enable();
-  }
-
-  @After
-  public void tearDown() {
-    Debug.disable();
+  private SmartResponse getResponse(SmartRequest request) {
+    this.request.setRequest(request);
+    return (SmartResponse) responseProvider.get();
   }
 
   @Test 
-  public void testPromotion() throws ParseException {
+  public void testPromotion() throws Exception {
     loader.addResponseFile("./testdata/realtimedepartures9302.json");
 
     SmartRequest.Builder request = buildStandardSmartRequest();
@@ -77,7 +73,7 @@ public class PooChooRankingTest {
            .addPromotions(StopDataSelector.newBuilder().setSid(9302))
            .addPromotions(StopDataSelector.newBuilder().setSid(9302)));
 
-    SmartResponse response = handler.handle(request.build());
+    SmartResponse response = getResponse(request.build());
     assertNotNull(response);
     System.err.println(response.toString());
 
@@ -86,23 +82,23 @@ public class PooChooRankingTest {
     assertEquals(
         ListItem.newBuilder()
             .setDepartureTime("1 min")
-            .setDepartureName("66 Sofia")
-            .setStopName("Medborgarplatsen")
-            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.BUS_COLOR_RED))
+            .setDepartureName("11 Akalla")
+            .setStopName("Kista")
+            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.METRO_COLOR_BLUE))
             .setRealtime(false)
-            .setTrafficType(TrafficType.BUS)
-            .setSecondsLeft(108)
+            .setTrafficType(TrafficType.METRO)
+            .setSecondsLeft(60)
             .build(),
         responseItems.get(0).getDisplayItem());
     assertEquals(
         ListItem.newBuilder()
-            .setDepartureTime("15 min")
-            .setDepartureName("59 Norra Hammarbyhamnen")
-            .setStopName("Medborgarplatsen")
-            .setRealtime(false)
-            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.BUS_COLOR_RED))
+            .setDepartureTime("2 min")
+            .setDepartureName("179 Sollentuna station")
+            .setStopName("Kista centrum")
+            .setRealtime(true)
+            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.BUS_COLOR_BLUE))
             .setTrafficType(TrafficType.BUS)
-            .setSecondsLeft(15*60)
+            .setSecondsLeft(157)
             .build(),
         responseItems.get(1).getDisplayItem());
     Clock.reset();
@@ -120,14 +116,14 @@ public class PooChooRankingTest {
            .addPromotions(StopDataSelector.newBuilder().setSid(1001))
            .addPromotions(StopDataSelector.newBuilder().setSid(1000)));
 
-    SmartResponse response = handler.handle(request.build());
+    SmartResponse response = getResponse(request.build());
     assertNotNull(response);
     System.err.println(response.toString());
     List<SmartListData> responseItems = response.getListDataList();
     assertTrue(responseItems.size() > 0);
   }
 
-  @Test 
+  @Test
   public void testExplicitSelection() {
     loader.addResponseFile("./testdata/realtimedepartures9302.json");
 
@@ -135,10 +131,10 @@ public class PooChooRankingTest {
        request.setDeviceData(SelectionDeviceData.getDefaultInstance())
        //.setDebug(true) TODO
        .addExplicitSelector(DataSelector.newBuilder()
-           .setSid(1000)
-           .setResourceHash(1879432576));
+           .setSid(9302)
+           .setResourceHash(1446554266));
 
-    SmartResponse response = handler.handle(request.build());
+    SmartResponse response = getResponse(request.build());
     assertNotNull(response);
     System.err.println(response.toString());
 
@@ -146,13 +142,13 @@ public class PooChooRankingTest {
     assertTrue(responseItems.size() > 0);
     assertEquals(
         ListItem.newBuilder()
-            .setDepartureTime("15 min")
-            .setDepartureName("59 Norra Hammarbyhamnen")
-            .setStopName("Medborgarplatsen")
-            .setRealtime(false)
+            .setDepartureTime("2 min")
+            .setDepartureName("179 Sollentuna station")
+            .setStopName("Kista centrum")
+            .setRealtime(true)
             .setTrafficType(TrafficType.BUS)
-            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.BUS_COLOR_RED))
-            .setSecondsLeft(15 * 60)
+            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.BUS_COLOR_BLUE))
+            .setSecondsLeft(157)
             .build(),
         responseItems.get(0).getDisplayItem());
   }

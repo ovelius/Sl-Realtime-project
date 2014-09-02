@@ -1,0 +1,39 @@
+package se.locutus.testing.util;
+
+import java.sql.Connection;
+import java.time.Clock;
+
+import javax.servlet.http.HttpServletRequest;
+
+import se.locutus.db.SQLWrapper;
+import se.locutus.testing.MockHttpServletRequest;
+import se.poochoo.PooChooModule;
+import se.poochoo.net.HttpLoaderModule;
+
+import com.google.guiceberry.GuiceBerryModule;
+import com.google.inject.AbstractModule;
+import com.google.inject.Scopes;
+
+public class PooChooTestModule extends AbstractModule {
+
+  @Override
+  protected void configure() {
+    install(new GuiceBerryModule());
+    install(new PooChooModule());
+    install(new AbstractModule() {
+      @Override
+      protected void configure() {
+        MockHttpServletRequest request = new MockHttpServletRequest();
+        bind(HttpServletRequest.class).toInstance(request);
+        bind(MockHttpServletRequest.class).toInstance(request);
+        bind(HttpLoaderModule.HTTP_LOADER_KEY)
+            .to(TestDataLoader.class);
+        bind(Connection.class).toProvider(
+            SQLWrapper.withLocalDb());
+        bind(Clock.class)
+            .to(TestClock.class)
+            .in(Scopes.SINGLETON);;
+      }
+    });
+  }
+}

@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
+import se.locutus.db.PositionQuery;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
@@ -23,7 +24,6 @@ import se.poochoo.proto.Messages.SmartResponseHeader;
 import com.google.common.base.Stopwatch;
 import com.google.common.collect.Sets;
 import com.google.inject.Inject;
-import com.google.inject.Provider;
 import com.google.inject.Singleton;
 
 @Singleton
@@ -38,7 +38,7 @@ public class SmartRequestHandler {
   private final StopSelector stopSelector;
   private final DepartureFetcher departureFetcher;
   private final DepartureSelector departureSelector;
-  private final Provider<ProximityCalculator> proximityCalculator;
+  private final PositionQuery postionQuery;
   private final TimedDataSample minuteSamples;
 
   @Inject
@@ -46,14 +46,14 @@ public class SmartRequestHandler {
       StopSelector stopSelector,
       DepartureFetcher departureFetcher,
       DepartureSelector departureSelector,
-      Provider<ProximityCalculator> proximityCalculator,
+      PositionQuery postionQuery,
       Clock clock) {
     this.stopSelector = stopSelector;
     this.departureFetcher = departureFetcher;
     this.departureSelector = departureSelector;
-    this.proximityCalculator = proximityCalculator;
     minuteSamples = new TimedDataSample(
         clock, 120, TimeUnit.MINUTES.toMillis(1));
+    this.postionQuery = postionQuery;
   }
 
   public SmartResponse handle(SmartRequest request) {
@@ -103,6 +103,8 @@ public class SmartRequestHandler {
     List<SmartListData.Builder> sortedListData = departureSelector.selectFromDepartures(
         allDepartures, request, debug); 
 
+    ProximityCalculator proximityCalculator = new  ProximityCalculator(request, postionQuery);
+
     // Finally build the response.
     Set<DataSelector> uniqueSelectors = Sets.newHashSet();
     int maxItems = VariableValues.getCurrentScoreFor(Variable.MAX_LIST_ITEMS);
@@ -126,7 +128,7 @@ public class SmartRequestHandler {
       // if (VariableValues.getEnabledState(Variable.POPULATE_WITH_DEVIATION_DATA)) {
       //  deviationsHandler.addDeviationMessage(smartListDataItem);
       // }
-      ProximityAssessment proximity = proximityCalculator.get().attachProximityDataToItem(smartListDataItem);
+      ProximityAssessment proximity = proximityCalculator.attachProximityDataToItem(smartListDataItem);
       // Maybe remove stuff that the user can't possible make it to. 
       if (VariableValues.getEnabledState(Variable.REMOVE_IMPOSSIBLE_DEPARTURES) &&
           !request.hasSearchQuery() &&

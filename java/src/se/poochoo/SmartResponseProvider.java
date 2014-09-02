@@ -6,10 +6,8 @@ import se.poochoo.proto.Messages.UserFeedbackRequest;
 
 import com.google.inject.Inject;
 import com.google.inject.Provider;
-import com.google.inject.servlet.RequestScoped;
 import com.google.protobuf.GeneratedMessage;
 
-@RequestScoped
 public class SmartResponseProvider implements Provider<GeneratedMessage> {
 
   @Inject
@@ -18,12 +16,13 @@ public class SmartResponseProvider implements Provider<GeneratedMessage> {
   private UserFeedbackHandler userFeedbackHandler;
   @Inject
   @RequestMessage
-  private GeneratedMessage request;
+  private Provider<GeneratedMessage> requestProvider;
   @Inject
   SmartResponseProvider() {}
 
   @Override
   public GeneratedMessage get() {
+    GeneratedMessage request = requestProvider.get();
     if (request instanceof SmartRequest) {
       return handler.handle((SmartRequest) request);
     } else if (request instanceof UserFeedbackRequest) {

@@ -37,4 +37,7 @@ public class TestClock extends java.time.Clock {
     return Clock.system(arg0);
   }
 
+  public void setInstant(Instant instant) {
+    this.instant = instant;
+  }
 }

@@ -9,14 +9,14 @@ import com.google.common.base.Function;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Throwables;
 import com.google.common.collect.Lists;
+import com.google.inject.Inject;
 import com.google.inject.Singleton;
 
 @Singleton
 public class TestDataLoader implements Function<URI, String> {
+  @Inject
+  private TestClock clock;
 
-  public TestDataLoader() {
-    System.err.println("Going once!");
-  }
   private final List<String> nextFromFile = Lists.newArrayList();
 
   public void addResponseFile(String fileName) {
@@ -29,6 +29,7 @@ public class TestDataLoader implements Function<URI, String> {
         "No responses available");
     try {
       String name = nextFromFile.remove(0);
+      clock.setInstant(TestUtil.instantFromLastUpdateTimeOf(name));
       Debug.printFormat(getClass(), "Loading response from %s", name);
       return TestUtil.fileContents(name);
     } catch (Exception e) {

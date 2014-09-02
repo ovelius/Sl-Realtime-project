@@ -8,26 +8,15 @@ import java.time.Clock;
 import java.time.Instant;
 import java.util.Scanner;
 
-import javax.servlet.http.HttpServletRequest;
-
 import org.json.JSONObject;
 
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
-import se.locutus.db.SQLWrapper;
 import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.departuredata.StopSearchData;
-import se.locutus.testing.HttpServletRequestTest;
-import se.poochoo.PooChooModule;
-import se.poochoo.net.HttpLoaderModule;
 
-import com.google.inject.AbstractModule;
-import com.google.inject.Guice;
-import com.google.inject.Injector;
-import com.google.inject.Scopes;
-import com.google.inject.servlet.RequestScoped;
 import com.google.inject.util.Providers;
 
 public class TestUtil {
@@ -82,25 +71,5 @@ public class TestUtil {
     JSONObject responseData = json.getJSONObject("ResponseData");
     return StopDepartureData.TIMESTAMP.parse(
         responseData.getString("LatestUpdate")).toInstant();
-  }
-
-  public static Injector createTestInjector(Object test) {
-    Injector i = Guice.createInjector(
-        new PooChooModule(),
-        new AbstractModule() {
-          @Override
-          protected void configure() {
-            bindScope(RequestScoped.class, Scopes.SINGLETON);
-            bind(HttpServletRequest.class).toInstance(
-                new HttpServletRequestTest());
-            bind(HttpLoaderModule.HTTP_LOADER_KEY)
-                .to(TestDataLoader.class);
-            bind(Connection.class).toProvider(
-                SQLWrapper.withLocalDb());
-            bind(Clock.class).toInstance(new TestClock());
-          }
-        });
-    i.injectMembers(test);
-    return i;
   }
 }
