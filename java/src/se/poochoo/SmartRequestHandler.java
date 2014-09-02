@@ -59,12 +59,12 @@ public class SmartRequestHandler {
   public SmartResponse handle(SmartRequest request) {
     Stopwatch watch = Stopwatch.createStarted();
     int requestId = request.getRequestHeader().getId();
-    Statistics.reportApi(request.getRequestHeader().getApi());
+    Statistics.reportApi(request.getRequestHeader());
 
     SmartResponse.Builder response = SmartResponse.newBuilder();
     SmartResponse builtResponse = null;
     response.setResponseHeader(SmartResponseHeader.newBuilder().setId(requestId));
-    boolean debug = request.hasDebug() && request.getDebug();
+    boolean debug = request.getDebug();
     try {
       builtResponse = handleInternal(response, request, debug);
     } catch (Exception exception) {
@@ -82,7 +82,7 @@ public class SmartRequestHandler {
 
   private SmartResponse handleInternal(
       SmartResponse.Builder response, SmartRequest request, boolean debug) {
-    boolean searchQuery = requestIsSearchQuery(request);
+    boolean searchQuery = !request.getSearchQuery().getQuery().isEmpty();
     // Determine what stops we should fetch departures for.
     List<RankedStop> stopsToLoadDeparturesFrom =
         stopSelector.selectStopsFromQuery(request, debug ? response : null);
@@ -131,7 +131,7 @@ public class SmartRequestHandler {
       ProximityAssessment proximity = proximityCalculator.attachProximityDataToItem(smartListDataItem);
       // Maybe remove stuff that the user can't possible make it to. 
       if (VariableValues.getEnabledState(Variable.REMOVE_IMPOSSIBLE_DEPARTURES) &&
-          !request.hasSearchQuery() &&
+          !searchQuery &&
           request.getExplicitSelectorCount() == 0 && 
           proximity == ProximityAssessment.IMPOSSIBLE) {
         // Allow a later departures to show instead.
@@ -147,13 +147,6 @@ public class SmartRequestHandler {
     SmartResponse builtResponse = response.build();
     requestReponseSave.addSample(request, builtResponse);
     return response.build();
-  }
-
-  private boolean requestIsSearchQuery(SmartRequest request) {
-    if (request.hasSearchQuery() && request.getSearchQuery().hasQuery()) {
-      return request.getSearchQuery().getQuery().length() > 0;
-    }
-    return false;
   }
 
   private List<SmartListData> exceptionPrinter(Exception exception) {
