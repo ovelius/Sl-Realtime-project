@@ -18,6 +18,10 @@ public final class Messages {
     // optional int32 id = 2;
     boolean hasId();
     int getId();
+    
+    // optional .poochoo.SmartRequestHeader.ClientId clientId = 3;
+    boolean hasClientId();
+    se.poochoo.proto.Messages.SmartRequestHeader.ClientId getClientId();
   }
   public static final class SmartRequestHeader extends
       com.google.protobuf.GeneratedMessage
@@ -47,6 +51,81 @@ public final class Messages {
       return se.poochoo.proto.Messages.internal_static_poochoo_SmartRequestHeader_fieldAccessorTable;
     }
     
+    public enum ClientId
+        implements com.google.protobuf.ProtocolMessageEnum {
+      UNKNOWN(0, 0),
+      WEB_DEBUG(1, 1),
+      ANDROID(2, 2),
+      IOS(3, 3),
+      ;
+      
+      public static final int UNKNOWN_VALUE = 0;
+      public static final int WEB_DEBUG_VALUE = 1;
+      public static final int ANDROID_VALUE = 2;
+      public static final int IOS_VALUE = 3;
+      
+      
+      public final int getNumber() { return value; }
+      
+      public static ClientId valueOf(int value) {
+        switch (value) {
+          case 0: return UNKNOWN;
+          case 1: return WEB_DEBUG;
+          case 2: return ANDROID;
+          case 3: return IOS;
+          default: return null;
+        }
+      }
+      
+      public static com.google.protobuf.Internal.EnumLiteMap<ClientId>
+          internalGetValueMap() {
+        return internalValueMap;
+      }
+      private static com.google.protobuf.Internal.EnumLiteMap<ClientId>
+          internalValueMap =
+            new com.google.protobuf.Internal.EnumLiteMap<ClientId>() {
+              public ClientId findValueByNumber(int number) {
+                return ClientId.valueOf(number);
+              }
+            };
+      
+      public final com.google.protobuf.Descriptors.EnumValueDescriptor
+          getValueDescriptor() {
+        return getDescriptor().getValues().get(index);
+      }
+      public final com.google.protobuf.Descriptors.EnumDescriptor
+          getDescriptorForType() {
+        return getDescriptor();
+      }
+      public static final com.google.protobuf.Descriptors.EnumDescriptor
+          getDescriptor() {
+        return se.poochoo.proto.Messages.SmartRequestHeader.getDescriptor().getEnumTypes().get(0);
+      }
+      
+      private static final ClientId[] VALUES = {
+        UNKNOWN, WEB_DEBUG, ANDROID, IOS, 
+      };
+      
+      public static ClientId valueOf(
+          com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
+        if (desc.getType() != getDescriptor()) {
+          throw new java.lang.IllegalArgumentException(
+            "EnumValueDescriptor is not for this type.");
+        }
+        return VALUES[desc.getIndex()];
+      }
+      
+      private final int index;
+      private final int value;
+      
+      private ClientId(int index, int value) {
+        this.index = index;
+        this.value = value;
+      }
+      
+      // @@protoc_insertion_point(enum_scope:poochoo.SmartRequestHeader.ClientId)
+    }
+    
     private int bitField0_;
     // optional int32 api = 1;
     public static final int API_FIELD_NUMBER = 1;
@@ -68,9 +147,20 @@ public final class Messages {
       return id_;
     }
     
+    // optional .poochoo.SmartRequestHeader.ClientId clientId = 3;
+    public static final int CLIENTID_FIELD_NUMBER = 3;
+    private se.poochoo.proto.Messages.SmartRequestHeader.ClientId clientId_;
+    public boolean hasClientId() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    public se.poochoo.proto.Messages.SmartRequestHeader.ClientId getClientId() {
+      return clientId_;
+    }
+    
     private void initFields() {
       api_ = 0;
       id_ = 0;
+      clientId_ = se.poochoo.proto.Messages.SmartRequestHeader.ClientId.UNKNOWN;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -90,6 +180,9 @@ public final class Messages {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeInt32(2, id_);
       }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeEnum(3, clientId_.getNumber());
+      }
       getUnknownFields().writeTo(output);
     }
     
@@ -106,6 +199,10 @@ public final class Messages {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(2, id_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(3, clientId_.getNumber());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -235,6 +332,8 @@ public final class Messages {
         bitField0_ = (bitField0_ & ~0x00000001);
         id_ = 0;
         bitField0_ = (bitField0_ & ~0x00000002);
+        clientId_ = se.poochoo.proto.Messages.SmartRequestHeader.ClientId.UNKNOWN;
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
       
@@ -281,6 +380,10 @@ public final class Messages {
           to_bitField0_ |= 0x00000002;
         }
         result.id_ = id_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.clientId_ = clientId_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -302,6 +405,9 @@ public final class Messages {
         }
         if (other.hasId()) {
           setId(other.getId());
+        }
+        if (other.hasClientId()) {
+          setClientId(other.getClientId());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -342,6 +448,17 @@ public final class Messages {
             case 16: {
               bitField0_ |= 0x00000002;
               id_ = input.readInt32();
+              break;
+            }
+            case 24: {
+              int rawValue = input.readEnum();
+              se.poochoo.proto.Messages.SmartRequestHeader.ClientId value = se.poochoo.proto.Messages.SmartRequestHeader.ClientId.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(3, rawValue);
+              } else {
+                bitField0_ |= 0x00000004;
+                clientId_ = value;
+              }
               break;
             }
           }
@@ -388,6 +505,30 @@ public final class Messages {
       public Builder clearId() {
         bitField0_ = (bitField0_ & ~0x00000002);
         id_ = 0;
+        onChanged();
+        return this;
+      }
+      
+      // optional .poochoo.SmartRequestHeader.ClientId clientId = 3;
+      private se.poochoo.proto.Messages.SmartRequestHeader.ClientId clientId_ = se.poochoo.proto.Messages.SmartRequestHeader.ClientId.UNKNOWN;
+      public boolean hasClientId() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      public se.poochoo.proto.Messages.SmartRequestHeader.ClientId getClientId() {
+        return clientId_;
+      }
+      public Builder setClientId(se.poochoo.proto.Messages.SmartRequestHeader.ClientId value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000004;
+        clientId_ = value;
+        onChanged();
+        return this;
+      }
+      public Builder clearClientId() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        clientId_ = se.poochoo.proto.Messages.SmartRequestHeader.ClientId.UNKNOWN;
         onChanged();
         return this;
       }
@@ -12428,69 +12569,72 @@ public final class Messages {
       descriptor;
   static {
     java.lang.String[] descriptorData = {
-      "\n\rpoochoo.proto\022\007poochoo\"-\n\022SmartRequest" +
-      "Header\022\013\n\003api\030\001 \001(\005\022\n\n\002id\030\002 \001(\005\"@\n\014DataS" +
-      "elector\022\013\n\003sid\030\001 \001(\003\022\024\n\014resourceHash\030\002 \001" +
-      "(\005\022\r\n\005metro\030\003 \001(\010\"\325\001\n\023SelectionDeviceDat" +
-      "a\0227\n\010position\030\001 \001(\0132%.poochoo.SelectionD" +
-      "eviceData.Position\022?\n\020previousPosition\030\002" +
-      " \003(\0132%.poochoo.SelectionDeviceData.Posit" +
-      "ion\032D\n\010Position\022\013\n\003lat\030\001 \002(\001\022\013\n\003lng\030\002 \002(" +
-      "\001\022\020\n\010accuracy\030\003 \001(\005\022\014\n\004time\030\004 \001(\003\"p\n\021Sel" +
-      "ectionUserData\022-\n\npromotions\030\001 \003(\0132\031.poo",
-      "choo.StopDataSelector\022,\n\tdemotions\030\002 \003(\013" +
-      "2\031.poochoo.StopDataSelector\"\301\001\n\020StopData" +
-      "Selector\022\013\n\003sid\030\001 \001(\003\022N\n\025departureDataSe" +
-      "lector\030\002 \003(\0132/.poochoo.StopDataSelector." +
-      "DepartureDataSelector\032P\n\025DepartureDataSe" +
-      "lector\022\024\n\014resourceHash\030\001 \001(\005\022\r\n\005metro\030\002 " +
-      "\001(\010\022\022\n\nmultiplier\030\003 \001(\005\"!\n\023SmartResponse" +
-      "Header\022\n\n\002id\030\001 \001(\005\"\034\n\013SearchQuery\022\r\n\005que" +
-      "ry\030\001 \001(\t\"\360\003\n\010ListItem\022\025\n\rdepartureTime\030\001" +
-      " \001(\t\022\025\n\rdepartureName\030\002 \001(\t\022\020\n\010stopName\030",
-      "\003 \001(\t\022\030\n\020departureMessage\030\010 \001(\t\022\026\n\016depar" +
-      "tureColor\030\t \001(\r\0222\n\013trafficType\030\004 \001(\0162\035.p" +
-      "oochoo.ListItem.TrafficType\022\035\n\005score\030\005 \001" +
-      "(\0132\016.poochoo.Score\022\023\n\013secondsLeft\030\006 \001(\005\022" +
-      "\020\n\010realtime\030\007 \001(\010\022B\n\023proximityAssessment" +
-      "\030\n \001(\0162%.poochoo.ListItem.ProximityAsses" +
-      "sment\"B\n\013TrafficType\022\t\n\005METRO\020\001\022\t\n\005TRAIN" +
-      "\020\002\022\010\n\004TRAM\020\003\022\007\n\003BUS\020\004\022\n\n\006UNKOWN\020\005\"p\n\023Pro" +
-      "ximityAssessment\022\013\n\007UNKNOWN\020\000\022\013\n\007RELAXED" +
-      "\020\001\022\021\n\rMOVE_YOUR_ASS\020\002\022\016\n\nRUN_FOR_IT\020\003\022\014\n",
-      "\010STAY_PUT\020\004\022\016\n\nIMPOSSIBLE\020\005\"\363\001\n\tScoreIte" +
-      "m\022/\n\tscoreType\030\001 \001(\0162\034.poochoo.ScoreItem" +
-      ".ScoreType\022\r\n\005score\030\002 \001(\005\"\245\001\n\tScoreType\022" +
-      "\020\n\014TRAFFIC_TYPE\020\001\022\014\n\010DISTANCE\020\002\022\022\n\016USER_" +
-      "PROMOTION\020\003\022\021\n\rUSER_DEMOTION\020\004\022\010\n\004TIME\020\005" +
-      "\022\020\n\014SEARCH_QUERY\020\006\022\023\n\017DEPARTURE_COUNT\020\007\022" +
-      " \n\034USER_PROMOTION_AT_OTHER_STOP\020\010\"?\n\005Sco" +
-      "re\022\r\n\005score\030\001 \001(\005\022\'\n\013scoreByItem\030\002 \003(\0132\022" +
-      ".poochoo.ScoreItem\"\253\001\n\tStopScore\022\020\n\010stop" +
-      "Name\030\001 \001(\t\022\r\n\005score\030\002 \001(\005\022\'\n\013scoreByItem",
-      "\030\003 \003(\0132\022.poochoo.ScoreItem\022\013\n\003sid\030\004 \001(\003\022" +
-      "7\n\010position\030\005 \001(\0132%.poochoo.SelectionDev" +
-      "iceData.Position\022\016\n\006loaded\030\006 \001(\010\"`\n\rSmar" +
-      "tListData\022\'\n\010selector\030\001 \001(\0132\025.poochoo.Da" +
-      "taSelector\022&\n\013displayItem\030\002 \001(\0132\021.poocho" +
-      "o.ListItem\"\222\002\n\014SmartRequest\0222\n\rrequestHe" +
-      "ader\030\001 \001(\0132\033.poochoo.SmartRequestHeader\022" +
-      "0\n\ndeviceData\030\002 \001(\0132\034.poochoo.SelectionD" +
-      "eviceData\0221\n\ruserSelection\030\003 \001(\0132\032.pooch" +
-      "oo.SelectionUserData\022)\n\013searchQuery\030\005 \001(",
-      "\0132\024.poochoo.SearchQuery\022/\n\020explicitSelec" +
-      "tor\030\006 \003(\0132\025.poochoo.DataSelector\022\r\n\005debu" +
-      "g\030\004 \001(\010\"\226\001\n\rSmartResponse\0224\n\016responseHea" +
-      "der\030\001 \001(\0132\034.poochoo.SmartResponseHeader\022" +
-      "(\n\010listData\030\002 \003(\0132\026.poochoo.SmartListDat" +
-      "a\022%\n\tstopScore\030\003 \003(\0132\022.poochoo.StopScore" +
-      "\"2\n\020UserFeedbackData\022\017\n\007message\030\001 \001(\t\022\r\n" +
-      "\005email\030\002 \001(\t\"\230\001\n\023UserFeedbackRequest\022&\n\007" +
-      "request\030\001 \001(\0132\025.poochoo.SmartRequest\022(\n\010" +
-      "response\030\002 \001(\0132\026.poochoo.SmartResponse\022/",
-      "\n\014feedBackData\030\003 \001(\0132\031.poochoo.UserFeedb" +
-      "ackData\"\'\n\024UserFeedbackResponse\022\017\n\007succe" +
-      "ss\030\001 \001(\010B\034\n\020se.poochoo.protoB\010Messages"
+      "\n\rpoochoo.proto\022\007poochoo\"\243\001\n\022SmartReques" +
+      "tHeader\022\013\n\003api\030\001 \001(\005\022\n\n\002id\030\002 \001(\005\0226\n\010clie" +
+      "ntId\030\003 \001(\0162$.poochoo.SmartRequestHeader." +
+      "ClientId\"<\n\010ClientId\022\013\n\007UNKNOWN\020\000\022\r\n\tWEB" +
+      "_DEBUG\020\001\022\013\n\007ANDROID\020\002\022\007\n\003IOS\020\003\"@\n\014DataSe" +
+      "lector\022\013\n\003sid\030\001 \001(\003\022\024\n\014resourceHash\030\002 \001(" +
+      "\005\022\r\n\005metro\030\003 \001(\010\"\325\001\n\023SelectionDeviceData" +
+      "\0227\n\010position\030\001 \001(\0132%.poochoo.SelectionDe" +
+      "viceData.Position\022?\n\020previousPosition\030\002 " +
+      "\003(\0132%.poochoo.SelectionDeviceData.Positi",
+      "on\032D\n\010Position\022\013\n\003lat\030\001 \002(\001\022\013\n\003lng\030\002 \002(\001" +
+      "\022\020\n\010accuracy\030\003 \001(\005\022\014\n\004time\030\004 \001(\003\"p\n\021Sele" +
+      "ctionUserData\022-\n\npromotions\030\001 \003(\0132\031.pooc" +
+      "hoo.StopDataSelector\022,\n\tdemotions\030\002 \003(\0132" +
+      "\031.poochoo.StopDataSelector\"\301\001\n\020StopDataS" +
+      "elector\022\013\n\003sid\030\001 \001(\003\022N\n\025departureDataSel" +
+      "ector\030\002 \003(\0132/.poochoo.StopDataSelector.D" +
+      "epartureDataSelector\032P\n\025DepartureDataSel" +
+      "ector\022\024\n\014resourceHash\030\001 \001(\005\022\r\n\005metro\030\002 \001" +
+      "(\010\022\022\n\nmultiplier\030\003 \001(\005\"!\n\023SmartResponseH",
+      "eader\022\n\n\002id\030\001 \001(\005\"\034\n\013SearchQuery\022\r\n\005quer" +
+      "y\030\001 \001(\t\"\360\003\n\010ListItem\022\025\n\rdepartureTime\030\001 " +
+      "\001(\t\022\025\n\rdepartureName\030\002 \001(\t\022\020\n\010stopName\030\003" +
+      " \001(\t\022\030\n\020departureMessage\030\010 \001(\t\022\026\n\016depart" +
+      "ureColor\030\t \001(\r\0222\n\013trafficType\030\004 \001(\0162\035.po" +
+      "ochoo.ListItem.TrafficType\022\035\n\005score\030\005 \001(" +
+      "\0132\016.poochoo.Score\022\023\n\013secondsLeft\030\006 \001(\005\022\020" +
+      "\n\010realtime\030\007 \001(\010\022B\n\023proximityAssessment\030" +
+      "\n \001(\0162%.poochoo.ListItem.ProximityAssess" +
+      "ment\"B\n\013TrafficType\022\t\n\005METRO\020\001\022\t\n\005TRAIN\020",
+      "\002\022\010\n\004TRAM\020\003\022\007\n\003BUS\020\004\022\n\n\006UNKOWN\020\005\"p\n\023Prox" +
+      "imityAssessment\022\013\n\007UNKNOWN\020\000\022\013\n\007RELAXED\020" +
+      "\001\022\021\n\rMOVE_YOUR_ASS\020\002\022\016\n\nRUN_FOR_IT\020\003\022\014\n\010" +
+      "STAY_PUT\020\004\022\016\n\nIMPOSSIBLE\020\005\"\363\001\n\tScoreItem" +
+      "\022/\n\tscoreType\030\001 \001(\0162\034.poochoo.ScoreItem." +
+      "ScoreType\022\r\n\005score\030\002 \001(\005\"\245\001\n\tScoreType\022\020" +
+      "\n\014TRAFFIC_TYPE\020\001\022\014\n\010DISTANCE\020\002\022\022\n\016USER_P" +
+      "ROMOTION\020\003\022\021\n\rUSER_DEMOTION\020\004\022\010\n\004TIME\020\005\022" +
+      "\020\n\014SEARCH_QUERY\020\006\022\023\n\017DEPARTURE_COUNT\020\007\022 " +
+      "\n\034USER_PROMOTION_AT_OTHER_STOP\020\010\"?\n\005Scor",
+      "e\022\r\n\005score\030\001 \001(\005\022\'\n\013scoreByItem\030\002 \003(\0132\022." +
+      "poochoo.ScoreItem\"\253\001\n\tStopScore\022\020\n\010stopN" +
+      "ame\030\001 \001(\t\022\r\n\005score\030\002 \001(\005\022\'\n\013scoreByItem\030" +
+      "\003 \003(\0132\022.poochoo.ScoreItem\022\013\n\003sid\030\004 \001(\003\0227" +
+      "\n\010position\030\005 \001(\0132%.poochoo.SelectionDevi" +
+      "ceData.Position\022\016\n\006loaded\030\006 \001(\010\"`\n\rSmart" +
+      "ListData\022\'\n\010selector\030\001 \001(\0132\025.poochoo.Dat" +
+      "aSelector\022&\n\013displayItem\030\002 \001(\0132\021.poochoo" +
+      ".ListItem\"\222\002\n\014SmartRequest\0222\n\rrequestHea" +
+      "der\030\001 \001(\0132\033.poochoo.SmartRequestHeader\0220",
+      "\n\ndeviceData\030\002 \001(\0132\034.poochoo.SelectionDe" +
+      "viceData\0221\n\ruserSelection\030\003 \001(\0132\032.poocho" +
+      "o.SelectionUserData\022)\n\013searchQuery\030\005 \001(\013" +
+      "2\024.poochoo.SearchQuery\022/\n\020explicitSelect" +
+      "or\030\006 \003(\0132\025.poochoo.DataSelector\022\r\n\005debug" +
+      "\030\004 \001(\010\"\226\001\n\rSmartResponse\0224\n\016responseHead" +
+      "er\030\001 \001(\0132\034.poochoo.SmartResponseHeader\022(" +
+      "\n\010listData\030\002 \003(\0132\026.poochoo.SmartListData" +
+      "\022%\n\tstopScore\030\003 \003(\0132\022.poochoo.StopScore\"" +
+      "2\n\020UserFeedbackData\022\017\n\007message\030\001 \001(\t\022\r\n\005",
+      "email\030\002 \001(\t\"\230\001\n\023UserFeedbackRequest\022&\n\007r" +
+      "equest\030\001 \001(\0132\025.poochoo.SmartRequest\022(\n\010r" +
+      "esponse\030\002 \001(\0132\026.poochoo.SmartResponse\022/\n" +
+      "\014feedBackData\030\003 \001(\0132\031.poochoo.UserFeedba" +
+      "ckData\"\'\n\024UserFeedbackResponse\022\017\n\007succes" +
+      "s\030\001 \001(\010B\034\n\020se.poochoo.protoB\010Messages"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
@@ -12502,7 +12646,7 @@ public final class Messages {
           internal_static_poochoo_SmartRequestHeader_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_poochoo_SmartRequestHeader_descriptor,
-              new java.lang.String[] { "Api", "Id", },
+              new java.lang.String[] { "Api", "Id", "ClientId", },
               se.poochoo.proto.Messages.SmartRequestHeader.class,
               se.poochoo.proto.Messages.SmartRequestHeader.Builder.class);
           internal_static_poochoo_DataSelector_descriptor =

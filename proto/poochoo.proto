@@ -13,6 +13,13 @@ message SmartRequestHeader {
   optional int32 api = 1;
   // Unique identifier for the request.
   optional int32 id = 2;
+  enum ClientId {
+    UNKNOWN = 0;
+    WEB_DEBUG = 1;
+    ANDROID = 2;
+    IOS = 3;
+  }
+  optional ClientId clientId = 3;
 }
 
 // A selector for a piece of data.
