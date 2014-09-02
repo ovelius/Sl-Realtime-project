@@ -121,6 +121,7 @@ public class NetworkInterface extends Thread {
         return SmartRequestHeader.newBuilder()
                 .setApi(this.apiVersion)
                 .setId(++id)
+                .setClientId(SmartRequestHeader.ClientId.ANDROID)
                 .build();
     }
 
