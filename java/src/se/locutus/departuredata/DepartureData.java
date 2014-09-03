@@ -13,8 +13,11 @@ import se.locutus.util.JSONUtils;
 import com.google.common.collect.ImmutableList;
 
 public class DepartureData extends MetroDepartureData {
-  public static final SimpleDateFormat TIMESTAMP = 
-      new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
+  private static final ThreadLocal<SimpleDateFormat> TIMESTAMP = new ThreadLocal<SimpleDateFormat>() {
+    @Override protected SimpleDateFormat initialValue() {
+      return new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss"); 
+    }
+  };
 
   private final int StopAreaNumber;
   private final int StopPointNumber;
@@ -30,16 +33,13 @@ public class DepartureData extends MetroDepartureData {
     StopAreaNumber = JSONUtils.getFieldAsInt(json, "StopAreaNumber");
     StopPointNumber = JSONUtils.getFieldAsInt(json, "StopPointNumber");
     StopPointDesignation = json.optString("StopPointDesignation");
-    TimeTabledDateTime = TIMESTAMP.parse(json.getString("TimeTabledDateTime")).toInstant();
-    ExpectedDateTime = TIMESTAMP.parse(json.getString("ExpectedDateTime")).toInstant();
+    TimeTabledDateTime = TIMESTAMP.get().parse(json.getString("TimeTabledDateTime")).toInstant();
+    ExpectedDateTime = TIMESTAMP.get().parse(json.getString("ExpectedDateTime")).toInstant();
     ImmutableList.Builder<DeviationData> deviationsBuilder = ImmutableList.builder();
     for (JSONObject JSONDeviation : JSONUtils.getJSONArrayAsList(json, "Deviations")) {
       deviationsBuilder.add(new DeviationData(JSONDeviation));
     }
     deviations = deviationsBuilder.build();
-  }
-  public static SimpleDateFormat getTimestamp() {
-    return TIMESTAMP;
   }
 
   public int getStopAreaNumber() {
