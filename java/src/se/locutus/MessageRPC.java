@@ -2,7 +2,8 @@ package se.locutus;
 
 import java.io.IOException;
 import java.util.HashMap;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -12,24 +13,32 @@ import se.locutus.db.MessageTemp;
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.ResponseData;
 
+import com.google.common.base.Throwables;
+import com.google.common.cache.CacheBuilder;
+import com.google.common.cache.CacheLoader;
+import com.google.common.cache.LoadingCache;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 
 @Singleton
 public class MessageRPC implements RPCRemote {
 
-  @Inject
-  public MessageRPC() {}
+  private final LoadingCache<Integer, Message> cache;
 
-  private Message getMessage(int api) {
-    Message m = msgCache.get(api);  
-    if( m == null || m.expired()) {
-      m = new Message(api);
-      msgCache.put(api, m);
-    }
-    return m;
+  @Inject
+  public MessageRPC() {
+    cache = CacheBuilder.newBuilder()
+        .expireAfterWrite(30, TimeUnit.MINUTES)
+        .build(new MessageLoader());
   }
-  private final ConcurrentHashMap<Integer, Message> msgCache = new ConcurrentHashMap<Integer,Message>();
+
+  private static class MessageLoader extends CacheLoader<Integer, Message> {
+    @Override
+    public Message load(Integer api) throws Exception {
+      return new Message(api);
+    }
+  }
+
   @Override
   public boolean parseMessage(HttpServletRequest request,
       HttpServletResponse response, HashMap<String, Object> map) throws IOException {
@@ -59,8 +68,8 @@ public class MessageRPC implements RPCRemote {
     MessageTemp t = MessageTemp.getCurrentMessage();  
     Message m = getMessage(api);
     if( t == null  || !t.isInitialized() || m.isForceUpdate()) {
-      if (m != null) {
-        output.setIdleMessage(m.getLongMessage());
+      if (m != null && m.getLongMessage() != null) {
+        output.setIdleMessage( m.getLongMessage());
         if (m.getUrl() != null && !"".equals(m.getUrl())) {
           output.setUrl("http://anka.locutus.se/F?msg=" + api);
         }
@@ -68,5 +77,14 @@ public class MessageRPC implements RPCRemote {
     } else if (t != null) {
       output.setIdleMessage(t.getText());
     }
+  }
+
+  private Message getMessage(int api) {
+    try {
+      return cache.get(api);
+    } catch (ExecutionException e) {
+      Throwables.propagate(e);
+    }
+    return null;
   }
 }

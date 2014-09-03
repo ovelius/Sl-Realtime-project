@@ -8,8 +8,6 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import se.locutus.util.Clock;
-import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
 
 
@@ -78,9 +76,6 @@ public class Message {
     return longMessage;
   }
 
-
-  private long expires;
-  
   public Message() {};
   
   public String getURL() {
@@ -106,7 +101,6 @@ public class Message {
         openCount = rs.getInt("openCount");
         forceUpdate = rs.getBoolean("forceUpdate");
         this.api = api;
-        this.expires = Clock.currentTimeMillis() + 10*60*1000;
       }
       connection.close();
     } catch (SQLException e) {
@@ -166,11 +160,7 @@ public class Message {
   public String toString() {
     return api+" "+longMessage+" "+url;
   }
-  public boolean expired() {
-    return Clock.currentTimeMillis() > expires;
-  }
-  
-  
+
   public String toHTMLTable() {
     return "<tr><td>"+api+"</td><td>"+longMessage+"</td><td>"+url+"</td><td>"+openCount+"</td>"+"</tr>";
   }
@@ -186,14 +176,5 @@ public class Message {
       connection.close();
     }
     return ls;
-  }
-
-  public static void main(String[] b) {
-    Debug.enable();
-    String url = "https://plus.google.com/u/0/communities/115624354906222791380";
-    Message m = new Message(42);
-    System.err.println(m.toString() + "opencount:" +m.getOpenCount());
-    m.setUrl(url);
-    m.save();
   }
 }
