@@ -27,14 +27,15 @@ message DataSelector {
   // The stopId, e.g. 1002 for Centralen.
   optional int64 sid = 1;
   // Hash for the resource at this stop. Might be "42 Reimersholme" hashed
-  // with Javas standard hash algorithm or just a simple index for metro departures.
+  // with Javas standard hash algorithm.
   optional int32 resourceHash = 2;
-  // Data selectors for metro needs this flag set.
-  optional bool metro = 3;
+  // Will be set by the backend if this is metro, but is not actually used.
+  optional bool metro = 3 [deprecated = true];
 }
 
 // The SelectionDeviceData is collected from the device and outside the users control.
 message SelectionDeviceData {
+  // Based on android.location.Location
   message Position {
     required double lat = 1;
     required double lng = 2;
@@ -43,6 +44,7 @@ message SelectionDeviceData {
   }
   optional Position position = 1;
   // We may provide additional positions and extrapolate the current position from that.
+  // These positions should all be older than the primary one.
   repeated Position previousPosition = 2;
 }
 
@@ -59,7 +61,8 @@ message StopDataSelector {
   message DepartureDataSelector {
     // May be left empty.
     optional int32 resourceHash = 1;
-    optional bool metro = 2;
+	// Backend doesn't care about this field.
+    optional bool metro = 2 [deprecated = true];
     optional int32 multiplier = 3;
   }
   repeated DepartureDataSelector departureDataSelector = 2;
@@ -73,7 +76,7 @@ message SearchQuery {
   optional string query = 1;
 }
 
-// Items the can be shown in a list for the user.
+// Items that can be shown in a list for the user.
 message ListItem {
   optional string departureTime = 1;
   optional string departureName = 2;
@@ -88,6 +91,7 @@ message ListItem {
     UNKOWN = 5;
   }
   optional TrafficType trafficType = 4;
+  // Score is only for debugging.
   optional Score score = 5;
   optional int32 secondsLeft = 6;
   optional bool realtime = 7;
