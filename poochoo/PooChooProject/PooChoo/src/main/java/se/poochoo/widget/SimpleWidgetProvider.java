@@ -6,6 +6,7 @@ import android.appwidget.AppWidgetProvider;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.RemoteViews;
@@ -21,6 +22,9 @@ public class SimpleWidgetProvider extends AppWidgetProvider {
     @Override
     public void onEnabled(Context context) {
         super.onEnabled(context);
+        if (WidgetService.needsUpdate()) {
+            WidgetService.resetAllWidgets(context);
+        }
     }
 
     private PendingIntent createPendingIntentAction(Context context, String action, int widgetId) {

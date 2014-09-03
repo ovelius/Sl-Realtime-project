@@ -11,12 +11,12 @@ import se.poochoo.proto.Messages.ListItem;
 public class RowItem {
     public static RowItem fromListItemProto(ListItem listItem) {
         return new RowItem(
-            listItem.hasDepartureColor() ? listItem.getDepartureColor() : null,
+            listItem.getDepartureColor(),
             TRAFFIC_TYPE_TO_ICON.get(listItem.getTrafficType()),
             listItem.getDepartureTime(),
             listItem.getStopName(),
             listItem.getDepartureName(),
-            listItem.hasRealtime() ? listItem.getRealtime() : false,
+            listItem.getRealtime(),
             listItem.hasDepartureMessage() ? listItem.getDepartureMessage() : null,
             listItem.hasScore() ? listItem.getScore().toString() : null);
     }
