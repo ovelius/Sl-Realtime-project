@@ -9,6 +9,7 @@ import org.junit.Test;
 
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
+import se.locutus.db.SQLWrapper;
 import se.locutus.testing.util.TestUtil;
 import se.poochoo.ProximityCalculator;
 import se.poochoo.proto.Messages.DataSelector;
@@ -37,6 +38,7 @@ public class ProximityCalculatorTest {
 
   @Before
   public void setup() {
+    SQLWrapper.setDisabled(true);
   }
 
   private ProximityCalculator forRequest(SmartRequest request) {
@@ -47,7 +49,7 @@ public class ProximityCalculatorTest {
 
   @After
   public void tearDown() {
-    
+    SQLWrapper.setDisabled(false);
   }
 
   private Position position(double lat, double lng, int accuracy) {

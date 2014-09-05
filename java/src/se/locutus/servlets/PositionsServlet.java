@@ -51,7 +51,7 @@ public class PositionsServlet extends HttpServlet {
       double lat = Double.valueOf(request.getParameter("lat"));
       double lng = Double.valueOf(request.getParameter("lng"));
       float subD = request.getParameter("subD") == null ? 300f : Float.parseFloat(request.getParameter("subD"));
-      ArrayList<PositionMapping> list = positionQuery.findByBox(lat, lng, false);
+      ArrayList<PositionMapping> list = positionQuery.findByCoordinates(lat, lng, 0.0f);
         HashMap<String,Object> map = new HashMap<String,Object>();
       list =PosCalc.sortToNearest(lat, lng, list,  subD , true);
       
