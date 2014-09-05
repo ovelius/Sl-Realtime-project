@@ -12,6 +12,7 @@ public class SelectionUserDataDb extends SQLiteOpenHelper {
 
     public static final String SID_COLUMN = "sid";
     public static final String RESOURCE_COLUMN = "resourceHash";
+    @Deprecated
     public static final String METRO_COLUMN = "metro";
     public static final String SELECTION_COLUMN = "selectionType";
     public static final String MULTIPLIER_COLUMN = "multiplier";
@@ -30,17 +31,14 @@ public class SelectionUserDataDb extends SQLiteOpenHelper {
     static final String IS_PROMOTED_SQL = "SELECT multiplier, selectionType FROM " +SelectionUserDataDb.TABLE_NAME + " WHERE " +
         SelectionUserDataDb.SID_COLUMN + "= ? AND " +
         SelectionUserDataDb.RESOURCE_COLUMN + "= ? AND "+
-        SelectionUserDataDb.SELECTION_COLUMN + "= ? AND " +
-        SelectionUserDataDb.METRO_COLUMN + "= ?;";
+        SelectionUserDataDb.SELECTION_COLUMN + "= ?;";
 
     static final String CURRENT_MULTIPLIER_SQL = "SELECT multiplier, selectionType FROM " +SelectionUserDataDb.TABLE_NAME + " WHERE " +
         SelectionUserDataDb.SID_COLUMN + "= ? AND " +
-        SelectionUserDataDb.RESOURCE_COLUMN + "= ? AND "+
-        SelectionUserDataDb.METRO_COLUMN + "= ?;";
+        SelectionUserDataDb.RESOURCE_COLUMN + "= ?;";
 
     static final String DELETE_WHERE = SelectionUserDataDb.SID_COLUMN + "= ? AND " +
-        SelectionUserDataDb.RESOURCE_COLUMN + "= ? AND " +
-        SelectionUserDataDb.METRO_COLUMN + "= ?;";
+        SelectionUserDataDb.RESOURCE_COLUMN + "= ?;";
 
     static final String STORE_ACTION_SQL = "INSERT OR REPLACE INTO " + SelectionUserDataDb.TABLE_NAME + "(" +
         SelectionUserDataDb.SID_COLUMN + "," +
