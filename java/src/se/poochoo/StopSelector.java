@@ -36,10 +36,7 @@ public class StopSelector {
 
   private void findNearbyStops(Map<Long, RankedStop> currentStops,
       Position position) {
-    // TODO: Change this API in PositionCache.
-    List<PositionMapping> stops =
-        positionQuery.findByCoordinates(position.getLat(), position.getLng(), 0);
-
+    List<PositionMapping> stops = positionQuery.findByCoordinates(position);
     for (PositionMapping mapping : stops) {
       RankedStop rankedStop = currentStops.containsKey(mapping.getSid())
           ? currentStops.get(mapping.getSid())

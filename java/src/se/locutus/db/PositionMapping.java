@@ -84,7 +84,6 @@ public class PositionMapping {
     this.smallbox = box.toString();
   }
 
-  @Deprecated
   public PositionMapping(ResultSet rs) throws SQLException {
     setPropertiesFromResultSet(rs);
   }
