@@ -62,6 +62,7 @@ public class WidgetService extends RemoteViewsService implements LocationHelper.
     }
 
     public boolean isPromoted(DataSelector selector) {
+        ensureDatabaseReady();
         return dataStore.isPromoted(selector);
     }
 
