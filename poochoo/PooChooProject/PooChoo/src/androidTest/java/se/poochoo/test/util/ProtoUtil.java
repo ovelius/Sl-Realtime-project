@@ -13,14 +13,15 @@ public class ProtoUtil {
     public static final String TEST_STOP_NAME = "Test Stop";
 
     public static final long TEST_SID = 222;
-    public static final int TEST_HASH = 2000;
+    public static final int TEST_HASH = Integer.MIN_VALUE;
+    public static final int TEST_HASH_2 = Integer.MAX_VALUE;
     public static final DataSelector.Builder testSelectorBuilder = DataSelector.newBuilder()
             .setSid(TEST_SID)
             .setResourceHash(TEST_HASH);
     public static final DataSelector testSelector = testSelectorBuilder.build();
     public static final DataSelector.Builder testMetroSelectorBuilder = DataSelector.newBuilder()
             .setSid(TEST_SID)
-            .setResourceHash(TEST_HASH)
+            .setResourceHash(TEST_HASH_2)
             .setMetro(true);
     public static final DataSelector testMetroSelector = testMetroSelectorBuilder.build();
 

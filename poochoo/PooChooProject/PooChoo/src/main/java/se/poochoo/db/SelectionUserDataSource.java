@@ -43,9 +43,6 @@ public class SelectionUserDataSource {
         if (multiplier > 1) {
             departureBuilder.setMultiplier(multiplier);
         }
-        if (cursor.getInt(2) == 1) {
-            departureBuilder.setMetro(true);
-        }
         return departureBuilder
             .setResourceHash(cursor.getInt(1))
             .build();
@@ -78,16 +75,20 @@ public class SelectionUserDataSource {
     }
 
     public boolean isPromoted(DataSelector selector) {
-        String metroValue = selector.hasMetro() ? "1" : "0";
         Cursor cursor = database.rawQuery(SelectionUserDataDb.IS_PROMOTED_SQL,
-                new String[] {String.valueOf(selector.getSid()), String.valueOf(selector.getResourceHash()), String.valueOf(SelectionType.PROMOTE.ordinal()) ,metroValue });
+                new String[] {
+                        String.valueOf(selector.getSid()),
+                        String.valueOf(selector.getResourceHash()),
+                        String.valueOf(SelectionType.PROMOTE.ordinal())});
         return cursor.moveToFirst();
     }
 
     public int getCurrentMultiplier(DataSelector selector, SelectionType type) {
-        String metroValue = selector.hasMetro() ? "1" : "0";
         Cursor cursor = database.rawQuery(SelectionUserDataDb.CURRENT_MULTIPLIER_SQL,
-                new String[] {String.valueOf(selector.getSid()), String.valueOf(selector.getResourceHash()), metroValue });
+                new String[] {
+                        String.valueOf(selector.getSid()),
+                        String.valueOf(selector.getResourceHash())
+                });
         if (cursor.moveToFirst()) {
             SelectionType typeFromDb = SelectionType.values()[cursor.getInt(1)];
             if (typeFromDb == type) {
@@ -99,12 +100,13 @@ public class SelectionUserDataSource {
 
     public boolean deleteAction(DataSelector selector) {
         cachedSelectionUserData = null;
-        String metroValue = selector.hasMetro() ? "1" : "0";
         return 1 == database.delete(
                 SelectionUserDataDb.TABLE_NAME,
                 SelectionUserDataDb.DELETE_WHERE,
-                new String[] {String.valueOf(selector.getSid()), String.valueOf(selector.getResourceHash()), metroValue });
-
+                new String[] {
+                        String.valueOf(selector.getSid()),
+                        String.valueOf(selector.getResourceHash())
+                });
     }
 
     public void deleteAllActions(SelectionType type) {
@@ -116,12 +118,11 @@ public class SelectionUserDataSource {
 
     public int storeAction(DataSelector selector, SelectionType type, int multiplier) {
         cachedSelectionUserData = null;
-        String metroValue = selector.hasMetro() ? "1" : "0";
         database.execSQL(SelectionUserDataDb.STORE_ACTION_SQL,
                 new Object[] {
                         selector.getSid(),
                         selector.getResourceHash(),
-                        metroValue,
+                        "0",
                         type.ordinal(),
                         multiplier});
         return multiplier;
