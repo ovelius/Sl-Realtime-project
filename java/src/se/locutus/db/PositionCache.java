@@ -1,36 +1,49 @@
 package se.locutus.db;
 
-import java.util.ArrayList;
 import java.util.concurrent.TimeUnit;
 
 import org.eclipse.jdt.annotation.Nullable;
 
 import se.locutus.departuredata.StopSearchData.SingleStopData;
+import se.poochoo.proto.Messages.SelectionDeviceData;
 
 import com.google.common.base.Preconditions;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
+import com.google.common.cache.LoadingCache;
+import com.google.common.collect.ImmutableSet;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 
 @Singleton
 public class PositionCache {
+  // The cache of sid -> PositionMapping.
   private final Cache<Long, PositionMapping> cache;
-
-  private final Cache<String, ArrayList<PositionMapping>> searchCache;
-  private final Cache<String, ArrayList<PositionMapping>> boxCache;
+  // The cache for search queries, "T-Centralen" -> sid:s.
+  private final LoadingCache<String, ImmutableSet<Long>> searchCache;
+  // The cache for departure search queries, "178 M" -> sid:s.
+  private final LoadingCache<String, ImmutableSet<Long>> searchByDepartureNameCache;
+  // The cache for position -> sid:s.
+  private final LoadingCache<SelectionDeviceData.Position, ImmutableSet<Long>> boxCache;
 
   @Inject
-  public PositionCache() {
+  public PositionCache(
+      StopByNameLoader stopByNameLoader,
+      StopByDepartureNameLoader stopByDepartureNameLoader,
+      StopByPositionLoader stopByPostionLoader) {
     cache = CacheBuilder.newBuilder()
-        .expireAfterAccess(3, TimeUnit.DAYS)
-        .build();
-    searchCache = CacheBuilder.newBuilder()
-        .expireAfterAccess(3, TimeUnit.DAYS)
-        .build();
-    boxCache = CacheBuilder.newBuilder()
         .expireAfterWrite(3, TimeUnit.DAYS)
         .build();
+    searchCache = CacheBuilder.newBuilder()
+        .expireAfterWrite(3, TimeUnit.DAYS)
+        .build(stopByNameLoader);
+    searchByDepartureNameCache = CacheBuilder.newBuilder()
+        .expireAfterWrite(3, TimeUnit.DAYS)
+        .build(stopByDepartureNameLoader);
+    boxCache = CacheBuilder.newBuilder()
+        .expireAfterWrite(3, TimeUnit.DAYS)
+        .build(stopByPostionLoader);
+
     if (SQLWrapper.isEnabled()) {
       PositionMapping.createTable();
     }
@@ -40,20 +53,12 @@ public class PositionCache {
     cache.put(sid, mapping);
   }
 
-  PositionMapping getMapping(long sid) {
-    return getMapping( sid, null);
-  }
-
-  void putBoxSearch(String q, ArrayList<PositionMapping> result) {
-    boxCache.put(q, result);
-  }
-
-  void putInSearchCache(String q, ArrayList<PositionMapping> result) {
-    searchCache.put(q, result);
-  }
-
   public boolean isLoadedInCache(long sid) {
     return loadAndPutInCache(sid) != null;
+  }
+
+  public PositionMapping getMapping(Long sid) {
+    return getMapping(sid, null);
   }
 
   public PositionMapping getMapping(Long sid, SingleStopData data) {
@@ -79,5 +84,17 @@ public class PositionCache {
       }
     }
     return value;
+  }
+
+  public ImmutableSet<Long> getSearchByDepartureName(String q) {
+    return searchByDepartureNameCache.getUnchecked(q); 
+  }
+
+  public ImmutableSet<Long> getSearchByName(String q) {
+    return searchCache.getUnchecked(q);
+  }
+
+  public ImmutableSet<Long> getSearchByPostion(SelectionDeviceData.Position position) {
+    return boxCache.getUnchecked(position);
   }
 }

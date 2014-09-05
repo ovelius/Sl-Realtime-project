@@ -9,10 +9,14 @@ import java.time.Instant;
 import java.util.Scanner;
 
 import org.json.JSONObject;
+import org.mockito.Mockito;
 
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
+import se.locutus.db.StopByDepartureNameLoader;
+import se.locutus.db.StopByNameLoader;
+import se.locutus.db.StopByPositionLoader;
 import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.departuredata.StopSearchData;
@@ -22,7 +26,10 @@ import com.google.inject.util.Providers;
 public class TestUtil {
 
   public static PositionQuery forTest(PositionMapping ... mappings) {
-    PositionCache cache = new PositionCache();
+    PositionCache cache = new PositionCache(
+        Mockito.mock(StopByNameLoader.class),
+        Mockito.mock(StopByDepartureNameLoader.class), 
+        Mockito.mock(StopByPositionLoader.class));
     for (PositionMapping mapping : mappings) {
       cache.put(mapping.getSid(), mapping);
     }
