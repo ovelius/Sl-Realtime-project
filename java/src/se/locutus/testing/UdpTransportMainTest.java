@@ -52,7 +52,7 @@ public class UdpTransportMainTest extends UdpProtoSocketTest {
       Thread t = new Thread() {
         @Override
         public void run() {
-          for (int k = 0; k < 1000; k++) {
+          for (int k = 0; k < 100; k++) {
             try {
               sendPing();
               getResponseData();

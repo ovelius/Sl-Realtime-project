@@ -126,7 +126,7 @@ public class DepartureStatistics extends Thread {
       return; 
     }
 
-    // deviationSamples.collect(absdiff/1000.0);
+    deviationSamples.collect(absdiff/1000.0);
     DeviationTemp dt = new DeviationTemp(siteId, lineDef,scheduledTime, absdiff);
     deviations.put(siteId+"_"+lineDef+"_"+expected, dt);
     if(deviations.size() > FLUSH_SIZE) {
@@ -170,15 +170,4 @@ public class DepartureStatistics extends Thread {
       e.printStackTrace();
     }
   }
-  /**
-   * @param args
-   */
-  public static void main(String[] args) {
-    createTable();
-    registerDeparture(22,"2 sofia", 300, 200); 
-    registerDeparture(22,"2 sofia", 300, 200); 
-    registerDeparture(22,"2 sofia", 700, 800); 
-  }
-
-
 }

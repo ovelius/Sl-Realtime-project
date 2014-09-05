@@ -29,14 +29,12 @@ public class MessageRPC implements RPCRemote {
   public MessageRPC() {
     cache = CacheBuilder.newBuilder()
         .expireAfterWrite(30, TimeUnit.MINUTES)
-        .build(new MessageLoader());
-  }
-
-  private static class MessageLoader extends CacheLoader<Integer, Message> {
-    @Override
-    public Message load(Integer api) throws Exception {
-      return new Message(api);
-    }
+        .build(new CacheLoader<Integer, Message>() {
+            @Override
+            public Message load(Integer api) {
+              return new Message(api);
+            }
+        });
   }
 
   @Override
