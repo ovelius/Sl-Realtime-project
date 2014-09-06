@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+import se.locutus.Autocomplete;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.Clock;
 import se.locutus.util.ExceptionTracker;
@@ -21,7 +22,7 @@ public class DeviationMarkerMap {
   @Inject
   private Provider<Connection> connectionProvider;
   @Inject
-  private PositionQuery positionQuery;
+  private Autocomplete autocomplete;
 
   private static final long THIRTY_MINUTES = 30*60*1000;
   private static final long THREE_MINUTES = 3*60*1000;
@@ -42,7 +43,7 @@ public class DeviationMarkerMap {
       String sql = "SELECT sid,avg(absdiff),max(ts) FROM sl.statistics where trafficType = " + type.mask + " AND ts > " + (Clock.currentTimeMillis() - THIRTY_MINUTES)+ " group by sid;";
       ResultSet rs = connection.createStatement().executeQuery(sql);
         while (rs.next()) {
-          PositionMapping mapping = positionQuery.getAndVerifyMapping(rs.getLong("sid"));
+          PositionMapping mapping = autocomplete.ensureSingleStopExists((int) rs.getLong("sid"));
           if (mapping != null) {
             Map<String, String> asMap = mapping.toMap();
             asMap.put("deviation", String.valueOf(rs.getDouble(2)));

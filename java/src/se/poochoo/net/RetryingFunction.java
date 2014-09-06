@@ -13,6 +13,7 @@ import se.locutus.util.ExceptionTracker;
 import se.poochoo.Statistics;
 
 import com.google.common.base.Function;
+import com.google.common.base.Throwables;
 import com.google.inject.BindingAnnotation;
 import com.google.inject.Inject;
 import com.google.inject.Provider;
@@ -45,7 +46,7 @@ public class RetryingFunction<K, V> implements Function<K, V> {
         lastThrowable = e;
       }
     }
-    throw new RuntimeException(lastThrowable);
+    throw Throwables.propagate(lastThrowable);
   }
 
   public static class RetryingHttpLoaderProvider implements Provider<Function<URI, String>> {

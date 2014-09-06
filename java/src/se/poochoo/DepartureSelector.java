@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
-import se.locutus.db.PositionQuery;
+import se.locutus.Autocomplete;
 import se.locutus.departuredata.StopDepartureData;
 import se.poochoo.comparators.SmartListDataComparator;
 import se.poochoo.proto.Messages.DataSelector;
@@ -17,7 +17,7 @@ import com.google.inject.Inject;
 public class DepartureSelector {
 
   @Inject
-  private PositionQuery positionQuery;
+  private Autocomplete autocomplete;
   @Inject
   private Adapter adapter;
 
@@ -55,7 +55,8 @@ public class DepartureSelector {
     // Sort it.
     Collections.sort(
         list,
-        new SmartListDataComparator(request, positionQuery, debugScore));
+        new SmartListDataComparator(
+            request, autocomplete, debugScore));
     return list;
   }
 }

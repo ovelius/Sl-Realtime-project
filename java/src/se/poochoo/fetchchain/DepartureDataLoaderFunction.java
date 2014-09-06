@@ -45,14 +45,16 @@ public class DepartureDataLoaderFunction implements Function<Integer, StopDepart
   @Override
   public StopDepartureData apply(Integer sid) {
     String data = getData(sid);
+    StopDepartureData previousDepartureData = 
+        cacheProvider.get().getIfValid(
+            sid, Predicates.<StopDepartureData>alwaysFalse());
     StopDepartureData stopDepartureData =
         new StopDepartureData(
             clock,
             sid,
             data,
             metroDepartureRecycleHack,
-            cacheProvider.get().getIfValid(
-                sid, Predicates.<StopDepartureData>alwaysFalse()));
+            previousDepartureData);
     Statistics.report(getClass(), "StopDataCreated");
     return stopDepartureData;
   }

@@ -2,8 +2,8 @@ package se.poochoo;
 
 import java.util.Map;
 
+import se.locutus.Autocomplete;
 import se.locutus.db.PositionMapping;
-import se.locutus.db.PositionQuery;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem.ProximityAssessment;
 import se.poochoo.proto.Messages.SelectionDeviceData;
@@ -21,11 +21,11 @@ public class ProximityCalculator {
   private final SelectionDeviceData.Position position;
   // Avoid calculating distances to the same stop twice, it's expensive.
   private final Map<Long, Float> stopDistances;
-  private final PositionQuery positionQuery;
+  private final Autocomplete autocomplete;
 
   @Inject
-  public ProximityCalculator(SmartRequest request, PositionQuery positionQuery) {
-    this.positionQuery = positionQuery;
+  public ProximityCalculator(SmartRequest request, Autocomplete autocomplete) {
+    this.autocomplete = autocomplete;
     if (request.hasDeviceData() && request.getDeviceData().hasPosition()) {
       this.position = PositionExtractor.fromRequest(request);
       stopDistances = Maps.newHashMap();
@@ -48,7 +48,7 @@ public class ProximityCalculator {
 
   private float getDistanceFromStop(DataSelector selector) {
     if (!stopDistances.containsKey(selector.getSid())) {
-      PositionMapping mapping = positionQuery.getAndVerifyMapping(selector.getSid());
+      PositionMapping mapping = autocomplete.ensureSingleStopExists((int)selector.getSid());
       stopDistances.put(selector.getSid(), mapping.getRealDistance(position.getLat(), position.getLng()));
     }
     return stopDistances.get(selector.getSid());

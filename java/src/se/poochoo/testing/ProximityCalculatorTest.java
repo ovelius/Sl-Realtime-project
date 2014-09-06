@@ -5,12 +5,14 @@ import static org.junit.Assert.assertFalse;
 
 import org.junit.After;
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
 
+import se.locutus.Autocomplete;
+import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
-import se.locutus.db.PositionQuery;
 import se.locutus.db.SQLWrapper;
-import se.locutus.testing.util.TestUtil;
+import se.locutus.testing.util.PooChooTestModule;
 import se.poochoo.ProximityCalculator;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
@@ -20,16 +22,26 @@ import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
 
+import com.google.guiceberry.junit4.GuiceBerryRule;
+import com.google.inject.Inject;
+
 public class ProximityCalculatorTest {
+  @Rule
+  public final GuiceBerryRule guiceBerry =
+      new GuiceBerryRule(PooChooTestModule.class);
+  
   // private static final double DIFF_111M = 0.001;
   private static final double DIFF_1111M = 0.01;
   // private static final double DIFF_3342M = 0.03;
-  private static final long SID = 1002;
+  private static final int SID = 1002;
   private static final double LAT = 59.2924975;
   private static final double LNG = 17.9415941;
 
-  private ProximityCalculator calculator;
-  private PositionQuery positionQuery;
+  @Inject
+  private PositionCache positionCache;
+  @Inject
+  private Autocomplete autocomplete;
+
   private final SmartListData.Builder builder = SmartListData.newBuilder()
       .setSelector(DataSelector.newBuilder()
           .setSid(SID))
@@ -39,12 +51,11 @@ public class ProximityCalculatorTest {
   @Before
   public void setup() {
     SQLWrapper.setDisabled(true);
+    positionCache.put(SID, PositionMapping.createForTest(SID, "Bla", LNG, LAT, 0));
   }
 
   private ProximityCalculator forRequest(SmartRequest request) {
-    positionQuery =
-        TestUtil.forTest(PositionMapping.createForTest(SID, "Bla", LNG, LAT, 0));
-    return new ProximityCalculator(request, positionQuery);
+    return new ProximityCalculator(request, autocomplete);
   }
 
   @After
@@ -64,13 +75,13 @@ public class ProximityCalculatorTest {
   private void assertFilledWith(int secondsLeft, Position position,
       ProximityAssessment proximity) {
     builder.getDisplayItemBuilder().setSecondsLeft(secondsLeft);
-    calculator = forRequest(SmartRequest.newBuilder()
+    ProximityCalculator calculator = forRequest(SmartRequest.newBuilder()
         .setDeviceData(SelectionDeviceData.newBuilder()
             .setPosition(position)).build());
     builder.getDisplayItemBuilder().clearProximityAssessment();
     calculator.attachProximityDataToItem(builder);
     if (proximity != null) {
-      float distance = positionQuery.getAndVerifyMapping(SID).getRealDistance(
+      float distance = autocomplete.ensureSingleStopExists(SID).getRealDistance(
           position.getLat(), position.getLng());
       float speed = distance / builder.getDisplayItem().getSecondsLeft();
       assertEquals(

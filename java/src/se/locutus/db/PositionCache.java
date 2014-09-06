@@ -24,7 +24,7 @@ public class PositionCache {
   // The cache for departure search queries, "178 M" -> sid:s.
   private final LoadingCache<String, ImmutableSet<Long>> searchByDepartureNameCache;
   // The cache for position -> sid:s.
-  private final LoadingCache<SelectionDeviceData.Position, ImmutableSet<Long>> boxCache;
+  private final LoadingCache<SelectionDeviceData.Position, ImmutableSet<Long>> positionSearchCache;
 
   @Inject
   public PositionCache(
@@ -40,7 +40,7 @@ public class PositionCache {
     searchByDepartureNameCache = CacheBuilder.newBuilder()
         .expireAfterWrite(3, TimeUnit.DAYS)
         .build(stopByDepartureNameLoader);
-    boxCache = CacheBuilder.newBuilder()
+    positionSearchCache = CacheBuilder.newBuilder()
         .expireAfterWrite(3, TimeUnit.DAYS)
         .build(stopByPostionLoader);
 
@@ -95,6 +95,10 @@ public class PositionCache {
   }
 
   public ImmutableSet<Long> getSearchByPostion(SelectionDeviceData.Position position) {
-    return boxCache.getUnchecked(position);
+    return positionSearchCache.getUnchecked(position);
+  }
+
+  public Cache<Long, PositionMapping> getCache() {
+    return cache;
   }
 }

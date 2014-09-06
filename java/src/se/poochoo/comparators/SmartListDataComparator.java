@@ -2,8 +2,8 @@ package se.poochoo.comparators;
 
 import java.util.Comparator;
 
+import se.locutus.Autocomplete;
 import se.locutus.db.PositionMapping;
-import se.locutus.db.PositionQuery;
 import se.poochoo.RankedStop;
 import se.poochoo.SelectionTypeMap;
 import se.poochoo.VariableValues;
@@ -27,18 +27,18 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
   private final SelectionDeviceData deviceData;
   private final SearchQuery searchQuery;
   private boolean keepScore = false;
-  private final PositionQuery positionQuery;
+  private final Autocomplete autocomplete;
 
   @Inject
   public SmartListDataComparator(
       SmartRequest request,
-      PositionQuery positionQuery,
+      Autocomplete autocomplete,
       boolean keepScore) {
     selectionTypeMap = new SelectionTypeMap(request.getUserSelection());
     this.deviceData = request.getDeviceData();
     this.keepScore = keepScore;
     this.searchQuery = request.getSearchQuery();
-    this.positionQuery = positionQuery;
+    this.autocomplete = autocomplete;
   }
 
   private void addScoreDebug(Score.Builder score, ScoreType type, int value) {
@@ -104,7 +104,7 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
 
   private int score(SmartListData.Builder record) {
     long sid = record.getSelector().getSid();
-    PositionMapping mapping = positionQuery.getAndVerifyMapping(sid);
+    PositionMapping mapping = autocomplete.ensureSingleStopExists((int)sid);
 
     Score.Builder scoreBuilder = keepScore ? Score.newBuilder() : null;
 

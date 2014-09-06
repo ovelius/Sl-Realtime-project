@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
-import se.locutus.db.PositionQuery;
+import se.locutus.Autocomplete;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
@@ -38,7 +38,7 @@ public class SmartRequestHandler {
   private final StopSelector stopSelector;
   private final DepartureFetcher departureFetcher;
   private final DepartureSelector departureSelector;
-  private final PositionQuery postionQuery;
+  private final Autocomplete autocomplete;
   private final TimedDataSample minuteSamples;
 
   @Inject
@@ -46,14 +46,14 @@ public class SmartRequestHandler {
       StopSelector stopSelector,
       DepartureFetcher departureFetcher,
       DepartureSelector departureSelector,
-      PositionQuery postionQuery,
+      Autocomplete autocomplete,
       Clock clock) {
     this.stopSelector = stopSelector;
     this.departureFetcher = departureFetcher;
     this.departureSelector = departureSelector;
     minuteSamples = new TimedDataSample(
         clock, 120, TimeUnit.MINUTES.toMillis(1));
-    this.postionQuery = postionQuery;
+    this.autocomplete = autocomplete;
   }
 
   public SmartResponse handle(SmartRequest request) {
@@ -103,7 +103,7 @@ public class SmartRequestHandler {
     List<SmartListData.Builder> sortedListData = departureSelector.selectFromDepartures(
         allDepartures, request, debug); 
 
-    ProximityCalculator proximityCalculator = new  ProximityCalculator(request, postionQuery);
+    ProximityCalculator proximityCalculator = new ProximityCalculator(request, autocomplete);
 
     // Finally build the response.
     Set<DataSelector> uniqueSelectors = Sets.newHashSet();
