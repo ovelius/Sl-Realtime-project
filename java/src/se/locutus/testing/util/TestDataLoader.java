@@ -3,6 +3,8 @@ package se.locutus.testing.util;
 import java.net.URI;
 import java.util.List;
 
+import se.locutus.GenericDataLoadingCache;
+import se.locutus.departuredata.StopDepartureData;
 import se.locutus.util.Debug;
 
 import com.google.common.base.Function;
@@ -16,11 +18,18 @@ import com.google.inject.Singleton;
 public class TestDataLoader implements Function<URI, String> {
   @Inject
   private TestClock clock;
+  @Inject
+  private GenericDataLoadingCache<Integer, StopDepartureData> cache;
 
   private final List<String> nextFromFile = Lists.newArrayList();
 
   public void addResponseFile(String fileName) {
+    cache.clear();
     nextFromFile.add(fileName);
+  }
+
+  public boolean hasResponses() {
+    return !nextFromFile.isEmpty();
   }
 
   @Override

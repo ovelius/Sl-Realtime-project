@@ -86,4 +86,8 @@ public class GenericDataLoadingCache<K, V> {
     }
     return null;
   }
+
+  public void clear() {
+    cache.clear();
+  }
 }

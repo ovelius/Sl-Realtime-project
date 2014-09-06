@@ -1,6 +1,8 @@
 package se.locutus.testing;
 
-import static org.junit.Assert.assertEquals;
+import static org.hamcrest.CoreMatchers.is;
+import static org.junit.Assert.assertThat;
+import static se.locutus.testing.util.RequestDataWrapperMatcher.requestData;
 
 import java.io.IOException;
 import java.net.DatagramPacket;
@@ -20,7 +22,9 @@ public class UdpProtoSocketTestProtoParsing extends UdpProtoSocketTest {
     socket.send(packet);
 
     RequestDataWrapper receivedData = udpTransport.getNextRequest();
-    assertEquals(buildRequestWrapper(socket.getLocalAddress().getAddress(), data), receivedData);
+
+    assertThat(receivedData,
+        is(requestData(buildRequestWrapper(socket.getLocalAddress().getAddress(), data))));
   }
 
   @Test
@@ -31,7 +35,8 @@ public class UdpProtoSocketTestProtoParsing extends UdpProtoSocketTest {
     socket.send(packet);
 
     RequestDataWrapper receivedData = udpTransport.getNextRequest();
-    assertEquals(buildRequestWrapper(socket.getLocalAddress().getAddress(), data), receivedData);
+    assertThat(receivedData,
+        is(requestData(buildRequestWrapper(socket.getLocalAddress().getAddress(), data))));
   }
 
   @Test
@@ -48,6 +53,7 @@ public class UdpProtoSocketTestProtoParsing extends UdpProtoSocketTest {
     socket.send(packet);
 
     RequestDataWrapper receivedData = udpTransport.getNextRequest();
-    assertEquals(buildRequestWrapper(socket.getLocalAddress().getAddress(), data), receivedData);
+    assertThat(receivedData,
+        is(requestData(buildRequestWrapper(socket.getLocalAddress().getAddress(), data))));
   }
 }
