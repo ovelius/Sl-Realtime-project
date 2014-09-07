@@ -23,7 +23,7 @@ import se.poochoo.proto.Messages;
 /**
  * Created by Erik on 2013-12-08.
  */
-public class ReminderHelper extends BroadcastReceiver {
+public class ReminderHelper {
 
     public static final Map<Messages.ListItem.ProximityAssessment, Integer> PROXIMITY_MESSAGES =
             new HashMap<Messages.ListItem.ProximityAssessment, Integer>();
@@ -34,23 +34,12 @@ public class ReminderHelper extends BroadcastReceiver {
         PROXIMITY_MESSAGES.put(Messages.ListItem.ProximityAssessment.STAY_PUT, R.string.proximityRelax);
     }
 
-    private static final String INTENT_EXTRA_SELECTOR_ID = "SelectorId";
-    private static final Map<Integer, ReminderTask> tasks = new HashMap<Integer, ReminderTask>();
     static final long UPDATE_NOTIFICATION_INTERVAL = 30000;
+    static final long UPDATE_NOTIFICATION_DELAY = 100;
 
-    public static boolean hasActiveNotification(Messages.DataSelector selector) {
-        ReminderTask task = tasks.get(selector.hashCode());
-        if (task != null) {
-            return task.isActive();
-        }
-        return false;
-    }
-
-    static String buildTitle(Context context, Messages.ListItem listItem, long loadTime) {
-        int loadTimeDiffSeconds = (int)((System.currentTimeMillis() - loadTime) / 1000);
-        int secondsLeft = listItem.getSecondsLeft() - loadTimeDiffSeconds;
+    static String buildTitle(Context context, Messages.ListItem listItem) {
         String departureTime = buildTickedDepartureTime(
-                context, listItem.getDepartureTime(), secondsLeft);
+                context, listItem.getDepartureTime(), listItem.getSecondsLeft());
         return departureTime + " " + listItem.getDepartureName();
     }
 
@@ -81,21 +70,6 @@ public class ReminderHelper extends BroadcastReceiver {
         return currentDepartureText;
     }
 
-    public static void scheduleReminderFor(
-            Context context,
-            Messages.SmartListData listDataItem,
-            int departsInSeconds,
-            long loadTime) {
-        showNotificationFor(context, listDataItem, loadTime, false);
-        ReminderTask current = tasks.get(listDataItem.getSelector().hashCode());
-        if (current != null && current.isActive()) {
-            current.cancel();
-            cancelNotification(context, listDataItem.getSelector());
-        }
-        tasks.put(listDataItem.getSelector().hashCode(),
-                new ReminderTask(context, listDataItem, loadTime, departsInSeconds));
-    }
-
     static void showErrorNotification(Context context, Messages.SmartListData listDataItem) {
         Messages.ListItem displayItem = listDataItem.getDisplayItem();
         String title = buildErrorTitle(listDataItem.getDisplayItem());
@@ -121,16 +95,18 @@ public class ReminderHelper extends BroadcastReceiver {
     }
 
     static PendingIntent cancelIntent(Context context, Messages.DataSelector selector) {
-        Intent intent = new Intent(context , ReminderHelper.class);
-        intent.putExtra(INTENT_EXTRA_SELECTOR_ID, selector.hashCode());
-        return PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_CANCEL_CURRENT);
+        Intent intent = new Intent(context , ReminderService.class);
+        intent.putExtra(ReminderService.REMOVE_NOTIFICATION_KEY,
+                selector.getSid() + "_" + selector.getResourceHash());
+        return PendingIntent.getService(
+                context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
     }
 
     static void showNotificationFor(
-            Context context, Messages.SmartListData listDataItem, long loadTime,
+            Context context, Messages.SmartListData listDataItem,
             boolean showActionMessage) {
         Messages.ListItem displayItem = listDataItem.getDisplayItem();
-        String title = buildTitle(context, displayItem, loadTime);
+        String title = buildTitle(context, displayItem);
         String textContent = buildTextContent(context, displayItem);
 
         NotificationManager mNotificationManager = (NotificationManager)context.getSystemService(
@@ -168,12 +144,4 @@ public class ReminderHelper extends BroadcastReceiver {
         mNotificationManager.cancel(dataSelector.hashCode());
     }
 
-    @Override
-    public void onReceive(Context context, Intent intent) {
-        int selectorId = intent.getIntExtra(INTENT_EXTRA_SELECTOR_ID, 0);
-        ReminderTask task = tasks.get(selectorId);
-        if (task != null) {
-            task.cancel();
-        }
-    }
 }
