@@ -132,7 +132,7 @@ public class PooChooRankingTest {
        //.setDebug(true) TODO
        .addExplicitSelector(DataSelector.newBuilder()
            .setSid(9302)
-           .setResourceHash(1446554266));
+           .setResourceHash("179 Sollentuna station".hashCode()));
 
     SmartResponse response = getResponse(request.build());
     assertNotNull(response);
@@ -149,6 +149,37 @@ public class PooChooRankingTest {
             .setTrafficType(TrafficType.BUS)
             .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.BUS_COLOR_BLUE))
             .setSecondsLeft(157)
+            .build(),
+        responseItems.get(0).getDisplayItem());
+  }
+
+  @Test
+  public void testExplicitMetroSelection() {
+    loader.addResponseFile("./testdata/realtimedepartures9302.json");
+
+    SmartRequest.Builder request = buildStandardSmartRequest();
+       request.setDeviceData(SelectionDeviceData.getDefaultInstance())
+       //.setDebug(true) TODO
+       .addExplicitSelector(DataSelector.newBuilder()
+           .setSid(9302)
+           .setResourceHash("11 Kungsträdgården".hashCode()));
+
+    SmartResponse response = getResponse(request.build());
+    assertNotNull(response);
+    System.err.println(response.toString());
+
+    List<SmartListData> responseItems = response.getListDataList();
+    assertTrue(responseItems.size() > 0);
+    assertEquals(
+        ListItem.newBuilder()
+            .setDepartureTime("28 min")
+            .setDepartureName("11 Kungsträdgården")
+            .setStopName("Kista")
+            .setRealtime(false)
+            .setTrafficType(TrafficType.METRO)
+            .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.METRO_COLOR_BLUE))
+            .setSecondsLeft(1680)
+            .setDepartureMessage("11  Kungsträdg.   02:00           11  Kungsträdg.   02:30")
             .build(),
         responseItems.get(0).getDisplayItem());
   }

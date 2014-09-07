@@ -12,6 +12,7 @@ import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
 
+import com.google.common.collect.ImmutableSet;
 import com.google.inject.Inject;
 
 public class DepartureSelector {
@@ -26,12 +27,16 @@ public class DepartureSelector {
 
   private void filterByExplicitList(List<DataSelector> selectors, List<SmartListData.Builder> list) {
     // Filter away stuff we don't want.
+    ImmutableSet.Builder<DataSelector> requestedSelectorsBuilder = ImmutableSet.builder();
+    for (DataSelector inputSelector : selectors) {
+      requestedSelectorsBuilder.add(inputSelector.toBuilder().clearMetro().build());
+    }
+    ImmutableSet<DataSelector> requestedSelectors = requestedSelectorsBuilder.build();
     for (int i = list.size() - 1; i >= 0; i--) {
       SmartListData.Builder listItem = list.get(i);
-      for (DataSelector selector : selectors) {
-        if (!listItem.getSelector().equals(selector)) {
-          list.remove(i);
-        }
+      DataSelector itemSelector = listItem.getSelector().toBuilder().clearMetro().build();
+      if (!requestedSelectors.contains(itemSelector)) {
+        list.remove(i);
       }
     }
   }
