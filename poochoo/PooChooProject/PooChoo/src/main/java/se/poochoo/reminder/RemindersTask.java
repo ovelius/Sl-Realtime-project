@@ -4,6 +4,7 @@ import android.content.SharedPreferences;
 import android.preference.PreferenceManager;
 import android.util.Log;
 
+import java.util.HashMap;
 import java.util.TimerTask;
 
 import se.poochoo.LocationHelper;
@@ -16,7 +17,11 @@ import se.poochoo.proto.Messages;
 public class RemindersTask extends TimerTask {
     private static final String LOGTAG = ReminderService.class.getSimpleName();
     private static final int AUTO_CORRECTION_SECONDS_THRESHOLD = 80;
+    private static final long FAILED_LOAD_TIME_ERROR_NOTIFICATION_MS = 80*1000;
     private final ReminderService service;
+    private HashMap<String, Messages.ListItem.ProximityAssessment> currentProximityAssessments =
+            new HashMap<String, Messages.ListItem.ProximityAssessment>();
+    private long lastSuccessFulLoad = 0;
 
     public RemindersTask(ReminderService service) {
         this.service = service;
@@ -62,7 +67,18 @@ public class RemindersTask extends TimerTask {
             if (data != null) {
                 // We got some data corresponding to our tracked departure. Update the notification.
                 setExpireTime(key, data.getDisplayItem().getSecondsLeft());
-                ReminderHelper.showNotificationFor(service, data, true);
+                ReminderHelper.showNotificationFor(
+                        service,
+                        data,
+                        // Maybe it's time to start walking towards the stop?
+                        assessmentHasChanged(key, data.getDisplayItem().getProximityAssessment()));
+            }
+        } else {
+            // For some reason we couldn't load data from the network.
+            if (System.currentTimeMillis() - lastSuccessFulLoad > FAILED_LOAD_TIME_ERROR_NOTIFICATION_MS) {
+                // Some time has passed, let's not show old data to the user...
+                // TODO: Make errors work again.
+                // ReminderHelper.showErrorNotification(service, selector);
             }
         }
     }
@@ -77,12 +93,16 @@ public class RemindersTask extends TimerTask {
     }
     private Messages.SmartResponse loadFromNetwork(Messages.DataSelector selector) {
         Messages.SmartRequest.Builder requestBuilder = Messages.SmartRequest.newBuilder()
+                .setRequestHeader(Messages.SmartRequestHeader.newBuilder()
+                        .setApi(service.getApiVersion())
+                        .setClientId(Messages.SmartRequestHeader.ClientId.ANDROID))
                 .addExplicitSelector(selector);
         LocationHelper.addLocationToRequestStatic(requestBuilder.getDeviceDataBuilder());
         Messages.SmartResponse response = null;
         try {
             response = NetworkInterface.provider.get(service, false)
                     .sendRequestSynchronous(requestBuilder);
+            lastSuccessFulLoad = System.currentTimeMillis();
         } catch (NetworkInterface.NetworkException exception) {
             Log.e(LOGTAG, "Error loading data", exception);
         }
@@ -115,5 +135,18 @@ public class RemindersTask extends TimerTask {
                 .edit()
                 .putLong(key + ReminderService.EXPIRE_TIME, newExpireTime)
                 .apply();
+    }
+
+    /**
+     * Figure out if the ProximityAssessment has changed compared to our stored one.
+     */
+    private boolean assessmentHasChanged(String key, Messages.ListItem.ProximityAssessment assessment) {
+        Messages.ListItem.ProximityAssessment current = currentProximityAssessments.get(key);
+        // Nope still the same.
+        if (assessment.equals(current)) {
+            return false;
+        }
+        currentProximityAssessments.put(key, assessment);
+        return true;
     }
 }

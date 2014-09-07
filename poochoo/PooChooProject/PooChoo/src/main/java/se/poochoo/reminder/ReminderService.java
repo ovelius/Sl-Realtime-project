@@ -15,6 +15,7 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 import se.poochoo.LocationHelper;
+import se.poochoo.net.NetworkInterface;
 import se.poochoo.proto.Messages;
 
 /**
@@ -34,8 +35,16 @@ public class ReminderService extends Service {
     private static final String[] ALL_KEYS = new String[] {
             SID, REMINDER_HASH, EXPIRE_TIME};
 
+    private int apiVersion;
+
     // Timer executed to update notifications.
     private Timer timer;
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        apiVersion = NetworkInterface.getApiVersion(this);
+    }
 
     /**
      * This service may be invoke in three modes.
@@ -179,5 +188,9 @@ public class ReminderService extends Service {
 
     public Set<String> getMutableReminderKeys() {
         return new HashSet<String>(getReminderKeys());
+    }
+
+    public int getApiVersion() {
+        return apiVersion;
     }
 }

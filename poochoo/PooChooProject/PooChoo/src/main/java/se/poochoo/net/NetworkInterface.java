@@ -54,7 +54,7 @@ public class NetworkInterface extends Thread {
     };
     public static InterfaceProvider provider = defaultProvider;
 
-    private static int getApiVersion(Context context) {
+    public static int getApiVersion(Context context) {
         PackageInfo pInfo = null;
         try {
             pInfo = context.getPackageManager().getPackageInfo(

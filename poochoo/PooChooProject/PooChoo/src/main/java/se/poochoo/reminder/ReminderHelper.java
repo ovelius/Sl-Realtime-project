@@ -70,28 +70,14 @@ public class ReminderHelper {
         return currentDepartureText;
     }
 
-    static void showErrorNotification(Context context, Messages.SmartListData listDataItem) {
-        Messages.ListItem displayItem = listDataItem.getDisplayItem();
-        String title = buildErrorTitle(listDataItem.getDisplayItem());
-        String textContent = buildTextContent(context, displayItem);
-
+    static void showErrorNotification(Context context, Messages.DataSelector selector) {
         NotificationManager mNotificationManager = (NotificationManager)context.getSystemService(
                 Context.NOTIFICATION_SERVICE);
-        Intent intent = new Intent(context, DialogActivity.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        intent.putExtra(DialogActivity.SMART_LIST_DATA_EXTRA, listDataItem.toByteArray());
-
-        PendingIntent contentIntent = PendingIntent.getActivity(
-                context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | Notification.FLAG_ONGOING_EVENT);
         Notification not = new Notification.Builder(context)
                 .setSmallIcon(R.drawable.icon_error_server)
-                .setContentTitle(title)
-                .setDeleteIntent(cancelIntent(context, listDataItem.getSelector()))
-                .setContentIntent(contentIntent)
                 .setTicker(context.getText(R.string.errorTextTimeout))
-                .setContentText(textContent)
                 .getNotification();
-        mNotificationManager.notify(listDataItem.getSelector().hashCode(), not);
+        mNotificationManager.notify(selector.hashCode(), not);
     }
 
     static PendingIntent cancelIntent(Context context, Messages.DataSelector selector) {
