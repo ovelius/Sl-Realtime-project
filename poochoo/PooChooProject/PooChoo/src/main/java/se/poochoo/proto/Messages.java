@@ -216,6 +216,57 @@ public final class Messages {
       return super.writeReplace();
     }
     
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.poochoo.proto.Messages.SmartRequestHeader)) {
+        return super.equals(obj);
+      }
+      se.poochoo.proto.Messages.SmartRequestHeader other = (se.poochoo.proto.Messages.SmartRequestHeader) obj;
+      
+      boolean result = true;
+      result = result && (hasApi() == other.hasApi());
+      if (hasApi()) {
+        result = result && (getApi()
+            == other.getApi());
+      }
+      result = result && (hasId() == other.hasId());
+      if (hasId()) {
+        result = result && (getId()
+            == other.getId());
+      }
+      result = result && (hasClientId() == other.hasClientId());
+      if (hasClientId()) {
+        result = result &&
+            (getClientId() == other.getClientId());
+      }
+      result = result &&
+          getUnknownFields().equals(other.getUnknownFields());
+      return result;
+    }
+    
+    @java.lang.Override
+    public int hashCode() {
+      int hash = 41;
+      hash = (19 * hash) + getDescriptorForType().hashCode();
+      if (hasApi()) {
+        hash = (37 * hash) + API_FIELD_NUMBER;
+        hash = (53 * hash) + getApi();
+      }
+      if (hasId()) {
+        hash = (37 * hash) + ID_FIELD_NUMBER;
+        hash = (53 * hash) + getId();
+      }
+      if (hasClientId()) {
+        hash = (37 * hash) + CLIENTID_FIELD_NUMBER;
+        hash = (53 * hash) + hashEnum(getClientId());
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      return hash;
+    }
+    
     public static se.poochoo.proto.Messages.SmartRequestHeader parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -555,9 +606,9 @@ public final class Messages {
     boolean hasResourceHash();
     int getResourceHash();
     
-    // optional bool metro = 3;
-    boolean hasMetro();
-    boolean getMetro();
+    // optional bool metro = 3 [deprecated = true];
+    @java.lang.Deprecated boolean hasMetro();
+    @java.lang.Deprecated boolean getMetro();
   }
   public static final class DataSelector extends
       com.google.protobuf.GeneratedMessage
@@ -608,13 +659,13 @@ public final class Messages {
       return resourceHash_;
     }
     
-    // optional bool metro = 3;
+    // optional bool metro = 3 [deprecated = true];
     public static final int METRO_FIELD_NUMBER = 3;
     private boolean metro_;
-    public boolean hasMetro() {
+    @java.lang.Deprecated public boolean hasMetro() {
       return ((bitField0_ & 0x00000004) == 0x00000004);
     }
-    public boolean getMetro() {
+    @java.lang.Deprecated public boolean getMetro() {
       return metro_;
     }
     
@@ -675,6 +726,57 @@ public final class Messages {
     protected java.lang.Object writeReplace()
         throws java.io.ObjectStreamException {
       return super.writeReplace();
+    }
+    
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.poochoo.proto.Messages.DataSelector)) {
+        return super.equals(obj);
+      }
+      se.poochoo.proto.Messages.DataSelector other = (se.poochoo.proto.Messages.DataSelector) obj;
+      
+      boolean result = true;
+      result = result && (hasSid() == other.hasSid());
+      if (hasSid()) {
+        result = result && (getSid()
+            == other.getSid());
+      }
+      result = result && (hasResourceHash() == other.hasResourceHash());
+      if (hasResourceHash()) {
+        result = result && (getResourceHash()
+            == other.getResourceHash());
+      }
+      result = result && (hasMetro() == other.hasMetro());
+      if (hasMetro()) {
+        result = result && (getMetro()
+            == other.getMetro());
+      }
+      result = result &&
+          getUnknownFields().equals(other.getUnknownFields());
+      return result;
+    }
+    
+    @java.lang.Override
+    public int hashCode() {
+      int hash = 41;
+      hash = (19 * hash) + getDescriptorForType().hashCode();
+      if (hasSid()) {
+        hash = (37 * hash) + SID_FIELD_NUMBER;
+        hash = (53 * hash) + hashLong(getSid());
+      }
+      if (hasResourceHash()) {
+        hash = (37 * hash) + RESOURCEHASH_FIELD_NUMBER;
+        hash = (53 * hash) + getResourceHash();
+      }
+      if (hasMetro()) {
+        hash = (37 * hash) + METRO_FIELD_NUMBER;
+        hash = (53 * hash) + hashBoolean(getMetro());
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      return hash;
     }
     
     public static se.poochoo.proto.Messages.DataSelector parseFrom(
@@ -964,21 +1066,21 @@ public final class Messages {
         return this;
       }
       
-      // optional bool metro = 3;
+      // optional bool metro = 3 [deprecated = true];
       private boolean metro_ ;
-      public boolean hasMetro() {
+      @java.lang.Deprecated public boolean hasMetro() {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
-      public boolean getMetro() {
+      @java.lang.Deprecated public boolean getMetro() {
         return metro_;
       }
-      public Builder setMetro(boolean value) {
+      @java.lang.Deprecated public Builder setMetro(boolean value) {
         bitField0_ |= 0x00000004;
         metro_ = value;
         onChanged();
         return this;
       }
-      public Builder clearMetro() {
+      @java.lang.Deprecated public Builder clearMetro() {
         bitField0_ = (bitField0_ & ~0x00000004);
         metro_ = false;
         onChanged();
@@ -1203,6 +1305,66 @@ public final class Messages {
       protected java.lang.Object writeReplace()
           throws java.io.ObjectStreamException {
         return super.writeReplace();
+      }
+      
+      @java.lang.Override
+      public boolean equals(final java.lang.Object obj) {
+        if (obj == this) {
+         return true;
+        }
+        if (!(obj instanceof se.poochoo.proto.Messages.SelectionDeviceData.Position)) {
+          return super.equals(obj);
+        }
+        se.poochoo.proto.Messages.SelectionDeviceData.Position other = (se.poochoo.proto.Messages.SelectionDeviceData.Position) obj;
+        
+        boolean result = true;
+        result = result && (hasLat() == other.hasLat());
+        if (hasLat()) {
+          result = result && (Double.doubleToLongBits(getLat())    == Double.doubleToLongBits(other.getLat()));
+        }
+        result = result && (hasLng() == other.hasLng());
+        if (hasLng()) {
+          result = result && (Double.doubleToLongBits(getLng())    == Double.doubleToLongBits(other.getLng()));
+        }
+        result = result && (hasAccuracy() == other.hasAccuracy());
+        if (hasAccuracy()) {
+          result = result && (getAccuracy()
+              == other.getAccuracy());
+        }
+        result = result && (hasTime() == other.hasTime());
+        if (hasTime()) {
+          result = result && (getTime()
+              == other.getTime());
+        }
+        result = result &&
+            getUnknownFields().equals(other.getUnknownFields());
+        return result;
+      }
+      
+      @java.lang.Override
+      public int hashCode() {
+        int hash = 41;
+        hash = (19 * hash) + getDescriptorForType().hashCode();
+        if (hasLat()) {
+          hash = (37 * hash) + LAT_FIELD_NUMBER;
+          hash = (53 * hash) + hashLong(
+              Double.doubleToLongBits(getLat()));
+        }
+        if (hasLng()) {
+          hash = (37 * hash) + LNG_FIELD_NUMBER;
+          hash = (53 * hash) + hashLong(
+              Double.doubleToLongBits(getLng()));
+        }
+        if (hasAccuracy()) {
+          hash = (37 * hash) + ACCURACY_FIELD_NUMBER;
+          hash = (53 * hash) + getAccuracy();
+        }
+        if (hasTime()) {
+          hash = (37 * hash) + TIME_FIELD_NUMBER;
+          hash = (53 * hash) + hashLong(getTime());
+        }
+        hash = (29 * hash) + getUnknownFields().hashCode();
+        return hash;
       }
       
       public static se.poochoo.proto.Messages.SelectionDeviceData.Position parseFrom(
@@ -1663,6 +1825,45 @@ public final class Messages {
     protected java.lang.Object writeReplace()
         throws java.io.ObjectStreamException {
       return super.writeReplace();
+    }
+    
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.poochoo.proto.Messages.SelectionDeviceData)) {
+        return super.equals(obj);
+      }
+      se.poochoo.proto.Messages.SelectionDeviceData other = (se.poochoo.proto.Messages.SelectionDeviceData) obj;
+      
+      boolean result = true;
+      result = result && (hasPosition() == other.hasPosition());
+      if (hasPosition()) {
+        result = result && getPosition()
+            .equals(other.getPosition());
+      }
+      result = result && getPreviousPositionList()
+          .equals(other.getPreviousPositionList());
+      result = result &&
+          getUnknownFields().equals(other.getUnknownFields());
+      return result;
+    }
+    
+    @java.lang.Override
+    public int hashCode() {
+      int hash = 41;
+      hash = (19 * hash) + getDescriptorForType().hashCode();
+      if (hasPosition()) {
+        hash = (37 * hash) + POSITION_FIELD_NUMBER;
+        hash = (53 * hash) + getPosition().hashCode();
+      }
+      if (getPreviousPositionCount() > 0) {
+        hash = (37 * hash) + PREVIOUSPOSITION_FIELD_NUMBER;
+        hash = (53 * hash) + getPreviousPositionList().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      return hash;
     }
     
     public static se.poochoo.proto.Messages.SelectionDeviceData parseFrom(
@@ -2384,6 +2585,42 @@ public final class Messages {
     protected java.lang.Object writeReplace()
         throws java.io.ObjectStreamException {
       return super.writeReplace();
+    }
+    
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.poochoo.proto.Messages.SelectionUserData)) {
+        return super.equals(obj);
+      }
+      se.poochoo.proto.Messages.SelectionUserData other = (se.poochoo.proto.Messages.SelectionUserData) obj;
+      
+      boolean result = true;
+      result = result && getPromotionsList()
+          .equals(other.getPromotionsList());
+      result = result && getDemotionsList()
+          .equals(other.getDemotionsList());
+      result = result &&
+          getUnknownFields().equals(other.getUnknownFields());
+      return result;
+    }
+    
+    @java.lang.Override
+    public int hashCode() {
+      int hash = 41;
+      hash = (19 * hash) + getDescriptorForType().hashCode();
+      if (getPromotionsCount() > 0) {
+        hash = (37 * hash) + PROMOTIONS_FIELD_NUMBER;
+        hash = (53 * hash) + getPromotionsList().hashCode();
+      }
+      if (getDemotionsCount() > 0) {
+        hash = (37 * hash) + DEMOTIONS_FIELD_NUMBER;
+        hash = (53 * hash) + getDemotionsList().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      return hash;
     }
     
     public static se.poochoo.proto.Messages.SelectionUserData parseFrom(
@@ -3118,9 +3355,9 @@ public final class Messages {
       boolean hasResourceHash();
       int getResourceHash();
       
-      // optional bool metro = 2;
-      boolean hasMetro();
-      boolean getMetro();
+      // optional bool metro = 2 [deprecated = true];
+      @java.lang.Deprecated boolean hasMetro();
+      @java.lang.Deprecated boolean getMetro();
       
       // optional int32 multiplier = 3;
       boolean hasMultiplier();
@@ -3165,13 +3402,13 @@ public final class Messages {
         return resourceHash_;
       }
       
-      // optional bool metro = 2;
+      // optional bool metro = 2 [deprecated = true];
       public static final int METRO_FIELD_NUMBER = 2;
       private boolean metro_;
-      public boolean hasMetro() {
+      @java.lang.Deprecated public boolean hasMetro() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
-      public boolean getMetro() {
+      @java.lang.Deprecated public boolean getMetro() {
         return metro_;
       }
       
@@ -3242,6 +3479,57 @@ public final class Messages {
       protected java.lang.Object writeReplace()
           throws java.io.ObjectStreamException {
         return super.writeReplace();
+      }
+      
+      @java.lang.Override
+      public boolean equals(final java.lang.Object obj) {
+        if (obj == this) {
+         return true;
+        }
+        if (!(obj instanceof se.poochoo.proto.Messages.StopDataSelector.DepartureDataSelector)) {
+          return super.equals(obj);
+        }
+        se.poochoo.proto.Messages.StopDataSelector.DepartureDataSelector other = (se.poochoo.proto.Messages.StopDataSelector.DepartureDataSelector) obj;
+        
+        boolean result = true;
+        result = result && (hasResourceHash() == other.hasResourceHash());
+        if (hasResourceHash()) {
+          result = result && (getResourceHash()
+              == other.getResourceHash());
+        }
+        result = result && (hasMetro() == other.hasMetro());
+        if (hasMetro()) {
+          result = result && (getMetro()
+              == other.getMetro());
+        }
+        result = result && (hasMultiplier() == other.hasMultiplier());
+        if (hasMultiplier()) {
+          result = result && (getMultiplier()
+              == other.getMultiplier());
+        }
+        result = result &&
+            getUnknownFields().equals(other.getUnknownFields());
+        return result;
+      }
+      
+      @java.lang.Override
+      public int hashCode() {
+        int hash = 41;
+        hash = (19 * hash) + getDescriptorForType().hashCode();
+        if (hasResourceHash()) {
+          hash = (37 * hash) + RESOURCEHASH_FIELD_NUMBER;
+          hash = (53 * hash) + getResourceHash();
+        }
+        if (hasMetro()) {
+          hash = (37 * hash) + METRO_FIELD_NUMBER;
+          hash = (53 * hash) + hashBoolean(getMetro());
+        }
+        if (hasMultiplier()) {
+          hash = (37 * hash) + MULTIPLIER_FIELD_NUMBER;
+          hash = (53 * hash) + getMultiplier();
+        }
+        hash = (29 * hash) + getUnknownFields().hashCode();
+        return hash;
       }
       
       public static se.poochoo.proto.Messages.StopDataSelector.DepartureDataSelector parseFrom(
@@ -3510,21 +3798,21 @@ public final class Messages {
           return this;
         }
         
-        // optional bool metro = 2;
+        // optional bool metro = 2 [deprecated = true];
         private boolean metro_ ;
-        public boolean hasMetro() {
+        @java.lang.Deprecated public boolean hasMetro() {
           return ((bitField0_ & 0x00000002) == 0x00000002);
         }
-        public boolean getMetro() {
+        @java.lang.Deprecated public boolean getMetro() {
           return metro_;
         }
-        public Builder setMetro(boolean value) {
+        @java.lang.Deprecated public Builder setMetro(boolean value) {
           bitField0_ |= 0x00000002;
           metro_ = value;
           onChanged();
           return this;
         }
-        public Builder clearMetro() {
+        @java.lang.Deprecated public Builder clearMetro() {
           bitField0_ = (bitField0_ & ~0x00000002);
           metro_ = false;
           onChanged();
@@ -3644,6 +3932,45 @@ public final class Messages {
     protected java.lang.Object writeReplace()
         throws java.io.ObjectStreamException {
       return super.writeReplace();
+    }
+    
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.poochoo.proto.Messages.StopDataSelector)) {
+        return super.equals(obj);
+      }
+      se.poochoo.proto.Messages.StopDataSelector other = (se.poochoo.proto.Messages.StopDataSelector) obj;
+      
+      boolean result = true;
+      result = result && (hasSid() == other.hasSid());
+      if (hasSid()) {
+        result = result && (getSid()
+            == other.getSid());
+      }
+      result = result && getDepartureDataSelectorList()
+          .equals(other.getDepartureDataSelectorList());
+      result = result &&
+          getUnknownFields().equals(other.getUnknownFields());
+      return result;
+    }
+    
+    @java.lang.Override
+    public int hashCode() {
+      int hash = 41;
+      hash = (19 * hash) + getDescriptorForType().hashCode();
+      if (hasSid()) {
+        hash = (37 * hash) + SID_FIELD_NUMBER;
+        hash = (53 * hash) + hashLong(getSid());
+      }
+      if (getDepartureDataSelectorCount() > 0) {
+        hash = (37 * hash) + DEPARTUREDATASELECTOR_FIELD_NUMBER;
+        hash = (53 * hash) + getDepartureDataSelectorList().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      return hash;
     }
     
     public static se.poochoo.proto.Messages.StopDataSelector parseFrom(
@@ -4218,6 +4545,39 @@ public final class Messages {
       return super.writeReplace();
     }
     
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.poochoo.proto.Messages.SmartResponseHeader)) {
+        return super.equals(obj);
+      }
+      se.poochoo.proto.Messages.SmartResponseHeader other = (se.poochoo.proto.Messages.SmartResponseHeader) obj;
+      
+      boolean result = true;
+      result = result && (hasId() == other.hasId());
+      if (hasId()) {
+        result = result && (getId()
+            == other.getId());
+      }
+      result = result &&
+          getUnknownFields().equals(other.getUnknownFields());
+      return result;
+    }
+    
+    @java.lang.Override
+    public int hashCode() {
+      int hash = 41;
+      hash = (19 * hash) + getDescriptorForType().hashCode();
+      if (hasId()) {
+        hash = (37 * hash) + ID_FIELD_NUMBER;
+        hash = (53 * hash) + getId();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      return hash;
+    }
+    
     public static se.poochoo.proto.Messages.SmartResponseHeader parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -4576,6 +4936,39 @@ public final class Messages {
     protected java.lang.Object writeReplace()
         throws java.io.ObjectStreamException {
       return super.writeReplace();
+    }
+    
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.poochoo.proto.Messages.SearchQuery)) {
+        return super.equals(obj);
+      }
+      se.poochoo.proto.Messages.SearchQuery other = (se.poochoo.proto.Messages.SearchQuery) obj;
+      
+      boolean result = true;
+      result = result && (hasQuery() == other.hasQuery());
+      if (hasQuery()) {
+        result = result && getQuery()
+            .equals(other.getQuery());
+      }
+      result = result &&
+          getUnknownFields().equals(other.getUnknownFields());
+      return result;
+    }
+    
+    @java.lang.Override
+    public int hashCode() {
+      int hash = 41;
+      hash = (19 * hash) + getDescriptorForType().hashCode();
+      if (hasQuery()) {
+        hash = (37 * hash) + QUERY_FIELD_NUMBER;
+        hash = (53 * hash) + getQuery().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      return hash;
     }
     
     public static se.poochoo.proto.Messages.SearchQuery parseFrom(
@@ -5378,6 +5771,120 @@ public final class Messages {
     protected java.lang.Object writeReplace()
         throws java.io.ObjectStreamException {
       return super.writeReplace();
+    }
+    
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.poochoo.proto.Messages.ListItem)) {
+        return super.equals(obj);
+      }
+      se.poochoo.proto.Messages.ListItem other = (se.poochoo.proto.Messages.ListItem) obj;
+      
+      boolean result = true;
+      result = result && (hasDepartureTime() == other.hasDepartureTime());
+      if (hasDepartureTime()) {
+        result = result && getDepartureTime()
+            .equals(other.getDepartureTime());
+      }
+      result = result && (hasDepartureName() == other.hasDepartureName());
+      if (hasDepartureName()) {
+        result = result && getDepartureName()
+            .equals(other.getDepartureName());
+      }
+      result = result && (hasStopName() == other.hasStopName());
+      if (hasStopName()) {
+        result = result && getStopName()
+            .equals(other.getStopName());
+      }
+      result = result && (hasDepartureMessage() == other.hasDepartureMessage());
+      if (hasDepartureMessage()) {
+        result = result && getDepartureMessage()
+            .equals(other.getDepartureMessage());
+      }
+      result = result && (hasDepartureColor() == other.hasDepartureColor());
+      if (hasDepartureColor()) {
+        result = result && (getDepartureColor()
+            == other.getDepartureColor());
+      }
+      result = result && (hasTrafficType() == other.hasTrafficType());
+      if (hasTrafficType()) {
+        result = result &&
+            (getTrafficType() == other.getTrafficType());
+      }
+      result = result && (hasScore() == other.hasScore());
+      if (hasScore()) {
+        result = result && getScore()
+            .equals(other.getScore());
+      }
+      result = result && (hasSecondsLeft() == other.hasSecondsLeft());
+      if (hasSecondsLeft()) {
+        result = result && (getSecondsLeft()
+            == other.getSecondsLeft());
+      }
+      result = result && (hasRealtime() == other.hasRealtime());
+      if (hasRealtime()) {
+        result = result && (getRealtime()
+            == other.getRealtime());
+      }
+      result = result && (hasProximityAssessment() == other.hasProximityAssessment());
+      if (hasProximityAssessment()) {
+        result = result &&
+            (getProximityAssessment() == other.getProximityAssessment());
+      }
+      result = result &&
+          getUnknownFields().equals(other.getUnknownFields());
+      return result;
+    }
+    
+    @java.lang.Override
+    public int hashCode() {
+      int hash = 41;
+      hash = (19 * hash) + getDescriptorForType().hashCode();
+      if (hasDepartureTime()) {
+        hash = (37 * hash) + DEPARTURETIME_FIELD_NUMBER;
+        hash = (53 * hash) + getDepartureTime().hashCode();
+      }
+      if (hasDepartureName()) {
+        hash = (37 * hash) + DEPARTURENAME_FIELD_NUMBER;
+        hash = (53 * hash) + getDepartureName().hashCode();
+      }
+      if (hasStopName()) {
+        hash = (37 * hash) + STOPNAME_FIELD_NUMBER;
+        hash = (53 * hash) + getStopName().hashCode();
+      }
+      if (hasDepartureMessage()) {
+        hash = (37 * hash) + DEPARTUREMESSAGE_FIELD_NUMBER;
+        hash = (53 * hash) + getDepartureMessage().hashCode();
+      }
+      if (hasDepartureColor()) {
+        hash = (37 * hash) + DEPARTURECOLOR_FIELD_NUMBER;
+        hash = (53 * hash) + getDepartureColor();
+      }
+      if (hasTrafficType()) {
+        hash = (37 * hash) + TRAFFICTYPE_FIELD_NUMBER;
+        hash = (53 * hash) + hashEnum(getTrafficType());
+      }
+      if (hasScore()) {
+        hash = (37 * hash) + SCORE_FIELD_NUMBER;
+        hash = (53 * hash) + getScore().hashCode();
+      }
+      if (hasSecondsLeft()) {
+        hash = (37 * hash) + SECONDSLEFT_FIELD_NUMBER;
+        hash = (53 * hash) + getSecondsLeft();
+      }
+      if (hasRealtime()) {
+        hash = (37 * hash) + REALTIME_FIELD_NUMBER;
+        hash = (53 * hash) + hashBoolean(getRealtime());
+      }
+      if (hasProximityAssessment()) {
+        hash = (37 * hash) + PROXIMITYASSESSMENT_FIELD_NUMBER;
+        hash = (53 * hash) + hashEnum(getProximityAssessment());
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      return hash;
     }
     
     public static se.poochoo.proto.Messages.ListItem parseFrom(
@@ -6302,6 +6809,48 @@ public final class Messages {
       return super.writeReplace();
     }
     
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.poochoo.proto.Messages.ScoreItem)) {
+        return super.equals(obj);
+      }
+      se.poochoo.proto.Messages.ScoreItem other = (se.poochoo.proto.Messages.ScoreItem) obj;
+      
+      boolean result = true;
+      result = result && (hasScoreType() == other.hasScoreType());
+      if (hasScoreType()) {
+        result = result &&
+            (getScoreType() == other.getScoreType());
+      }
+      result = result && (hasScore() == other.hasScore());
+      if (hasScore()) {
+        result = result && (getScore()
+            == other.getScore());
+      }
+      result = result &&
+          getUnknownFields().equals(other.getUnknownFields());
+      return result;
+    }
+    
+    @java.lang.Override
+    public int hashCode() {
+      int hash = 41;
+      hash = (19 * hash) + getDescriptorForType().hashCode();
+      if (hasScoreType()) {
+        hash = (37 * hash) + SCORETYPE_FIELD_NUMBER;
+        hash = (53 * hash) + hashEnum(getScoreType());
+      }
+      if (hasScore()) {
+        hash = (37 * hash) + SCORE_FIELD_NUMBER;
+        hash = (53 * hash) + getScore();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      return hash;
+    }
+    
     public static se.poochoo.proto.Messages.ScoreItem parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -6721,6 +7270,45 @@ public final class Messages {
     protected java.lang.Object writeReplace()
         throws java.io.ObjectStreamException {
       return super.writeReplace();
+    }
+    
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.poochoo.proto.Messages.Score)) {
+        return super.equals(obj);
+      }
+      se.poochoo.proto.Messages.Score other = (se.poochoo.proto.Messages.Score) obj;
+      
+      boolean result = true;
+      result = result && (hasScore() == other.hasScore());
+      if (hasScore()) {
+        result = result && (getScore()
+            == other.getScore());
+      }
+      result = result && getScoreByItemList()
+          .equals(other.getScoreByItemList());
+      result = result &&
+          getUnknownFields().equals(other.getUnknownFields());
+      return result;
+    }
+    
+    @java.lang.Override
+    public int hashCode() {
+      int hash = 41;
+      hash = (19 * hash) + getDescriptorForType().hashCode();
+      if (hasScore()) {
+        hash = (37 * hash) + SCORE_FIELD_NUMBER;
+        hash = (53 * hash) + getScore();
+      }
+      if (getScoreByItemCount() > 0) {
+        hash = (37 * hash) + SCOREBYITEM_FIELD_NUMBER;
+        hash = (53 * hash) + getScoreByItemList().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      return hash;
     }
     
     public static se.poochoo.proto.Messages.Score parseFrom(
@@ -7452,6 +8040,81 @@ public final class Messages {
     protected java.lang.Object writeReplace()
         throws java.io.ObjectStreamException {
       return super.writeReplace();
+    }
+    
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.poochoo.proto.Messages.StopScore)) {
+        return super.equals(obj);
+      }
+      se.poochoo.proto.Messages.StopScore other = (se.poochoo.proto.Messages.StopScore) obj;
+      
+      boolean result = true;
+      result = result && (hasStopName() == other.hasStopName());
+      if (hasStopName()) {
+        result = result && getStopName()
+            .equals(other.getStopName());
+      }
+      result = result && (hasScore() == other.hasScore());
+      if (hasScore()) {
+        result = result && (getScore()
+            == other.getScore());
+      }
+      result = result && getScoreByItemList()
+          .equals(other.getScoreByItemList());
+      result = result && (hasSid() == other.hasSid());
+      if (hasSid()) {
+        result = result && (getSid()
+            == other.getSid());
+      }
+      result = result && (hasPosition() == other.hasPosition());
+      if (hasPosition()) {
+        result = result && getPosition()
+            .equals(other.getPosition());
+      }
+      result = result && (hasLoaded() == other.hasLoaded());
+      if (hasLoaded()) {
+        result = result && (getLoaded()
+            == other.getLoaded());
+      }
+      result = result &&
+          getUnknownFields().equals(other.getUnknownFields());
+      return result;
+    }
+    
+    @java.lang.Override
+    public int hashCode() {
+      int hash = 41;
+      hash = (19 * hash) + getDescriptorForType().hashCode();
+      if (hasStopName()) {
+        hash = (37 * hash) + STOPNAME_FIELD_NUMBER;
+        hash = (53 * hash) + getStopName().hashCode();
+      }
+      if (hasScore()) {
+        hash = (37 * hash) + SCORE_FIELD_NUMBER;
+        hash = (53 * hash) + getScore();
+      }
+      if (getScoreByItemCount() > 0) {
+        hash = (37 * hash) + SCOREBYITEM_FIELD_NUMBER;
+        hash = (53 * hash) + getScoreByItemList().hashCode();
+      }
+      if (hasSid()) {
+        hash = (37 * hash) + SID_FIELD_NUMBER;
+        hash = (53 * hash) + hashLong(getSid());
+      }
+      if (hasPosition()) {
+        hash = (37 * hash) + POSITION_FIELD_NUMBER;
+        hash = (53 * hash) + getPosition().hashCode();
+      }
+      if (hasLoaded()) {
+        hash = (37 * hash) + LOADED_FIELD_NUMBER;
+        hash = (53 * hash) + hashBoolean(getLoaded());
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      return hash;
     }
     
     public static se.poochoo.proto.Messages.StopScore parseFrom(
@@ -8299,6 +8962,48 @@ public final class Messages {
       return super.writeReplace();
     }
     
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.poochoo.proto.Messages.SmartListData)) {
+        return super.equals(obj);
+      }
+      se.poochoo.proto.Messages.SmartListData other = (se.poochoo.proto.Messages.SmartListData) obj;
+      
+      boolean result = true;
+      result = result && (hasSelector() == other.hasSelector());
+      if (hasSelector()) {
+        result = result && getSelector()
+            .equals(other.getSelector());
+      }
+      result = result && (hasDisplayItem() == other.hasDisplayItem());
+      if (hasDisplayItem()) {
+        result = result && getDisplayItem()
+            .equals(other.getDisplayItem());
+      }
+      result = result &&
+          getUnknownFields().equals(other.getUnknownFields());
+      return result;
+    }
+    
+    @java.lang.Override
+    public int hashCode() {
+      int hash = 41;
+      hash = (19 * hash) + getDescriptorForType().hashCode();
+      if (hasSelector()) {
+        hash = (37 * hash) + SELECTOR_FIELD_NUMBER;
+        hash = (53 * hash) + getSelector().hashCode();
+      }
+      if (hasDisplayItem()) {
+        hash = (37 * hash) + DISPLAYITEM_FIELD_NUMBER;
+        hash = (53 * hash) + getDisplayItem().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      return hash;
+    }
+    
     public static se.poochoo.proto.Messages.SmartListData parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -8983,6 +9688,81 @@ public final class Messages {
     protected java.lang.Object writeReplace()
         throws java.io.ObjectStreamException {
       return super.writeReplace();
+    }
+    
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.poochoo.proto.Messages.SmartRequest)) {
+        return super.equals(obj);
+      }
+      se.poochoo.proto.Messages.SmartRequest other = (se.poochoo.proto.Messages.SmartRequest) obj;
+      
+      boolean result = true;
+      result = result && (hasRequestHeader() == other.hasRequestHeader());
+      if (hasRequestHeader()) {
+        result = result && getRequestHeader()
+            .equals(other.getRequestHeader());
+      }
+      result = result && (hasDeviceData() == other.hasDeviceData());
+      if (hasDeviceData()) {
+        result = result && getDeviceData()
+            .equals(other.getDeviceData());
+      }
+      result = result && (hasUserSelection() == other.hasUserSelection());
+      if (hasUserSelection()) {
+        result = result && getUserSelection()
+            .equals(other.getUserSelection());
+      }
+      result = result && (hasSearchQuery() == other.hasSearchQuery());
+      if (hasSearchQuery()) {
+        result = result && getSearchQuery()
+            .equals(other.getSearchQuery());
+      }
+      result = result && getExplicitSelectorList()
+          .equals(other.getExplicitSelectorList());
+      result = result && (hasDebug() == other.hasDebug());
+      if (hasDebug()) {
+        result = result && (getDebug()
+            == other.getDebug());
+      }
+      result = result &&
+          getUnknownFields().equals(other.getUnknownFields());
+      return result;
+    }
+    
+    @java.lang.Override
+    public int hashCode() {
+      int hash = 41;
+      hash = (19 * hash) + getDescriptorForType().hashCode();
+      if (hasRequestHeader()) {
+        hash = (37 * hash) + REQUESTHEADER_FIELD_NUMBER;
+        hash = (53 * hash) + getRequestHeader().hashCode();
+      }
+      if (hasDeviceData()) {
+        hash = (37 * hash) + DEVICEDATA_FIELD_NUMBER;
+        hash = (53 * hash) + getDeviceData().hashCode();
+      }
+      if (hasUserSelection()) {
+        hash = (37 * hash) + USERSELECTION_FIELD_NUMBER;
+        hash = (53 * hash) + getUserSelection().hashCode();
+      }
+      if (hasSearchQuery()) {
+        hash = (37 * hash) + SEARCHQUERY_FIELD_NUMBER;
+        hash = (53 * hash) + getSearchQuery().hashCode();
+      }
+      if (getExplicitSelectorCount() > 0) {
+        hash = (37 * hash) + EXPLICITSELECTOR_FIELD_NUMBER;
+        hash = (53 * hash) + getExplicitSelectorList().hashCode();
+      }
+      if (hasDebug()) {
+        hash = (37 * hash) + DEBUG_FIELD_NUMBER;
+        hash = (53 * hash) + hashBoolean(getDebug());
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      return hash;
     }
     
     public static se.poochoo.proto.Messages.SmartRequest parseFrom(
@@ -10119,6 +10899,51 @@ public final class Messages {
       return super.writeReplace();
     }
     
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.poochoo.proto.Messages.SmartResponse)) {
+        return super.equals(obj);
+      }
+      se.poochoo.proto.Messages.SmartResponse other = (se.poochoo.proto.Messages.SmartResponse) obj;
+      
+      boolean result = true;
+      result = result && (hasResponseHeader() == other.hasResponseHeader());
+      if (hasResponseHeader()) {
+        result = result && getResponseHeader()
+            .equals(other.getResponseHeader());
+      }
+      result = result && getListDataList()
+          .equals(other.getListDataList());
+      result = result && getStopScoreList()
+          .equals(other.getStopScoreList());
+      result = result &&
+          getUnknownFields().equals(other.getUnknownFields());
+      return result;
+    }
+    
+    @java.lang.Override
+    public int hashCode() {
+      int hash = 41;
+      hash = (19 * hash) + getDescriptorForType().hashCode();
+      if (hasResponseHeader()) {
+        hash = (37 * hash) + RESPONSEHEADER_FIELD_NUMBER;
+        hash = (53 * hash) + getResponseHeader().hashCode();
+      }
+      if (getListDataCount() > 0) {
+        hash = (37 * hash) + LISTDATA_FIELD_NUMBER;
+        hash = (53 * hash) + getListDataList().hashCode();
+      }
+      if (getStopScoreCount() > 0) {
+        hash = (37 * hash) + STOPSCORE_FIELD_NUMBER;
+        hash = (53 * hash) + getStopScoreList().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      return hash;
+    }
+    
     public static se.poochoo.proto.Messages.SmartResponse parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -11079,6 +11904,48 @@ public final class Messages {
       return super.writeReplace();
     }
     
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.poochoo.proto.Messages.UserFeedbackData)) {
+        return super.equals(obj);
+      }
+      se.poochoo.proto.Messages.UserFeedbackData other = (se.poochoo.proto.Messages.UserFeedbackData) obj;
+      
+      boolean result = true;
+      result = result && (hasMessage() == other.hasMessage());
+      if (hasMessage()) {
+        result = result && getMessage()
+            .equals(other.getMessage());
+      }
+      result = result && (hasEmail() == other.hasEmail());
+      if (hasEmail()) {
+        result = result && getEmail()
+            .equals(other.getEmail());
+      }
+      result = result &&
+          getUnknownFields().equals(other.getUnknownFields());
+      return result;
+    }
+    
+    @java.lang.Override
+    public int hashCode() {
+      int hash = 41;
+      hash = (19 * hash) + getDescriptorForType().hashCode();
+      if (hasMessage()) {
+        hash = (37 * hash) + MESSAGE_FIELD_NUMBER;
+        hash = (53 * hash) + getMessage().hashCode();
+      }
+      if (hasEmail()) {
+        hash = (37 * hash) + EMAIL_FIELD_NUMBER;
+        hash = (53 * hash) + getEmail().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      return hash;
+    }
+    
     public static se.poochoo.proto.Messages.UserFeedbackData parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -11548,6 +12415,57 @@ public final class Messages {
     protected java.lang.Object writeReplace()
         throws java.io.ObjectStreamException {
       return super.writeReplace();
+    }
+    
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.poochoo.proto.Messages.UserFeedbackRequest)) {
+        return super.equals(obj);
+      }
+      se.poochoo.proto.Messages.UserFeedbackRequest other = (se.poochoo.proto.Messages.UserFeedbackRequest) obj;
+      
+      boolean result = true;
+      result = result && (hasRequest() == other.hasRequest());
+      if (hasRequest()) {
+        result = result && getRequest()
+            .equals(other.getRequest());
+      }
+      result = result && (hasResponse() == other.hasResponse());
+      if (hasResponse()) {
+        result = result && getResponse()
+            .equals(other.getResponse());
+      }
+      result = result && (hasFeedBackData() == other.hasFeedBackData());
+      if (hasFeedBackData()) {
+        result = result && getFeedBackData()
+            .equals(other.getFeedBackData());
+      }
+      result = result &&
+          getUnknownFields().equals(other.getUnknownFields());
+      return result;
+    }
+    
+    @java.lang.Override
+    public int hashCode() {
+      int hash = 41;
+      hash = (19 * hash) + getDescriptorForType().hashCode();
+      if (hasRequest()) {
+        hash = (37 * hash) + REQUEST_FIELD_NUMBER;
+        hash = (53 * hash) + getRequest().hashCode();
+      }
+      if (hasResponse()) {
+        hash = (37 * hash) + RESPONSE_FIELD_NUMBER;
+        hash = (53 * hash) + getResponse().hashCode();
+      }
+      if (hasFeedBackData()) {
+        hash = (37 * hash) + FEEDBACKDATA_FIELD_NUMBER;
+        hash = (53 * hash) + getFeedBackData().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      return hash;
     }
     
     public static se.poochoo.proto.Messages.UserFeedbackRequest parseFrom(
@@ -12216,6 +13134,39 @@ public final class Messages {
       return super.writeReplace();
     }
     
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.poochoo.proto.Messages.UserFeedbackResponse)) {
+        return super.equals(obj);
+      }
+      se.poochoo.proto.Messages.UserFeedbackResponse other = (se.poochoo.proto.Messages.UserFeedbackResponse) obj;
+      
+      boolean result = true;
+      result = result && (hasSuccess() == other.hasSuccess());
+      if (hasSuccess()) {
+        result = result && (getSuccess()
+            == other.getSuccess());
+      }
+      result = result &&
+          getUnknownFields().equals(other.getUnknownFields());
+      return result;
+    }
+    
+    @java.lang.Override
+    public int hashCode() {
+      int hash = 41;
+      hash = (19 * hash) + getDescriptorForType().hashCode();
+      if (hasSuccess()) {
+        hash = (37 * hash) + SUCCESS_FIELD_NUMBER;
+        hash = (53 * hash) + hashBoolean(getSuccess());
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      return hash;
+    }
+    
     public static se.poochoo.proto.Messages.UserFeedbackResponse parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -12573,68 +13524,69 @@ public final class Messages {
       "tHeader\022\013\n\003api\030\001 \001(\005\022\n\n\002id\030\002 \001(\005\0226\n\010clie" +
       "ntId\030\003 \001(\0162$.poochoo.SmartRequestHeader." +
       "ClientId\"<\n\010ClientId\022\013\n\007UNKNOWN\020\000\022\r\n\tWEB" +
-      "_DEBUG\020\001\022\013\n\007ANDROID\020\002\022\007\n\003IOS\020\003\"@\n\014DataSe" +
+      "_DEBUG\020\001\022\013\n\007ANDROID\020\002\022\007\n\003IOS\020\003\"D\n\014DataSe" +
       "lector\022\013\n\003sid\030\001 \001(\003\022\024\n\014resourceHash\030\002 \001(" +
-      "\005\022\r\n\005metro\030\003 \001(\010\"\325\001\n\023SelectionDeviceData" +
-      "\0227\n\010position\030\001 \001(\0132%.poochoo.SelectionDe" +
-      "viceData.Position\022?\n\020previousPosition\030\002 " +
-      "\003(\0132%.poochoo.SelectionDeviceData.Positi",
-      "on\032D\n\010Position\022\013\n\003lat\030\001 \002(\001\022\013\n\003lng\030\002 \002(\001" +
-      "\022\020\n\010accuracy\030\003 \001(\005\022\014\n\004time\030\004 \001(\003\"p\n\021Sele" +
-      "ctionUserData\022-\n\npromotions\030\001 \003(\0132\031.pooc" +
-      "hoo.StopDataSelector\022,\n\tdemotions\030\002 \003(\0132" +
-      "\031.poochoo.StopDataSelector\"\301\001\n\020StopDataS" +
-      "elector\022\013\n\003sid\030\001 \001(\003\022N\n\025departureDataSel" +
-      "ector\030\002 \003(\0132/.poochoo.StopDataSelector.D" +
-      "epartureDataSelector\032P\n\025DepartureDataSel" +
-      "ector\022\024\n\014resourceHash\030\001 \001(\005\022\r\n\005metro\030\002 \001" +
-      "(\010\022\022\n\nmultiplier\030\003 \001(\005\"!\n\023SmartResponseH",
-      "eader\022\n\n\002id\030\001 \001(\005\"\034\n\013SearchQuery\022\r\n\005quer" +
-      "y\030\001 \001(\t\"\360\003\n\010ListItem\022\025\n\rdepartureTime\030\001 " +
-      "\001(\t\022\025\n\rdepartureName\030\002 \001(\t\022\020\n\010stopName\030\003" +
-      " \001(\t\022\030\n\020departureMessage\030\010 \001(\t\022\026\n\016depart" +
-      "ureColor\030\t \001(\r\0222\n\013trafficType\030\004 \001(\0162\035.po" +
-      "ochoo.ListItem.TrafficType\022\035\n\005score\030\005 \001(" +
-      "\0132\016.poochoo.Score\022\023\n\013secondsLeft\030\006 \001(\005\022\020" +
-      "\n\010realtime\030\007 \001(\010\022B\n\023proximityAssessment\030" +
-      "\n \001(\0162%.poochoo.ListItem.ProximityAssess" +
-      "ment\"B\n\013TrafficType\022\t\n\005METRO\020\001\022\t\n\005TRAIN\020",
-      "\002\022\010\n\004TRAM\020\003\022\007\n\003BUS\020\004\022\n\n\006UNKOWN\020\005\"p\n\023Prox" +
-      "imityAssessment\022\013\n\007UNKNOWN\020\000\022\013\n\007RELAXED\020" +
-      "\001\022\021\n\rMOVE_YOUR_ASS\020\002\022\016\n\nRUN_FOR_IT\020\003\022\014\n\010" +
-      "STAY_PUT\020\004\022\016\n\nIMPOSSIBLE\020\005\"\363\001\n\tScoreItem" +
-      "\022/\n\tscoreType\030\001 \001(\0162\034.poochoo.ScoreItem." +
-      "ScoreType\022\r\n\005score\030\002 \001(\005\"\245\001\n\tScoreType\022\020" +
-      "\n\014TRAFFIC_TYPE\020\001\022\014\n\010DISTANCE\020\002\022\022\n\016USER_P" +
-      "ROMOTION\020\003\022\021\n\rUSER_DEMOTION\020\004\022\010\n\004TIME\020\005\022" +
-      "\020\n\014SEARCH_QUERY\020\006\022\023\n\017DEPARTURE_COUNT\020\007\022 " +
-      "\n\034USER_PROMOTION_AT_OTHER_STOP\020\010\"?\n\005Scor",
-      "e\022\r\n\005score\030\001 \001(\005\022\'\n\013scoreByItem\030\002 \003(\0132\022." +
-      "poochoo.ScoreItem\"\253\001\n\tStopScore\022\020\n\010stopN" +
-      "ame\030\001 \001(\t\022\r\n\005score\030\002 \001(\005\022\'\n\013scoreByItem\030" +
-      "\003 \003(\0132\022.poochoo.ScoreItem\022\013\n\003sid\030\004 \001(\003\0227" +
-      "\n\010position\030\005 \001(\0132%.poochoo.SelectionDevi" +
-      "ceData.Position\022\016\n\006loaded\030\006 \001(\010\"`\n\rSmart" +
-      "ListData\022\'\n\010selector\030\001 \001(\0132\025.poochoo.Dat" +
-      "aSelector\022&\n\013displayItem\030\002 \001(\0132\021.poochoo" +
-      ".ListItem\"\222\002\n\014SmartRequest\0222\n\rrequestHea" +
-      "der\030\001 \001(\0132\033.poochoo.SmartRequestHeader\0220",
-      "\n\ndeviceData\030\002 \001(\0132\034.poochoo.SelectionDe" +
-      "viceData\0221\n\ruserSelection\030\003 \001(\0132\032.poocho" +
-      "o.SelectionUserData\022)\n\013searchQuery\030\005 \001(\013" +
-      "2\024.poochoo.SearchQuery\022/\n\020explicitSelect" +
-      "or\030\006 \003(\0132\025.poochoo.DataSelector\022\r\n\005debug" +
-      "\030\004 \001(\010\"\226\001\n\rSmartResponse\0224\n\016responseHead" +
-      "er\030\001 \001(\0132\034.poochoo.SmartResponseHeader\022(" +
-      "\n\010listData\030\002 \003(\0132\026.poochoo.SmartListData" +
-      "\022%\n\tstopScore\030\003 \003(\0132\022.poochoo.StopScore\"" +
-      "2\n\020UserFeedbackData\022\017\n\007message\030\001 \001(\t\022\r\n\005",
-      "email\030\002 \001(\t\"\230\001\n\023UserFeedbackRequest\022&\n\007r" +
-      "equest\030\001 \001(\0132\025.poochoo.SmartRequest\022(\n\010r" +
-      "esponse\030\002 \001(\0132\026.poochoo.SmartResponse\022/\n" +
-      "\014feedBackData\030\003 \001(\0132\031.poochoo.UserFeedba" +
-      "ckData\"\'\n\024UserFeedbackResponse\022\017\n\007succes" +
-      "s\030\001 \001(\010B\034\n\020se.poochoo.protoB\010Messages"
+      "\005\022\021\n\005metro\030\003 \001(\010B\002\030\001\"\325\001\n\023SelectionDevice" +
+      "Data\0227\n\010position\030\001 \001(\0132%.poochoo.Selecti" +
+      "onDeviceData.Position\022?\n\020previousPositio" +
+      "n\030\002 \003(\0132%.poochoo.SelectionDeviceData.Po",
+      "sition\032D\n\010Position\022\013\n\003lat\030\001 \002(\001\022\013\n\003lng\030\002" +
+      " \002(\001\022\020\n\010accuracy\030\003 \001(\005\022\014\n\004time\030\004 \001(\003\"p\n\021" +
+      "SelectionUserData\022-\n\npromotions\030\001 \003(\0132\031." +
+      "poochoo.StopDataSelector\022,\n\tdemotions\030\002 " +
+      "\003(\0132\031.poochoo.StopDataSelector\"\305\001\n\020StopD" +
+      "ataSelector\022\013\n\003sid\030\001 \001(\003\022N\n\025departureDat" +
+      "aSelector\030\002 \003(\0132/.poochoo.StopDataSelect" +
+      "or.DepartureDataSelector\032T\n\025DepartureDat" +
+      "aSelector\022\024\n\014resourceHash\030\001 \001(\005\022\021\n\005metro" +
+      "\030\002 \001(\010B\002\030\001\022\022\n\nmultiplier\030\003 \001(\005\"!\n\023SmartR",
+      "esponseHeader\022\n\n\002id\030\001 \001(\005\"\034\n\013SearchQuery" +
+      "\022\r\n\005query\030\001 \001(\t\"\360\003\n\010ListItem\022\025\n\rdepartur" +
+      "eTime\030\001 \001(\t\022\025\n\rdepartureName\030\002 \001(\t\022\020\n\010st" +
+      "opName\030\003 \001(\t\022\030\n\020departureMessage\030\010 \001(\t\022\026" +
+      "\n\016departureColor\030\t \001(\r\0222\n\013trafficType\030\004 " +
+      "\001(\0162\035.poochoo.ListItem.TrafficType\022\035\n\005sc" +
+      "ore\030\005 \001(\0132\016.poochoo.Score\022\023\n\013secondsLeft" +
+      "\030\006 \001(\005\022\020\n\010realtime\030\007 \001(\010\022B\n\023proximityAss" +
+      "essment\030\n \001(\0162%.poochoo.ListItem.Proximi" +
+      "tyAssessment\"B\n\013TrafficType\022\t\n\005METRO\020\001\022\t",
+      "\n\005TRAIN\020\002\022\010\n\004TRAM\020\003\022\007\n\003BUS\020\004\022\n\n\006UNKOWN\020\005" +
+      "\"p\n\023ProximityAssessment\022\013\n\007UNKNOWN\020\000\022\013\n\007" +
+      "RELAXED\020\001\022\021\n\rMOVE_YOUR_ASS\020\002\022\016\n\nRUN_FOR_" +
+      "IT\020\003\022\014\n\010STAY_PUT\020\004\022\016\n\nIMPOSSIBLE\020\005\"\363\001\n\tS" +
+      "coreItem\022/\n\tscoreType\030\001 \001(\0162\034.poochoo.Sc" +
+      "oreItem.ScoreType\022\r\n\005score\030\002 \001(\005\"\245\001\n\tSco" +
+      "reType\022\020\n\014TRAFFIC_TYPE\020\001\022\014\n\010DISTANCE\020\002\022\022" +
+      "\n\016USER_PROMOTION\020\003\022\021\n\rUSER_DEMOTION\020\004\022\010\n" +
+      "\004TIME\020\005\022\020\n\014SEARCH_QUERY\020\006\022\023\n\017DEPARTURE_C" +
+      "OUNT\020\007\022 \n\034USER_PROMOTION_AT_OTHER_STOP\020\010",
+      "\"?\n\005Score\022\r\n\005score\030\001 \001(\005\022\'\n\013scoreByItem\030" +
+      "\002 \003(\0132\022.poochoo.ScoreItem\"\253\001\n\tStopScore\022" +
+      "\020\n\010stopName\030\001 \001(\t\022\r\n\005score\030\002 \001(\005\022\'\n\013scor" +
+      "eByItem\030\003 \003(\0132\022.poochoo.ScoreItem\022\013\n\003sid" +
+      "\030\004 \001(\003\0227\n\010position\030\005 \001(\0132%.poochoo.Selec" +
+      "tionDeviceData.Position\022\016\n\006loaded\030\006 \001(\010\"" +
+      "`\n\rSmartListData\022\'\n\010selector\030\001 \001(\0132\025.poo" +
+      "choo.DataSelector\022&\n\013displayItem\030\002 \001(\0132\021" +
+      ".poochoo.ListItem\"\222\002\n\014SmartRequest\0222\n\rre" +
+      "questHeader\030\001 \001(\0132\033.poochoo.SmartRequest",
+      "Header\0220\n\ndeviceData\030\002 \001(\0132\034.poochoo.Sel" +
+      "ectionDeviceData\0221\n\ruserSelection\030\003 \001(\0132" +
+      "\032.poochoo.SelectionUserData\022)\n\013searchQue" +
+      "ry\030\005 \001(\0132\024.poochoo.SearchQuery\022/\n\020explic" +
+      "itSelector\030\006 \003(\0132\025.poochoo.DataSelector\022" +
+      "\r\n\005debug\030\004 \001(\010\"\226\001\n\rSmartResponse\0224\n\016resp" +
+      "onseHeader\030\001 \001(\0132\034.poochoo.SmartResponse" +
+      "Header\022(\n\010listData\030\002 \003(\0132\026.poochoo.Smart" +
+      "ListData\022%\n\tstopScore\030\003 \003(\0132\022.poochoo.St" +
+      "opScore\"2\n\020UserFeedbackData\022\017\n\007message\030\001",
+      " \001(\t\022\r\n\005email\030\002 \001(\t\"\230\001\n\023UserFeedbackRequ" +
+      "est\022&\n\007request\030\001 \001(\0132\025.poochoo.SmartRequ" +
+      "est\022(\n\010response\030\002 \001(\0132\026.poochoo.SmartRes" +
+      "ponse\022/\n\014feedBackData\030\003 \001(\0132\031.poochoo.Us" +
+      "erFeedbackData\"\'\n\024UserFeedbackResponse\022\017" +
+      "\n\007success\030\001 \001(\010B\037\n\020se.poochoo.protoB\010Mes" +
+      "sages\240\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {

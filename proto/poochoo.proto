@@ -3,6 +3,7 @@ package poochoo;
 
 option java_package = "se.poochoo.proto";
 option java_outer_classname = "Messages";
+option java_generate_equals_and_hash = true;
 
 /**
  * API for version 2.0 below
