@@ -70,6 +70,7 @@ public class RemindersTask extends TimerTask {
                 ReminderHelper.showNotificationFor(
                         service,
                         data,
+                        selector,
                         // Maybe it's time to start walking towards the stop?
                         assessmentHasChanged(key, data.getDisplayItem().getProximityAssessment()));
             }

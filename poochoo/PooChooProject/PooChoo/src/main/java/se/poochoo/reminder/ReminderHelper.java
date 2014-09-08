@@ -8,6 +8,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.media.RingtoneManager;
 import android.net.Uri;
+import android.provider.ContactsContract;
 
 import com.google.android.gms.internal.di;
 
@@ -89,7 +90,9 @@ public class ReminderHelper {
     }
 
     static void showNotificationFor(
-            Context context, Messages.SmartListData listDataItem,
+            Context context,
+            Messages.SmartListData listDataItem,
+            Messages.DataSelector selector,
             boolean showActionMessage) {
         Messages.ListItem displayItem = listDataItem.getDisplayItem();
         String title = buildTitle(context, displayItem);
@@ -108,7 +111,7 @@ public class ReminderHelper {
         Notification.Builder not = new Notification.Builder(context)
                 .setSmallIcon(icon)
                 .setContentTitle(title)
-                .setDeleteIntent(cancelIntent(context, listDataItem.getSelector()))
+                .setDeleteIntent(cancelIntent(context, selector))
                 .setContentIntent(contentIntent)
                 .setContentText(textContent);
         if (showActionMessage && displayItem.hasProximityAssessment()) {
@@ -121,7 +124,7 @@ public class ReminderHelper {
                 }
             }
         }
-        mNotificationManager.notify(listDataItem.getSelector().hashCode(), not.getNotification());
+        mNotificationManager.notify(selector.hashCode(), not.getNotification());
     }
 
     static void cancelNotification(Context context, Messages.DataSelector dataSelector) {
