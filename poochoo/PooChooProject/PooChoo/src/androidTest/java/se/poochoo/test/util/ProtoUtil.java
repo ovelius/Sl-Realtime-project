@@ -25,24 +25,28 @@ public class ProtoUtil {
             .setMetro(true);
     public static final DataSelector testMetroSelector = testMetroSelectorBuilder.build();
 
-    public static SmartListData listItemWithName(String departureName, String departureTime, String departureMessage) {
-        return listItemBuilderWithName(departureName, departureTime, departureMessage).build();
+    public static SmartListData listItemWithName(
+            String departureName, String departureTime, String departureMessage, int secondsLeft) {
+        return listItemBuilderWithName(departureName, departureTime, departureMessage, secondsLeft)
+                .build();
     }
 
-    public static SmartListData.Builder listItemBuilderWithName(String departureName, String departureTime, String departureMessage) {
+    public static SmartListData.Builder listItemBuilderWithName(
+            String departureName, String departureTime, String departureMessage, int secondsLeft) {
         return SmartListData.newBuilder()
                 .setSelector(testSelectorBuilder.setResourceHash(departureName.hashCode()))
                 .setDisplayItem(ListItem.newBuilder()
                         .setDepartureTime(departureTime)
                         .setDepartureName(departureName)
                         .setStopName(TEST_STOP_NAME)
+                        .setSecondsLeft(secondsLeft)
                         .setDepartureMessage(departureMessage)
                         .setTrafficType(TEST_TRAFFIC_TYPE));
     }
     public static SmartResponse buildInitialServerResponse() {
         return SmartResponse.newBuilder()
-                .addListData(ProtoUtil.listItemWithName("11 Testland", "1 min", "Test Message in mainview 1"))
-                .addListData(ProtoUtil.listItemWithName("12 Testland", "3 min", "Test Message in mainview 2"))
+                .addListData(ProtoUtil.listItemWithName("11 Testland", "1 min", "Test Message in mainview 1", 60))
+                .addListData(ProtoUtil.listItemWithName("12 Testland", "3 min", "Test Message in mainview 2", 180))
                 .build();
     }
 }

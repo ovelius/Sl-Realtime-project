@@ -22,11 +22,13 @@ import se.poochoo.DepartureDialog.ExpandableListAdapter;
 import se.poochoo.DepartureDialog.ListViewRow;
 import se.poochoo.db.SelectionUserDataSource;
 import se.poochoo.net.NetworkInterface;
+import se.poochoo.proto.Messages;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.reminder.ReminderHelper;
+import se.poochoo.reminder.ReminderService;
 import se.poochoo.widget.WidgetService;
 
 /**
@@ -176,13 +178,20 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
 
     public void showTrackingNotification(int index) {
         SmartListData listDataItem = listDataList.get(index);
+        Intent intent = new Intent(this, ReminderService.class);
         int secondsLeft = listDataItem.getDisplayItem().getSecondsLeft();
-        if (ReminderHelper.hasActiveNotification(listDataItem.getSelector())) {
+        if (ReminderService.hasActiveNotification(this, listDataItem.getSelector())) {
             Toast.makeText(this, R.string.trackingError, Toast.LENGTH_SHORT).show();
         } else {
-            ReminderHelper.scheduleReminderFor(this, listDataItem, secondsLeft, dataLoadedAt);
+            long expireTime = dataLoadedAt + listDataItem.getDisplayItem().getSecondsLeft() * 1000;
+            Messages.DataSelector selector = listDataItem.getSelector();
+            intent.putExtra(ReminderService.SID, selector.getSid());
+            intent.putExtra(ReminderService.REMINDER_HASH, selector.getResourceHash());
+            intent.putExtra(ReminderService.EXPIRE_TIME, expireTime);
+            // ReminderHelper.scheduleReminderFor(this, listDataItem, secondsLeft, dataLoadedAt);
             Toast.makeText(this, R.string.trackingEnabled, Toast.LENGTH_SHORT).show();
         }
+        startService(intent);
     }
 
     public void shareAction(int index){

@@ -56,9 +56,9 @@ public class MainActivityTest extends ActivityInstrumentationTestCase2<MainActiv
 
         // The dialog will come up and load additional data, make sure we return some.
         MockNetworkInterface.addMockResponse(SmartResponse.newBuilder()
-                .addListData(ProtoUtil.listItemWithName("11 Testland", "11 min", "Test Message in dialog 1"))
-                .addListData(ProtoUtil.listItemWithName("11 Testland", "12 min", "Test Message in dialog 2"))
-                .addListData(ProtoUtil.listItemWithName("11 Testland", "13 min", "Test Message in dialog 3"))
+                .addListData(ProtoUtil.listItemWithName("11 Testland", "11 min", "Test Message in dialog 1", 100))
+                .addListData(ProtoUtil.listItemWithName("11 Testland", "12 min", "Test Message in dialog 2", 100))
+                .addListData(ProtoUtil.listItemWithName("11 Testland", "13 min", "Test Message in dialog 3", 100))
                 .build()); // Three second delay to load data.
 
         MockNetworkInterface.addMockResponse(ProtoUtil.buildInitialServerResponse());
