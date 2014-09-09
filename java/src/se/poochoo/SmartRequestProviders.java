@@ -7,6 +7,7 @@ import java.io.InputStream;
 import javax.servlet.http.HttpServletRequest;
 
 import se.locutus.RequestMessage;
+import se.locutus.servlets.Fetcher;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.UserFeedbackRequest;
 
@@ -15,9 +16,9 @@ import com.google.inject.Inject;
 import com.google.inject.Provider;
 import com.google.protobuf.GeneratedMessage;
 import com.google.protobuf.InvalidProtocolBufferException;
+import com.googlecode.protobuf.format.JsonFormat;
 
 public class SmartRequestProviders {
-
   private static byte[] readFully(InputStream input) throws IOException {
     byte[] buffer = new byte[8192];
     int bytesRead;
@@ -55,6 +56,12 @@ public class SmartRequestProviders {
           return builder.build();
         }
         byte[] bytes = readFully(request.getInputStream());
+        // Check if request is JSON.
+        if (Fetcher.CONTENT_TYPE_JSON.equals(request.getContentType())) {
+          SmartRequest.Builder builder = SmartRequest.newBuilder();
+          JsonFormat.merge(new String(bytes, request.getCharacterEncoding()), builder);
+          return builder.build();
+        }
         return tryParse(bytes);
       } catch (IOException e) {
         throw new RuntimeException(e);

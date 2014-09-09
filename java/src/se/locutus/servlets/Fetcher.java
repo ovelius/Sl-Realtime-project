@@ -27,12 +27,15 @@ import com.google.inject.Injector;
 import com.google.inject.Provider;
 import com.google.inject.Singleton;
 import com.google.protobuf.GeneratedMessage;
+import com.googlecode.protobuf.format.JsonFormat;
 
 /**
  * Servlet implementation class Fetcher
  */
 @Singleton
 public class Fetcher extends HttpServlet {
+  public static final String CONTENT_TYPE_JSON = "application/json";
+
   public static Injector injector;
   private static final long serialVersionUID = 1L;
   private static Fetcher mInstance;
@@ -82,7 +85,7 @@ public class Fetcher extends HttpServlet {
   private void writeResponse(HttpServletRequest request, HttpServletResponse response, HashMap<String,Object> map, boolean small) throws IOException {
     String json = Content.toJSON(map,small);
     response.setCharacterEncoding("UTF-8");
-    response.setContentType("application/json");
+    response.setContentType(CONTENT_TYPE_JSON);
     response.getWriter().print(json);
   }
 
@@ -118,13 +121,18 @@ public class Fetcher extends HttpServlet {
     Stopwatch watch = Stopwatch.createStarted();
     String asciiData = request.getParameter("ascii");
     boolean asciiRequest = asciiData != null;
+    boolean jsonRequest = CONTENT_TYPE_JSON.equals(request.getContentType());
     GeneratedMessage responseMessage = responseProvider.get();
     watch.stop();
     Debug.printFormat(getClass(),
         "%s request served in %s ms ",
         responseMessage.getClass().getSimpleName(),
         watch.elapsed(TimeUnit.MILLISECONDS));
-    if (asciiRequest) {
+    if (jsonRequest) {
+      response.setContentType(CONTENT_TYPE_JSON);
+      String responseString = JsonFormat.printToString(responseMessage);
+      response.getOutputStream().write(responseString.getBytes());
+    } else if (asciiRequest) {
       String responseString = com.google.protobuf.TextFormat.printToString(responseMessage);
       response.getOutputStream().write(responseString.getBytes());
     } else {
