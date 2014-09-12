@@ -7,7 +7,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import se.locutus.Autocomplete;
+import org.eclipse.jdt.annotation.Nullable;
+
+import se.locutus.PositionMappingProvider;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
 import se.locutus.util.Debug;
@@ -26,22 +28,27 @@ import se.poochoo.proto.Messages.StopDataSelector;
 import com.google.common.base.Predicate;
 import com.google.common.collect.FluentIterable;
 import com.google.inject.Inject;
+import com.google.inject.Provider;
 
 public class StopSelector {
 
   @Inject
   private PositionQuery positionQuery;
   @Inject
-  private Autocomplete autocomplete;
+  private PositionMappingProvider positionMappingProvider;
+  @Inject
+  private Provider<Position> positionProvider;
 
   private void findNearbyStops(Map<Long, RankedStop> currentStops,
-      Position position) {
-    List<PositionMapping> stops = positionQuery.findByCoordinates(position);
-    for (PositionMapping mapping : stops) {
-      RankedStop rankedStop = currentStops.containsKey(mapping.getSid())
-          ? currentStops.get(mapping.getSid())
-          : new RankedStop(mapping);
-      currentStops.put(mapping.getSid(), rankedStop);
+      @Nullable Position position) {
+    if (position != null) {
+      List<PositionMapping> stops = positionQuery.findByCoordinates(position);
+      for (PositionMapping mapping : stops) {
+        RankedStop rankedStop = currentStops.containsKey(mapping.getSid())
+            ? currentStops.get(mapping.getSid())
+            : new RankedStop(mapping);
+        currentStops.put(mapping.getSid(), rankedStop);
+      }
     }
   }
 
@@ -74,7 +81,7 @@ public class StopSelector {
   }
 
   private Set<RankedStop> selectStops(SmartRequest request, SmartResponse.Builder response) {
-    SelectionDeviceData.Position position = PositionExtractor.fromRequest(request);
+    SelectionDeviceData.Position position = positionProvider.get();
     SelectionUserData userData = request.getUserSelection();
     Map<Long, RankedStop> stops = new HashMap<Long, RankedStop>();
     // Select from search query first!
@@ -91,7 +98,7 @@ public class StopSelector {
         Long sid = stopDataSelector.getSid();
         RankedStop positionRanking = stops.containsKey(sid) 
             ? stops.get(sid)
-            :  new RankedStop(autocomplete.ensureSingleStopExists(sid.intValue()));
+            :  new RankedStop(positionMappingProvider.getForSid(sid.intValue()));
         positionRanking.addMatch(Matches.USER_PROMOTION);
         StopPopularity.getInstance().reportPromotedPopularity(sid);
         stops.put(sid, positionRanking);
@@ -111,7 +118,7 @@ public class StopSelector {
   private List<RankedStop> selectFromExplicitSelection(List<DataSelector> selectors) {
     ArrayList<RankedStop> stopList = new ArrayList<RankedStop>();
     for (DataSelector selector : selectors) {
-      stopList.add(new RankedStop(autocomplete.ensureSingleStopExists((int)selector.getSid())));
+      stopList.add(new RankedStop(positionMappingProvider.getForSid((int) selector.getSid())));
       StopPopularity.getInstance().reportPopularity(selector.getSid());
     }
     return stopList;

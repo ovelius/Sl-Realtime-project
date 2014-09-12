@@ -1,6 +1,6 @@
 package se.poochoo.fetchchain;
 
-import se.locutus.Autocomplete;
+import se.locutus.PositionMappingProvider;
 import se.locutus.db.PositionMapping;
 import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
@@ -13,12 +13,12 @@ public class StopTrafficTypeAnnotatorFunction
     extends AbstractChainedFunction<Integer, StopDepartureData> {
 
   @Inject
-  private Autocomplete autocomplete;
+  private PositionMappingProvider positionMappingProvider;
 
   @Override
   public StopDepartureData apply(Integer key) {
     StopDepartureData data = inner.apply(key);
-    PositionMapping mapping = autocomplete.ensureSingleStopExists(key);
+    PositionMapping mapping = positionMappingProvider.getForSid(key);
     for (MetroDepartureData departureData : data.getAllData()) {
       if (!mapping.hasTrafficType(departureData.getTrafficType())) {
         Statistics.report(getClass(), "UpdateStopTrafficType");

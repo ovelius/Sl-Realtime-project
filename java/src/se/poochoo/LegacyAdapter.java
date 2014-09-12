@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeSet;
 
-import se.locutus.Autocomplete;
+import se.locutus.PositionMappingProvider;
 import se.locutus.db.PositionMapping;
 import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
@@ -28,7 +28,7 @@ import com.google.inject.Inject;
 public class LegacyAdapter {
 
   @Inject
-  private Autocomplete autocomplete;
+  private PositionMappingProvider positionMappingProvider;
   @Inject
   private Functions.SecondsUntilDepartureFunction secondsUntilDeparture;
   @Inject
@@ -40,7 +40,7 @@ public class LegacyAdapter {
   public void putAllDepartures(StopDepartureData data,
       Map<String, Object> map, boolean realtimeOnly) {
     ArrayList<String> departures = Lists.newArrayList();
-    PositionMapping mapping = autocomplete.ensureSingleStopExists(data.getSid());
+    PositionMapping mapping = positionMappingProvider.getForSid(data.getSid());
     if (!realtimeOnly) {
       departures = mapping.getDepartures();
     }
@@ -125,7 +125,7 @@ public class LegacyAdapter {
       max = sortedKeys.get(sortedKeys.size() - 1);
     }
     if (index == -1) {
-      PositionMapping mapping = autocomplete.ensureSingleStopExists(data.getSid());
+      PositionMapping mapping = positionMappingProvider.getForSid(data.getSid());
       ArrayList<String> subwayNames = Lists.newArrayList();
       for (int i = 0; i < max + 1; ++i) {
         subwayNames.add(

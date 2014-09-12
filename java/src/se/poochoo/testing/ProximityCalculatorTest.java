@@ -8,7 +8,7 @@ import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 
-import se.locutus.Autocomplete;
+import se.locutus.PositionMappingProvider;
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.SQLWrapper;
@@ -40,7 +40,7 @@ public class ProximityCalculatorTest {
   @Inject
   private PositionCache positionCache;
   @Inject
-  private Autocomplete autocomplete;
+  private PositionMappingProvider positionMappingProvider;
 
   private final SmartListData.Builder builder = SmartListData.newBuilder()
       .setSelector(DataSelector.newBuilder()
@@ -55,7 +55,7 @@ public class ProximityCalculatorTest {
   }
 
   private ProximityCalculator forRequest(SmartRequest request) {
-    return new ProximityCalculator(request, autocomplete);
+    return new ProximityCalculator(request, positionMappingProvider);
   }
 
   @After
@@ -81,7 +81,7 @@ public class ProximityCalculatorTest {
     builder.getDisplayItemBuilder().clearProximityAssessment();
     calculator.attachProximityDataToItem(builder);
     if (proximity != null) {
-      float distance = autocomplete.ensureSingleStopExists(SID).getRealDistance(
+      float distance = positionMappingProvider.getForSid(SID).getRealDistance(
           position.getLat(), position.getLng());
       float speed = distance / builder.getDisplayItem().getSecondsLeft();
       assertEquals(

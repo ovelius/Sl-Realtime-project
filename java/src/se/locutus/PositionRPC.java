@@ -14,7 +14,7 @@ import com.google.inject.Inject;
 public class PositionRPC implements RPCRemote {
 
   @Inject
-  private Autocomplete autocomplete;
+  private PositionMappingProvider positionMappingProvider;
 
   @Inject
   public PositionRPC() { }
@@ -26,13 +26,13 @@ public class PositionRPC implements RPCRemote {
 
     if(request.getParameter("sid") != null) {
       int sid = Integer.parseInt(request.getParameter("sid"));
-      autocomplete.ensureSingleStopExists(sid);
+      positionMappingProvider.getForSid(sid);
     }
     return false;
   }
 
   @Override
   public void respondToProtoMessage(RequestData input, Builder output) {
-    autocomplete.ensureSingleStopExists((int)input.getSiteId());
+    positionMappingProvider.getForSid((int)input.getSiteId());
   }
 }

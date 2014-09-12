@@ -27,7 +27,7 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 
 @Singleton
-public class Autocomplete implements Function<Integer, StopSearchData.SingleStopData> {
+public class Autocomplete implements Function<Integer, StopSearchData.SingleStopData>, PositionMappingProvider {
   private final LoadingCache<String, StopSearchData> cache;
   private final PositionQuery positionQuery;
 
@@ -63,7 +63,8 @@ public class Autocomplete implements Function<Integer, StopSearchData.SingleStop
    * Ensure that information about a stop is available in DB, otherwise 
    * fetches it.
    */
-  public PositionMapping ensureSingleStopExists(int sid) {
+  @Override
+  public PositionMapping getForSid(int sid) {
     if (!positionQuery.stopIsLoaded(sid)) {
       apply(sid);
     }

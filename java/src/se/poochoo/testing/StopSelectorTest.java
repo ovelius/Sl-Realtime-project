@@ -13,6 +13,7 @@ import org.junit.Test;
 
 import se.locutus.db.PositionMapping;
 import se.locutus.db.SQLWrapper;
+import se.locutus.testing.MockHttpServletRequest;
 import se.locutus.testing.util.PooChooTestModule;
 import se.locutus.util.Debug;
 import se.poochoo.RankedStop;
@@ -36,6 +37,8 @@ public class StopSelectorTest {
 
   @Inject
   private StopSelector selector;
+  @Inject
+  private MockHttpServletRequest httpRequest;
 
   private final long TEST_SID = 1000;
   private PositionMapping testMapping;
@@ -63,6 +66,11 @@ public class StopSelectorTest {
     return false;
   }
 
+  private List<RankedStop> selectStops(SmartRequest request) {
+    httpRequest.setRequest(request);
+    return selector.selectStopsFromQuery(request, null);
+  }
+
   @Test 
   public void testSelectByPromotions() {
     SmartRequest request = SmartRequest.newBuilder()
@@ -74,7 +82,7 @@ public class StopSelectorTest {
                 .setSid(TEST_SID)))
         .build();
 
-    List<RankedStop> result = selector.selectStopsFromQuery(request, null);
+    List<RankedStop> result = selectStops(request);
     assertEquals(1, result.size());
     assertEquals(testMapping, result.get(0).getPositionMapping());
   }
@@ -88,8 +96,9 @@ public class StopSelectorTest {
         .addExplicitSelector(DataSelector.newBuilder()
             .setSid(TEST_SID))
         .build();
+    httpRequest.setRequest(request);
 
-    List<RankedStop> result = selector.selectStopsFromQuery(request, null);
+    List<RankedStop> result = selectStops(request);
     assertEquals(1, result.size());
     assertEquals(testMapping, result.get(0).getPositionMapping());
   }
@@ -102,7 +111,7 @@ public class StopSelectorTest {
             .setQuery(expectedMapping.getName()))
         .build();
 
-    List<RankedStop> result = selector.selectStopsFromQuery(request, null);
+    List<RankedStop> result = selectStops(request);
     System.err.println(result);
     assertEquals(1, result.size());
     assertEquals(expectedMapping, result.get(0).getPositionMapping());
@@ -115,7 +124,7 @@ public class StopSelectorTest {
             .setQuery("865"))
         .build();
 
-    List<RankedStop> result = selector.selectStopsFromQuery(request, null);
+    List<RankedStop> result = selectStops(request);
     System.err.println(result);
     assertEquals(5, result.size());
 
@@ -134,7 +143,7 @@ public class StopSelectorTest {
                 .setLng(LNG)))
         .build();
 
-    List<RankedStop> result = selector.selectStopsFromQuery(request, null);
+    List<RankedStop> result = selectStops(request);
     System.err.println(result);
     assertEquals(VariableValues.getCurrentScoreFor(Variable.MAX_STOPS_TO_SELECT), result.size());
     for (RankedStop mapping : result) {
