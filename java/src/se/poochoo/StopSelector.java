@@ -135,7 +135,7 @@ public class StopSelector {
 
     Debug.printFormat(getClass(), "Selected %s stops for sorting", stopList.size());
     Collections.sort(stopList, new PositionMappingComparator(
-        deviceData, request.getSearchQuery(), response));
+        positionProvider, request.getSearchQuery(), response));
 
     int maxToSelect = VariableValues.getCurrentScoreFor(Variable.MAX_STOPS_TO_SELECT);
     List<RankedStop> stopIds = new ArrayList<RankedStop>();

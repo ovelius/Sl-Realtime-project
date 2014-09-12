@@ -9,11 +9,13 @@ import se.locutus.Autocomplete;
 import se.locutus.departuredata.StopDepartureData;
 import se.poochoo.comparators.SmartListDataComparator;
 import se.poochoo.proto.Messages.DataSelector;
+import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
 
 import com.google.common.collect.ImmutableSet;
 import com.google.inject.Inject;
+import com.google.inject.Provider;
 
 public class DepartureSelector {
 
@@ -21,9 +23,8 @@ public class DepartureSelector {
   private Autocomplete autocomplete;
   @Inject
   private Adapter adapter;
-
   @Inject
-  public DepartureSelector() { };
+  private Provider<Position> positionProvider;
 
   private void filterByExplicitList(List<DataSelector> selectors, List<SmartListData.Builder> list) {
     // Filter away stuff we don't want.
@@ -61,7 +62,7 @@ public class DepartureSelector {
     Collections.sort(
         list,
         new SmartListDataComparator(
-            request, autocomplete, debugScore));
+            request, positionProvider, autocomplete, debugScore));
     return list;
   }
 }

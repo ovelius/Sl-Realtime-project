@@ -14,17 +14,18 @@ import se.poochoo.proto.Messages.Score;
 import se.poochoo.proto.Messages.ScoreItem;
 import se.poochoo.proto.Messages.ScoreItem.ScoreType;
 import se.poochoo.proto.Messages.SearchQuery;
-import se.poochoo.proto.Messages.SelectionDeviceData;
+import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
 
 import com.google.inject.Inject;
+import com.google.inject.Provider;
 
 public class SmartListDataComparator implements Comparator<SmartListData.Builder> {
 
   public static final int MINIUM_SCORE_FOR_INCLUSION = -(Integer.MAX_VALUE / 0xFFFF);
   private final SelectionTypeMap selectionTypeMap;
-  private final SelectionDeviceData deviceData;
+  private final Provider<Position> positionProvider;
   private final SearchQuery searchQuery;
   private boolean keepScore = false;
   private final PositionMappingProvider positionMappingProvider;
@@ -32,10 +33,11 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
   @Inject
   public SmartListDataComparator(
       SmartRequest request,
+      Provider<Position> positionProvider,
       PositionMappingProvider positionMappingProvider,
       boolean keepScore) {
     selectionTypeMap = new SelectionTypeMap(request.getUserSelection());
-    this.deviceData = request.getDeviceData();
+    this.positionProvider = positionProvider;
     this.keepScore = keepScore;
     this.searchQuery = request.getSearchQuery();
     this.positionMappingProvider = positionMappingProvider;
@@ -129,7 +131,7 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
     addScoreDebug(scoreBuilder, ScoreType.TIME, minutesLeftScore);
 
     int distanceScore = PositionMappingComparator.scoreByDistance(
-        deviceData, new RankedStop(mapping), false, null);
+        positionProvider.get(), new RankedStop(mapping), false, null);
     addScoreDebug(scoreBuilder, ScoreType.DISTANCE, distanceScore);
 
     int searchQueryScore = searchQueryScore(record);

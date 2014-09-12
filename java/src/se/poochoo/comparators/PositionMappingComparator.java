@@ -12,27 +12,27 @@ import se.poochoo.proto.Messages.Score;
 import se.poochoo.proto.Messages.ScoreItem;
 import se.poochoo.proto.Messages.ScoreItem.ScoreType;
 import se.poochoo.proto.Messages.SearchQuery;
-import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.StopScore;
 
 import com.google.inject.Inject;
+import com.google.inject.Provider;
 
 public class PositionMappingComparator implements Comparator<RankedStop>{
 
   private final static int CUTOFF_SCORE = -Integer.MAX_VALUE / 2;
-  private final SelectionDeviceData deviceData;
+  private final Provider<Position> positionProvider;
   private final SearchQuery searchQuery;
   // If set attach debug data to the response.
   private final SmartResponse.Builder response;
 
   @Inject
   public PositionMappingComparator(
-      SelectionDeviceData deviceData,
+      Provider<Position> positionProvider,
       SearchQuery searchQuery,
       SmartResponse.Builder response) {
-    this.deviceData = deviceData;
+    this.positionProvider = positionProvider;
     this.response = response;
     this.searchQuery = searchQuery;
   }
@@ -87,13 +87,12 @@ public class PositionMappingComparator implements Comparator<RankedStop>{
     return trafficTypeScore;
   }
 
-  public static int scoreByDistance(SelectionDeviceData deviceData,
+  public static int scoreByDistance(Position userPosition,
       RankedStop positionRanking, boolean cutoffEnabled, Score.Builder scoreBuilder) {
     int locationScore = 0;
-    if (deviceData.hasPosition()) {
+    if (userPosition != null) {
       PositionMapping mapping = positionRanking.getPositionMapping();
       // TODO: Decrease with accuracy.
-      Position userPosition = deviceData.getPosition();
       int distanceInMeters = (int) mapping.getRealDistance(userPosition.getLat(), userPosition.getLng());
       if (!positionRanking.hasSearchMatches()  && 
           cutoffEnabled &&
@@ -126,7 +125,7 @@ public class PositionMappingComparator implements Comparator<RankedStop>{
     int searchQueryScore = scoreBySearchQuery(positionRanking);
     addScoreDebug(stopScoreBuilder, ScoreType.SEARCH_QUERY, searchQueryScore);
 
-    int distanceScore = scoreByDistance(deviceData, positionRanking, searchQueryScore <=0, null);
+    int distanceScore = scoreByDistance(positionProvider.get(), positionRanking, searchQueryScore <=0, null);
     addScoreDebug(stopScoreBuilder, ScoreType.DISTANCE, distanceScore);
     if (distanceScore == CUTOFF_SCORE) {
       positionRanking.addMatch(Matches.TOO_FAR_AWAY);
