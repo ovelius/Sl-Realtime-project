@@ -17,6 +17,7 @@ import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
+import se.poochoo.proto.Messages.ListItem.ProximityAssessment;
 import se.poochoo.proto.Messages.ListItem.TrafficType;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SelectionDeviceData.Position;
@@ -46,6 +47,9 @@ public class PooChooRankingTest {
   // Nowhere near our regular stops.
   private final double LAT = 29.327585;
   private final double LNG = -18.064957;
+  // Nearby.
+  private final double LAT_2 = 59.327585;
+  private final double LNG_2 = 18.064957;
 
   private SmartRequest.Builder buildStandardSmartRequest() {
     SmartRequest.Builder builder = SmartRequest.newBuilder()
@@ -128,7 +132,10 @@ public class PooChooRankingTest {
     loader.addResponseFile("./testdata/realtimedepartures9302.json");
 
     SmartRequest.Builder request = buildStandardSmartRequest();
-       request.setDeviceData(SelectionDeviceData.getDefaultInstance())
+       request.setDeviceData(SelectionDeviceData.newBuilder()
+           .setPosition(Position.newBuilder()
+               .setLat(LAT_2)
+               .setLng(LNG_2)))
        //.setDebug(true) TODO
        .addExplicitSelector(DataSelector.newBuilder()
            .setSid(9302)
@@ -146,6 +153,7 @@ public class PooChooRankingTest {
             .setDepartureName("179 Sollentuna station")
             .setStopName("Kista centrum")
             .setRealtime(true)
+            .setProximityAssessment(ProximityAssessment.IMPOSSIBLE)
             .setTrafficType(TrafficType.BUS)
             .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.BUS_COLOR_BLUE))
             .setSecondsLeft(157)

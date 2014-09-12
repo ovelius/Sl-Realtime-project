@@ -24,6 +24,7 @@ import se.poochoo.proto.Messages.SmartResponseHeader;
 import com.google.common.base.Stopwatch;
 import com.google.common.collect.Sets;
 import com.google.inject.Inject;
+import com.google.inject.Provider;
 import com.google.inject.Singleton;
 
 @Singleton
@@ -40,6 +41,7 @@ public class SmartRequestHandler {
   private final DepartureSelector departureSelector;
   private final Autocomplete autocomplete;
   private final TimedDataSample minuteSamples;
+  private final Provider<ProximityCalculator> proximityCalculatorProvider;
 
   @Inject
   public SmartRequestHandler(
@@ -47,13 +49,15 @@ public class SmartRequestHandler {
       DepartureFetcher departureFetcher,
       DepartureSelector departureSelector,
       Autocomplete autocomplete,
-      Clock clock) {
+      Clock clock,
+      Provider<ProximityCalculator> proximityCalculatorProvider) {
     this.stopSelector = stopSelector;
     this.departureFetcher = departureFetcher;
     this.departureSelector = departureSelector;
     minuteSamples = new TimedDataSample(
         clock, 120, TimeUnit.MINUTES.toMillis(1));
     this.autocomplete = autocomplete;
+    this.proximityCalculatorProvider = proximityCalculatorProvider;
   }
 
   public SmartResponse handle(SmartRequest request) {
@@ -103,7 +107,7 @@ public class SmartRequestHandler {
     List<SmartListData.Builder> sortedListData = departureSelector.selectFromDepartures(
         allDepartures, request, debug); 
 
-    ProximityCalculator proximityCalculator = new ProximityCalculator(request, autocomplete);
+    ProximityCalculator proximityCalculator = proximityCalculatorProvider.get();
 
     // Finally build the response.
     Set<DataSelector> uniqueSelectors = Sets.newHashSet();
