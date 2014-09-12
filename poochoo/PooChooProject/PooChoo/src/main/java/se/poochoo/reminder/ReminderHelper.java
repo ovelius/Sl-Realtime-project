@@ -38,17 +38,21 @@ public class ReminderHelper {
     static final long UPDATE_NOTIFICATION_INTERVAL = 30000;
     static final long UPDATE_NOTIFICATION_DELAY = 100;
 
-    static String buildTitle(Context context, Messages.ListItem listItem) {
+    private static String buildTitle(Context context, Messages.ListItem listItem) {
         String departureTime = buildTickedDepartureTime(
                 context, listItem.getDepartureTime(), listItem.getSecondsLeft());
         return departureTime + " " + listItem.getDepartureName();
     }
 
-    static String buildErrorTitle(Messages.ListItem listItem) {
+    private static String buildErrorTitle(Messages.ListItem listItem) {
         return "?? " + listItem.getDepartureName();
     }
 
-    static String buildTextContent(Context context, Messages.ListItem listItem) {
+    private static int buildNotificationId(Messages.DataSelector selector) {
+        return selector.getResourceHash() + (int)selector.getSid();
+    }
+
+    private static String buildTextContent(Context context, Messages.ListItem listItem) {
         if (listItem.hasProximityAssessment()) {
             Integer actionMessage = PROXIMITY_MESSAGES.get(listItem.getProximityAssessment());
             if (actionMessage != null) {
@@ -58,7 +62,7 @@ public class ReminderHelper {
         return listItem.getStopName();
     }
 
-    static String buildTickedDepartureTime(Context context, String currentDepartureText, int secondsLeft) {
+    private static String buildTickedDepartureTime(Context context, String currentDepartureText, int secondsLeft) {
         if (secondsLeft <= CardTicker.SECONDS_DEPARTED) {
             return context.getString(R.string.tickerDepartured);
         } else if (secondsLeft <= CardTicker.SECONDS_ABOUT_TO_DEPART) {
@@ -78,10 +82,10 @@ public class ReminderHelper {
                 .setSmallIcon(R.drawable.icon_error_server)
                 .setTicker(context.getText(R.string.errorTextTimeout))
                 .getNotification();
-        mNotificationManager.notify(selector.hashCode(), not);
+        mNotificationManager.notify(buildNotificationId(selector), not);
     }
 
-    static PendingIntent cancelIntent(Context context, Messages.DataSelector selector) {
+    private static PendingIntent cancelIntent(Context context, Messages.DataSelector selector) {
         Intent intent = new Intent(context , ReminderService.class);
         intent.putExtra(ReminderService.REMOVE_NOTIFICATION_KEY,
                 selector.getSid() + "_" + selector.getResourceHash());
@@ -124,13 +128,13 @@ public class ReminderHelper {
                 }
             }
         }
-        mNotificationManager.notify(selector.hashCode(), not.getNotification());
+        mNotificationManager.notify(buildNotificationId(selector), not.getNotification());
     }
 
     static void cancelNotification(Context context, Messages.DataSelector dataSelector) {
         NotificationManager mNotificationManager = (NotificationManager)context.getSystemService(
                 Context.NOTIFICATION_SERVICE);
-        mNotificationManager.cancel(dataSelector.hashCode());
+        mNotificationManager.cancel(buildNotificationId(dataSelector));
     }
 
 }
