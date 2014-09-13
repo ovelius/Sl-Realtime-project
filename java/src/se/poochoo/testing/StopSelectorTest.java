@@ -45,6 +45,9 @@ public class StopSelectorTest {
   private final double LAT = 59.327585;
   private final double LNG = 18.064957;
 
+  private final double LAT_2 = 59.275903;
+  private final double LNG_2 = 17.889947;
+
   @Before
   public void setup() {
     SQLWrapper.setDisabled(true);
@@ -134,7 +137,7 @@ public class StopSelectorTest {
   }
 
   @Test
-  public void testSelectByPosition() {
+  public void testSelectByPositionDense() {
     int maxExpectedDistance = 1500;
     SmartRequest request = SmartRequest.newBuilder()
         .setDeviceData(SelectionDeviceData.newBuilder()
@@ -149,6 +152,28 @@ public class StopSelectorTest {
     for (RankedStop mapping : result) {
       mapping.getPositionMapping().refresh();
       float dst = mapping.getPositionMapping().getRealDistance(LAT, LNG);
+      if (dst > maxExpectedDistance) {
+        fail(mapping + " is more than " +maxExpectedDistance + " meters away from position, was " + dst);
+      }
+    }
+  }
+
+  @Test
+  public void testSelectByPositionSparse() {
+    int maxExpectedDistance = 1500;
+    SmartRequest request = SmartRequest.newBuilder()
+        .setDeviceData(SelectionDeviceData.newBuilder()
+            .setPosition(SelectionDeviceData.Position.newBuilder()
+                .setLat(LAT_2)
+                .setLng(LNG_2)))
+        .build();
+
+    List<RankedStop> result = selectStops(request);
+    System.err.println(result);
+    assertEquals(12, result.size());
+    for (RankedStop mapping : result) {
+      mapping.getPositionMapping().refresh();
+      float dst = mapping.getPositionMapping().getRealDistance(LAT_2, LNG_2);
       if (dst > maxExpectedDistance) {
         fail(mapping + " is more than " +maxExpectedDistance + " meters away from position, was " + dst);
       }

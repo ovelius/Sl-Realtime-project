@@ -5,6 +5,8 @@ import java.util.Set;
 
 import se.locutus.db.PositionMapping;
 
+import com.google.common.base.Preconditions;
+
 public class RankedStop {
 
   public enum Matches {
@@ -13,14 +15,11 @@ public class RankedStop {
     TOO_FAR_AWAY,
     USER_PROMOTION,
   }
-  private PositionMapping positionMapping;
-  private Set<Matches> rankMatches = new HashSet<Matches>();
+  private final PositionMapping positionMapping;
+  private final Set<Matches> rankMatches = new HashSet<Matches>();
 
   public RankedStop(PositionMapping positionMapping) {
-    if (positionMapping == null) {
-      throw new NullPointerException();
-    }
-    this.positionMapping = positionMapping;
+    this.positionMapping = Preconditions.checkNotNull(positionMapping);
   }
 
   public void addMatch(Matches match) {
@@ -61,6 +60,7 @@ public class RankedStop {
     return false;
   }
 
+  @Override
   public String toString() {
     return positionMapping.toString(); 
   }
