@@ -47,6 +47,7 @@ public class StopSelector {
         RankedStop rankedStop = currentStops.containsKey(mapping.getSid())
             ? currentStops.get(mapping.getSid())
             : new RankedStop(mapping);
+        rankedStop.addMatch(Matches.NEARBY);
         currentStops.put(mapping.getSid(), rankedStop);
       }
     }

@@ -10,10 +10,27 @@ import com.google.common.base.Preconditions;
 public class RankedStop {
 
   public enum Matches {
+    /**
+     * Name of this stop matches what the user searched for.
+     */
     NAME_MATCH,
+    /**
+     * Name of a departure matches what the user searched for.
+     */
     DEPARTURE_MATCH,
+    /**
+     * This stop is too far away. This can happen when the stop is marked as
+     * a favorite but is too far away.
+     */
     TOO_FAR_AWAY,
+    /**
+     * Stop is considered because a departure at the stop is promoted by the user.
+     */
     USER_PROMOTION,
+    /**
+     * Stop is nearby.
+     */
+    NEARBY,
   }
   private final PositionMapping positionMapping;
   private final Set<Matches> rankMatches = new HashSet<Matches>();
