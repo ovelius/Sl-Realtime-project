@@ -5,6 +5,7 @@ import java.util.Comparator;
 import se.locutus.PositionMappingProvider;
 import se.locutus.db.PositionMapping;
 import se.poochoo.RankedStop;
+import se.poochoo.RequestDistanceCache;
 import se.poochoo.SelectionTypeMap;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
@@ -14,18 +15,16 @@ import se.poochoo.proto.Messages.Score;
 import se.poochoo.proto.Messages.ScoreItem;
 import se.poochoo.proto.Messages.ScoreItem.ScoreType;
 import se.poochoo.proto.Messages.SearchQuery;
-import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
 
 import com.google.inject.Inject;
-import com.google.inject.Provider;
 
 public class SmartListDataComparator implements Comparator<SmartListData.Builder> {
 
   public static final int MINIUM_SCORE_FOR_INCLUSION = -(Integer.MAX_VALUE / 0xFFFF);
   private final SelectionTypeMap selectionTypeMap;
-  private final Provider<Position> positionProvider;
+  private final RequestDistanceCache requestDistanceCache;
   private final SearchQuery searchQuery;
   private boolean keepScore = false;
   private final PositionMappingProvider positionMappingProvider;
@@ -33,11 +32,11 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
   @Inject
   public SmartListDataComparator(
       SmartRequest request,
-      Provider<Position> positionProvider,
+      RequestDistanceCache requestDistanceCache,
       PositionMappingProvider positionMappingProvider,
       boolean keepScore) {
     selectionTypeMap = new SelectionTypeMap(request.getUserSelection());
-    this.positionProvider = positionProvider;
+    this.requestDistanceCache = requestDistanceCache;
     this.keepScore = keepScore;
     this.searchQuery = request.getSearchQuery();
     this.positionMappingProvider = positionMappingProvider;
@@ -131,7 +130,7 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
     addScoreDebug(scoreBuilder, ScoreType.TIME, minutesLeftScore);
 
     int distanceScore = PositionMappingComparator.scoreByDistance(
-        positionProvider.get(), new RankedStop(mapping), false, null);
+        requestDistanceCache, new RankedStop(mapping), false, null);
     addScoreDebug(scoreBuilder, ScoreType.DISTANCE, distanceScore);
 
     int searchQueryScore = searchQueryScore(record);

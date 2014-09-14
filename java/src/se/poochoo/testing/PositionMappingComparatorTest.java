@@ -2,13 +2,17 @@ package se.poochoo.testing;
 
 import static org.junit.Assert.assertEquals;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 import org.junit.Rule;
 import org.junit.Test;
 
 import se.locutus.PositionMappingProvider;
+import se.locutus.db.PositionMapping;
+import se.locutus.db.PositionQuery;
 import se.locutus.testing.MockHttpServletRequest;
 import se.locutus.testing.util.PooChooTestModule;
 import se.poochoo.RankedStop;
@@ -17,10 +21,13 @@ import se.poochoo.comparators.PositionMappingComparator;
 import se.poochoo.proto.Messages.ScoreItem;
 import se.poochoo.proto.Messages.ScoreItem.ScoreType;
 import se.poochoo.proto.Messages.SearchQuery;
+import se.poochoo.proto.Messages.SelectionDeviceData;
+import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.StopScore;
 
+import com.google.common.base.Stopwatch;
 import com.google.common.collect.FluentIterable;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
@@ -29,6 +36,11 @@ import com.google.inject.Inject;
 import com.google.inject.Provider;
 
 public class PositionMappingComparatorTest {
+  private static final Position CITY_CENTER = Position.newBuilder()
+      .setLat(59.327585)
+      .setLng(18.064957)
+      .build();
+
   @Rule
   public final GuiceBerryRule guiceBerry =
       new GuiceBerryRule(PooChooTestModule.class);
@@ -39,6 +51,8 @@ public class PositionMappingComparatorTest {
   private Provider<RequestDistanceCache> distanceCacheProvider;
   @Inject
   private PositionMappingProvider positionMappingProvider;
+  @Inject
+  private PositionQuery positionQuery;
 
   private SmartResponse sort(List<RankedStop> list) {
     SmartResponse.Builder builder = SmartResponse.newBuilder();
@@ -58,6 +72,15 @@ public class PositionMappingComparatorTest {
 
   private RankedStop stop(int sid) {
     return new RankedStop(positionMappingProvider.getForSid(sid));
+  }
+
+  private List<RankedStop> toRankedStops(
+      List<PositionMapping> list) {
+    ArrayList<RankedStop> stops = Lists.newArrayList();
+    for (PositionMapping mapping : list) {
+       stops.add(new RankedStop(mapping));
+    }
+    return stops;
   }
 
   private StopScore scoreFor(SmartResponse response, int sid) {
@@ -99,5 +122,26 @@ public class PositionMappingComparatorTest {
             .setScore(10)
             .build()),
         scoreFor(response, 9302).getScoreByItemList());
+  }
+
+  @Test
+  public void testPositionSorting() {
+    request.setRequest(SmartRequest.newBuilder()
+        .setDeviceData(SelectionDeviceData.newBuilder()
+            .setPosition(CITY_CENTER))
+        .build());
+    List<PositionMapping> stops = positionQuery.findByCoordinates(CITY_CENTER);
+    assertEquals(60, stops.size());
+    Stopwatch watch = Stopwatch.createStarted();
+    // Let's measure the time it takes to sort 60 stops 10000 times.
+    // This used to take around 27 seconds on my machine,
+    // But since we now cache the distances to all stops used in 
+    // the request, it now takes closer to 3.2s. Yay!
+    for (int i = 0; i < 10000; i++) {
+      sort(toRankedStops(stops));
+    }
+    watch.stop();
+    System.err.println(String.format("Sorted in %s ms", 
+        watch.elapsed(TimeUnit.MILLISECONDS)));
   }
 }

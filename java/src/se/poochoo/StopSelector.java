@@ -37,7 +37,7 @@ public class StopSelector {
   @Inject
   private PositionMappingProvider positionMappingProvider;
   @Inject
-  private Provider<Position> positionProvider;
+  private Provider<RequestDistanceCache> requestDistanceCacheProvider;
 
   private void findNearbyStops(Map<Long, RankedStop> currentStops,
       @Nullable Position position) {
@@ -81,7 +81,7 @@ public class StopSelector {
   }
 
   private Set<RankedStop> selectStops(SmartRequest request, SmartResponse.Builder response) {
-    SelectionDeviceData.Position position = positionProvider.get();
+    SelectionDeviceData.Position position = requestDistanceCacheProvider.get().get();
     SelectionUserData userData = request.getUserSelection();
     Map<Long, RankedStop> stops = new HashMap<Long, RankedStop>();
     // Select from search query first!
@@ -125,7 +125,6 @@ public class StopSelector {
   }
 
   public List<RankedStop> selectStopsFromQuery(SmartRequest request, SmartResponse.Builder response) {
-    SelectionDeviceData deviceData = request.getDeviceData();
     if (request.getExplicitSelectorCount() > 0) {
       return selectFromExplicitSelection(request.getExplicitSelectorList());
     }
@@ -135,7 +134,7 @@ public class StopSelector {
 
     Debug.printFormat(getClass(), "Selected %s stops for sorting", stopList.size());
     Collections.sort(stopList, new PositionMappingComparator(
-        positionProvider, request.getSearchQuery(), response));
+        requestDistanceCacheProvider.get(), request.getSearchQuery(), response));
 
     int maxToSelect = VariableValues.getCurrentScoreFor(Variable.MAX_STOPS_TO_SELECT);
     List<RankedStop> stopIds = new ArrayList<RankedStop>();

@@ -9,7 +9,6 @@ import se.locutus.Autocomplete;
 import se.locutus.departuredata.StopDepartureData;
 import se.poochoo.comparators.SmartListDataComparator;
 import se.poochoo.proto.Messages.DataSelector;
-import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
 
@@ -24,7 +23,7 @@ public class DepartureSelector {
   @Inject
   private Adapter adapter;
   @Inject
-  private Provider<Position> positionProvider;
+  private Provider<RequestDistanceCache> requestDistanceCacheProvider;
 
   private void filterByExplicitList(List<DataSelector> selectors, List<SmartListData.Builder> list) {
     // Filter away stuff we don't want.
@@ -62,7 +61,10 @@ public class DepartureSelector {
     Collections.sort(
         list,
         new SmartListDataComparator(
-            request, positionProvider, autocomplete, debugScore));
+            request,
+            requestDistanceCacheProvider.get(),
+            autocomplete,
+            debugScore));
     return list;
   }
 }

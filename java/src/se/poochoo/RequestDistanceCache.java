@@ -14,6 +14,14 @@ import com.google.common.collect.Maps;
 import com.google.inject.Inject;
 import com.google.inject.Provider;
 
+/**
+ * This class is used during the scope of the request to cache
+ * distances from the user's position to any stop we might want
+ * to know the distance to. 
+ * 
+ * Calculating the exact distance to a stop is a very expensive
+ * operation.
+ */
 public final class RequestDistanceCache implements Provider<Position> {
   private final @Nullable Position position;
   private final PositionMappingProvider positionMappingProvider;
@@ -37,6 +45,7 @@ public final class RequestDistanceCache implements Provider<Position> {
       // Calculate distance to the stop.
       PositionMapping mapping =
           positionMappingProvider.getForSid(sid.intValue());
+      // This operation is very expensive.
       distance = mapping.getRealDistance(
           position.getLat(), position.getLng());
       stopDistances.put(sid, distance);
