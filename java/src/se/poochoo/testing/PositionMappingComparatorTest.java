@@ -57,7 +57,10 @@ public class PositionMappingComparatorTest {
   private SmartResponse sort(List<RankedStop> list) {
     SmartResponse.Builder builder = SmartResponse.newBuilder();
     Collections.sort(list, new PositionMappingComparator(
-        distanceCacheProvider.get(), SearchQuery.getDefaultInstance(), builder));
+        distanceCacheProvider.get(),
+        SearchQuery.getDefaultInstance(),
+        builder,
+        list));
     return builder.build();
   }
 
@@ -67,7 +70,9 @@ public class PositionMappingComparatorTest {
         .toSortedList(
         new PositionMappingComparator(
             distanceCacheProvider.get(),
-            SearchQuery.getDefaultInstance(), null));
+            SearchQuery.getDefaultInstance(),
+            null,
+            ImmutableList.copyOf(stops)));
   }
 
   private RankedStop stop(int sid) {

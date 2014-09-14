@@ -1,6 +1,7 @@
 package se.poochoo.comparators;
 
 import java.util.Comparator;
+import java.util.List;
 
 import se.locutus.db.PositionMapping;
 import se.locutus.db.TrafficTypes.TrafficType;
@@ -26,15 +27,24 @@ public class PositionMappingComparator implements Comparator<RankedStop>{
   private final SearchQuery searchQuery;
   // If set attach debug data to the response.
   private final SmartResponse.Builder response;
+  private final int stopsSelectedBecauseTheyAreNearby;
 
   @Inject
   public PositionMappingComparator(
       RequestDistanceCache requestDistanceCache,
       SearchQuery searchQuery,
-      SmartResponse.Builder response) {
+      SmartResponse.Builder response,
+      List<RankedStop> stops) {
     this.requestDistanceCache = requestDistanceCache;
     this.response = response;
     this.searchQuery = searchQuery;
+    int stopsNearby = 0;
+    for (RankedStop stop : stops) {
+      if (stop.hasMatch(Matches.NEARBY)) {
+        stopsNearby++;
+      }
+    }
+    this.stopsSelectedBecauseTheyAreNearby = stopsNearby;
   }
 
   private int scoreByUserSelection(RankedStop positionRanking) {
