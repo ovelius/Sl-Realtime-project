@@ -12,8 +12,10 @@ import se.locutus.PositionMappingProvider;
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.SQLWrapper;
+import se.locutus.testing.MockHttpServletRequest;
 import se.locutus.testing.util.PooChooTestModule;
 import se.poochoo.ProximityCalculator;
+import se.poochoo.RequestDistanceCache;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.ListItem.ProximityAssessment;
@@ -24,6 +26,7 @@ import se.poochoo.proto.Messages.SmartRequest;
 
 import com.google.guiceberry.junit4.GuiceBerryRule;
 import com.google.inject.Inject;
+import com.google.inject.Provider;
 
 public class ProximityCalculatorTest {
   @Rule
@@ -40,6 +43,10 @@ public class ProximityCalculatorTest {
   @Inject
   private PositionCache positionCache;
   @Inject
+  private Provider<RequestDistanceCache> requestDistanceCache;
+  @Inject
+  private MockHttpServletRequest request;
+  @Inject
   private PositionMappingProvider positionMappingProvider;
 
   private final SmartListData.Builder builder = SmartListData.newBuilder()
@@ -55,7 +62,8 @@ public class ProximityCalculatorTest {
   }
 
   private ProximityCalculator forRequest(SmartRequest request) {
-    return new ProximityCalculator(request, positionMappingProvider);
+    this.request.setRequest(request);
+    return new ProximityCalculator(requestDistanceCache.get());
   }
 
   @After

@@ -1,16 +1,10 @@
 package se.poochoo;
 
-import java.util.Map;
-
-import se.locutus.PositionMappingProvider;
-import se.locutus.db.PositionMapping;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem.ProximityAssessment;
-import se.poochoo.proto.Messages.SelectionDeviceData;
+import se.poochoo.proto.Messages.SelectionDeviceData.Position;
 import se.poochoo.proto.Messages.SmartListData;
-import se.poochoo.proto.Messages.SmartRequest;
 
-import com.google.common.collect.Maps;
 import com.google.inject.Inject;
 
 public class ProximityCalculator {
@@ -18,26 +12,16 @@ public class ProximityCalculator {
   private static final float WALKING_SPEED_MS = 1.6f; // 5.76 km/h
   private static final float RUNNING_SPEED_MS = 3.6f; // 12.96 km/h
   private static final int VERY_CLOSE = 250;
-  private final SelectionDeviceData.Position position;
-  // Avoid calculating distances to the same stop twice, it's expensive.
-  private final Map<Long, Float> stopDistances;
-  private final PositionMappingProvider positionMappingProvider;
+  private final RequestDistanceCache requestDistanceCache;
 
   @Inject
-  public ProximityCalculator(SmartRequest request,
-      PositionMappingProvider positionMappingProvider) {
-    this.positionMappingProvider = positionMappingProvider;
-    if (request.hasDeviceData() && request.getDeviceData().hasPosition()) {
-      this.position = PositionExtractor.fromRequest(request);
-      stopDistances = Maps.newHashMap();
-    } else {
-      this.position = null;
-      this.stopDistances = null;
-    }
+  public ProximityCalculator(
+      RequestDistanceCache requestDistanceCache) {
+    this.requestDistanceCache = requestDistanceCache;
   }
 
   public ProximityAssessment attachProximityDataToItem(SmartListData.Builder item)  {
-    if (position != null) {
+    if (requestDistanceCache.hasPosition()) {
       int secondsLeft = item.getDisplayItem().getSecondsLeft();
       return attachProximityDataToItemInternal(
           secondsLeft,
@@ -48,11 +32,7 @@ public class ProximityCalculator {
   }
 
   private float getDistanceFromStop(DataSelector selector) {
-    if (!stopDistances.containsKey(selector.getSid())) {
-      PositionMapping mapping = positionMappingProvider.getForSid((int) selector.getSid());
-      stopDistances.put(selector.getSid(), mapping.getRealDistance(position.getLat(), position.getLng()));
-    }
-    return stopDistances.get(selector.getSid());
+    return requestDistanceCache.getDistanceTo(selector.getSid());
   }
 
   private float walkingSeconds(float distance) {
@@ -71,6 +51,7 @@ public class ProximityCalculator {
   }
 
   private ProximityAssessment getProximityAssessment(int secondsLeft, float distance) {
+    Position position = requestDistanceCache.get();
     float uncertainDistance = distance + position.getAccuracy() / 2;
     // User is so close we do not care.
     if (uncertainDistance < VERY_CLOSE) {
