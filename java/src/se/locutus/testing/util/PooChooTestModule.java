@@ -13,6 +13,7 @@ import se.poochoo.net.HttpLoaderModule;
 import com.google.guiceberry.GuiceBerryModule;
 import com.google.inject.AbstractModule;
 import com.google.inject.Scopes;
+import com.google.inject.servlet.RequestScoped;
 
 public class PooChooTestModule extends AbstractModule {
 
@@ -28,6 +29,7 @@ public class PooChooTestModule extends AbstractModule {
         bind(MockHttpServletRequest.class).toInstance(request);
         bind(HttpLoaderModule.HTTP_LOADER_KEY)
             .to(TestDataLoader.class);
+        bindScope(RequestScoped.class, Scopes.NO_SCOPE);
         bind(Connection.class).toProvider(
             SQLWrapper.withLocalDb());
         bind(Clock.class)
