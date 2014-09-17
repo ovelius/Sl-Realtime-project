@@ -109,25 +109,6 @@ public class PooChooRankingTest {
   }
 
   @Test
-  public void testPromotionCutoffByDistance() {
-    loader.addResponseFile("./testdata/realtimedepartures9302.json");
-    SmartRequest.Builder request = buildStandardSmartRequest();
-    request.setDeviceData(SelectionDeviceData.newBuilder()
-       .setPosition(Position.newBuilder()
-           .setLat(LAT)
-           .setLng(LNG)))
-       .setUserSelection(SelectionUserData.newBuilder()
-           .addPromotions(StopDataSelector.newBuilder().setSid(1001))
-           .addPromotions(StopDataSelector.newBuilder().setSid(1000)));
-
-    SmartResponse response = getResponse(request.build());
-    assertNotNull(response);
-    System.err.println(response.toString());
-    List<SmartListData> responseItems = response.getListDataList();
-    assertTrue(responseItems.size() > 0);
-  }
-
-  @Test
   public void testExplicitSelection() {
     loader.addResponseFile("./testdata/realtimedepartures9302.json");
 

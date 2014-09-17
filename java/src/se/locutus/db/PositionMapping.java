@@ -5,6 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -40,13 +41,14 @@ public class PositionMapping {
   private int trafficTypes;
   private int departureCount = -1;
 
+  private Instant lastDepartureStoreTime = Instant.MIN;
   /**
    * Load a new PositionMapping from the DataBase. 
    */
   public PositionMapping(long sid) {
     PreparedStatement prep = null;
     try {
-      Connection connection =  SQLWrapper.PROVIDER.get();
+      Connection connection = SQLWrapper.PROVIDER.get();
       prep = connection.prepareStatement(CREATE);
       ResultSet rs = null;
       prep.setLong(1, sid);
@@ -186,16 +188,17 @@ public class PositionMapping {
     return name != null && name.length() > 1 && name.matches("[0-9]+");
   }
 
-  public void storeDepartures(Collection<String> list, boolean dedup) {
-    if (dedup) {
-      int initial = list.size();
-      list = Sets.difference(Sets.newHashSet(list), Sets.newHashSet(getDepartures()));
-      if (list.size() < initial) {
-        Statistics.report(getClass(), "dedupeDeparturesNotSaved", (initial - list.size()));
-      }
+  public void storeDepartures(Collection<String> list, Instant now) {
+    int initial = list.size();
+    list = Sets.difference(Sets.newHashSet(list), Sets.newHashSet(getDepartures()));
+    if (list.size() < initial) {
+      Statistics.report(getClass(), "dedupeDeparturesNotSaved", (initial - list.size()));
     }
-    Debug.printFormat(getClass(), "Storing departures for %s deduped %s, departures: '%s'",
-        sid, dedup, list);
+    Debug.printFormat(
+        getClass(), 
+        "Storing departures for %s departures: '%s'",
+        sid, list);
+    lastDepartureStoreTime = now;
     storeDeparturesInternal(list);
   }
 
@@ -479,5 +482,9 @@ public class PositionMapping {
 
   private boolean equal(double d1, double d2) {
     return Math.abs(d1 - d2) < 0.000001;
+  }
+
+  public Instant getLastDepartureStoreTime() {
+    return lastDepartureStoreTime;
   }
 }
