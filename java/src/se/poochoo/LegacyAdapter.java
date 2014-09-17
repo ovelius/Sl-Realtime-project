@@ -137,7 +137,8 @@ public class LegacyAdapter {
     } else {
       ImmutableSet<MetroDepartureData> items = metros.get(index);
       if (!items.isEmpty()) {
-        buildMapFromDepartureList(ImmutableList.copyOf(items), map, small, 1, tts);
+        buildMapFromDepartureList(
+            FluentIterable.from(items).toSortedList(comparator), map, small, 1, tts);
       } else {
         if (index > max) {
           Statistics.report(getClass(), "NoMetroTrafficShowHint");
