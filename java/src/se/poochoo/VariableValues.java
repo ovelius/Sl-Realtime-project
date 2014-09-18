@@ -61,15 +61,11 @@ public class VariableValues {
     BUS_COLOR_BLUE(VariableType.INTEGER, 0xFF0000FF, "The color to use for blue buses"),
     BUS_COLOR_RED(VariableType.INTEGER, 0x00FF0000, "The color to use for red buses"),
 
-    OVERFLOW_REQUEST_FAILURE_RATIO(VariableType.INTEGER, 100, "The value for overflowing the request failure ratio counter"),
     RETURN_UNIQUE_DEPARTURES(VariableType.BOOLEAN, 0, "If we should make sure the list contains unique departures before being sent to the client"),
     POPULATE_WITH_DEVIATION_DATA(VariableType.BOOLEAN, 0, "If we should send deviation data with each list data item"),
     REMOVE_IMPOSSIBLE_DEPARTURES(VariableType.BOOLEAN, 0, "If we should remove departures we are certain the user will not make it to"),
-    USE_JSON_DEPARTURES(VariableType.BOOLEAN, 1, "UNUSED: If we should use JSON when fetching departures from SL. Experimental."),
-    USE_MIXED_TIMES(VariableType.BOOLEAN, 0, "If we should return all times as 'x min (hh:mm)'"),
     USE_EXTRA_WORKER_THREAD(VariableType.BOOLEAN, 1, "If we should load departures with multiple threads"),
-    UPDATE_DEPARTURES_ON_EACH_LOAD(VariableType.BOOLEAN, 0, "If we should update the list of departures for a stop everytime we load it"),
-    UPDATE_METRODEPARTURES_ON_EACH_LOAD(VariableType.BOOLEAN, 0, "If we should add metro departures to the stop everytime we load it");
+    UPDATE_DEPARTURES_ON_EACH_LOAD(VariableType.BOOLEAN, 0, "If we should update the list of departures for a stop everytime we load it");
 
     public final int VALUE;
     public final String COMMENT;

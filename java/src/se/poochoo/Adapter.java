@@ -4,7 +4,6 @@ import java.util.concurrent.TimeUnit;
 
 import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
-import se.poochoo.VariableValues.Variable;
 import se.poochoo.function.Functions;
 import se.poochoo.function.Functions.HoursMinuteFormat;
 import se.poochoo.function.Functions.SecondsUntilDepartureFunction;
@@ -81,11 +80,9 @@ public class Adapter {
     StringBuilder sb = new StringBuilder();
     sb.append(minutes);
     sb.append(" min");
-    if (VariableValues.getEnabledState(Variable.USE_MIXED_TIMES)) {
-      sb.append(" (");
-      sb.append(hhmm);
-      sb.append(")");
-    }
+    sb.append(" (");
+    sb.append(hhmm);
+    sb.append(")");
     return sb.toString();
   }
 }
