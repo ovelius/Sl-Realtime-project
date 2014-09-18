@@ -2,7 +2,6 @@ package se.poochoo;
 
 import java.util.concurrent.TimeUnit;
 
-import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
 import se.poochoo.VariableValues.Variable;
@@ -72,17 +71,10 @@ public class Adapter {
 
   public static DataSelector dataSelectorForDeparture(
       long sid, MetroDepartureData data) {
-    StringBuilder sb = new StringBuilder(data.getLineNumber());
-    sb.append(" ");
-    sb.append(data.getDestination());
-    DataSelector.Builder builder = DataSelector.newBuilder()
+    return DataSelector.newBuilder()
         .setSid(sid)
-        .setResourceHash((sb.toString()).hashCode());
-    // This hack can go away when all clients are upgraded.
-    if (data.getTrafficType() == TrafficType.METRO) {
-      builder.setMetro(true);
-    }
-    return builder.build();
+        .setResourceHash(Functions.DEPARTURE_DATA_HASH.apply(data))
+        .build();
   }
 
   private String buildDepatureTime(long minutes, String hhmm) {

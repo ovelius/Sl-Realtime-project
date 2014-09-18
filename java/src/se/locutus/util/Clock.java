@@ -1,5 +1,6 @@
 package se.locutus.util;
 
+@Deprecated
 public class Clock {
 
   @Deprecated

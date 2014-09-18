@@ -12,7 +12,6 @@ import org.junit.Test;
 import se.locutus.testing.MockHttpServletRequest;
 import se.locutus.testing.util.PooChooTestModule;
 import se.locutus.testing.util.TestDataLoader;
-import se.locutus.util.Clock;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
@@ -105,7 +104,6 @@ public class PooChooRankingTest {
             .setSecondsLeft(157)
             .build(),
         responseItems.get(1).getDisplayItem());
-    Clock.reset();
   }
 
   @Test
@@ -140,6 +138,10 @@ public class PooChooRankingTest {
             .setSecondsLeft(157)
             .build(),
         responseItems.get(0).getDisplayItem());
+    assertEquals(DataSelector.newBuilder()
+        .setSid(9302)
+        .setResourceHash("179 Sollentuna station".hashCode())
+        .build(), responseItems.get(0).getSelector()); 
   }
 
   @Test
@@ -171,5 +173,9 @@ public class PooChooRankingTest {
             .setDepartureMessage("11  Kungsträdg.   02:00           11  Kungsträdg.   02:30")
             .build(),
         responseItems.get(0).getDisplayItem());
+    assertEquals(DataSelector.newBuilder()
+        .setSid(9302)
+        .setResourceHash("11 Kungsträdgården".hashCode())
+        .build(), responseItems.get(0).getSelector()); 
   }
 }
