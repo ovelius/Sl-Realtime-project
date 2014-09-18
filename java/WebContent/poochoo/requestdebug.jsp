@@ -1,4 +1,4 @@
-<%@ page language="java"  import="java.io.*,se.locutus.db.*, se.locutus.util.Constants, se.poochoo.proto.Messages,se.poochoo.*,se.locutus.servlets.Fetcher, java.util.*" contentType="text/html; charset=ISO-8859-1"
+<%@ page language="java"  import="java.io.*,se.locutus.db.*, com.google.protobuf.GeneratedMessage, se.locutus.util.Constants, se.poochoo.proto.Messages,se.poochoo.*,se.locutus.servlets.Fetcher, java.util.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="UTF-8"%>
 <%
 if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
@@ -13,12 +13,9 @@ Messages.SmartResponse debugResponse = null;
 BucketSaver<Messages.SmartRequest, Messages.SmartResponse> requestReponseSave =
     SmartRequestHandler.getRequestReponseSave();
 
-if (request.getParameter("requestProto") != null) {
-  Messages.SmartRequest.Builder requestBuilder = Messages.SmartRequest.newBuilder(); 
-  com.google.protobuf.TextFormat.merge(request.getParameter("requestProto"), requestBuilder);
-  requestBuilder.getRequestHeaderBuilder().setClientId(Messages.SmartRequestHeader.ClientId.WEB_DEBUG);
-  debugRequest = requestBuilder.build();
-  debugResponse = Fetcher.injector.getInstance(SmartRequestHandler.class).handle(debugRequest);
+if (request.getParameter("ascii") != null) {
+  debugRequest = Fetcher.injector.getProvider(Messages.SmartRequest.class).get();
+  debugResponse = (Messages.SmartResponse) Fetcher.injector.getProvider(GeneratedMessage.class).get();
 } else if (request.getParameter("file") != null) {
   File file = new File(request.getParameter("file"));
   Messages.UserFeedbackRequest feedbackRequest =
@@ -283,7 +280,7 @@ if (debugRequest.getDeviceData().getPreviousPositionCount() > 0) {
       <h3>Request</h3>
       <div id="warning"><%=hasDebug ? "" : "This request was not executed in debug mode, information is limited. Please add 'debug: true'"%></div>
       <form method="post">
-        <textarea name="requestProto" cols="300" rows="15" class="proto"><%=com.google.protobuf.TextFormat.printToString(debugRequest)%></textarea>
+        <textarea name="ascii" cols="300" rows="15" class="proto"><%=com.google.protobuf.TextFormat.printToString(debugRequest)%></textarea>
         <input type="submit" value="Send modified request"/>
       </form>
       <h3>User visible list items</h3>
