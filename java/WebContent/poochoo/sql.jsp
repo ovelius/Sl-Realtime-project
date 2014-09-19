@@ -20,7 +20,10 @@ if (request.getMethod() == "POST") {
     int columnCount = results.getMetaData().getColumnCount();
     while (results.next()) {
       for (int i = 1; i < columnCount + 1; i++) {
-        builder.put(i, results.getObject(i));
+        Object data = results.getObject(i);
+        if (data != null) {
+          builder.put(i, data);
+        }
       }
     }
   }
