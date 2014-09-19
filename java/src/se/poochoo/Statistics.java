@@ -45,6 +45,9 @@ public class Statistics {
   }
 
   private static void report(String key, int count) {
+    if (count <= 0) {
+      return;
+    }
     AtomicInteger i = GENERIC_STATS.get(key);
     if (i == null) {
       i = new AtomicInteger();
