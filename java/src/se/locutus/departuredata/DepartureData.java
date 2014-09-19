@@ -9,6 +9,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import se.locutus.util.JSONUtils;
+import se.poochoo.Statistics;
 
 import com.google.common.collect.ImmutableList;
 
@@ -40,6 +41,7 @@ public class DepartureData extends MetroDepartureData {
       deviationsBuilder.add(new DeviationData(JSONDeviation));
     }
     deviations = deviationsBuilder.build();
+    Statistics.report(getClass(), "CreatedDeviationData", deviations.size());
   }
 
   public int getStopAreaNumber() {

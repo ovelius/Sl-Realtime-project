@@ -64,7 +64,7 @@ public class Fetcher extends HttpServlet {
         injector.getInstance(DepartureRPC.class));
 
     if (udpTransport != null) {
-      udpTransport.stop();
+      udpTransport.shutdown();
     }
     try {
       udpTransport = new UdpTransportMain();
@@ -76,7 +76,7 @@ public class Fetcher extends HttpServlet {
       @Override
       public void run() {
         if (udpTransport != null) {
-          udpTransport.stop();
+          udpTransport.shutdown();
         }
       }
     });
