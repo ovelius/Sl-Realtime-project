@@ -18,6 +18,8 @@ import com.google.inject.Inject;
  * new StopDepartureData object, if not newer information is available.
  */
 public class MetroDepartureRecycleHack {
+  private static final long MAX_ALLOWED_DIFF = 180L;
+  private static final long MIN_SECONDS_LEFT = 61L;
   @Inject
   private SecondsUntilDepartureFunction secondsUntilDepartureFunction;
   @Inject
@@ -30,7 +32,8 @@ public class MetroDepartureRecycleHack {
     if (newGeneration.size() < oldGeneration.size()) {
       for (MetroDepartureData oldData : oldGeneration) {
         // Data has not expired, so consider keeping it.
-        if (!expiredPredicate.apply(oldData)) {
+        long secondsUntilDeparture = secondsUntilDepartureFunction.apply(oldData);
+        if (secondsUntilDeparture > MIN_SECONDS_LEFT && !expiredPredicate.apply(oldData)) {
           boolean existsInNewData = hasMatchingNewDeparture(newGeneration, oldData);
           if (!existsInNewData) {
             recycled.add(oldData);
@@ -55,7 +58,7 @@ public class MetroDepartureRecycleHack {
         long secondsLeftNew = secondsUntilDepartureFunction.apply(newData);
         long secondsLeftOld = secondsUntilDepartureFunction.apply(oldData);
         // Consider departures to be equal if the diff is less than three minutes.
-        if (Math.abs(secondsLeftOld - secondsLeftNew) < 180) {
+        if (Math.abs(secondsLeftOld - secondsLeftNew) < MAX_ALLOWED_DIFF) {
           // This item is matching.
           return true;
         }

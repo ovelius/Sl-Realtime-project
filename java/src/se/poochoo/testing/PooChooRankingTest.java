@@ -84,7 +84,7 @@ public class PooChooRankingTest {
     assertTrue(responseItems.size() > 0);
     assertEquals(
         ListItem.newBuilder()
-            .setDepartureTime("1 min")
+            .setDepartureTime("1 min (01:02)")
             .setDepartureName("11 Akalla")
             .setStopName("Kista")
             .setDepartureColor(VariableValues.getCurrentScoreFor(Variable.METRO_COLOR_BLUE))
@@ -95,7 +95,7 @@ public class PooChooRankingTest {
         responseItems.get(0).getDisplayItem());
     assertEquals(
         ListItem.newBuilder()
-            .setDepartureTime("2 min")
+            .setDepartureTime("2 min (01:03)")
             .setDepartureName("179 Sollentuna station")
             .setStopName("Kista centrum")
             .setRealtime(true)
@@ -128,7 +128,7 @@ public class PooChooRankingTest {
     assertTrue(responseItems.size() > 0);
     assertEquals(
         ListItem.newBuilder()
-            .setDepartureTime("2 min")
+            .setDepartureTime("2 min (01:03)")
             .setDepartureName("179 Sollentuna station")
             .setStopName("Kista centrum")
             .setRealtime(true)
@@ -163,7 +163,7 @@ public class PooChooRankingTest {
     assertTrue(responseItems.size() > 0);
     assertEquals(
         ListItem.newBuilder()
-            .setDepartureTime("28 min")
+            .setDepartureTime("28 min (01:29)")
             .setDepartureName("11 Kungsträdgården")
             .setStopName("Kista")
             .setRealtime(false)
