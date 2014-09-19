@@ -4,44 +4,41 @@ import java.io.IOException;
 import java.util.Map;
 import java.util.Scanner;
 
-import javax.servlet.http.HttpServletRequest;
-
+import com.google.common.collect.ImmutableMap;
 import com.google.inject.Singleton;
 
 @Singleton
 public class MemStatRPC {
-  public void getStatistics(Map<String, String> map,
-      HttpServletRequest request, boolean write) {
+  public static Map<String, String> getMemStatistics() {
+    ImmutableMap.Builder<String, String> data = ImmutableMap.builder();
     String os = System.getProperty("os.name"); 
-    map.put("OS", os);
+    data.put("OS", os);
     if(os.startsWith("Windows")) {
-      map.put("Message", "No memory statistics on windows");
-      return;
-    }
-    String[] free = {"free","-m"};
-    if(!write) {
+      data.put("Message", "No memory statistics on windows");
+    } else {
+      String[] free = {"free","-m"};
       Process p;
       try {
         p = Runtime.getRuntime().exec(free);
         Scanner s = new Scanner(p.getInputStream());
         while(s.hasNext()) {
           if("Mem:".equals(s.next())) {  
-            map.put("Total RAM", s.next());
-            map.put("Used RAM", s.next());
-            map.put("Free RAM", s.next());
+            data.put("Total RAM", s.next());
+            data.put("Used RAM", s.next());
+            data.put("Free RAM", s.next());
           } else
           if("Swap:".equals(s.next())) {  
-            map.put("Total SWAP", s.next());
-            map.put("Used SWAP", s.next());
-            map.put("Free SWAP", s.next());
+            data.put("Total SWAP", s.next());
+            data.put("Used SWAP", s.next());
+            data.put("Free SWAP", s.next());
           }
         }
         s.close();
       } catch (IOException e) {
-        // TODO Auto-generated catch block
         e.printStackTrace();
       }
     }
+    return data.build();
   }
 
 }

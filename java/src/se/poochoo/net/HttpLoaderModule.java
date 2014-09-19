@@ -4,17 +4,19 @@ import java.net.URI;
 
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.function.Functions;
-import se.poochoo.net.RetryingFunction.RetryingHttpLoaderProvider;
 
 import com.google.common.base.Function;
 import com.google.inject.AbstractModule;
 import com.google.inject.Key;
+import com.google.inject.Scopes;
 import com.google.inject.TypeLiteral;
 
 public class HttpLoaderModule extends AbstractModule {
   public static final Key<Function<URI, String>> HTTP_LOADER_KEY =
       Key.get(new TypeLiteral<Function<URI, String>>() {},
               DataLoader.class);
+  public static final Key<RetryingFunction<URI, String>> RETRYING_FUNCTION_KEY =
+      Key.get(new TypeLiteral<RetryingFunction<URI, String>>() {});
   private static final Key<Function<URI, String>> HTTP_BACKEND_KEY =
       Key.get(new TypeLiteral<Function<URI, String>>() {},
               DataLoaderBackend.class);
@@ -27,6 +29,7 @@ public class HttpLoaderModule extends AbstractModule {
         ConnectionPooledHttpDataLoader.class);
     bind(Key.get(Integer.class, RetryingFunction.RetryAttemps.class))
         .toProvider(new Functions.VariableValueProvider(Variable.HTTP_RETRIES));
-    bind(HTTP_LOADER_KEY).toProvider(RetryingHttpLoaderProvider.class);
+    bind(RETRYING_FUNCTION_KEY).in(Scopes.SINGLETON);
+    bind(HTTP_LOADER_KEY).to(RETRYING_FUNCTION_KEY);
   }
 }

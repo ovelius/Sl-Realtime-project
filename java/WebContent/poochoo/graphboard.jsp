@@ -1,17 +1,13 @@
-<%@ page language="java"  import="se.locutus.util.*, se.poochoo.Statistics, com.google.common.collect.ImmutableList, se.locutus.GenericDataLoadingCache, se.locutus.servlets.Fetcher, se.poochoo.fetchchain.LoadTimeReporterFunction, java.util.*" contentType="text/html; charset=ISO-8859-1"
+<%@ page language="java"  import="se.locutus.util.*, se.poochoo.net.*, se.poochoo.Statistics, com.google.common.collect.ImmutableList, se.locutus.GenericDataLoadingCache, se.locutus.servlets.Fetcher, se.poochoo.fetchchain.LoadTimeReporterFunction, java.util.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
 <%
 if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
   response.sendRedirect("./login.jsp");
   return;
 }
-LoadTimeReporterFunction loadTimes = Fetcher.injector.getInstance(LoadTimeReporterFunction.class);
-//Map<String, TreeMap<String,String>> data = Debug.getAllStats(request);
-
-
-//TreeMap<String, String> caching = Fetcher.injector.getInstance(MemStatRPC.class).getStatistics(map, request, write).get("se.locutus.util.Stat");
-//TreeMap<String, String> ram = data.get("se.locutus.util.MemStatRPC");
-//TreeMap<String,String> connection = data.get("se.locutus.connection.ConnectionManager");
+LoadTimeReporterFunction loadTimes = Fetcher.injector.getInstance(LoadTimeReporterFunction.class); 
+RetryingFunction<?, String> retryinFunction = Fetcher.injector.getInstance(HttpLoaderModule.RETRYING_FUNCTION_KEY);
+Map<String, String> data = MemStatRPC.getMemStatistics();
 %>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -27,10 +23,10 @@ LoadTimeReporterFunction loadTimes = Fetcher.injector.getInstance(LoadTimeReport
 
   function drawCharts() {
     cachingChart();
-    var ram_data = [['Used RAM', <%= 0%>],
-                    ['Free RAM', <%= 0%>]];
-    var swap_data = [['Used SWAP', <%=0%>],
-                    ['Free SWAP', <%=0%>]];
+    var ram_data = [['Used RAM', <%=data.get("Used RAM")%>],
+                    ['Free RAM', <%=data.get("Free RAM")%>]];
+    var swap_data = [['Used SWAP', <%=data.get("Used SWAP")%>],
+                    ['Free SWAP', <%=data.get("Free RAM")%>]];
     memChart(ram_data, 'ram', 'RAM');
     memChart(swap_data, 'swap', 'SWAP');
     connectionChart();
@@ -61,8 +57,7 @@ LoadTimeReporterFunction loadTimes = Fetcher.injector.getInstance(LoadTimeReport
     var connectionData = [];
     <% 
     minute = 1;
-    // FIXME.
-    it = ImmutableList.<Entry<Double>>of().iterator();
+    it = retryinFunction.getMinuteSamples().getIterator();
     while (it.hasNext()) {
       Entry<Double> entry = it.next();
     %>

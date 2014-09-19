@@ -7,9 +7,10 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
-import java.net.URI;
+import java.time.Clock;
 
 import se.locutus.util.ExceptionTracker;
+import se.locutus.util.TimedDataSample;
 import se.poochoo.Statistics;
 
 import com.google.common.base.Function;
@@ -26,12 +27,17 @@ public class RetryingFunction<K, V> implements Function<K, V> {
 
   private final Function<K, V> inner;
   private final Provider<Integer> retries;
+  private final TimedDataSample minuteSamples;
 
+  @Inject
   public RetryingFunction(
       @DataLoaderBackend Function<K, V> inner,
-      @RetryAttemps Provider<Integer> retries) {
+      @RetryAttemps Provider<Integer> retries,
+      Clock clock) {
     this.inner = inner;
     this.retries = retries;
+    // Samples over one minute, 120 minutes in total.
+    this.minuteSamples = new TimedDataSample(clock, 120, 1000 * 60);
   }
 
   @Override
@@ -49,17 +55,7 @@ public class RetryingFunction<K, V> implements Function<K, V> {
     throw Throwables.propagate(lastThrowable);
   }
 
-  public static class RetryingHttpLoaderProvider implements Provider<Function<URI, String>> {
-    @Inject
-    @DataLoaderBackend
-    private Function<URI, String> inner;
-    @Inject
-    @RetryAttemps
-    Provider<Integer> retries;
-
-    @Override
-    public Function<URI, String> get() {
-      return new RetryingFunction<URI, String>(inner, retries);
-    }
+  public TimedDataSample getMinuteSamples() {
+    return minuteSamples;
   }
 }
