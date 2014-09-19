@@ -143,6 +143,6 @@ public class Fetcher extends HttpServlet {
 
   @Override
   public void destroy() {
-    udpTransport.stop();
+    udpTransport.shutdown();
   }
 }
