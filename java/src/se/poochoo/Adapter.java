@@ -2,6 +2,8 @@ package se.poochoo;
 
 import java.util.concurrent.TimeUnit;
 
+import se.locutus.departuredata.DepartureData;
+import se.locutus.departuredata.DeviationData;
 import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
 import se.poochoo.function.Functions;
@@ -64,6 +66,11 @@ public class Adapter {
             .setSecondsLeft(secondsLeft.intValue()));
     if (!Strings.isNullOrEmpty(platformMessage)) {
       builder.getDisplayItemBuilder().setDepartureMessage(platformMessage);
+    } else if (data instanceof DepartureData) {
+      ImmutableList<DeviationData> deviationData = ((DepartureData) data).getDeviations();
+      if (!deviationData.isEmpty()) {
+        builder.getDisplayItemBuilder().setDepartureMessage(deviationData.get(0).getText());
+      }
     }
     return builder;
   }
