@@ -2,8 +2,6 @@ package se.locutus.testing;
 
 import static org.junit.Assert.assertEquals;
 
-import java.util.concurrent.Callable;
-
 import org.junit.Test;
 
 import se.locutus.udp.TransportThreadPool;
@@ -13,9 +11,9 @@ public class TransportThreadPoolTest {
   @Test
   public void testBasicSetup() throws InterruptedException {
     int threadCount = 30;
-    TransportThreadPool pool = new TransportThreadPool(threadCount, new Callable<Boolean>() {
+    TransportThreadPool pool = new TransportThreadPool(threadCount, new Runnable() {
       @Override
-      public Boolean call() {
+      public void run() {
         System.err.println("My name is : " + Thread.currentThread().toString());
         try {
           Thread.sleep(3000);
@@ -23,11 +21,11 @@ public class TransportThreadPoolTest {
           // TODO Auto-generated catch block
           e.printStackTrace();
         }
-        return true;
       }
     });
     pool.start();
     assertEquals(pool.getRunningThreads(), threadCount);
+    pool.stop();
     Thread.sleep(4000);
     assertEquals(pool.getRunningThreads(), 0);
   }

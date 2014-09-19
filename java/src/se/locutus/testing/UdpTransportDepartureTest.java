@@ -47,7 +47,7 @@ public class UdpTransportDepartureTest extends UdpProtoSocketTest {
   @After
   public void tearDown() {
     super.tearDown();
-    udpTransportMain.stop();
+    udpTransportMain.shutdown();
   }
 
   @Test

@@ -3,7 +3,8 @@ package se.locutus.udp;
 import java.net.SocketException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 import se.locutus.RPCRemote;
@@ -17,13 +18,14 @@ import se.poochoo.VariableValues.Variable;
 
 import com.google.common.base.Stopwatch;
 
-public class UdpTransportMain {
-
+public class UdpTransportMain extends Thread {
   public static final int LISTEN_PORT = 1194 + 1; // For transition.
   private static final int THREAD_COUNT = 30;
   private final TransportThreadPool threadPool;
   private final UdpProtoSocket udpTransport;
   private final List<RPCRemote> registeredHandlers;
+  private final ExecutorService executorService;
+  private boolean running = false;
 
   public UdpTransportMain() throws SocketException {
     this(THREAD_COUNT, LISTEN_PORT);
@@ -33,6 +35,7 @@ public class UdpTransportMain {
     udpTransport = new UdpProtoSocket(listen_port);
     registeredHandlers = new ArrayList<RPCRemote>();
     threadPool = new TransportThreadPool(thread_count, new RequestReponseTask());
+    executorService = Executors.newFixedThreadPool(THREAD_COUNT);
   }
 
   public void registerHandlersAndStart(RPCRemote ... handlers) {
@@ -42,15 +45,43 @@ public class UdpTransportMain {
     threadPool.start();
   }
 
-  public void stop() {
-    threadPool.stop();
-    udpTransport.close();
+  @Override
+  public void run() {
+    running = true;
+    while (running) {
+      RequestDataWrapper request = udpTransport.getNextRequest();
+      executorService.submit(new ExplicitRequestReponseTask(request));
+    }
   }
 
-  private class RequestReponseTask implements Callable<Boolean> {
+  public void shutdown() {
+    running = false;
+    threadPool.stop();
+    udpTransport.close();
+    executorService.shutdown();
+  }
+
+
+  private class ExplicitRequestReponseTask extends RequestReponseTask {
+    private final RequestDataWrapper request;
+
+    public ExplicitRequestReponseTask(RequestDataWrapper request) {
+      this.request = request;
+    }
+
     @Override
-    public Boolean call() {
-      RequestDataWrapper request = udpTransport.getNextRequest();
+    public void run() {
+      executeRequest(request);
+    }
+  }
+
+  private class RequestReponseTask implements Runnable {
+    @Override
+    public void run() {
+      executeRequest(udpTransport.getNextRequest());
+    }
+
+    protected void executeRequest(RequestDataWrapper request) {
       Stopwatch watch = Stopwatch.createStarted();
       if (request != null) {
         if (request.hasRequestData()) {
@@ -62,7 +93,6 @@ public class UdpTransportMain {
           throw new RuntimeException("Not implemented");
         }
       }
-      return false;
     }
 
     private void handleAsRegularRequest(RequestDataWrapper request) {

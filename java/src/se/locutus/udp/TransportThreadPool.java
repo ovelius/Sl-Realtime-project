@@ -2,7 +2,6 @@ package se.locutus.udp;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import se.locutus.util.Debug;
@@ -11,11 +10,11 @@ import se.locutus.util.ExceptionTracker;
 public class TransportThreadPool {
 
   private final List<InternalThread> threads;
-  private final Callable<Boolean> callable;
+  private final Runnable runnable;
   private AtomicInteger runningThreads;
 
-  public TransportThreadPool(int count, Callable<Boolean> callable) {
-    this.callable = callable;
+  public TransportThreadPool(int count, Runnable runnable) {
+    this.runnable = runnable;
     threads = new ArrayList<InternalThread>();
     for (int i = 0; i <count; ++i) {
       threads.add(new InternalThread(i));
@@ -54,9 +53,7 @@ public class TransportThreadPool {
     public void run() {
       while (running) {
         try {
-          if (callable.call()) {
-            stopThread();
-          }
+          runnable.run();
         } catch (Exception e) {
           ExceptionTracker.reportException(e);
           e.printStackTrace();
