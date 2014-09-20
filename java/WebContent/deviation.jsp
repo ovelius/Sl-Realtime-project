@@ -1,7 +1,7 @@
-<%@ page language="java"  import="se.locutus.util.*,se.locutus.servlets.Fetcher, java.util.*" contentType="text/html; charset=ISO-8859-1"
+<%@ page language="java"  import="se.locutus.util.*,se.locutus.servlets.Fetcher, se.locutus.db.*,  java.util.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
 <%
-
+DepartureStatistics stat = Fetcher.injector.getInstance(DepartureStatistics.class);
 
 %>       
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
@@ -41,7 +41,7 @@
 	  var deviationData = [];
 	  <% 
 	  int minute = 1;
-	  Iterator<Entry<Double>> it = se.locutus.util.DepartureStatistics.getDeviationSamples().getIterator();
+	  Iterator<Entry<Double>> it = stat.getDeviationSamples().getIterator();
 	  while (it.hasNext()) {
 	      Entry<Double> entry = it.next();
 	  %>

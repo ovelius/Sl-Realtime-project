@@ -6,9 +6,11 @@ import java.util.Collection;
 
 import se.locutus.PositionMappingProvider;
 import se.locutus.db.PositionMapping;
+import se.locutus.departuredata.DepartureData;
 import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.util.Debug;
+import se.locutus.util.DepartureStatistics;
 import se.poochoo.Statistics;
 import se.poochoo.function.Functions;
 
@@ -30,6 +32,8 @@ public class StopTrafficTypeAnnotatorFunction
   private Clock clock;
   @Inject
   private PositionMappingProvider positionMappingProvider;
+  @Inject
+  private DepartureStatistics departureStatistics;
 
   @Override
   public StopDepartureData apply(Integer key) {
@@ -44,6 +48,9 @@ public class StopTrafficTypeAnnotatorFunction
             getClass(), "Updating %s with TrafficType %s",
             mapping.getSid(), departureData.getTrafficType());
         mapping.setTrafficTypeWriteThrough(departureData.getTrafficType());
+      }
+      if (departureData instanceof DepartureData) {
+        departureStatistics.registerDepartureDeviation((DepartureData)departureData);
       }
     }
     return data;
