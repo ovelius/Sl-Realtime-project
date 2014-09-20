@@ -10,6 +10,7 @@ import com.google.inject.Inject;
 import com.google.inject.Provider;
 import com.google.inject.Singleton;
 
+@Singleton
 public class FunctionChain implements Function<Integer, StopDepartureData> {
   private final AbstractChainedFunction<Integer, StopDepartureData> chain;
 
@@ -20,9 +21,9 @@ public class FunctionChain implements Function<Integer, StopDepartureData> {
       StopTrafficTypeAnnotatorFunction stopTrafficTypeFunction,
       ApiFailureFunction apiFailureFunction) {
     chain = apiFailureFunction
-        .chain(stopTrafficTypeFunction)
-        .chain(loadTimeFunction)
-        .chain(loaderFunction); // Leaf.
+        .chain(stopTrafficTypeFunction
+            .chain(loadTimeFunction
+                .chain(loaderFunction))); // Leaf.
   }
 
   @Override
