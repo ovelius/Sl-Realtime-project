@@ -72,6 +72,10 @@ public class DepartureStatistics {
     if (!enabled) {
       return;
     }
+    // Don't store items that aren't realtime.
+    if (!data.isRealtime()) {
+      return;
+    }
     long timeTableTime = data.getTimeTabledDateTime().toEpochMilli();
     // If expected time is > scheduled time the departure is late.
     long absdiff = data.getExpectedDateTime().toEpochMilli() - timeTableTime;

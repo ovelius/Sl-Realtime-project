@@ -5,8 +5,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.TreeMap;
 
 import javax.servlet.ServletException;
@@ -44,7 +44,7 @@ public class Ajax extends HttpServlet {
         HashMap<String,Object> map = new HashMap<String,Object>();
         searcher.buildSuggestions(q.toLowerCase(), TrafficType.UNKOWN, map);
 
-        ArrayList<String> suggestions = (ArrayList<String>)map.get("suggestions");
+        List<String> suggestions = (List<String>)map.get("suggestions");
         String data = suggestions.toString().replace('\'', '"');
         response.getOutputStream().write( data.getBytes()); 
       return;

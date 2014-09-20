@@ -25,11 +25,11 @@ public class DeviationMarkerMap {
   private PositionMappingProvider positionMappingProvider;
 
   private static final long THIRTY_MINUTES = 30*60*1000;
-  private static final long THREE_MINUTES = 3*60*1000;
+  private static final long CACHE_TIME = 180*1000;
   private HashMap<TrafficType, ArrayList<String>> cachedMarkerMap = new HashMap<TrafficType, ArrayList<String>>();
   private long lastCacheTime;
   public synchronized HashMap<TrafficType, ArrayList<String>> getDeviationMarkerMap() {
-    if ((Clock.currentTimeMillis() -  lastCacheTime) >  THREE_MINUTES) {
+    if ((Clock.currentTimeMillis() -  lastCacheTime) >  CACHE_TIME) {
       cachedMarkerMap = createNewMarkerMap();
       lastCacheTime = Clock.currentTimeMillis();
     }
