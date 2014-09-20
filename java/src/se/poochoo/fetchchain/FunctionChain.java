@@ -21,8 +21,8 @@ public class FunctionChain implements Function<Integer, StopDepartureData> {
       ApiFailureFunction apiFailureFunction) {
     chain = apiFailureFunction
         .chain(stopTrafficTypeFunction)
-        .chain(loadTimeFunction
-        .chain(loaderFunction)); // Leaf.
+        .chain(loadTimeFunction)
+        .chain(loaderFunction); // Leaf.
   }
 
   @Override

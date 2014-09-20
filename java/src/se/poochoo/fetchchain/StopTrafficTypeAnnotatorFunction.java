@@ -49,9 +49,9 @@ public class StopTrafficTypeAnnotatorFunction
             mapping.getSid(), departureData.getTrafficType());
         mapping.setTrafficTypeWriteThrough(departureData.getTrafficType());
       }
-      if (departureData instanceof DepartureData) {
-        departureStatistics.registerDepartureDeviation((DepartureData)departureData);
-      }
+    }
+    for (DepartureData departureData : data.getDepartureData()) {
+      departureStatistics.registerDepartureDeviation(departureData);
     }
     return data;
   }
