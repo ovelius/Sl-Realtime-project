@@ -6,6 +6,9 @@ import se.locutus.departuredata.StopDepartureData;
 
 import com.google.inject.Singleton;
 
+/*
+ * Samples exceptions given when loading data to figure out if the SL API is down.
+ */
 @Singleton
 public class ApiFailureFunction extends AbstractChainedFunction<Integer, StopDepartureData> {
   private static final int SAMPLE_SIZE = 70;
@@ -47,14 +50,24 @@ public class ApiFailureFunction extends AbstractChainedFunction<Integer, StopDep
     return SAMPLE_SIZE;
   }
 
+  /**
+   * Return the current failure ratio.
+   */
   public double getCurrentFailureRate() {
     return this.currentFailureRate;
   }
 
+  /**
+   * Returns the current failure ratio as a rounded percentage.
+   */
   public int getFailureRatioAsPercentage() {
     return (int) (this.currentFailureRate * 100.0);
   }
 
+  /**
+   * Returns true if we think the API is having an outage.
+   * @return
+   */
   public boolean hasOutage() {
     return currentFailureRate >= 0.7;
   }
