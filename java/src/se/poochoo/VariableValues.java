@@ -61,6 +61,8 @@ public class VariableValues {
     BUS_COLOR_BLUE(VariableType.INTEGER, 0xFF0000FF, "The color to use for blue buses"),
     BUS_COLOR_RED(VariableType.INTEGER, 0x00FF0000, "The color to use for red buses"),
 
+    FLUSH_STATISTICS_QUEUE_INTERVAL(VariableType.INTEGER, 100, "How often to write the statitistics queue to db"),
+
     RETURN_UNIQUE_DEPARTURES(VariableType.BOOLEAN, 0, "If we should make sure the list contains unique departures before being sent to the client"),
     POPULATE_WITH_DEVIATION_DATA(VariableType.BOOLEAN, 0, "If we should send deviation data with each list data item"),
     REMOVE_IMPOSSIBLE_DEPARTURES(VariableType.BOOLEAN, 0, "If we should remove departures we are certain the user will not make it to"),

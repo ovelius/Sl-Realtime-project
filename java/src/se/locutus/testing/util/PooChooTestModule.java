@@ -7,6 +7,7 @@ import javax.servlet.http.HttpServletRequest;
 
 import se.locutus.db.SQLWrapper;
 import se.locutus.testing.MockHttpServletRequest;
+import se.locutus.util.DepartureStatistics;
 import se.poochoo.PooChooModule;
 import se.poochoo.net.HttpLoaderModule;
 
@@ -34,7 +35,9 @@ public class PooChooTestModule extends AbstractModule {
             SQLWrapper.withLocalDb());
         bind(Clock.class)
             .to(TestClock.class)
-            .in(Scopes.SINGLETON);;
+            .in(Scopes.SINGLETON);
+
+        bind(DepartureStatistics.class).toProvider(DepartureStatistics.DISABLED_PROVIDER).in(Scopes.SINGLETON);
       }
     });
   }

@@ -1,70 +1,111 @@
 package se.locutus.util;
 
 import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.HashMap;
-import java.util.Map;
-
-import javax.servlet.http.HttpServletRequest;
 
 import se.locutus.db.SQLWrapper;
-import se.locutus.db.TrafficTypes;
+import se.locutus.db.TrafficTypes.TrafficType;
+import se.locutus.departuredata.DepartureData;
+import se.poochoo.Statistics;
+import se.poochoo.VariableValues;
+import se.poochoo.VariableValues.Variable;
+import se.poochoo.function.Functions;
 
-public class DepartureStatistics extends Thread {
+import com.google.inject.Inject;
+import com.google.inject.Provider;
+import com.google.inject.Singleton;
 
-  private static boolean enabled = true;
-  private static HashMap<String, DeviationTemp> deviations = new 
+@Singleton
+public class DepartureStatistics {
+  private final boolean enabled;
+  private HashMap<String, DeviationTemp> deviations = new 
       HashMap<String, DeviationTemp>(); 
-  private final HashMap<String, DeviationTemp> flushItems;
-  public static final long MINUTES = 5*60*1000;
-  private static TimedDataSample deviationSamples = new TimedDataSample(java.time.Clock.systemUTC(), 240, MINUTES);
+  public final long MINUTES = 5*60*1000;
+  private final TimedDataSample deviationSamples =
+      new TimedDataSample(java.time.Clock.systemUTC(), 240, MINUTES);
+  private final java.time.Clock clock;
 
-  public static TimedDataSample getDeviationSamples() {
+  private DepartureStatistics(boolean enabled, java.time.Clock clock) {
+    this.enabled = enabled;
+    this.clock = clock;
+  }
+
+  public static Provider<DepartureStatistics> DISABLED_PROVIDER = new Provider<DepartureStatistics>() {
+    @Inject
+    private java.time.Clock clock;
+    @Override
+    public DepartureStatistics get() {
+      return new DepartureStatistics(false, clock);
+    }
+  };
+
+  public static Provider<DepartureStatistics> ENABLED_PROVIDER = new Provider<DepartureStatistics>() {
+    @Inject
+    private java.time.Clock clock;
+    @Override
+    public DepartureStatistics get() {
+      return new DepartureStatistics(true, clock);
+    }
+  };
+
+  public class DeviationTemp {
+    final long sid;
+    final String departureName;
+    final long scheduleTime;
+    final long absdiff;
+    final long ts;
+    final TrafficType trafficType;
+
+    public DeviationTemp(DepartureData data, String departureName, long absdiff) {
+      this.sid = data.getSiteId();
+      this.departureName = departureName;
+      this.scheduleTime = data.getTimeTabledDateTime().toEpochMilli();
+      this.absdiff = absdiff;
+      this.ts = clock.millis();
+      this.trafficType = data.getTrafficType();
+    }
+  }
+
+  public void registerDepartureDeviation(DepartureData data) {
+    if (!enabled) {
+      return;
+    }
+    long timeTableTime = data.getTimeTabledDateTime().toEpochMilli();
+    // If expected time is > scheduled time the departure is late.
+    long absdiff = data.getExpectedDateTime().toEpochMilli() - timeTableTime;
+
+    if (absdiff > 2*ViewDepartureStatistics.HOURS ||
+        absdiff < -2*ViewDepartureStatistics.HOURS) {
+      Debug.printFormat(DepartureStatistics.class, "Dropping insane record");
+      return; 
+    }
+
+    String departureName = Functions.DEPARTURE_NAME.apply(data);
+    deviationSamples.collect(absdiff/1000.0);
+    DeviationTemp dt = new DeviationTemp(data, departureName, absdiff);
+    deviations.put(data.getSiteId() + "_" + departureName + timeTableTime, dt);
+    if(deviations.size() > VariableValues.getCurrentScoreFor(Variable.FLUSH_STATISTICS_QUEUE_INTERVAL)) {
+      maybeFlush();
+    }
+  }
+
+  private synchronized void maybeFlush() {
+    if(deviations.size() > VariableValues.getCurrentScoreFor(Variable.FLUSH_STATISTICS_QUEUE_INTERVAL)) {
+      Statistics.report(getClass(), "DepartureStatisticsFlushed", deviations.size());
+      flush();
+    }
+  }
+
+  public TimedDataSample getDeviationSamples() {
     return deviationSamples;
   }
 
-  public static void setEnabled(boolean enabled) {
-    DepartureStatistics.enabled = enabled;
-  }
-
-  private static class DeviationTemp {
-    long sid;
-    String departureName;
-    long scheduleTime;
-    long absdiff;
-    long ts;
-
-    public DeviationTemp(long sid,String departureName,long scheduleTime,long absdiff) {
-      this.sid = sid;
-      this.departureName = departureName;
-      this.scheduleTime = scheduleTime;
-      this.absdiff = absdiff;
-      ts = Clock.currentTimeMillis();
-    }
-
-    boolean save() {
-      try {
-        Connection connection = SQLWrapper.PROVIDER.get();
-        PreparedStatement p = connection.prepareStatement("INSERT INTO `statistics` (sid,departureName,scheduleTime,absdiff,ts,trafficType) VALUES (?,?,?,?,?,?) ON DUPLICATE KEY UPDATE "+
-         "sid = VALUES(sid), departureName = VALUES(departureName), scheduleTime=VALUES(scheduleTime),absdiff= VALUES(absdiff),  ts=VALUES(ts), trafficType=VALUES(trafficType)");
-
-        p.setLong(1, sid);
-        p.setString(2, departureName);
-        p.setLong(3, scheduleTime);
-        p.setLong(4,absdiff);
-        p.setLong(5, ts);
-        p.setInt(6, TrafficTypes.trafficTypeFromDepartureName(departureName).mask);
- 
-        boolean success = p.executeUpdate() == 1;
-        connection.close();
-        return success;
-      } catch (SQLException e) {
-        e.printStackTrace();
-        return false;
-      }
-    }
+  private void flush() {
+    HashMap<String, DeviationTemp> temp = deviations;
+    deviations = new HashMap<String, DeviationTemp>();
+    new DepartureStatisticsSaver(temp).start();
   }
 
   public static void createTable() {
@@ -80,92 +121,6 @@ public class DepartureStatistics extends Thread {
            "PRIMARY KEY(sid,scheduleTime,departureName)" +
            ")");
       connection.close();
-    } catch (SQLException e) {
-      e.printStackTrace();
-    }
-  }
-
-  @Override
-  public void run() {
-    if(flushItems != null) {
-      Debug.printFormat(getClass(), "Flushing departure statistics %s ", flushItems.size());
-      if(flushItems.size() > 0) {
-        for(DeviationTemp dt : flushItems.values()) {
-          if(!dt.save()) {
-            Debug.printFormat(getClass(), "Unable to save statistic: %s", dt);
-          }
-        }
-        flushItems.clear();
-      }
-    }
-  }
-
-  public static void getStatistics(Map<String, String> map,
-        HttpServletRequest request) {     
-    map.put("ItemCount", ""+deviations.size());
-   }
-
-
-  public DepartureStatistics(HashMap<String,DeviationTemp> flushItems) {
-    this.flushItems = flushItems;
-  }
-
-  public static final int FLUSH_SIZE = 50;
-  private static Thread shutDownHook;
-
-  public static void registerDeparture(long siteId,String lineDef,
-      long scheduledTime, long expected) {
-    if (!enabled) {
-      return;
-    }
-    long absdiff = expected-scheduledTime;
-
-    if (absdiff > 2*ViewDepartureStatistics.HOURS ||
-        absdiff < -2*ViewDepartureStatistics.HOURS) {
-      Debug.printFormat(DepartureStatistics.class, "Dropping insane record");
-      return; 
-    }
-
-    deviationSamples.collect(absdiff/1000.0);
-    DeviationTemp dt = new DeviationTemp(siteId, lineDef,scheduledTime, absdiff);
-    deviations.put(siteId+"_"+lineDef+"_"+expected, dt);
-    if(deviations.size() > FLUSH_SIZE) {
-      maybeFlush();
-    }
-    if(shutDownHook == null) {
-      shutDownHook = new Thread() { @Override
-      public void run() {
-        if (SQLWrapper.isEnabled()) {
-          for(DeviationTemp dt : deviations.values()) {
-            if(!dt.save()) {
-              Debug.printFormat(getClass(), "Unable to save statistic: %s", dt);
-            }
-          }
-        }
-      }};
-      Runtime.getRuntime().addShutdownHook(shutDownHook);
-    }
-  }
-
-  private static synchronized void maybeFlush() {
-    if(deviations.size() > FLUSH_SIZE) {
-      flush();
-    }
-  }
-
-  private static void flush() {
-    HashMap<String, DeviationTemp> temp = deviations;
-    deviations = new HashMap<String, DeviationTemp>();
-    new DepartureStatistics(temp).start();
-  }
-
-  public static void forceFlushForTest() {
-    flush();
-  }
-  public static void clearAllForTest() {
-    try {
-      SQLWrapper.PROVIDER.get()
-      .createStatement().executeUpdate("DELETE FROM `statistics`;");
     } catch (SQLException e) {
       e.printStackTrace();
     }

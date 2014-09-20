@@ -2,6 +2,7 @@ package se.poochoo.net;
 
 import java.net.URI;
 
+import se.locutus.util.DepartureStatistics;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.function.Functions;
 
@@ -31,5 +32,8 @@ public class HttpLoaderModule extends AbstractModule {
         .toProvider(new Functions.VariableValueProvider(Variable.HTTP_RETRIES));
     bind(RETRYING_FUNCTION_KEY).in(Scopes.SINGLETON);
     bind(HTTP_LOADER_KEY).to(RETRYING_FUNCTION_KEY);
+
+    // TODO: Move this somewhere else.
+    bind(DepartureStatistics.class).toProvider(DepartureStatistics.ENABLED_PROVIDER).in(Scopes.SINGLETON);
   }
 }
