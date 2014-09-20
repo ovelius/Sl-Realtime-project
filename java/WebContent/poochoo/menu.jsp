@@ -1,6 +1,10 @@
 <%@page import="se.poochoo.VariableValues.Variable"%>
-<%@  page language="java" import="se.poochoo.*, se.locutus.*" contentType="text/html; charset=ISO-8859-1"
+<%@  page language="java" import="se.poochoo.*,  se.locutus.servlets.*, se.poochoo.fetchchain.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
+<%
+ApiFailureFunction apiFailureFunction =
+    Fetcher.injector.getInstance(ApiFailureFunction.class);
+%>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 <head>
@@ -32,6 +36,11 @@ $(document).ready(function(){
 </head>
 <body>
 <h1><a href="./start.jsp" target="content">Poo choo</a></h1>
+<h2>Sl API health sample</h2>
+<ul>
+  <li>Failure ratio: <%=apiFailureFunction.getCurrentFailureRate()%></li>
+  <li>Sample size: <%=apiFailureFunction.getSampleSize()%></li>
+</ul>
 <h2>Health overview</h2>
 <ul>
   <li><a href="./requesttracker.jsp" target="content">Recent requests</a></li>

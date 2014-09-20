@@ -17,10 +17,12 @@ public class FunctionChain implements Function<Integer, StopDepartureData> {
   public FunctionChain(
       DepartureDataLoaderFunction loaderFunction,
       LoadTimeReporterFunction loadTimeFunction,
-      StopTrafficTypeAnnotatorFunction stopTrafficTypeFunction) {
-    chain = stopTrafficTypeFunction
+      StopTrafficTypeAnnotatorFunction stopTrafficTypeFunction,
+      ApiFailureFunction apiFailureFunction) {
+    chain = apiFailureFunction
+        .chain(stopTrafficTypeFunction)
         .chain(loadTimeFunction
-            .chain(loaderFunction)); // Leaf.
+        .chain(loaderFunction)); // Leaf.
   }
 
   @Override

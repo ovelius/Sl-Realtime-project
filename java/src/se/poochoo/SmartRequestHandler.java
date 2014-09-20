@@ -13,6 +13,7 @@ import se.locutus.util.Debug;
 import se.locutus.util.ExceptionTracker;
 import se.locutus.util.TimedDataSample;
 import se.poochoo.VariableValues.Variable;
+import se.poochoo.fetchchain.ApiFailureFunction;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.ListItem.ProximityAssessment;
@@ -22,6 +23,7 @@ import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.SmartResponseHeader;
 
 import com.google.common.base.Stopwatch;
+import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Sets;
 import com.google.inject.Inject;
 import com.google.inject.Provider;
@@ -41,6 +43,7 @@ public class SmartRequestHandler {
   private final DepartureSelector departureSelector;
   private final Autocomplete autocomplete;
   private final TimedDataSample minuteSamples;
+  private final ApiFailureFunction apiFailureFunction;
   private final Provider<ProximityCalculator> proximityCalculatorProvider;
 
   @Inject
@@ -50,6 +53,7 @@ public class SmartRequestHandler {
       DepartureSelector departureSelector,
       Autocomplete autocomplete,
       Clock clock,
+      ApiFailureFunction apiFailureFunction,
       Provider<ProximityCalculator> proximityCalculatorProvider) {
     this.stopSelector = stopSelector;
     this.departureFetcher = departureFetcher;
@@ -57,6 +61,7 @@ public class SmartRequestHandler {
     minuteSamples = new TimedDataSample(
         clock, 120, TimeUnit.MINUTES.toMillis(1));
     this.autocomplete = autocomplete;
+    this.apiFailureFunction = apiFailureFunction;
     this.proximityCalculatorProvider = proximityCalculatorProvider;
   }
 
@@ -154,10 +159,13 @@ public class SmartRequestHandler {
   }
 
   private List<SmartListData> exceptionPrinter(Exception exception) {
+    if (apiFailureFunction.hasOutage()) {
+      return returnExceptionAsOutage();
+    }
     List<SmartListData> printed = new ArrayList<SmartListData>();
     printed.add(SmartListData.newBuilder()
         .setDisplayItem(ListItem.newBuilder()
-            .setDepartureName("Server error")
+            .setStopName("Server error")
             .setDepartureTime("" + exception.getMessage()))
         .build());
     for (StackTraceElement element: exception.getStackTrace()) {
@@ -167,6 +175,14 @@ public class SmartRequestHandler {
               .setDepartureName("" + element.getFileName())).build());
     }
     return printed;
+  }
+
+  private List<SmartListData> returnExceptionAsOutage() {
+    return ImmutableList.of(SmartListData.newBuilder()
+        .setDisplayItem(ListItem.newBuilder()
+            .setStopName("SL API Error")
+            .setDepartureMessage(apiFailureFunction.getErrorMessage()))
+        .build());
   }
 
   public static BucketSaver<SmartRequest, SmartResponse> getRequestReponseSave() {
