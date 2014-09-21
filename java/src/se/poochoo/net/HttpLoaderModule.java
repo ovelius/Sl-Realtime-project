@@ -1,6 +1,8 @@
 package se.poochoo.net;
 
 import java.net.URI;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import se.locutus.util.DepartureStatistics;
 import se.poochoo.VariableValues.Variable;
@@ -13,6 +15,8 @@ import com.google.inject.Scopes;
 import com.google.inject.TypeLiteral;
 
 public class HttpLoaderModule extends AbstractModule {
+  private final int THREAD_COUNT = 30;
+
   public static final Key<Function<URI, String>> HTTP_LOADER_KEY =
       Key.get(new TypeLiteral<Function<URI, String>>() {},
               DataLoader.class);
@@ -35,5 +39,7 @@ public class HttpLoaderModule extends AbstractModule {
 
     // TODO: Move this somewhere else.
     bind(DepartureStatistics.class).toProvider(DepartureStatistics.ENABLED_PROVIDER).in(Scopes.SINGLETON);
+    bind(ExecutorService.class).toInstance(
+        Executors.newFixedThreadPool(THREAD_COUNT));
   }
 }

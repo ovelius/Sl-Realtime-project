@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
 import se.locutus.Autocomplete;
@@ -98,7 +99,7 @@ public class SmartRequestHandler {
     Debug.printFormat(getClass(), "Selected stops %s", stopsToLoadDeparturesFrom);
 
     // Load the departures from the stops we selected.
-    Map<Integer, StopDepartureData> allDepartures =
+    Map<Integer, Future<StopDepartureData>> allDepartures =
         departureFetcher.getDeparturesFor(
             stopsToLoadDeparturesFrom,
             searchQuery,

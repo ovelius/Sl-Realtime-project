@@ -3,6 +3,9 @@ package se.poochoo;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
 
 import se.locutus.GenericDataLoadingCache;
 import se.locutus.departuredata.StopDepartureData;
@@ -14,6 +17,7 @@ import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.StopScore;
 
+import com.google.common.util.concurrent.Futures;
 import com.google.inject.Inject;
 
 public class DepartureFetcher {
@@ -21,14 +25,31 @@ public class DepartureFetcher {
   private GenericDataLoadingCache<Integer, StopDepartureData> dataCache;
   @Inject
   private DepartureDataExpiredPredicate departureDataExpired;
+  @Inject
+  private ExecutorService executorService; 
 
-  private StopDepartureData forSingleStop(
-      Long sid,
+  private Future<StopDepartureData> forSingleStop(
+      final Long sid,
       List<DataSelector> explicitSelectors) {
-    ExpiredPredicateWithSelectors cachePredicate =
+    final ExpiredPredicateWithSelectors cachePredicate =
         ExpiredPredicateWithSelectors.forDataSelectors(
             explicitSelectors, departureDataExpired);
-    return dataCache.get(sid.intValue(), cachePredicate);
+    // Quickly check if it's there.
+    StopDepartureData data = dataCache.getIfValid(sid.intValue(),  cachePredicate);
+    // If it isn't maybe load data asynchronously.
+    if (data == null
+        && VariableValues.getEnabledState(Variable.USE_EXTRA_WORKER_THREAD)) {
+      return executorService.submit(new Callable<StopDepartureData>() {
+        @Override
+        public StopDepartureData call() throws Exception {
+          return dataCache.get(sid.intValue(), cachePredicate);
+        }
+      }); 
+    } else {
+      // Use the blocking method to get data.
+      data = dataCache.get(sid.intValue(), cachePredicate);
+    }
+    return Futures.immediateFuture(data);
   }
 
   private void setStopLoaded(long sid, SmartResponse.Builder response) {
@@ -42,7 +63,7 @@ public class DepartureFetcher {
 
   private void loadStopData(
       List<RankedStop> stops,
-      HashMap<Integer, StopDepartureData> resultMap,
+      HashMap<Integer, Future<StopDepartureData>> resultMap,
       boolean searchQuery,
       List<DataSelector> explicitSelectors,
       SmartResponse.Builder response) {
@@ -71,12 +92,12 @@ public class DepartureFetcher {
     }
   }
 
-  public Map<Integer, StopDepartureData> getDeparturesFor(
+  public Map<Integer, Future<StopDepartureData>> getDeparturesFor(
       List<RankedStop> stops,
       boolean searchQuery,
       List<DataSelector> explicitSelectors,
       SmartResponse.Builder response) {
-    HashMap<Integer, StopDepartureData> resultMap = new HashMap<>();
+    HashMap<Integer, Future<StopDepartureData>> resultMap = new HashMap<>();
     loadStopData(stops, resultMap, searchQuery, explicitSelectors, response);
     Statistics.report(getClass(), "loadedStops", resultMap.size());
     return resultMap;

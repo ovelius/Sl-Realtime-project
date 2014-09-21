@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.Future;
 
 import se.locutus.Autocomplete;
 import se.locutus.departuredata.StopDepartureData;
@@ -12,6 +13,7 @@ import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
 
+import com.google.common.base.Throwables;
 import com.google.common.collect.ImmutableSet;
 import com.google.inject.Inject;
 import com.google.inject.Provider;
@@ -42,14 +44,18 @@ public class DepartureSelector {
   }
 
   public List<SmartListData.Builder> selectFromDepartures(
-      Map<Integer, StopDepartureData> allDepartures,
+      Map<Integer, Future<StopDepartureData>> allDepartures,
       SmartRequest request, boolean debugScore) {
     List<SmartListData.Builder> list = new ArrayList<SmartListData.Builder>();
 
     // Populate the final list.
-    for (Map.Entry<Integer, StopDepartureData> departureEntry
+    for (Map.Entry<Integer, Future<StopDepartureData>> departureEntry
         : allDepartures.entrySet()) {
-      list.addAll(adapter.getAllFrom(departureEntry.getValue()));
+      try {
+        list.addAll(adapter.getAllFrom(departureEntry.getValue().get()));
+      } catch (Exception e) {
+        Throwables.propagate(e);
+      }
     }
 
     // If there are explicit selectors, remove all unwanted items from the list.

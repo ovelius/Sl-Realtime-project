@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.concurrent.Executors;
 
 import org.junit.After;
 import org.junit.Before;
@@ -21,7 +22,7 @@ public class UdpTransportMainTest extends UdpProtoSocketTest {
   @Before
   public void setUp() throws Exception {
     super.setUp();
-    udpTransportMain = new UdpTransportMain(20, UdpTransportMain.LISTEN_PORT);
+    udpTransportMain = new UdpTransportMain(20, UdpTransportMain.LISTEN_PORT, Executors.newSingleThreadExecutor());
     udpTransportMain.registerHandlersAndStart(new DepartureRPC());
   }
 

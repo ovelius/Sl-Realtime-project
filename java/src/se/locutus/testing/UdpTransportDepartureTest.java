@@ -3,6 +3,7 @@ package se.locutus.testing;
 import static org.junit.Assert.assertEquals;
 
 import java.io.IOException;
+import java.util.concurrent.ExecutorService;
 
 import org.junit.After;
 import org.junit.Before;
@@ -32,6 +33,8 @@ public class UdpTransportDepartureTest extends UdpProtoSocketTest {
   private DepartureRPC departureRPC;
   @Inject
   private MetroRPC metroRPC;
+  @Inject
+  private ExecutorService executorSerivce;
 
   private UdpTransportMain udpTransportMain;
 
@@ -39,7 +42,8 @@ public class UdpTransportDepartureTest extends UdpProtoSocketTest {
   @Before
   public void setUp() throws Exception {
     super.setUp();
-    udpTransportMain = new UdpTransportMain(20, UdpTransportMain.LISTEN_PORT);
+    udpTransportMain = new UdpTransportMain(
+        20, UdpTransportMain.LISTEN_PORT, executorSerivce);
     udpTransportMain.registerHandlersAndStart(departureRPC, metroRPC);
   }
 

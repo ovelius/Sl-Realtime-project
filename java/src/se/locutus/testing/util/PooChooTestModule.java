@@ -2,6 +2,8 @@ package se.locutus.testing.util;
 
 import java.sql.Connection;
 import java.time.Clock;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -36,6 +38,8 @@ public class PooChooTestModule extends AbstractModule {
         bind(Clock.class)
             .to(TestClock.class)
             .in(Scopes.SINGLETON);
+        bind(ExecutorService.class).toInstance(
+            Executors.newSingleThreadExecutor());
 
         bind(DepartureStatistics.class).toProvider(DepartureStatistics.DISABLED_PROVIDER).in(Scopes.SINGLETON);
       }
