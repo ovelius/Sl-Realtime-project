@@ -71,7 +71,7 @@ public class ExceptionTracker {
     }
     for (Map.Entry<String, Integer> entry : exceptionCount.entrySet()) {
       Throwable t =  exceptionSample.get(entry.getKey());
-      String value = entry.getValue() + ": " +t.getMessage()
+      String value = entry.getValue() + ": " + t.getClass() + ":" + t.getMessage()
           + "\n" + builderStackTrace(t);
       map.put(entry.getKey(), value);
     }
