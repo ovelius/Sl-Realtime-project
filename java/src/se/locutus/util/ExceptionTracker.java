@@ -4,6 +4,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeMap;
 
+import com.google.common.base.Throwables;
+
 public class ExceptionTracker {
 
   private static HashMap<String, Integer> exceptionCount = new HashMap<String, Integer>();
@@ -23,6 +25,7 @@ public class ExceptionTracker {
   }
 
   public static synchronized void reportException(Throwable e) {
+    e = Throwables.getRootCause(e);
     String key = toKey(e);
     exceptionSample.put(key, e);
     Integer count = exceptionCount.get(key);

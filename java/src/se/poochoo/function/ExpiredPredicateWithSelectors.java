@@ -1,5 +1,6 @@
 package se.poochoo.function;
 
+import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 
@@ -13,7 +14,8 @@ import com.google.common.collect.ImmutableSet;
 
 public class ExpiredPredicateWithSelectors implements Predicate<StopDepartureData> {
 
-  public static final int ALWAYS_FRESH_SECONDS = 30;
+  public static final Duration ALWAYS_FRESH_SECONDS = Duration.ofSeconds(30);
+  private static Duration REQUIRE_REFRESH_TIME = Duration.ofMinutes(30);
   private final ImmutableSet<Integer> requiredFresh;
   private final Predicate<MetroDepartureData> expiredPredicate;
 
@@ -77,10 +79,16 @@ public class ExpiredPredicateWithSelectors implements Predicate<StopDepartureDat
    */
   @Override
   public boolean apply(StopDepartureData data) {
-    if (data.getCreateTime().plusSeconds(ALWAYS_FRESH_SECONDS)
-        .isAfter(Instant.now())) {
+    Instant now = Instant.now();
+    if (data.getCreateTime().plus(ALWAYS_FRESH_SECONDS)
+        .isAfter(now)) {
       // So new we consider it fresh.
       return false;
+    }
+    if (data.getCreateTime().plus(REQUIRE_REFRESH_TIME)
+        .isBefore(now)) {
+      // Very very old, require refresh.
+      return true;
     }
     if (!requiredFresh.isEmpty()) {
       // Only the explicit ones are required to be fresh.
