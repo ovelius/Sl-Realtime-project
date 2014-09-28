@@ -1,5 +1,6 @@
 package se.poochoo.net;
 
+import android.net.http.AndroidHttpClient;
 import android.util.Log;
 
 import com.google.protobuf.InvalidProtocolBufferException;
@@ -17,15 +18,13 @@ import se.poochoo.proto.Messages;
 
 public class HttpContentLoader {
     private static final String REMOTE_URL = "http://anka.locutus.se/F";
-    private DefaultHttpClient httpClient;
+    private AndroidHttpClient httpClient;
     private HttpPost httpPost;
 
     public HttpContentLoader() {
-        httpClient = new DefaultHttpClient();
+        httpClient = AndroidHttpClient.newInstance("poochoo");
         httpClient.getParams().setBooleanParameter(
                 "http.protocol.handle-redirects", false);
-        httpClient.setCookieStore(null);
-        httpClient.setCookieSpecs(null);
         httpClient.getParams().setBooleanParameter(
                 "http.protocol.reject-relative-redirect", false);
     }
@@ -65,12 +64,13 @@ public class HttpContentLoader {
     private  InputStream postToUrl(String url, byte[] bytes){
         try{
             httpPost = new HttpPost(url);
+            AndroidHttpClient.modifyRequestToAcceptGzipResponse(httpPost);
             httpPost.setHeader("Content-type", "application/octet-stream");
             ByteArrayEntity entity = new ByteArrayEntity(bytes);
             httpPost.setEntity(entity);
             HttpResponse response = httpClient.execute(httpPost);
             httpPost = null;
-            return response.getEntity().getContent();
+            return AndroidHttpClient.getUngzippedContent(response.getEntity());
         } catch (Exception e)  {
             e.printStackTrace();
             return null;
