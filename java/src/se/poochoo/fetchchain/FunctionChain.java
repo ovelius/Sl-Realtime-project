@@ -34,13 +34,14 @@ public class FunctionChain implements Function<Integer, StopDepartureData> {
   @Singleton
   public static final class DepartureCacheProvider implements Provider<GenericDataLoadingCache<Integer, StopDepartureData>> {
     private final long LOCK_TIME_MILLIS = Duration.ofSeconds(5).toMillis();
+    private final long CACHE_TIME_MILLIS = Duration.ofHours(1).toMillis();
     @Inject
     private FunctionChain functionChain;
 
     @Override
     public GenericDataLoadingCache<Integer, StopDepartureData> get() {
       return new GenericDataLoadingCache<Integer, StopDepartureData>(
-          LOCK_TIME_MILLIS, functionChain);
+          LOCK_TIME_MILLIS, CACHE_TIME_MILLIS, functionChain);
     }
   }
 }

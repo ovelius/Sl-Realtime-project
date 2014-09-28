@@ -10,6 +10,8 @@ import se.poochoo.Statistics;
 
 import com.google.common.base.Function;
 import com.google.common.base.Predicate;
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
 import com.google.inject.Singleton;
 
 @Singleton
@@ -17,13 +19,16 @@ public class GenericDataLoadingCache<K, V> {
 
   private final long lockTimeMs;
   private final ConcurrentHashMap<K, Lock>  locks = new ConcurrentHashMap<K, Lock>();
-  private final ConcurrentHashMap<K, V> cache = new ConcurrentHashMap<K, V>();
+  private final Cache<K, V> cache;
   private final Function<K, V> loader;
 
   public GenericDataLoadingCache(
-      long lockTimeMs, Function<K, V> loader) {
+      long lockTimeMs, long expireTimeMs, Function<K, V> loader) {
     this.lockTimeMs = lockTimeMs;
     this.loader = loader;
+    this.cache = CacheBuilder.newBuilder()
+        .expireAfterWrite(expireTimeMs, TimeUnit.MILLISECONDS)
+        .build();
   }
 
   public V get(
@@ -80,7 +85,7 @@ public class GenericDataLoadingCache<K, V> {
    */
   public V getIfValid(
       K key, Predicate<V> expiredPredicate) {
-    V data = cache.get(key);
+    V data = cache.getIfPresent(key);
     if (data != null && !expiredPredicate.apply(data)) {
       return data;
     }
@@ -88,6 +93,6 @@ public class GenericDataLoadingCache<K, V> {
   }
 
   public void clear() {
-    cache.clear();
+    cache.invalidateAll();
   }
 }

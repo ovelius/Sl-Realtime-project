@@ -50,7 +50,7 @@ public class GenericDataLoadingCacheTest {
   public void testCacheWithThreads() throws Exception {
     String key = "key";
     GenericDataLoadingCache<String, Integer> cache =
-        new GenericDataLoadingCache<>(2000, new DelayFunction(500));
+        new GenericDataLoadingCache<>(2000, 2500, new DelayFunction(500));
     // First thread takes lock, gets 1 back.
     assertGetWithNewThread(cache, key, 1);
     Thread.sleep(200);
