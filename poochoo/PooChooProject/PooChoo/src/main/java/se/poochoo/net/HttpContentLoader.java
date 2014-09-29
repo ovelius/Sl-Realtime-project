@@ -42,6 +42,12 @@ public class HttpContentLoader {
         } catch (IOException e) {
             e.printStackTrace();
             return null;
+        } finally {
+            try {
+                stream.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
     }
 
@@ -58,6 +64,12 @@ public class HttpContentLoader {
         } catch (IOException e) {
             e.printStackTrace();
             return null;
+        } finally {
+            try {
+                stream.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
     }
 
@@ -88,6 +100,6 @@ public class HttpContentLoader {
     }
 
     public void shutdown() {
-        httpClient.getConnectionManager().shutdown();
+        httpClient.close();
     }
 }
