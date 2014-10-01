@@ -21,7 +21,6 @@ import com.google.common.base.Stopwatch;
 public class UdpTransportMain extends Thread {
   public static final int LISTEN_PORT = 1194 + 1; // For transition.
   private static final int THREAD_COUNT = 30;
-  private final TransportThreadPool threadPool;
   private final UdpProtoSocket udpTransport;
   private final List<RPCRemote> registeredHandlers;
   private final ExecutorService executorService;
@@ -39,14 +38,13 @@ public class UdpTransportMain extends Thread {
     this.executorService = executorService;
     udpTransport = new UdpProtoSocket(listen_port);
     registeredHandlers = new ArrayList<RPCRemote>();
-    threadPool = new TransportThreadPool(thread_count, new RequestReponseTask());
   }
 
   public void registerHandlersAndStart(RPCRemote ... handlers) {
     for (RPCRemote handler : handlers) {
       registeredHandlers.add(handler);
     }
-    threadPool.start();
+    this.start();
   }
 
   @Override
@@ -60,9 +58,7 @@ public class UdpTransportMain extends Thread {
 
   public void shutdown() {
     running = false;
-    threadPool.stop();
     udpTransport.close();
-    executorService.shutdown();
   }
 
 
