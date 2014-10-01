@@ -12,6 +12,8 @@ import se.locutus.departuredata.StopDepartureData;
 import se.locutus.util.Debug;
 import se.locutus.util.DepartureStatistics;
 import se.poochoo.Statistics;
+import se.poochoo.VariableValues;
+import se.poochoo.VariableValues.Variable;
 import se.poochoo.function.Functions;
 
 import com.google.common.collect.ImmutableList;
@@ -63,7 +65,8 @@ public class StopTrafficTypeAnnotatorFunction
     if (departureCount < departureData.size()) {
       updateStopDepartures(mapping, departureData);
     } else if (clock.instant().minus(UPDATE_DEPARTURES_INTERVAL)
-        .isAfter(mapping.getLastDepartureStoreTime())) {
+        .isAfter(mapping.getLastDepartureStoreTime()) ||
+        VariableValues.getEnabledState(Variable.UPDATE_DEPARTURES_ON_EACH_LOAD)) {
       Statistics.report(getClass(), "time_to_update_departures");
       updateStopDepartures(mapping, departureData);
     }
@@ -74,8 +77,13 @@ public class StopTrafficTypeAnnotatorFunction
       Collection<MetroDepartureData> departureData) {
     ImmutableList.Builder<String> departures = ImmutableList.builder();
     for (MetroDepartureData data : departureData) {
+      String name = Functions.DEPARTURE_NAME.apply(data);
+      if (name.contains("**")) {
+        // Hack.
+        continue;
+      }
       departures.add(new StringBuilder("'")
-          .append(Functions.DEPARTURE_NAME.apply(data))
+          .append(name)
           .append("'").toString());
     }
     mapping.storeDepartures(departures.build(), clock.instant());
