@@ -39,9 +39,9 @@ public class LoadTimeReporterFunction
       Throwables.propagate(e);
     }
     watch.stop();
-    double secondsSpent = watch.elapsed(TimeUnit.MILLISECONDS) / 1000.0;
-    minuteSamples.collect(secondsSpent);
-    hourSamples.collect(secondsSpent);
+    double millisSpent = watch.elapsed(TimeUnit.MILLISECONDS);
+    minuteSamples.collect(millisSpent);
+    hourSamples.collect(millisSpent);
     return data;
   }
 

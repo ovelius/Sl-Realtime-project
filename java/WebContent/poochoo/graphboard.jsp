@@ -1,4 +1,4 @@
-<%@ page language="java"  import="se.locutus.util.*, se.poochoo.net.*, se.poochoo.Statistics, com.google.common.collect.ImmutableList, se.locutus.GenericDataLoadingCache, se.locutus.servlets.Fetcher, se.poochoo.fetchchain.LoadTimeReporterFunction, java.util.*" contentType="text/html; charset=ISO-8859-1"
+<%@ page language="java"  import="se.locutus.util.*,  se.locutus.departuredata.StopDepartureData, com.google.inject.*, se.poochoo.net.*, se.poochoo.Statistics, com.google.common.collect.ImmutableList, se.locutus.GenericDataLoadingCache, se.locutus.servlets.Fetcher, se.poochoo.fetchchain.LoadTimeReporterFunction, java.util.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
 <%
 if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
@@ -6,7 +6,7 @@ if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
   return;
 }
 LoadTimeReporterFunction loadTimes = Fetcher.injector.getInstance(LoadTimeReporterFunction.class); 
-RetryingFunction<?, String> retryinFunction = Fetcher.injector.getInstance(HttpLoaderModule.RETRYING_FUNCTION_KEY);
+GenericDataLoadingCache<Integer, ?> cache = Fetcher.injector.getInstance(Key.get(new TypeLiteral<GenericDataLoadingCache<Integer, StopDepartureData>>() {}));
 Map<String, String> data = MemStatRPC.getMemStatistics();
 %>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
@@ -57,7 +57,7 @@ Map<String, String> data = MemStatRPC.getMemStatistics();
     var connectionData = [];
     <% 
     minute = 1;
-    it = retryinFunction.getMinuteSamples().getIterator();
+    it = cache.getMinuteSamples().getIterator();
     while (it.hasNext()) {
       Entry<Double> entry = it.next();
     %>

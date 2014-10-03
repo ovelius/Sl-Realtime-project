@@ -1,5 +1,6 @@
 package se.poochoo.fetchchain;
 
+import java.time.Clock;
 import java.time.Duration;
 
 import se.locutus.GenericDataLoadingCache;
@@ -37,11 +38,13 @@ public class FunctionChain implements Function<Integer, StopDepartureData> {
     private final long CACHE_TIME_MILLIS = Duration.ofHours(1).toMillis();
     @Inject
     private FunctionChain functionChain;
+    @Inject
+    private Clock clock;
 
     @Override
     public GenericDataLoadingCache<Integer, StopDepartureData> get() {
       return new GenericDataLoadingCache<Integer, StopDepartureData>(
-          LOCK_TIME_MILLIS, CACHE_TIME_MILLIS, functionChain);
+          LOCK_TIME_MILLIS, CACHE_TIME_MILLIS, functionChain, clock);
     }
   }
 }

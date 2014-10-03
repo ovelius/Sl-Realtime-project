@@ -1,15 +1,18 @@
 package se.locutus;
 
+import java.time.Clock;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
 import se.locutus.util.Debug;
+import se.locutus.util.TimedDataSample;
 import se.poochoo.Statistics;
 
 import com.google.common.base.Function;
 import com.google.common.base.Predicate;
+import com.google.common.base.Stopwatch;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.google.inject.Singleton;
@@ -21,18 +24,22 @@ public class GenericDataLoadingCache<K, V> {
   private final ConcurrentHashMap<K, Lock>  locks = new ConcurrentHashMap<K, Lock>();
   private final Cache<K, V> cache;
   private final Function<K, V> loader;
+  private final TimedDataSample minuteSamples;
 
   public GenericDataLoadingCache(
-      long lockTimeMs, long expireTimeMs, Function<K, V> loader) {
+      long lockTimeMs, long expireTimeMs, Function<K, V> loader, Clock clock) {
     this.lockTimeMs = lockTimeMs;
     this.loader = loader;
     this.cache = CacheBuilder.newBuilder()
         .expireAfterWrite(expireTimeMs, TimeUnit.MILLISECONDS)
         .build();
+    // Samples over one minute, 120 minutes in total.
+    this.minuteSamples = new TimedDataSample(clock, 120, 1000 * 60);
   }
 
   public V get(
       K key, Predicate<V> expiredPredicate) {
+    Stopwatch watch = Stopwatch.createStarted();
     V cacheData = getIfValid(key, expiredPredicate);
     if (cacheData == null) {
       Statistics.report(getClass(), "CacheMiss");
@@ -44,6 +51,8 @@ public class GenericDataLoadingCache<K, V> {
     } else {
       Statistics.report(getClass(), "CacheHit");
     }
+    watch.stop();
+    minuteSamples.collect(watch.elapsed(TimeUnit.MILLISECONDS));
     return cacheData;
   }
 
@@ -94,5 +103,9 @@ public class GenericDataLoadingCache<K, V> {
 
   public void clear() {
     cache.invalidateAll();
+  }
+
+  public TimedDataSample getMinuteSamples() {
+    return minuteSamples;
   }
 }
