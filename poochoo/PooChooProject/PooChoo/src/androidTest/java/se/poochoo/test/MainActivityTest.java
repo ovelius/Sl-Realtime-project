@@ -81,10 +81,10 @@ public class MainActivityTest extends ActivityInstrumentationTestCase2<MainActiv
         MockNetworkInterface.addMockResponse(ProtoUtil.buildInitialServerResponse());
 
         // Star mark the departure.
-        solo.clickOnCheckBox(0);
+        solo.clickOnActionBarItem(R.id.action_star);
 
         // Click OK, and we're finished.
-        solo.clickOnButton("OK");
+        solo.goBack();
         solo.sleep(3000);
         // We should now see the star.
         View starView = solo.getView(R.id.stardeparture);
