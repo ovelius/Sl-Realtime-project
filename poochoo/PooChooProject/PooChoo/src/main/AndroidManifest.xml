@@ -77,7 +77,8 @@
             android:parentActivityName="se.poochoo.MainActivity"/>
         <activity
             android:name="se.poochoo.DialogActivity"
-            android:theme="@android:style/Theme.DeviceDefault.Light.Dialog.NoActionBar"
+            android:theme="@style/LightTheme"
+            android:parentActivityName="se.poochoo.MainActivity"
             />
 
         <service android:name="se.poochoo.reminder.ReminderService"></service>

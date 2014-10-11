@@ -175,13 +175,11 @@ public class MainActivity extends Activity implements CardHelper.RequestProvider
             public void onFocusChange(View view, boolean queryTextFocused) {
                 if(!queryTextFocused) {
                     //The searchview was closed, act accordingly
-                    betaItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
                     //update so that the list isn't empty
                     cardHelper.clearCards();
                     cardHelper.loadDataFromServer();
                 } else {
                     //The searchview was opened, act accordingly
-                    betaItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
                 }
             }
         });

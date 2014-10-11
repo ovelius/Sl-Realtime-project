@@ -39,6 +39,15 @@ public class RowItem {
         TRAFFIC_TYPE_TO_ICON_SMALL.put(ListItem.TrafficType.UNKOWN, R.drawable.card_unknown);
     }
 
+    public static Map<ListItem.TrafficType, Integer> TRAFFIC_TYPE_TO_ICON_SMALL_WHITE = new HashMap<ListItem.TrafficType, Integer>();
+    static {
+        TRAFFIC_TYPE_TO_ICON_SMALL_WHITE.put(ListItem.TrafficType.BUS, R.drawable.icon_transportation_bus_white);
+        TRAFFIC_TYPE_TO_ICON_SMALL_WHITE.put(ListItem.TrafficType.METRO, R.drawable.icon_transportation_subway_white);
+        TRAFFIC_TYPE_TO_ICON_SMALL_WHITE.put(ListItem.TrafficType.TRAIN, R.drawable.icon_transportation_train_white);
+        TRAFFIC_TYPE_TO_ICON_SMALL_WHITE.put(ListItem.TrafficType.TRAM, R.drawable.icon_transportation_tram_white);
+        TRAFFIC_TYPE_TO_ICON_SMALL_WHITE.put(ListItem.TrafficType.UNKOWN, R.drawable.card_unknown);
+    }
+
     private int colorInt;
     private int typeImage;
     private String timeText;
