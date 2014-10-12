@@ -97,13 +97,19 @@ public class PositionMappingComparator implements Comparator<RankedStop>{
     return trafficTypeScore;
   }
 
+  private static int scoreMultipleForPosition(Position position) {
+    if (position.getAccuracy()  >= VariableValues.getCurrentScoreFor(Variable.LOW_ACCURACY_CUTOFF)) {
+      return VariableValues.getCurrentScoreFor(Variable.SCORE_PER_KM_LOW_ACCURACY);
+    }
+    return VariableValues.getCurrentScoreFor(Variable.SCORE_PER_KM_HIGH_ACCURACY);
+  }
+
   public static int scoreByDistance(RequestDistanceCache requestDistanceCache,
       RankedStop positionRanking, boolean cutoffEnabled, Score.Builder scoreBuilder) {
     int locationScore = 0;
     Position userPosition = requestDistanceCache.get();
     if (userPosition != null) {
       PositionMapping mapping = positionRanking.getPositionMapping();
-      // TODO: Decrease with accuracy.
       int distanceInMeters = (int)requestDistanceCache.getDistanceTo(mapping.getSid());
       if (!positionRanking.hasSearchMatches()  && 
           cutoffEnabled &&
@@ -111,7 +117,8 @@ public class PositionMappingComparator implements Comparator<RankedStop>{
         return CUTOFF_SCORE;
       } else {
         // Assign negative score according to distance.
-        int distanceScore = (distanceInMeters * VariableValues.getCurrentScoreFor(Variable.SCORE_PER_KM)) / 1000;
+        int distanceMultiple = scoreMultipleForPosition(userPosition);
+        int distanceScore = (distanceInMeters * distanceMultiple) / 1000;
         locationScore -= distanceScore;
       }
     }

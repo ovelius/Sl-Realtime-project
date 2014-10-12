@@ -27,7 +27,10 @@ public class VariableValues {
 
     SEARCH_QUERY_STOPS_RETURNED(VariableType.INTEGER, 50, "How many stops that will be retuned when searching the database"),
 
-    SCORE_PER_KM(VariableType.SCORE, 100, "Negative score per KM distance from stop"),
+    SCORE_PER_KM_HIGH_ACCURACY(VariableType.SCORE, 500, "Negative score per KM distance from stop when position has high accuracy"),
+    SCORE_PER_KM_LOW_ACCURACY(VariableType.SCORE, 100, "Negative score per KM distance from stop when position has low accuracy"),
+    LOW_ACCURACY_CUTOFF(VariableType.INTEGER, 30, "How many meters of Position accuracy is considered high accuracy"),
+
     PROMOTE_SCORE_SAME_DEPARTURE_DIFFERENT_STOP(VariableType.SCORE, 50, "Score for favorite departures but on different stops "),
     PROMOTE_SCORE(VariableType.SCORE, 200, "How much a list item is promoted for being the users favorite"),
     PROMOTE_STOP_SCORE(VariableType.SCORE, 150, "How much to promote a stop with favorites when sorting the stop list"),
@@ -45,10 +48,6 @@ public class VariableValues {
     DEPARTURE_COUNT_BASE(VariableType.INTEGER, 100, "How many departures we need to get a full score from departure count"),
     SCORE_DEPARTURE_COUNT(VariableType.SCORE, 100, "Score for having DEPARTURE_COUNT_BASE departures or more"),
 
-    CACHE_TIME_HAS_DEPARTURES(VariableType.TIME, 2 * 60, "How many seconds to do negative caching of stops that have no departures right now"),
-    CACHE_TIME_NO_DEPARTURES(VariableType.TIME, 60 * 60, "How many Seconds to do negative caching of stops that have no departures registered ever"),
-    CACHE_TIME_DEVIATIONS(VariableType.TIME, 30 * 60, "How long to cache deviation data before requesting an update"),
-    WAIT_TIME_HTTP_RESPONSE(VariableType.TIME, 7*1000, "How long to wait for HTTPs connections to respond to a request"),
     HTTP_RETRIES(VariableType.INTEGER, 3, "How many times to retry loading HTTP data for all connections"),
 
     LEGACY_MAX_LINE1_LENGTH(VariableType.INTEGER, 25, "The maximum length of the first line in the legacy widget"),
@@ -66,7 +65,6 @@ public class VariableValues {
     RETURN_UNIQUE_DEPARTURES(VariableType.BOOLEAN, 0, "If we should make sure the list contains unique departures before being sent to the client"),
     POPULATE_WITH_DEVIATION_DATA(VariableType.BOOLEAN, 0, "If we should send deviation data with each list data item"),
     REMOVE_IMPOSSIBLE_DEPARTURES(VariableType.BOOLEAN, 0, "If we should remove departures we are certain the user will not make it to"),
-    USE_EXTRA_WORKER_THREAD(VariableType.BOOLEAN, 1, "If we should load departures with multiple threads"),
     UPDATE_DEPARTURES_ON_EACH_LOAD(VariableType.BOOLEAN, 0, "If we should update the list of departures for a stop everytime we load it");
 
     public final int VALUE;
