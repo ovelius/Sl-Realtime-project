@@ -1,11 +1,27 @@
 <resources>
 
+
+    <style name="LightTheme" parent="android:Theme.Holo">
+        <item name="android:windowBackground">@color/card_border</item>
+    </style>
+
+    <style name="LightBackgroundText.Small" parent="android:TextAppearance.Holo.Medium">
+        <item name="android:fontFamily">sans-serif-light</item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="LightBackgroundText.Large" parent="android:TextAppearance.Holo.Large">
+        <item name="android:fontFamily">sans-serif-light</item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+
     <!--
         Base application theme, dependent on API level. This theme is replaced
         by AppBaseTheme from res/values-vXX/styles.xml on newer devices.
     -->
     <style name="AppBaseTheme" parent="android:Theme.Holo.Light">
 
+        <item name="android:textViewStyle">@style/CustomTextView</item>
         <item name="android:actionBarStyle">@style/MyActionBar</item>
         <!--
 
@@ -18,6 +34,10 @@
             res/values-vXX/styles.xml, while customizations related to
             backward-compatibility can go here.
         -->
+    </style>
+
+    <style name="CustomTextView" parent="android:Widget.Holo.TextView">
+        <item name="android:fontFamily">sans-serif-light</item>
     </style>
 
     <style name="MyActionBar" parent="android:Widget.Holo.Light.ActionBar">

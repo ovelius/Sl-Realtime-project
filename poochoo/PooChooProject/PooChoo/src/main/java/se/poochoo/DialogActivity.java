@@ -1,8 +1,14 @@
 package se.poochoo;
 
+import android.app.ActionBar;
 import android.app.Activity;
 import android.content.Intent;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.util.Log;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -48,6 +54,7 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
     public String departureName;
     public int dialogDepartureColor;
     private long dataLoadedAt;
+    private MenuItem starDepartureItem;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -57,6 +64,43 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         selectedData.open();
 
         handleIntent(getIntent());
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+
+        MenuInflater inflater = getMenuInflater();
+        inflater.inflate(R.menu.departure, menu);
+
+        starDepartureItem = menu.findItem(R.id.action_star);
+
+        if (selectedData.isPromoted(listDataItem.getSelector())){
+            starDepartureItem.setChecked(true);
+            starDepartureItem.setIcon(R.drawable.icon_star_white_on);
+        } else {
+            starDepartureItem.setChecked(false);
+            starDepartureItem.setIcon(R.drawable.icon_star_white_off);
+        }
+
+        return super.onCreateOptionsMenu(menu);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case R.id.action_star:
+                if (item.isChecked()){
+                    item.setChecked(false);
+                    item.setIcon(R.drawable.icon_star_white_off);
+                    selectedData.deleteAction(listDataItem.getSelector());
+                } else {
+                    item.setChecked(true);
+                    item.setIcon(R.drawable.icon_star_white_on);
+                    selectedData.storeAction(listDataItem.getSelector(), SelectionUserDataSource.SelectionType.PROMOTE);
+                }
+                break;
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     @Override
@@ -73,7 +117,6 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
         }
 
         configureBasicViews();
-        configureFavouriteSelector();
 
         dataLoadedAt = System.currentTimeMillis();
         listData = getInitialListDataAndRequestMore();
@@ -93,35 +136,13 @@ public class DialogActivity extends Activity implements NetworkInterface.Respons
 
     private void configureBasicViews() {
         ListItem listItem = listDataItem.getDisplayItem();
-        ImageView departureDialogHeaderTypeImageView = (ImageView) findViewById(R.id.departureDialogHeaderTypeImageView);
-        TextView departureDialogHeaderTextView = (TextView) findViewById(R.id.departureDialogHeaderTextView);
         stopName = listItem.getStopName();
         departureName = listItem.getDepartureName();
         dialogDepartureColor = listItem.getDepartureColor();
-        View dialogDepartureColorView = (View) findViewById(R.id.dialogDepartureColor);
-        dialogDepartureColorView.setBackgroundColor(dialogDepartureColor);
-        departureDialogHeaderTextView.setText(stopName + " → " + departureName);
-        int departureTypeIcon = RowItem.TRAFFIC_TYPE_TO_ICON_SMALL.get(listItem.getTrafficType());
-        departureDialogHeaderTypeImageView.setImageResource(departureTypeIcon);
-    }
-
-    private void configureFavouriteSelector() {
-        // Configure our star checkbox.
-        boolean isPromoted = selectedData.isPromoted(listDataItem.getSelector());
-        final CheckBox starDepartureCheckBox = (CheckBox) findViewById(R.id.starDepartureCheckBox);
-        if (isPromoted){
-            starDepartureCheckBox.setChecked(true);
-        }
-        starDepartureCheckBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
-            if (b) {
-                selectedData.storeAction(listDataItem.getSelector(), SelectionUserDataSource.SelectionType.PROMOTE);
-            } else {
-                selectedData.deleteAction(listDataItem.getSelector());
-            }
-            }
-        });
+        setTitle(stopName + " → " + departureName);
+        int departureTypeIcon = RowItem.TRAFFIC_TYPE_TO_ICON_SMALL_WHITE.get(listItem.getTrafficType());
+        getActionBar().setLogo(departureTypeIcon);
+        getActionBar().setBackgroundDrawable(new ColorDrawable(dialogDepartureColor));
     }
 
     @Override

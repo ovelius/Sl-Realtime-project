@@ -2,7 +2,8 @@
     android:orientation="horizontal"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:android="http://schemas.android.com/apk/res/android" >
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:svgimageview="http://schemas.android.com/apk/res-auto" >
 
     <View
         android:id="@+id/taxiecolor"
@@ -18,14 +19,13 @@
             android:gravity="center_vertical"
             android:padding="8dp">
 
-            <ImageView
+            <com.caverock.androidsvg.SVGImageView
                 android:id="@+id/taxiimage"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
                 android:layout_alignParentLeft="true"
                 android:layout_alignParentTop="true"
-                android:src="@drawable/card_traffic_taxi"
-                />
+                svgimageview:svg="@drawable/icon_transportation_taxi"/>
 
             <TextView
                 android:id="@+id/taxitext"
@@ -36,5 +36,6 @@
                 android:layout_toRightOf="@+id/taxiimage"
                 android:layout_marginLeft="8dp"
                 android:text="@string/cabCardText" />
+
     </RelativeLayout>
 </LinearLayout>
