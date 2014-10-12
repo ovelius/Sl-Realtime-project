@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string-array name="preference_language_entries">
+    <string-array translatable="false" name="preference_language_entries">
         <item >English</item>
         <item >Svenska</item>
     </string-array>
 
-    <string-array name="preference_language_values">
+    <string-array translatable="false" name="preference_language_values">
         <item >english</item>
         <item >svenska</item>
     </string-array>
