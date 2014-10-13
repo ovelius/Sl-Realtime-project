@@ -137,6 +137,7 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
     addScoreDebug(scoreBuilder, ScoreType.SEARCH_QUERY, searchQueryScore);
 
     int totalScore =
+        sameDepartureDifferentStopScore +
         userSelectionScore +
         trafficTypeScore +
         minutesLeftScore +
