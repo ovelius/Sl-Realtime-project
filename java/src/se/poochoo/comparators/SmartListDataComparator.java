@@ -116,8 +116,9 @@ public class SmartListDataComparator implements Comparator<SmartListData.Builder
       addScoreDebug(scoreBuilder, ScoreType.USER_DEMOTION, userSelectionScore);
     }
 
-    int sameDepartureDifferentStopScore =
-        selectionTypeMap.getScoreMultiplierNoSidFor(record.getSelector());
+    // If already promoted by the userSelectionScore don't give additional boost.
+    int sameDepartureDifferentStopScore = userSelectionScore == 0 ?
+        selectionTypeMap.getScoreMultiplierNoSidFor(record.getSelector()) : 0;
     addScoreDebug(
         scoreBuilder,
         ScoreType.USER_PROMOTION_AT_OTHER_STOP,
