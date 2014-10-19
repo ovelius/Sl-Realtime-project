@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="se.poochoo"
-    android:versionCode="21"
+    android:versionCode="22"
     android:versionName="Choksondik (Beta)">
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -10,41 +10,6 @@
     <uses-permission android:name="android.permission.CALL_PHONE" />
 
     <uses-feature android:name="android.hardware.telephony"  android:required="false" />
-
-    <compatible-screens>
-        <!-- all small size screens -->
-        <screen android:screenSize="small" android:screenDensity="ldpi" />
-        <screen android:screenSize="small" android:screenDensity="mdpi" />
-        <screen android:screenSize="small" android:screenDensity="hdpi" />
-        <screen android:screenSize="small" android:screenDensity="xhdpi" />
-
-        <!--all normal size screens -->
-        <screen android:screenSize="normal" android:screenDensity="ldpi" />
-        <screen android:screenSize="normal" android:screenDensity="mdpi" />
-        <screen android:screenSize="normal" android:screenDensity="hdpi" />
-        <screen android:screenSize="normal" android:screenDensity="xhdpi" />
-
-        <!-- all large size screens -->
-        <screen android:screenSize="large" android:screenDensity="ldpi" />
-        <screen android:screenSize="large" android:screenDensity="mdpi" />
-        <screen android:screenSize="large" android:screenDensity="hdpi" />
-        <screen android:screenSize="large" android:screenDensity="xhdpi" />
-
-        <!-- all xlarge size screens -->
-        <screen android:screenSize="xlarge" android:screenDensity="ldpi" />
-        <screen android:screenSize="xlarge" android:screenDensity="mdpi" />
-        <screen android:screenSize="xlarge" android:screenDensity="hdpi" />
-        <screen android:screenSize="xlarge" android:screenDensity="xhdpi" />
-
-        <!-- all xxlarge size screens -->
-        <screen android:screenSize="normal" android:screenDensity="480" />
-        <screen android:screenSize="large" android:screenDensity="480" />
-        <screen android:screenSize="xlarge" android:screenDensity="480" />
-
-        <!-- Special case for Nexus 7 -->
-        <screen android:screenSize="large" android:screenDensity="213" />
-
-    </compatible-screens>
 
     <application
         android:allowBackup="true"
