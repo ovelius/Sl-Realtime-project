@@ -32,4 +32,17 @@ public class ApiHacks {
     }
     return false;
   }
+
+  /**
+   * Check if this departure is blacklisted from being stored with the stop.
+   */
+  public static boolean isBlackListedDeparture(String departure) {
+    if (departure.contains("*")) {
+      return true;
+    }
+    if (departure.contains("Kort ")) {
+      return true;
+    }
+    return false;
+  }
 }
