@@ -81,8 +81,8 @@
     android:layout_height="wrap_content"
     android:layout_width="wrap_content"
     android:layout_toRightOf="@+id/typeimage"
-    android:layout_alignBottom="@id/timetext"
-    android:layout_alignTop="@id/stationtext"
+    android:layout_above="@id/timetext"
+    android:layout_below="@id/stationtext"
     android:layout_marginLeft="8dp">
 
     <TextView
