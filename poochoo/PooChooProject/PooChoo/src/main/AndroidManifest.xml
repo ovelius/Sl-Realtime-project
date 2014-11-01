@@ -32,14 +32,12 @@
             android:name="se.poochoo.SettingsActivity"
             android:label="@string/action_settings"
             android:parentActivityName="se.poochoo.MainActivity"/>
+
         <activity
-            android:name="se.poochoo.AboutActivity"
-            android:label="@string/action_about"
+            android:name="se.poochoo.HelpAboutActivity"
+            android:label="@string/action_help_about"
             android:parentActivityName="se.poochoo.MainActivity"/>
-        <activity
-            android:name="se.poochoo.HelpActivity"
-            android:label="@string/action_help"
-            android:parentActivityName="se.poochoo.MainActivity"/>
+
         <activity
             android:name="se.poochoo.DialogActivity"
             android:theme="@style/LightTheme"
