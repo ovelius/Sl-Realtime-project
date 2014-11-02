@@ -1,9 +1,5 @@
 package se.poochoo;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -13,17 +9,12 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.preference.PreferenceManager;
-import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.animation.Animation;
-import android.view.animation.ScaleAnimation;
 import android.widget.ListView;
 import android.widget.SearchView;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import se.poochoo.cardsui.views.CardUI;
@@ -202,20 +193,15 @@ public class MainActivity extends Activity implements CardHelper.RequestProvider
             case R.id.action_settings:
                 startActivity(new Intent(this, SettingsActivity.class));
                 break;
-            case R.id.action_about:
-                Intent aboutintent = new Intent(this, AboutActivity.class);
-                startActivity(aboutintent);
-                break;
 
-            case R.id.action_help:
-                Intent helpintent = new Intent(this, HelpActivity.class);
+            case R.id.action_help_about:
+                Intent helpintent = new Intent(this, HelpAboutActivity.class);
                 startActivity(helpintent);
                 break;
 
             case R.id.action_community:
-                String url = "http://bit.ly/sl-appen";
                 Intent communityintent = new Intent(Intent.ACTION_VIEW);
-                communityintent.setData(Uri.parse(url));
+                communityintent.setData(Uri.parse(getString(R.string.communityUrl)));
                 startActivity(communityintent);
                 break;
 

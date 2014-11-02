@@ -5,7 +5,7 @@
         android:orderInCategory="300"
         android:showAsAction="never"
         android:icon="@drawable/action_beta"
-        android:title="@string/action_beta"
+        android:title="@string/action_feedback"
         />
     <item
         android:id="@+id/action_search"
@@ -27,14 +27,8 @@
         android:showAsAction="never"
         />
     <item
-        android:id="@+id/action_about"
-        android:title="@string/action_about"
-        android:icon="@drawable/action_about"
-        android:showAsAction="never"
-        />
-    <item
-        android:id="@+id/action_help"
-        android:title="@string/action_help"
+        android:id="@+id/action_help_about"
+        android:title="@string/action_help_about"
         android:icon="@drawable/action_help"
         android:showAsAction="never"
         />
