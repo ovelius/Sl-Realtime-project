@@ -1,50 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="app_name">SL Appen</string>
     <string name="yes">Ja</string>
     <string name="no">Nej</string>
 
     <string name="action_search">Sök</string>
     <string name="action_settings">Inställningar</string>
-    <string name="action_about">Om</string>
-    <string name="action_help">Hjälp</string>
+    <string name="action_help_about">Hjälp och om</string>
     <string name="action_share">Dela app</string>
     <string name="action_community">Community</string>
-    <string name="action_beta">Beta feedback</string>
+    <string name="action_feedback">Feedback</string>
     <string name="action_refresh">Uppdatera</string>
-
-    <string name="preference_debug_title">ALPHA ONLY Debug</string>
-    <string name="preference_debug_summary">Activate debug to see statistics.</string>
 
     <string name="preference_language_title">Språk</string>
     <string name="preference_language_dialog_title">Välj språk</string>
     <string name="preference_language_summary">Vilket språk vill du använda?</string>
     <string name="preference_language_default">Engelska</string>
 
-    <string name="menu_settings">Inställningar</string>
-    <string name="title_main_activity">SL Avgangstavla</string>
-    <string name="image">Image thumbnail</string>
-    <string name="title">Titel</string>
-
     <string name="tickerAboutToDepart">Avgår strax</string>
     <string name="tickerDepartured">Avgått</string>
 
-    <string name="title_activity_main">CardsUI</string>
-    <string name="desc">Beskrivning</string>
-    <string name="overflow">Menu Overflow</string>
-    <string name="color_stripe">Färg</string>
-
-    <string name="timehelptext">" "</string>
-
-    <string name="betaDialogTitle">Beta app feedback</string>
     <string name="betaDialogTextView">Beskriv ditt problem. Vi lägger automatiskt till teknisk information. Vi samlar inte information som används för att identifiera dig, men din aktuella position kommer att skickas med.</string>
     <string name="betaDialogEditTextGot">Vilken information vill du inte ha just nu?</string>
     <string name="betaDialogEditTextWanted">Vilken information vill du ha istället?</string>
     <string name="betaDialogButtonLeft">Avbryt</string>
     <string name="betaDialogButtonRight">Skicka</string>
 
-    <string name="departureDialogButtonLeft">App</string>
     <string name="is_realtime">Realtid</string>
     <string name="not_realtime">Ej realtid</string>
 
@@ -62,7 +43,6 @@
     <string name="privacyPolicyTitle">Integritetspolicy</string>
     <string name="privacyPolicyText">Läs vår integritetspolicy för att få reda på hur vi använder data från din enhet.</string>
     <string name="privacyPolicyButton">Integritetspolicy version 1</string>
-    <string name="privacyPolicyUrl">https://docs.google.com/document/d/1nFk8jMsLN-EIo6KHZKQk6eeyhaABoEtROgEYdGyD08A</string>
 
     <string name="clearFavorites">Glöm favoriter</string>
     <string name="clearFavoritesSummary">Töm minnet för avgångar du har favoritmarkerat</string>
@@ -85,4 +65,14 @@
 
     <string name="trackingEnabled">Skapade en notis för avgången</string>
     <string name="trackingError">Det finns redan en notis för denna avång!</string>
+
+    <string name="help_about_content_title">Föreslagna avgångar</string>
+    <string name="help_about_content_breadtext">"Genom att analysera data insamlad från din enhet, tillsammans med dina personliga val av relevanta/irrelevanta avgångar, i kombination med att information vi har om hur stationerna fungerar, hur trafiken flyter, tiden på dygnet, månfaser och massa annat, tar vi fram förslag på avgångar.\nVi förbättrar hela tiden algoritmen som föreslår avgångar och lägger till nya parametrar till den. Vårt mål är att du aldrig skall behöva leta efter korrekt avgång utan att vi alltid kommer kunna föreslå rätt avgång. För de gånger vi inte föreslår korrekt avgång försöker vi lära så mycket av vårt misstag som möjligt."</string>
+    <string name="help_about_content_basic_usage_title">Grundläggande användning</string>
+    <string name="help_about_content_basic_usage_step_1">1. Stjärnmärk relevanta avgångar</string>
+    <string name="help_about_content_basic_usage_step_2">2. Svep bort irrelevanta avgångar</string>
+    <string name="help_about_content_basic_usage_step_3">3. Använd sök för att hitta andra avgångar</string>
+    <string name="help_about_content_connect_feedback">Tryck på feedback knappen och berätta för oss vad som är fel och vi kommer att göra vårt bästa för att fixa det. Det här ger oss också en del data kring problemet som exempelvis din position, dina favoriter, de förslag vi gett dig och liknande. Den här informationen gör det mycket enklare för oss att bryta ner och lösa problem. Se vår policy nedan för mer information om vår hantering av din data.</string>
+    <string name="help_about_content_connect_community">Gå in på communityt och koppla samman med oss och andra användare med buggar, problem, lösningar, önskemål, klagomål och liknande. Det här är också så du kommer åt vår BETA!</string>
+    <string name="help_about_content_connect_community_button">App community</string>
 </resources>

@@ -34,11 +34,11 @@ public class HelpAboutActivity extends Activity {
     }
 
     public void transpublic46GitHubButtonClicked (View view){
-        internetIntent(getString(R.string.privacyPolicyUrl));
+        internetIntent(getString(R.string.transpublic46GitHubUrl));
     }
 
     public void communityButtonClicked (View view){
-        internetIntent(getString(R.string.privacyPolicyUrl));
+        internetIntent(getString(R.string.communityUrl));
     }
 
     private void internetIntent(String url){

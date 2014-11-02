@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="app_name">SL Appen</string>
     <string name="yes">Yes</string>
     <string name="no">No</string>
 
@@ -13,38 +12,20 @@
     <string name="action_feedback">Feedback</string>
     <string name="action_refresh">Refresh</string>
 
-    <string name="preference_debug_title">ALPHA ONLY Debug</string>
-    <string name="preference_debug_summary">Activate debug to see statistics.</string>
-
     <string name="preference_language_title">Preferred language</string>
     <string name="preference_language_dialog_title">Choose language</string>
     <string name="preference_language_summary">Which language should the application use?</string>
     <string name="preference_language_default">English</string>
 
-    <string name="menu_settings">Settings</string>
-    <string name="title_main_activity">SL Avgangstavla</string>
-    <string name="image">Image thumbnail</string>
-    <string name="title">title</string>
-
-
     <string name="tickerAboutToDepart">About to depart</string>
     <string name="tickerDepartured">Departed</string>
 
-    <string name="title_activity_main">CardsUI</string>
-    <string name="desc">Description</string>
-    <string name="overflow">Menu Overflow</string>
-    <string name="color_stripe">Color Stripe</string>
-
-    <string name="timehelptext">" "</string>
-
-    <string name="betaDialogTitle">Beta application feedback</string>
     <string name="betaDialogTextView">Please describe your problem. We\'ve attached the context of your app to this message. Note while we don\'t collect any data on your identity sending feedback will explicitly share your position with us</string>
     <string name="betaDialogEditTextGot">What do you see but do not expect/want?</string>
     <string name="betaDialogEditTextWanted">What information did you want but did not get?</string>
     <string name="betaDialogButtonLeft">Cancel</string>
     <string name="betaDialogButtonRight">Send</string>
 
-    <string name="departureDialogButtonLeft">App</string>
     <string name="is_realtime">Realtime</string>
     <string name="not_realtime">Isn\'t realtime</string>
 
@@ -62,7 +43,6 @@
     <string name="privacyPolicyTitle">Privacy policy</string>
     <string name="privacyPolicyText">See our privacy policy for answers to questions about what data we send and store and why.</string>
     <string name="privacyPolicyButton">Privacy policy version 1</string>
-    <string name="privacyPolicyUrl">https://docs.google.com/document/d/1nFk8jMsLN-EIo6KHZKQk6eeyhaABoEtROgEYdGyD08A</string>
 
     <string name="clearFavorites">Forget favorite departures</string>
     <string name="clearFavoritesSummary">Forget about your stared departures</string>
@@ -85,4 +65,14 @@
 
     <string name="trackingEnabled">Created a tracking notification</string>
     <string name="trackingError">Departure already tracked!</string>
+
+    <string name="help_about_content_title">Suggested departures</string>
+    <string name="help_about_content_breadtext">"By analyzing the data gathered from your device, along with your personal choices of relevant/irrelevant departures, combined with things we know about how the stops work, how the traffic flows, time of day, if it\'s currently a full moon and much more, we suggest departures.\nWe are constantly tweaking the algorithm and adding more parameters all the time. Our goal is that you shouldn\'t have to look for departures instead we should always be able to suggest the correct one and if we can\'t: Learn from our mistake."</string>
+    <string name="help_about_content_basic_usage_title">Basic usage</string>
+    <string name="help_about_content_basic_usage_step_1">1. Star relevant departures</string>
+    <string name="help_about_content_basic_usage_step_2">2. Swipe away irrelevant departures</string>
+    <string name="help_about_content_basic_usage_step_3">3. Scope departures by searching</string>
+    <string name="help_about_content_connect_feedback">Press the report button and tell us what is wrong, and we\'ll try to figure it out. This also gives us a lot of information about the problem, the suggestions we\'ve given you, your favourites, position and such. This information makes it far easier for us to track down the issue. See our policy below for more information about what data we gather and how we handle it.</string>
+    <string name="help_about_content_connect_community">Connect with us on the community with feature requests, bugs, issues, praise and more. This is also where you can get into the BETA.</string>
+    <string name="help_about_content_connect_community_button">App community</string>
 </resources>

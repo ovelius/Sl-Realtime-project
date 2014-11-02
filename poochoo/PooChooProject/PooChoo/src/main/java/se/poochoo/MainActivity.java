@@ -200,9 +200,8 @@ public class MainActivity extends Activity implements CardHelper.RequestProvider
                 break;
 
             case R.id.action_community:
-                String url = "http://bit.ly/sl-appen";
                 Intent communityintent = new Intent(Intent.ACTION_VIEW);
-                communityintent.setData(Uri.parse(url));
+                communityintent.setData(Uri.parse(getString(R.string.communityUrl)));
                 startActivity(communityintent);
                 break;
 
