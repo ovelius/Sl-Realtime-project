@@ -8,7 +8,7 @@ import com.google.inject.Singleton;
 @Singleton
 public class Debug {
 
-  private static boolean debug = true;
+  private static boolean debug = false;
   public static final HashSet<String> debugOnly = new HashSet<String>();
 
   static {
