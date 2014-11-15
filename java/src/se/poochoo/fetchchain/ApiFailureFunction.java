@@ -69,7 +69,7 @@ public class ApiFailureFunction extends AbstractChainedFunction<Integer, StopDep
    * @return
    */
   public boolean hasOutage() {
-    return currentFailureRate >= 0.7;
+    return currentFailureRate >= 0.2;
   }
 
   public String getErrorMessage() {
