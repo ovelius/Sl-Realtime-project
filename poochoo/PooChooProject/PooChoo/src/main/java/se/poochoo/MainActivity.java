@@ -68,9 +68,6 @@ public class MainActivity extends Activity implements CardHelper.RequestProvider
         //pull-down-to-refresh listener and action
         mListView = (QuickReturnListView) findViewById(R.id.listView);
         pullDownToRefreshFunction();
-
-        overscrollMethod();
-
     }
 
     @Override
@@ -313,15 +310,4 @@ public class MainActivity extends Activity implements CardHelper.RequestProvider
             }
         });
     }
-
-    private void overscrollMethod() {
-        int glowDrawableId = this.getResources().getIdentifier("overscroll_glow", "drawable", "android");
-        Drawable androidGlow = this.getResources().getDrawable(glowDrawableId);
-        androidGlow.setColorFilter(R.color.DarkGray, PorterDuff.Mode.CLEAR);
-        //edge
-        int edgeDrawableId = this.getResources().getIdentifier("overscroll_edge", "drawable", "android");
-        Drawable androidEdge = this.getResources().getDrawable(edgeDrawableId);
-        androidEdge.setColorFilter(R.color.DarkGray, PorterDuff.Mode.CLEAR);
-    }
-
 }
