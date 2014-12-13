@@ -14,11 +14,11 @@ repositories {
 
 android {
     buildToolsVersion '21.1.2'
-    compileSdkVersion 21
+    compileSdkVersion 20
 
     defaultConfig {
         minSdkVersion 14
-        targetSdkVersion 21
+        targetSdkVersion 20
         testApplicationId "se.poochoo.test"
         testInstrumentationRunner "android.test.InstrumentationTestRunner"
     }
