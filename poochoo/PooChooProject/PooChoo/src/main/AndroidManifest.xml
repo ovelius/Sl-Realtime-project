@@ -37,10 +37,6 @@
             android:label="@string/action_about"
             android:parentActivityName="se.poochoo.MainActivity"/>
         <activity
-            android:name="se.poochoo.HelpActivity"
-            android:label="@string/action_help"
-            android:parentActivityName="se.poochoo.MainActivity"/>
-        <activity
             android:name="se.poochoo.DialogActivity"
             android:theme="@style/LightTheme"
             android:parentActivityName="se.poochoo.MainActivity"

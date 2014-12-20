@@ -18,9 +18,6 @@ import android.view.animation.AnimationUtils;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-/**
- * Created by Theo on 2013-09-18.
- */
 public class AboutActivity extends Activity {
     private View background;
     @Override
