@@ -5,6 +5,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.PorterDuff;
@@ -43,6 +44,7 @@ public class MainActivity extends Activity implements CardHelper.RequestProvider
     private String currentSearchQuery;
     private String lastPerformedSearch;
     private long nextAllowedSearch = 0;
+    String youtubeVideo = "vnd.youtube:2uVkHwE_g8w";
 
     //part of pull down to update
     QuickReturnListView mListView;
@@ -205,8 +207,14 @@ public class MainActivity extends Activity implements CardHelper.RequestProvider
                 break;
 
             case R.id.action_help:
-                Intent helpintent = new Intent(this, HelpActivity.class);
-                startActivity(helpintent);
+                try{
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(youtubeVideo));
+                    startActivity(intent);
+                } catch (ActivityNotFoundException ex){
+                    Intent intent=new Intent(Intent.ACTION_VIEW,
+                            Uri.parse(youtubeVideo));
+                    startActivity(intent);
+                }
                 break;
 
             case R.id.action_community:
