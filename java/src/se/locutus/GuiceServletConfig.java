@@ -6,7 +6,6 @@ import se.locutus.db.DatabaseConnectionModule;
 import se.locutus.servlets.Ajax;
 import se.locutus.servlets.Fetcher;
 import se.locutus.servlets.PositionsServlet;
-import se.locutus.servlets.SMSServlet;
 import se.locutus.servlets.TripSerlvet;
 import se.poochoo.PooChooModule;
 import se.poochoo.net.HttpLoaderModule;
@@ -28,7 +27,6 @@ public class GuiceServletConfig extends GuiceServletContextListener {
         serve("/P").with(PositionsServlet.class);
         serve("/T").with(TripSerlvet.class);
         serve("/Ajax").with(Ajax.class);
-        serve("/sms").with(SMSServlet.class);
       }
     },
     new PooChooModule(),

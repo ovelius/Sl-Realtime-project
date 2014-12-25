@@ -9,7 +9,6 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import se.locutus.db.Message;
-import se.locutus.db.MessageTemp;
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.ResponseData;
 
@@ -49,12 +48,9 @@ public class MessageRPC implements RPCRemote {
       return true;
     } else if(request.getParameter("a") != null){
         int api = Integer.parseInt(request.getParameter("a"));
-        MessageTemp t = MessageTemp.getCurrentMessage();  
         Message m = getMessage(api);
-        if( t == null  || !t.isInitialized() || m.isForceUpdate()) {
+        if (m != null) {
           m.toJSON(map);
-        } else if( t != null ) {
-          t.toJSON(map);
         }
     }
     return false;
@@ -63,17 +59,12 @@ public class MessageRPC implements RPCRemote {
   @Override
   public void respondToProtoMessage(RequestData input, ResponseData.Builder output) {
     int api = input.getApi();
-    MessageTemp t = MessageTemp.getCurrentMessage();  
     Message m = getMessage(api);
-    if( t == null  || !t.isInitialized() || m.isForceUpdate()) {
-      if (m != null && m.getLongMessage() != null) {
-        output.setIdleMessage( m.getLongMessage());
-        if (m.getUrl() != null && !"".equals(m.getUrl())) {
-          output.setUrl("http://anka.locutus.se/F?msg=" + api);
-        }
+    if (m != null && m.getLongMessage() != null) {
+      output.setIdleMessage( m.getLongMessage());
+      if (m.getUrl() != null && !"".equals(m.getUrl())) {
+        output.setUrl("http://anka.locutus.se/F?msg=" + api);
       }
-    } else if (t != null) {
-      output.setIdleMessage(t.getText());
     }
   }
 

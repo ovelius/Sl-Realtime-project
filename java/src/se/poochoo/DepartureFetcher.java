@@ -17,6 +17,7 @@ import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.StopScore;
 
+import com.google.common.base.Preconditions;
 import com.google.common.util.concurrent.Futures;
 import com.google.inject.Inject;
 
@@ -37,17 +38,14 @@ public class DepartureFetcher {
     // Quickly check if it's there.
     StopDepartureData data = dataCache.getIfValid(sid.intValue(),  cachePredicate);
     // If it isn't maybe load data asynchronously.
-    if (data == null
-        && VariableValues.getEnabledState(Variable.USE_EXTRA_WORKER_THREAD)) {
+    if (data == null) {
+      Preconditions.checkState(!executorService.isShutdown(), "ExecutorService has been shutdown!");
       return executorService.submit(new Callable<StopDepartureData>() {
         @Override
         public StopDepartureData call() throws Exception {
           return dataCache.get(sid.intValue(), cachePredicate);
         }
       }); 
-    } else {
-      // Use the blocking method to get data.
-      data = dataCache.get(sid.intValue(), cachePredicate);
     }
     return Futures.immediateFuture(data);
   }
