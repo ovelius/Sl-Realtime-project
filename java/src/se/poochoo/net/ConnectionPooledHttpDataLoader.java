@@ -15,6 +15,7 @@ import se.locutus.util.Debug;
 import se.poochoo.Statistics;
 
 import com.google.common.base.Function;
+import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 
@@ -39,6 +40,11 @@ public class ConnectionPooledHttpDataLoader implements Function<URI, String> {
       HttpGet httpGet = new HttpGet(URL);
       Debug.printFormat(getClass(), "Loading %s", URL);
       HttpResponse response = client.execute(httpGet);
+      Preconditions.checkState(
+          response.getStatusLine().getStatusCode() == 200,
+          "HTTP ResponseCode = %s, loading %s",
+          response.getStatusLine().getStatusCode(),
+          URL);
       String data = EntityUtils.toString(response.getEntity());
       Statistics.report(getClass(), "HttpDataLoadedSuccessfully");
       return data;
