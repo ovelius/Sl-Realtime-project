@@ -2,6 +2,7 @@ package se.poochoo;
 
 import java.util.concurrent.TimeUnit;
 
+import se.locutus.db.PositionMapping;
 import se.locutus.departuredata.DepartureData;
 import se.locutus.departuredata.DeviationData;
 import se.locutus.departuredata.MetroDepartureData;
@@ -12,6 +13,7 @@ import se.poochoo.function.Functions.SecondsUntilDepartureFunction;
 import se.poochoo.proto.Messages.DataSelector;
 import se.poochoo.proto.Messages.ListItem;
 import se.poochoo.proto.Messages.SmartListData;
+import se.poochoo.proto.Messages.StopInformation;
 
 import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
@@ -81,6 +83,16 @@ public class Adapter {
         .setSid(sid)
         .setResourceHash(Functions.DEPARTURE_DATA_HASH.apply(data))
         .build();
+  }
+
+  public static StopInformation stopInformationFromPositionMapping(PositionMapping mapping) {
+    return StopInformation.newBuilder()
+        .setLat(mapping.getLat())
+        .setLng(mapping.getLng())
+        .setSid(mapping.getSid())
+  	    .setShortName(mapping.getName())
+  	    .setLongtName(mapping.getSpecificName())
+  	    .build();
   }
 
   private String buildDepatureTime(long minutes, String hhmm) {
