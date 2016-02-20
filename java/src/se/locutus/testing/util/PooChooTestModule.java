@@ -2,6 +2,7 @@ package se.locutus.testing.util;
 
 import java.sql.Connection;
 import java.time.Clock;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -13,9 +14,14 @@ import se.locutus.util.DepartureStatistics;
 import se.poochoo.PooChooModule;
 import se.poochoo.net.HttpLoaderModule;
 
+import com.google.common.collect.ImmutableMap;
 import com.google.guiceberry.GuiceBerryModule;
 import com.google.inject.AbstractModule;
+import com.google.inject.Key;
+import com.google.inject.TypeLiteral;
+import com.google.inject.Provider;
 import com.google.inject.Scopes;
+import com.google.inject.servlet.RequestParameters;
 import com.google.inject.servlet.RequestScoped;
 
 public class PooChooTestModule extends AbstractModule {
@@ -40,7 +46,10 @@ public class PooChooTestModule extends AbstractModule {
             .in(Scopes.SINGLETON);
         bind(ExecutorService.class).toInstance(
             Executors.newSingleThreadExecutor());
-
+        bind(Key.get(new TypeLiteral<Map<String, String[]>>() { },
+                     RequestParameters.class))
+            .toInstance(request.getParameterMap());
+        
         bind(DepartureStatistics.class).toProvider(DepartureStatistics.DISABLED_PROVIDER).in(Scopes.SINGLETON);
       }
     });

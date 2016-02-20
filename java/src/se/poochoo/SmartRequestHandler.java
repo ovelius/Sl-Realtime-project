@@ -25,6 +25,7 @@ import se.poochoo.proto.Messages.SmartResponseHeader;
 
 import com.google.common.base.Stopwatch;
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import com.google.inject.Inject;
 import com.google.inject.Provider;
@@ -117,6 +118,7 @@ public class SmartRequestHandler {
 
     // Finally build the response.
     Set<DataSelector> uniqueSelectors = Sets.newHashSet();
+    Map<String, DataSelector> potentialEqualDepartures = Maps.newHashMap();
     int maxItems = VariableValues.getCurrentScoreFor(Variable.MAX_LIST_ITEMS);
     for (SmartListData.Builder smartListDataItem : sortedListData) {
       if (!smartListDataItem.hasSelector()
@@ -134,6 +136,18 @@ public class SmartRequestHandler {
         }
         uniqueSelectors.add(smartListDataItem.getSelector());
       }
+      // Look for an item that looks the same as a previous item.
+      // This means StopName and DepartureName matches.
+      String userVisibleKey = toVisibleKey(smartListDataItem);
+      DataSelector existingSelector = potentialEqualDepartures.get(userVisibleKey); 
+      if (existingSelector != null) {
+        // An item that looks the same exists from a different stop.
+        if (smartListDataItem.getSelector().getSid() != existingSelector.getSid()) {
+          Statistics.report(getClass(), "removedVisibleDuplicateDifferentStop");
+          continue;
+        }
+      }
+      potentialEqualDepartures.put(userVisibleKey, smartListDataItem.getSelector());
       // TODO.
       // if (VariableValues.getEnabledState(Variable.POPULATE_WITH_DEVIATION_DATA)) {
       //  deviationsHandler.addDeviationMessage(smartListDataItem);
@@ -184,6 +198,15 @@ public class SmartRequestHandler {
             .setStopName("SL API Error")
             .setDepartureMessage(apiFailureFunction.getErrorMessage()))
         .build());
+  }
+  
+  /**
+   * Return a string key of how this item would look to the user.
+   * "T-Centralen_11 Akalla" for example, is unique per stop + departure.
+   */
+  private String toVisibleKey(SmartListData.Builder builder) {
+    ListItem item = builder.getDisplayItem();
+    return item.getStopName() + "_" + item.getDepartureName();
   }
 
   public static BucketSaver<SmartRequest, SmartResponse> getRequestReponseSave() {

@@ -31,14 +31,16 @@ import com.google.protobuf.GeneratedMessage;
 public class MockHttpServletRequest implements HttpServletRequest {
   static int a = 0;
   private byte[] requestData;
-  private final HashMap<String, String> inputParameters = new HashMap<String,String>();
+  private final HashMap<String, String[]> inputParameters =
+      new HashMap<String,String[]>();
 
   public void putParameter(String key, String value) {
-    inputParameters.put(key, value);
+    inputParameters.put(key, new String[] { value });
   }
+
   @Override
   public String getParameter(String key) {
-    return inputParameters.get(key);
+    return inputParameters.get(key)[0];
   }
   
   @Override
@@ -125,8 +127,7 @@ public class MockHttpServletRequest implements HttpServletRequest {
 
   @Override
   public Map<String, String[]> getParameterMap() {
-    // TODO Auto-generated method stub
-    return null;
+    return inputParameters;
   }
 
   @Override

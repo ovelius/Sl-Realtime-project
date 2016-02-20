@@ -4,8 +4,13 @@ import se.locutus.RequestMessage;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.UserFeedbackRequest;
 
+import java.util.Map;
+
+import javax.servlet.http.HttpServletRequest;
+
 import com.google.inject.Inject;
 import com.google.inject.Provider;
+import com.google.inject.servlet.RequestParameters;
 import com.google.protobuf.GeneratedMessage;
 
 public class SmartResponseProvider implements Provider<GeneratedMessage> {
@@ -17,6 +22,7 @@ public class SmartResponseProvider implements Provider<GeneratedMessage> {
   @Inject
   @RequestMessage
   private Provider<GeneratedMessage> requestProvider;
+  
   @Inject
   SmartResponseProvider() {}
 
