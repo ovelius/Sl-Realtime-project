@@ -40,7 +40,10 @@ public class MockHttpServletRequest implements HttpServletRequest {
 
   @Override
   public String getParameter(String key) {
-    return inputParameters.get(key)[0];
+    if (inputParameters.containsKey(key)) {
+      return inputParameters.get(key)[0];
+    }
+    return null;
   }
   
   @Override

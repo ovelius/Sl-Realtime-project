@@ -25,6 +25,19 @@ if (trafficTypes != null) {
 </head>
 <body>
 
+<% if (smartResponse.getListDataList().isEmpty())  { %>
+
+<form method="GET">
+  <table>
+    <tr><th>Lat</th><td><input name="lat" value="59.327585"/></td></tr>
+    <tr><th>Long</th><td><input name="lng" value="18.064957"/></td></tr>
+    <tr><th colspan="2">AND/OR</th>      
+    <tr><th>Free search</th><td><input name="q" value=""/></td></tr>
+  </table>
+  <input type="submit" />
+</form>
+
+<%  } else { %>
 <table>
   <tr>
     <th>Stop</th>
@@ -49,6 +62,7 @@ for (SmartListData data : smartResponse.getListDataList()) {
 <% } %>
 
 </table>
+<% } %>
 
 </body>
 </html>

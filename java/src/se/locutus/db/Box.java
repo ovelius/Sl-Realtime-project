@@ -1,9 +1,5 @@
 package se.locutus.db;
 
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-
 public class Box {
 	
 		public static final float SMALL_ACROSS = 638.1294f;
