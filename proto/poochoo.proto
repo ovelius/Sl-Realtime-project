@@ -34,6 +34,18 @@ message DataSelector {
   optional bool metro = 3 [deprecated = true];
 }
 
+message StopInformation {
+  // The stopId, e.g. 1002 for Centralen.
+  optional int64 sid = 1;
+  // "T-Centralen".
+  optional string shortName = 2;
+  // "T-Centralen (Stockholm)".
+  optional string longtName = 3;
+  // Location data.
+  optional double lat = 4;
+  optional double lng = 5;
+}
+
 // The SelectionDeviceData is collected from the device and outside the users control.
 message SelectionDeviceData {
   // Based on android.location.Location
@@ -166,7 +178,9 @@ message SmartRequest {
   repeated DataSelector explicitSelector = 6;
   // Return additional debug data.
   optional bool debug = 4;
-  // Next id 7
+  // If set only StopInformation is returned, no departures.
+  optional bool stopInformationOnly = 7;
+  // Next id 8
 }
 
 // Server responds with a SmartResponse object.
@@ -178,7 +192,10 @@ message SmartResponse {
   // If debug is enabled, additional score data
   // about the stop selection process might be returned.
   repeated StopScore stopScore = 3;
-  // Next id 6
+  // Only populated if stopInformationOnly is set in request.
+  // May be empty.
+  repeated StopInformation stopInformation = 6;
+  // Next id 7
 }
 
 // Below is the extended poochoo API for user feedback.

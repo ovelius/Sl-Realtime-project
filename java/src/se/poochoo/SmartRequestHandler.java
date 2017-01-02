@@ -98,6 +98,13 @@ public class SmartRequestHandler {
     List<RankedStop> stopsToLoadDeparturesFrom =
         stopSelector.selectStopsFromQuery(request, debug ? response : null);
     Debug.printFormat(getClass(), "Selected stops %s", stopsToLoadDeparturesFrom);
+    
+    if (request.getStopInformationOnly()) {
+      for (RankedStop stop : stopsToLoadDeparturesFrom) {
+        response.addStopInformation(Adapter.stopInformationFromPositionMapping(stop.getPositionMapping()));
+        }
+      return response.build();
+    }
 
     // Load the departures from the stops we selected.
     Map<Integer, Future<StopDepartureData>> allDepartures =

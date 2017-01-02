@@ -20,12 +20,14 @@ import se.poochoo.proto.Messages.ListItem.ProximityAssessment;
 import se.poochoo.proto.Messages.ListItem.TrafficType;
 import se.poochoo.proto.Messages.SelectionDeviceData;
 import se.poochoo.proto.Messages.SelectionDeviceData.Position;
+import se.poochoo.proto.Messages.SearchQuery;
 import se.poochoo.proto.Messages.SelectionUserData;
 import se.poochoo.proto.Messages.SmartListData;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.SmartRequestHeader;
 import se.poochoo.proto.Messages.SmartResponse;
 import se.poochoo.proto.Messages.StopDataSelector;
+import se.poochoo.proto.Messages.StopInformation;
 
 import com.google.guiceberry.junit4.GuiceBerryRule;
 import com.google.inject.Inject;
@@ -177,5 +179,30 @@ public class PooChooRankingTest {
         .setSid(9302)
         .setResourceHash("11 Kungsträdgården".hashCode())
         .build(), responseItems.get(0).getSelector()); 
+  }
+  
+  @Test
+  public void testSelectStopsOnly() {
+    loader.addResponseFile("./testdata/realtimedepartures9302.json");
+    SmartRequest.Builder request = buildStandardSmartRequest();
+    request
+        .setSearchQuery(SearchQuery.newBuilder().setQuery("T-Cent"))
+        .setDeviceData(SelectionDeviceData.getDefaultInstance())
+        .setStopInformationOnly(true)
+        .build();
+
+    SmartResponse response = getResponse(request.build());
+    assertNotNull(response);
+    System.err.println(response.toString());
+    
+    assertEquals(
+        StopInformation.newBuilder()
+            .setLat(59.331331)
+            .setLng(18.060497)
+            .setLongtName("T-Centralen (Stockholm)")
+            .setShortName("T-Centralen")
+            .setSid(9001)
+            .build(),
+        response.getStopInformation(0));
   }
 }
