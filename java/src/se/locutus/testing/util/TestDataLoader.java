@@ -39,6 +39,7 @@ public class TestDataLoader implements Function<URI, String> {
     try {
       String name = nextFromFile.remove(0);
       clock.setInstant(TestUtil.instantFromLastUpdateTimeOf(name));
+      Debug.printFormat(getClass(), "Setting time to %s", clock.instant());
       Debug.printFormat(getClass(), "Loading response from %s", name);
       return TestUtil.fileContents(name);
     } catch (Exception e) {

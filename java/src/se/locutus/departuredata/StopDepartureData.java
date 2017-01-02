@@ -6,6 +6,7 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.util.TimeZone;
 
 import org.eclipse.jdt.annotation.Nullable;
 import org.json.JSONException;
@@ -22,6 +23,10 @@ import com.google.common.collect.ImmutableSetMultimap;
 public class StopDepartureData {
   public static final SimpleDateFormat TIMESTAMP = 
       new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
+  
+  static {
+    TIMESTAMP.setTimeZone(TimeZone.getTimeZone("CET"));
+  }
 
   private final int sid;
   private final Instant createTime;
