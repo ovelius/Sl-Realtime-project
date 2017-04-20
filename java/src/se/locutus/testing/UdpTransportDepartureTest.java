@@ -7,6 +7,7 @@ import java.util.concurrent.ExecutorService;
 
 import org.junit.After;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Rule;
 import org.junit.Test;
 
@@ -55,6 +56,7 @@ public class UdpTransportDepartureTest extends UdpProtoSocketTest {
   }
 
   @Test
+  @Ignore
   public void testBasic() throws IOException {
     loader.addResponseFile("./testdata/realtimedepartures1002.json");
     startTime = System.currentTimeMillis();
@@ -91,6 +93,7 @@ public class UdpTransportDepartureTest extends UdpProtoSocketTest {
   }
 
   @Test
+  @Ignore
   public void testMetro() throws IOException {
     loader.addResponseFile("./testdata/realtimedepartures1002-ng.json");
     startTime = System.currentTimeMillis();
