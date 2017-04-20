@@ -46,22 +46,22 @@ public class FunctionsTest {
         new Functions.SecondsUntilDepartureFunction(clock, new SecondsSinceLoaded(clock));
     // Time parsing will use CET.
     assertEquals((Long)0L, 
-        function.apply(TestUtil.departureDataWithDisplayTime("06:00")));
+        function.apply(TestUtil.departureDataWithDisplayTime("06:00", function, clock)));
     assertEquals((Long)60L, 
-        function.apply(TestUtil.departureDataWithDisplayTime("06:01")));
+        function.apply(TestUtil.departureDataWithDisplayTime("06:01", function, clock)));
     assertEquals((Long)0L, 
-        function.apply(TestUtil.departureDataWithDisplayTime("Nu")));
+        function.apply(TestUtil.departureDataWithDisplayTime("Nu", function, clock)));
 
     // Clock to 30 days after epoch.
     clock = Clock.fixed(Instant.ofEpochSecond(
         TimeUnit.DAYS.toSeconds(30)), ZoneId.systemDefault());
     function = new Functions.SecondsUntilDepartureFunction(clock, new SecondsSinceLoaded(clock));
     assertEquals((Long)0L, 
-        function.apply(TestUtil.departureDataWithDisplayTime("01:00")));
+        function.apply(TestUtil.departureDataWithDisplayTime("01:00", function, clock)));
     assertEquals((Long)60L, 
-        function.apply(TestUtil.departureDataWithDisplayTime("01:01")));
+        function.apply(TestUtil.departureDataWithDisplayTime("01:01", function, clock)));
     assertEquals((Long)0L, 
-        function.apply(TestUtil.departureDataWithDisplayTime("Nu")));
+        function.apply(TestUtil.departureDataWithDisplayTime("Nu", function, clock)));
   }
 
   @Test
@@ -73,13 +73,13 @@ public class FunctionsTest {
         new Functions.SecondsUntilDepartureFunction(clock, new SecondsSinceLoaded(clock));
     // Time parsing will use CET.
     assertEquals((Long)600L, 
-        function.apply(TestUtil.departureDataWithDisplayTime("10 min", clock.instant())));
+        function.apply(TestUtil.departureDataWithDisplayTime("10 min", clock.instant(), function, clock)));
     Instant thirtySecondsEarlier = clock.instant().minus(Duration.ofSeconds(30));
     assertEquals((Long)570L, 
-        function.apply(TestUtil.departureDataWithDisplayTime("10 min", thirtySecondsEarlier)));
+        function.apply(TestUtil.departureDataWithDisplayTime("10 min", thirtySecondsEarlier, function, clock)));
     Instant fiveMinutesEarlier = clock.instant().minus(Duration.ofMinutes(5));
     assertEquals((Long)300L, 
-        function.apply(TestUtil.departureDataWithDisplayTime("10 min", fiveMinutesEarlier)));
+        function.apply(TestUtil.departureDataWithDisplayTime("10 min", fiveMinutesEarlier, function, clock)));
   }
 
   @Test

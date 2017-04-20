@@ -11,8 +11,8 @@ public class ColorAdapter {
 
   public static final int UNKNOWN_COLOR = 0x0;
 
-  public int colorFor(MetroDepartureData data) {
-    if (data instanceof DepartureData) {
+  public int colorFor(DepartureData data) {
+    if (data.getTrafficType() != TrafficType.METRO) {
       return getColorFromDepartureProperties(
           data.getTrafficType(), data.getGroupOfLine());
     }
@@ -46,6 +46,6 @@ public class ColorAdapter {
     if (GroupOfLine.contains("blå")) {
       return VariableValues.getCurrentScoreFor(Variable.METRO_COLOR_BLUE);
     }
-    return UNKNOWN_COLOR;
+    throw new IllegalArgumentException("Unkown metro line " + GroupOfLine);
   }
 }

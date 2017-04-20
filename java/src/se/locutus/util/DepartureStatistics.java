@@ -58,8 +58,8 @@ public class DepartureStatistics {
     final long ts;
     final TrafficType trafficType;
 
-    public DeviationTemp(DepartureData data, String departureName, long absdiff) {
-      this.sid = data.getSiteId();
+    public DeviationTemp(long sid, DepartureData data, String departureName, long absdiff) {
+      this.sid = sid;
       this.departureName = departureName;
       this.scheduleTime = data.getTimeTabledDateTime().toEpochMilli();
       this.absdiff = absdiff;
@@ -68,7 +68,7 @@ public class DepartureStatistics {
     }
   }
 
-  public void registerDepartureDeviation(DepartureData data) {
+  public void registerDepartureDeviation(long sid, DepartureData data) {
     if (!enabled) {
       return;
     }
@@ -88,8 +88,8 @@ public class DepartureStatistics {
 
     String departureName = Functions.DEPARTURE_NAME.apply(data);
     deviationSamples.collect(absdiff/1000.0);
-    DeviationTemp dt = new DeviationTemp(data, departureName, absdiff);
-    deviations.put(data.getSiteId() + "_" + departureName + timeTableTime, dt);
+    DeviationTemp dt = new DeviationTemp(sid, data, departureName, absdiff);
+    deviations.put(sid + "_" + departureName + timeTableTime, dt);
     if(deviations.size() > VariableValues.getCurrentScoreFor(Variable.FLUSH_STATISTICS_QUEUE_INTERVAL)) {
       maybeFlush();
     }

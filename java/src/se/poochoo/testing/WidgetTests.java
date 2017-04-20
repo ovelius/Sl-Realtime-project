@@ -31,7 +31,7 @@ public class WidgetTests {
   @Test
   public void testBasicWidgetLoad() throws IOException {
     Debug.enable();
-    loader.addResponseFile("./testdata/realtimedepartures9162.json");
+    loader.addResponseFile("./testdata/realtimedepartures9162-ng.json");
    
     // http://anka.locutus.se/F?sid=9162&t=3&a=123&d=165%20Farsta%20centrum
     request.putParameter("sid", "9162");
@@ -43,10 +43,10 @@ public class WidgetTests {
     
     HashMap<String, Object> expectedData = new HashMap<>();
     expectedData.put("dataAge", "0");
-    expectedData.put("scale", 14L);
-    expectedData.put("min", "7 min.");
+    expectedData.put("scale", 30L);
+    expectedData.put("min", "17 min");
     expectedData.put("line1", "165 Farsta centrum");
-    expectedData.put("line2", "167 Farsta centrum 22 min,  165 Farsta centrum 15:41,  167 Farsta centrum 15:56");
+    expectedData.put("line2", "165 Farsta centrum 21:48");
     assertEquals(responseData.keySet(), expectedData.keySet());
     for (String key : responseData.keySet()) {
       assertEquals(responseData.get(key).toString(),

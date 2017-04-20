@@ -18,17 +18,18 @@ import com.google.common.collect.Lists;
 
 public class DepartureDataComparatorTest {
 
-  private final DepartureDataComparator comparator = new DepartureDataComparator(
+  private final Functions.SecondsUntilDepartureFunction UNTIL_DEPARTURE_FUNCTION =
       new Functions.SecondsUntilDepartureFunction(
-          Clock.systemUTC(),
-          new SecondsSinceLoaded(Clock.systemUTC())));
+          Clock.systemUTC(), new SecondsSinceLoaded(Clock.systemUTC()));
+	
+  private final DepartureDataComparator comparator = new DepartureDataComparator(UNTIL_DEPARTURE_FUNCTION);
 
   @Test
   public void testSortBasic() throws Exception {
     List<MetroDepartureData> list = Lists.newArrayList(
-        TestUtil.departureDataWithDisplayTime("11:10"),
-        TestUtil.departureDataWithDisplayTime("11:00"),
-        TestUtil.departureDataWithDisplayTime("11:05"));
+        TestUtil.departureDataWithDisplayTime("11:10", UNTIL_DEPARTURE_FUNCTION, Clock.systemUTC()),
+        TestUtil.departureDataWithDisplayTime("11:00", UNTIL_DEPARTURE_FUNCTION, Clock.systemUTC()),
+        TestUtil.departureDataWithDisplayTime("11:05", UNTIL_DEPARTURE_FUNCTION, Clock.systemUTC()));
     Collections.sort(list, comparator);
     assertEquals("11:00", list.get(0).getDisplayTime());
     assertEquals("11:05", list.get(1).getDisplayTime());
@@ -38,9 +39,9 @@ public class DepartureDataComparatorTest {
   @Test
   public void testSortWithMinutesBasic() throws Exception {
     List<MetroDepartureData> list = Lists.newArrayList(
-        TestUtil.departureDataWithDisplayTime("10 min"),
-        TestUtil.departureDataWithDisplayTime("15 min"),
-        TestUtil.departureDataWithDisplayTime("8 min"));
+        TestUtil.departureDataWithDisplayTime("10 min", UNTIL_DEPARTURE_FUNCTION, Clock.systemUTC()),
+        TestUtil.departureDataWithDisplayTime("15 min", UNTIL_DEPARTURE_FUNCTION, Clock.systemUTC()),
+        TestUtil.departureDataWithDisplayTime("8 min", UNTIL_DEPARTURE_FUNCTION, Clock.systemUTC()));
     Collections.sort(list, comparator);
     assertEquals("8 min", list.get(0).getDisplayTime());
     assertEquals("10 min", list.get(1).getDisplayTime());

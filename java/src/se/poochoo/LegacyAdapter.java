@@ -9,6 +9,7 @@ import java.util.TreeSet;
 
 import se.locutus.PositionMappingProvider;
 import se.locutus.db.PositionMapping;
+import se.locutus.departuredata.DepartureData;
 import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.util.Content;
@@ -46,7 +47,7 @@ public class LegacyAdapter {
     }
     // TreeSet for sorting.
     TreeSet<String> sortedDepartureSet = Sets.newTreeSet(departures);
-    for (MetroDepartureData stopData : data.getAllData()) {
+    for (DepartureData stopData : data.getDepartureData()) {
       String departureString = String.format(
           "'%s %s'", stopData.getLineNumber(), stopData.getDestination());
       sortedDepartureSet.add(departureString);
@@ -68,8 +69,8 @@ public class LegacyAdapter {
       StopDepartureData data,
       Map<String, Object> map,
       ImmutableSet<String> deps, boolean small, int minsec, String tts) {
-    ImmutableList<MetroDepartureData> filteredData = FluentIterable
-        .from(data.getAllData())
+    ImmutableList<DepartureData> filteredData = FluentIterable
+        .from(data.getDepartureData())
         .filter(new Functions.MatchesDepartureString(deps))
         .toSortedList(comparator);
     Debug.printFormat(getClass(), "Filtered data to %s for %s", filteredData.size(), deps);
@@ -77,7 +78,7 @@ public class LegacyAdapter {
   }
 
   private void buildMapFromDepartureList(
-      ImmutableList<MetroDepartureData> filteredData,
+      ImmutableList<DepartureData> filteredData,
       Map<String, Object> map,
       boolean small, int minsec,
       String tts) {
@@ -117,7 +118,7 @@ public class LegacyAdapter {
       StopDepartureData data,
       HashMap<String, Object> map,
       int index, boolean small, String tts) {
-    ImmutableSetMultimap<Integer, MetroDepartureData> metros = data.getMetroByGroupId();
+    ImmutableSetMultimap<Integer, DepartureData> metros = data.getMetroByGroupId();
     ArrayList<Integer> sortedKeys = Lists.newArrayList(metros.keySet());
     int max = -1;
     if (!sortedKeys.isEmpty()) {
@@ -135,7 +136,7 @@ public class LegacyAdapter {
       mapping.addToMap(map);
       map.put("subwayNames", subwayNames);
     } else {
-      ImmutableSet<MetroDepartureData> items = metros.get(index);
+      ImmutableSet<DepartureData> items = metros.get(index);
       if (!items.isEmpty()) {
         buildMapFromDepartureList(
             FluentIterable.from(items).toSortedList(comparator), map, small, 1, tts);
@@ -151,7 +152,7 @@ public class LegacyAdapter {
     }
   }
 
-  private String buildCombinedStringFrom(Collection<MetroDepartureData> items) {
+  private String buildCombinedStringFrom(Collection<DepartureData> items) {
     StringBuilder sb = new StringBuilder();
     for (MetroDepartureData item : items) {
       sb.append(String.format("%s %s, ", item.getLineNumber(), item.getDestination()));

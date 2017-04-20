@@ -39,10 +39,10 @@ public class StopTrafficTypeAnnotatorFunction
   private DepartureStatistics departureStatistics;
 
   @Override
-  public StopDepartureData apply(Integer key) {
-    StopDepartureData data = inner.apply(key);
-    PositionMapping mapping = positionMappingProvider.getForSid(key);
-    ImmutableList<MetroDepartureData> departureDatas = data.getAllData();
+  public StopDepartureData apply(Integer sid) {
+    StopDepartureData data = inner.apply(sid);
+    PositionMapping mapping = positionMappingProvider.getForSid(sid);
+    ImmutableList<DepartureData> departureDatas = data.getDepartureData();
     maybeUpdateStopDepartures(mapping, departureDatas);
     for (MetroDepartureData departureData : departureDatas) {
       if (!mapping.hasTrafficType(departureData.getTrafficType())) {
@@ -54,14 +54,14 @@ public class StopTrafficTypeAnnotatorFunction
       }
     }
     for (DepartureData departureData : data.getDepartureData()) {
-      departureStatistics.registerDepartureDeviation(departureData);
+      departureStatistics.registerDepartureDeviation(sid, departureData);
     }
     return data;
   }
 
   private void maybeUpdateStopDepartures(
       PositionMapping mapping,
-      Collection<MetroDepartureData> departureData) {
+      Collection<DepartureData> departureData) {
     int departureCount = mapping.getDepartureCount();
     if (departureCount < departureData.size()) {
       updateStopDepartures(mapping, departureData);
@@ -75,7 +75,7 @@ public class StopTrafficTypeAnnotatorFunction
 
   private void updateStopDepartures(
       PositionMapping mapping,
-      Collection<MetroDepartureData> departureData) {
+      Collection<DepartureData> departureData) {
     ImmutableList.Builder<String> departures = ImmutableList.builder();
     for (MetroDepartureData data : departureData) {
       String name = Functions.DEPARTURE_NAME.apply(data);

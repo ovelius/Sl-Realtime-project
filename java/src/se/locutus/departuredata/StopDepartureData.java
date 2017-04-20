@@ -15,6 +15,7 @@ import org.json.JSONObject;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.JSONUtils;
 import se.poochoo.function.Functions;
+import se.poochoo.function.Functions.SecondsUntilDepartureFunction;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
@@ -40,16 +41,16 @@ public class StopDepartureData {
   private final Instant LatestUpdate;
   private final int DataAge;
 
-  // DepartureData.
-  private final ImmutableList<MetroDepartureData> metroData;
   // By DepartureGroupId
-  private final ImmutableSetMultimap<Integer, MetroDepartureData> metroByGroupId;
+  private final ImmutableSetMultimap<Integer, DepartureData> metroByGroupId;
   private final ImmutableList<DepartureData> departureData;
   private final ImmutableSetMultimap<Integer, ? extends MetroDepartureData>
       departuresByHash;
 
-  public StopDepartureData(Clock clock, int sid, String jsonData,
+  public StopDepartureData(
+		  Clock clock, int sid, String jsonData,
       // Hack 
+      SecondsUntilDepartureFunction secondsUntilDepartureFunction,
       @Nullable MetroDepartureRecycleHack metroDepartureRecycleHack,
       @Nullable StopDepartureData previousData) {
     try {
@@ -65,9 +66,8 @@ public class StopDepartureData {
       JSONObject responseData = json.getJSONObject("ResponseData");
       LatestUpdate = TIMESTAMP.parse(responseData.getString("LatestUpdate")).toInstant();
       DataAge = JSONUtils.getFieldAsInt(responseData, "DataAge");
-      metroData = extractMetro(responseData, metroDepartureRecycleHack, previousData);
-      departureData = extractDepartureData(responseData);
-      metroByGroupId = toGroupedMetroMap(metroData);
+      departureData = extractDepartureData(responseData, secondsUntilDepartureFunction, clock);
+      metroByGroupId = toGroupedMetroMap(departureData);
       departuresByHash = buildDepartureHashMap();
     } catch (JSONException | ParseException  e) {
       throw new IllegalStateException(e);
@@ -75,13 +75,13 @@ public class StopDepartureData {
   }
 
   public static String buildUri(int sid) {
-    return "http://api.sl.se/api2/realtimedepartures.json?key=020c654d26244199848ac92df4539ac7&timewindow=60&siteid=" + sid;
+    return "http://api.sl.se/api2/realtimedeparturesv4.json?key=ae975f99366e4d3c9cc72c23e3d0dd33&timewindow=60&siteid=" + sid;
   }
 
   private ImmutableSetMultimap<Integer,  MetroDepartureData> buildDepartureHashMap() {
     ImmutableSetMultimap.Builder<Integer, MetroDepartureData> builder =
         ImmutableSetMultimap.builder();
-    for (MetroDepartureData data : metroData) {
+    for (MetroDepartureData data : departureData) {
       builder.put(Functions.DEPARTURE_DATA_HASH.apply(data), data);
     }
     for (DepartureData data : departureData) {
@@ -90,47 +90,25 @@ public class StopDepartureData {
     return builder.build();
   }
 
-  private ImmutableList<MetroDepartureData> extractMetro(
-      JSONObject json,
-      // For MetroRecycling hack.
-      @Nullable MetroDepartureRecycleHack metroDepartureRecycleHack,
-      @Nullable StopDepartureData previousData) throws JSONException {
-    ImmutableList<JSONObject> metros = JSONUtils.getJSONArrayAsList(json, "Metros");
-    ImmutableList.Builder<MetroDepartureData> builder = ImmutableList.builder();
-    for (JSONObject metroJson : metros) {
-      MetroDepartureData metroData = new MetroDepartureData(createTime, metroJson);
-      Preconditions.checkState(metroData.getSiteId() == sid,
-          "Unexpected SiteId for metrodata, was %s expected %s",
-          metroData.getSiteId(), sid);
-      builder.add(metroData);
-    }
-    if (metroDepartureRecycleHack != null && previousData != null) {
-      // Attempt to recycle MetroDepartures from previous data.
-      metroDepartureRecycleHack.recycleMetroDepartures(
-          builder,
-          builder.build(),
-          previousData.getMetroData());
-    }
-    return builder.build();
-  }
-
-  private ImmutableSetMultimap<Integer, MetroDepartureData> toGroupedMetroMap(
-      ImmutableList<MetroDepartureData> dataList) {
-    ImmutableSetMultimap.Builder<Integer, MetroDepartureData> builder = ImmutableSetMultimap.builder();
+  private ImmutableSetMultimap<Integer, DepartureData> toGroupedMetroMap(
+      ImmutableList<DepartureData> dataList) {
+    ImmutableSetMultimap.Builder<Integer, DepartureData> builder = ImmutableSetMultimap.builder();
     // Find the min metro GroupOfLine from this stop.
     int minGroupOfLineId = Integer.MAX_VALUE;
-    for (MetroDepartureData data : dataList) {
-      minGroupOfLineId = Math.min(
-          minGroupOfLineId, data.getGroupOfLineId());
+    for (DepartureData data : dataList) {
+      if (data.getTrafficType() == TrafficType.METRO) {
+         minGroupOfLineId = Math.min(
+             minGroupOfLineId, data.getMetroLineDesignation());
+      }
     }
-    for (MetroDepartureData data : dataList) {
+    for (DepartureData data : dataList) {
+      if (data.getTrafficType() != TrafficType.METRO) {
+        continue;
+      }
       Preconditions.checkState(data.getJourneyDirection() != Integer.MIN_VALUE,
           "JourneyDirection not present on MetroDepartureData %s",
           data);
-      Preconditions.checkState(data.getGroupOfLineId() != Integer.MIN_VALUE,
-          "GroupOfLineId not present on MetroDepartureData %s",
-          data);
-      int zeroIndexGroupOfLine = data.getGroupOfLineId() - minGroupOfLineId;
+      int zeroIndexGroupOfLine = data.getMetroLineDesignation() - minGroupOfLineId;
       int zeroIndexJounreyDirection = data.getJourneyDirection() - 1;
       // Each GroupOfLine has two buckets; one for each direction.
       int key = zeroIndexGroupOfLine * 2 + zeroIndexJounreyDirection;
@@ -139,28 +117,29 @@ public class StopDepartureData {
     return builder.build();
   }
 
-  private ImmutableList<DepartureData> extractDepartureData(JSONObject json)
+  private ImmutableList<DepartureData> extractDepartureData(JSONObject json, SecondsUntilDepartureFunction secondsUntilDepartureFunction, Clock clock )
       throws JSONException, ParseException {
     ImmutableList<JSONObject> buses = JSONUtils.getJSONArrayAsList(json, "Buses");
     ImmutableList<JSONObject> trains = JSONUtils.getJSONArrayAsList(json, "Trains");
     ImmutableList<JSONObject> trams = JSONUtils.getJSONArrayAsList(json, "Trams");
+    ImmutableList<JSONObject> metros = JSONUtils.getJSONArrayAsList(json, "Metros");
     ImmutableList.Builder<DepartureData> builder = ImmutableList.builder();
-    extractAndAssertType(TrafficType.BUS, buses, builder);
-    extractAndAssertType(TrafficType.TRAIN, trains, builder);
-    extractAndAssertType(TrafficType.TRAM, trams, builder);
+    extractAndAssertType(TrafficType.BUS, secondsUntilDepartureFunction, clock, buses, builder);
+    extractAndAssertType(TrafficType.TRAIN, secondsUntilDepartureFunction, clock, trains, builder);
+    extractAndAssertType(TrafficType.TRAM, secondsUntilDepartureFunction, clock, trams, builder);
+    extractAndAssertType(TrafficType.METRO, secondsUntilDepartureFunction, clock, metros, builder);
     return builder.build();
   }
 
   private void extractAndAssertType(
       TrafficType trafficType,
+	  SecondsUntilDepartureFunction secondsUntilDepartureFunction,
+	  Clock clock,
       Iterable<JSONObject> jsons,
       ImmutableList.Builder<DepartureData> builder) throws JSONException, ParseException {
     for (JSONObject json : jsons) {
       try {
-        DepartureData data = new DepartureData(createTime, json);
-        Preconditions.checkState(data.getSiteId() == sid,
-            "Unexpected SiteId for data, was %s expected %s",
-            data.getSiteId(), sid);
+        DepartureData data = new DepartureData(createTime, json, secondsUntilDepartureFunction, clock);
         Preconditions.checkState(data.getTrafficType() == trafficType,
             "Unexpected TrafficType, was %s expected %s",
             data.getTrafficType(), trafficType);
@@ -201,22 +180,11 @@ public class StopDepartureData {
     return DataAge;
   }
 
-  public ImmutableList<MetroDepartureData> getMetroData() {
-    return metroData;
-  }
-
   public ImmutableList<DepartureData> getDepartureData() {
     return departureData;
   }
 
-  public ImmutableList<MetroDepartureData> getAllData() {
-    return ImmutableList.<MetroDepartureData>builder()
-        .addAll(metroData)
-        .addAll(departureData)
-        .build();
-  }
-
-  public ImmutableSetMultimap<Integer, MetroDepartureData> getMetroByGroupId() {
+  public ImmutableSetMultimap<Integer, DepartureData> getMetroByGroupId() {
     return metroByGroupId;
   }
 
@@ -235,8 +203,6 @@ public class StopDepartureData {
     sb.append(StatusCode);
     sb.append("\nLastUpdate: ");
     sb.append(LocalDateTime.ofInstant(LatestUpdate, ZoneId.systemDefault()));
-    sb.append("\nMetroData: ");
-    sb.append(metroData.size());
     sb.append("\nDepartureData: ");
     sb.append(departureData.size());
     return sb.toString();

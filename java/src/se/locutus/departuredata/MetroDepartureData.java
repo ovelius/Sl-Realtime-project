@@ -12,7 +12,7 @@ import se.locutus.util.JSONUtils;
 
 import com.google.common.base.Preconditions;
 
-public class MetroDepartureData {
+public abstract class MetroDepartureData {
   private final Instant createTime;
   // Fields are named after the JSON keys.
   private final String StopAreaName;
@@ -21,8 +21,6 @@ public class MetroDepartureData {
   private final String DisplayTime;
   @Nullable
   private final String SafeDestinationName;
-  private final int GroupOfLineId;
-  private final int DepartureGroupId;
   @Nullable
   private final String PlatformMessage;
   private final String TransportMode;
@@ -31,7 +29,6 @@ public class MetroDepartureData {
   private final String LineNumber;
   private final String Destination;
   private final int JourneyDirection;
-  private final int SiteId;
 
   public MetroDepartureData(
       Instant createTime,
@@ -41,15 +38,12 @@ public class MetroDepartureData {
     GroupOfLine = json.optString("GroupOfLine");
     DisplayTime = json.getString("DisplayTime");
     SafeDestinationName = json.optString("SafeDestinationName");
-    GroupOfLineId = JSONUtils.getFieldAsInt(json, "GroupOfLineId", Integer.MIN_VALUE);
-    DepartureGroupId = JSONUtils.getFieldAsInt(json, "DepartureGroupId", Integer.MIN_VALUE);
     PlatformMessage = json.optString("PlatformMessage");
     TransportMode = json.getString("TransportMode");
     trafficType = TrafficTypes.fromString(TransportMode);
     LineNumber = json.getString("LineNumber");
     Destination = json.getString("Destination");
     JourneyDirection = JSONUtils.getFieldAsInt(json, "JourneyDirection");
-    SiteId = JSONUtils.getFieldAsInt(json, "SiteId");
     // Ensure DisplayTime is well formed.
     Preconditions.checkState(
         DisplayTime.contains(":") || DisplayTime.endsWith(" min") || DisplayTime.equals("Nu"), 
@@ -68,12 +62,6 @@ public class MetroDepartureData {
   @Nullable
   public String getSafeDestinationName() {
     return SafeDestinationName;
-  }
-  public int getGroupOfLineId() {
-    return GroupOfLineId;
-  }
-  public int getDepartureGroupId() {
-    return DepartureGroupId;
   }
   @Nullable
   public String getPlatformMessage() {
@@ -94,9 +82,6 @@ public class MetroDepartureData {
   public int getJourneyDirection() {
     return JourneyDirection;
   }
-  public int getSiteId() {
-    return SiteId;
-  }
   public Instant getCreateTime() {
     return createTime;
   }
@@ -105,8 +90,8 @@ public class MetroDepartureData {
   }
   @Override
   public String toString() {
-    return String.format("%s:%s - %s\n%s %s %s",
-        getClass().getSimpleName(), getSiteId(), createTime, 
+    return String.format("%s:%s - %s %s %s",
+        getClass().getSimpleName(),createTime, 
         getLineNumber(), getDestination(), getDisplayTime());
   }
 }

@@ -8,6 +8,7 @@ import se.locutus.GenericDataLoadingCache;
 import se.locutus.departuredata.MetroDepartureRecycleHack;
 import se.locutus.departuredata.StopDepartureData;
 import se.poochoo.Statistics;
+import se.poochoo.function.Functions.SecondsUntilDepartureFunction;
 import se.poochoo.net.DataLoader;
 
 import com.google.common.base.Function;
@@ -21,16 +22,19 @@ public class DepartureDataLoaderFunction implements Function<Integer, StopDepart
   private final Function<URI, String> loader;
   private final Provider<GenericDataLoadingCache<Integer, StopDepartureData>> cacheProvider;
   private final MetroDepartureRecycleHack metroDepartureRecycleHack;
+  private final SecondsUntilDepartureFunction secondsUntilDepartureFunction; 
 
   @Inject
   public DepartureDataLoaderFunction(Clock clock,
       @DataLoader Function<URI, String> loader,
       Provider<GenericDataLoadingCache<Integer, StopDepartureData>> cacheProvider,
-      MetroDepartureRecycleHack metroDepartureRecycleHack) {
+      MetroDepartureRecycleHack metroDepartureRecycleHack,
+      SecondsUntilDepartureFunction secondsUntilDepartureFunction) {
     this.clock = clock;
     this.loader = loader;
     this.cacheProvider = cacheProvider;
     this.metroDepartureRecycleHack = metroDepartureRecycleHack;
+    this.secondsUntilDepartureFunction = secondsUntilDepartureFunction;
   }
 
   private String getData(Integer sid) {
@@ -53,6 +57,7 @@ public class DepartureDataLoaderFunction implements Function<Integer, StopDepart
             clock,
             sid,
             data,
+            secondsUntilDepartureFunction,
             metroDepartureRecycleHack,
             previousDepartureData);
     Statistics.report(getClass(), "StopDataCreated");

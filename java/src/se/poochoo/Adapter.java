@@ -35,19 +35,16 @@ public class Adapter {
   }
 
   public ImmutableList<SmartListData.Builder> getAllFrom(
-      StopDepartureData data) {
+      StopDepartureData data, int sid) {
     ImmutableList.Builder<SmartListData.Builder> builder =
         ImmutableList.builder();
-    for (MetroDepartureData departureData : data.getDepartureData()) {
-      builder.add(fromDeparture(departureData));
-    }
-    for (MetroDepartureData departureData : data.getMetroData()) {
-      builder.add(fromDeparture(departureData));
+    for (DepartureData departureData : data.getDepartureData()) {
+      builder.add(fromDeparture(departureData, sid));
     }
     return builder.build();
   }
 
-  private SmartListData.Builder fromDeparture(MetroDepartureData data) {
+  private SmartListData.Builder fromDeparture(DepartureData data, int sid) {
     Long secondsLeft = secondsFunction.apply(data);
     String hhmm = hourMinuteFormat.apply(secondsLeft);
     String departureTime = buildDepatureTime(
@@ -55,7 +52,7 @@ public class Adapter {
         hhmm);
     String platformMessage = data.getPlatformMessage();
     SmartListData.Builder builder = SmartListData.newBuilder()
-        .setSelector(dataSelectorForDeparture(data.getSiteId(), data))
+        .setSelector(dataSelectorForDeparture(sid, data))
         .setDisplayItem(ListItem.newBuilder()
             .setDepartureColor(colorAdapter.colorFor(data))
             .setStopName(data.getStopAreaName())

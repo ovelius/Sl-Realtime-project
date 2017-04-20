@@ -94,7 +94,7 @@ public class UdpTransportDepartureTest extends UdpProtoSocketTest {
 
   @Test
   public void testMetro() throws IOException {
-    loader.addResponseFile("./testdata/realtimedepartures1002.json");
+    loader.addResponseFile("./testdata/realtimedepartures1002-ng.json");
     startTime = System.currentTimeMillis();
 
     RequestData request = buildStandardRequest()
@@ -106,8 +106,8 @@ public class UdpTransportDepartureTest extends UdpProtoSocketTest {
     ResponseData response = getResponseData();
 
     assertEquals(request.getId(), response.getId());
-    assertEquals("13 Norsborg 2 min", response.getLine1() + " " + response.getMinutes());
-    assertEquals("14 Fruängen 10 min,  13 Norsborg 16 min", response.getLine2()); // Expired, so no 13m.
+    assertEquals("14 Fruängen 1 min", response.getLine1() + " " + response.getMinutes());
+    assertEquals("13 Norsborg 6 min,  14 Fruängen 12 min", response.getLine2()); // Expired, so no 13m.
     // Not used here.
     assertEquals(0, response.getDeparturesCount());
   }

@@ -155,7 +155,7 @@ public class Functions {
 
     @Override
     public Long apply(MetroDepartureData data) {
-      if (data instanceof DepartureData) {
+      if (data instanceof DepartureData && ((DepartureData) data).getExpectedDateTime() != null) {
         return ChronoUnit.SECONDS.between(
             clock.instant(), ((DepartureData) data).getExpectedDateTime());
       }

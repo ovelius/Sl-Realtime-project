@@ -16,7 +16,7 @@ public class ApiHacks {
 
   private static final ImmutableMap<Class<? extends Throwable>, Pattern>
       expectedExcpetions = ImmutableMap.<Class<? extends Throwable>, Pattern>of(
-          JSONException.class, Pattern.compile(".*JSONObject\\[\"ExpectedDateTime\"\\] not a string.*"),
+          JSONException.class, Pattern.compile(".*JSONObject\\[\"(ExpectedDateTime)\"\\] not a string.*"),
           IllegalStateException.class, Pattern.compile(".*Malformed DisplayTime '-'.*"));
 
   /**

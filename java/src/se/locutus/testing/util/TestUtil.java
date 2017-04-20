@@ -17,9 +17,12 @@ import se.locutus.db.PositionQuery;
 import se.locutus.db.StopByDepartureNameLoader;
 import se.locutus.db.StopByNameLoader;
 import se.locutus.db.StopByPositionLoader;
+import se.locutus.departuredata.DepartureData;
 import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.departuredata.StopSearchData;
+import se.poochoo.function.Functions.SecondsSinceLoaded;
+import se.poochoo.function.Functions.SecondsUntilDepartureFunction;
 
 import com.google.inject.util.Providers;
 
@@ -46,23 +49,25 @@ public class TestUtil {
 
   public static StopDepartureData freshDepartureData(Clock clock)
       throws Exception {
-    String data = fileContents("./testdata/realtimedepartures1002.json");
-    return new StopDepartureData(clock, 1002, data, null, null);
+    String data = fileContents("./testdata/realtimedepartures1002-ng.json");
+    return new StopDepartureData(clock, 1002, data, 
+        new SecondsUntilDepartureFunction(clock, new SecondsSinceLoaded(clock)),
+    	null, null);
   }
 
   public static MetroDepartureData departureDataWithDisplayTime(
-      String displayTime) throws Exception {
-    return departureDataWithDisplayTime(displayTime, Instant.now());
+      String displayTime, SecondsUntilDepartureFunction func, Clock clock) throws Exception {
+    return departureDataWithDisplayTime(displayTime, Instant.now(), func, clock);
   }
 
   public static MetroDepartureData departureDataWithDisplayTime(
-      String displayTime, Instant createTime) throws Exception {
+      String displayTime, Instant createTime, SecondsUntilDepartureFunction function, Clock clock) throws Exception {
     String jsonString = String.format(
-        "{StopAreaName:'', SiteId:0,JourneyDirection:0,GroupOfLine:'',LineNumber:'%s',Destination:'%s',DisplayTime:'%s',GroupOfLineId:2, TransportMode:'METRO'}",
+        "{StopAreaName:'', StopAreaNumber:'123', StopPointNumber:'1234', SiteId:0,JourneyDirection:0,GroupOfLine:'',LineNumber:'%s',Destination:'%s',DisplayTime:'%s',GroupOfLineId:2, TransportMode:'METRO'}",
         "172",
         "Somewhere",
         displayTime);
-    return new MetroDepartureData(createTime, new JSONObject(jsonString));
+    return new DepartureData(createTime, new JSONObject(jsonString), function, clock);
   }
 
   public static StopSearchData.SingleStopData singleStopData(String name) throws Exception {

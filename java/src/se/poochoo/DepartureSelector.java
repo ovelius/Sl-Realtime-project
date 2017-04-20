@@ -52,7 +52,7 @@ public class DepartureSelector {
     for (Map.Entry<Integer, Future<StopDepartureData>> departureEntry
         : allDepartures.entrySet()) {
       try {
-        list.addAll(adapter.getAllFrom(departureEntry.getValue().get()));
+        list.addAll(adapter.getAllFrom(departureEntry.getValue().get(), departureEntry.getKey()));
       } catch (Exception e) {
         Throwables.propagate(e);
       }
