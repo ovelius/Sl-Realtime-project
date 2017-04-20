@@ -118,11 +118,13 @@ public class StopDepartureData {
     ImmutableList<JSONObject> trains = JSONUtils.getJSONArrayAsList(json, "Trains");
     ImmutableList<JSONObject> trams = JSONUtils.getJSONArrayAsList(json, "Trams");
     ImmutableList<JSONObject> metros = JSONUtils.getJSONArrayAsList(json, "Metros");
+    ImmutableList<JSONObject> ships = JSONUtils.getJSONArrayAsList(json, "Ships");
     ImmutableList.Builder<DepartureData> builder = ImmutableList.builder();
     extractAndAssertType(TrafficType.BUS, secondsUntilDepartureFunction, clock, buses, builder);
     extractAndAssertType(TrafficType.TRAIN, secondsUntilDepartureFunction, clock, trains, builder);
     extractAndAssertType(TrafficType.TRAM, secondsUntilDepartureFunction, clock, trams, builder);
     extractAndAssertType(TrafficType.METRO, secondsUntilDepartureFunction, clock, metros, builder);
+    extractAndAssertType(TrafficType.SHIP, secondsUntilDepartureFunction, clock, ships, builder);
     return builder.build();
   }
 

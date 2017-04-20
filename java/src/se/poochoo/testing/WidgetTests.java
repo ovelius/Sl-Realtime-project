@@ -8,6 +8,7 @@ import java.util.HashMap;
 import org.junit.Rule;
 import org.junit.Test;
 
+import com.google.common.collect.ImmutableList;
 import com.google.guiceberry.junit4.GuiceBerryRule;
 import com.google.inject.Inject;
 
@@ -54,4 +55,17 @@ public class WidgetTests {
     }
   }
   
+  @Test
+  public void testWidgetBoatLoad() throws IOException {
+    Debug.enable();
+    loader.addResponseFile("./testdata/realtimedeparturesv312-ng-boat.json");
+    
+    request.putParameter("sid", "312");
+    request.putParameter("t", "3");
+    
+    HashMap<String, Object> responseData = new HashMap<>();
+    depatureRpc.parseMessage(request, null, responseData);
+    
+    assertEquals(responseData.get("allDep"), ImmutableList.of("'80 Nacka Strand'", "'80 Nybroplan'", "'82 Slussen'"));
+  }
 }

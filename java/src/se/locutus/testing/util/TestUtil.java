@@ -23,6 +23,7 @@ import se.locutus.departuredata.StopSearchData;
 import se.poochoo.function.Functions.SecondsSinceLoaded;
 import se.poochoo.function.Functions.SecondsUntilDepartureFunction;
 
+import com.google.common.base.Preconditions;
 import com.google.inject.util.Providers;
 
 public class TestUtil {
@@ -42,7 +43,7 @@ public class TestUtil {
   public static String fileContents(String fileName)
       throws Exception {
     File f = new File(fileName);
-    assertTrue(f.exists());
+    Preconditions.checkArgument(f.exists(), "File %s doesn't exist?", fileName);
     return new Scanner(f, "UTF-8").useDelimiter("\\Z").next();
   }
 
