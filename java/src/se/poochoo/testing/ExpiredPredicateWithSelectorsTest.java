@@ -6,7 +6,7 @@ import java.time.Clock;
 
 import org.junit.Test;
 
-import se.locutus.departuredata.MetroDepartureData;
+import se.locutus.departuredata.DepartureData;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.testing.util.TestUtil;
 import se.poochoo.function.ExpiredPredicateWithSelectors;
@@ -20,7 +20,7 @@ public class ExpiredPredicateWithSelectorsTest {
     Clock clock = Clock.systemDefaultZone();
     ExpiredPredicateWithSelectors predicate =
         ExpiredPredicateWithSelectors.any(
-            Predicates.<MetroDepartureData>alwaysFalse());
+            Predicates.<DepartureData>alwaysFalse());
     StopDepartureData data = TestUtil.freshDepartureData(clock);
     assertFalse(predicate.apply(data));
   }

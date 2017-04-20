@@ -8,7 +8,7 @@ import java.util.List;
 
 import org.junit.Test;
 
-import se.locutus.departuredata.MetroDepartureData;
+import se.locutus.departuredata.DepartureData;
 import se.locutus.testing.util.TestUtil;
 import se.poochoo.comparators.DepartureDataComparator;
 import se.poochoo.function.Functions;
@@ -26,7 +26,7 @@ public class DepartureDataComparatorTest {
 
   @Test
   public void testSortBasic() throws Exception {
-    List<MetroDepartureData> list = Lists.newArrayList(
+    List<DepartureData> list = Lists.newArrayList(
         TestUtil.departureDataWithDisplayTime("11:10", UNTIL_DEPARTURE_FUNCTION, Clock.systemUTC()),
         TestUtil.departureDataWithDisplayTime("11:00", UNTIL_DEPARTURE_FUNCTION, Clock.systemUTC()),
         TestUtil.departureDataWithDisplayTime("11:05", UNTIL_DEPARTURE_FUNCTION, Clock.systemUTC()));
@@ -38,7 +38,7 @@ public class DepartureDataComparatorTest {
 
   @Test
   public void testSortWithMinutesBasic() throws Exception {
-    List<MetroDepartureData> list = Lists.newArrayList(
+    List<DepartureData> list = Lists.newArrayList(
         TestUtil.departureDataWithDisplayTime("10 min", UNTIL_DEPARTURE_FUNCTION, Clock.systemUTC()),
         TestUtil.departureDataWithDisplayTime("15 min", UNTIL_DEPARTURE_FUNCTION, Clock.systemUTC()),
         TestUtil.departureDataWithDisplayTime("8 min", UNTIL_DEPARTURE_FUNCTION, Clock.systemUTC()));

@@ -10,7 +10,6 @@ import java.util.TreeSet;
 import se.locutus.PositionMappingProvider;
 import se.locutus.db.PositionMapping;
 import se.locutus.departuredata.DepartureData;
-import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
@@ -154,13 +153,13 @@ public class LegacyAdapter {
 
   private String buildCombinedStringFrom(Collection<DepartureData> items) {
     StringBuilder sb = new StringBuilder();
-    for (MetroDepartureData item : items) {
+    for (DepartureData item : items) {
       sb.append(String.format("%s %s, ", item.getLineNumber(), item.getDestination()));
     }
     return sb.toString();
   }
 
-  private void putLine1(MetroDepartureData data,
+  private void putLine1(DepartureData data,
       Map<String,Object> map,
       boolean small, int minsec, String tts) {
     map.put("min", getMinutes(data, small));
@@ -182,7 +181,7 @@ public class LegacyAdapter {
     }
   }
 
-  private String getMinutes(MetroDepartureData data, boolean small) {
+  private String getMinutes(DepartureData data, boolean small) {
     if (data.getDisplayTime().contains(":")) {
       return data.getDisplayTime();
     }
@@ -203,7 +202,7 @@ public class LegacyAdapter {
     return sb.toString();
   }
 
-  private String toDisplayText(MetroDepartureData data, boolean small) {
+  private String toDisplayText(DepartureData data, boolean small) {
     String timeString = getMinutes(data, small);
     return small
         ? String.format("%s %s", data.getDestination(), timeString)
@@ -211,8 +210,8 @@ public class LegacyAdapter {
   }
 
   private long secondsBetween(
-      MetroDepartureData departureData1,
-      MetroDepartureData departureData2) {
+      DepartureData departureData1,
+      DepartureData departureData2) {
     return secondsUntilDeparture.apply(departureData2)
         - secondsUntilDeparture.apply(departureData1);
   }

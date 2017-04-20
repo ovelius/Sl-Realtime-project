@@ -18,7 +18,6 @@ import se.locutus.db.StopByDepartureNameLoader;
 import se.locutus.db.StopByNameLoader;
 import se.locutus.db.StopByPositionLoader;
 import se.locutus.departuredata.DepartureData;
-import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.departuredata.StopSearchData;
 import se.poochoo.function.Functions.SecondsSinceLoaded;
@@ -55,12 +54,12 @@ public class TestUtil {
     	null, null);
   }
 
-  public static MetroDepartureData departureDataWithDisplayTime(
+  public static DepartureData departureDataWithDisplayTime(
       String displayTime, SecondsUntilDepartureFunction func, Clock clock) throws Exception {
     return departureDataWithDisplayTime(displayTime, Instant.now(), func, clock);
   }
 
-  public static MetroDepartureData departureDataWithDisplayTime(
+  public static DepartureData departureDataWithDisplayTime(
       String displayTime, Instant createTime, SecondsUntilDepartureFunction function, Clock clock) throws Exception {
     String jsonString = String.format(
         "{StopAreaName:'', StopAreaNumber:'123', StopPointNumber:'1234', SiteId:0,JourneyDirection:0,GroupOfLine:'',LineNumber:'%s',Destination:'%s',DisplayTime:'%s',GroupOfLineId:2, TransportMode:'METRO'}",

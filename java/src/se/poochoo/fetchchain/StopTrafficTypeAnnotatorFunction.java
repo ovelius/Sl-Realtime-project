@@ -8,7 +8,6 @@ import se.locutus.PositionMappingProvider;
 import se.locutus.db.PositionMapping;
 import se.locutus.departuredata.ApiHacks;
 import se.locutus.departuredata.DepartureData;
-import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.util.Debug;
 import se.locutus.util.DepartureStatistics;
@@ -44,7 +43,7 @@ public class StopTrafficTypeAnnotatorFunction
     PositionMapping mapping = positionMappingProvider.getForSid(sid);
     ImmutableList<DepartureData> departureDatas = data.getDepartureData();
     maybeUpdateStopDepartures(mapping, departureDatas);
-    for (MetroDepartureData departureData : departureDatas) {
+    for (DepartureData departureData : departureDatas) {
       if (!mapping.hasTrafficType(departureData.getTrafficType())) {
         Statistics.report(getClass(), "UpdateStopTrafficType");
         Debug.printFormat(
@@ -77,7 +76,7 @@ public class StopTrafficTypeAnnotatorFunction
       PositionMapping mapping,
       Collection<DepartureData> departureData) {
     ImmutableList.Builder<String> departures = ImmutableList.builder();
-    for (MetroDepartureData data : departureData) {
+    for (DepartureData data : departureData) {
       String name = Functions.DEPARTURE_NAME.apply(data);
       if (ApiHacks.isBlackListedDeparture(name)) {
         // Hack.

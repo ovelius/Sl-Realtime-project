@@ -1,6 +1,6 @@
 package se.poochoo.function;
 
-import se.locutus.departuredata.MetroDepartureData;
+import se.locutus.departuredata.DepartureData;
 
 import com.google.common.base.Predicate;
 import com.google.inject.Inject;
@@ -9,7 +9,7 @@ import com.google.inject.Inject;
  * Predicate returning true if data is expired.
  */
 public class DepartureDataExpiredPredicate
-    implements Predicate<MetroDepartureData> {
+    implements Predicate<DepartureData> {
   private final Functions.SecondsUntilDepartureFunction untilDepartureFunction;
   private final Functions.SecondsSinceLoaded sinceLoadedFunction;
   @Inject
@@ -24,7 +24,7 @@ public class DepartureDataExpiredPredicate
    * Return true if data is stale.
    */
   @Override
-  public boolean apply(MetroDepartureData departureData) {
+  public boolean apply(DepartureData departureData) {
     long secondsLeftToDeparture = untilDepartureFunction.apply(departureData);
     long secondsSinceLoaded = sinceLoadedFunction.apply(departureData);
     // Return that data is stale if half of the time

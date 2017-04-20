@@ -4,7 +4,6 @@ import java.util.concurrent.TimeUnit;
 
 import se.locutus.departuredata.DepartureData;
 import se.locutus.departuredata.DeviationData;
-import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopDepartureData;
 import se.poochoo.function.Functions;
 import se.poochoo.function.Functions.HoursMinuteFormat;
@@ -73,7 +72,7 @@ public class Adapter {
   }
 
   public static DataSelector dataSelectorForDeparture(
-      long sid, MetroDepartureData data) {
+      long sid, DepartureData data) {
     return DataSelector.newBuilder()
         .setSid(sid)
         .setResourceHash(Functions.DEPARTURE_DATA_HASH.apply(data))

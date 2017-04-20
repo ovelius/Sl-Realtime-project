@@ -44,11 +44,9 @@ public class StopDepartureData {
   // By DepartureGroupId
   private final ImmutableSetMultimap<Integer, DepartureData> metroByGroupId;
   private final ImmutableList<DepartureData> departureData;
-  private final ImmutableSetMultimap<Integer, ? extends MetroDepartureData>
-      departuresByHash;
+  private final ImmutableSetMultimap<Integer, DepartureData> departuresByHash;
 
-  public StopDepartureData(
-		  Clock clock, int sid, String jsonData,
+  public StopDepartureData(Clock clock, int sid, String jsonData,
       // Hack 
       SecondsUntilDepartureFunction secondsUntilDepartureFunction,
       @Nullable MetroDepartureRecycleHack metroDepartureRecycleHack,
@@ -78,12 +76,9 @@ public class StopDepartureData {
     return "http://api.sl.se/api2/realtimedeparturesv4.json?key=ae975f99366e4d3c9cc72c23e3d0dd33&timewindow=60&siteid=" + sid;
   }
 
-  private ImmutableSetMultimap<Integer,  MetroDepartureData> buildDepartureHashMap() {
-    ImmutableSetMultimap.Builder<Integer, MetroDepartureData> builder =
+  private ImmutableSetMultimap<Integer,  DepartureData> buildDepartureHashMap() {
+    ImmutableSetMultimap.Builder<Integer, DepartureData> builder =
         ImmutableSetMultimap.builder();
-    for (MetroDepartureData data : departureData) {
-      builder.put(Functions.DEPARTURE_DATA_HASH.apply(data), data);
-    }
     for (DepartureData data : departureData) {
       builder.put(Functions.DEPARTURE_DATA_HASH.apply(data), data);
     }
@@ -188,7 +183,7 @@ public class StopDepartureData {
     return metroByGroupId;
   }
 
-  public ImmutableSetMultimap<Integer, ? extends MetroDepartureData> getDeparturesByHash() {
+  public ImmutableSetMultimap<Integer, DepartureData> getDeparturesByHash() {
     return departuresByHash;
   }
 

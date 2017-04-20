@@ -4,7 +4,6 @@ import org.eclipse.jdt.annotation.Nullable;
 
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.DepartureData;
-import se.locutus.departuredata.MetroDepartureData;
 import se.poochoo.VariableValues.Variable;
 
 public class ColorAdapter {

@@ -26,11 +26,11 @@ public class MetroDepartureRecycleHack {
   private DepartureDataExpiredPredicate expiredPredicate;
 
   public void recycleMetroDepartures(
-      ImmutableList.Builder<MetroDepartureData> recycled,
-      Collection<MetroDepartureData> newGeneration,
-      Collection<MetroDepartureData> oldGeneration) {
+      ImmutableList.Builder<DepartureData> recycled,
+      Collection<DepartureData> newGeneration,
+      Collection<DepartureData> oldGeneration) {
     if (newGeneration.size() < oldGeneration.size()) {
-      for (MetroDepartureData oldData : oldGeneration) {
+      for (DepartureData oldData : oldGeneration) {
         // Data has not expired, so consider keeping it.
         long secondsUntilDeparture = secondsUntilDepartureFunction.apply(oldData);
         if (secondsUntilDeparture > MIN_SECONDS_LEFT && !expiredPredicate.apply(oldData)) {
@@ -50,9 +50,9 @@ public class MetroDepartureRecycleHack {
    * @return true if newGeneration contains data matching oldData.
    */
   private boolean hasMatchingNewDeparture(
-      Collection<MetroDepartureData> newGeneration,
-      MetroDepartureData oldData) {
-    for (MetroDepartureData newData : newGeneration) {
+      Collection<DepartureData> newGeneration,
+      DepartureData oldData) {
+    for (DepartureData newData : newGeneration) {
       if (oldData.getDestination().equals(newData.getDestination())
           && oldData.getLineNumber().equals(newData.getLineNumber())) {
         long secondsLeftNew = secondsUntilDepartureFunction.apply(newData);

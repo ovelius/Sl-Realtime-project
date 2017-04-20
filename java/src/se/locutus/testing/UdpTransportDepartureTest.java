@@ -73,8 +73,6 @@ public class UdpTransportDepartureTest extends UdpProtoSocketTest {
     // Not used here.
     assertEquals(0, response.getDeparturesCount());
 
-
-
     loader.addResponseFile("./testdata/realtimedepartures1002.json");
     request = buildStandardRequest()
         .setSiteId(1002)

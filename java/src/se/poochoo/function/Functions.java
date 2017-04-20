@@ -14,7 +14,6 @@ import java.util.TimeZone;
 import java.util.concurrent.TimeUnit;
 
 import se.locutus.departuredata.DepartureData;
-import se.locutus.departuredata.MetroDepartureData;
 import se.locutus.departuredata.StopSearchData;
 import se.locutus.departuredata.StopSearchData.SingleStopData;
 import se.poochoo.VariableValues;
@@ -44,14 +43,14 @@ public class Functions {
    * Predicate for checking if MetroDepartureData matches a set of departure strings
    * such as "95 Frihamnen".
    */
-  public static final class MatchesDepartureString implements Predicate<MetroDepartureData>{
+  public static final class MatchesDepartureString implements Predicate<DepartureData>{
     private final ImmutableSet<String> departureString;
     public MatchesDepartureString(ImmutableSet<String> departureStrings) {
       this.departureString = departureStrings;
     }
 
     @Override
-    public boolean apply(MetroDepartureData data) {
+    public boolean apply(DepartureData data) {
       return departureString.contains(
           String.format("%s %s", data.getLineNumber(), data.getDestination()));
     }
@@ -84,10 +83,10 @@ public class Functions {
    * Function that returns the departure unique name in the format
    * "nn destination".
    */
-  public static Function<MetroDepartureData, String> DEPARTURE_NAME =
-      new Function<MetroDepartureData, String>() {
+  public static Function<DepartureData, String> DEPARTURE_NAME =
+      new Function<DepartureData, String>() {
         @Override
-        public String apply(MetroDepartureData departureData) {
+        public String apply(DepartureData departureData) {
           StringBuilder sb = new StringBuilder(departureData.getLineNumber());
           sb.append(" ");
           sb.append(departureData.getDestination());
@@ -98,10 +97,10 @@ public class Functions {
   /**
    * Function that returns the hashcode for the departureData.
    */
-  public static Function<MetroDepartureData, Integer> DEPARTURE_DATA_HASH =
-      new Function<MetroDepartureData, Integer>() {
+  public static Function<DepartureData, Integer> DEPARTURE_DATA_HASH =
+      new Function<DepartureData, Integer>() {
         @Override
-        public Integer apply(MetroDepartureData departureData) {
+        public Integer apply(DepartureData departureData) {
           return DEPARTURE_NAME.apply(departureData).hashCode();
         }
   };
@@ -114,7 +113,7 @@ public class Functions {
    *    data was loaded: MinutesInFuture - TimeSinceDataWasLoaded.
    */
   public static class SecondsUntilDepartureFunction
-      implements Function<MetroDepartureData, Long> {
+      implements Function<DepartureData, Long> {
     private final DateFormat HHMM;
 
     private final java.time.Clock clock;
@@ -127,7 +126,7 @@ public class Functions {
       HHMM = new SimpleDateFormat("HH:mm");
     }
 
-    private Long secondsUntilDeparture(MetroDepartureData data) throws ParseException {
+    private Long secondsUntilDeparture(DepartureData data) throws ParseException {
       String displayTime = data.getDisplayTime();
       if (displayTime.equals("Nu")) {
         return 0l;
@@ -154,8 +153,8 @@ public class Functions {
     }
 
     @Override
-    public Long apply(MetroDepartureData data) {
-      if (data instanceof DepartureData && ((DepartureData) data).getExpectedDateTime() != null) {
+    public Long apply(DepartureData data) {
+      if (data.getExpectedDateTime() != null) {
         return ChronoUnit.SECONDS.between(
             clock.instant(), ((DepartureData) data).getExpectedDateTime());
       }
@@ -171,7 +170,7 @@ public class Functions {
    * Function that returns the number of seconds since data was loaded.
    */
   public static class SecondsSinceLoaded
-      implements Function<MetroDepartureData, Long> {
+      implements Function<DepartureData, Long> {
     private final java.time.Clock clock;
     @Inject
     public SecondsSinceLoaded(java.time.Clock clock) {
@@ -179,7 +178,7 @@ public class Functions {
     }
 
     @Override
-    public Long apply(MetroDepartureData data) {
+    public Long apply(DepartureData data) {
       return TimeUnit.MILLISECONDS.toSeconds(
           clock.instant().toEpochMilli() - data.getCreateTime().toEpochMilli());
     }

@@ -4,7 +4,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 
-import se.locutus.departuredata.MetroDepartureData;
+import se.locutus.departuredata.DepartureData;
 import se.locutus.departuredata.StopDepartureData;
 import se.poochoo.proto.Messages.DataSelector;
 
@@ -17,17 +17,17 @@ public class ExpiredPredicateWithSelectors implements Predicate<StopDepartureDat
   public static final Duration ALWAYS_FRESH_SECONDS = Duration.ofSeconds(30);
   private static Duration REQUIRE_REFRESH_TIME = Duration.ofMinutes(30);
   private final ImmutableSet<Integer> requiredFresh;
-  private final Predicate<MetroDepartureData> expiredPredicate;
+  private final Predicate<DepartureData> expiredPredicate;
 
   private ExpiredPredicateWithSelectors(
       ImmutableSet<Integer> requiredFresh,
-      Predicate<MetroDepartureData> expiredPredicate) {
+      Predicate<DepartureData> expiredPredicate) {
     this.requiredFresh = requiredFresh;
     this.expiredPredicate = expiredPredicate;
   }
 
   public static ExpiredPredicateWithSelectors any(
-      Predicate<MetroDepartureData> expiredPredicate) {
+      Predicate<DepartureData> expiredPredicate) {
     return new ExpiredPredicateWithSelectors(
         ImmutableSet.<Integer>of(),
         expiredPredicate);
@@ -35,7 +35,7 @@ public class ExpiredPredicateWithSelectors implements Predicate<StopDepartureDat
 
   public static ExpiredPredicateWithSelectors forDataSelectors(
       List<DataSelector> selectors,
-      Predicate<MetroDepartureData> expiredPredicate) {
+      Predicate<DepartureData> expiredPredicate) {
     return new ExpiredPredicateWithSelectors(FluentIterable
         .from(selectors)
         .transform(Functions.DATASELECTOR_HASH)
@@ -44,7 +44,7 @@ public class ExpiredPredicateWithSelectors implements Predicate<StopDepartureDat
 
   public static ExpiredPredicateWithSelectors forDepartureLists(
       ImmutableSet<String> departureStrings,
-      Predicate<MetroDepartureData> expiredPredicate) {
+      Predicate<DepartureData> expiredPredicate) {
     return new ExpiredPredicateWithSelectors(FluentIterable
         .from(departureStrings)
         .transform(Functions.DEPARTURE_STRING_HASH)
@@ -59,7 +59,7 @@ public class ExpiredPredicateWithSelectors implements Predicate<StopDepartureDat
   private boolean checkFreshness(
       Iterable<Integer> hashesRequiredFresh, StopDepartureData data) {
     for (Integer checkFresh : hashesRequiredFresh) {
-      for (MetroDepartureData dataItem :
+      for (DepartureData dataItem :
             data.getDeparturesByHash().get(checkFresh)) {
         // Considered invalid.
         if (expiredPredicate.apply(dataItem)) {
