@@ -62,10 +62,21 @@ public class WidgetTests {
     
     request.putParameter("sid", "312");
     request.putParameter("t", "3");
+    request.putParameter("d", "80 Nacka Strand,80 Nybroplan");
     
     HashMap<String, Object> responseData = new HashMap<>();
     depatureRpc.parseMessage(request, null, responseData);
     
-    assertEquals(responseData.get("allDep"), ImmutableList.of("'80 Nacka Strand'", "'80 Nybroplan'", "'82 Slussen'"));
+    HashMap<String, Object> expectedData = new HashMap<>();
+    expectedData.put("dataAge", "0");
+    expectedData.put("scale", 34L);
+    expectedData.put("min", "12:18");
+    expectedData.put("line1", "80 Nacka Strand");
+    expectedData.put("line2", "80 Nybroplan 12:52,  80 Nybroplan 13:09");
+    assertEquals(responseData.keySet(), expectedData.keySet());
+    for (String key : responseData.keySet()) {
+      assertEquals(responseData.get(key).toString(),
+          expectedData.get(key).toString());
+    }
   }
 }
