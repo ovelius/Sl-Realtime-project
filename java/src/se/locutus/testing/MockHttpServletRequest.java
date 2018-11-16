@@ -27,6 +27,7 @@ import javax.servlet.http.Part;
 
 import com.google.common.base.Preconditions;
 import com.google.protobuf.GeneratedMessage;
+import com.google.protobuf.GeneratedMessageV3;
 
 public class MockHttpServletRequest implements HttpServletRequest {
   static int a = 0;
@@ -81,7 +82,7 @@ public class MockHttpServletRequest implements HttpServletRequest {
     return null;
   }
 
-  public void setRequest(GeneratedMessage request) {
+  public void setRequest(GeneratedMessageV3 request) {
     this.requestData = request.toByteArray();
   }
 

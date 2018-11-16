@@ -31,13 +31,14 @@ import com.google.guiceberry.junit4.GuiceBerryRule;
 import com.google.inject.Inject;
 import com.google.inject.Provider;
 import com.google.protobuf.GeneratedMessage;
+import com.google.protobuf.GeneratedMessageV3;
 
 public class PooChooRankingTest {
   @Rule
   public final GuiceBerryRule guiceBerry =
       new GuiceBerryRule(PooChooTestModule.class);
   @Inject
-  private Provider<GeneratedMessage> responseProvider;
+  private Provider<GeneratedMessageV3> responseProvider;
   @Inject
   private TestDataLoader loader;
   @Inject

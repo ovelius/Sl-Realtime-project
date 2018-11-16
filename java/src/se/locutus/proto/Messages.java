@@ -6,23 +6,60 @@ package se.locutus.proto;
 public final class Messages {
   private Messages() {}
   public static void registerAllExtensions(
-      com.google.protobuf.ExtensionRegistry registry) {
+      com.google.protobuf.ExtensionRegistryLite registry) {
   }
+
+  public static void registerAllExtensions(
+      com.google.protobuf.ExtensionRegistry registry) {
+    registerAllExtensions(
+        (com.google.protobuf.ExtensionRegistryLite) registry);
+  }
+  /**
+   * Protobuf enum {@code locutus.RequestType}
+   */
   public enum RequestType
       implements com.google.protobuf.ProtocolMessageEnum {
-    DEPARTURES(0, 1),
-    METRO(1, 2),
-    PING(2, 3),
+    /**
+     * <code>DEPARTURES = 1;</code>
+     */
+    DEPARTURES(1),
+    /**
+     * <code>METRO = 2;</code>
+     */
+    METRO(2),
+    /**
+     * <code>PING = 3;</code>
+     */
+    PING(3),
     ;
-    
+
+    /**
+     * <code>DEPARTURES = 1;</code>
+     */
     public static final int DEPARTURES_VALUE = 1;
+    /**
+     * <code>METRO = 2;</code>
+     */
     public static final int METRO_VALUE = 2;
+    /**
+     * <code>PING = 3;</code>
+     */
     public static final int PING_VALUE = 3;
-    
-    
-    public final int getNumber() { return value; }
-    
+
+
+    public final int getNumber() {
+      return value;
+    }
+
+    /**
+     * @deprecated Use {@link #forNumber(int)} instead.
+     */
+    @java.lang.Deprecated
     public static RequestType valueOf(int value) {
+      return forNumber(value);
+    }
+
+    public static RequestType forNumber(int value) {
       switch (value) {
         case 1: return DEPARTURES;
         case 2: return METRO;
@@ -30,22 +67,22 @@ public final class Messages {
         default: return null;
       }
     }
-    
+
     public static com.google.protobuf.Internal.EnumLiteMap<RequestType>
         internalGetValueMap() {
       return internalValueMap;
     }
-    private static com.google.protobuf.Internal.EnumLiteMap<RequestType>
-        internalValueMap =
+    private static final com.google.protobuf.Internal.EnumLiteMap<
+        RequestType> internalValueMap =
           new com.google.protobuf.Internal.EnumLiteMap<RequestType>() {
             public RequestType findValueByNumber(int number) {
-              return RequestType.valueOf(number);
+              return RequestType.forNumber(number);
             }
           };
-    
+
     public final com.google.protobuf.Descriptors.EnumValueDescriptor
         getValueDescriptor() {
-      return getDescriptor().getValues().get(index);
+      return getDescriptor().getValues().get(ordinal());
     }
     public final com.google.protobuf.Descriptors.EnumDescriptor
         getDescriptorForType() {
@@ -55,11 +92,9 @@ public final class Messages {
         getDescriptor() {
       return se.locutus.proto.Messages.getDescriptor().getEnumTypes().get(0);
     }
-    
-    private static final RequestType[] VALUES = {
-      DEPARTURES, METRO, PING, 
-    };
-    
+
+    private static final RequestType[] VALUES = values();
+
     public static RequestType valueOf(
         com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
       if (desc.getType() != getDescriptor()) {
@@ -68,87 +103,159 @@ public final class Messages {
       }
       return VALUES[desc.getIndex()];
     }
-    
-    private final int index;
+
     private final int value;
-    
-    private RequestType(int index, int value) {
-      this.index = index;
+
+    private RequestType(int value) {
       this.value = value;
     }
-    
+
     // @@protoc_insertion_point(enum_scope:locutus.RequestType)
   }
-  
-  public interface RequestHeaderOrBuilder
-      extends com.google.protobuf.MessageOrBuilder {
-    
-    // required bytes sourceAddress = 1;
+
+  public interface RequestHeaderOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:locutus.RequestHeader)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required bytes sourceAddress = 1;</code>
+     */
     boolean hasSourceAddress();
+    /**
+     * <code>required bytes sourceAddress = 1;</code>
+     */
     com.google.protobuf.ByteString getSourceAddress();
-    
-    // required int32 sourcePort = 2;
+
+    /**
+     * <code>required int32 sourcePort = 2;</code>
+     */
     boolean hasSourcePort();
+    /**
+     * <code>required int32 sourcePort = 2;</code>
+     */
     int getSourcePort();
   }
-  public static final class RequestHeader extends
-      com.google.protobuf.GeneratedMessage
-      implements RequestHeaderOrBuilder {
+  /**
+   * Protobuf type {@code locutus.RequestHeader}
+   */
+  public  static final class RequestHeader extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:locutus.RequestHeader)
+      RequestHeaderOrBuilder {
+  private static final long serialVersionUID = 0L;
     // Use RequestHeader.newBuilder() to construct.
-    private RequestHeader(Builder builder) {
+    private RequestHeader(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
       super(builder);
     }
-    private RequestHeader(boolean noInit) {}
-    
-    private static final RequestHeader defaultInstance;
-    public static RequestHeader getDefaultInstance() {
-      return defaultInstance;
+    private RequestHeader() {
+      sourceAddress_ = com.google.protobuf.ByteString.EMPTY;
+      sourcePort_ = 0;
     }
-    
-    public RequestHeader getDefaultInstanceForType() {
-      return defaultInstance;
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
     }
-    
+    private RequestHeader(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              bitField0_ |= 0x00000001;
+              sourceAddress_ = input.readBytes();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              sourcePort_ = input.readInt32();
+              break;
+            }
+            default: {
+              if (!parseUnknownField(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return se.locutus.proto.Messages.internal_static_locutus_RequestHeader_descriptor;
     }
-    
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return se.locutus.proto.Messages.internal_static_locutus_RequestHeader_fieldAccessorTable;
+      return se.locutus.proto.Messages.internal_static_locutus_RequestHeader_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              se.locutus.proto.Messages.RequestHeader.class, se.locutus.proto.Messages.RequestHeader.Builder.class);
     }
-    
+
     private int bitField0_;
-    // required bytes sourceAddress = 1;
     public static final int SOURCEADDRESS_FIELD_NUMBER = 1;
     private com.google.protobuf.ByteString sourceAddress_;
+    /**
+     * <code>required bytes sourceAddress = 1;</code>
+     */
     public boolean hasSourceAddress() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
+    /**
+     * <code>required bytes sourceAddress = 1;</code>
+     */
     public com.google.protobuf.ByteString getSourceAddress() {
       return sourceAddress_;
     }
-    
-    // required int32 sourcePort = 2;
+
     public static final int SOURCEPORT_FIELD_NUMBER = 2;
     private int sourcePort_;
+    /**
+     * <code>required int32 sourcePort = 2;</code>
+     */
     public boolean hasSourcePort() {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
+    /**
+     * <code>required int32 sourcePort = 2;</code>
+     */
     public int getSourcePort() {
       return sourcePort_;
     }
-    
-    private void initFields() {
-      sourceAddress_ = com.google.protobuf.ByteString.EMPTY;
-      sourcePort_ = 0;
-    }
+
     private byte memoizedIsInitialized = -1;
+    @java.lang.Override
     public final boolean isInitialized() {
       byte isInitialized = memoizedIsInitialized;
-      if (isInitialized != -1) return isInitialized == 1;
-      
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
       if (!hasSourceAddress()) {
         memoizedIsInitialized = 0;
         return false;
@@ -160,24 +267,24 @@ public final class Messages {
       memoizedIsInitialized = 1;
       return true;
     }
-    
+
+    @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         output.writeBytes(1, sourceAddress_);
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeInt32(2, sourcePort_);
       }
-      getUnknownFields().writeTo(output);
+      unknownFields.writeTo(output);
     }
-    
-    private int memoizedSerializedSize = -1;
+
+    @java.lang.Override
     public int getSerializedSize() {
-      int size = memoizedSerializedSize;
+      int size = memoizedSize;
       if (size != -1) return size;
-    
+
       size = 0;
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
@@ -187,128 +294,182 @@ public final class Messages {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(2, sourcePort_);
       }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
       return size;
     }
-    
-    private static final long serialVersionUID = 0L;
+
     @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.locutus.proto.Messages.RequestHeader)) {
+        return super.equals(obj);
+      }
+      se.locutus.proto.Messages.RequestHeader other = (se.locutus.proto.Messages.RequestHeader) obj;
+
+      boolean result = true;
+      result = result && (hasSourceAddress() == other.hasSourceAddress());
+      if (hasSourceAddress()) {
+        result = result && getSourceAddress()
+            .equals(other.getSourceAddress());
+      }
+      result = result && (hasSourcePort() == other.hasSourcePort());
+      if (hasSourcePort()) {
+        result = result && (getSourcePort()
+            == other.getSourcePort());
+      }
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
     }
-    
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (hasSourceAddress()) {
+        hash = (37 * hash) + SOURCEADDRESS_FIELD_NUMBER;
+        hash = (53 * hash) + getSourceAddress().hashCode();
+      }
+      if (hasSourcePort()) {
+        hash = (37 * hash) + SOURCEPORT_FIELD_NUMBER;
+        hash = (53 * hash) + getSourcePort();
+      }
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static se.locutus.proto.Messages.RequestHeader parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.proto.Messages.RequestHeader parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
     public static se.locutus.proto.Messages.RequestHeader parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return newBuilder().mergeFrom(data).buildParsed();
+      return PARSER.parseFrom(data);
     }
     public static se.locutus.proto.Messages.RequestHeader parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return newBuilder().mergeFrom(data, extensionRegistry)
-               .buildParsed();
+      return PARSER.parseFrom(data, extensionRegistry);
     }
     public static se.locutus.proto.Messages.RequestHeader parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return newBuilder().mergeFrom(data).buildParsed();
+      return PARSER.parseFrom(data);
     }
     public static se.locutus.proto.Messages.RequestHeader parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return newBuilder().mergeFrom(data, extensionRegistry)
-               .buildParsed();
+      return PARSER.parseFrom(data, extensionRegistry);
     }
     public static se.locutus.proto.Messages.RequestHeader parseFrom(java.io.InputStream input)
         throws java.io.IOException {
-      return newBuilder().mergeFrom(input).buildParsed();
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
     }
     public static se.locutus.proto.Messages.RequestHeader parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
-      return newBuilder().mergeFrom(input, extensionRegistry)
-               .buildParsed();
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
     }
     public static se.locutus.proto.Messages.RequestHeader parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
-      Builder builder = newBuilder();
-      if (builder.mergeDelimitedFrom(input)) {
-        return builder.buildParsed();
-      } else {
-        return null;
-      }
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
     }
     public static se.locutus.proto.Messages.RequestHeader parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
-      Builder builder = newBuilder();
-      if (builder.mergeDelimitedFrom(input, extensionRegistry)) {
-        return builder.buildParsed();
-      } else {
-        return null;
-      }
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
     }
     public static se.locutus.proto.Messages.RequestHeader parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
-      return newBuilder().mergeFrom(input).buildParsed();
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
     }
     public static se.locutus.proto.Messages.RequestHeader parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
-      return newBuilder().mergeFrom(input, extensionRegistry)
-               .buildParsed();
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
     }
-    
-    public static Builder newBuilder() { return Builder.create(); }
+
+    @java.lang.Override
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(se.locutus.proto.Messages.RequestHeader prototype) {
-      return newBuilder().mergeFrom(prototype);
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
     }
-    public Builder toBuilder() { return newBuilder(this); }
-    
+    public static Builder newBuilder(se.locutus.proto.Messages.RequestHeader prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
     @java.lang.Override
     protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
       Builder builder = new Builder(parent);
       return builder;
     }
+    /**
+     * Protobuf type {@code locutus.RequestHeader}
+     */
     public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder>
-       implements se.locutus.proto.Messages.RequestHeaderOrBuilder {
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:locutus.RequestHeader)
+        se.locutus.proto.Messages.RequestHeaderOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
         return se.locutus.proto.Messages.internal_static_locutus_RequestHeader_descriptor;
       }
-      
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return se.locutus.proto.Messages.internal_static_locutus_RequestHeader_fieldAccessorTable;
+        return se.locutus.proto.Messages.internal_static_locutus_RequestHeader_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                se.locutus.proto.Messages.RequestHeader.class, se.locutus.proto.Messages.RequestHeader.Builder.class);
       }
-      
+
       // Construct using se.locutus.proto.Messages.RequestHeader.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
-      
-      private Builder(BuilderParent parent) {
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
         maybeForceBuilderInitialization();
       }
       private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
         }
       }
-      private static Builder create() {
-        return new Builder();
-      }
-      
+      @java.lang.Override
       public Builder clear() {
         super.clear();
         sourceAddress_ = com.google.protobuf.ByteString.EMPTY;
@@ -317,20 +478,19 @@ public final class Messages {
         bitField0_ = (bitField0_ & ~0x00000002);
         return this;
       }
-      
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-      
+
+      @java.lang.Override
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return se.locutus.proto.Messages.RequestHeader.getDescriptor();
+        return se.locutus.proto.Messages.internal_static_locutus_RequestHeader_descriptor;
       }
-      
+
+      @java.lang.Override
       public se.locutus.proto.Messages.RequestHeader getDefaultInstanceForType() {
         return se.locutus.proto.Messages.RequestHeader.getDefaultInstance();
       }
-      
+
+      @java.lang.Override
       public se.locutus.proto.Messages.RequestHeader build() {
         se.locutus.proto.Messages.RequestHeader result = buildPartial();
         if (!result.isInitialized()) {
@@ -338,17 +498,8 @@ public final class Messages {
         }
         return result;
       }
-      
-      private se.locutus.proto.Messages.RequestHeader buildParsed()
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        se.locutus.proto.Messages.RequestHeader result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(
-            result).asInvalidProtocolBufferException();
-        }
-        return result;
-      }
-      
+
+      @java.lang.Override
       public se.locutus.proto.Messages.RequestHeader buildPartial() {
         se.locutus.proto.Messages.RequestHeader result = new se.locutus.proto.Messages.RequestHeader(this);
         int from_bitField0_ = bitField0_;
@@ -365,7 +516,40 @@ public final class Messages {
         onBuilt();
         return result;
       }
-      
+
+      @java.lang.Override
+      public Builder clone() {
+        return (Builder) super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return (Builder) super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return (Builder) super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return (Builder) super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
         if (other instanceof se.locutus.proto.Messages.RequestHeader) {
           return mergeFrom((se.locutus.proto.Messages.RequestHeader)other);
@@ -374,7 +558,7 @@ public final class Messages {
           return this;
         }
       }
-      
+
       public Builder mergeFrom(se.locutus.proto.Messages.RequestHeader other) {
         if (other == se.locutus.proto.Messages.RequestHeader.getDefaultInstance()) return this;
         if (other.hasSourceAddress()) {
@@ -383,69 +567,58 @@ public final class Messages {
         if (other.hasSourcePort()) {
           setSourcePort(other.getSourcePort());
         }
-        this.mergeUnknownFields(other.getUnknownFields());
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
         return this;
       }
-      
+
+      @java.lang.Override
       public final boolean isInitialized() {
         if (!hasSourceAddress()) {
-          
           return false;
         }
         if (!hasSourcePort()) {
-          
           return false;
         }
         return true;
       }
-      
+
+      @java.lang.Override
       public Builder mergeFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder(
-            this.getUnknownFields());
-        while (true) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              this.setUnknownFields(unknownFields.build());
-              onChanged();
-              return this;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                this.setUnknownFields(unknownFields.build());
-                onChanged();
-                return this;
-              }
-              break;
-            }
-            case 10: {
-              bitField0_ |= 0x00000001;
-              sourceAddress_ = input.readBytes();
-              break;
-            }
-            case 16: {
-              bitField0_ |= 0x00000002;
-              sourcePort_ = input.readInt32();
-              break;
-            }
+        se.locutus.proto.Messages.RequestHeader parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (se.locutus.proto.Messages.RequestHeader) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
           }
         }
+        return this;
       }
-      
       private int bitField0_;
-      
-      // required bytes sourceAddress = 1;
+
       private com.google.protobuf.ByteString sourceAddress_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>required bytes sourceAddress = 1;</code>
+       */
       public boolean hasSourceAddress() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
+      /**
+       * <code>required bytes sourceAddress = 1;</code>
+       */
       public com.google.protobuf.ByteString getSourceAddress() {
         return sourceAddress_;
       }
+      /**
+       * <code>required bytes sourceAddress = 1;</code>
+       */
       public Builder setSourceAddress(com.google.protobuf.ByteString value) {
         if (value == null) {
     throw new NullPointerException();
@@ -455,279 +628,229 @@ public final class Messages {
         onChanged();
         return this;
       }
+      /**
+       * <code>required bytes sourceAddress = 1;</code>
+       */
       public Builder clearSourceAddress() {
         bitField0_ = (bitField0_ & ~0x00000001);
         sourceAddress_ = getDefaultInstance().getSourceAddress();
         onChanged();
         return this;
       }
-      
-      // required int32 sourcePort = 2;
+
       private int sourcePort_ ;
+      /**
+       * <code>required int32 sourcePort = 2;</code>
+       */
       public boolean hasSourcePort() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
+      /**
+       * <code>required int32 sourcePort = 2;</code>
+       */
       public int getSourcePort() {
         return sourcePort_;
       }
+      /**
+       * <code>required int32 sourcePort = 2;</code>
+       */
       public Builder setSourcePort(int value) {
         bitField0_ |= 0x00000002;
         sourcePort_ = value;
         onChanged();
         return this;
       }
+      /**
+       * <code>required int32 sourcePort = 2;</code>
+       */
       public Builder clearSourcePort() {
         bitField0_ = (bitField0_ & ~0x00000002);
         sourcePort_ = 0;
         onChanged();
         return this;
       }
-      
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
       // @@protoc_insertion_point(builder_scope:locutus.RequestHeader)
     }
-    
-    static {
-      defaultInstance = new RequestHeader(true);
-      defaultInstance.initFields();
-    }
-    
+
     // @@protoc_insertion_point(class_scope:locutus.RequestHeader)
+    private static final se.locutus.proto.Messages.RequestHeader DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new se.locutus.proto.Messages.RequestHeader();
+    }
+
+    public static se.locutus.proto.Messages.RequestHeader getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    @java.lang.Deprecated public static final com.google.protobuf.Parser<RequestHeader>
+        PARSER = new com.google.protobuf.AbstractParser<RequestHeader>() {
+      @java.lang.Override
+      public RequestHeader parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new RequestHeader(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<RequestHeader> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<RequestHeader> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public se.locutus.proto.Messages.RequestHeader getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
   }
-  
-  public interface RequestDataOrBuilder
-      extends com.google.protobuf.MessageOrBuilder {
-    
-    // required int32 api = 1;
+
+  public interface RequestDataOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:locutus.RequestData)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int32 api = 1;</code>
+     */
     boolean hasApi();
+    /**
+     * <code>required int32 api = 1;</code>
+     */
     int getApi();
-    
-    // required int32 id = 2;
+
+    /**
+     * <code>required int32 id = 2;</code>
+     */
     boolean hasId();
+    /**
+     * <code>required int32 id = 2;</code>
+     */
     int getId();
-    
-    // required .locutus.RequestType requestType = 3;
+
+    /**
+     * <code>required .locutus.RequestType requestType = 3;</code>
+     */
     boolean hasRequestType();
+    /**
+     * <code>required .locutus.RequestType requestType = 3;</code>
+     */
     se.locutus.proto.Messages.RequestType getRequestType();
-    
-    // optional int64 siteId = 4;
+
+    /**
+     * <code>optional int64 siteId = 4;</code>
+     */
     boolean hasSiteId();
+    /**
+     * <code>optional int64 siteId = 4;</code>
+     */
     long getSiteId();
-    
-    // optional bool shortFormat = 5;
+
+    /**
+     * <code>optional bool shortFormat = 5;</code>
+     */
     boolean hasShortFormat();
+    /**
+     * <code>optional bool shortFormat = 5;</code>
+     */
     boolean getShortFormat();
-    
-    // optional bool realtimeDeparturesOnly = 6;
+
+    /**
+     * <code>optional bool realtimeDeparturesOnly = 6;</code>
+     */
     boolean hasRealtimeDeparturesOnly();
+    /**
+     * <code>optional bool realtimeDeparturesOnly = 6;</code>
+     */
     boolean getRealtimeDeparturesOnly();
-    
-    // optional string textToSpeachLanguage = 7;
+
+    /**
+     * <code>optional string textToSpeachLanguage = 7;</code>
+     */
     boolean hasTextToSpeachLanguage();
-    String getTextToSpeachLanguage();
-    
-    // optional int32 secondsCutoff = 8;
+    /**
+     * <code>optional string textToSpeachLanguage = 7;</code>
+     */
+    java.lang.String getTextToSpeachLanguage();
+    /**
+     * <code>optional string textToSpeachLanguage = 7;</code>
+     */
+    com.google.protobuf.ByteString
+        getTextToSpeachLanguageBytes();
+
+    /**
+     * <code>optional int32 secondsCutoff = 8;</code>
+     */
     boolean hasSecondsCutoff();
+    /**
+     * <code>optional int32 secondsCutoff = 8;</code>
+     */
     int getSecondsCutoff();
-    
-    // optional int32 metroIndex = 9;
+
+    /**
+     * <code>optional int32 metroIndex = 9;</code>
+     */
     boolean hasMetroIndex();
+    /**
+     * <code>optional int32 metroIndex = 9;</code>
+     */
     int getMetroIndex();
-    
-    // optional string departures = 10;
+
+    /**
+     * <code>optional string departures = 10;</code>
+     */
     boolean hasDepartures();
-    String getDepartures();
-    
-    // optional bool deviatons = 11;
+    /**
+     * <code>optional string departures = 10;</code>
+     */
+    java.lang.String getDepartures();
+    /**
+     * <code>optional string departures = 10;</code>
+     */
+    com.google.protobuf.ByteString
+        getDeparturesBytes();
+
+    /**
+     * <code>optional bool deviatons = 11;</code>
+     */
     boolean hasDeviatons();
+    /**
+     * <code>optional bool deviatons = 11;</code>
+     */
     boolean getDeviatons();
   }
-  public static final class RequestData extends
-      com.google.protobuf.GeneratedMessage
-      implements RequestDataOrBuilder {
+  /**
+   * Protobuf type {@code locutus.RequestData}
+   */
+  public  static final class RequestData extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:locutus.RequestData)
+      RequestDataOrBuilder {
+  private static final long serialVersionUID = 0L;
     // Use RequestData.newBuilder() to construct.
-    private RequestData(Builder builder) {
+    private RequestData(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
       super(builder);
     }
-    private RequestData(boolean noInit) {}
-    
-    private static final RequestData defaultInstance;
-    public static RequestData getDefaultInstance() {
-      return defaultInstance;
-    }
-    
-    public RequestData getDefaultInstanceForType() {
-      return defaultInstance;
-    }
-    
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return se.locutus.proto.Messages.internal_static_locutus_RequestData_descriptor;
-    }
-    
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return se.locutus.proto.Messages.internal_static_locutus_RequestData_fieldAccessorTable;
-    }
-    
-    private int bitField0_;
-    // required int32 api = 1;
-    public static final int API_FIELD_NUMBER = 1;
-    private int api_;
-    public boolean hasApi() {
-      return ((bitField0_ & 0x00000001) == 0x00000001);
-    }
-    public int getApi() {
-      return api_;
-    }
-    
-    // required int32 id = 2;
-    public static final int ID_FIELD_NUMBER = 2;
-    private int id_;
-    public boolean hasId() {
-      return ((bitField0_ & 0x00000002) == 0x00000002);
-    }
-    public int getId() {
-      return id_;
-    }
-    
-    // required .locutus.RequestType requestType = 3;
-    public static final int REQUESTTYPE_FIELD_NUMBER = 3;
-    private se.locutus.proto.Messages.RequestType requestType_;
-    public boolean hasRequestType() {
-      return ((bitField0_ & 0x00000004) == 0x00000004);
-    }
-    public se.locutus.proto.Messages.RequestType getRequestType() {
-      return requestType_;
-    }
-    
-    // optional int64 siteId = 4;
-    public static final int SITEID_FIELD_NUMBER = 4;
-    private long siteId_;
-    public boolean hasSiteId() {
-      return ((bitField0_ & 0x00000008) == 0x00000008);
-    }
-    public long getSiteId() {
-      return siteId_;
-    }
-    
-    // optional bool shortFormat = 5;
-    public static final int SHORTFORMAT_FIELD_NUMBER = 5;
-    private boolean shortFormat_;
-    public boolean hasShortFormat() {
-      return ((bitField0_ & 0x00000010) == 0x00000010);
-    }
-    public boolean getShortFormat() {
-      return shortFormat_;
-    }
-    
-    // optional bool realtimeDeparturesOnly = 6;
-    public static final int REALTIMEDEPARTURESONLY_FIELD_NUMBER = 6;
-    private boolean realtimeDeparturesOnly_;
-    public boolean hasRealtimeDeparturesOnly() {
-      return ((bitField0_ & 0x00000020) == 0x00000020);
-    }
-    public boolean getRealtimeDeparturesOnly() {
-      return realtimeDeparturesOnly_;
-    }
-    
-    // optional string textToSpeachLanguage = 7;
-    public static final int TEXTTOSPEACHLANGUAGE_FIELD_NUMBER = 7;
-    private java.lang.Object textToSpeachLanguage_;
-    public boolean hasTextToSpeachLanguage() {
-      return ((bitField0_ & 0x00000040) == 0x00000040);
-    }
-    public String getTextToSpeachLanguage() {
-      java.lang.Object ref = textToSpeachLanguage_;
-      if (ref instanceof String) {
-        return (String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        String s = bs.toStringUtf8();
-        if (com.google.protobuf.Internal.isValidUtf8(bs)) {
-          textToSpeachLanguage_ = s;
-        }
-        return s;
-      }
-    }
-    private com.google.protobuf.ByteString getTextToSpeachLanguageBytes() {
-      java.lang.Object ref = textToSpeachLanguage_;
-      if (ref instanceof String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8((String) ref);
-        textToSpeachLanguage_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-    
-    // optional int32 secondsCutoff = 8;
-    public static final int SECONDSCUTOFF_FIELD_NUMBER = 8;
-    private int secondsCutoff_;
-    public boolean hasSecondsCutoff() {
-      return ((bitField0_ & 0x00000080) == 0x00000080);
-    }
-    public int getSecondsCutoff() {
-      return secondsCutoff_;
-    }
-    
-    // optional int32 metroIndex = 9;
-    public static final int METROINDEX_FIELD_NUMBER = 9;
-    private int metroIndex_;
-    public boolean hasMetroIndex() {
-      return ((bitField0_ & 0x00000100) == 0x00000100);
-    }
-    public int getMetroIndex() {
-      return metroIndex_;
-    }
-    
-    // optional string departures = 10;
-    public static final int DEPARTURES_FIELD_NUMBER = 10;
-    private java.lang.Object departures_;
-    public boolean hasDepartures() {
-      return ((bitField0_ & 0x00000200) == 0x00000200);
-    }
-    public String getDepartures() {
-      java.lang.Object ref = departures_;
-      if (ref instanceof String) {
-        return (String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        String s = bs.toStringUtf8();
-        if (com.google.protobuf.Internal.isValidUtf8(bs)) {
-          departures_ = s;
-        }
-        return s;
-      }
-    }
-    private com.google.protobuf.ByteString getDeparturesBytes() {
-      java.lang.Object ref = departures_;
-      if (ref instanceof String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8((String) ref);
-        departures_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-    
-    // optional bool deviatons = 11;
-    public static final int DEVIATONS_FIELD_NUMBER = 11;
-    private boolean deviatons_;
-    public boolean hasDeviatons() {
-      return ((bitField0_ & 0x00000400) == 0x00000400);
-    }
-    public boolean getDeviatons() {
-      return deviatons_;
-    }
-    
-    private void initFields() {
+    private RequestData() {
       api_ = 0;
       id_ = 0;
-      requestType_ = se.locutus.proto.Messages.RequestType.DEPARTURES;
+      requestType_ = 1;
       siteId_ = 0L;
       shortFormat_ = false;
       realtimeDeparturesOnly_ = false;
@@ -737,11 +860,356 @@ public final class Messages {
       departures_ = "";
       deviatons_ = false;
     }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private RequestData(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 8: {
+              bitField0_ |= 0x00000001;
+              api_ = input.readInt32();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              id_ = input.readInt32();
+              break;
+            }
+            case 24: {
+              int rawValue = input.readEnum();
+                @SuppressWarnings("deprecation")
+              se.locutus.proto.Messages.RequestType value = se.locutus.proto.Messages.RequestType.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(3, rawValue);
+              } else {
+                bitField0_ |= 0x00000004;
+                requestType_ = rawValue;
+              }
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              siteId_ = input.readInt64();
+              break;
+            }
+            case 40: {
+              bitField0_ |= 0x00000010;
+              shortFormat_ = input.readBool();
+              break;
+            }
+            case 48: {
+              bitField0_ |= 0x00000020;
+              realtimeDeparturesOnly_ = input.readBool();
+              break;
+            }
+            case 58: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000040;
+              textToSpeachLanguage_ = bs;
+              break;
+            }
+            case 64: {
+              bitField0_ |= 0x00000080;
+              secondsCutoff_ = input.readInt32();
+              break;
+            }
+            case 72: {
+              bitField0_ |= 0x00000100;
+              metroIndex_ = input.readInt32();
+              break;
+            }
+            case 82: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000200;
+              departures_ = bs;
+              break;
+            }
+            case 88: {
+              bitField0_ |= 0x00000400;
+              deviatons_ = input.readBool();
+              break;
+            }
+            default: {
+              if (!parseUnknownField(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return se.locutus.proto.Messages.internal_static_locutus_RequestData_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return se.locutus.proto.Messages.internal_static_locutus_RequestData_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              se.locutus.proto.Messages.RequestData.class, se.locutus.proto.Messages.RequestData.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int API_FIELD_NUMBER = 1;
+    private int api_;
+    /**
+     * <code>required int32 api = 1;</code>
+     */
+    public boolean hasApi() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int32 api = 1;</code>
+     */
+    public int getApi() {
+      return api_;
+    }
+
+    public static final int ID_FIELD_NUMBER = 2;
+    private int id_;
+    /**
+     * <code>required int32 id = 2;</code>
+     */
+    public boolean hasId() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int32 id = 2;</code>
+     */
+    public int getId() {
+      return id_;
+    }
+
+    public static final int REQUESTTYPE_FIELD_NUMBER = 3;
+    private int requestType_;
+    /**
+     * <code>required .locutus.RequestType requestType = 3;</code>
+     */
+    public boolean hasRequestType() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>required .locutus.RequestType requestType = 3;</code>
+     */
+    public se.locutus.proto.Messages.RequestType getRequestType() {
+      @SuppressWarnings("deprecation")
+      se.locutus.proto.Messages.RequestType result = se.locutus.proto.Messages.RequestType.valueOf(requestType_);
+      return result == null ? se.locutus.proto.Messages.RequestType.DEPARTURES : result;
+    }
+
+    public static final int SITEID_FIELD_NUMBER = 4;
+    private long siteId_;
+    /**
+     * <code>optional int64 siteId = 4;</code>
+     */
+    public boolean hasSiteId() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int64 siteId = 4;</code>
+     */
+    public long getSiteId() {
+      return siteId_;
+    }
+
+    public static final int SHORTFORMAT_FIELD_NUMBER = 5;
+    private boolean shortFormat_;
+    /**
+     * <code>optional bool shortFormat = 5;</code>
+     */
+    public boolean hasShortFormat() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional bool shortFormat = 5;</code>
+     */
+    public boolean getShortFormat() {
+      return shortFormat_;
+    }
+
+    public static final int REALTIMEDEPARTURESONLY_FIELD_NUMBER = 6;
+    private boolean realtimeDeparturesOnly_;
+    /**
+     * <code>optional bool realtimeDeparturesOnly = 6;</code>
+     */
+    public boolean hasRealtimeDeparturesOnly() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional bool realtimeDeparturesOnly = 6;</code>
+     */
+    public boolean getRealtimeDeparturesOnly() {
+      return realtimeDeparturesOnly_;
+    }
+
+    public static final int TEXTTOSPEACHLANGUAGE_FIELD_NUMBER = 7;
+    private volatile java.lang.Object textToSpeachLanguage_;
+    /**
+     * <code>optional string textToSpeachLanguage = 7;</code>
+     */
+    public boolean hasTextToSpeachLanguage() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>optional string textToSpeachLanguage = 7;</code>
+     */
+    public java.lang.String getTextToSpeachLanguage() {
+      java.lang.Object ref = textToSpeachLanguage_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          textToSpeachLanguage_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string textToSpeachLanguage = 7;</code>
+     */
+    public com.google.protobuf.ByteString
+        getTextToSpeachLanguageBytes() {
+      java.lang.Object ref = textToSpeachLanguage_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        textToSpeachLanguage_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int SECONDSCUTOFF_FIELD_NUMBER = 8;
+    private int secondsCutoff_;
+    /**
+     * <code>optional int32 secondsCutoff = 8;</code>
+     */
+    public boolean hasSecondsCutoff() {
+      return ((bitField0_ & 0x00000080) == 0x00000080);
+    }
+    /**
+     * <code>optional int32 secondsCutoff = 8;</code>
+     */
+    public int getSecondsCutoff() {
+      return secondsCutoff_;
+    }
+
+    public static final int METROINDEX_FIELD_NUMBER = 9;
+    private int metroIndex_;
+    /**
+     * <code>optional int32 metroIndex = 9;</code>
+     */
+    public boolean hasMetroIndex() {
+      return ((bitField0_ & 0x00000100) == 0x00000100);
+    }
+    /**
+     * <code>optional int32 metroIndex = 9;</code>
+     */
+    public int getMetroIndex() {
+      return metroIndex_;
+    }
+
+    public static final int DEPARTURES_FIELD_NUMBER = 10;
+    private volatile java.lang.Object departures_;
+    /**
+     * <code>optional string departures = 10;</code>
+     */
+    public boolean hasDepartures() {
+      return ((bitField0_ & 0x00000200) == 0x00000200);
+    }
+    /**
+     * <code>optional string departures = 10;</code>
+     */
+    public java.lang.String getDepartures() {
+      java.lang.Object ref = departures_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          departures_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string departures = 10;</code>
+     */
+    public com.google.protobuf.ByteString
+        getDeparturesBytes() {
+      java.lang.Object ref = departures_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        departures_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int DEVIATONS_FIELD_NUMBER = 11;
+    private boolean deviatons_;
+    /**
+     * <code>optional bool deviatons = 11;</code>
+     */
+    public boolean hasDeviatons() {
+      return ((bitField0_ & 0x00000400) == 0x00000400);
+    }
+    /**
+     * <code>optional bool deviatons = 11;</code>
+     */
+    public boolean getDeviatons() {
+      return deviatons_;
+    }
+
     private byte memoizedIsInitialized = -1;
+    @java.lang.Override
     public final boolean isInitialized() {
       byte isInitialized = memoizedIsInitialized;
-      if (isInitialized != -1) return isInitialized == 1;
-      
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
       if (!hasApi()) {
         memoizedIsInitialized = 0;
         return false;
@@ -757,10 +1225,10 @@ public final class Messages {
       memoizedIsInitialized = 1;
       return true;
     }
-    
+
+    @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         output.writeInt32(1, api_);
       }
@@ -768,7 +1236,7 @@ public final class Messages {
         output.writeInt32(2, id_);
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeEnum(3, requestType_.getNumber());
+        output.writeEnum(3, requestType_);
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         output.writeInt64(4, siteId_);
@@ -780,7 +1248,7 @@ public final class Messages {
         output.writeBool(6, realtimeDeparturesOnly_);
       }
       if (((bitField0_ & 0x00000040) == 0x00000040)) {
-        output.writeBytes(7, getTextToSpeachLanguageBytes());
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 7, textToSpeachLanguage_);
       }
       if (((bitField0_ & 0x00000080) == 0x00000080)) {
         output.writeInt32(8, secondsCutoff_);
@@ -789,19 +1257,19 @@ public final class Messages {
         output.writeInt32(9, metroIndex_);
       }
       if (((bitField0_ & 0x00000200) == 0x00000200)) {
-        output.writeBytes(10, getDeparturesBytes());
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 10, departures_);
       }
       if (((bitField0_ & 0x00000400) == 0x00000400)) {
         output.writeBool(11, deviatons_);
       }
-      getUnknownFields().writeTo(output);
+      unknownFields.writeTo(output);
     }
-    
-    private int memoizedSerializedSize = -1;
+
+    @java.lang.Override
     public int getSerializedSize() {
-      int size = memoizedSerializedSize;
+      int size = memoizedSize;
       if (size != -1) return size;
-    
+
       size = 0;
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
@@ -813,7 +1281,7 @@ public final class Messages {
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeEnumSize(3, requestType_.getNumber());
+          .computeEnumSize(3, requestType_);
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         size += com.google.protobuf.CodedOutputStream
@@ -828,8 +1296,7 @@ public final class Messages {
           .computeBoolSize(6, realtimeDeparturesOnly_);
       }
       if (((bitField0_ & 0x00000040) == 0x00000040)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(7, getTextToSpeachLanguageBytes());
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(7, textToSpeachLanguage_);
       }
       if (((bitField0_ & 0x00000080) == 0x00000080)) {
         size += com.google.protobuf.CodedOutputStream
@@ -840,142 +1307,279 @@ public final class Messages {
           .computeInt32Size(9, metroIndex_);
       }
       if (((bitField0_ & 0x00000200) == 0x00000200)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(10, getDeparturesBytes());
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(10, departures_);
       }
       if (((bitField0_ & 0x00000400) == 0x00000400)) {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(11, deviatons_);
       }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
       return size;
     }
-    
-    private static final long serialVersionUID = 0L;
+
     @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.locutus.proto.Messages.RequestData)) {
+        return super.equals(obj);
+      }
+      se.locutus.proto.Messages.RequestData other = (se.locutus.proto.Messages.RequestData) obj;
+
+      boolean result = true;
+      result = result && (hasApi() == other.hasApi());
+      if (hasApi()) {
+        result = result && (getApi()
+            == other.getApi());
+      }
+      result = result && (hasId() == other.hasId());
+      if (hasId()) {
+        result = result && (getId()
+            == other.getId());
+      }
+      result = result && (hasRequestType() == other.hasRequestType());
+      if (hasRequestType()) {
+        result = result && requestType_ == other.requestType_;
+      }
+      result = result && (hasSiteId() == other.hasSiteId());
+      if (hasSiteId()) {
+        result = result && (getSiteId()
+            == other.getSiteId());
+      }
+      result = result && (hasShortFormat() == other.hasShortFormat());
+      if (hasShortFormat()) {
+        result = result && (getShortFormat()
+            == other.getShortFormat());
+      }
+      result = result && (hasRealtimeDeparturesOnly() == other.hasRealtimeDeparturesOnly());
+      if (hasRealtimeDeparturesOnly()) {
+        result = result && (getRealtimeDeparturesOnly()
+            == other.getRealtimeDeparturesOnly());
+      }
+      result = result && (hasTextToSpeachLanguage() == other.hasTextToSpeachLanguage());
+      if (hasTextToSpeachLanguage()) {
+        result = result && getTextToSpeachLanguage()
+            .equals(other.getTextToSpeachLanguage());
+      }
+      result = result && (hasSecondsCutoff() == other.hasSecondsCutoff());
+      if (hasSecondsCutoff()) {
+        result = result && (getSecondsCutoff()
+            == other.getSecondsCutoff());
+      }
+      result = result && (hasMetroIndex() == other.hasMetroIndex());
+      if (hasMetroIndex()) {
+        result = result && (getMetroIndex()
+            == other.getMetroIndex());
+      }
+      result = result && (hasDepartures() == other.hasDepartures());
+      if (hasDepartures()) {
+        result = result && getDepartures()
+            .equals(other.getDepartures());
+      }
+      result = result && (hasDeviatons() == other.hasDeviatons());
+      if (hasDeviatons()) {
+        result = result && (getDeviatons()
+            == other.getDeviatons());
+      }
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
     }
-    
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (hasApi()) {
+        hash = (37 * hash) + API_FIELD_NUMBER;
+        hash = (53 * hash) + getApi();
+      }
+      if (hasId()) {
+        hash = (37 * hash) + ID_FIELD_NUMBER;
+        hash = (53 * hash) + getId();
+      }
+      if (hasRequestType()) {
+        hash = (37 * hash) + REQUESTTYPE_FIELD_NUMBER;
+        hash = (53 * hash) + requestType_;
+      }
+      if (hasSiteId()) {
+        hash = (37 * hash) + SITEID_FIELD_NUMBER;
+        hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+            getSiteId());
+      }
+      if (hasShortFormat()) {
+        hash = (37 * hash) + SHORTFORMAT_FIELD_NUMBER;
+        hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+            getShortFormat());
+      }
+      if (hasRealtimeDeparturesOnly()) {
+        hash = (37 * hash) + REALTIMEDEPARTURESONLY_FIELD_NUMBER;
+        hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+            getRealtimeDeparturesOnly());
+      }
+      if (hasTextToSpeachLanguage()) {
+        hash = (37 * hash) + TEXTTOSPEACHLANGUAGE_FIELD_NUMBER;
+        hash = (53 * hash) + getTextToSpeachLanguage().hashCode();
+      }
+      if (hasSecondsCutoff()) {
+        hash = (37 * hash) + SECONDSCUTOFF_FIELD_NUMBER;
+        hash = (53 * hash) + getSecondsCutoff();
+      }
+      if (hasMetroIndex()) {
+        hash = (37 * hash) + METROINDEX_FIELD_NUMBER;
+        hash = (53 * hash) + getMetroIndex();
+      }
+      if (hasDepartures()) {
+        hash = (37 * hash) + DEPARTURES_FIELD_NUMBER;
+        hash = (53 * hash) + getDepartures().hashCode();
+      }
+      if (hasDeviatons()) {
+        hash = (37 * hash) + DEVIATONS_FIELD_NUMBER;
+        hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+            getDeviatons());
+      }
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static se.locutus.proto.Messages.RequestData parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.proto.Messages.RequestData parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
     public static se.locutus.proto.Messages.RequestData parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return newBuilder().mergeFrom(data).buildParsed();
+      return PARSER.parseFrom(data);
     }
     public static se.locutus.proto.Messages.RequestData parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return newBuilder().mergeFrom(data, extensionRegistry)
-               .buildParsed();
+      return PARSER.parseFrom(data, extensionRegistry);
     }
     public static se.locutus.proto.Messages.RequestData parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return newBuilder().mergeFrom(data).buildParsed();
+      return PARSER.parseFrom(data);
     }
     public static se.locutus.proto.Messages.RequestData parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return newBuilder().mergeFrom(data, extensionRegistry)
-               .buildParsed();
+      return PARSER.parseFrom(data, extensionRegistry);
     }
     public static se.locutus.proto.Messages.RequestData parseFrom(java.io.InputStream input)
         throws java.io.IOException {
-      return newBuilder().mergeFrom(input).buildParsed();
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
     }
     public static se.locutus.proto.Messages.RequestData parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
-      return newBuilder().mergeFrom(input, extensionRegistry)
-               .buildParsed();
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
     }
     public static se.locutus.proto.Messages.RequestData parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
-      Builder builder = newBuilder();
-      if (builder.mergeDelimitedFrom(input)) {
-        return builder.buildParsed();
-      } else {
-        return null;
-      }
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
     }
     public static se.locutus.proto.Messages.RequestData parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
-      Builder builder = newBuilder();
-      if (builder.mergeDelimitedFrom(input, extensionRegistry)) {
-        return builder.buildParsed();
-      } else {
-        return null;
-      }
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
     }
     public static se.locutus.proto.Messages.RequestData parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
-      return newBuilder().mergeFrom(input).buildParsed();
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
     }
     public static se.locutus.proto.Messages.RequestData parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
-      return newBuilder().mergeFrom(input, extensionRegistry)
-               .buildParsed();
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
     }
-    
-    public static Builder newBuilder() { return Builder.create(); }
+
+    @java.lang.Override
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(se.locutus.proto.Messages.RequestData prototype) {
-      return newBuilder().mergeFrom(prototype);
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
     }
-    public Builder toBuilder() { return newBuilder(this); }
-    
+    public static Builder newBuilder(se.locutus.proto.Messages.RequestData prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
     @java.lang.Override
     protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
       Builder builder = new Builder(parent);
       return builder;
     }
+    /**
+     * Protobuf type {@code locutus.RequestData}
+     */
     public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder>
-       implements se.locutus.proto.Messages.RequestDataOrBuilder {
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:locutus.RequestData)
+        se.locutus.proto.Messages.RequestDataOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
         return se.locutus.proto.Messages.internal_static_locutus_RequestData_descriptor;
       }
-      
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return se.locutus.proto.Messages.internal_static_locutus_RequestData_fieldAccessorTable;
+        return se.locutus.proto.Messages.internal_static_locutus_RequestData_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                se.locutus.proto.Messages.RequestData.class, se.locutus.proto.Messages.RequestData.Builder.class);
       }
-      
+
       // Construct using se.locutus.proto.Messages.RequestData.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
-      
-      private Builder(BuilderParent parent) {
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
         maybeForceBuilderInitialization();
       }
       private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
         }
       }
-      private static Builder create() {
-        return new Builder();
-      }
-      
+      @java.lang.Override
       public Builder clear() {
         super.clear();
         api_ = 0;
         bitField0_ = (bitField0_ & ~0x00000001);
         id_ = 0;
         bitField0_ = (bitField0_ & ~0x00000002);
-        requestType_ = se.locutus.proto.Messages.RequestType.DEPARTURES;
+        requestType_ = 1;
         bitField0_ = (bitField0_ & ~0x00000004);
         siteId_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000008);
@@ -995,20 +1599,19 @@ public final class Messages {
         bitField0_ = (bitField0_ & ~0x00000400);
         return this;
       }
-      
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-      
+
+      @java.lang.Override
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return se.locutus.proto.Messages.RequestData.getDescriptor();
+        return se.locutus.proto.Messages.internal_static_locutus_RequestData_descriptor;
       }
-      
+
+      @java.lang.Override
       public se.locutus.proto.Messages.RequestData getDefaultInstanceForType() {
         return se.locutus.proto.Messages.RequestData.getDefaultInstance();
       }
-      
+
+      @java.lang.Override
       public se.locutus.proto.Messages.RequestData build() {
         se.locutus.proto.Messages.RequestData result = buildPartial();
         if (!result.isInitialized()) {
@@ -1016,17 +1619,8 @@ public final class Messages {
         }
         return result;
       }
-      
-      private se.locutus.proto.Messages.RequestData buildParsed()
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        se.locutus.proto.Messages.RequestData result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(
-            result).asInvalidProtocolBufferException();
-        }
-        return result;
-      }
-      
+
+      @java.lang.Override
       public se.locutus.proto.Messages.RequestData buildPartial() {
         se.locutus.proto.Messages.RequestData result = new se.locutus.proto.Messages.RequestData(this);
         int from_bitField0_ = bitField0_;
@@ -1079,7 +1673,40 @@ public final class Messages {
         onBuilt();
         return result;
       }
-      
+
+      @java.lang.Override
+      public Builder clone() {
+        return (Builder) super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return (Builder) super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return (Builder) super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return (Builder) super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
         if (other instanceof se.locutus.proto.Messages.RequestData) {
           return mergeFrom((se.locutus.proto.Messages.RequestData)other);
@@ -1088,7 +1715,7 @@ public final class Messages {
           return this;
         }
       }
-      
+
       public Builder mergeFrom(se.locutus.proto.Messages.RequestData other) {
         if (other == se.locutus.proto.Messages.RequestData.getDefaultInstance()) return this;
         if (other.hasApi()) {
@@ -1110,7 +1737,9 @@ public final class Messages {
           setRealtimeDeparturesOnly(other.getRealtimeDeparturesOnly());
         }
         if (other.hasTextToSpeachLanguage()) {
-          setTextToSpeachLanguage(other.getTextToSpeachLanguage());
+          bitField0_ |= 0x00000040;
+          textToSpeachLanguage_ = other.textToSpeachLanguage_;
+          onChanged();
         }
         if (other.hasSecondsCutoff()) {
           setSecondsCutoff(other.getSecondsCutoff());
@@ -1119,266 +1748,294 @@ public final class Messages {
           setMetroIndex(other.getMetroIndex());
         }
         if (other.hasDepartures()) {
-          setDepartures(other.getDepartures());
+          bitField0_ |= 0x00000200;
+          departures_ = other.departures_;
+          onChanged();
         }
         if (other.hasDeviatons()) {
           setDeviatons(other.getDeviatons());
         }
-        this.mergeUnknownFields(other.getUnknownFields());
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
         return this;
       }
-      
+
+      @java.lang.Override
       public final boolean isInitialized() {
         if (!hasApi()) {
-          
           return false;
         }
         if (!hasId()) {
-          
           return false;
         }
         if (!hasRequestType()) {
-          
           return false;
         }
         return true;
       }
-      
+
+      @java.lang.Override
       public Builder mergeFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder(
-            this.getUnknownFields());
-        while (true) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              this.setUnknownFields(unknownFields.build());
-              onChanged();
-              return this;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                this.setUnknownFields(unknownFields.build());
-                onChanged();
-                return this;
-              }
-              break;
-            }
-            case 8: {
-              bitField0_ |= 0x00000001;
-              api_ = input.readInt32();
-              break;
-            }
-            case 16: {
-              bitField0_ |= 0x00000002;
-              id_ = input.readInt32();
-              break;
-            }
-            case 24: {
-              int rawValue = input.readEnum();
-              se.locutus.proto.Messages.RequestType value = se.locutus.proto.Messages.RequestType.valueOf(rawValue);
-              if (value == null) {
-                unknownFields.mergeVarintField(3, rawValue);
-              } else {
-                bitField0_ |= 0x00000004;
-                requestType_ = value;
-              }
-              break;
-            }
-            case 32: {
-              bitField0_ |= 0x00000008;
-              siteId_ = input.readInt64();
-              break;
-            }
-            case 40: {
-              bitField0_ |= 0x00000010;
-              shortFormat_ = input.readBool();
-              break;
-            }
-            case 48: {
-              bitField0_ |= 0x00000020;
-              realtimeDeparturesOnly_ = input.readBool();
-              break;
-            }
-            case 58: {
-              bitField0_ |= 0x00000040;
-              textToSpeachLanguage_ = input.readBytes();
-              break;
-            }
-            case 64: {
-              bitField0_ |= 0x00000080;
-              secondsCutoff_ = input.readInt32();
-              break;
-            }
-            case 72: {
-              bitField0_ |= 0x00000100;
-              metroIndex_ = input.readInt32();
-              break;
-            }
-            case 82: {
-              bitField0_ |= 0x00000200;
-              departures_ = input.readBytes();
-              break;
-            }
-            case 88: {
-              bitField0_ |= 0x00000400;
-              deviatons_ = input.readBool();
-              break;
-            }
+        se.locutus.proto.Messages.RequestData parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (se.locutus.proto.Messages.RequestData) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
           }
         }
+        return this;
       }
-      
       private int bitField0_;
-      
-      // required int32 api = 1;
+
       private int api_ ;
+      /**
+       * <code>required int32 api = 1;</code>
+       */
       public boolean hasApi() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
+      /**
+       * <code>required int32 api = 1;</code>
+       */
       public int getApi() {
         return api_;
       }
+      /**
+       * <code>required int32 api = 1;</code>
+       */
       public Builder setApi(int value) {
         bitField0_ |= 0x00000001;
         api_ = value;
         onChanged();
         return this;
       }
+      /**
+       * <code>required int32 api = 1;</code>
+       */
       public Builder clearApi() {
         bitField0_ = (bitField0_ & ~0x00000001);
         api_ = 0;
         onChanged();
         return this;
       }
-      
-      // required int32 id = 2;
+
       private int id_ ;
+      /**
+       * <code>required int32 id = 2;</code>
+       */
       public boolean hasId() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
+      /**
+       * <code>required int32 id = 2;</code>
+       */
       public int getId() {
         return id_;
       }
+      /**
+       * <code>required int32 id = 2;</code>
+       */
       public Builder setId(int value) {
         bitField0_ |= 0x00000002;
         id_ = value;
         onChanged();
         return this;
       }
+      /**
+       * <code>required int32 id = 2;</code>
+       */
       public Builder clearId() {
         bitField0_ = (bitField0_ & ~0x00000002);
         id_ = 0;
         onChanged();
         return this;
       }
-      
-      // required .locutus.RequestType requestType = 3;
-      private se.locutus.proto.Messages.RequestType requestType_ = se.locutus.proto.Messages.RequestType.DEPARTURES;
+
+      private int requestType_ = 1;
+      /**
+       * <code>required .locutus.RequestType requestType = 3;</code>
+       */
       public boolean hasRequestType() {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
+      /**
+       * <code>required .locutus.RequestType requestType = 3;</code>
+       */
       public se.locutus.proto.Messages.RequestType getRequestType() {
-        return requestType_;
+        @SuppressWarnings("deprecation")
+        se.locutus.proto.Messages.RequestType result = se.locutus.proto.Messages.RequestType.valueOf(requestType_);
+        return result == null ? se.locutus.proto.Messages.RequestType.DEPARTURES : result;
       }
+      /**
+       * <code>required .locutus.RequestType requestType = 3;</code>
+       */
       public Builder setRequestType(se.locutus.proto.Messages.RequestType value) {
         if (value == null) {
           throw new NullPointerException();
         }
         bitField0_ |= 0x00000004;
-        requestType_ = value;
+        requestType_ = value.getNumber();
         onChanged();
         return this;
       }
+      /**
+       * <code>required .locutus.RequestType requestType = 3;</code>
+       */
       public Builder clearRequestType() {
         bitField0_ = (bitField0_ & ~0x00000004);
-        requestType_ = se.locutus.proto.Messages.RequestType.DEPARTURES;
+        requestType_ = 1;
         onChanged();
         return this;
       }
-      
-      // optional int64 siteId = 4;
+
       private long siteId_ ;
+      /**
+       * <code>optional int64 siteId = 4;</code>
+       */
       public boolean hasSiteId() {
         return ((bitField0_ & 0x00000008) == 0x00000008);
       }
+      /**
+       * <code>optional int64 siteId = 4;</code>
+       */
       public long getSiteId() {
         return siteId_;
       }
+      /**
+       * <code>optional int64 siteId = 4;</code>
+       */
       public Builder setSiteId(long value) {
         bitField0_ |= 0x00000008;
         siteId_ = value;
         onChanged();
         return this;
       }
+      /**
+       * <code>optional int64 siteId = 4;</code>
+       */
       public Builder clearSiteId() {
         bitField0_ = (bitField0_ & ~0x00000008);
         siteId_ = 0L;
         onChanged();
         return this;
       }
-      
-      // optional bool shortFormat = 5;
+
       private boolean shortFormat_ ;
+      /**
+       * <code>optional bool shortFormat = 5;</code>
+       */
       public boolean hasShortFormat() {
         return ((bitField0_ & 0x00000010) == 0x00000010);
       }
+      /**
+       * <code>optional bool shortFormat = 5;</code>
+       */
       public boolean getShortFormat() {
         return shortFormat_;
       }
+      /**
+       * <code>optional bool shortFormat = 5;</code>
+       */
       public Builder setShortFormat(boolean value) {
         bitField0_ |= 0x00000010;
         shortFormat_ = value;
         onChanged();
         return this;
       }
+      /**
+       * <code>optional bool shortFormat = 5;</code>
+       */
       public Builder clearShortFormat() {
         bitField0_ = (bitField0_ & ~0x00000010);
         shortFormat_ = false;
         onChanged();
         return this;
       }
-      
-      // optional bool realtimeDeparturesOnly = 6;
+
       private boolean realtimeDeparturesOnly_ ;
+      /**
+       * <code>optional bool realtimeDeparturesOnly = 6;</code>
+       */
       public boolean hasRealtimeDeparturesOnly() {
         return ((bitField0_ & 0x00000020) == 0x00000020);
       }
+      /**
+       * <code>optional bool realtimeDeparturesOnly = 6;</code>
+       */
       public boolean getRealtimeDeparturesOnly() {
         return realtimeDeparturesOnly_;
       }
+      /**
+       * <code>optional bool realtimeDeparturesOnly = 6;</code>
+       */
       public Builder setRealtimeDeparturesOnly(boolean value) {
         bitField0_ |= 0x00000020;
         realtimeDeparturesOnly_ = value;
         onChanged();
         return this;
       }
+      /**
+       * <code>optional bool realtimeDeparturesOnly = 6;</code>
+       */
       public Builder clearRealtimeDeparturesOnly() {
         bitField0_ = (bitField0_ & ~0x00000020);
         realtimeDeparturesOnly_ = false;
         onChanged();
         return this;
       }
-      
-      // optional string textToSpeachLanguage = 7;
+
       private java.lang.Object textToSpeachLanguage_ = "";
+      /**
+       * <code>optional string textToSpeachLanguage = 7;</code>
+       */
       public boolean hasTextToSpeachLanguage() {
         return ((bitField0_ & 0x00000040) == 0x00000040);
       }
-      public String getTextToSpeachLanguage() {
+      /**
+       * <code>optional string textToSpeachLanguage = 7;</code>
+       */
+      public java.lang.String getTextToSpeachLanguage() {
         java.lang.Object ref = textToSpeachLanguage_;
-        if (!(ref instanceof String)) {
-          String s = ((com.google.protobuf.ByteString) ref).toStringUtf8();
-          textToSpeachLanguage_ = s;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            textToSpeachLanguage_ = s;
+          }
           return s;
         } else {
-          return (String) ref;
+          return (java.lang.String) ref;
         }
       }
-      public Builder setTextToSpeachLanguage(String value) {
+      /**
+       * <code>optional string textToSpeachLanguage = 7;</code>
+       */
+      public com.google.protobuf.ByteString
+          getTextToSpeachLanguageBytes() {
+        java.lang.Object ref = textToSpeachLanguage_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          textToSpeachLanguage_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string textToSpeachLanguage = 7;</code>
+       */
+      public Builder setTextToSpeachLanguage(
+          java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
@@ -1387,76 +2044,138 @@ public final class Messages {
         onChanged();
         return this;
       }
+      /**
+       * <code>optional string textToSpeachLanguage = 7;</code>
+       */
       public Builder clearTextToSpeachLanguage() {
         bitField0_ = (bitField0_ & ~0x00000040);
         textToSpeachLanguage_ = getDefaultInstance().getTextToSpeachLanguage();
         onChanged();
         return this;
       }
-      void setTextToSpeachLanguage(com.google.protobuf.ByteString value) {
-        bitField0_ |= 0x00000040;
+      /**
+       * <code>optional string textToSpeachLanguage = 7;</code>
+       */
+      public Builder setTextToSpeachLanguageBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000040;
         textToSpeachLanguage_ = value;
         onChanged();
+        return this;
       }
-      
-      // optional int32 secondsCutoff = 8;
+
       private int secondsCutoff_ ;
+      /**
+       * <code>optional int32 secondsCutoff = 8;</code>
+       */
       public boolean hasSecondsCutoff() {
         return ((bitField0_ & 0x00000080) == 0x00000080);
       }
+      /**
+       * <code>optional int32 secondsCutoff = 8;</code>
+       */
       public int getSecondsCutoff() {
         return secondsCutoff_;
       }
+      /**
+       * <code>optional int32 secondsCutoff = 8;</code>
+       */
       public Builder setSecondsCutoff(int value) {
         bitField0_ |= 0x00000080;
         secondsCutoff_ = value;
         onChanged();
         return this;
       }
+      /**
+       * <code>optional int32 secondsCutoff = 8;</code>
+       */
       public Builder clearSecondsCutoff() {
         bitField0_ = (bitField0_ & ~0x00000080);
         secondsCutoff_ = 0;
         onChanged();
         return this;
       }
-      
-      // optional int32 metroIndex = 9;
+
       private int metroIndex_ ;
+      /**
+       * <code>optional int32 metroIndex = 9;</code>
+       */
       public boolean hasMetroIndex() {
         return ((bitField0_ & 0x00000100) == 0x00000100);
       }
+      /**
+       * <code>optional int32 metroIndex = 9;</code>
+       */
       public int getMetroIndex() {
         return metroIndex_;
       }
+      /**
+       * <code>optional int32 metroIndex = 9;</code>
+       */
       public Builder setMetroIndex(int value) {
         bitField0_ |= 0x00000100;
         metroIndex_ = value;
         onChanged();
         return this;
       }
+      /**
+       * <code>optional int32 metroIndex = 9;</code>
+       */
       public Builder clearMetroIndex() {
         bitField0_ = (bitField0_ & ~0x00000100);
         metroIndex_ = 0;
         onChanged();
         return this;
       }
-      
-      // optional string departures = 10;
+
       private java.lang.Object departures_ = "";
+      /**
+       * <code>optional string departures = 10;</code>
+       */
       public boolean hasDepartures() {
         return ((bitField0_ & 0x00000200) == 0x00000200);
       }
-      public String getDepartures() {
+      /**
+       * <code>optional string departures = 10;</code>
+       */
+      public java.lang.String getDepartures() {
         java.lang.Object ref = departures_;
-        if (!(ref instanceof String)) {
-          String s = ((com.google.protobuf.ByteString) ref).toStringUtf8();
-          departures_ = s;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            departures_ = s;
+          }
           return s;
         } else {
-          return (String) ref;
+          return (java.lang.String) ref;
         }
       }
-      public Builder setDepartures(String value) {
+      /**
+       * <code>optional string departures = 10;</code>
+       */
+      public com.google.protobuf.ByteString
+          getDeparturesBytes() {
+        java.lang.Object ref = departures_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          departures_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string departures = 10;</code>
+       */
+      public Builder setDepartures(
+          java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
@@ -1465,178 +2184,352 @@ public final class Messages {
         onChanged();
         return this;
       }
+      /**
+       * <code>optional string departures = 10;</code>
+       */
       public Builder clearDepartures() {
         bitField0_ = (bitField0_ & ~0x00000200);
         departures_ = getDefaultInstance().getDepartures();
         onChanged();
         return this;
       }
-      void setDepartures(com.google.protobuf.ByteString value) {
-        bitField0_ |= 0x00000200;
+      /**
+       * <code>optional string departures = 10;</code>
+       */
+      public Builder setDeparturesBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000200;
         departures_ = value;
         onChanged();
+        return this;
       }
-      
-      // optional bool deviatons = 11;
+
       private boolean deviatons_ ;
+      /**
+       * <code>optional bool deviatons = 11;</code>
+       */
       public boolean hasDeviatons() {
         return ((bitField0_ & 0x00000400) == 0x00000400);
       }
+      /**
+       * <code>optional bool deviatons = 11;</code>
+       */
       public boolean getDeviatons() {
         return deviatons_;
       }
+      /**
+       * <code>optional bool deviatons = 11;</code>
+       */
       public Builder setDeviatons(boolean value) {
         bitField0_ |= 0x00000400;
         deviatons_ = value;
         onChanged();
         return this;
       }
+      /**
+       * <code>optional bool deviatons = 11;</code>
+       */
       public Builder clearDeviatons() {
         bitField0_ = (bitField0_ & ~0x00000400);
         deviatons_ = false;
         onChanged();
         return this;
       }
-      
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
       // @@protoc_insertion_point(builder_scope:locutus.RequestData)
     }
-    
-    static {
-      defaultInstance = new RequestData(true);
-      defaultInstance.initFields();
-    }
-    
+
     // @@protoc_insertion_point(class_scope:locutus.RequestData)
+    private static final se.locutus.proto.Messages.RequestData DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new se.locutus.proto.Messages.RequestData();
+    }
+
+    public static se.locutus.proto.Messages.RequestData getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    @java.lang.Deprecated public static final com.google.protobuf.Parser<RequestData>
+        PARSER = new com.google.protobuf.AbstractParser<RequestData>() {
+      @java.lang.Override
+      public RequestData parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new RequestData(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<RequestData> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<RequestData> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public se.locutus.proto.Messages.RequestData getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
   }
-  
-  public interface DeviationOrBuilder
-      extends com.google.protobuf.MessageOrBuilder {
-    
-    // required string key = 1;
+
+  public interface DeviationOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:locutus.Deviation)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required string key = 1;</code>
+     */
     boolean hasKey();
-    String getKey();
-    
-    // required string message = 2;
+    /**
+     * <code>required string key = 1;</code>
+     */
+    java.lang.String getKey();
+    /**
+     * <code>required string key = 1;</code>
+     */
+    com.google.protobuf.ByteString
+        getKeyBytes();
+
+    /**
+     * <code>required string message = 2;</code>
+     */
     boolean hasMessage();
-    String getMessage();
-    
-    // required fixed64 expires = 3;
+    /**
+     * <code>required string message = 2;</code>
+     */
+    java.lang.String getMessage();
+    /**
+     * <code>required string message = 2;</code>
+     */
+    com.google.protobuf.ByteString
+        getMessageBytes();
+
+    /**
+     * <code>required fixed64 expires = 3;</code>
+     */
     boolean hasExpires();
+    /**
+     * <code>required fixed64 expires = 3;</code>
+     */
     long getExpires();
   }
-  public static final class Deviation extends
-      com.google.protobuf.GeneratedMessage
-      implements DeviationOrBuilder {
+  /**
+   * Protobuf type {@code locutus.Deviation}
+   */
+  public  static final class Deviation extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:locutus.Deviation)
+      DeviationOrBuilder {
+  private static final long serialVersionUID = 0L;
     // Use Deviation.newBuilder() to construct.
-    private Deviation(Builder builder) {
+    private Deviation(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
       super(builder);
     }
-    private Deviation(boolean noInit) {}
-    
-    private static final Deviation defaultInstance;
-    public static Deviation getDefaultInstance() {
-      return defaultInstance;
+    private Deviation() {
+      key_ = "";
+      message_ = "";
+      expires_ = 0L;
     }
-    
-    public Deviation getDefaultInstanceForType() {
-      return defaultInstance;
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
     }
-    
+    private Deviation(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000001;
+              key_ = bs;
+              break;
+            }
+            case 18: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000002;
+              message_ = bs;
+              break;
+            }
+            case 25: {
+              bitField0_ |= 0x00000004;
+              expires_ = input.readFixed64();
+              break;
+            }
+            default: {
+              if (!parseUnknownField(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return se.locutus.proto.Messages.internal_static_locutus_Deviation_descriptor;
     }
-    
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return se.locutus.proto.Messages.internal_static_locutus_Deviation_fieldAccessorTable;
+      return se.locutus.proto.Messages.internal_static_locutus_Deviation_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              se.locutus.proto.Messages.Deviation.class, se.locutus.proto.Messages.Deviation.Builder.class);
     }
-    
+
     private int bitField0_;
-    // required string key = 1;
     public static final int KEY_FIELD_NUMBER = 1;
-    private java.lang.Object key_;
+    private volatile java.lang.Object key_;
+    /**
+     * <code>required string key = 1;</code>
+     */
     public boolean hasKey() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
-    public String getKey() {
+    /**
+     * <code>required string key = 1;</code>
+     */
+    public java.lang.String getKey() {
       java.lang.Object ref = key_;
-      if (ref instanceof String) {
-        return (String) ref;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
       } else {
         com.google.protobuf.ByteString bs = 
             (com.google.protobuf.ByteString) ref;
-        String s = bs.toStringUtf8();
-        if (com.google.protobuf.Internal.isValidUtf8(bs)) {
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
           key_ = s;
         }
         return s;
       }
     }
-    private com.google.protobuf.ByteString getKeyBytes() {
+    /**
+     * <code>required string key = 1;</code>
+     */
+    public com.google.protobuf.ByteString
+        getKeyBytes() {
       java.lang.Object ref = key_;
-      if (ref instanceof String) {
+      if (ref instanceof java.lang.String) {
         com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8((String) ref);
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
         key_ = b;
         return b;
       } else {
         return (com.google.protobuf.ByteString) ref;
       }
     }
-    
-    // required string message = 2;
+
     public static final int MESSAGE_FIELD_NUMBER = 2;
-    private java.lang.Object message_;
+    private volatile java.lang.Object message_;
+    /**
+     * <code>required string message = 2;</code>
+     */
     public boolean hasMessage() {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
-    public String getMessage() {
+    /**
+     * <code>required string message = 2;</code>
+     */
+    public java.lang.String getMessage() {
       java.lang.Object ref = message_;
-      if (ref instanceof String) {
-        return (String) ref;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
       } else {
         com.google.protobuf.ByteString bs = 
             (com.google.protobuf.ByteString) ref;
-        String s = bs.toStringUtf8();
-        if (com.google.protobuf.Internal.isValidUtf8(bs)) {
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
           message_ = s;
         }
         return s;
       }
     }
-    private com.google.protobuf.ByteString getMessageBytes() {
+    /**
+     * <code>required string message = 2;</code>
+     */
+    public com.google.protobuf.ByteString
+        getMessageBytes() {
       java.lang.Object ref = message_;
-      if (ref instanceof String) {
+      if (ref instanceof java.lang.String) {
         com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8((String) ref);
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
         message_ = b;
         return b;
       } else {
         return (com.google.protobuf.ByteString) ref;
       }
     }
-    
-    // required fixed64 expires = 3;
+
     public static final int EXPIRES_FIELD_NUMBER = 3;
     private long expires_;
+    /**
+     * <code>required fixed64 expires = 3;</code>
+     */
     public boolean hasExpires() {
       return ((bitField0_ & 0x00000004) == 0x00000004);
     }
+    /**
+     * <code>required fixed64 expires = 3;</code>
+     */
     public long getExpires() {
       return expires_;
     }
-    
-    private void initFields() {
-      key_ = "";
-      message_ = "";
-      expires_ = 0L;
-    }
+
     private byte memoizedIsInitialized = -1;
+    @java.lang.Override
     public final boolean isInitialized() {
       byte isInitialized = memoizedIsInitialized;
-      if (isInitialized != -1) return isInitialized == 1;
-      
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
       if (!hasKey()) {
         memoizedIsInitialized = 0;
         return false;
@@ -1652,162 +2545,224 @@ public final class Messages {
       memoizedIsInitialized = 1;
       return true;
     }
-    
+
+    @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeBytes(1, getKeyBytes());
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 1, key_);
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeBytes(2, getMessageBytes());
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 2, message_);
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         output.writeFixed64(3, expires_);
       }
-      getUnknownFields().writeTo(output);
+      unknownFields.writeTo(output);
     }
-    
-    private int memoizedSerializedSize = -1;
+
+    @java.lang.Override
     public int getSerializedSize() {
-      int size = memoizedSerializedSize;
+      int size = memoizedSize;
       if (size != -1) return size;
-    
+
       size = 0;
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(1, getKeyBytes());
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, key_);
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(2, getMessageBytes());
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, message_);
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
           .computeFixed64Size(3, expires_);
       }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
       return size;
     }
-    
-    private static final long serialVersionUID = 0L;
+
     @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.locutus.proto.Messages.Deviation)) {
+        return super.equals(obj);
+      }
+      se.locutus.proto.Messages.Deviation other = (se.locutus.proto.Messages.Deviation) obj;
+
+      boolean result = true;
+      result = result && (hasKey() == other.hasKey());
+      if (hasKey()) {
+        result = result && getKey()
+            .equals(other.getKey());
+      }
+      result = result && (hasMessage() == other.hasMessage());
+      if (hasMessage()) {
+        result = result && getMessage()
+            .equals(other.getMessage());
+      }
+      result = result && (hasExpires() == other.hasExpires());
+      if (hasExpires()) {
+        result = result && (getExpires()
+            == other.getExpires());
+      }
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
     }
-    
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (hasKey()) {
+        hash = (37 * hash) + KEY_FIELD_NUMBER;
+        hash = (53 * hash) + getKey().hashCode();
+      }
+      if (hasMessage()) {
+        hash = (37 * hash) + MESSAGE_FIELD_NUMBER;
+        hash = (53 * hash) + getMessage().hashCode();
+      }
+      if (hasExpires()) {
+        hash = (37 * hash) + EXPIRES_FIELD_NUMBER;
+        hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+            getExpires());
+      }
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static se.locutus.proto.Messages.Deviation parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.proto.Messages.Deviation parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
     public static se.locutus.proto.Messages.Deviation parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return newBuilder().mergeFrom(data).buildParsed();
+      return PARSER.parseFrom(data);
     }
     public static se.locutus.proto.Messages.Deviation parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return newBuilder().mergeFrom(data, extensionRegistry)
-               .buildParsed();
+      return PARSER.parseFrom(data, extensionRegistry);
     }
     public static se.locutus.proto.Messages.Deviation parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return newBuilder().mergeFrom(data).buildParsed();
+      return PARSER.parseFrom(data);
     }
     public static se.locutus.proto.Messages.Deviation parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return newBuilder().mergeFrom(data, extensionRegistry)
-               .buildParsed();
+      return PARSER.parseFrom(data, extensionRegistry);
     }
     public static se.locutus.proto.Messages.Deviation parseFrom(java.io.InputStream input)
         throws java.io.IOException {
-      return newBuilder().mergeFrom(input).buildParsed();
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
     }
     public static se.locutus.proto.Messages.Deviation parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
-      return newBuilder().mergeFrom(input, extensionRegistry)
-               .buildParsed();
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
     }
     public static se.locutus.proto.Messages.Deviation parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
-      Builder builder = newBuilder();
-      if (builder.mergeDelimitedFrom(input)) {
-        return builder.buildParsed();
-      } else {
-        return null;
-      }
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
     }
     public static se.locutus.proto.Messages.Deviation parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
-      Builder builder = newBuilder();
-      if (builder.mergeDelimitedFrom(input, extensionRegistry)) {
-        return builder.buildParsed();
-      } else {
-        return null;
-      }
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
     }
     public static se.locutus.proto.Messages.Deviation parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
-      return newBuilder().mergeFrom(input).buildParsed();
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
     }
     public static se.locutus.proto.Messages.Deviation parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
-      return newBuilder().mergeFrom(input, extensionRegistry)
-               .buildParsed();
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
     }
-    
-    public static Builder newBuilder() { return Builder.create(); }
+
+    @java.lang.Override
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(se.locutus.proto.Messages.Deviation prototype) {
-      return newBuilder().mergeFrom(prototype);
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
     }
-    public Builder toBuilder() { return newBuilder(this); }
-    
+    public static Builder newBuilder(se.locutus.proto.Messages.Deviation prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
     @java.lang.Override
     protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
       Builder builder = new Builder(parent);
       return builder;
     }
+    /**
+     * Protobuf type {@code locutus.Deviation}
+     */
     public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder>
-       implements se.locutus.proto.Messages.DeviationOrBuilder {
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:locutus.Deviation)
+        se.locutus.proto.Messages.DeviationOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
         return se.locutus.proto.Messages.internal_static_locutus_Deviation_descriptor;
       }
-      
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return se.locutus.proto.Messages.internal_static_locutus_Deviation_fieldAccessorTable;
+        return se.locutus.proto.Messages.internal_static_locutus_Deviation_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                se.locutus.proto.Messages.Deviation.class, se.locutus.proto.Messages.Deviation.Builder.class);
       }
-      
+
       // Construct using se.locutus.proto.Messages.Deviation.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
-      
-      private Builder(BuilderParent parent) {
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
         maybeForceBuilderInitialization();
       }
       private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
         }
       }
-      private static Builder create() {
-        return new Builder();
-      }
-      
+      @java.lang.Override
       public Builder clear() {
         super.clear();
         key_ = "";
@@ -1818,20 +2773,19 @@ public final class Messages {
         bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
-      
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-      
+
+      @java.lang.Override
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return se.locutus.proto.Messages.Deviation.getDescriptor();
+        return se.locutus.proto.Messages.internal_static_locutus_Deviation_descriptor;
       }
-      
+
+      @java.lang.Override
       public se.locutus.proto.Messages.Deviation getDefaultInstanceForType() {
         return se.locutus.proto.Messages.Deviation.getDefaultInstance();
       }
-      
+
+      @java.lang.Override
       public se.locutus.proto.Messages.Deviation build() {
         se.locutus.proto.Messages.Deviation result = buildPartial();
         if (!result.isInitialized()) {
@@ -1839,17 +2793,8 @@ public final class Messages {
         }
         return result;
       }
-      
-      private se.locutus.proto.Messages.Deviation buildParsed()
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        se.locutus.proto.Messages.Deviation result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(
-            result).asInvalidProtocolBufferException();
-        }
-        return result;
-      }
-      
+
+      @java.lang.Override
       public se.locutus.proto.Messages.Deviation buildPartial() {
         se.locutus.proto.Messages.Deviation result = new se.locutus.proto.Messages.Deviation(this);
         int from_bitField0_ = bitField0_;
@@ -1870,7 +2815,40 @@ public final class Messages {
         onBuilt();
         return result;
       }
-      
+
+      @java.lang.Override
+      public Builder clone() {
+        return (Builder) super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return (Builder) super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return (Builder) super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return (Builder) super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
         if (other instanceof se.locutus.proto.Messages.Deviation) {
           return mergeFrom((se.locutus.proto.Messages.Deviation)other);
@@ -1879,98 +2857,106 @@ public final class Messages {
           return this;
         }
       }
-      
+
       public Builder mergeFrom(se.locutus.proto.Messages.Deviation other) {
         if (other == se.locutus.proto.Messages.Deviation.getDefaultInstance()) return this;
         if (other.hasKey()) {
-          setKey(other.getKey());
+          bitField0_ |= 0x00000001;
+          key_ = other.key_;
+          onChanged();
         }
         if (other.hasMessage()) {
-          setMessage(other.getMessage());
+          bitField0_ |= 0x00000002;
+          message_ = other.message_;
+          onChanged();
         }
         if (other.hasExpires()) {
           setExpires(other.getExpires());
         }
-        this.mergeUnknownFields(other.getUnknownFields());
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
         return this;
       }
-      
+
+      @java.lang.Override
       public final boolean isInitialized() {
         if (!hasKey()) {
-          
           return false;
         }
         if (!hasMessage()) {
-          
           return false;
         }
         if (!hasExpires()) {
-          
           return false;
         }
         return true;
       }
-      
+
+      @java.lang.Override
       public Builder mergeFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder(
-            this.getUnknownFields());
-        while (true) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              this.setUnknownFields(unknownFields.build());
-              onChanged();
-              return this;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                this.setUnknownFields(unknownFields.build());
-                onChanged();
-                return this;
-              }
-              break;
-            }
-            case 10: {
-              bitField0_ |= 0x00000001;
-              key_ = input.readBytes();
-              break;
-            }
-            case 18: {
-              bitField0_ |= 0x00000002;
-              message_ = input.readBytes();
-              break;
-            }
-            case 25: {
-              bitField0_ |= 0x00000004;
-              expires_ = input.readFixed64();
-              break;
-            }
+        se.locutus.proto.Messages.Deviation parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (se.locutus.proto.Messages.Deviation) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
           }
         }
+        return this;
       }
-      
       private int bitField0_;
-      
-      // required string key = 1;
+
       private java.lang.Object key_ = "";
+      /**
+       * <code>required string key = 1;</code>
+       */
       public boolean hasKey() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
-      public String getKey() {
+      /**
+       * <code>required string key = 1;</code>
+       */
+      public java.lang.String getKey() {
         java.lang.Object ref = key_;
-        if (!(ref instanceof String)) {
-          String s = ((com.google.protobuf.ByteString) ref).toStringUtf8();
-          key_ = s;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            key_ = s;
+          }
           return s;
         } else {
-          return (String) ref;
+          return (java.lang.String) ref;
         }
       }
-      public Builder setKey(String value) {
+      /**
+       * <code>required string key = 1;</code>
+       */
+      public com.google.protobuf.ByteString
+          getKeyBytes() {
+        java.lang.Object ref = key_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          key_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string key = 1;</code>
+       */
+      public Builder setKey(
+          java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
@@ -1979,34 +2965,74 @@ public final class Messages {
         onChanged();
         return this;
       }
+      /**
+       * <code>required string key = 1;</code>
+       */
       public Builder clearKey() {
         bitField0_ = (bitField0_ & ~0x00000001);
         key_ = getDefaultInstance().getKey();
         onChanged();
         return this;
       }
-      void setKey(com.google.protobuf.ByteString value) {
-        bitField0_ |= 0x00000001;
+      /**
+       * <code>required string key = 1;</code>
+       */
+      public Builder setKeyBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
         key_ = value;
         onChanged();
+        return this;
       }
-      
-      // required string message = 2;
+
       private java.lang.Object message_ = "";
+      /**
+       * <code>required string message = 2;</code>
+       */
       public boolean hasMessage() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
-      public String getMessage() {
+      /**
+       * <code>required string message = 2;</code>
+       */
+      public java.lang.String getMessage() {
         java.lang.Object ref = message_;
-        if (!(ref instanceof String)) {
-          String s = ((com.google.protobuf.ByteString) ref).toStringUtf8();
-          message_ = s;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            message_ = s;
+          }
           return s;
         } else {
-          return (String) ref;
+          return (java.lang.String) ref;
         }
       }
-      public Builder setMessage(String value) {
+      /**
+       * <code>required string message = 2;</code>
+       */
+      public com.google.protobuf.ByteString
+          getMessageBytes() {
+        java.lang.Object ref = message_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          message_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string message = 2;</code>
+       */
+      public Builder setMessage(
+          java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
@@ -2015,341 +3041,261 @@ public final class Messages {
         onChanged();
         return this;
       }
+      /**
+       * <code>required string message = 2;</code>
+       */
       public Builder clearMessage() {
         bitField0_ = (bitField0_ & ~0x00000002);
         message_ = getDefaultInstance().getMessage();
         onChanged();
         return this;
       }
-      void setMessage(com.google.protobuf.ByteString value) {
-        bitField0_ |= 0x00000002;
+      /**
+       * <code>required string message = 2;</code>
+       */
+      public Builder setMessageBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
         message_ = value;
         onChanged();
+        return this;
       }
-      
-      // required fixed64 expires = 3;
+
       private long expires_ ;
+      /**
+       * <code>required fixed64 expires = 3;</code>
+       */
       public boolean hasExpires() {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
+      /**
+       * <code>required fixed64 expires = 3;</code>
+       */
       public long getExpires() {
         return expires_;
       }
+      /**
+       * <code>required fixed64 expires = 3;</code>
+       */
       public Builder setExpires(long value) {
         bitField0_ |= 0x00000004;
         expires_ = value;
         onChanged();
         return this;
       }
+      /**
+       * <code>required fixed64 expires = 3;</code>
+       */
       public Builder clearExpires() {
         bitField0_ = (bitField0_ & ~0x00000004);
         expires_ = 0L;
         onChanged();
         return this;
       }
-      
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
       // @@protoc_insertion_point(builder_scope:locutus.Deviation)
     }
-    
-    static {
-      defaultInstance = new Deviation(true);
-      defaultInstance.initFields();
-    }
-    
+
     // @@protoc_insertion_point(class_scope:locutus.Deviation)
+    private static final se.locutus.proto.Messages.Deviation DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new se.locutus.proto.Messages.Deviation();
+    }
+
+    public static se.locutus.proto.Messages.Deviation getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    @java.lang.Deprecated public static final com.google.protobuf.Parser<Deviation>
+        PARSER = new com.google.protobuf.AbstractParser<Deviation>() {
+      @java.lang.Override
+      public Deviation parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new Deviation(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<Deviation> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<Deviation> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public se.locutus.proto.Messages.Deviation getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
   }
-  
-  public interface ResponseDataOrBuilder
-      extends com.google.protobuf.MessageOrBuilder {
-    
-    // required int32 id = 1;
+
+  public interface ResponseDataOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:locutus.ResponseData)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int32 id = 1;</code>
+     */
     boolean hasId();
+    /**
+     * <code>required int32 id = 1;</code>
+     */
     int getId();
-    
-    // optional string line1 = 2;
+
+    /**
+     * <code>optional string line1 = 2;</code>
+     */
     boolean hasLine1();
-    String getLine1();
-    
-    // optional string line2 = 3;
+    /**
+     * <code>optional string line1 = 2;</code>
+     */
+    java.lang.String getLine1();
+    /**
+     * <code>optional string line1 = 2;</code>
+     */
+    com.google.protobuf.ByteString
+        getLine1Bytes();
+
+    /**
+     * <code>optional string line2 = 3;</code>
+     */
     boolean hasLine2();
-    String getLine2();
-    
-    // optional string minutes = 4;
+    /**
+     * <code>optional string line2 = 3;</code>
+     */
+    java.lang.String getLine2();
+    /**
+     * <code>optional string line2 = 3;</code>
+     */
+    com.google.protobuf.ByteString
+        getLine2Bytes();
+
+    /**
+     * <code>optional string minutes = 4;</code>
+     */
     boolean hasMinutes();
-    String getMinutes();
-    
-    // optional string idleMessage = 5;
+    /**
+     * <code>optional string minutes = 4;</code>
+     */
+    java.lang.String getMinutes();
+    /**
+     * <code>optional string minutes = 4;</code>
+     */
+    com.google.protobuf.ByteString
+        getMinutesBytes();
+
+    /**
+     * <code>optional string idleMessage = 5;</code>
+     */
     boolean hasIdleMessage();
-    String getIdleMessage();
-    
-    // optional string url = 6;
+    /**
+     * <code>optional string idleMessage = 5;</code>
+     */
+    java.lang.String getIdleMessage();
+    /**
+     * <code>optional string idleMessage = 5;</code>
+     */
+    com.google.protobuf.ByteString
+        getIdleMessageBytes();
+
+    /**
+     * <code>optional string url = 6;</code>
+     */
     boolean hasUrl();
-    String getUrl();
-    
-    // repeated string departures = 7;
-    java.util.List<String> getDeparturesList();
+    /**
+     * <code>optional string url = 6;</code>
+     */
+    java.lang.String getUrl();
+    /**
+     * <code>optional string url = 6;</code>
+     */
+    com.google.protobuf.ByteString
+        getUrlBytes();
+
+    /**
+     * <code>repeated string departures = 7;</code>
+     */
+    java.util.List<java.lang.String>
+        getDeparturesList();
+    /**
+     * <code>repeated string departures = 7;</code>
+     */
     int getDeparturesCount();
-    String getDepartures(int index);
-    
-    // repeated .locutus.Deviation deviations = 8;
+    /**
+     * <code>repeated string departures = 7;</code>
+     */
+    java.lang.String getDepartures(int index);
+    /**
+     * <code>repeated string departures = 7;</code>
+     */
+    com.google.protobuf.ByteString
+        getDeparturesBytes(int index);
+
+    /**
+     * <code>repeated .locutus.Deviation deviations = 8;</code>
+     */
     java.util.List<se.locutus.proto.Messages.Deviation> 
         getDeviationsList();
+    /**
+     * <code>repeated .locutus.Deviation deviations = 8;</code>
+     */
     se.locutus.proto.Messages.Deviation getDeviations(int index);
+    /**
+     * <code>repeated .locutus.Deviation deviations = 8;</code>
+     */
     int getDeviationsCount();
+    /**
+     * <code>repeated .locutus.Deviation deviations = 8;</code>
+     */
     java.util.List<? extends se.locutus.proto.Messages.DeviationOrBuilder> 
         getDeviationsOrBuilderList();
+    /**
+     * <code>repeated .locutus.Deviation deviations = 8;</code>
+     */
     se.locutus.proto.Messages.DeviationOrBuilder getDeviationsOrBuilder(
         int index);
-    
-    // optional int32 seconds = 9;
+
+    /**
+     * <code>optional int32 seconds = 9;</code>
+     */
     boolean hasSeconds();
+    /**
+     * <code>optional int32 seconds = 9;</code>
+     */
     int getSeconds();
   }
-  public static final class ResponseData extends
-      com.google.protobuf.GeneratedMessage
-      implements ResponseDataOrBuilder {
+  /**
+   * Protobuf type {@code locutus.ResponseData}
+   */
+  public  static final class ResponseData extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:locutus.ResponseData)
+      ResponseDataOrBuilder {
+  private static final long serialVersionUID = 0L;
     // Use ResponseData.newBuilder() to construct.
-    private ResponseData(Builder builder) {
+    private ResponseData(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
       super(builder);
     }
-    private ResponseData(boolean noInit) {}
-    
-    private static final ResponseData defaultInstance;
-    public static ResponseData getDefaultInstance() {
-      return defaultInstance;
-    }
-    
-    public ResponseData getDefaultInstanceForType() {
-      return defaultInstance;
-    }
-    
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return se.locutus.proto.Messages.internal_static_locutus_ResponseData_descriptor;
-    }
-    
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return se.locutus.proto.Messages.internal_static_locutus_ResponseData_fieldAccessorTable;
-    }
-    
-    private int bitField0_;
-    // required int32 id = 1;
-    public static final int ID_FIELD_NUMBER = 1;
-    private int id_;
-    public boolean hasId() {
-      return ((bitField0_ & 0x00000001) == 0x00000001);
-    }
-    public int getId() {
-      return id_;
-    }
-    
-    // optional string line1 = 2;
-    public static final int LINE1_FIELD_NUMBER = 2;
-    private java.lang.Object line1_;
-    public boolean hasLine1() {
-      return ((bitField0_ & 0x00000002) == 0x00000002);
-    }
-    public String getLine1() {
-      java.lang.Object ref = line1_;
-      if (ref instanceof String) {
-        return (String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        String s = bs.toStringUtf8();
-        if (com.google.protobuf.Internal.isValidUtf8(bs)) {
-          line1_ = s;
-        }
-        return s;
-      }
-    }
-    private com.google.protobuf.ByteString getLine1Bytes() {
-      java.lang.Object ref = line1_;
-      if (ref instanceof String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8((String) ref);
-        line1_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-    
-    // optional string line2 = 3;
-    public static final int LINE2_FIELD_NUMBER = 3;
-    private java.lang.Object line2_;
-    public boolean hasLine2() {
-      return ((bitField0_ & 0x00000004) == 0x00000004);
-    }
-    public String getLine2() {
-      java.lang.Object ref = line2_;
-      if (ref instanceof String) {
-        return (String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        String s = bs.toStringUtf8();
-        if (com.google.protobuf.Internal.isValidUtf8(bs)) {
-          line2_ = s;
-        }
-        return s;
-      }
-    }
-    private com.google.protobuf.ByteString getLine2Bytes() {
-      java.lang.Object ref = line2_;
-      if (ref instanceof String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8((String) ref);
-        line2_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-    
-    // optional string minutes = 4;
-    public static final int MINUTES_FIELD_NUMBER = 4;
-    private java.lang.Object minutes_;
-    public boolean hasMinutes() {
-      return ((bitField0_ & 0x00000008) == 0x00000008);
-    }
-    public String getMinutes() {
-      java.lang.Object ref = minutes_;
-      if (ref instanceof String) {
-        return (String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        String s = bs.toStringUtf8();
-        if (com.google.protobuf.Internal.isValidUtf8(bs)) {
-          minutes_ = s;
-        }
-        return s;
-      }
-    }
-    private com.google.protobuf.ByteString getMinutesBytes() {
-      java.lang.Object ref = minutes_;
-      if (ref instanceof String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8((String) ref);
-        minutes_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-    
-    // optional string idleMessage = 5;
-    public static final int IDLEMESSAGE_FIELD_NUMBER = 5;
-    private java.lang.Object idleMessage_;
-    public boolean hasIdleMessage() {
-      return ((bitField0_ & 0x00000010) == 0x00000010);
-    }
-    public String getIdleMessage() {
-      java.lang.Object ref = idleMessage_;
-      if (ref instanceof String) {
-        return (String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        String s = bs.toStringUtf8();
-        if (com.google.protobuf.Internal.isValidUtf8(bs)) {
-          idleMessage_ = s;
-        }
-        return s;
-      }
-    }
-    private com.google.protobuf.ByteString getIdleMessageBytes() {
-      java.lang.Object ref = idleMessage_;
-      if (ref instanceof String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8((String) ref);
-        idleMessage_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-    
-    // optional string url = 6;
-    public static final int URL_FIELD_NUMBER = 6;
-    private java.lang.Object url_;
-    public boolean hasUrl() {
-      return ((bitField0_ & 0x00000020) == 0x00000020);
-    }
-    public String getUrl() {
-      java.lang.Object ref = url_;
-      if (ref instanceof String) {
-        return (String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        String s = bs.toStringUtf8();
-        if (com.google.protobuf.Internal.isValidUtf8(bs)) {
-          url_ = s;
-        }
-        return s;
-      }
-    }
-    private com.google.protobuf.ByteString getUrlBytes() {
-      java.lang.Object ref = url_;
-      if (ref instanceof String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8((String) ref);
-        url_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-    
-    // repeated string departures = 7;
-    public static final int DEPARTURES_FIELD_NUMBER = 7;
-    private com.google.protobuf.LazyStringList departures_;
-    public java.util.List<String>
-        getDeparturesList() {
-      return departures_;
-    }
-    public int getDeparturesCount() {
-      return departures_.size();
-    }
-    public String getDepartures(int index) {
-      return departures_.get(index);
-    }
-    
-    // repeated .locutus.Deviation deviations = 8;
-    public static final int DEVIATIONS_FIELD_NUMBER = 8;
-    private java.util.List<se.locutus.proto.Messages.Deviation> deviations_;
-    public java.util.List<se.locutus.proto.Messages.Deviation> getDeviationsList() {
-      return deviations_;
-    }
-    public java.util.List<? extends se.locutus.proto.Messages.DeviationOrBuilder> 
-        getDeviationsOrBuilderList() {
-      return deviations_;
-    }
-    public int getDeviationsCount() {
-      return deviations_.size();
-    }
-    public se.locutus.proto.Messages.Deviation getDeviations(int index) {
-      return deviations_.get(index);
-    }
-    public se.locutus.proto.Messages.DeviationOrBuilder getDeviationsOrBuilder(
-        int index) {
-      return deviations_.get(index);
-    }
-    
-    // optional int32 seconds = 9;
-    public static final int SECONDS_FIELD_NUMBER = 9;
-    private int seconds_;
-    public boolean hasSeconds() {
-      return ((bitField0_ & 0x00000040) == 0x00000040);
-    }
-    public int getSeconds() {
-      return seconds_;
-    }
-    
-    private void initFields() {
+    private ResponseData() {
       id_ = 0;
       line1_ = "";
       line2_ = "";
@@ -2360,11 +3306,439 @@ public final class Messages {
       deviations_ = java.util.Collections.emptyList();
       seconds_ = 0;
     }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private ResponseData(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 8: {
+              bitField0_ |= 0x00000001;
+              id_ = input.readInt32();
+              break;
+            }
+            case 18: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000002;
+              line1_ = bs;
+              break;
+            }
+            case 26: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000004;
+              line2_ = bs;
+              break;
+            }
+            case 34: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000008;
+              minutes_ = bs;
+              break;
+            }
+            case 42: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000010;
+              idleMessage_ = bs;
+              break;
+            }
+            case 50: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000020;
+              url_ = bs;
+              break;
+            }
+            case 58: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              if (!((mutable_bitField0_ & 0x00000040) == 0x00000040)) {
+                departures_ = new com.google.protobuf.LazyStringArrayList();
+                mutable_bitField0_ |= 0x00000040;
+              }
+              departures_.add(bs);
+              break;
+            }
+            case 66: {
+              if (!((mutable_bitField0_ & 0x00000080) == 0x00000080)) {
+                deviations_ = new java.util.ArrayList<se.locutus.proto.Messages.Deviation>();
+                mutable_bitField0_ |= 0x00000080;
+              }
+              deviations_.add(
+                  input.readMessage(se.locutus.proto.Messages.Deviation.PARSER, extensionRegistry));
+              break;
+            }
+            case 72: {
+              bitField0_ |= 0x00000040;
+              seconds_ = input.readInt32();
+              break;
+            }
+            default: {
+              if (!parseUnknownField(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000040) == 0x00000040)) {
+          departures_ = departures_.getUnmodifiableView();
+        }
+        if (((mutable_bitField0_ & 0x00000080) == 0x00000080)) {
+          deviations_ = java.util.Collections.unmodifiableList(deviations_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return se.locutus.proto.Messages.internal_static_locutus_ResponseData_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return se.locutus.proto.Messages.internal_static_locutus_ResponseData_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              se.locutus.proto.Messages.ResponseData.class, se.locutus.proto.Messages.ResponseData.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int ID_FIELD_NUMBER = 1;
+    private int id_;
+    /**
+     * <code>required int32 id = 1;</code>
+     */
+    public boolean hasId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int32 id = 1;</code>
+     */
+    public int getId() {
+      return id_;
+    }
+
+    public static final int LINE1_FIELD_NUMBER = 2;
+    private volatile java.lang.Object line1_;
+    /**
+     * <code>optional string line1 = 2;</code>
+     */
+    public boolean hasLine1() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional string line1 = 2;</code>
+     */
+    public java.lang.String getLine1() {
+      java.lang.Object ref = line1_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          line1_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string line1 = 2;</code>
+     */
+    public com.google.protobuf.ByteString
+        getLine1Bytes() {
+      java.lang.Object ref = line1_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        line1_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int LINE2_FIELD_NUMBER = 3;
+    private volatile java.lang.Object line2_;
+    /**
+     * <code>optional string line2 = 3;</code>
+     */
+    public boolean hasLine2() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional string line2 = 3;</code>
+     */
+    public java.lang.String getLine2() {
+      java.lang.Object ref = line2_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          line2_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string line2 = 3;</code>
+     */
+    public com.google.protobuf.ByteString
+        getLine2Bytes() {
+      java.lang.Object ref = line2_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        line2_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int MINUTES_FIELD_NUMBER = 4;
+    private volatile java.lang.Object minutes_;
+    /**
+     * <code>optional string minutes = 4;</code>
+     */
+    public boolean hasMinutes() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional string minutes = 4;</code>
+     */
+    public java.lang.String getMinutes() {
+      java.lang.Object ref = minutes_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          minutes_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string minutes = 4;</code>
+     */
+    public com.google.protobuf.ByteString
+        getMinutesBytes() {
+      java.lang.Object ref = minutes_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        minutes_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int IDLEMESSAGE_FIELD_NUMBER = 5;
+    private volatile java.lang.Object idleMessage_;
+    /**
+     * <code>optional string idleMessage = 5;</code>
+     */
+    public boolean hasIdleMessage() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional string idleMessage = 5;</code>
+     */
+    public java.lang.String getIdleMessage() {
+      java.lang.Object ref = idleMessage_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          idleMessage_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string idleMessage = 5;</code>
+     */
+    public com.google.protobuf.ByteString
+        getIdleMessageBytes() {
+      java.lang.Object ref = idleMessage_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        idleMessage_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int URL_FIELD_NUMBER = 6;
+    private volatile java.lang.Object url_;
+    /**
+     * <code>optional string url = 6;</code>
+     */
+    public boolean hasUrl() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional string url = 6;</code>
+     */
+    public java.lang.String getUrl() {
+      java.lang.Object ref = url_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          url_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string url = 6;</code>
+     */
+    public com.google.protobuf.ByteString
+        getUrlBytes() {
+      java.lang.Object ref = url_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        url_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int DEPARTURES_FIELD_NUMBER = 7;
+    private com.google.protobuf.LazyStringList departures_;
+    /**
+     * <code>repeated string departures = 7;</code>
+     */
+    public com.google.protobuf.ProtocolStringList
+        getDeparturesList() {
+      return departures_;
+    }
+    /**
+     * <code>repeated string departures = 7;</code>
+     */
+    public int getDeparturesCount() {
+      return departures_.size();
+    }
+    /**
+     * <code>repeated string departures = 7;</code>
+     */
+    public java.lang.String getDepartures(int index) {
+      return departures_.get(index);
+    }
+    /**
+     * <code>repeated string departures = 7;</code>
+     */
+    public com.google.protobuf.ByteString
+        getDeparturesBytes(int index) {
+      return departures_.getByteString(index);
+    }
+
+    public static final int DEVIATIONS_FIELD_NUMBER = 8;
+    private java.util.List<se.locutus.proto.Messages.Deviation> deviations_;
+    /**
+     * <code>repeated .locutus.Deviation deviations = 8;</code>
+     */
+    public java.util.List<se.locutus.proto.Messages.Deviation> getDeviationsList() {
+      return deviations_;
+    }
+    /**
+     * <code>repeated .locutus.Deviation deviations = 8;</code>
+     */
+    public java.util.List<? extends se.locutus.proto.Messages.DeviationOrBuilder> 
+        getDeviationsOrBuilderList() {
+      return deviations_;
+    }
+    /**
+     * <code>repeated .locutus.Deviation deviations = 8;</code>
+     */
+    public int getDeviationsCount() {
+      return deviations_.size();
+    }
+    /**
+     * <code>repeated .locutus.Deviation deviations = 8;</code>
+     */
+    public se.locutus.proto.Messages.Deviation getDeviations(int index) {
+      return deviations_.get(index);
+    }
+    /**
+     * <code>repeated .locutus.Deviation deviations = 8;</code>
+     */
+    public se.locutus.proto.Messages.DeviationOrBuilder getDeviationsOrBuilder(
+        int index) {
+      return deviations_.get(index);
+    }
+
+    public static final int SECONDS_FIELD_NUMBER = 9;
+    private int seconds_;
+    /**
+     * <code>optional int32 seconds = 9;</code>
+     */
+    public boolean hasSeconds() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>optional int32 seconds = 9;</code>
+     */
+    public int getSeconds() {
+      return seconds_;
+    }
+
     private byte memoizedIsInitialized = -1;
+    @java.lang.Override
     public final boolean isInitialized() {
       byte isInitialized = memoizedIsInitialized;
-      if (isInitialized != -1) return isInitialized == 1;
-      
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
       if (!hasId()) {
         memoizedIsInitialized = 0;
         return false;
@@ -2378,30 +3752,30 @@ public final class Messages {
       memoizedIsInitialized = 1;
       return true;
     }
-    
+
+    @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         output.writeInt32(1, id_);
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeBytes(2, getLine1Bytes());
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 2, line1_);
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeBytes(3, getLine2Bytes());
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 3, line2_);
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        output.writeBytes(4, getMinutesBytes());
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 4, minutes_);
       }
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
-        output.writeBytes(5, getIdleMessageBytes());
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 5, idleMessage_);
       }
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
-        output.writeBytes(6, getUrlBytes());
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 6, url_);
       }
       for (int i = 0; i < departures_.size(); i++) {
-        output.writeBytes(7, departures_.getByteString(i));
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 7, departures_.getRaw(i));
       }
       for (int i = 0; i < deviations_.size(); i++) {
         output.writeMessage(8, deviations_.get(i));
@@ -2409,44 +3783,38 @@ public final class Messages {
       if (((bitField0_ & 0x00000040) == 0x00000040)) {
         output.writeInt32(9, seconds_);
       }
-      getUnknownFields().writeTo(output);
+      unknownFields.writeTo(output);
     }
-    
-    private int memoizedSerializedSize = -1;
+
+    @java.lang.Override
     public int getSerializedSize() {
-      int size = memoizedSerializedSize;
+      int size = memoizedSize;
       if (size != -1) return size;
-    
+
       size = 0;
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(1, id_);
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(2, getLine1Bytes());
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, line1_);
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(3, getLine2Bytes());
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(3, line2_);
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(4, getMinutesBytes());
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(4, minutes_);
       }
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(5, getIdleMessageBytes());
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(5, idleMessage_);
       }
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(6, getUrlBytes());
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(6, url_);
       }
       {
         int dataSize = 0;
         for (int i = 0; i < departures_.size(); i++) {
-          dataSize += com.google.protobuf.CodedOutputStream
-            .computeBytesSizeNoTag(departures_.getByteString(i));
+          dataSize += computeStringSizeNoTag(departures_.getRaw(i));
         }
         size += dataSize;
         size += 1 * getDeparturesList().size();
@@ -2459,129 +3827,240 @@ public final class Messages {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(9, seconds_);
       }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
       return size;
     }
-    
-    private static final long serialVersionUID = 0L;
+
     @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.locutus.proto.Messages.ResponseData)) {
+        return super.equals(obj);
+      }
+      se.locutus.proto.Messages.ResponseData other = (se.locutus.proto.Messages.ResponseData) obj;
+
+      boolean result = true;
+      result = result && (hasId() == other.hasId());
+      if (hasId()) {
+        result = result && (getId()
+            == other.getId());
+      }
+      result = result && (hasLine1() == other.hasLine1());
+      if (hasLine1()) {
+        result = result && getLine1()
+            .equals(other.getLine1());
+      }
+      result = result && (hasLine2() == other.hasLine2());
+      if (hasLine2()) {
+        result = result && getLine2()
+            .equals(other.getLine2());
+      }
+      result = result && (hasMinutes() == other.hasMinutes());
+      if (hasMinutes()) {
+        result = result && getMinutes()
+            .equals(other.getMinutes());
+      }
+      result = result && (hasIdleMessage() == other.hasIdleMessage());
+      if (hasIdleMessage()) {
+        result = result && getIdleMessage()
+            .equals(other.getIdleMessage());
+      }
+      result = result && (hasUrl() == other.hasUrl());
+      if (hasUrl()) {
+        result = result && getUrl()
+            .equals(other.getUrl());
+      }
+      result = result && getDeparturesList()
+          .equals(other.getDeparturesList());
+      result = result && getDeviationsList()
+          .equals(other.getDeviationsList());
+      result = result && (hasSeconds() == other.hasSeconds());
+      if (hasSeconds()) {
+        result = result && (getSeconds()
+            == other.getSeconds());
+      }
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
     }
-    
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (hasId()) {
+        hash = (37 * hash) + ID_FIELD_NUMBER;
+        hash = (53 * hash) + getId();
+      }
+      if (hasLine1()) {
+        hash = (37 * hash) + LINE1_FIELD_NUMBER;
+        hash = (53 * hash) + getLine1().hashCode();
+      }
+      if (hasLine2()) {
+        hash = (37 * hash) + LINE2_FIELD_NUMBER;
+        hash = (53 * hash) + getLine2().hashCode();
+      }
+      if (hasMinutes()) {
+        hash = (37 * hash) + MINUTES_FIELD_NUMBER;
+        hash = (53 * hash) + getMinutes().hashCode();
+      }
+      if (hasIdleMessage()) {
+        hash = (37 * hash) + IDLEMESSAGE_FIELD_NUMBER;
+        hash = (53 * hash) + getIdleMessage().hashCode();
+      }
+      if (hasUrl()) {
+        hash = (37 * hash) + URL_FIELD_NUMBER;
+        hash = (53 * hash) + getUrl().hashCode();
+      }
+      if (getDeparturesCount() > 0) {
+        hash = (37 * hash) + DEPARTURES_FIELD_NUMBER;
+        hash = (53 * hash) + getDeparturesList().hashCode();
+      }
+      if (getDeviationsCount() > 0) {
+        hash = (37 * hash) + DEVIATIONS_FIELD_NUMBER;
+        hash = (53 * hash) + getDeviationsList().hashCode();
+      }
+      if (hasSeconds()) {
+        hash = (37 * hash) + SECONDS_FIELD_NUMBER;
+        hash = (53 * hash) + getSeconds();
+      }
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static se.locutus.proto.Messages.ResponseData parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.proto.Messages.ResponseData parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
     public static se.locutus.proto.Messages.ResponseData parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return newBuilder().mergeFrom(data).buildParsed();
+      return PARSER.parseFrom(data);
     }
     public static se.locutus.proto.Messages.ResponseData parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return newBuilder().mergeFrom(data, extensionRegistry)
-               .buildParsed();
+      return PARSER.parseFrom(data, extensionRegistry);
     }
     public static se.locutus.proto.Messages.ResponseData parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return newBuilder().mergeFrom(data).buildParsed();
+      return PARSER.parseFrom(data);
     }
     public static se.locutus.proto.Messages.ResponseData parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return newBuilder().mergeFrom(data, extensionRegistry)
-               .buildParsed();
+      return PARSER.parseFrom(data, extensionRegistry);
     }
     public static se.locutus.proto.Messages.ResponseData parseFrom(java.io.InputStream input)
         throws java.io.IOException {
-      return newBuilder().mergeFrom(input).buildParsed();
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
     }
     public static se.locutus.proto.Messages.ResponseData parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
-      return newBuilder().mergeFrom(input, extensionRegistry)
-               .buildParsed();
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
     }
     public static se.locutus.proto.Messages.ResponseData parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
-      Builder builder = newBuilder();
-      if (builder.mergeDelimitedFrom(input)) {
-        return builder.buildParsed();
-      } else {
-        return null;
-      }
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
     }
     public static se.locutus.proto.Messages.ResponseData parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
-      Builder builder = newBuilder();
-      if (builder.mergeDelimitedFrom(input, extensionRegistry)) {
-        return builder.buildParsed();
-      } else {
-        return null;
-      }
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
     }
     public static se.locutus.proto.Messages.ResponseData parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
-      return newBuilder().mergeFrom(input).buildParsed();
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
     }
     public static se.locutus.proto.Messages.ResponseData parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
-      return newBuilder().mergeFrom(input, extensionRegistry)
-               .buildParsed();
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
     }
-    
-    public static Builder newBuilder() { return Builder.create(); }
+
+    @java.lang.Override
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(se.locutus.proto.Messages.ResponseData prototype) {
-      return newBuilder().mergeFrom(prototype);
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
     }
-    public Builder toBuilder() { return newBuilder(this); }
-    
+    public static Builder newBuilder(se.locutus.proto.Messages.ResponseData prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
     @java.lang.Override
     protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
       Builder builder = new Builder(parent);
       return builder;
     }
+    /**
+     * Protobuf type {@code locutus.ResponseData}
+     */
     public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder>
-       implements se.locutus.proto.Messages.ResponseDataOrBuilder {
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:locutus.ResponseData)
+        se.locutus.proto.Messages.ResponseDataOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
         return se.locutus.proto.Messages.internal_static_locutus_ResponseData_descriptor;
       }
-      
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return se.locutus.proto.Messages.internal_static_locutus_ResponseData_fieldAccessorTable;
+        return se.locutus.proto.Messages.internal_static_locutus_ResponseData_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                se.locutus.proto.Messages.ResponseData.class, se.locutus.proto.Messages.ResponseData.Builder.class);
       }
-      
+
       // Construct using se.locutus.proto.Messages.ResponseData.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
-      
-      private Builder(BuilderParent parent) {
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
         maybeForceBuilderInitialization();
       }
       private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
           getDeviationsFieldBuilder();
         }
       }
-      private static Builder create() {
-        return new Builder();
-      }
-      
+      @java.lang.Override
       public Builder clear() {
         super.clear();
         id_ = 0;
@@ -2608,20 +4087,19 @@ public final class Messages {
         bitField0_ = (bitField0_ & ~0x00000100);
         return this;
       }
-      
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-      
+
+      @java.lang.Override
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return se.locutus.proto.Messages.ResponseData.getDescriptor();
+        return se.locutus.proto.Messages.internal_static_locutus_ResponseData_descriptor;
       }
-      
+
+      @java.lang.Override
       public se.locutus.proto.Messages.ResponseData getDefaultInstanceForType() {
         return se.locutus.proto.Messages.ResponseData.getDefaultInstance();
       }
-      
+
+      @java.lang.Override
       public se.locutus.proto.Messages.ResponseData build() {
         se.locutus.proto.Messages.ResponseData result = buildPartial();
         if (!result.isInitialized()) {
@@ -2629,17 +4107,8 @@ public final class Messages {
         }
         return result;
       }
-      
-      private se.locutus.proto.Messages.ResponseData buildParsed()
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        se.locutus.proto.Messages.ResponseData result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(
-            result).asInvalidProtocolBufferException();
-        }
-        return result;
-      }
-      
+
+      @java.lang.Override
       public se.locutus.proto.Messages.ResponseData buildPartial() {
         se.locutus.proto.Messages.ResponseData result = new se.locutus.proto.Messages.ResponseData(this);
         int from_bitField0_ = bitField0_;
@@ -2669,8 +4138,7 @@ public final class Messages {
         }
         result.url_ = url_;
         if (((bitField0_ & 0x00000040) == 0x00000040)) {
-          departures_ = new com.google.protobuf.UnmodifiableLazyStringList(
-              departures_);
+          departures_ = departures_.getUnmodifiableView();
           bitField0_ = (bitField0_ & ~0x00000040);
         }
         result.departures_ = departures_;
@@ -2691,7 +4159,40 @@ public final class Messages {
         onBuilt();
         return result;
       }
-      
+
+      @java.lang.Override
+      public Builder clone() {
+        return (Builder) super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return (Builder) super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return (Builder) super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return (Builder) super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
         if (other instanceof se.locutus.proto.Messages.ResponseData) {
           return mergeFrom((se.locutus.proto.Messages.ResponseData)other);
@@ -2700,26 +4201,36 @@ public final class Messages {
           return this;
         }
       }
-      
+
       public Builder mergeFrom(se.locutus.proto.Messages.ResponseData other) {
         if (other == se.locutus.proto.Messages.ResponseData.getDefaultInstance()) return this;
         if (other.hasId()) {
           setId(other.getId());
         }
         if (other.hasLine1()) {
-          setLine1(other.getLine1());
+          bitField0_ |= 0x00000002;
+          line1_ = other.line1_;
+          onChanged();
         }
         if (other.hasLine2()) {
-          setLine2(other.getLine2());
+          bitField0_ |= 0x00000004;
+          line2_ = other.line2_;
+          onChanged();
         }
         if (other.hasMinutes()) {
-          setMinutes(other.getMinutes());
+          bitField0_ |= 0x00000008;
+          minutes_ = other.minutes_;
+          onChanged();
         }
         if (other.hasIdleMessage()) {
-          setIdleMessage(other.getIdleMessage());
+          bitField0_ |= 0x00000010;
+          idleMessage_ = other.idleMessage_;
+          onChanged();
         }
         if (other.hasUrl()) {
-          setUrl(other.getUrl());
+          bitField0_ |= 0x00000020;
+          url_ = other.url_;
+          onChanged();
         }
         if (!other.departures_.isEmpty()) {
           if (departures_.isEmpty()) {
@@ -2750,7 +4261,7 @@ public final class Messages {
               deviations_ = other.deviations_;
               bitField0_ = (bitField0_ & ~0x00000080);
               deviationsBuilder_ = 
-                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                com.google.protobuf.GeneratedMessageV3.alwaysUseFieldBuilders ?
                    getDeviationsFieldBuilder() : null;
             } else {
               deviationsBuilder_.addAllMessages(other.deviations_);
@@ -2760,136 +4271,121 @@ public final class Messages {
         if (other.hasSeconds()) {
           setSeconds(other.getSeconds());
         }
-        this.mergeUnknownFields(other.getUnknownFields());
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
         return this;
       }
-      
+
+      @java.lang.Override
       public final boolean isInitialized() {
         if (!hasId()) {
-          
           return false;
         }
         for (int i = 0; i < getDeviationsCount(); i++) {
           if (!getDeviations(i).isInitialized()) {
-            
             return false;
           }
         }
         return true;
       }
-      
+
+      @java.lang.Override
       public Builder mergeFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder(
-            this.getUnknownFields());
-        while (true) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              this.setUnknownFields(unknownFields.build());
-              onChanged();
-              return this;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                this.setUnknownFields(unknownFields.build());
-                onChanged();
-                return this;
-              }
-              break;
-            }
-            case 8: {
-              bitField0_ |= 0x00000001;
-              id_ = input.readInt32();
-              break;
-            }
-            case 18: {
-              bitField0_ |= 0x00000002;
-              line1_ = input.readBytes();
-              break;
-            }
-            case 26: {
-              bitField0_ |= 0x00000004;
-              line2_ = input.readBytes();
-              break;
-            }
-            case 34: {
-              bitField0_ |= 0x00000008;
-              minutes_ = input.readBytes();
-              break;
-            }
-            case 42: {
-              bitField0_ |= 0x00000010;
-              idleMessage_ = input.readBytes();
-              break;
-            }
-            case 50: {
-              bitField0_ |= 0x00000020;
-              url_ = input.readBytes();
-              break;
-            }
-            case 58: {
-              ensureDeparturesIsMutable();
-              departures_.add(input.readBytes());
-              break;
-            }
-            case 66: {
-              se.locutus.proto.Messages.Deviation.Builder subBuilder = se.locutus.proto.Messages.Deviation.newBuilder();
-              input.readMessage(subBuilder, extensionRegistry);
-              addDeviations(subBuilder.buildPartial());
-              break;
-            }
-            case 72: {
-              bitField0_ |= 0x00000100;
-              seconds_ = input.readInt32();
-              break;
-            }
+        se.locutus.proto.Messages.ResponseData parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (se.locutus.proto.Messages.ResponseData) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
           }
         }
+        return this;
       }
-      
       private int bitField0_;
-      
-      // required int32 id = 1;
+
       private int id_ ;
+      /**
+       * <code>required int32 id = 1;</code>
+       */
       public boolean hasId() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
+      /**
+       * <code>required int32 id = 1;</code>
+       */
       public int getId() {
         return id_;
       }
+      /**
+       * <code>required int32 id = 1;</code>
+       */
       public Builder setId(int value) {
         bitField0_ |= 0x00000001;
         id_ = value;
         onChanged();
         return this;
       }
+      /**
+       * <code>required int32 id = 1;</code>
+       */
       public Builder clearId() {
         bitField0_ = (bitField0_ & ~0x00000001);
         id_ = 0;
         onChanged();
         return this;
       }
-      
-      // optional string line1 = 2;
+
       private java.lang.Object line1_ = "";
+      /**
+       * <code>optional string line1 = 2;</code>
+       */
       public boolean hasLine1() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
-      public String getLine1() {
+      /**
+       * <code>optional string line1 = 2;</code>
+       */
+      public java.lang.String getLine1() {
         java.lang.Object ref = line1_;
-        if (!(ref instanceof String)) {
-          String s = ((com.google.protobuf.ByteString) ref).toStringUtf8();
-          line1_ = s;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            line1_ = s;
+          }
           return s;
         } else {
-          return (String) ref;
+          return (java.lang.String) ref;
         }
       }
-      public Builder setLine1(String value) {
+      /**
+       * <code>optional string line1 = 2;</code>
+       */
+      public com.google.protobuf.ByteString
+          getLine1Bytes() {
+        java.lang.Object ref = line1_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          line1_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string line1 = 2;</code>
+       */
+      public Builder setLine1(
+          java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
@@ -2898,34 +4394,74 @@ public final class Messages {
         onChanged();
         return this;
       }
+      /**
+       * <code>optional string line1 = 2;</code>
+       */
       public Builder clearLine1() {
         bitField0_ = (bitField0_ & ~0x00000002);
         line1_ = getDefaultInstance().getLine1();
         onChanged();
         return this;
       }
-      void setLine1(com.google.protobuf.ByteString value) {
-        bitField0_ |= 0x00000002;
+      /**
+       * <code>optional string line1 = 2;</code>
+       */
+      public Builder setLine1Bytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
         line1_ = value;
         onChanged();
+        return this;
       }
-      
-      // optional string line2 = 3;
+
       private java.lang.Object line2_ = "";
+      /**
+       * <code>optional string line2 = 3;</code>
+       */
       public boolean hasLine2() {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
-      public String getLine2() {
+      /**
+       * <code>optional string line2 = 3;</code>
+       */
+      public java.lang.String getLine2() {
         java.lang.Object ref = line2_;
-        if (!(ref instanceof String)) {
-          String s = ((com.google.protobuf.ByteString) ref).toStringUtf8();
-          line2_ = s;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            line2_ = s;
+          }
           return s;
         } else {
-          return (String) ref;
+          return (java.lang.String) ref;
         }
       }
-      public Builder setLine2(String value) {
+      /**
+       * <code>optional string line2 = 3;</code>
+       */
+      public com.google.protobuf.ByteString
+          getLine2Bytes() {
+        java.lang.Object ref = line2_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          line2_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string line2 = 3;</code>
+       */
+      public Builder setLine2(
+          java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
@@ -2934,34 +4470,74 @@ public final class Messages {
         onChanged();
         return this;
       }
+      /**
+       * <code>optional string line2 = 3;</code>
+       */
       public Builder clearLine2() {
         bitField0_ = (bitField0_ & ~0x00000004);
         line2_ = getDefaultInstance().getLine2();
         onChanged();
         return this;
       }
-      void setLine2(com.google.protobuf.ByteString value) {
-        bitField0_ |= 0x00000004;
+      /**
+       * <code>optional string line2 = 3;</code>
+       */
+      public Builder setLine2Bytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
         line2_ = value;
         onChanged();
+        return this;
       }
-      
-      // optional string minutes = 4;
+
       private java.lang.Object minutes_ = "";
+      /**
+       * <code>optional string minutes = 4;</code>
+       */
       public boolean hasMinutes() {
         return ((bitField0_ & 0x00000008) == 0x00000008);
       }
-      public String getMinutes() {
+      /**
+       * <code>optional string minutes = 4;</code>
+       */
+      public java.lang.String getMinutes() {
         java.lang.Object ref = minutes_;
-        if (!(ref instanceof String)) {
-          String s = ((com.google.protobuf.ByteString) ref).toStringUtf8();
-          minutes_ = s;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            minutes_ = s;
+          }
           return s;
         } else {
-          return (String) ref;
+          return (java.lang.String) ref;
         }
       }
-      public Builder setMinutes(String value) {
+      /**
+       * <code>optional string minutes = 4;</code>
+       */
+      public com.google.protobuf.ByteString
+          getMinutesBytes() {
+        java.lang.Object ref = minutes_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          minutes_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string minutes = 4;</code>
+       */
+      public Builder setMinutes(
+          java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
@@ -2970,34 +4546,74 @@ public final class Messages {
         onChanged();
         return this;
       }
+      /**
+       * <code>optional string minutes = 4;</code>
+       */
       public Builder clearMinutes() {
         bitField0_ = (bitField0_ & ~0x00000008);
         minutes_ = getDefaultInstance().getMinutes();
         onChanged();
         return this;
       }
-      void setMinutes(com.google.protobuf.ByteString value) {
-        bitField0_ |= 0x00000008;
+      /**
+       * <code>optional string minutes = 4;</code>
+       */
+      public Builder setMinutesBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000008;
         minutes_ = value;
         onChanged();
+        return this;
       }
-      
-      // optional string idleMessage = 5;
+
       private java.lang.Object idleMessage_ = "";
+      /**
+       * <code>optional string idleMessage = 5;</code>
+       */
       public boolean hasIdleMessage() {
         return ((bitField0_ & 0x00000010) == 0x00000010);
       }
-      public String getIdleMessage() {
+      /**
+       * <code>optional string idleMessage = 5;</code>
+       */
+      public java.lang.String getIdleMessage() {
         java.lang.Object ref = idleMessage_;
-        if (!(ref instanceof String)) {
-          String s = ((com.google.protobuf.ByteString) ref).toStringUtf8();
-          idleMessage_ = s;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            idleMessage_ = s;
+          }
           return s;
         } else {
-          return (String) ref;
+          return (java.lang.String) ref;
         }
       }
-      public Builder setIdleMessage(String value) {
+      /**
+       * <code>optional string idleMessage = 5;</code>
+       */
+      public com.google.protobuf.ByteString
+          getIdleMessageBytes() {
+        java.lang.Object ref = idleMessage_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          idleMessage_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string idleMessage = 5;</code>
+       */
+      public Builder setIdleMessage(
+          java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
@@ -3006,34 +4622,74 @@ public final class Messages {
         onChanged();
         return this;
       }
+      /**
+       * <code>optional string idleMessage = 5;</code>
+       */
       public Builder clearIdleMessage() {
         bitField0_ = (bitField0_ & ~0x00000010);
         idleMessage_ = getDefaultInstance().getIdleMessage();
         onChanged();
         return this;
       }
-      void setIdleMessage(com.google.protobuf.ByteString value) {
-        bitField0_ |= 0x00000010;
+      /**
+       * <code>optional string idleMessage = 5;</code>
+       */
+      public Builder setIdleMessageBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000010;
         idleMessage_ = value;
         onChanged();
+        return this;
       }
-      
-      // optional string url = 6;
+
       private java.lang.Object url_ = "";
+      /**
+       * <code>optional string url = 6;</code>
+       */
       public boolean hasUrl() {
         return ((bitField0_ & 0x00000020) == 0x00000020);
       }
-      public String getUrl() {
+      /**
+       * <code>optional string url = 6;</code>
+       */
+      public java.lang.String getUrl() {
         java.lang.Object ref = url_;
-        if (!(ref instanceof String)) {
-          String s = ((com.google.protobuf.ByteString) ref).toStringUtf8();
-          url_ = s;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            url_ = s;
+          }
           return s;
         } else {
-          return (String) ref;
+          return (java.lang.String) ref;
         }
       }
-      public Builder setUrl(String value) {
+      /**
+       * <code>optional string url = 6;</code>
+       */
+      public com.google.protobuf.ByteString
+          getUrlBytes() {
+        java.lang.Object ref = url_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          url_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string url = 6;</code>
+       */
+      public Builder setUrl(
+          java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
@@ -3042,19 +4698,29 @@ public final class Messages {
         onChanged();
         return this;
       }
+      /**
+       * <code>optional string url = 6;</code>
+       */
       public Builder clearUrl() {
         bitField0_ = (bitField0_ & ~0x00000020);
         url_ = getDefaultInstance().getUrl();
         onChanged();
         return this;
       }
-      void setUrl(com.google.protobuf.ByteString value) {
-        bitField0_ |= 0x00000020;
+      /**
+       * <code>optional string url = 6;</code>
+       */
+      public Builder setUrlBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000020;
         url_ = value;
         onChanged();
+        return this;
       }
-      
-      // repeated string departures = 7;
+
       private com.google.protobuf.LazyStringList departures_ = com.google.protobuf.LazyStringArrayList.EMPTY;
       private void ensureDeparturesIsMutable() {
         if (!((bitField0_ & 0x00000040) == 0x00000040)) {
@@ -3062,18 +4728,37 @@ public final class Messages {
           bitField0_ |= 0x00000040;
          }
       }
-      public java.util.List<String>
+      /**
+       * <code>repeated string departures = 7;</code>
+       */
+      public com.google.protobuf.ProtocolStringList
           getDeparturesList() {
-        return java.util.Collections.unmodifiableList(departures_);
+        return departures_.getUnmodifiableView();
       }
+      /**
+       * <code>repeated string departures = 7;</code>
+       */
       public int getDeparturesCount() {
         return departures_.size();
       }
-      public String getDepartures(int index) {
+      /**
+       * <code>repeated string departures = 7;</code>
+       */
+      public java.lang.String getDepartures(int index) {
         return departures_.get(index);
       }
+      /**
+       * <code>repeated string departures = 7;</code>
+       */
+      public com.google.protobuf.ByteString
+          getDeparturesBytes(int index) {
+        return departures_.getByteString(index);
+      }
+      /**
+       * <code>repeated string departures = 7;</code>
+       */
       public Builder setDepartures(
-          int index, String value) {
+          int index, java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
@@ -3082,7 +4767,11 @@ public final class Messages {
         onChanged();
         return this;
       }
-      public Builder addDepartures(String value) {
+      /**
+       * <code>repeated string departures = 7;</code>
+       */
+      public Builder addDepartures(
+          java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
@@ -3091,26 +4780,40 @@ public final class Messages {
         onChanged();
         return this;
       }
+      /**
+       * <code>repeated string departures = 7;</code>
+       */
       public Builder addAllDepartures(
-          java.lang.Iterable<String> values) {
+          java.lang.Iterable<java.lang.String> values) {
         ensureDeparturesIsMutable();
-        super.addAll(values, departures_);
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, departures_);
         onChanged();
         return this;
       }
+      /**
+       * <code>repeated string departures = 7;</code>
+       */
       public Builder clearDepartures() {
         departures_ = com.google.protobuf.LazyStringArrayList.EMPTY;
         bitField0_ = (bitField0_ & ~0x00000040);
         onChanged();
         return this;
       }
-      void addDepartures(com.google.protobuf.ByteString value) {
-        ensureDeparturesIsMutable();
+      /**
+       * <code>repeated string departures = 7;</code>
+       */
+      public Builder addDeparturesBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  ensureDeparturesIsMutable();
         departures_.add(value);
         onChanged();
+        return this;
       }
-      
-      // repeated .locutus.Deviation deviations = 8;
+
       private java.util.List<se.locutus.proto.Messages.Deviation> deviations_ =
         java.util.Collections.emptyList();
       private void ensureDeviationsIsMutable() {
@@ -3119,10 +4822,13 @@ public final class Messages {
           bitField0_ |= 0x00000080;
          }
       }
-      
-      private com.google.protobuf.RepeatedFieldBuilder<
+
+      private com.google.protobuf.RepeatedFieldBuilderV3<
           se.locutus.proto.Messages.Deviation, se.locutus.proto.Messages.Deviation.Builder, se.locutus.proto.Messages.DeviationOrBuilder> deviationsBuilder_;
-      
+
+      /**
+       * <code>repeated .locutus.Deviation deviations = 8;</code>
+       */
       public java.util.List<se.locutus.proto.Messages.Deviation> getDeviationsList() {
         if (deviationsBuilder_ == null) {
           return java.util.Collections.unmodifiableList(deviations_);
@@ -3130,6 +4836,9 @@ public final class Messages {
           return deviationsBuilder_.getMessageList();
         }
       }
+      /**
+       * <code>repeated .locutus.Deviation deviations = 8;</code>
+       */
       public int getDeviationsCount() {
         if (deviationsBuilder_ == null) {
           return deviations_.size();
@@ -3137,6 +4846,9 @@ public final class Messages {
           return deviationsBuilder_.getCount();
         }
       }
+      /**
+       * <code>repeated .locutus.Deviation deviations = 8;</code>
+       */
       public se.locutus.proto.Messages.Deviation getDeviations(int index) {
         if (deviationsBuilder_ == null) {
           return deviations_.get(index);
@@ -3144,6 +4856,9 @@ public final class Messages {
           return deviationsBuilder_.getMessage(index);
         }
       }
+      /**
+       * <code>repeated .locutus.Deviation deviations = 8;</code>
+       */
       public Builder setDeviations(
           int index, se.locutus.proto.Messages.Deviation value) {
         if (deviationsBuilder_ == null) {
@@ -3158,6 +4873,9 @@ public final class Messages {
         }
         return this;
       }
+      /**
+       * <code>repeated .locutus.Deviation deviations = 8;</code>
+       */
       public Builder setDeviations(
           int index, se.locutus.proto.Messages.Deviation.Builder builderForValue) {
         if (deviationsBuilder_ == null) {
@@ -3169,6 +4887,9 @@ public final class Messages {
         }
         return this;
       }
+      /**
+       * <code>repeated .locutus.Deviation deviations = 8;</code>
+       */
       public Builder addDeviations(se.locutus.proto.Messages.Deviation value) {
         if (deviationsBuilder_ == null) {
           if (value == null) {
@@ -3182,6 +4903,9 @@ public final class Messages {
         }
         return this;
       }
+      /**
+       * <code>repeated .locutus.Deviation deviations = 8;</code>
+       */
       public Builder addDeviations(
           int index, se.locutus.proto.Messages.Deviation value) {
         if (deviationsBuilder_ == null) {
@@ -3196,6 +4920,9 @@ public final class Messages {
         }
         return this;
       }
+      /**
+       * <code>repeated .locutus.Deviation deviations = 8;</code>
+       */
       public Builder addDeviations(
           se.locutus.proto.Messages.Deviation.Builder builderForValue) {
         if (deviationsBuilder_ == null) {
@@ -3207,6 +4934,9 @@ public final class Messages {
         }
         return this;
       }
+      /**
+       * <code>repeated .locutus.Deviation deviations = 8;</code>
+       */
       public Builder addDeviations(
           int index, se.locutus.proto.Messages.Deviation.Builder builderForValue) {
         if (deviationsBuilder_ == null) {
@@ -3218,17 +4948,24 @@ public final class Messages {
         }
         return this;
       }
+      /**
+       * <code>repeated .locutus.Deviation deviations = 8;</code>
+       */
       public Builder addAllDeviations(
           java.lang.Iterable<? extends se.locutus.proto.Messages.Deviation> values) {
         if (deviationsBuilder_ == null) {
           ensureDeviationsIsMutable();
-          super.addAll(values, deviations_);
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, deviations_);
           onChanged();
         } else {
           deviationsBuilder_.addAllMessages(values);
         }
         return this;
       }
+      /**
+       * <code>repeated .locutus.Deviation deviations = 8;</code>
+       */
       public Builder clearDeviations() {
         if (deviationsBuilder_ == null) {
           deviations_ = java.util.Collections.emptyList();
@@ -3239,6 +4976,9 @@ public final class Messages {
         }
         return this;
       }
+      /**
+       * <code>repeated .locutus.Deviation deviations = 8;</code>
+       */
       public Builder removeDeviations(int index) {
         if (deviationsBuilder_ == null) {
           ensureDeviationsIsMutable();
@@ -3249,10 +4989,16 @@ public final class Messages {
         }
         return this;
       }
+      /**
+       * <code>repeated .locutus.Deviation deviations = 8;</code>
+       */
       public se.locutus.proto.Messages.Deviation.Builder getDeviationsBuilder(
           int index) {
         return getDeviationsFieldBuilder().getBuilder(index);
       }
+      /**
+       * <code>repeated .locutus.Deviation deviations = 8;</code>
+       */
       public se.locutus.proto.Messages.DeviationOrBuilder getDeviationsOrBuilder(
           int index) {
         if (deviationsBuilder_ == null) {
@@ -3260,6 +5006,9 @@ public final class Messages {
           return deviationsBuilder_.getMessageOrBuilder(index);
         }
       }
+      /**
+       * <code>repeated .locutus.Deviation deviations = 8;</code>
+       */
       public java.util.List<? extends se.locutus.proto.Messages.DeviationOrBuilder> 
            getDeviationsOrBuilderList() {
         if (deviationsBuilder_ != null) {
@@ -3268,24 +5017,33 @@ public final class Messages {
           return java.util.Collections.unmodifiableList(deviations_);
         }
       }
+      /**
+       * <code>repeated .locutus.Deviation deviations = 8;</code>
+       */
       public se.locutus.proto.Messages.Deviation.Builder addDeviationsBuilder() {
         return getDeviationsFieldBuilder().addBuilder(
             se.locutus.proto.Messages.Deviation.getDefaultInstance());
       }
+      /**
+       * <code>repeated .locutus.Deviation deviations = 8;</code>
+       */
       public se.locutus.proto.Messages.Deviation.Builder addDeviationsBuilder(
           int index) {
         return getDeviationsFieldBuilder().addBuilder(
             index, se.locutus.proto.Messages.Deviation.getDefaultInstance());
       }
+      /**
+       * <code>repeated .locutus.Deviation deviations = 8;</code>
+       */
       public java.util.List<se.locutus.proto.Messages.Deviation.Builder> 
            getDeviationsBuilderList() {
         return getDeviationsFieldBuilder().getBuilderList();
       }
-      private com.google.protobuf.RepeatedFieldBuilder<
+      private com.google.protobuf.RepeatedFieldBuilderV3<
           se.locutus.proto.Messages.Deviation, se.locutus.proto.Messages.Deviation.Builder, se.locutus.proto.Messages.DeviationOrBuilder> 
           getDeviationsFieldBuilder() {
         if (deviationsBuilder_ == null) {
-          deviationsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+          deviationsBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
               se.locutus.proto.Messages.Deviation, se.locutus.proto.Messages.Deviation.Builder, se.locutus.proto.Messages.DeviationOrBuilder>(
                   deviations_,
                   ((bitField0_ & 0x00000080) == 0x00000080),
@@ -3295,135 +5053,315 @@ public final class Messages {
         }
         return deviationsBuilder_;
       }
-      
-      // optional int32 seconds = 9;
+
       private int seconds_ ;
+      /**
+       * <code>optional int32 seconds = 9;</code>
+       */
       public boolean hasSeconds() {
         return ((bitField0_ & 0x00000100) == 0x00000100);
       }
+      /**
+       * <code>optional int32 seconds = 9;</code>
+       */
       public int getSeconds() {
         return seconds_;
       }
+      /**
+       * <code>optional int32 seconds = 9;</code>
+       */
       public Builder setSeconds(int value) {
         bitField0_ |= 0x00000100;
         seconds_ = value;
         onChanged();
         return this;
       }
+      /**
+       * <code>optional int32 seconds = 9;</code>
+       */
       public Builder clearSeconds() {
         bitField0_ = (bitField0_ & ~0x00000100);
         seconds_ = 0;
         onChanged();
         return this;
       }
-      
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
       // @@protoc_insertion_point(builder_scope:locutus.ResponseData)
     }
-    
-    static {
-      defaultInstance = new ResponseData(true);
-      defaultInstance.initFields();
-    }
-    
+
     // @@protoc_insertion_point(class_scope:locutus.ResponseData)
+    private static final se.locutus.proto.Messages.ResponseData DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new se.locutus.proto.Messages.ResponseData();
+    }
+
+    public static se.locutus.proto.Messages.ResponseData getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    @java.lang.Deprecated public static final com.google.protobuf.Parser<ResponseData>
+        PARSER = new com.google.protobuf.AbstractParser<ResponseData>() {
+      @java.lang.Override
+      public ResponseData parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new ResponseData(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<ResponseData> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ResponseData> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public se.locutus.proto.Messages.ResponseData getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
   }
-  
-  public interface RequestDataWrapperOrBuilder
-      extends com.google.protobuf.MessageOrBuilder {
-    
-    // required .locutus.RequestHeader header = 1;
+
+  public interface RequestDataWrapperOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:locutus.RequestDataWrapper)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required .locutus.RequestHeader header = 1;</code>
+     */
     boolean hasHeader();
+    /**
+     * <code>required .locutus.RequestHeader header = 1;</code>
+     */
     se.locutus.proto.Messages.RequestHeader getHeader();
+    /**
+     * <code>required .locutus.RequestHeader header = 1;</code>
+     */
     se.locutus.proto.Messages.RequestHeaderOrBuilder getHeaderOrBuilder();
-    
-    // optional .locutus.RequestData requestData = 2;
+
+    /**
+     * <code>optional .locutus.RequestData requestData = 2;</code>
+     */
     boolean hasRequestData();
+    /**
+     * <code>optional .locutus.RequestData requestData = 2;</code>
+     */
     se.locutus.proto.Messages.RequestData getRequestData();
+    /**
+     * <code>optional .locutus.RequestData requestData = 2;</code>
+     */
     se.locutus.proto.Messages.RequestDataOrBuilder getRequestDataOrBuilder();
-    
-    // optional .poochoo.SmartRequest smartRequestData = 3;
+
+    /**
+     * <code>optional .poochoo.SmartRequest smartRequestData = 3;</code>
+     */
     boolean hasSmartRequestData();
+    /**
+     * <code>optional .poochoo.SmartRequest smartRequestData = 3;</code>
+     */
     se.poochoo.proto.Messages.SmartRequest getSmartRequestData();
+    /**
+     * <code>optional .poochoo.SmartRequest smartRequestData = 3;</code>
+     */
     se.poochoo.proto.Messages.SmartRequestOrBuilder getSmartRequestDataOrBuilder();
   }
-  public static final class RequestDataWrapper extends
-      com.google.protobuf.GeneratedMessage
-      implements RequestDataWrapperOrBuilder {
+  /**
+   * Protobuf type {@code locutus.RequestDataWrapper}
+   */
+  public  static final class RequestDataWrapper extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:locutus.RequestDataWrapper)
+      RequestDataWrapperOrBuilder {
+  private static final long serialVersionUID = 0L;
     // Use RequestDataWrapper.newBuilder() to construct.
-    private RequestDataWrapper(Builder builder) {
+    private RequestDataWrapper(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
       super(builder);
     }
-    private RequestDataWrapper(boolean noInit) {}
-    
-    private static final RequestDataWrapper defaultInstance;
-    public static RequestDataWrapper getDefaultInstance() {
-      return defaultInstance;
+    private RequestDataWrapper() {
     }
-    
-    public RequestDataWrapper getDefaultInstanceForType() {
-      return defaultInstance;
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
     }
-    
+    private RequestDataWrapper(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              se.locutus.proto.Messages.RequestHeader.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000001) == 0x00000001)) {
+                subBuilder = header_.toBuilder();
+              }
+              header_ = input.readMessage(se.locutus.proto.Messages.RequestHeader.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(header_);
+                header_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000001;
+              break;
+            }
+            case 18: {
+              se.locutus.proto.Messages.RequestData.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000002) == 0x00000002)) {
+                subBuilder = requestData_.toBuilder();
+              }
+              requestData_ = input.readMessage(se.locutus.proto.Messages.RequestData.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(requestData_);
+                requestData_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000002;
+              break;
+            }
+            case 26: {
+              se.poochoo.proto.Messages.SmartRequest.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000004) == 0x00000004)) {
+                subBuilder = smartRequestData_.toBuilder();
+              }
+              smartRequestData_ = input.readMessage(se.poochoo.proto.Messages.SmartRequest.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(smartRequestData_);
+                smartRequestData_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000004;
+              break;
+            }
+            default: {
+              if (!parseUnknownField(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return se.locutus.proto.Messages.internal_static_locutus_RequestDataWrapper_descriptor;
     }
-    
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return se.locutus.proto.Messages.internal_static_locutus_RequestDataWrapper_fieldAccessorTable;
+      return se.locutus.proto.Messages.internal_static_locutus_RequestDataWrapper_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              se.locutus.proto.Messages.RequestDataWrapper.class, se.locutus.proto.Messages.RequestDataWrapper.Builder.class);
     }
-    
+
     private int bitField0_;
-    // required .locutus.RequestHeader header = 1;
     public static final int HEADER_FIELD_NUMBER = 1;
     private se.locutus.proto.Messages.RequestHeader header_;
+    /**
+     * <code>required .locutus.RequestHeader header = 1;</code>
+     */
     public boolean hasHeader() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
+    /**
+     * <code>required .locutus.RequestHeader header = 1;</code>
+     */
     public se.locutus.proto.Messages.RequestHeader getHeader() {
-      return header_;
+      return header_ == null ? se.locutus.proto.Messages.RequestHeader.getDefaultInstance() : header_;
     }
+    /**
+     * <code>required .locutus.RequestHeader header = 1;</code>
+     */
     public se.locutus.proto.Messages.RequestHeaderOrBuilder getHeaderOrBuilder() {
-      return header_;
+      return header_ == null ? se.locutus.proto.Messages.RequestHeader.getDefaultInstance() : header_;
     }
-    
-    // optional .locutus.RequestData requestData = 2;
+
     public static final int REQUESTDATA_FIELD_NUMBER = 2;
     private se.locutus.proto.Messages.RequestData requestData_;
+    /**
+     * <code>optional .locutus.RequestData requestData = 2;</code>
+     */
     public boolean hasRequestData() {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
+    /**
+     * <code>optional .locutus.RequestData requestData = 2;</code>
+     */
     public se.locutus.proto.Messages.RequestData getRequestData() {
-      return requestData_;
+      return requestData_ == null ? se.locutus.proto.Messages.RequestData.getDefaultInstance() : requestData_;
     }
+    /**
+     * <code>optional .locutus.RequestData requestData = 2;</code>
+     */
     public se.locutus.proto.Messages.RequestDataOrBuilder getRequestDataOrBuilder() {
-      return requestData_;
+      return requestData_ == null ? se.locutus.proto.Messages.RequestData.getDefaultInstance() : requestData_;
     }
-    
-    // optional .poochoo.SmartRequest smartRequestData = 3;
+
     public static final int SMARTREQUESTDATA_FIELD_NUMBER = 3;
     private se.poochoo.proto.Messages.SmartRequest smartRequestData_;
+    /**
+     * <code>optional .poochoo.SmartRequest smartRequestData = 3;</code>
+     */
     public boolean hasSmartRequestData() {
       return ((bitField0_ & 0x00000004) == 0x00000004);
     }
+    /**
+     * <code>optional .poochoo.SmartRequest smartRequestData = 3;</code>
+     */
     public se.poochoo.proto.Messages.SmartRequest getSmartRequestData() {
-      return smartRequestData_;
+      return smartRequestData_ == null ? se.poochoo.proto.Messages.SmartRequest.getDefaultInstance() : smartRequestData_;
     }
+    /**
+     * <code>optional .poochoo.SmartRequest smartRequestData = 3;</code>
+     */
     public se.poochoo.proto.Messages.SmartRequestOrBuilder getSmartRequestDataOrBuilder() {
-      return smartRequestData_;
+      return smartRequestData_ == null ? se.poochoo.proto.Messages.SmartRequest.getDefaultInstance() : smartRequestData_;
     }
-    
-    private void initFields() {
-      header_ = se.locutus.proto.Messages.RequestHeader.getDefaultInstance();
-      requestData_ = se.locutus.proto.Messages.RequestData.getDefaultInstance();
-      smartRequestData_ = se.poochoo.proto.Messages.SmartRequest.getDefaultInstance();
-    }
+
     private byte memoizedIsInitialized = -1;
+    @java.lang.Override
     public final boolean isInitialized() {
       byte isInitialized = memoizedIsInitialized;
-      if (isInitialized != -1) return isInitialized == 1;
-      
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
       if (!hasHeader()) {
         memoizedIsInitialized = 0;
         return false;
@@ -3447,201 +5385,263 @@ public final class Messages {
       memoizedIsInitialized = 1;
       return true;
     }
-    
+
+    @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeMessage(1, header_);
+        output.writeMessage(1, getHeader());
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeMessage(2, requestData_);
+        output.writeMessage(2, getRequestData());
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeMessage(3, smartRequestData_);
+        output.writeMessage(3, getSmartRequestData());
       }
-      getUnknownFields().writeTo(output);
+      unknownFields.writeTo(output);
     }
-    
-    private int memoizedSerializedSize = -1;
+
+    @java.lang.Override
     public int getSerializedSize() {
-      int size = memoizedSerializedSize;
+      int size = memoizedSize;
       if (size != -1) return size;
-    
+
       size = 0;
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(1, header_);
+          .computeMessageSize(1, getHeader());
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(2, requestData_);
+          .computeMessageSize(2, getRequestData());
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(3, smartRequestData_);
+          .computeMessageSize(3, getSmartRequestData());
       }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
       return size;
     }
-    
-    private static final long serialVersionUID = 0L;
+
     @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.locutus.proto.Messages.RequestDataWrapper)) {
+        return super.equals(obj);
+      }
+      se.locutus.proto.Messages.RequestDataWrapper other = (se.locutus.proto.Messages.RequestDataWrapper) obj;
+
+      boolean result = true;
+      result = result && (hasHeader() == other.hasHeader());
+      if (hasHeader()) {
+        result = result && getHeader()
+            .equals(other.getHeader());
+      }
+      result = result && (hasRequestData() == other.hasRequestData());
+      if (hasRequestData()) {
+        result = result && getRequestData()
+            .equals(other.getRequestData());
+      }
+      result = result && (hasSmartRequestData() == other.hasSmartRequestData());
+      if (hasSmartRequestData()) {
+        result = result && getSmartRequestData()
+            .equals(other.getSmartRequestData());
+      }
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
     }
-    
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (hasHeader()) {
+        hash = (37 * hash) + HEADER_FIELD_NUMBER;
+        hash = (53 * hash) + getHeader().hashCode();
+      }
+      if (hasRequestData()) {
+        hash = (37 * hash) + REQUESTDATA_FIELD_NUMBER;
+        hash = (53 * hash) + getRequestData().hashCode();
+      }
+      if (hasSmartRequestData()) {
+        hash = (37 * hash) + SMARTREQUESTDATA_FIELD_NUMBER;
+        hash = (53 * hash) + getSmartRequestData().hashCode();
+      }
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static se.locutus.proto.Messages.RequestDataWrapper parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.proto.Messages.RequestDataWrapper parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
     public static se.locutus.proto.Messages.RequestDataWrapper parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return newBuilder().mergeFrom(data).buildParsed();
+      return PARSER.parseFrom(data);
     }
     public static se.locutus.proto.Messages.RequestDataWrapper parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return newBuilder().mergeFrom(data, extensionRegistry)
-               .buildParsed();
+      return PARSER.parseFrom(data, extensionRegistry);
     }
     public static se.locutus.proto.Messages.RequestDataWrapper parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return newBuilder().mergeFrom(data).buildParsed();
+      return PARSER.parseFrom(data);
     }
     public static se.locutus.proto.Messages.RequestDataWrapper parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return newBuilder().mergeFrom(data, extensionRegistry)
-               .buildParsed();
+      return PARSER.parseFrom(data, extensionRegistry);
     }
     public static se.locutus.proto.Messages.RequestDataWrapper parseFrom(java.io.InputStream input)
         throws java.io.IOException {
-      return newBuilder().mergeFrom(input).buildParsed();
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
     }
     public static se.locutus.proto.Messages.RequestDataWrapper parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
-      return newBuilder().mergeFrom(input, extensionRegistry)
-               .buildParsed();
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
     }
     public static se.locutus.proto.Messages.RequestDataWrapper parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
-      Builder builder = newBuilder();
-      if (builder.mergeDelimitedFrom(input)) {
-        return builder.buildParsed();
-      } else {
-        return null;
-      }
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
     }
     public static se.locutus.proto.Messages.RequestDataWrapper parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
-      Builder builder = newBuilder();
-      if (builder.mergeDelimitedFrom(input, extensionRegistry)) {
-        return builder.buildParsed();
-      } else {
-        return null;
-      }
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
     }
     public static se.locutus.proto.Messages.RequestDataWrapper parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
-      return newBuilder().mergeFrom(input).buildParsed();
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
     }
     public static se.locutus.proto.Messages.RequestDataWrapper parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
-      return newBuilder().mergeFrom(input, extensionRegistry)
-               .buildParsed();
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
     }
-    
-    public static Builder newBuilder() { return Builder.create(); }
+
+    @java.lang.Override
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(se.locutus.proto.Messages.RequestDataWrapper prototype) {
-      return newBuilder().mergeFrom(prototype);
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
     }
-    public Builder toBuilder() { return newBuilder(this); }
-    
+    public static Builder newBuilder(se.locutus.proto.Messages.RequestDataWrapper prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
     @java.lang.Override
     protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
       Builder builder = new Builder(parent);
       return builder;
     }
+    /**
+     * Protobuf type {@code locutus.RequestDataWrapper}
+     */
     public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder>
-       implements se.locutus.proto.Messages.RequestDataWrapperOrBuilder {
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:locutus.RequestDataWrapper)
+        se.locutus.proto.Messages.RequestDataWrapperOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
         return se.locutus.proto.Messages.internal_static_locutus_RequestDataWrapper_descriptor;
       }
-      
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return se.locutus.proto.Messages.internal_static_locutus_RequestDataWrapper_fieldAccessorTable;
+        return se.locutus.proto.Messages.internal_static_locutus_RequestDataWrapper_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                se.locutus.proto.Messages.RequestDataWrapper.class, se.locutus.proto.Messages.RequestDataWrapper.Builder.class);
       }
-      
+
       // Construct using se.locutus.proto.Messages.RequestDataWrapper.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
-      
-      private Builder(BuilderParent parent) {
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
         maybeForceBuilderInitialization();
       }
       private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
           getHeaderFieldBuilder();
           getRequestDataFieldBuilder();
           getSmartRequestDataFieldBuilder();
         }
       }
-      private static Builder create() {
-        return new Builder();
-      }
-      
+      @java.lang.Override
       public Builder clear() {
         super.clear();
         if (headerBuilder_ == null) {
-          header_ = se.locutus.proto.Messages.RequestHeader.getDefaultInstance();
+          header_ = null;
         } else {
           headerBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000001);
         if (requestDataBuilder_ == null) {
-          requestData_ = se.locutus.proto.Messages.RequestData.getDefaultInstance();
+          requestData_ = null;
         } else {
           requestDataBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000002);
         if (smartRequestDataBuilder_ == null) {
-          smartRequestData_ = se.poochoo.proto.Messages.SmartRequest.getDefaultInstance();
+          smartRequestData_ = null;
         } else {
           smartRequestDataBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
-      
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-      
+
+      @java.lang.Override
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return se.locutus.proto.Messages.RequestDataWrapper.getDescriptor();
+        return se.locutus.proto.Messages.internal_static_locutus_RequestDataWrapper_descriptor;
       }
-      
+
+      @java.lang.Override
       public se.locutus.proto.Messages.RequestDataWrapper getDefaultInstanceForType() {
         return se.locutus.proto.Messages.RequestDataWrapper.getDefaultInstance();
       }
-      
+
+      @java.lang.Override
       public se.locutus.proto.Messages.RequestDataWrapper build() {
         se.locutus.proto.Messages.RequestDataWrapper result = buildPartial();
         if (!result.isInitialized()) {
@@ -3649,17 +5649,8 @@ public final class Messages {
         }
         return result;
       }
-      
-      private se.locutus.proto.Messages.RequestDataWrapper buildParsed()
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        se.locutus.proto.Messages.RequestDataWrapper result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(
-            result).asInvalidProtocolBufferException();
-        }
-        return result;
-      }
-      
+
+      @java.lang.Override
       public se.locutus.proto.Messages.RequestDataWrapper buildPartial() {
         se.locutus.proto.Messages.RequestDataWrapper result = new se.locutus.proto.Messages.RequestDataWrapper(this);
         int from_bitField0_ = bitField0_;
@@ -3692,7 +5683,40 @@ public final class Messages {
         onBuilt();
         return result;
       }
-      
+
+      @java.lang.Override
+      public Builder clone() {
+        return (Builder) super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return (Builder) super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return (Builder) super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return (Builder) super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
         if (other instanceof se.locutus.proto.Messages.RequestDataWrapper) {
           return mergeFrom((se.locutus.proto.Messages.RequestDataWrapper)other);
@@ -3701,7 +5725,7 @@ public final class Messages {
           return this;
         }
       }
-      
+
       public Builder mergeFrom(se.locutus.proto.Messages.RequestDataWrapper other) {
         if (other == se.locutus.proto.Messages.RequestDataWrapper.getDefaultInstance()) return this;
         if (other.hasHeader()) {
@@ -3713,104 +5737,74 @@ public final class Messages {
         if (other.hasSmartRequestData()) {
           mergeSmartRequestData(other.getSmartRequestData());
         }
-        this.mergeUnknownFields(other.getUnknownFields());
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
         return this;
       }
-      
+
+      @java.lang.Override
       public final boolean isInitialized() {
         if (!hasHeader()) {
-          
           return false;
         }
         if (!getHeader().isInitialized()) {
-          
           return false;
         }
         if (hasRequestData()) {
           if (!getRequestData().isInitialized()) {
-            
             return false;
           }
         }
         if (hasSmartRequestData()) {
           if (!getSmartRequestData().isInitialized()) {
-            
             return false;
           }
         }
         return true;
       }
-      
+
+      @java.lang.Override
       public Builder mergeFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder(
-            this.getUnknownFields());
-        while (true) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              this.setUnknownFields(unknownFields.build());
-              onChanged();
-              return this;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                this.setUnknownFields(unknownFields.build());
-                onChanged();
-                return this;
-              }
-              break;
-            }
-            case 10: {
-              se.locutus.proto.Messages.RequestHeader.Builder subBuilder = se.locutus.proto.Messages.RequestHeader.newBuilder();
-              if (hasHeader()) {
-                subBuilder.mergeFrom(getHeader());
-              }
-              input.readMessage(subBuilder, extensionRegistry);
-              setHeader(subBuilder.buildPartial());
-              break;
-            }
-            case 18: {
-              se.locutus.proto.Messages.RequestData.Builder subBuilder = se.locutus.proto.Messages.RequestData.newBuilder();
-              if (hasRequestData()) {
-                subBuilder.mergeFrom(getRequestData());
-              }
-              input.readMessage(subBuilder, extensionRegistry);
-              setRequestData(subBuilder.buildPartial());
-              break;
-            }
-            case 26: {
-              se.poochoo.proto.Messages.SmartRequest.Builder subBuilder = se.poochoo.proto.Messages.SmartRequest.newBuilder();
-              if (hasSmartRequestData()) {
-                subBuilder.mergeFrom(getSmartRequestData());
-              }
-              input.readMessage(subBuilder, extensionRegistry);
-              setSmartRequestData(subBuilder.buildPartial());
-              break;
-            }
+        se.locutus.proto.Messages.RequestDataWrapper parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (se.locutus.proto.Messages.RequestDataWrapper) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
           }
         }
+        return this;
       }
-      
       private int bitField0_;
-      
-      // required .locutus.RequestHeader header = 1;
-      private se.locutus.proto.Messages.RequestHeader header_ = se.locutus.proto.Messages.RequestHeader.getDefaultInstance();
-      private com.google.protobuf.SingleFieldBuilder<
+
+      private se.locutus.proto.Messages.RequestHeader header_ = null;
+      private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.proto.Messages.RequestHeader, se.locutus.proto.Messages.RequestHeader.Builder, se.locutus.proto.Messages.RequestHeaderOrBuilder> headerBuilder_;
+      /**
+       * <code>required .locutus.RequestHeader header = 1;</code>
+       */
       public boolean hasHeader() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
+      /**
+       * <code>required .locutus.RequestHeader header = 1;</code>
+       */
       public se.locutus.proto.Messages.RequestHeader getHeader() {
         if (headerBuilder_ == null) {
-          return header_;
+          return header_ == null ? se.locutus.proto.Messages.RequestHeader.getDefaultInstance() : header_;
         } else {
           return headerBuilder_.getMessage();
         }
       }
+      /**
+       * <code>required .locutus.RequestHeader header = 1;</code>
+       */
       public Builder setHeader(se.locutus.proto.Messages.RequestHeader value) {
         if (headerBuilder_ == null) {
           if (value == null) {
@@ -3824,6 +5818,9 @@ public final class Messages {
         bitField0_ |= 0x00000001;
         return this;
       }
+      /**
+       * <code>required .locutus.RequestHeader header = 1;</code>
+       */
       public Builder setHeader(
           se.locutus.proto.Messages.RequestHeader.Builder builderForValue) {
         if (headerBuilder_ == null) {
@@ -3835,9 +5832,13 @@ public final class Messages {
         bitField0_ |= 0x00000001;
         return this;
       }
+      /**
+       * <code>required .locutus.RequestHeader header = 1;</code>
+       */
       public Builder mergeHeader(se.locutus.proto.Messages.RequestHeader value) {
         if (headerBuilder_ == null) {
           if (((bitField0_ & 0x00000001) == 0x00000001) &&
+              header_ != null &&
               header_ != se.locutus.proto.Messages.RequestHeader.getDefaultInstance()) {
             header_ =
               se.locutus.proto.Messages.RequestHeader.newBuilder(header_).mergeFrom(value).buildPartial();
@@ -3851,9 +5852,12 @@ public final class Messages {
         bitField0_ |= 0x00000001;
         return this;
       }
+      /**
+       * <code>required .locutus.RequestHeader header = 1;</code>
+       */
       public Builder clearHeader() {
         if (headerBuilder_ == null) {
-          header_ = se.locutus.proto.Messages.RequestHeader.getDefaultInstance();
+          header_ = null;
           onChanged();
         } else {
           headerBuilder_.clear();
@@ -3861,46 +5865,64 @@ public final class Messages {
         bitField0_ = (bitField0_ & ~0x00000001);
         return this;
       }
+      /**
+       * <code>required .locutus.RequestHeader header = 1;</code>
+       */
       public se.locutus.proto.Messages.RequestHeader.Builder getHeaderBuilder() {
         bitField0_ |= 0x00000001;
         onChanged();
         return getHeaderFieldBuilder().getBuilder();
       }
+      /**
+       * <code>required .locutus.RequestHeader header = 1;</code>
+       */
       public se.locutus.proto.Messages.RequestHeaderOrBuilder getHeaderOrBuilder() {
         if (headerBuilder_ != null) {
           return headerBuilder_.getMessageOrBuilder();
         } else {
-          return header_;
+          return header_ == null ?
+              se.locutus.proto.Messages.RequestHeader.getDefaultInstance() : header_;
         }
       }
-      private com.google.protobuf.SingleFieldBuilder<
+      /**
+       * <code>required .locutus.RequestHeader header = 1;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.proto.Messages.RequestHeader, se.locutus.proto.Messages.RequestHeader.Builder, se.locutus.proto.Messages.RequestHeaderOrBuilder> 
           getHeaderFieldBuilder() {
         if (headerBuilder_ == null) {
-          headerBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+          headerBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
               se.locutus.proto.Messages.RequestHeader, se.locutus.proto.Messages.RequestHeader.Builder, se.locutus.proto.Messages.RequestHeaderOrBuilder>(
-                  header_,
+                  getHeader(),
                   getParentForChildren(),
                   isClean());
           header_ = null;
         }
         return headerBuilder_;
       }
-      
-      // optional .locutus.RequestData requestData = 2;
-      private se.locutus.proto.Messages.RequestData requestData_ = se.locutus.proto.Messages.RequestData.getDefaultInstance();
-      private com.google.protobuf.SingleFieldBuilder<
+
+      private se.locutus.proto.Messages.RequestData requestData_ = null;
+      private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.proto.Messages.RequestData, se.locutus.proto.Messages.RequestData.Builder, se.locutus.proto.Messages.RequestDataOrBuilder> requestDataBuilder_;
+      /**
+       * <code>optional .locutus.RequestData requestData = 2;</code>
+       */
       public boolean hasRequestData() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
+      /**
+       * <code>optional .locutus.RequestData requestData = 2;</code>
+       */
       public se.locutus.proto.Messages.RequestData getRequestData() {
         if (requestDataBuilder_ == null) {
-          return requestData_;
+          return requestData_ == null ? se.locutus.proto.Messages.RequestData.getDefaultInstance() : requestData_;
         } else {
           return requestDataBuilder_.getMessage();
         }
       }
+      /**
+       * <code>optional .locutus.RequestData requestData = 2;</code>
+       */
       public Builder setRequestData(se.locutus.proto.Messages.RequestData value) {
         if (requestDataBuilder_ == null) {
           if (value == null) {
@@ -3914,6 +5936,9 @@ public final class Messages {
         bitField0_ |= 0x00000002;
         return this;
       }
+      /**
+       * <code>optional .locutus.RequestData requestData = 2;</code>
+       */
       public Builder setRequestData(
           se.locutus.proto.Messages.RequestData.Builder builderForValue) {
         if (requestDataBuilder_ == null) {
@@ -3925,9 +5950,13 @@ public final class Messages {
         bitField0_ |= 0x00000002;
         return this;
       }
+      /**
+       * <code>optional .locutus.RequestData requestData = 2;</code>
+       */
       public Builder mergeRequestData(se.locutus.proto.Messages.RequestData value) {
         if (requestDataBuilder_ == null) {
           if (((bitField0_ & 0x00000002) == 0x00000002) &&
+              requestData_ != null &&
               requestData_ != se.locutus.proto.Messages.RequestData.getDefaultInstance()) {
             requestData_ =
               se.locutus.proto.Messages.RequestData.newBuilder(requestData_).mergeFrom(value).buildPartial();
@@ -3941,9 +5970,12 @@ public final class Messages {
         bitField0_ |= 0x00000002;
         return this;
       }
+      /**
+       * <code>optional .locutus.RequestData requestData = 2;</code>
+       */
       public Builder clearRequestData() {
         if (requestDataBuilder_ == null) {
-          requestData_ = se.locutus.proto.Messages.RequestData.getDefaultInstance();
+          requestData_ = null;
           onChanged();
         } else {
           requestDataBuilder_.clear();
@@ -3951,46 +5983,64 @@ public final class Messages {
         bitField0_ = (bitField0_ & ~0x00000002);
         return this;
       }
+      /**
+       * <code>optional .locutus.RequestData requestData = 2;</code>
+       */
       public se.locutus.proto.Messages.RequestData.Builder getRequestDataBuilder() {
         bitField0_ |= 0x00000002;
         onChanged();
         return getRequestDataFieldBuilder().getBuilder();
       }
+      /**
+       * <code>optional .locutus.RequestData requestData = 2;</code>
+       */
       public se.locutus.proto.Messages.RequestDataOrBuilder getRequestDataOrBuilder() {
         if (requestDataBuilder_ != null) {
           return requestDataBuilder_.getMessageOrBuilder();
         } else {
-          return requestData_;
+          return requestData_ == null ?
+              se.locutus.proto.Messages.RequestData.getDefaultInstance() : requestData_;
         }
       }
-      private com.google.protobuf.SingleFieldBuilder<
+      /**
+       * <code>optional .locutus.RequestData requestData = 2;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.proto.Messages.RequestData, se.locutus.proto.Messages.RequestData.Builder, se.locutus.proto.Messages.RequestDataOrBuilder> 
           getRequestDataFieldBuilder() {
         if (requestDataBuilder_ == null) {
-          requestDataBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+          requestDataBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
               se.locutus.proto.Messages.RequestData, se.locutus.proto.Messages.RequestData.Builder, se.locutus.proto.Messages.RequestDataOrBuilder>(
-                  requestData_,
+                  getRequestData(),
                   getParentForChildren(),
                   isClean());
           requestData_ = null;
         }
         return requestDataBuilder_;
       }
-      
-      // optional .poochoo.SmartRequest smartRequestData = 3;
-      private se.poochoo.proto.Messages.SmartRequest smartRequestData_ = se.poochoo.proto.Messages.SmartRequest.getDefaultInstance();
-      private com.google.protobuf.SingleFieldBuilder<
+
+      private se.poochoo.proto.Messages.SmartRequest smartRequestData_ = null;
+      private com.google.protobuf.SingleFieldBuilderV3<
           se.poochoo.proto.Messages.SmartRequest, se.poochoo.proto.Messages.SmartRequest.Builder, se.poochoo.proto.Messages.SmartRequestOrBuilder> smartRequestDataBuilder_;
+      /**
+       * <code>optional .poochoo.SmartRequest smartRequestData = 3;</code>
+       */
       public boolean hasSmartRequestData() {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
+      /**
+       * <code>optional .poochoo.SmartRequest smartRequestData = 3;</code>
+       */
       public se.poochoo.proto.Messages.SmartRequest getSmartRequestData() {
         if (smartRequestDataBuilder_ == null) {
-          return smartRequestData_;
+          return smartRequestData_ == null ? se.poochoo.proto.Messages.SmartRequest.getDefaultInstance() : smartRequestData_;
         } else {
           return smartRequestDataBuilder_.getMessage();
         }
       }
+      /**
+       * <code>optional .poochoo.SmartRequest smartRequestData = 3;</code>
+       */
       public Builder setSmartRequestData(se.poochoo.proto.Messages.SmartRequest value) {
         if (smartRequestDataBuilder_ == null) {
           if (value == null) {
@@ -4004,6 +6054,9 @@ public final class Messages {
         bitField0_ |= 0x00000004;
         return this;
       }
+      /**
+       * <code>optional .poochoo.SmartRequest smartRequestData = 3;</code>
+       */
       public Builder setSmartRequestData(
           se.poochoo.proto.Messages.SmartRequest.Builder builderForValue) {
         if (smartRequestDataBuilder_ == null) {
@@ -4015,9 +6068,13 @@ public final class Messages {
         bitField0_ |= 0x00000004;
         return this;
       }
+      /**
+       * <code>optional .poochoo.SmartRequest smartRequestData = 3;</code>
+       */
       public Builder mergeSmartRequestData(se.poochoo.proto.Messages.SmartRequest value) {
         if (smartRequestDataBuilder_ == null) {
           if (((bitField0_ & 0x00000004) == 0x00000004) &&
+              smartRequestData_ != null &&
               smartRequestData_ != se.poochoo.proto.Messages.SmartRequest.getDefaultInstance()) {
             smartRequestData_ =
               se.poochoo.proto.Messages.SmartRequest.newBuilder(smartRequestData_).mergeFrom(value).buildPartial();
@@ -4031,9 +6088,12 @@ public final class Messages {
         bitField0_ |= 0x00000004;
         return this;
       }
+      /**
+       * <code>optional .poochoo.SmartRequest smartRequestData = 3;</code>
+       */
       public Builder clearSmartRequestData() {
         if (smartRequestDataBuilder_ == null) {
-          smartRequestData_ = se.poochoo.proto.Messages.SmartRequest.getDefaultInstance();
+          smartRequestData_ = null;
           onChanged();
         } else {
           smartRequestDataBuilder_.clear();
@@ -4041,74 +6101,125 @@ public final class Messages {
         bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
+      /**
+       * <code>optional .poochoo.SmartRequest smartRequestData = 3;</code>
+       */
       public se.poochoo.proto.Messages.SmartRequest.Builder getSmartRequestDataBuilder() {
         bitField0_ |= 0x00000004;
         onChanged();
         return getSmartRequestDataFieldBuilder().getBuilder();
       }
+      /**
+       * <code>optional .poochoo.SmartRequest smartRequestData = 3;</code>
+       */
       public se.poochoo.proto.Messages.SmartRequestOrBuilder getSmartRequestDataOrBuilder() {
         if (smartRequestDataBuilder_ != null) {
           return smartRequestDataBuilder_.getMessageOrBuilder();
         } else {
-          return smartRequestData_;
+          return smartRequestData_ == null ?
+              se.poochoo.proto.Messages.SmartRequest.getDefaultInstance() : smartRequestData_;
         }
       }
-      private com.google.protobuf.SingleFieldBuilder<
+      /**
+       * <code>optional .poochoo.SmartRequest smartRequestData = 3;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
           se.poochoo.proto.Messages.SmartRequest, se.poochoo.proto.Messages.SmartRequest.Builder, se.poochoo.proto.Messages.SmartRequestOrBuilder> 
           getSmartRequestDataFieldBuilder() {
         if (smartRequestDataBuilder_ == null) {
-          smartRequestDataBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+          smartRequestDataBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
               se.poochoo.proto.Messages.SmartRequest, se.poochoo.proto.Messages.SmartRequest.Builder, se.poochoo.proto.Messages.SmartRequestOrBuilder>(
-                  smartRequestData_,
+                  getSmartRequestData(),
                   getParentForChildren(),
                   isClean());
           smartRequestData_ = null;
         }
         return smartRequestDataBuilder_;
       }
-      
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
       // @@protoc_insertion_point(builder_scope:locutus.RequestDataWrapper)
     }
-    
-    static {
-      defaultInstance = new RequestDataWrapper(true);
-      defaultInstance.initFields();
-    }
-    
+
     // @@protoc_insertion_point(class_scope:locutus.RequestDataWrapper)
+    private static final se.locutus.proto.Messages.RequestDataWrapper DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new se.locutus.proto.Messages.RequestDataWrapper();
+    }
+
+    public static se.locutus.proto.Messages.RequestDataWrapper getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    @java.lang.Deprecated public static final com.google.protobuf.Parser<RequestDataWrapper>
+        PARSER = new com.google.protobuf.AbstractParser<RequestDataWrapper>() {
+      @java.lang.Override
+      public RequestDataWrapper parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new RequestDataWrapper(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<RequestDataWrapper> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<RequestDataWrapper> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public se.locutus.proto.Messages.RequestDataWrapper getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
   }
-  
-  private static com.google.protobuf.Descriptors.Descriptor
+
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_locutus_RequestHeader_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_locutus_RequestHeader_fieldAccessorTable;
-  private static com.google.protobuf.Descriptors.Descriptor
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_locutus_RequestData_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_locutus_RequestData_fieldAccessorTable;
-  private static com.google.protobuf.Descriptors.Descriptor
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_locutus_Deviation_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_locutus_Deviation_fieldAccessorTable;
-  private static com.google.protobuf.Descriptors.Descriptor
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_locutus_ResponseData_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_locutus_ResponseData_fieldAccessorTable;
-  private static com.google.protobuf.Descriptors.Descriptor
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_locutus_RequestDataWrapper_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_locutus_RequestDataWrapper_fieldAccessorTable;
-  
+
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
     return descriptor;
   }
-  private static com.google.protobuf.Descriptors.FileDescriptor
+  private static  com.google.protobuf.Descriptors.FileDescriptor
       descriptor;
   static {
     java.lang.String[] descriptorData = {
@@ -4121,7 +6232,7 @@ public final class Messages {
       "DeparturesOnly\030\006 \001(\010\022\034\n\024textToSpeachLang" +
       "uage\030\007 \001(\t\022\025\n\rsecondsCutoff\030\010 \001(\005\022\022\n\nmet" +
       "roIndex\030\t \001(\005\022\022\n\ndepartures\030\n \001(\t\022\021\n\tdev" +
-      "iatons\030\013 \001(\010\":\n\tDeviation\022\013\n\003key\030\001 \002(\t\022\017",
+      "iatons\030\013 \001(\010\":\n\tDeviation\022\013\n\003key\030\001 \002(\t\022\017" +
       "\n\007message\030\002 \002(\t\022\017\n\007expires\030\003 \002(\006\"\270\001\n\014Res" +
       "ponseData\022\n\n\002id\030\001 \002(\005\022\r\n\005line1\030\002 \001(\t\022\r\n\005" +
       "line2\030\003 \001(\t\022\017\n\007minutes\030\004 \001(\t\022\023\n\013idleMess" +
@@ -4131,64 +6242,55 @@ public final class Messages {
       "er\022&\n\006header\030\001 \002(\0132\026.locutus.RequestHead" +
       "er\022)\n\013requestData\030\002 \001(\0132\024.locutus.Reques" +
       "tData\022/\n\020smartRequestData\030\003 \001(\0132\025.poocho" +
-      "o.SmartRequest*2\n\013RequestType\022\016\n\nDEPARTU",
+      "o.SmartRequest*2\n\013RequestType\022\016\n\nDEPARTU" +
       "RES\020\001\022\t\n\005METRO\020\002\022\010\n\004PING\020\003B\034\n\020se.locutus" +
       ".protoB\010Messages"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
-      new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
-        public com.google.protobuf.ExtensionRegistry assignDescriptors(
-            com.google.protobuf.Descriptors.FileDescriptor root) {
-          descriptor = root;
-          internal_static_locutus_RequestHeader_descriptor =
-            getDescriptor().getMessageTypes().get(0);
-          internal_static_locutus_RequestHeader_fieldAccessorTable = new
-            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-              internal_static_locutus_RequestHeader_descriptor,
-              new java.lang.String[] { "SourceAddress", "SourcePort", },
-              se.locutus.proto.Messages.RequestHeader.class,
-              se.locutus.proto.Messages.RequestHeader.Builder.class);
-          internal_static_locutus_RequestData_descriptor =
-            getDescriptor().getMessageTypes().get(1);
-          internal_static_locutus_RequestData_fieldAccessorTable = new
-            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-              internal_static_locutus_RequestData_descriptor,
-              new java.lang.String[] { "Api", "Id", "RequestType", "SiteId", "ShortFormat", "RealtimeDeparturesOnly", "TextToSpeachLanguage", "SecondsCutoff", "MetroIndex", "Departures", "Deviatons", },
-              se.locutus.proto.Messages.RequestData.class,
-              se.locutus.proto.Messages.RequestData.Builder.class);
-          internal_static_locutus_Deviation_descriptor =
-            getDescriptor().getMessageTypes().get(2);
-          internal_static_locutus_Deviation_fieldAccessorTable = new
-            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-              internal_static_locutus_Deviation_descriptor,
-              new java.lang.String[] { "Key", "Message", "Expires", },
-              se.locutus.proto.Messages.Deviation.class,
-              se.locutus.proto.Messages.Deviation.Builder.class);
-          internal_static_locutus_ResponseData_descriptor =
-            getDescriptor().getMessageTypes().get(3);
-          internal_static_locutus_ResponseData_fieldAccessorTable = new
-            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-              internal_static_locutus_ResponseData_descriptor,
-              new java.lang.String[] { "Id", "Line1", "Line2", "Minutes", "IdleMessage", "Url", "Departures", "Deviations", "Seconds", },
-              se.locutus.proto.Messages.ResponseData.class,
-              se.locutus.proto.Messages.ResponseData.Builder.class);
-          internal_static_locutus_RequestDataWrapper_descriptor =
-            getDescriptor().getMessageTypes().get(4);
-          internal_static_locutus_RequestDataWrapper_fieldAccessorTable = new
-            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-              internal_static_locutus_RequestDataWrapper_descriptor,
-              new java.lang.String[] { "Header", "RequestData", "SmartRequestData", },
-              se.locutus.proto.Messages.RequestDataWrapper.class,
-              se.locutus.proto.Messages.RequestDataWrapper.Builder.class);
-          return null;
-        }
-      };
+        new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
+          public com.google.protobuf.ExtensionRegistry assignDescriptors(
+              com.google.protobuf.Descriptors.FileDescriptor root) {
+            descriptor = root;
+            return null;
+          }
+        };
     com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
         new com.google.protobuf.Descriptors.FileDescriptor[] {
           se.poochoo.proto.Messages.getDescriptor(),
         }, assigner);
+    internal_static_locutus_RequestHeader_descriptor =
+      getDescriptor().getMessageTypes().get(0);
+    internal_static_locutus_RequestHeader_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_locutus_RequestHeader_descriptor,
+        new java.lang.String[] { "SourceAddress", "SourcePort", });
+    internal_static_locutus_RequestData_descriptor =
+      getDescriptor().getMessageTypes().get(1);
+    internal_static_locutus_RequestData_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_locutus_RequestData_descriptor,
+        new java.lang.String[] { "Api", "Id", "RequestType", "SiteId", "ShortFormat", "RealtimeDeparturesOnly", "TextToSpeachLanguage", "SecondsCutoff", "MetroIndex", "Departures", "Deviatons", });
+    internal_static_locutus_Deviation_descriptor =
+      getDescriptor().getMessageTypes().get(2);
+    internal_static_locutus_Deviation_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_locutus_Deviation_descriptor,
+        new java.lang.String[] { "Key", "Message", "Expires", });
+    internal_static_locutus_ResponseData_descriptor =
+      getDescriptor().getMessageTypes().get(3);
+    internal_static_locutus_ResponseData_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_locutus_ResponseData_descriptor,
+        new java.lang.String[] { "Id", "Line1", "Line2", "Minutes", "IdleMessage", "Url", "Departures", "Deviations", "Seconds", });
+    internal_static_locutus_RequestDataWrapper_descriptor =
+      getDescriptor().getMessageTypes().get(4);
+    internal_static_locutus_RequestDataWrapper_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_locutus_RequestDataWrapper_descriptor,
+        new java.lang.String[] { "Header", "RequestData", "SmartRequestData", });
+    se.poochoo.proto.Messages.getDescriptor();
   }
-  
+
   // @@protoc_insertion_point(outer_class_scope)
 }

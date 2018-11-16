@@ -16,6 +16,7 @@ import com.google.common.base.Throwables;
 import com.google.inject.Inject;
 import com.google.inject.Provider;
 import com.google.protobuf.GeneratedMessage;
+import com.google.protobuf.GeneratedMessageV3;
 import com.google.protobuf.InvalidProtocolBufferException;
 import com.googlecode.protobuf.format.JsonFormat;
 
@@ -30,7 +31,7 @@ public class SmartRequestProviders {
     return output.toByteArray();
   }
 
-  private static GeneratedMessage tryParse(byte[] data) {
+  private static GeneratedMessageV3 tryParse(byte[] data) {
     try {
       return SmartRequest.parseFrom(data);
     } catch (InvalidProtocolBufferException e) {
@@ -43,12 +44,12 @@ public class SmartRequestProviders {
     }
   }
 
-  public static class GenericMessageProvider implements Provider<GeneratedMessage> {
+  public static class GenericMessageProvider implements Provider<GeneratedMessageV3> {
     @Inject
     private HttpServletRequest request;
     
     @Override
-    public GeneratedMessage get() {
+    public GeneratedMessageV3 get() {
       SmartRequest smartRequest = QueryParametersToRequestMessage.manuallyCreate(request);
       if (smartRequest != null) {
         return smartRequest;
@@ -81,7 +82,7 @@ public class SmartRequestProviders {
   public static class SmartRequestProvider implements Provider<SmartRequest> {
     @Inject
     @RequestMessage
-    private GeneratedMessage request;
+    private GeneratedMessageV3 request;
 
     @Override
     public SmartRequest get() {

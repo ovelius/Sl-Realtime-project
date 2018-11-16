@@ -14,18 +14,19 @@ import com.google.inject.Scopes;
 import com.google.inject.TypeLiteral;
 import com.google.inject.servlet.RequestScoped;
 import com.google.protobuf.GeneratedMessage;
+import com.google.protobuf.GeneratedMessageV3;
 
 public class PooChooModule extends AbstractModule {
   @Override
   protected void configure() {
-    bind(Key.get(GeneratedMessage.class, RequestMessage.class))
+    bind(Key.get(GeneratedMessageV3.class, RequestMessage.class))
         .toProvider(SmartRequestProviders.GenericMessageProvider.class)
         .in(RequestScoped.class);
     bind(SmartRequest.class).toProvider(
         SmartRequestProviders.SmartRequestProvider.class)
         .in(RequestScoped.class);;
     bind(RequestDistanceCache.class).in(RequestScoped.class);
-    bind(GeneratedMessage.class).toProvider(
+    bind(GeneratedMessageV3.class).toProvider(
         SmartResponseProvider.class);
 
     bind(Autocomplete.class).in(Scopes.SINGLETON);

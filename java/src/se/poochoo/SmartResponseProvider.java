@@ -12,8 +12,9 @@ import com.google.inject.Inject;
 import com.google.inject.Provider;
 import com.google.inject.servlet.RequestParameters;
 import com.google.protobuf.GeneratedMessage;
+import com.google.protobuf.GeneratedMessageV3;
 
-public class SmartResponseProvider implements Provider<GeneratedMessage> {
+public class SmartResponseProvider implements Provider<GeneratedMessageV3> {
 
   @Inject
   private SmartRequestHandler handler;
@@ -21,14 +22,14 @@ public class SmartResponseProvider implements Provider<GeneratedMessage> {
   private UserFeedbackHandler userFeedbackHandler;
   @Inject
   @RequestMessage
-  private Provider<GeneratedMessage> requestProvider;
+  private Provider<GeneratedMessageV3> requestProvider;
   
   @Inject
   SmartResponseProvider() {}
 
   @Override
-  public GeneratedMessage get() {
-    GeneratedMessage request = requestProvider.get();
+  public GeneratedMessageV3 get() {
+	  GeneratedMessageV3 request = requestProvider.get();
     if (request instanceof SmartRequest) {
       return handler.handle((SmartRequest) request);
     } else if (request instanceof UserFeedbackRequest) {
