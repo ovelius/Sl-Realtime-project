@@ -20,21 +20,20 @@ import com.google.common.base.Stopwatch;
 
 public class UdpTransportMain extends Thread {
   public static final int LISTEN_PORT = 1194 + 1; // For transition.
-  private static final int THREAD_COUNT = 30;
   private final UdpProtoSocket udpTransport;
   private final List<RPCRemote> registeredHandlers;
   private final ExecutorService executorService;
   private boolean running = false;
 
   public UdpTransportMain() throws SocketException {
-    this(THREAD_COUNT, LISTEN_PORT, Executors.newSingleThreadExecutor());
+    this(LISTEN_PORT, Executors.newSingleThreadExecutor());
   }
 
   public UdpTransportMain(ExecutorService executorService) throws SocketException {
-    this(THREAD_COUNT, LISTEN_PORT, executorService);
+    this(LISTEN_PORT, executorService);
   }
 
-  public UdpTransportMain(int thread_count, int listen_port, ExecutorService executorService) throws SocketException {
+  public UdpTransportMain(int listen_port, ExecutorService executorService) throws SocketException {
     this.executorService = executorService;
     udpTransport = new UdpProtoSocket(listen_port);
     registeredHandlers = new ArrayList<RPCRemote>();

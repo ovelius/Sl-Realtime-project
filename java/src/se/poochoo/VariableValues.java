@@ -49,6 +49,7 @@ public class VariableValues {
     SCORE_DEPARTURE_COUNT(VariableType.SCORE, 100, "Score for having DEPARTURE_COUNT_BASE departures or more"),
 
     HTTP_RETRIES(VariableType.INTEGER, 3, "How many times to retry loading HTTP data for all connections"),
+    CACHE_TIME_NO_DEPARTURES(VariableType.INTEGER, 120, "How many seconds to cache stop data without departures"),
 
     LEGACY_MAX_LINE1_LENGTH(VariableType.INTEGER, 25, "The maximum length of the first line in the legacy widget"),
 

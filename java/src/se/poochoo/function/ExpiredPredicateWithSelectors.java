@@ -6,6 +6,8 @@ import java.util.List;
 
 import se.locutus.departuredata.DepartureData;
 import se.locutus.departuredata.StopDepartureData;
+import se.poochoo.VariableValues;
+import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
 
 import com.google.common.base.Predicate;
@@ -88,6 +90,12 @@ public class ExpiredPredicateWithSelectors implements Predicate<StopDepartureDat
     if (data.getCreateTime().plus(REQUIRE_REFRESH_TIME)
         .isBefore(now)) {
       // Very very old, require refresh.
+      return true;
+    }
+    if (data.getDepartureData().isEmpty() &&
+        data.getCreateTime().plus(Duration.ofSeconds(
+            VariableValues.getCurrentScoreFor(Variable.CACHE_TIME_NO_DEPARTURES)))
+            .isBefore(now)) {
       return true;
     }
     if (!requiredFresh.isEmpty()) {

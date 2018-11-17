@@ -22,7 +22,7 @@ public class UdpTransportMainTest extends UdpProtoSocketTest {
   @Before
   public void setUp() throws Exception {
     super.setUp();
-    udpTransportMain = new UdpTransportMain(20, UdpTransportMain.LISTEN_PORT, Executors.newSingleThreadExecutor());
+    udpTransportMain = new UdpTransportMain(UdpTransportMain.LISTEN_PORT, Executors.newSingleThreadExecutor());
     udpTransportMain.registerHandlersAndStart(new DepartureRPC());
   }
 

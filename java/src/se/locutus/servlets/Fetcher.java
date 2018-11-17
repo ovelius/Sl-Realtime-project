@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.net.SocketException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
 
 import javax.servlet.ServletException;
@@ -20,6 +21,7 @@ import se.locutus.udp.UdpTransportMain;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
 
+import com.google.common.base.Preconditions;
 import com.google.common.base.Stopwatch;
 import com.google.common.base.Throwables;
 import com.google.inject.Inject;
@@ -27,6 +29,7 @@ import com.google.inject.Injector;
 import com.google.inject.Provider;
 import com.google.inject.Singleton;
 import com.google.protobuf.GeneratedMessage;
+import com.google.protobuf.GeneratedMessageV3;
 import com.googlecode.protobuf.format.JsonFormat;
 
 /**
@@ -43,7 +46,9 @@ public class Fetcher extends HttpServlet {
 
   private final RpcBundle rpcBundle;
   @Inject
-  private Provider<GeneratedMessage> responseProvider;
+  private Provider<GeneratedMessageV3> responseProvider;
+  @Inject
+  private ExecutorService executorService;
 
 
   public static ArrayList<RPCRemote> getRPCs() {
@@ -62,12 +67,13 @@ public class Fetcher extends HttpServlet {
         injector.getInstance(MessageRPC.class),
         injector.getInstance(MetroRPC.class),
         injector.getInstance(DepartureRPC.class));
+    executorService = injector.getInstance(ExecutorService.class);
 
     if (udpTransport != null) {
       udpTransport.shutdown();
     }
     try {
-      udpTransport = new UdpTransportMain();
+      udpTransport = new UdpTransportMain(Preconditions.checkNotNull(executorService));
       udpTransport.registerHandlersAndStart(rpcBundle);
     } catch (SocketException e) {
       Throwables.propagate(e);
@@ -122,7 +128,7 @@ public class Fetcher extends HttpServlet {
     String asciiData = request.getParameter("ascii");
     boolean asciiRequest = asciiData != null;
     boolean jsonRequest = CONTENT_TYPE_JSON.equals(request.getContentType());
-    GeneratedMessage responseMessage = responseProvider.get();
+    GeneratedMessageV3 responseMessage = responseProvider.get();
     watch.stop();
     Debug.printFormat(getClass(),
         "%s request served in %s ms ",

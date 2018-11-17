@@ -5,6 +5,7 @@ import java.time.Clock;
 import se.locutus.db.DatabaseConnectionModule;
 import se.locutus.servlets.Ajax;
 import se.locutus.servlets.Fetcher;
+import se.locutus.servlets.NgServlet;
 import se.locutus.servlets.PositionsServlet;
 import se.locutus.servlets.TripSerlvet;
 import se.poochoo.PooChooModule;
@@ -24,6 +25,7 @@ public class GuiceServletConfig extends GuiceServletContextListener {
       @Override
       protected void configureServlets() {
         serve("/F").with(Fetcher.class);
+        serve("/NG").with(NgServlet.class);
         serve("/P").with(PositionsServlet.class);
         serve("/T").with(TripSerlvet.class);
         serve("/Ajax").with(Ajax.class);

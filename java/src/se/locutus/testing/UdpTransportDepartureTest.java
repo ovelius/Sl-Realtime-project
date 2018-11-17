@@ -44,7 +44,7 @@ public class UdpTransportDepartureTest extends UdpProtoSocketTest {
   public void setUp() throws Exception {
     super.setUp();
     udpTransportMain = new UdpTransportMain(
-        20, UdpTransportMain.LISTEN_PORT, executorSerivce);
+        UdpTransportMain.LISTEN_PORT, executorSerivce);
     udpTransportMain.registerHandlersAndStart(departureRPC, metroRPC);
   }
 
