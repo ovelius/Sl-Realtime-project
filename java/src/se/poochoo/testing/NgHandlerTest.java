@@ -136,8 +136,10 @@ public class NgHandlerTest {
         .setLat(59.403469)
         .setLng(17.942594).build(), data.getAllDepaturesResponse().getStopData());
     assertEquals(Ng.DepartureData.newBuilder()
-        .setGroupOfLineId(12)
-        .setDirectionId(2124).build(), data.getAllDepaturesResponse().getDepatureData(0));
+        .setGroupOfLineId(87517774)
+        .setColor(-16776961)
+        .setCanonicalName("179 Sollentuna station")
+        .setDirectionId(1).build(), data.getAllDepaturesResponse().getDepatureData(0));
   }
   
   @Test 
