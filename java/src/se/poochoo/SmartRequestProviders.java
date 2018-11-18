@@ -21,7 +21,7 @@ import com.google.protobuf.InvalidProtocolBufferException;
 import com.googlecode.protobuf.format.JsonFormat;
 
 public class SmartRequestProviders {
-  private static byte[] readFully(InputStream input) throws IOException {
+  public static byte[] readFully(InputStream input) throws IOException {
     byte[] buffer = new byte[8192];
     int bytesRead;
     ByteArrayOutputStream output = new ByteArrayOutputStream();

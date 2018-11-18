@@ -3,9 +3,9 @@ package se.locutus;
 import java.time.Clock;
 
 import se.locutus.db.DatabaseConnectionModule;
+import se.locutus.ng.NgServlet;
 import se.locutus.servlets.Ajax;
 import se.locutus.servlets.Fetcher;
-import se.locutus.servlets.NgServlet;
 import se.locutus.servlets.PositionsServlet;
 import se.locutus.servlets.TripSerlvet;
 import se.poochoo.PooChooModule;
