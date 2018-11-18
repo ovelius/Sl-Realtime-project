@@ -58,16 +58,17 @@ public class GenericDataLoadingCache<K, V> {
 
   /**
    * Grab the lock for the key and try filling the cache by calling the Function.
-   * There is a small chance that the function will be called twice for the same key.
-   * There is also a small chance that data might be backfilled already when the lock is acquired.
    */
   private V lockAndLoad(K key, Predicate<V> expiredPredicate) throws InterruptedException {
     Lock lock = locks.get(key);
     if (lock == null) {
       lock = new ReentrantLock();
+      // Two calls on different threads might put two different lock objects here.
       locks.put(key, lock);
       Statistics.report(getClass(),"CacheCreatedLock");
       Debug.printFormat(getClass(), "Created lock for key %s", key);
+    } else {
+      Statistics.report(getClass(),"CacheUseExstingLock");
     }
     if (!lock.tryLock(lockTimeMs, TimeUnit.MILLISECONDS)) {
       Statistics.report(getClass(), "CacheLockTimeout");
