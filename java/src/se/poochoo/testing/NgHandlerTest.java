@@ -2,6 +2,8 @@ package se.poochoo.testing;
 
 import static org.junit.Assert.assertEquals;
 
+import org.junit.After;
+import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 
@@ -11,7 +13,10 @@ import com.google.inject.Inject;
 import se.locutus.ng.NgRequestHandler;
 import se.locutus.proto.Ng.ResponseData;
 import se.locutus.proto.Ng.ResponseHeader;
+import se.locutus.proto.Ng.StopData;
+import se.locutus.proto.Ng;
 import se.locutus.proto.Ng.DeparturesFilter;
+import se.locutus.proto.Ng.LineFilter;
 import se.locutus.proto.Ng.PingRequestResponse;
 import se.locutus.proto.Ng.RequestData;
 import se.locutus.proto.Ng.RequestHeader;
@@ -20,6 +25,7 @@ import se.locutus.proto.Ng.WidgetLoadResponseData;
 import se.locutus.testing.MockHttpServletRequest;
 import se.locutus.testing.util.PooChooTestModule;
 import se.locutus.testing.util.TestDataLoader;
+import se.locutus.util.Debug;
 
 public class NgHandlerTest {
   @Rule
@@ -28,9 +34,17 @@ public class NgHandlerTest {
   @Inject
   private TestDataLoader loader;
   @Inject
-  private MockHttpServletRequest request;
-  @Inject
   private NgRequestHandler handler;
+  
+  @Before
+  public void before() {
+    Debug.enable();
+  }
+  
+  @After
+  public void after() {
+    Debug.disable();
+  }
   
   @Test 
   public void testPingPong() throws Exception {
@@ -82,6 +96,96 @@ public class NgHandlerTest {
     
     assertEquals(expectedData, data);
   }
+  
+  @Test 
+  public void testLineFilterLoadBusLine() throws Exception {
+    loader.addResponseFile("./testdata/realtimedepartures1002-ng.json");
+    ResponseData expectedData = ResponseData.newBuilder()
+        .setResponseHeader(ResponseHeader.newBuilder().setId(99))
+        .setLoadResponse(WidgetLoadResponseData.newBuilder()
+            .setLine1("53 Cityterminalen")
+            .setMinutes("24 min.")
+            .setSeconds(1475)
+            .setColor(16711680)
+            .setLine2("53 Cityterminalen 21:51"))
+        .build();
+    ResponseData data = handler.handle(baseRequest()
+        .setStopDataRequest(StopDataRequest.newBuilder()
+            .setSiteId(9302L)
+            .setLineFilter(LineFilter.newBuilder()
+                .setGroupOfLineId(1694)
+                .setDirectionId(2)))
+        .build());
+    
+    assertEquals(expectedData, data);
+  }
+  
+
+  @Test 
+  public void testAllDeps() throws Exception {
+    loader.addResponseFile("./testdata/realtimedepartures9302-ng.json");
+    ResponseData data = handler.handle(baseRequest()
+        .setStopDataRequest(StopDataRequest.newBuilder()
+            .setSiteId(9302))
+        .build());
+    
+    assertEquals(10, data.getAllDepaturesResponse().getDepatureDataCount());
+    assertEquals(StopData.newBuilder()
+        .setCanonicalName("Kista (Stockholm)")
+        .setDisplayName("Kista")
+        .setLat(59.403469)
+        .setLng(17.942594).build(), data.getAllDepaturesResponse().getStopData());
+    assertEquals(Ng.DepartureData.newBuilder()
+        .setGroupOfLineId(12)
+        .setDirectionId(2124).build(), data.getAllDepaturesResponse().getDepatureData(0));
+  }
+  
+  @Test 
+  public void testLoadSubwayBothWays() throws Exception {
+    loader.addResponseFile("./testdata/realtimedepartures1002-ng.json");
+    
+    ResponseData expectedData1 = ResponseData.newBuilder()
+        .setResponseHeader(ResponseHeader.newBuilder().setId(99))
+        .setLoadResponse(WidgetLoadResponseData.newBuilder()
+            .setLine1("14 Fruängen")
+            .setMinutes("1 min")
+            .setSeconds(60)
+            .setColor(-65536)
+            .setLine2("13 Norsborg 6 min,  14 Fruängen 12 min"))
+        .build();
+    ResponseData data1 = handler.handle(baseRequest()
+        .setStopDataRequest(StopDataRequest.newBuilder()
+            .setSiteId(9302L)
+            .setLineFilter(LineFilter.newBuilder()
+                .setGroupOfLineId(220272046)
+                .setDirectionId(2)))
+        .build());
+    
+    assertEquals(expectedData1, data1);
+    
+
+    loader.addResponseFile("./testdata/realtimedepartures1002-ng.json");
+    ResponseData expectedData2 = ResponseData.newBuilder()
+        .setResponseHeader(ResponseHeader.newBuilder().setId(99))
+        .setLoadResponse(WidgetLoadResponseData.newBuilder()
+            .setLine1("14 Mörby centrum")
+            .setMinutes("4 min")
+            .setSeconds(240)
+            .setColor(-65536)
+            .setLine2("13 Ropsten 7 min,  14 Mörby centrum 12 min"))
+        .build();
+    ResponseData data2 = handler.handle(baseRequest()
+        .setStopDataRequest(StopDataRequest.newBuilder()
+            .setSiteId(9302L)
+            .setLineFilter(LineFilter.newBuilder()
+                .setGroupOfLineId(220272046)
+                .setDirectionId(1)))
+        .build());
+    
+    assertEquals(expectedData2, data2);
+  }
+  
+  
   
   private RequestData.Builder baseRequest() {
     return RequestData.newBuilder().setRequestHeader(

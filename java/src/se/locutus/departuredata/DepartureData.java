@@ -115,6 +115,16 @@ public class DepartureData {
 	}
 	throw new IllegalStateException("Metro with invalid group of line " + getGroupOfLine()); 
   }
+  
+  public int getGroupOfLineId() {
+    if (GroupOfLine != null && !GroupOfLine.equals("")) {
+      return GroupOfLine.hashCode();
+    }
+    if (LineNumber != null && !LineNumber.equals("")) {
+      return LineNumber.hashCode();
+    }
+    throw new IllegalStateException("Unable to determine GroupOfLineId of " + this);
+  }
 
   public Instant getTimeTabledDateTime() {
     return TimeTabledDateTime;

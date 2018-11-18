@@ -16,6 +16,7 @@ import java.util.concurrent.TimeUnit;
 import se.locutus.departuredata.DepartureData;
 import se.locutus.departuredata.StopSearchData;
 import se.locutus.departuredata.StopSearchData.SingleStopData;
+import se.locutus.proto.Ng.LineFilter;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.proto.Messages.DataSelector;
@@ -55,6 +56,25 @@ public class Functions {
           String.format("%s %s", data.getLineNumber(), data.getDestination()));
     }
   }
+  
+  /**
+   * Predicate for checking if a DepatureData matches a linefilter in terms of direction and
+   * group of line Id.
+   */
+  public static final class MatchesLineFilter implements Predicate<DepartureData> {
+    private final LineFilter lineFilter;
+    
+    public MatchesLineFilter(LineFilter lineFilter) {
+      this.lineFilter = lineFilter;
+    }
+  
+    @Override
+    public boolean apply(DepartureData data) {
+      return data.getGroupOfLineId() == this.lineFilter.getGroupOfLineId() &&
+          data.getJourneyDirection() == this.lineFilter.getDirectionId();
+    }
+  }
+  
 
   /**
    * Function that just grabs the hash from a DataSelector.
