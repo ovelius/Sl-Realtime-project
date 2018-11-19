@@ -5180,6 +5180,15 @@ public final class Messages {
      * <code>optional .poochoo.SmartRequest smartRequestData = 3;</code>
      */
     se.poochoo.proto.Messages.SmartRequestOrBuilder getSmartRequestDataOrBuilder();
+
+    /**
+     * <code>optional bytes customPayload = 4;</code>
+     */
+    boolean hasCustomPayload();
+    /**
+     * <code>optional bytes customPayload = 4;</code>
+     */
+    com.google.protobuf.ByteString getCustomPayload();
   }
   /**
    * Protobuf type {@code locutus.RequestDataWrapper}
@@ -5194,6 +5203,7 @@ public final class Messages {
       super(builder);
     }
     private RequestDataWrapper() {
+      customPayload_ = com.google.protobuf.ByteString.EMPTY;
     }
 
     @java.lang.Override
@@ -5257,6 +5267,11 @@ public final class Messages {
                 smartRequestData_ = subBuilder.buildPartial();
               }
               bitField0_ |= 0x00000004;
+              break;
+            }
+            case 34: {
+              bitField0_ |= 0x00000008;
+              customPayload_ = input.readBytes();
               break;
             }
             default: {
@@ -5355,6 +5370,21 @@ public final class Messages {
       return smartRequestData_ == null ? se.poochoo.proto.Messages.SmartRequest.getDefaultInstance() : smartRequestData_;
     }
 
+    public static final int CUSTOMPAYLOAD_FIELD_NUMBER = 4;
+    private com.google.protobuf.ByteString customPayload_;
+    /**
+     * <code>optional bytes customPayload = 4;</code>
+     */
+    public boolean hasCustomPayload() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional bytes customPayload = 4;</code>
+     */
+    public com.google.protobuf.ByteString getCustomPayload() {
+      return customPayload_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -5398,6 +5428,9 @@ public final class Messages {
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         output.writeMessage(3, getSmartRequestData());
       }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeBytes(4, customPayload_);
+      }
       unknownFields.writeTo(output);
     }
 
@@ -5418,6 +5451,10 @@ public final class Messages {
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(3, getSmartRequestData());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(4, customPayload_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -5450,6 +5487,11 @@ public final class Messages {
         result = result && getSmartRequestData()
             .equals(other.getSmartRequestData());
       }
+      result = result && (hasCustomPayload() == other.hasCustomPayload());
+      if (hasCustomPayload()) {
+        result = result && getCustomPayload()
+            .equals(other.getCustomPayload());
+      }
       result = result && unknownFields.equals(other.unknownFields);
       return result;
     }
@@ -5472,6 +5514,10 @@ public final class Messages {
       if (hasSmartRequestData()) {
         hash = (37 * hash) + SMARTREQUESTDATA_FIELD_NUMBER;
         hash = (53 * hash) + getSmartRequestData().hashCode();
+      }
+      if (hasCustomPayload()) {
+        hash = (37 * hash) + CUSTOMPAYLOAD_FIELD_NUMBER;
+        hash = (53 * hash) + getCustomPayload().hashCode();
       }
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
@@ -5627,6 +5673,8 @@ public final class Messages {
           smartRequestDataBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000004);
+        customPayload_ = com.google.protobuf.ByteString.EMPTY;
+        bitField0_ = (bitField0_ & ~0x00000008);
         return this;
       }
 
@@ -5679,6 +5727,10 @@ public final class Messages {
         } else {
           result.smartRequestData_ = smartRequestDataBuilder_.build();
         }
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.customPayload_ = customPayload_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -5736,6 +5788,9 @@ public final class Messages {
         }
         if (other.hasSmartRequestData()) {
           mergeSmartRequestData(other.getSmartRequestData());
+        }
+        if (other.hasCustomPayload()) {
+          setCustomPayload(other.getCustomPayload());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -6136,6 +6191,41 @@ public final class Messages {
         }
         return smartRequestDataBuilder_;
       }
+
+      private com.google.protobuf.ByteString customPayload_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>optional bytes customPayload = 4;</code>
+       */
+      public boolean hasCustomPayload() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional bytes customPayload = 4;</code>
+       */
+      public com.google.protobuf.ByteString getCustomPayload() {
+        return customPayload_;
+      }
+      /**
+       * <code>optional bytes customPayload = 4;</code>
+       */
+      public Builder setCustomPayload(com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000008;
+        customPayload_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional bytes customPayload = 4;</code>
+       */
+      public Builder clearCustomPayload() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        customPayload_ = getDefaultInstance().getCustomPayload();
+        onChanged();
+        return this;
+      }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
@@ -6238,13 +6328,13 @@ public final class Messages {
       "line2\030\003 \001(\t\022\017\n\007minutes\030\004 \001(\t\022\023\n\013idleMess" +
       "age\030\005 \001(\t\022\013\n\003url\030\006 \001(\t\022\022\n\ndepartures\030\007 \003" +
       "(\t\022&\n\ndeviations\030\010 \003(\0132\022.locutus.Deviati" +
-      "on\022\017\n\007seconds\030\t \001(\005\"\230\001\n\022RequestDataWrapp" +
+      "on\022\017\n\007seconds\030\t \001(\005\"\257\001\n\022RequestDataWrapp" +
       "er\022&\n\006header\030\001 \002(\0132\026.locutus.RequestHead" +
       "er\022)\n\013requestData\030\002 \001(\0132\024.locutus.Reques" +
       "tData\022/\n\020smartRequestData\030\003 \001(\0132\025.poocho" +
-      "o.SmartRequest*2\n\013RequestType\022\016\n\nDEPARTU" +
-      "RES\020\001\022\t\n\005METRO\020\002\022\010\n\004PING\020\003B\034\n\020se.locutus" +
-      ".protoB\010Messages"
+      "o.SmartRequest\022\025\n\rcustomPayload\030\004 \001(\014*2\n" +
+      "\013RequestType\022\016\n\nDEPARTURES\020\001\022\t\n\005METRO\020\002\022" +
+      "\010\n\004PING\020\003B\034\n\020se.locutus.protoB\010Messages"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -6288,7 +6378,7 @@ public final class Messages {
     internal_static_locutus_RequestDataWrapper_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_locutus_RequestDataWrapper_descriptor,
-        new java.lang.String[] { "Header", "RequestData", "SmartRequestData", });
+        new java.lang.String[] { "Header", "RequestData", "SmartRequestData", "CustomPayload", });
     se.poochoo.proto.Messages.getDescriptor();
   }
 

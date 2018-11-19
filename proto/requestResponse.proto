@@ -62,4 +62,5 @@ message RequestDataWrapper {
   required RequestHeader header = 1;
   optional RequestData requestData = 2;
   optional poochoo.SmartRequest smartRequestData = 3;
+  optional bytes customPayload = 4;
 }

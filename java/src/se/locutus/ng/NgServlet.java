@@ -17,6 +17,7 @@ import com.googlecode.protobuf.format.JsonFormat;
 
 import se.locutus.proto.Ng.ResponseData;
 import se.poochoo.SmartRequestProviders;
+import se.poochoo.Statistics;
 import se.locutus.proto.Ng.RequestData;
 
 /**
@@ -52,6 +53,7 @@ public class NgServlet extends HttpServlet {
 	  }
 	  ResponseData responseData = handler.handle(data);
 	  watch.stop();
+	  Statistics.reportApi(header);
 	  System.err.println("Got response " + responseData + " in " + watch.elapsed(TimeUnit.MILLISECONDS) + " millis");
 	  response.setContentType(BINARY_CONTENT);
 	  response.getOutputStream().write(responseData.toByteArray());	 

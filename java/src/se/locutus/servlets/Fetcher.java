@@ -17,6 +17,8 @@ import se.locutus.MessageRPC;
 import se.locutus.MetroRPC;
 import se.locutus.PositionRPC;
 import se.locutus.RPCRemote;
+import se.locutus.ng.NgRequestHandler;
+import se.locutus.udp.UdpNgTransportMain;
 import se.locutus.udp.UdpTransportMain;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
@@ -43,6 +45,7 @@ public class Fetcher extends HttpServlet {
   private static final long serialVersionUID = 1L;
   private static Fetcher mInstance;
   private static UdpTransportMain udpTransport;
+  private static UdpNgTransportMain udpNgTransport;
 
   private final RpcBundle rpcBundle;
   @Inject
@@ -72,9 +75,15 @@ public class Fetcher extends HttpServlet {
     if (udpTransport != null) {
       udpTransport.shutdown();
     }
+    if (udpNgTransport != null) {
+      udpNgTransport.shutdown();
+    }
     try {
       udpTransport = new UdpTransportMain(Preconditions.checkNotNull(executorService));
       udpTransport.registerHandlersAndStart(rpcBundle);
+      udpNgTransport = new UdpNgTransportMain(executorService,
+          injector.getInstance(NgRequestHandler.class));
+      udpNgTransport.start(20);
     } catch (SocketException e) {
       Throwables.propagate(e);
     }
@@ -83,6 +92,9 @@ public class Fetcher extends HttpServlet {
       public void run() {
         if (udpTransport != null) {
           udpTransport.shutdown();
+        }
+        if (udpNgTransport != null) {
+          udpNgTransport.shutdown();
         }
       }
     });
