@@ -6,14 +6,11 @@ import java.util.concurrent.TimeUnit;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import com.google.common.base.Stopwatch;
-import com.google.protobuf.TextFormat;
-import com.googlecode.protobuf.format.JsonFormat;
 
 import se.locutus.proto.Ng.ResponseData;
 import se.poochoo.SmartRequestProviders;
@@ -53,10 +50,10 @@ public class NgServlet extends HttpServlet {
 	  }
 	  ResponseData responseData = handler.handle(data);
 	  watch.stop();
-	  Statistics.reportApi(header);
 	  System.err.println("Got response " + responseData + " in " + watch.elapsed(TimeUnit.MILLISECONDS) + " millis");
 	  response.setContentType(BINARY_CONTENT);
 	  response.getOutputStream().write(responseData.toByteArray());	 
+	  Statistics.report(getClass(), "request_handled");
 	}
 
 }

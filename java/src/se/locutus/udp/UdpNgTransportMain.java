@@ -28,6 +28,7 @@ public class UdpNgTransportMain {
   }
   
   public void start(int taskCount) {
+    running = true;
     for (int i = 0; i < taskCount; i++) {
       Debug.printFormat(getClass(), "Starting RequestReponseTask");
       executorService.submit(new RequestReponseTask()); 
@@ -42,6 +43,7 @@ public class UdpNgTransportMain {
   private class RequestReponseTask implements Runnable {
     @Override
     public void run() {
+      Debug.printFormat(getClass(), "Running Request/Response task..");
       while (running) {
         try {
           executeRequest(udpTransport.getNextRequest());

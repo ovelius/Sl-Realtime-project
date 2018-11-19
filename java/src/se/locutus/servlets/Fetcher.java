@@ -83,7 +83,7 @@ public class Fetcher extends HttpServlet {
       udpTransport.registerHandlersAndStart(rpcBundle);
       udpNgTransport = new UdpNgTransportMain(executorService,
           injector.getInstance(NgRequestHandler.class));
-      udpNgTransport.start(20);
+      udpNgTransport.start(10);
     } catch (SocketException e) {
       Throwables.propagate(e);
     }
