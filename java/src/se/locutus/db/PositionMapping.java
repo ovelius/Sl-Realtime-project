@@ -206,7 +206,7 @@ public class PositionMapping {
 
   public void storeDepartures(List<DepartureData> departureData, NgAdapter adapter, Instant now) {
     Set<Ng.DepartureData> existing = Sets.newHashSet(this.getDeparturesNg());  
-    List<Ng.DepartureData> filteredDepartureData = new ArrayList<>();
+    Set<Ng.DepartureData> filteredDepartureData = Sets.newHashSet();
     
     for (DepartureData data : departureData) {
       Ng.DepartureData ngData = adapter.toProtoDepatureData(data);
