@@ -38,19 +38,17 @@ public final class NgRequestHandler {
   private final GenericDataLoadingCache<Integer, StopDepartureData> dataCache;
   private final DepartureDataExpiredPredicate departureDataExpired;
   private final DepartureDataComparator comparator;
-  private final Functions.SecondsUntilDepartureFunction secondsUntilDeparture;
-  private final ColorAdapter colorAdapter;
+  private final NgAdapter ngAdapter;
   private final PositionMappingProvider mappingProvider;
   
   @Inject
   public NgRequestHandler(GenericDataLoadingCache<Integer, StopDepartureData> dataCache,
       DepartureDataExpiredPredicate departureDataExpired, DepartureDataComparator comparator,
-      SecondsUntilDepartureFunction secondsUntilDeparture, ColorAdapter colorAdapter, PositionMappingProvider mappingProvider) {
+      NgAdapter ngAdapter, PositionMappingProvider mappingProvider) {
     this.dataCache = dataCache;
     this.departureDataExpired = departureDataExpired;
     this.comparator = comparator;
-    this.secondsUntilDeparture = secondsUntilDeparture;
-    this.colorAdapter = colorAdapter;
+    this.ngAdapter = ngAdapter;
     this.mappingProvider = mappingProvider;
   }
  
@@ -119,19 +117,10 @@ public final class NgRequestHandler {
     for (DepartureData data : depatureData.getDepartureData()) {
       int hash = Functions.DEPARTURE_DATA_HASH.apply(data); 
       if (!added.contains(hash)) {
-        builder.addDepatureData(toProtoDepatureData(data));
+        builder.addDepatureData(ngAdapter.toProtoDepatureData(data));
         added.add(hash);
       }
     }
-  }
-  
-  private Ng.DepartureData toProtoDepatureData(DepartureData data) {
-    return Ng.DepartureData.newBuilder()
-        .setDirectionId(data.getJourneyDirection())
-        .setColor(this.colorAdapter.colorFor(data))
-        .setCanonicalName(canonicalName(data))
-        .setGroupOfLineId(data.getGroupOfLineId())
-        .build();     
   }
   
   private void filterAndSetResponse(
@@ -145,10 +134,6 @@ public final class NgRequestHandler {
     buildMapFromDepartureList(filteredData, response);
   }
   
-  private String canonicalName(DepartureData data) {
-    return String.format("%s %s", data.getLineNumber(), data.getDestination());
-  }
-  
   private void buildMapFromDepartureList(
       ImmutableList<DepartureData> filteredData,
       WidgetLoadResponseData.Builder responseBuilder) {
@@ -159,22 +144,6 @@ public final class NgRequestHandler {
     Statistics.report(getClass(), "NgHasTraffic");
     Statistics.report(getClass(), "NgFilteredDataItemsReturned", filteredData.size());
     
-    DepartureData firstData = filteredData.get(0);
-    responseBuilder.setLine1(canonicalName(firstData));
-    responseBuilder.setMinutes(LegacyAdapter.getMinutes(firstData, secondsUntilDeparture, false));
-    responseBuilder.setColor(colorAdapter.colorFor(firstData));
-    // WTF?
-    int seconds = (int) (1 * secondsUntilDeparture.apply(firstData));
-    responseBuilder.setSeconds(seconds);
- 
-    StringBuilder line2 = new StringBuilder();
-    for (int i = 1; i<filteredData.size(); i++) {
-      if (i > 4) break;
-      line2.append(LegacyAdapter.toDisplayText(filteredData.get(i), secondsUntilDeparture, false));
-      if (i != filteredData.size()-1 && i != 4) {
-        line2.append(",  ");
-      }
-    }
-    responseBuilder.setLine2(line2.toString());
+    ngAdapter.toWidgetLoadData(filteredData, responseBuilder);
   }
 }
