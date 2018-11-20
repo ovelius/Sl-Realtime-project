@@ -1,6 +1,7 @@
 package se.locutus.ng;
 
 
+import java.util.List;
 import java.util.Set;
 
 import javax.inject.Inject;
@@ -106,18 +107,28 @@ public final class NgRequestHandler {
       int siteId,
       StopDepartureData depatureData,
       AllDepaturesResponseData.Builder builder) {
-    Set<Integer> added = Sets.newHashSet();
     PositionMapping mapping = mappingProvider.getForSid(siteId);
+    // Also get historical data.
+    List<Ng.DepartureData> storedData = mapping.getDeparturesNg();
+    
     builder.setStopData(StopData.newBuilder()
         .setLat(mapping.getLat())
         .setLng(mapping.getLng())
         .setCanonicalName(mapping.getSpecificName())
         .setDisplayName(mapping.getName()));
-    // TODO: Add historical departures from DB.
+    
+    Set<Integer> added = Sets.newHashSet();
     for (DepartureData data : depatureData.getDepartureData()) {
       int hash = Functions.DEPARTURE_DATA_HASH.apply(data); 
       if (!added.contains(hash)) {
         builder.addDepatureData(ngAdapter.toProtoDepatureData(data));
+        added.add(hash);
+      }
+    }
+    for (Ng.DepartureData data : storedData) {
+      int hash = Functions.DEPARTURE_NG_DATA_HASH.apply(data); 
+      if (!added.contains(hash)) {
+        builder.addDepatureData(data);
         added.add(hash);
       }
     }

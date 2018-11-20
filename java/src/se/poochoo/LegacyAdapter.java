@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
 
@@ -39,10 +40,10 @@ public class LegacyAdapter {
    */
   public void putAllDepartures(StopDepartureData data,
       Map<String, Object> map, boolean realtimeOnly) {
-    ArrayList<String> departures = Lists.newArrayList();
+    List<String> departures = Lists.newArrayList();
     PositionMapping mapping = positionMappingProvider.getForSid(data.getSid());
     if (!realtimeOnly) {
-      departures = mapping.getDepartures();
+      departures = mapping.getDeparturesLegacy();
     }
     // TreeSet for sorting.
     TreeSet<String> sortedDepartureSet = Sets.newTreeSet(departures);

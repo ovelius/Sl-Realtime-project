@@ -9,20 +9,28 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import se.locutus.db.TrafficTypes.TrafficType;
+import se.locutus.departuredata.DepartureData;
 import se.locutus.departuredata.StopSearchData.SingleStopData;
+import se.locutus.ng.NgAdapter;
+import se.locutus.proto.Ng;
 import se.locutus.util.Debug;
 import se.locutus.util.Distance;
 import se.locutus.util.ExceptionTracker;
 import se.poochoo.Statistics;
+import se.poochoo.function.Functions;
 
 import com.google.common.base.Preconditions;
+import com.google.common.collect.FluentIterable;
 import com.google.common.collect.Sets;
+import com.google.protobuf.InvalidProtocolBufferException;
 
 public class PositionMapping {
-  private static String DEPARTURES = "SELECT * FROM departures WHERE sid = ?";
+  private static String DEPARTURES_NG = "SELECT * FROM departures_ng WHERE sid = ?";
   private static String DEPARTURE_COUNT = "SELECT COUNT(*) FROM departures WHERE sid = ?";
   private static String DELETE_DEPARTURES = "DELETE FROM departures WHERE sid = ?";
   private static String CREATE = "SELECT * FROM position WHERE sid = ?";
@@ -30,7 +38,8 @@ public class PositionMapping {
   private static String CREATE_NAME_LIKE = "SELECT * FROM position WHERE name like ?";
   private static String INSERT = "INSERT INTO `position` (sid,name,specificName,lng,lat,smallbox,largebox,trafficTypes) VALUES (?,?,?,?,? ,?,?,?) ON DUPLICATE KEY UPDATE "+
      "sid = VALUES(sid), name = VALUES(name), specificName= VALUES(specificName), lng= VALUES(lng), lat = VALUES(lat), largebox = VALUES(largebox), smallbox=VALUES(smallbox), trafficTypes=VALUES(trafficTypes);";
-
+  private static String INSERT_NG_DEPARTURE = "INSERT INTO departures_ng (sid,canonical_name, departure_data) VALUES(?, ?, ?);";
+   
   private long sid = -1;
   private String name;
   private String specificName;
@@ -164,20 +173,27 @@ public class PositionMapping {
     return trafficTypes;
   }
 
-  public ArrayList<String> getDepartures() {
-    ArrayList<String>  dep = new ArrayList<String>();
+  public List<String> getDeparturesLegacy() {
+    List<Ng.DepartureData> list = getDeparturesNg();
+    departureCount = list.size();
+    return FluentIterable.from(list)
+        .transform(Functions.DEPARTURE_NG_DATA_STRING)
+        .toList();
+  }
+  
+  public List<Ng.DepartureData> getDeparturesNg() {
+    ArrayList<Ng.DepartureData>  dep = new ArrayList<>();
     try {
       Connection connection = SQLWrapper.PROVIDER.get();
-      PreparedStatement departures = connection.prepareStatement(DEPARTURES);
+      PreparedStatement departures = connection.prepareStatement(DEPARTURES_NG);
       departures.setLong(1, sid);
       ResultSet rs = departures.executeQuery();
       while (rs.next()) {
-        String name =rs.getString("name"); 
-        dep.add(name);
+        Ng.DepartureData data = Ng.DepartureData.parseFrom(rs.getBytes("departure_data")); 
+        dep.add(data);
       }
-      departureCount = dep.size();
       connection.close();
-    } catch (SQLException e) {
+    } catch (SQLException | InvalidProtocolBufferException e) {
       ExceptionTracker.reportException(e);
       throw new RuntimeException(e);
     }
@@ -188,52 +204,58 @@ public class PositionMapping {
     return name != null && name.length() > 1 && name.matches("[0-9]+");
   }
 
-  public void storeDepartures(Collection<String> list, Instant now) {
-    int initial = list.size();
-    list = Sets.difference(Sets.newHashSet(list), Sets.newHashSet(getDepartures()));
-    if (list.size() < initial) {
-      Statistics.report(getClass(), "dedupeDeparturesNotSaved", (initial - list.size()));
+  public void storeDepartures(List<DepartureData> departureData, NgAdapter adapter, Instant now) {
+    Set<Ng.DepartureData> existing = Sets.newHashSet(this.getDeparturesNg());  
+    List<Ng.DepartureData> filteredDepartureData = new ArrayList<>();
+    
+    for (DepartureData data : departureData) {
+      Ng.DepartureData ngData = adapter.toProtoDepatureData(data);
+      if (!existing.contains(ngData)) {
+        filteredDepartureData.add(ngData);
+      }
+    }
+    
+    if (filteredDepartureData.size() < departureData.size()) {
+      Statistics.report(getClass(), "dedupeDeparturesNotSaved", (departureData.size() - filteredDepartureData.size()));
     }
     Debug.printFormat(
         getClass(), 
         "Storing departures for %s departures: '%s'",
-        sid, list);
+        sid, filteredDepartureData);
     lastDepartureStoreTime = now;
-    storeDeparturesInternal(list);
+    storeNgDeparturesInternal(filteredDepartureData);
   }
 
-  private void storeDeparturesInternal(Collection<String> departures) {
+  private void storeNgDeparturesInternal(Collection<Ng.DepartureData> departures) {
     Connection connection = null;
     try{
       connection = SQLWrapper.PROVIDER.get();
       if (connection != null) {
-        for(String dep : departures) { 
-            dep = dep.replace("'", "\\'");
-            Statement st = connection.createStatement();
-            String sql = "INSERT INTO departures (sid,name) VALUES("+sid+", '"+dep+"');";
-            try {
-              st.executeUpdate(sql);
-            } catch (SQLException e1) {
-              Statistics.report(getClass(), "errorStoringDeparture");
-            }
-        }
-        if (departureCount < departures.size()) {
-          departureCount += departures.size();
+        for (Ng.DepartureData proto : departures) {
+           PreparedStatement insert = connection.prepareStatement(INSERT_NG_DEPARTURE);
+           insert.setLong(1, sid);
+           insert.setString(2, proto.getCanonicalName());
+           insert.setBytes(3, proto.toByteArray());
+           try {
+            insert.executeUpdate();
+           } catch (SQLException e1) {
+             ExceptionTracker.reportException(e1);
+             Statistics.report(getClass(), "errorStoringNgDepartures");
+           }
         }
       }
-      connection.close();
     } catch(Exception e) {
       ExceptionTracker.reportException(e);
-      if (connection != null) {
-        try {
-          connection.close();
-        } catch (SQLException e1) {
-
-        }
+    } finally {
+      try {
+        connection.close();
+      } catch (SQLException e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
       }
     }
   }
-
+  
   public boolean hasTrafficType(TrafficType type) {
     return (trafficTypes & type.mask) == type.mask;
   }
@@ -276,6 +298,10 @@ public class PositionMapping {
            "smallbox VARCHAR(100) NOT NULL,"+
            "largebox VARCHAR(100) NOT NULL, trafficTypes INT NULL DEFAULT 0 "+
            ")");
+      st.executeUpdate("CREATE TABLE IF NOT EXISTS `departures_ng` (" +
+          "`sid` INT NOT NULL, canonical_name VARCHAR(100) NOT NULL, " + 
+          "PRIMARY KEY(sid, canonical_name),"+
+          "departure_data VARBINARY (10000) NOT NULL)");
       connection.close();
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);

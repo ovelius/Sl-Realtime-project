@@ -16,6 +16,7 @@ import java.util.concurrent.TimeUnit;
 import se.locutus.departuredata.DepartureData;
 import se.locutus.departuredata.StopSearchData;
 import se.locutus.departuredata.StopSearchData.SingleStopData;
+import se.locutus.proto.Ng;
 import se.locutus.proto.Ng.LineFilter;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
@@ -122,6 +123,28 @@ public class Functions {
         @Override
         public Integer apply(DepartureData departureData) {
           return DEPARTURE_NAME.apply(departureData).hashCode();
+        }
+  };
+  
+  /**
+   * Function that returns the hashcode for the departureData.
+   */
+  public static Function<Ng.DepartureData, Integer> DEPARTURE_NG_DATA_HASH =
+      new Function<Ng.DepartureData, Integer>() {
+        @Override
+        public Integer apply(Ng.DepartureData departureData) {
+          return departureData.getCanonicalName().hashCode();
+        }
+  };
+  
+  /**
+   * Function that returns a '' string for the departureData.
+   */
+  public static Function<Ng.DepartureData, String> DEPARTURE_NG_DATA_STRING =
+      new Function<Ng.DepartureData, String>() {
+        @Override
+        public String apply(Ng.DepartureData departureData) {
+          return "'" + departureData.getCanonicalName() + "'";
         }
   };
 

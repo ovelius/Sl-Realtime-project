@@ -9,6 +9,7 @@ import se.locutus.db.PositionMapping;
 import se.locutus.departuredata.ApiHacks;
 import se.locutus.departuredata.DepartureData;
 import se.locutus.departuredata.StopDepartureData;
+import se.locutus.ng.NgAdapter;
 import se.locutus.util.Debug;
 import se.locutus.util.DepartureStatistics;
 import se.poochoo.Statistics;
@@ -36,6 +37,8 @@ public class StopTrafficTypeAnnotatorFunction
   private PositionMappingProvider positionMappingProvider;
   @Inject
   private DepartureStatistics departureStatistics;
+  @Inject
+  private NgAdapter ngAdapter;
 
   @Override
   public StopDepartureData apply(Integer sid) {
@@ -75,17 +78,15 @@ public class StopTrafficTypeAnnotatorFunction
   private void updateStopDepartures(
       PositionMapping mapping,
       Collection<DepartureData> departureData) {
-    ImmutableList.Builder<String> departures = ImmutableList.builder();
+    ImmutableList.Builder<DepartureData> filteredDepartureData = ImmutableList.builder();
     for (DepartureData data : departureData) {
       String name = Functions.DEPARTURE_NAME.apply(data);
       if (ApiHacks.isBlackListedDeparture(name)) {
         // Hack.
         continue;
       }
-      departures.add(new StringBuilder("'")
-          .append(name)
-          .append("'").toString());
+      filteredDepartureData.add(data);
     }
-    mapping.storeDepartures(departures.build(), clock.instant());
+    mapping.storeDepartures(filteredDepartureData.build(), ngAdapter, clock.instant());
   }
 }

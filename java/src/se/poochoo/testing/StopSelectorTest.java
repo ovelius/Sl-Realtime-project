@@ -61,7 +61,7 @@ public class StopSelectorTest {
   }
 
   private boolean containsDepartureLike(PositionMapping mapping, String like) {
-    for (String departure : mapping.getDepartures()) {
+    for (String departure : mapping.getDeparturesLegacy()) {
       if (departure.contains(like)) {
         return true;
       }
