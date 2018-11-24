@@ -1,9 +1,14 @@
 package se.locutus.ng;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import javax.inject.Inject;
 
 import com.google.common.collect.ImmutableList;
 
+import se.locutus.db.TrafficTypes;
+import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.DepartureData;
 import se.locutus.proto.Ng;
 import se.locutus.proto.Ng.WidgetLoadResponseData;
@@ -28,8 +33,20 @@ public final class NgAdapter {
         .setDirectionId(data.getJourneyDirection())
         .setColor(this.colorAdapter.colorFor(data))
         .setCanonicalName(canonicalName(data))
+        .setTrafficType(typeAdapter.get(data.getTrafficType()))
         .setGroupOfLineId(data.getGroupOfLineId())
         .build();     
+  }
+  
+  private static Map<TrafficTypes.TrafficType, Ng.NgTrafficType> typeAdapter = new HashMap<>();
+  
+  static {
+    typeAdapter.put(TrafficTypes.TrafficType.BUS, Ng.NgTrafficType.BUS);
+    typeAdapter.put(TrafficTypes.TrafficType.METRO, Ng.NgTrafficType.METRO);
+    typeAdapter.put(TrafficTypes.TrafficType.SHIP, Ng.NgTrafficType.BOAT);
+    typeAdapter.put(TrafficTypes.TrafficType.TRAIN, Ng.NgTrafficType.TRAIN);
+    typeAdapter.put(TrafficTypes.TrafficType.TRAM, Ng.NgTrafficType.TRAM);
+    typeAdapter.put(TrafficTypes.TrafficType.UNKOWN, Ng.NgTrafficType.UNKNOWN);
   }
   
   public void toWidgetLoadData(ImmutableList<DepartureData> dataList, 

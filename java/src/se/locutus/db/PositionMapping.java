@@ -36,7 +36,8 @@ public class PositionMapping {
   private static String CREATE = "SELECT * FROM position WHERE sid = ?";
   private static String CREATE_NAME = "SELECT * FROM position WHERE name = ?";
   private static String CREATE_NAME_LIKE = "SELECT * FROM position WHERE name like ?";
-  private static String INSERT = "INSERT INTO `position` (sid,name,specificName,lng,lat,smallbox,largebox,trafficTypes) VALUES (?,?,?,?,? ,?,?,?) ON DUPLICATE KEY UPDATE "+
+  private static String INSERT_TEST = "INSERT INTO position (sid,name,specificName,lng,lat,smallbox,largebox,trafficTypes) VALUES (?,?,?,?,? ,?,?,?);";
+  private static String INSERT = "INSERT INTO position (sid,name,specificName,lng,lat,smallbox,largebox,trafficTypes) VALUES (?,?,?,?,? ,?,?,?) ON DUPLICATE KEY UPDATE "+
      "sid = VALUES(sid), name = VALUES(name), specificName= VALUES(specificName), lng= VALUES(lng), lat = VALUES(lat), largebox = VALUES(largebox), smallbox=VALUES(smallbox), trafficTypes=VALUES(trafficTypes);";
   private static String INSERT_NG_DEPARTURE = "INSERT INTO departures_ng (sid,canonical_name, departure_data) VALUES(?, ?, ?);";
    
@@ -67,9 +68,11 @@ public class PositionMapping {
       }
       connection.close();
     } catch (SQLException e) {
+      System.err.println("Failure macfailure!");
       ExceptionTracker.reportException(e);
-      e.printStackTrace();
+      // e.printStackTrace();
       sid = -1;
+      throw new RuntimeException(e);
     }
   }
 
@@ -290,20 +293,21 @@ public class PositionMapping {
     try {
       connection = SQLWrapper.PROVIDER.get();
       Statement st = connection.createStatement();
-      st.executeUpdate("CREATE TABLE IF NOT EXISTS `position` (`sid` INT NOT NULL ,PRIMARY KEY(sid),"+
+      st.executeUpdate("CREATE TABLE IF NOT EXISTS position (sid INT NOT NULL ,PRIMARY KEY(sid),"+
            "name VARCHAR(50) NOT NULL," +
            "specificName VARCHAR(100) NOT NULL," +
            "lng DOUBLE NOT NULL," +
            "lat DOUBLE NOT NULL,"+
            "smallbox VARCHAR(100) NOT NULL,"+
-           "largebox VARCHAR(100) NOT NULL, trafficTypes INT NULL DEFAULT 0 "+
+           "largebox VARCHAR(100) NOT NULL, trafficTypes INT NOT NULL"+
            ")");
-      st.executeUpdate("CREATE TABLE IF NOT EXISTS `departures_ng` (" +
-          "`sid` INT NOT NULL, canonical_name VARCHAR(100) NOT NULL, " + 
+      st.executeUpdate("CREATE TABLE IF NOT EXISTS departures_ng (" +
+          "sid INT NOT NULL, canonical_name VARCHAR(100) NOT NULL, " + 
           "PRIMARY KEY(sid, canonical_name),"+
           "departure_data VARBINARY (10000) NOT NULL)");
       connection.close();
     } catch (SQLException e) {
+      e.printStackTrace();
       ExceptionTracker.reportException(e);
       Debug.printFormat(PositionMapping.class, "Could not create PositionMapping table");
     }
@@ -400,7 +404,7 @@ public class PositionMapping {
   public boolean save() {
     try {
       Connection connection = SQLWrapper.PROVIDER.get();
-      PreparedStatement insert = connection.prepareStatement(INSERT);
+      PreparedStatement insert = connection.prepareStatement(SQLWrapper.isTest() ? INSERT_TEST : INSERT);
       insert.setLong(1, sid);
       insert.setString(2, name);
       insert.setString(3, specificName);

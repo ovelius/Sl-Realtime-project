@@ -35,7 +35,7 @@ public class TestDataLoader implements Function<URI, String> {
   @Override
   public String apply(URI arg0) {
     Preconditions.checkState(!nextFromFile.isEmpty(),
-        "No responses available");
+        "No responses available to load %s", arg0);
     try {
       String name = nextFromFile.remove(0);
       clock.setInstant(TestUtil.instantFromLastUpdateTimeOf(name));

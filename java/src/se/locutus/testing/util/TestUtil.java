@@ -28,6 +28,12 @@ import com.google.inject.util.Providers;
 
 public class TestUtil {
 
+  public static void putTestMappings() throws Exception {
+    new PositionMapping(singleStopData("Kista (Stockholm)", 9302, 59403469, 17942594)).save();    
+    new PositionMapping(singleStopData("Some stop 9162", 9162, 59403469, 17942594)).save();    
+    new PositionMapping(singleStopData("Some stop 312", 312, 59403469, 17942594)).save();    
+  }
+  
   public static PositionQuery forTest(PositionMapping ... mappings) {
     PositionCache cache = new PositionCache(
         Mockito.mock(StopByNameLoader.class),
@@ -71,9 +77,13 @@ public class TestUtil {
   }
 
   public static StopSearchData.SingleStopData singleStopData(String name) throws Exception {
+    return singleStopData(name, 1002, 17970290, 59283167);
+  }
+    
+  public static StopSearchData.SingleStopData singleStopData(String name, int sid, int lat, int lng) throws Exception {
     String jsonString = String.format(
         "{\"Name\":\"%s\",\"SiteId\":\"%s\",\"Type\":\"Station\",\"X\":\"%s\",\"Y\":\"%s\"}",
-        name, 1002, "17970290", "59283167");
+        name, sid, lng, lat);
     return new StopSearchData.SingleStopData(new JSONObject(jsonString));
   }
 

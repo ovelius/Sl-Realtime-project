@@ -21,10 +21,10 @@ public final class SQLWrapper extends Thread implements Provider<Connection> {
   public static Provider<Connection> PROVIDER;
 
   public static final String URL = "jdbc:mysql://anka.locutus.se:3307/sl?dontTrackOpenResources=true&autoReconnect=true";
-  public static final String TEST_URL = "jdbc:sqlite:./testdata/sql-data/sl.sqllite";
+  public static final String TEST_URL = "jdbc:hsqldb:mem:mymemdb";
   public static final String DRIVER = "com.mysql.jdbc.Driver";
-  public static final String TEST_DRIVER = "org.sqlite.JDBC";
   private static boolean disabled = false;
+  private static boolean test = false;
 
   private ComboPooledDataSource connectionPool;
   private String url;
@@ -43,8 +43,12 @@ public final class SQLWrapper extends Thread implements Provider<Connection> {
   public static SQLWrapper withLocalDb(){
     SQLWrapper w = new SQLWrapper();
     w.url = TEST_URL;
-    w.driver = TEST_DRIVER;
+    test = true;
     return w;
+  }
+  
+  public static boolean isTest() {
+    return test;
   }
 
   @Override
@@ -81,7 +85,7 @@ public final class SQLWrapper extends Thread implements Provider<Connection> {
       connectionPool.setUnreturnedConnectionTimeout(8);
       watch.stop();
       Debug.printFormat(getClass(), "Connection took %s ms", watch.elapsed(TimeUnit.MILLISECONDS));
-    } catch (PropertyVetoException e) {
+    } catch (Exception e) {
       e.printStackTrace();
     }
   }

@@ -5,6 +5,7 @@ import static org.junit.Assert.assertEquals;
 import java.io.IOException;
 import java.util.HashMap;
 
+import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 
@@ -13,21 +14,28 @@ import com.google.guiceberry.junit4.GuiceBerryRule;
 import com.google.inject.Inject;
 
 import se.locutus.DepartureRPC;
+import se.locutus.db.PositionMapping;
 import se.locutus.testing.MockHttpServletRequest;
+import se.locutus.testing.util.DefaultStopsRule;
 import se.locutus.testing.util.PooChooTestModule;
 import se.locutus.testing.util.TestDataLoader;
+import se.locutus.testing.util.TestUtil;
 import se.locutus.util.Debug;
 
 public class WidgetTests {
   @Rule
-  public final GuiceBerryRule guiceBerry =
-  new GuiceBerryRule(PooChooTestModule.class);
+  public final GuiceBerryRule guiceBerry = new GuiceBerryRule(PooChooTestModule.class);
   @Inject
   private TestDataLoader loader;
   @Inject
   private MockHttpServletRequest request;
   @Inject
   private DepartureRPC depatureRpc;
+  
+  @Before
+  public void setup() throws Exception {
+    TestUtil.putTestMappings();
+  }
   
   @Test
   public void testBasicWidgetLoad() throws IOException {

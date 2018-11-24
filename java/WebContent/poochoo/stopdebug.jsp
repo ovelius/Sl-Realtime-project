@@ -21,7 +21,7 @@ if (request.getParameter("sid") != null) {
   stop = positionQuery.getAndVerifyMapping(Long.valueOf(request.getParameter("sid")));
 }
 if (stop != null) {
-  departures = stop.getDepartures();
+  departures = stop.getDeparturesLegacy();
 }
 if (stop != null && request.getParameter("clearTrafficType") != null) {
   stop.setTrafficTypeWriteThrough(0, false);

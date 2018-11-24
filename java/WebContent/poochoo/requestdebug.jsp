@@ -1,4 +1,4 @@
-<%@ page language="java"  import="java.io.*,se.locutus.db.*, com.google.protobuf.GeneratedMessage, se.locutus.util.Constants, se.poochoo.proto.Messages,se.poochoo.*,se.locutus.servlets.Fetcher, java.util.*" contentType="text/html; charset=ISO-8859-1"
+<%@ page language="java"  import="java.io.*,se.locutus.db.*, com.google.protobuf.GeneratedMessageV3, se.locutus.util.Constants, se.poochoo.proto.Messages,se.poochoo.*,se.locutus.servlets.Fetcher, java.util.*" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="UTF-8"%>
 <%
 if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
@@ -15,7 +15,7 @@ BucketSaver<Messages.SmartRequest, Messages.SmartResponse> requestReponseSave =
 
 if (request.getParameter("ascii") != null) {
   debugRequest = Fetcher.injector.getProvider(Messages.SmartRequest.class).get();
-  debugResponse = (Messages.SmartResponse) Fetcher.injector.getProvider(GeneratedMessage.class).get();
+  debugResponse = (Messages.SmartResponse) Fetcher.injector.getProvider(GeneratedMessageV3.class).get();
 } else if (request.getParameter("file") != null) {
   File file = new File(request.getParameter("file"));
   Messages.UserFeedbackRequest feedbackRequest =

@@ -13,13 +13,13 @@ import com.google.common.collect.Maps;
 
 public class KeyValueStorage {
   private static final String TABLE_NAME = "keyValueStorage";
-  private static final String CREATE_TABLE = "CREATE TABLE IF NOT EXISTS `" + TABLE_NAME + "`" +
-      "(`key` VARCHAR(150) NOT NULL , PRIMARY KEY(`key`),`value` VARCHAR(200) NOT NULL)";
-  private static String INSERT_OR_UPDATE = "INSERT INTO " + TABLE_NAME + " (`key`,`value`) VALUES (?, ?)"+
-      "ON DUPLICATE KEY UPDATE `value`=?;";
+  private static final String CREATE_TABLE = "CREATE TABLE IF NOT EXISTS " + TABLE_NAME + "" +
+      "(key VARCHAR(150) NOT NULL , PRIMARY KEY(key),value VARCHAR(200) NOT NULL)";
+  private static String INSERT_OR_UPDATE = "INSERT INTO " + TABLE_NAME + " (key,value) VALUES (?, ?)"+
+      "ON DUPLICATE KEY UPDATE value=?;";
   private static String FETCH_ALL = "SELECT * FROM " + TABLE_NAME;
-  private static String FETCH = "SELECT * FROM " + TABLE_NAME + " WHERE `key`= ?";
-  private static String DELETE = "DELETE FROM " + TABLE_NAME + " WHERE `key`= ?";
+  private static String FETCH = "SELECT * FROM " + TABLE_NAME + " WHERE key= ?";
+  private static String DELETE = "DELETE FROM " + TABLE_NAME + " WHERE key= ?";
 
   private static KeyValueStorage instance;
   public static KeyValueStorage getInstance() {

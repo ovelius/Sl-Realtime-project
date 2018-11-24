@@ -114,6 +114,7 @@ public final class NgRequestHandler {
     builder.setStopData(StopData.newBuilder()
         .setLat(mapping.getLat())
         .setLng(mapping.getLng())
+        .setSiteId(mapping.getSid())
         .setCanonicalName(mapping.getSpecificName())
         .setDisplayName(mapping.getName()));
     
