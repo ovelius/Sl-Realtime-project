@@ -29,9 +29,12 @@ import com.google.inject.util.Providers;
 public class TestUtil {
 
   public static void putTestMappings() throws Exception {
-    new PositionMapping(singleStopData("Kista (Stockholm)", 9302, 59403469, 17942594)).save();    
-    new PositionMapping(singleStopData("Some stop 9162", 9162, 59403469, 17942594)).save();    
-    new PositionMapping(singleStopData("Some stop 312", 312, 59403469, 17942594)).save();    
+    if (!new PositionMapping(1002).isInitialized()) {
+      new PositionMapping(singleStopData("Kista (Stockholm)", 9302, 59403469, 17942594)).save();    
+      new PositionMapping(singleStopData("Högdalen (Stockholm)", 9162, 59263121, 18041171)).save();    
+      new PositionMapping(singleStopData("Allmänna gränd (Djurgårdsfärjan) (Stockholm)", 312, 59324077, 1809462)).save();
+      new PositionMapping(singleStopData("Centralen (Stockholm)", 1002, 59331134, 18057657)).save();
+    }
   }
   
   public static PositionQuery forTest(PositionMapping ... mappings) {

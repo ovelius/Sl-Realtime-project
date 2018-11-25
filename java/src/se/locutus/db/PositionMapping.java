@@ -31,7 +31,7 @@ import com.google.protobuf.InvalidProtocolBufferException;
 
 public class PositionMapping {
   private static String DEPARTURES_NG = "SELECT * FROM departures_ng WHERE sid = ?";
-  private static String DEPARTURE_COUNT = "SELECT COUNT(*) FROM departures WHERE sid = ?";
+  private static String DEPARTURE_COUNT = "SELECT COUNT(*) FROM departures_ng WHERE sid = ?";
   private static String DELETE_DEPARTURES = "DELETE FROM departures WHERE sid = ?";
   private static String CREATE = "SELECT * FROM position WHERE sid = ?";
   private static String CREATE_NAME = "SELECT * FROM position WHERE name = ?";
@@ -92,6 +92,10 @@ public class PositionMapping {
     if (name.contains("(")) 
       name = name.substring( 0, name.lastIndexOf("(")-1);
     this.name = name;
+    setBoxFromPosition();
+  }
+  
+  public void setBoxFromPosition() {
     Box box = new Box(lat, lng, false);
     this.largebox = box.toString();
     box = new Box(lat, lng, true);
@@ -461,6 +465,7 @@ public class PositionMapping {
     mapping.lng = lng;
     mapping.lat = lat;
     mapping.trafficTypes = trafficTypes;
+    mapping.setBoxFromPosition();
     return mapping;
   }
 

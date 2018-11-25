@@ -26,11 +26,11 @@ public class StopByDepartureNameLoader extends CacheLoader<String, ImmutableSet<
     ImmutableSet.Builder<Long> stops = ImmutableSet.builder();
     int limit = VariableValues.getCurrentScoreFor(Variable.SEARCH_QUERY_STOPS_RETURNED);
     String sql =
-        "SELECT p.sid FROM position p JOIN departures d ON p.sid = d.sid WHERE d.name like ? LIMIT " + limit;
+        "SELECT p.sid FROM position p JOIN departures_ng d ON p.sid = d.sid WHERE d.canonical_name like ? LIMIT " + limit;
     try {
       Connection connection = connectionProvider.get();
       PreparedStatement st = connection.prepareStatement(sql);
-      st.setString(1, "'" + q + "%");
+      st.setString(1, q + "%");
       ResultSet rs = st.executeQuery();
       while (rs.next()) {
         stops.add(rs.getLong("sid"));
@@ -39,6 +39,7 @@ public class StopByDepartureNameLoader extends CacheLoader<String, ImmutableSet<
     } catch (SQLException e) {
       ExceptionTracker.reportException(e);
       e.printStackTrace();
+      throw new RuntimeException(e);
     }
     return stops.build();
   }

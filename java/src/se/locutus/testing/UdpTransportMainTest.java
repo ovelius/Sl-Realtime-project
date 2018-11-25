@@ -49,11 +49,11 @@ public class UdpTransportMainTest extends UdpProtoSocketTest {
   public void testSendManyPings() throws IOException, InterruptedException {
     long startTime = System.currentTimeMillis();
     ArrayList<Thread> threads = new ArrayList<Thread>();
-    for (int i = 0; i < 100; i++) {
+    for (int i = 0; i < 50; i++) {
       Thread t = new Thread() {
         @Override
         public void run() {
-          for (int k = 0; k < 100; k++) {
+          for (int k = 0; k < 50; k++) {
             try {
               sendPing();
               getResponseData();

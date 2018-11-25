@@ -11,10 +11,14 @@ import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 
+import se.locutus.GenericDataLoadingCache;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.SQLWrapper;
+import se.locutus.departuredata.StopDepartureData;
 import se.locutus.testing.MockHttpServletRequest;
 import se.locutus.testing.util.PooChooTestModule;
+import se.locutus.testing.util.TestDataLoader;
+import se.locutus.testing.util.TestUtil;
 import se.locutus.util.Debug;
 import se.poochoo.RankedStop;
 import se.poochoo.StopSelector;
@@ -27,6 +31,7 @@ import se.poochoo.proto.Messages.SelectionUserData;
 import se.poochoo.proto.Messages.SmartRequest;
 import se.poochoo.proto.Messages.StopDataSelector;
 
+import com.google.common.base.Predicates;
 import com.google.guiceberry.junit4.GuiceBerryRule;
 import com.google.inject.Inject;
 
@@ -39,6 +44,11 @@ public class StopSelectorTest {
   private StopSelector selector;
   @Inject
   private MockHttpServletRequest httpRequest;
+  @Inject
+  private TestDataLoader loader;
+  @Inject
+  private GenericDataLoadingCache<Integer, StopDepartureData> dataCache;
+  
 
   private final long TEST_SID = 1000;
   private PositionMapping testMapping;
@@ -49,10 +59,21 @@ public class StopSelectorTest {
   private final double LNG_2 = 17.889947;
 
   @Before
-  public void setup() {
-    SQLWrapper.setDisabled(true);
+  public void setup() throws Exception {
     Debug.enable();
-    testMapping = PositionMapping.createForTest(TEST_SID, "Centralen", 58.0, 18.0, 2);
+    testMapping = new PositionMapping(TEST_SID);
+    if (!testMapping.isInitialized()) {
+      testMapping = PositionMapping.createForTest(
+          TEST_SID, "Ng-Centralen", 59.331134, 18.057657, 2);
+      testMapping.save();
+    }
+    TestUtil.putTestMappings();
+    loader.addResponseFile("./testdata/realtimedepartures1002-ng.json");
+    dataCache.get(1002, Predicates.<StopDepartureData>alwaysTrue());
+    loader.addResponseFile("./testdata/realtimedepartures9302-ng.json");
+    dataCache.get(9302, Predicates.<StopDepartureData>alwaysTrue());
+    loader.addResponseFile("./testdata/realtimedepartures9162-ng.json");
+    dataCache.get(9162, Predicates.<StopDepartureData>alwaysTrue());
   }
 
   @After
@@ -108,7 +129,7 @@ public class StopSelectorTest {
 
   @Test
   public void testSelectBySearchQuery() {
-    PositionMapping expectedMapping = new PositionMapping(9303);
+    PositionMapping expectedMapping = new PositionMapping(TEST_SID);
     SmartRequest request = SmartRequest.newBuilder()
         .setSearchQuery(SearchQuery.newBuilder()
             .setQuery(expectedMapping.getName()))
@@ -124,15 +145,15 @@ public class StopSelectorTest {
   public void testSelectBySearchQueryMatchDeparture() {
     SmartRequest request = SmartRequest.newBuilder()
         .setSearchQuery(SearchQuery.newBuilder()
-            .setQuery("865"))
+            .setQuery("11"))
         .build();
 
     List<RankedStop> result = selectStops(request);
     System.err.println(result);
-    assertEquals(5, result.size());
+    assertEquals(2, result.size());
 
     for (RankedStop mapping : result) {
-      assertTrue(containsDepartureLike(mapping.getPositionMapping(), "865"));
+      assertTrue(containsDepartureLike(mapping.getPositionMapping(), "11 "));
     }
   }
 

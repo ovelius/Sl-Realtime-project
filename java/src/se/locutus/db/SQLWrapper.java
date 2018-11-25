@@ -2,6 +2,7 @@ package se.locutus.db;
 
 import java.beans.PropertyVetoException;
 import java.sql.Connection;
+import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.concurrent.TimeUnit;
 
@@ -53,6 +54,13 @@ public final class SQLWrapper extends Thread implements Provider<Connection> {
 
   @Override
   public Connection get() {
+    if (test) {
+      try {
+        return DriverManager.getConnection(TEST_URL);
+      } catch (SQLException e) {
+        throw new RuntimeException(e);
+      }
+    }
     if (connectionPool == null) {
       makeSureConnected();
     }

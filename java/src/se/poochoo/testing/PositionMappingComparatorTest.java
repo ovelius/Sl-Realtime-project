@@ -7,6 +7,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
+import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 
@@ -15,6 +16,7 @@ import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
 import se.locutus.testing.MockHttpServletRequest;
 import se.locutus.testing.util.PooChooTestModule;
+import se.locutus.testing.util.TestUtil;
 import se.poochoo.RankedStop;
 import se.poochoo.RequestDistanceCache;
 import se.poochoo.comparators.PositionMappingComparator;
@@ -53,6 +55,11 @@ public class PositionMappingComparatorTest {
   private PositionMappingProvider positionMappingProvider;
   @Inject
   private PositionQuery positionQuery;
+  
+  @Before
+  public void setup() throws Exception {
+    TestUtil.putTestMappings();
+  }
 
   private SmartResponse sort(List<RankedStop> list) {
     SmartResponse.Builder builder = SmartResponse.newBuilder();
