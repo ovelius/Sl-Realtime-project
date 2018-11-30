@@ -66,7 +66,7 @@ public class PooChooRankingTest {
 
   @Test 
   public void testPromotion() throws Exception {
-    loader.addResponseFile("./testdata/realtimedepartures9302-ng.json");
+    loader.addResponseFileAndClearCache("./testdata/realtimedepartures9302-ng.json");
 
     SmartRequest.Builder request = buildStandardSmartRequest();
     request.setDeviceData(SelectionDeviceData.getDefaultInstance())
@@ -79,8 +79,7 @@ public class PooChooRankingTest {
 
     SmartResponse response = getResponse(request.build());
     assertNotNull(response);
-    System.err.println(response.toString());
-
+   
     List<SmartListData> responseItems = response.getListDataList();
     assertTrue(responseItems.size() > 0);
     assertEquals(
@@ -120,7 +119,7 @@ public class PooChooRankingTest {
 
   @Test
   public void testExplicitSelection() {
-    loader.addResponseFile("./testdata/realtimedepartures9302-ng.json");
+    loader.addResponseFileAndClearCache("./testdata/realtimedepartures9302-ng.json");
 
     SmartRequest.Builder request = buildStandardSmartRequest();
        request.setDeviceData(SelectionDeviceData.newBuilder()
@@ -134,8 +133,7 @@ public class PooChooRankingTest {
 
     SmartResponse response = getResponse(request.build());
     assertNotNull(response);
-    System.err.println(response.toString());
-
+    
     List<SmartListData> responseItems = response.getListDataList();
     assertTrue(responseItems.size() > 0);
     assertEquals(
@@ -158,7 +156,7 @@ public class PooChooRankingTest {
 
   @Test
   public void testExplicitMetroSelection() {
-    loader.addResponseFile("./testdata/realtimedepartures9302-ng.json");
+    loader.addResponseFileAndClearCache("./testdata/realtimedepartures9302-ng.json");
 
     SmartRequest.Builder request = buildStandardSmartRequest();
        request.setDeviceData(SelectionDeviceData.getDefaultInstance())
@@ -169,8 +167,7 @@ public class PooChooRankingTest {
 
     SmartResponse response = getResponse(request.build());
     assertNotNull(response);
-    System.err.println(response.toString());
-
+    
     List<SmartListData> responseItems = response.getListDataList();
     assertTrue(responseItems.size() > 0);
     assertEquals(

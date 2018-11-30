@@ -42,8 +42,7 @@ public class NgHandlerTest {
   
   @Before
   public void before() throws Exception {
-    Debug.enable();
-    TestUtil.putTestMappings();
+    TestUtil.clearDbAndPutTestMappings();
   }
   
   @After
@@ -64,7 +63,7 @@ public class NgHandlerTest {
   
   @Test 
   public void testDepatureFilterLoadNoDepartures() throws Exception {
-    loader.addResponseFile("./testdata/realtimedepartures9302-ng.json");
+    loader.addResponseFileAndClearCache("./testdata/realtimedepartures9302-ng.json");
     ResponseData expectedData = ResponseData.newBuilder()
         .setResponseHeader(ResponseHeader.newBuilder().setId(99))
         .setLoadResponse(WidgetLoadResponseData.newBuilder())
@@ -81,7 +80,7 @@ public class NgHandlerTest {
   
   @Test 
   public void testDepatureFilterLoad() throws Exception {
-    loader.addResponseFile("./testdata/realtimedepartures9302-ng.json");
+    loader.addResponseFileAndClearCache("./testdata/realtimedepartures9302-ng.json");
     ResponseData expectedData = ResponseData.newBuilder()
         .setResponseHeader(ResponseHeader.newBuilder().setId(99))
         .setLoadResponse(WidgetLoadResponseData.newBuilder()
@@ -104,7 +103,7 @@ public class NgHandlerTest {
   
   @Test 
   public void testLineFilterLoadBusLine() throws Exception {
-    loader.addResponseFile("./testdata/realtimedepartures1002-ng.json");
+    loader.addResponseFileAndClearCache("./testdata/realtimedepartures1002-ng.json");
     ResponseData expectedData = ResponseData.newBuilder()
         .setResponseHeader(ResponseHeader.newBuilder().setId(99))
         .setLoadResponse(WidgetLoadResponseData.newBuilder()
@@ -128,7 +127,7 @@ public class NgHandlerTest {
 
   @Test 
   public void testAllDeps() throws Exception {
-    loader.addResponseFile("./testdata/realtimedepartures9302-ng.json");
+    loader.addResponseFileAndClearCache("./testdata/realtimedepartures9302-ng.json");
     ResponseData data = handler.handle(baseRequest()
         .setStopDataRequest(StopDataRequest.newBuilder()
             .setSiteId(9302))
@@ -151,7 +150,7 @@ public class NgHandlerTest {
   
   @Test 
   public void testLoadSubwayBothWays() throws Exception {
-    loader.addResponseFile("./testdata/realtimedepartures1002-ng.json");
+    loader.addResponseFileAndClearCache("./testdata/realtimedepartures1002-ng.json");
     
     ResponseData expectedData1 = ResponseData.newBuilder()
         .setResponseHeader(ResponseHeader.newBuilder().setId(99))
@@ -173,7 +172,7 @@ public class NgHandlerTest {
     assertEquals(expectedData1, data1);
     
 
-    loader.addResponseFile("./testdata/realtimedepartures1002-ng.json");
+    loader.addResponseFileAndClearCache("./testdata/realtimedepartures1002-ng.json");
     ResponseData expectedData2 = ResponseData.newBuilder()
         .setResponseHeader(ResponseHeader.newBuilder().setId(99))
         .setLoadResponse(WidgetLoadResponseData.newBuilder()

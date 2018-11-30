@@ -58,7 +58,7 @@ public class UdpTransportDepartureTest extends UdpProtoSocketTest {
   @Test
   @Ignore
   public void testBasic() throws IOException {
-    loader.addResponseFile("./testdata/realtimedepartures1002.json");
+    loader.addResponseFileAndClearCache("./testdata/realtimedepartures1002.json");
     startTime = System.currentTimeMillis();
 
     RequestData request = buildStandardRequest()
@@ -75,7 +75,7 @@ public class UdpTransportDepartureTest extends UdpProtoSocketTest {
     // Not used here.
     assertEquals(0, response.getDeparturesCount());
 
-    loader.addResponseFile("./testdata/realtimedepartures1002.json");
+    loader.addResponseFileAndClearCache("./testdata/realtimedepartures1002.json");
     request = buildStandardRequest()
         .setSiteId(1002)
         .setRequestType(RequestType.DEPARTURES)
@@ -95,7 +95,7 @@ public class UdpTransportDepartureTest extends UdpProtoSocketTest {
   @Test
   @Ignore
   public void testMetro() throws IOException {
-    loader.addResponseFile("./testdata/realtimedepartures1002-ng.json");
+    loader.addResponseFileAndClearCache("./testdata/realtimedepartures1002-ng.json");
     startTime = System.currentTimeMillis();
 
     RequestData request = buildStandardRequest()

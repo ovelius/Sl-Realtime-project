@@ -23,7 +23,6 @@ public class ProdTest {
   @Ignore
   @Test
   public void testWithAllServers() {
-    Debug.enable();
     SmartRequest request =  SmartRequest.newBuilder().setRequestHeader(
         SmartRequestHeader.newBuilder().setApi(1).setId(11)
         )

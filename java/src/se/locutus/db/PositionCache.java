@@ -53,6 +53,12 @@ public class PositionCache {
     cache.put(sid, mapping);
   }
 
+  public void clear() {
+    cache.invalidateAll();
+    positionSearchCache.invalidateAll();
+    searchByDepartureNameCache.invalidateAll();
+  }
+  
   public boolean isLoadedInCache(long sid) {
     return loadAndPutInCache(sid) != null;
   }

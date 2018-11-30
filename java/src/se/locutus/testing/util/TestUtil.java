@@ -4,6 +4,7 @@ import static org.junit.Assert.assertTrue;
 
 import java.io.File;
 import java.sql.Connection;
+import java.sql.Statement;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Scanner;
@@ -14,6 +15,7 @@ import org.mockito.Mockito;
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
 import se.locutus.db.PositionQuery;
+import se.locutus.db.SQLWrapper;
 import se.locutus.db.StopByDepartureNameLoader;
 import se.locutus.db.StopByNameLoader;
 import se.locutus.db.StopByPositionLoader;
@@ -28,12 +30,21 @@ import com.google.inject.util.Providers;
 
 public class TestUtil {
 
-  public static void putTestMappings() throws Exception {
-    if (!new PositionMapping(1002).isInitialized()) {
-      new PositionMapping(singleStopData("Kista (Stockholm)", 9302, 59403469, 17942594)).save();    
-      new PositionMapping(singleStopData("Högdalen (Stockholm)", 9162, 59263121, 18041171)).save();    
-      new PositionMapping(singleStopData("Allmänna gränd (Djurgårdsfärjan) (Stockholm)", 312, 59324077, 1809462)).save();
-      new PositionMapping(singleStopData("Centralen (Stockholm)", 1002, 59331134, 18057657)).save();
+  public static void clearDbAndPutTestMappings() throws Exception {
+    Statement st = SQLWrapper.PROVIDER.get().createStatement();
+    st.executeUpdate("TRUNCATE SCHEMA public AND COMMIT;");
+    new PositionMapping(singleStopData("Kista (Stockholm)", 9302, 59403469, 17942594)).save();    
+    new PositionMapping(singleStopData("Högdalen (Stockholm)", 9162, 59263121, 18041171)).save();    
+    new PositionMapping(singleStopData("Allmänna gränd (Djurgårdsfärjan) (Stockholm)", 312, 59324077, 1809462)).save();
+    new PositionMapping(singleStopData("Centralen (Stockholm)", 1002, 59331134, 18057657)).save();
+  }
+  
+  public static void addStopsNearCenter() throws Exception {
+    for (int i = 50; i < 150; i++) {
+      Preconditions.checkState(
+          new PositionMapping(singleStopData("Centralen fake " + i, 2000 + i, 59331134 + i, 18057657 - i)).save(),
+          "Failed to store depature with id %s", 2000+i);
+      
     }
   }
   

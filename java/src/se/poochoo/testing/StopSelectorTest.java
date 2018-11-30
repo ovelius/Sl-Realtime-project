@@ -8,6 +8,7 @@ import java.util.List;
 
 import org.junit.After;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Rule;
 import org.junit.Test;
 
@@ -60,19 +61,18 @@ public class StopSelectorTest {
 
   @Before
   public void setup() throws Exception {
-    Debug.enable();
+    TestUtil.clearDbAndPutTestMappings();
     testMapping = new PositionMapping(TEST_SID);
     if (!testMapping.isInitialized()) {
       testMapping = PositionMapping.createForTest(
           TEST_SID, "Ng-Centralen", 59.331134, 18.057657, 2);
       testMapping.save();
     }
-    TestUtil.putTestMappings();
-    loader.addResponseFile("./testdata/realtimedepartures1002-ng.json");
+    loader.addResponseFileAndClearCache("./testdata/realtimedepartures1002-ng.json");
     dataCache.get(1002, Predicates.<StopDepartureData>alwaysTrue());
-    loader.addResponseFile("./testdata/realtimedepartures9302-ng.json");
+    loader.addResponseFileAndClearCache("./testdata/realtimedepartures9302-ng.json");
     dataCache.get(9302, Predicates.<StopDepartureData>alwaysTrue());
-    loader.addResponseFile("./testdata/realtimedepartures9162-ng.json");
+    loader.addResponseFileAndClearCache("./testdata/realtimedepartures9162-ng.json");
     dataCache.get(9162, Predicates.<StopDepartureData>alwaysTrue());
   }
 
@@ -136,7 +136,6 @@ public class StopSelectorTest {
         .build();
 
     List<RankedStop> result = selectStops(request);
-    System.err.println(result);
     assertEquals(1, result.size());
     assertEquals(expectedMapping, result.get(0).getPositionMapping());
   }
@@ -149,7 +148,6 @@ public class StopSelectorTest {
         .build();
 
     List<RankedStop> result = selectStops(request);
-    System.err.println(result);
     assertEquals(2, result.size());
 
     for (RankedStop mapping : result) {
@@ -158,7 +156,8 @@ public class StopSelectorTest {
   }
 
   @Test
-  public void testSelectByPositionDense() {
+  public void testSelectByPositionDense() throws Exception {
+    TestUtil.addStopsNearCenter();
     int maxExpectedDistance = 1500;
     SmartRequest request = SmartRequest.newBuilder()
         .setDeviceData(SelectionDeviceData.newBuilder()
@@ -168,7 +167,6 @@ public class StopSelectorTest {
         .build();
 
     List<RankedStop> result = selectStops(request);
-    System.err.println(result);
     assertEquals(VariableValues.getCurrentScoreFor(Variable.MAX_STOPS_TO_SELECT), result.size());
     for (RankedStop mapping : result) {
       mapping.getPositionMapping().refresh();
@@ -180,6 +178,7 @@ public class StopSelectorTest {
   }
 
   @Test
+  @Ignore // No sparse stops.
   public void testSelectByPositionSparse() {
     int maxExpectedDistance = 1500;
     SmartRequest request = SmartRequest.newBuilder()
@@ -190,7 +189,6 @@ public class StopSelectorTest {
         .build();
 
     List<RankedStop> result = selectStops(request);
-    System.err.println(result);
     assertEquals(12, result.size());
     for (RankedStop mapping : result) {
       mapping.getPositionMapping().refresh();

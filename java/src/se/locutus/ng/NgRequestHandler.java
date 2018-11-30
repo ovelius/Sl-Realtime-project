@@ -29,6 +29,7 @@ import se.locutus.proto.Ng.WidgetLoadResponseData;
 import se.poochoo.ColorAdapter;
 import se.poochoo.LegacyAdapter;
 import se.poochoo.Statistics;
+import se.poochoo.StopPopularity;
 import se.poochoo.comparators.DepartureDataComparator;
 import se.poochoo.function.DepartureDataExpiredPredicate;
 import se.poochoo.function.ExpiredPredicateWithSelectors;
@@ -41,16 +42,18 @@ public final class NgRequestHandler {
   private final DepartureDataComparator comparator;
   private final NgAdapter ngAdapter;
   private final PositionMappingProvider mappingProvider;
+  private final StopPopularity stopPopularity;
   
   @Inject
   public NgRequestHandler(GenericDataLoadingCache<Integer, StopDepartureData> dataCache,
       DepartureDataExpiredPredicate departureDataExpired, DepartureDataComparator comparator,
-      NgAdapter ngAdapter, PositionMappingProvider mappingProvider) {
+      NgAdapter ngAdapter, PositionMappingProvider mappingProvider, StopPopularity stopPopularity) {
     this.dataCache = dataCache;
     this.departureDataExpired = departureDataExpired;
     this.comparator = comparator;
     this.ngAdapter = ngAdapter;
     this.mappingProvider = mappingProvider;
+    this.stopPopularity = stopPopularity;
   }
  
   private StopDepartureData forSingleStopWithDepatureFilter(
@@ -83,6 +86,7 @@ public final class NgRequestHandler {
       resultBuilder.setPingResponse(request.getPingRequest());
     } else if (stopDataRequest.getSiteId() != 0L) {
       int siteId = (int)stopDataRequest.getSiteId();
+      stopPopularity.reportPromotedPopularity(siteId);
       if (stopDataRequest.getDeparturesFilter().getDeparturesCount() > 0) {
         ImmutableSet<String> filterForDepartures = ImmutableSet.copyOf(
             stopDataRequest.getDeparturesFilter().getDeparturesList());

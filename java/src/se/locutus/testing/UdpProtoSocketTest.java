@@ -34,7 +34,6 @@ public abstract class UdpProtoSocketTest {
 
   @Before
   public void setUp() throws Exception {
-    Debug.enable();
     udpTransport = new UdpProtoSocket(TEST_PORT);
     // May need to bind to specific address.
     // socket = new DatagramSocket(new InetSocketAddress("127.0.2.1", TEST_PORT + 1));

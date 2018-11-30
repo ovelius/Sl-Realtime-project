@@ -16,7 +16,6 @@ import com.google.inject.Inject;
 import se.locutus.DepartureRPC;
 import se.locutus.db.PositionMapping;
 import se.locutus.testing.MockHttpServletRequest;
-import se.locutus.testing.util.DefaultStopsRule;
 import se.locutus.testing.util.PooChooTestModule;
 import se.locutus.testing.util.TestDataLoader;
 import se.locutus.testing.util.TestUtil;
@@ -34,13 +33,12 @@ public class WidgetTests {
   
   @Before
   public void setup() throws Exception {
-    TestUtil.putTestMappings();
+    TestUtil.clearDbAndPutTestMappings();
   }
   
   @Test
   public void testBasicWidgetLoad() throws IOException {
-    Debug.enable();
-    loader.addResponseFile("./testdata/realtimedepartures9162-ng.json");
+    loader.addResponseFileAndClearCache("./testdata/realtimedepartures9162-ng.json");
    
     // http://anka.locutus.se/F?sid=9162&t=3&a=123&d=165%20Farsta%20centrum
     request.putParameter("sid", "9162");
@@ -65,8 +63,7 @@ public class WidgetTests {
   
   @Test
   public void testWidgetBoatLoad() throws IOException {
-    Debug.enable();
-    loader.addResponseFile("./testdata/realtimedeparturesv312-ng-boat.json");
+    loader.addResponseFileAndClearCache("./testdata/realtimedeparturesv312-ng-boat.json");
     
     request.putParameter("sid", "312");
     request.putParameter("t", "3");
