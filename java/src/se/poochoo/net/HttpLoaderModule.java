@@ -3,6 +3,7 @@ package se.poochoo.net;
 import java.net.URI;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 
 import se.locutus.util.DepartureStatistics;
 import se.poochoo.VariableValues.Variable;
@@ -39,7 +40,8 @@ public class HttpLoaderModule extends AbstractModule {
 
     // TODO: Move this somewhere else.
     bind(DepartureStatistics.class).toProvider(DepartureStatistics.ENABLED_PROVIDER).in(Scopes.SINGLETON);
-    bind(ExecutorService.class).toInstance(
-        Executors.newFixedThreadPool(THREAD_COUNT));
+    ScheduledExecutorService executor = Executors.newScheduledThreadPool(THREAD_COUNT);
+    bind(ExecutorService.class).toInstance(executor);
+    bind(ScheduledExecutorService.class).toInstance(executor);
   }
 }

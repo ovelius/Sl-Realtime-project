@@ -48,6 +48,9 @@ public class VariableValues {
     DEPARTURE_COUNT_BASE(VariableType.INTEGER, 100, "How many departures we need to get a full score from departure count"),
     SCORE_DEPARTURE_COUNT(VariableType.SCORE, 100, "Score for having DEPARTURE_COUNT_BASE departures or more"),
 
+    AUTO_FETCH_STOPS(VariableType.INTEGER, 0, "Popular stops to automatically fetch data for every X minutes"),
+    AUTO_FETCH_STOPS_EVERY(VariableType.TIME, 60, "How often to refetch the top x stops in seconds"),
+  
     HTTP_RETRIES(VariableType.INTEGER, 3, "How many times to retry loading HTTP data for all connections"),
     CACHE_TIME_NO_DEPARTURES(VariableType.INTEGER, 120, "How many seconds to cache stop data without departures"),
 

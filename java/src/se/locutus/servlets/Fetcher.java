@@ -5,6 +5,7 @@ import java.net.SocketException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.concurrent.ExecutorService;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 import javax.servlet.ServletException;
@@ -22,6 +23,9 @@ import se.locutus.udp.UdpNgTransportMain;
 import se.locutus.udp.UdpTransportMain;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
+import se.poochoo.VariableValues;
+import se.poochoo.VariableValues.Variable;
+import se.poochoo.fetchchain.AutoFecter;
 
 import com.google.common.base.Preconditions;
 import com.google.common.base.Stopwatch;
@@ -51,7 +55,7 @@ public class Fetcher extends HttpServlet {
   @Inject
   private Provider<GeneratedMessageV3> responseProvider;
   @Inject
-  private ExecutorService executorService;
+  private ScheduledExecutorService executorService;
 
 
   public static ArrayList<RPCRemote> getRPCs() {
@@ -70,7 +74,11 @@ public class Fetcher extends HttpServlet {
         injector.getInstance(MessageRPC.class),
         injector.getInstance(MetroRPC.class),
         injector.getInstance(DepartureRPC.class));
-    executorService = injector.getInstance(ExecutorService.class);
+    executorService = injector.getInstance(ScheduledExecutorService.class);
+    AutoFecter autoFetcher = injector.getInstance(AutoFecter.class);
+    executorService.schedule(autoFetcher, 
+        VariableValues.getCurrentScoreFor(Variable.AUTO_FETCH_STOPS_EVERY), TimeUnit.SECONDS);
+    
     if (udpTransport != null) {
       udpTransport.shutdown();
     }
