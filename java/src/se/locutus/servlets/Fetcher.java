@@ -71,7 +71,6 @@ public class Fetcher extends HttpServlet {
         injector.getInstance(MetroRPC.class),
         injector.getInstance(DepartureRPC.class));
     executorService = injector.getInstance(ExecutorService.class);
-
     if (udpTransport != null) {
       udpTransport.shutdown();
     }
@@ -96,6 +95,7 @@ public class Fetcher extends HttpServlet {
         if (udpNgTransport != null) {
           udpNgTransport.shutdown();
         }
+        executorService.shutdownNow();
       }
     });
   }

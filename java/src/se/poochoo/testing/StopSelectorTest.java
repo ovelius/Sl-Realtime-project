@@ -51,7 +51,7 @@ public class StopSelectorTest {
   private GenericDataLoadingCache<Integer, StopDepartureData> dataCache;
   
 
-  private final long TEST_SID = 1000;
+  private final long TEST_SID = 2222;
   private PositionMapping testMapping;
   private final double LAT = 59.327585;
   private final double LNG = 18.064957;

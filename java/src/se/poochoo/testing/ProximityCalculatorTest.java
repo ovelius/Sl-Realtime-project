@@ -36,7 +36,7 @@ public class ProximityCalculatorTest {
   // private static final double DIFF_111M = 0.001;
   private static final double DIFF_1111M = 0.01;
   // private static final double DIFF_3342M = 0.03;
-  private static final int SID = 1002;
+  private static final int SID = 1111;
   private static final double LAT = 59.2924975;
   private static final double LNG = 17.9415941;
 

@@ -70,6 +70,7 @@ public class PositionMappingComparatorTest {
   
   @Before
   public void setup() throws Exception {
+    positionCache.clear();
     TestUtil.clearDbAndPutTestMappings();
     TestUtil.addStopsNearCenter();
     loader.loadDefaultResultsAndClearCache();
