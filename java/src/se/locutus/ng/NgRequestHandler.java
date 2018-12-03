@@ -42,18 +42,16 @@ public final class NgRequestHandler {
   private final DepartureDataComparator comparator;
   private final NgAdapter ngAdapter;
   private final PositionMappingProvider mappingProvider;
-  private final StopPopularity stopPopularity;
   
   @Inject
   public NgRequestHandler(GenericDataLoadingCache<Integer, StopDepartureData> dataCache,
       DepartureDataExpiredPredicate departureDataExpired, DepartureDataComparator comparator,
-      NgAdapter ngAdapter, PositionMappingProvider mappingProvider, StopPopularity stopPopularity) {
+      NgAdapter ngAdapter, PositionMappingProvider mappingProvider) {
     this.dataCache = dataCache;
     this.departureDataExpired = departureDataExpired;
     this.comparator = comparator;
     this.ngAdapter = ngAdapter;
     this.mappingProvider = mappingProvider;
-    this.stopPopularity = stopPopularity;
   }
  
   private StopDepartureData forSingleStopWithDepatureFilter(
@@ -86,7 +84,6 @@ public final class NgRequestHandler {
       resultBuilder.setPingResponse(request.getPingRequest());
     } else if (stopDataRequest.getSiteId() != 0L) {
       int siteId = (int)stopDataRequest.getSiteId();
-      stopPopularity.reportPromotedPopularity(siteId);
       if (stopDataRequest.getDeparturesFilter().getDeparturesCount() > 0) {
         ImmutableSet<String> filterForDepartures = ImmutableSet.copyOf(
             stopDataRequest.getDeparturesFilter().getDeparturesList());

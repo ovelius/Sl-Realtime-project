@@ -4,9 +4,19 @@ import java.util.Map;
 import java.util.PriorityQueue;
 import java.util.TreeMap;
 
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
 import com.google.common.collect.Maps;
 
+@Singleton
 public class StopPopularity {
+  
+  @Inject
+  public StopPopularity() {
+    instance = this;
+  }
+  
   private static class StopPopularitySorter implements Comparable<StopPopularitySorter> {
     public StopPopularitySorter(long sid, int popularity) {
       this.sid = sid;
