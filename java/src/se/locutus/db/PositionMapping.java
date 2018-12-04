@@ -212,13 +212,14 @@ public class PositionMapping {
   }
 
   public void storeDepartures(List<DepartureData> departureData, NgAdapter adapter, Instant now) {
-    Set<Ng.DepartureData> existing = Sets.newHashSet(this.getDeparturesNg());  
+    Set<Integer> existing = FluentIterable.from(this.getDeparturesNg())
+        .transform(Functions.DEPARTURE_NG_DATA_HASH)
+        .toSet();  
     Set<Ng.DepartureData> filteredDepartureData = Sets.newHashSet();
     
     for (DepartureData data : departureData) {
-      Ng.DepartureData ngData = adapter.toProtoDepatureData(data);
-      if (!existing.contains(ngData)) {
-        filteredDepartureData.add(ngData);
+      if (!existing.contains(Functions.DEPARTURE_DATA_HASH.apply(data))) {
+        filteredDepartureData.add(adapter.toProtoDepatureData(data));
       }
     }
     

@@ -1,5 +1,5 @@
 <%@ page import="java.util.Map, java.util.TreeMap, java.util.List, se.locutus.util.Entry, se.locutus.util.Constants, se.locutus.db.PositionQuery, java.util.concurrent.atomic.AtomicInteger,
- se.poochoo.StopPopularity, se.poochoo.UserFeedbackHandler,  se.poochoo.SmartRequestHandler,se.poochoo.Statistics , se.locutus.servlets.Fetcher" language="java" contentType="text/html; charset=ISO-8859-1"
+ se.poochoo.StopPopularity, se.poochoo.StopPopularity.StopPopularitySorter, se.poochoo.UserFeedbackHandler,  se.poochoo.SmartRequestHandler,se.poochoo.Statistics , se.locutus.servlets.Fetcher" language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="UTF8"%>
 <% 
 if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
@@ -9,8 +9,8 @@ if (request.getSession().getAttribute(Constants.SESSION_ATTR) == null) {
 SmartRequestHandler handler = Fetcher.injector.getInstance(SmartRequestHandler.class);
 PositionQuery positionQuery = Fetcher.injector.getInstance(PositionQuery.class);
 int popularStopCount = 10;
-TreeMap<Integer, Long> mostLoaded = StopPopularity.getInstance().getMostLoadedStopsMap(popularStopCount);
-TreeMap<Integer, Long> mostPromoted = StopPopularity.getInstance().getMostPromotedStopsMap(popularStopCount);
+List<StopPopularitySorter> mostLoaded = StopPopularity.getInstance().getMostLoadedStopsMap(popularStopCount);
+List<StopPopularitySorter> mostPromoted = StopPopularity.getInstance().getMostPromotedStopsMap(popularStopCount);
 List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
 %>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
@@ -64,12 +64,12 @@ List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
 <th>Count</th>
 <th>Stop</th>
 </tr>
-<%for (Map.Entry<Integer, Long> entry : mostPromoted.entrySet())  { %>
+<%for (StopPopularitySorter stop : mostPromoted)  { %>
   <tr>
-    <td><%=entry.getKey()%></td>
+    <td><%=stop.popularity%></td>
     <td>
-      <a href="./stopdebug.jsp?sid=<%=entry.getValue()%>">
-      <%=positionQuery.getAndVerifyMapping(entry.getValue())%></a>
+      <a href="./stopdebug.jsp?sid=<%=stop.sid%>">
+      <%=positionQuery.getAndVerifyMapping(stop.sid)%></a>
     </td>
   <tr>
 <%} %>
@@ -81,12 +81,12 @@ List<String> debugFiles = UserFeedbackHandler.listAllFeedbackFiles();
 <th>Count</th>
 <th>Stop</th>
 </tr>
-<%for (Map.Entry<Integer, Long> entry : mostLoaded.entrySet())  { %>
+<%for (StopPopularitySorter stop : mostLoaded)  { %>
   <tr>
-    <td><%=entry.getKey()%></td>
+    <td><%=stop.popularity%></td>
     <td>
-      <a href="./stopdebug.jsp?sid=<%=entry.getValue()%>">
-      <%=positionQuery.getAndVerifyMapping(entry.getValue())%></a>
+      <a href="./stopdebug.jsp?sid=<%=stop.sid%>">
+      <%=positionQuery.getAndVerifyMapping(stop.sid)%></a>
     </td>
   <tr>
 <%} %>

@@ -3,13 +3,14 @@ package se.poochoo.testing;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
-import java.util.TreeMap;
+import java.util.List;
 
 import org.junit.Test;
 
-import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.ImmutableList;
 
 import se.poochoo.StopPopularity;
+import se.poochoo.StopPopularity.StopPopularitySorter;
 
 public class StopPopularityTest {
 
@@ -21,13 +22,14 @@ public class StopPopularityTest {
     stopPopularity.reportPopularity(100);
     stopPopularity.reportPopularity(101);
 
-    assertEquals(ImmutableMap.of(2, 100L), stopPopularity.getMostLoadedStopsMap(1));
+    assertEquals(ImmutableList.of(new StopPopularitySorter(100L, 2)),
+        stopPopularity.getMostLoadedStopsMap(1));
 
-    TreeMap<Integer, Long> map = stopPopularity.getMostLoadedStopsMap(100);
+    List<StopPopularitySorter> stops = stopPopularity.getMostLoadedStopsMap(100);
     int min = Integer.MAX_VALUE;
-    for (int key : map.descendingKeySet()) {
-      assertTrue(key < min);
-      min = Math.min(key, min);
+    for (StopPopularitySorter stop : stops) {
+      assertTrue(stop.popularity < min);
+      min = Math.min(stop.popularity, min);
     }
 
     Thread t = new Thread() {
@@ -45,8 +47,10 @@ public class StopPopularityTest {
 
     t.join();
 
-    assertEquals(ImmutableMap.of(10000, 211L), stopPopularity.getMostPromotedStopsMap(1));
-    assertEquals(ImmutableMap.of(10000, 211L, 9999, 233L),
+    assertEquals(ImmutableList.of(new StopPopularitySorter(211L, 10000)),
+        stopPopularity.getMostPromotedStopsMap(1));
+    assertEquals(ImmutableList.of(new StopPopularitySorter(211L, 10000),
+        new StopPopularitySorter(233L, 9999)),
         stopPopularity.getMostPromotedStopsMap(2));
   }
 
