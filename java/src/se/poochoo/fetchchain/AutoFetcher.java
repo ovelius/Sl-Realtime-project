@@ -21,14 +21,14 @@ import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
 
 @Singleton
-public final class AutoFecter implements Runnable {
+public final class AutoFetcher implements Runnable {
 
   private final ScheduledExecutorService executor;
   private final StopPopularity stopPopularity;
   private final GenericDataLoadingCache<Integer, StopDepartureData> dataCache;
   
   @Inject
-  public AutoFecter(ScheduledExecutorService executor, StopPopularity stopPopularity,
+  public AutoFetcher(ScheduledExecutorService executor, StopPopularity stopPopularity,
       GenericDataLoadingCache<Integer, StopDepartureData> dataCache) {
     this.executor = executor;
     this.stopPopularity = stopPopularity;

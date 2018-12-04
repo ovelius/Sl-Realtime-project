@@ -25,7 +25,7 @@ import se.locutus.util.Content;
 import se.locutus.util.Debug;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
-import se.poochoo.fetchchain.AutoFecter;
+import se.poochoo.fetchchain.AutoFetcher;
 
 import com.google.common.base.Preconditions;
 import com.google.common.base.Stopwatch;
@@ -75,7 +75,7 @@ public class Fetcher extends HttpServlet {
         injector.getInstance(MetroRPC.class),
         injector.getInstance(DepartureRPC.class));
     executorService = injector.getInstance(ScheduledExecutorService.class);
-    AutoFecter autoFetcher = injector.getInstance(AutoFecter.class);
+    AutoFetcher autoFetcher = injector.getInstance(AutoFetcher.class);
     executorService.schedule(autoFetcher, 
         VariableValues.getCurrentScoreFor(Variable.AUTO_FETCH_STOPS_EVERY), TimeUnit.SECONDS);
     
