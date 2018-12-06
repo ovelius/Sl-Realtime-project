@@ -49,11 +49,14 @@ public final class NgAdapter {
     typeAdapter.put(TrafficTypes.TrafficType.UNKOWN, Ng.NgTrafficType.UNKNOWN);
   }
   
+  // Force time to be displayed in minutes below this number of minutes left.
+  private static final int MAX_MINUTES = 20;
+  
   public void toWidgetLoadData(ImmutableList<DepartureData> dataList, 
       WidgetLoadResponseData.Builder builder) {
     DepartureData data = dataList.get(0);
     builder.setLine1(canonicalName(data));
-    builder.setMinutes(LegacyAdapter.getMinutes(data, secondsUntilDeparture, false));
+    builder.setMinutes(LegacyAdapter.getMinutes(data, secondsUntilDeparture, false, MAX_MINUTES));
     builder.setColor(colorAdapter.colorFor(data));
     // WTF?
     int seconds = (int) (1 * secondsUntilDeparture.apply(data));
@@ -62,7 +65,7 @@ public final class NgAdapter {
     StringBuilder line2 = new StringBuilder();
     for (int i = 1; i<dataList.size(); i++) {
       if (i > 4) break;
-      line2.append(LegacyAdapter.toDisplayText(dataList.get(i), secondsUntilDeparture, false));
+      line2.append(LegacyAdapter.toDisplayText(dataList.get(i), secondsUntilDeparture, false, MAX_MINUTES));
       if (i != dataList.size()-1 && i != 4) {
         line2.append(",  ");
       }

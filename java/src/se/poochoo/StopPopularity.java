@@ -98,13 +98,15 @@ public class StopPopularity {
     }
   }
   
-  private void decrementMap(long key, Map<Long, Integer> map) {
+  private void decrementMap(long key, Map<Long, Integer> map, int count) {
     synchronized (map) {
       Integer i = map.get(key);
-      if (i == null || i <= 1) {
-        i = 1;
+      if (i == null || i <= count) {
+        i = 0;
+      } else {
+        i -= count;
       }
-      map.put(key, i - 1);
+      map.put(key, i);
     }
   }
 
@@ -112,8 +114,8 @@ public class StopPopularity {
     incrementMap(sid, stopPopularity);
   }
   
-  public void decrementPopularity(long sid) {
-    decrementMap(sid, stopPopularity);
+  public void decrementPromotedPopularity(long sid, int count) {
+    decrementMap(sid, promotedStopPopularity, count);
   }
 
   public void reportPromotedPopularity(long sid) {

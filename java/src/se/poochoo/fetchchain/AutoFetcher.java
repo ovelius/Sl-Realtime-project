@@ -43,9 +43,14 @@ public final class AutoFetcher implements Runnable {
     Stopwatch watch = Stopwatch.createStarted();
      
     for (StopPopularitySorter stop : popular) {
+      if (stop.popularity == 0) {
+        Statistics.report(getClass(), "SkippingStopTooOld");        
+        continue;
+      }
       Statistics.report(getClass(), "WantToLoadStop");
       try {
-        stopPopularity.decrementPopularity(stop.sid);
+        // Decrement by 2 so demote this stop.
+        stopPopularity.decrementPromotedPopularity(stop.sid, 2);
         dataCache.get((int)stop.sid, Predicates.<StopDepartureData>alwaysTrue());
         Statistics.report(getClass(), "LoadedStop");
       } catch (Exception e) {

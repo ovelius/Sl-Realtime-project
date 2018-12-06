@@ -88,7 +88,7 @@ public class NgHandlerTest {
             .setMinutes("2 min.")
             .setSeconds(140)
             .setColor(-16776961)
-            .setLine2("11 Akalla 6 min.,  11 Kungsträdgården 21:15,  11 Akalla 16 min.,  11 Kungsträdgården 21:30"))
+            .setLine2("11 Akalla 6 min.,  11 Kungsträdgården 14 min,  11 Akalla 16 min.,  11 Kungsträdgården 21:30"))
         .build();
     ResponseData data = handler.handle(baseRequest()
         .setStopDataRequest(StopDataRequest.newBuilder()

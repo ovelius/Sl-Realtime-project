@@ -52,6 +52,20 @@ public class StopPopularityTest {
     assertEquals(ImmutableList.of(new StopPopularitySorter(211L, 10000),
         new StopPopularitySorter(233L, 9999)),
         stopPopularity.getMostPromotedStopsMap(2));
+    stopPopularity.decrementPromotedPopularity(233L, 1);
+    assertEquals(ImmutableList.of(new StopPopularitySorter(211L, 10000),
+        new StopPopularitySorter(233L, 9998)),
+        stopPopularity.getMostPromotedStopsMap(2));
+    stopPopularity.decrementPromotedPopularity(211L, 3);
+    assertEquals(ImmutableList.of(
+        new StopPopularitySorter(233L, 9998),
+        new StopPopularitySorter(211L, 9997)), 
+        stopPopularity.getMostPromotedStopsMap(2));
+    stopPopularity.decrementPromotedPopularity(211L, 9999);
+    assertEquals(ImmutableList.of(
+        new StopPopularitySorter(233L, 9998),
+        new StopPopularitySorter(211L, 0)), 
+        stopPopularity.getMostPromotedStopsMap(2));
   }
 
 }

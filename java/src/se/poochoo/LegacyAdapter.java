@@ -102,7 +102,7 @@ public class LegacyAdapter {
     StringBuilder line2 = new StringBuilder();
     for (int i = 1; i<filteredData.size(); i++) {
       if (i > 4) break;
-      line2.append(toDisplayText(filteredData.get(i), this.secondsUntilDeparture, small));
+      line2.append(toDisplayText(filteredData.get(i), this.secondsUntilDeparture, small, -1));
       if (i != filteredData.size()-1 && i != 4) {
         if (small)
           line2.append(",");
@@ -163,7 +163,7 @@ public class LegacyAdapter {
   private void putLine1(DepartureData data,
       Map<String,Object> map,
       boolean small, int minsec, String tts) {
-    map.put("min", getMinutes(data, secondsUntilDeparture, small));
+    map.put("min", getMinutes(data, secondsUntilDeparture, small, -1));
     //  if (tts != null)
     //  map.put("tts", this.getTTS(tts, map.get("min").toString()));
     if (!small) {
@@ -182,11 +182,17 @@ public class LegacyAdapter {
     }
   }
 
-  public static String getMinutes(DepartureData data, Functions.SecondsUntilDepartureFunction secondsFunction, boolean small) {
-    if (data.getDisplayTime().contains(":")) {
+  public static String getMinutes(DepartureData data,
+      Functions.SecondsUntilDepartureFunction secondsFunction, boolean small, int maxMinutes) {
+    if (data.getDisplayTime().contains(":") && maxMinutes <= 0) {
       return data.getDisplayTime();
     }
     long minutes = secondsFunction.apply(data) / 60;
+    // Show this as displayTime.
+    if (minutes > maxMinutes && data.getDisplayTime().contains(":")) {
+      return data.getDisplayTime();
+    }
+    
     Preconditions.checkState(minutes > -2, "Invalid minutesLeft: %s\n%s", minutes, data);
     StringBuilder sb = new StringBuilder();
     if (minutes == 0) {
@@ -203,8 +209,9 @@ public class LegacyAdapter {
     return sb.toString();
   }
 
-  public static String toDisplayText(DepartureData data, Functions.SecondsUntilDepartureFunction secondsFunction, boolean small) {
-    String timeString = getMinutes(data, secondsFunction, small);
+  public static String toDisplayText(DepartureData data,
+      Functions.SecondsUntilDepartureFunction secondsFunction, boolean small, int maxMinutes) {
+    String timeString = getMinutes(data, secondsFunction, small, maxMinutes);
     return small
         ? String.format("%s %s", data.getDestination(), timeString)
         : String.format("%s %s %s", data.getLineNumber(), data.getDestination(), timeString);
