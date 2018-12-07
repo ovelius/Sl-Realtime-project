@@ -79,6 +79,8 @@ public final class NgRequestHandler {
         .setResponseHeader(ResponseHeader.newBuilder()
             .setId(request.getRequestHeader().getId()));
     StopDataRequest stopDataRequest = request.getStopDataRequest();
+    
+    Statistics.reportNgApi(request.getRequestHeader().getApi());
 
     if (request.getPingRequest().getLocalTimestampMillis() != 0) {
       resultBuilder.setPingResponse(request.getPingRequest());

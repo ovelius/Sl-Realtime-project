@@ -22,6 +22,18 @@ public class Statistics {
         .append("_")
         .append(header.getApi())
         .toString();
+    incrementApi(key);
+  }
+  
+  public static void reportNgApi(int api) {
+    incrementApi("NG_" + api);
+  }
+  
+  public static void reportLegacyApi(int api) {
+    incrementApi("legacy_" + api);
+  }
+  
+  private static void incrementApi(String key) {
     AtomicInteger i = API_VERSION_STATS.get(key);
     if (i == null) {
       i = new AtomicInteger();
