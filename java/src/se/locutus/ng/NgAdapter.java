@@ -46,7 +46,7 @@ public final class NgAdapter {
     typeAdapter.put(TrafficTypes.TrafficType.SHIP, Ng.NgTrafficType.BOAT);
     typeAdapter.put(TrafficTypes.TrafficType.TRAIN, Ng.NgTrafficType.TRAIN);
     typeAdapter.put(TrafficTypes.TrafficType.TRAM, Ng.NgTrafficType.TRAM);
-    typeAdapter.put(TrafficTypes.TrafficType.UNKOWN, Ng.NgTrafficType.UNKNOWN);
+    typeAdapter.put(TrafficTypes.TrafficType.UNKOWN, Ng.NgTrafficType.UNKNOWN_TRAFFIC_TYPE);
   }
   
   // Force time to be displayed in minutes below this number of minutes left.

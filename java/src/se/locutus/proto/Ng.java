@@ -15,14 +15,121 @@ public final class Ng {
         (com.google.protobuf.ExtensionRegistryLite) registry);
   }
   /**
+   * Protobuf enum {@code se.locutus.proto.ErrorType}
+   */
+  public enum ErrorType
+      implements com.google.protobuf.ProtocolMessageEnum {
+    /**
+     * <code>UNKNOWN_ERROR = 0;</code>
+     */
+    UNKNOWN_ERROR(0),
+    /**
+     * <code>NO_DEPARTURES = 1;</code>
+     */
+    NO_DEPARTURES(1),
+    /**
+     * <code>SL_API_ERROR = 2;</code>
+     */
+    SL_API_ERROR(2),
+    UNRECOGNIZED(-1),
+    ;
+
+    /**
+     * <code>UNKNOWN_ERROR = 0;</code>
+     */
+    public static final int UNKNOWN_ERROR_VALUE = 0;
+    /**
+     * <code>NO_DEPARTURES = 1;</code>
+     */
+    public static final int NO_DEPARTURES_VALUE = 1;
+    /**
+     * <code>SL_API_ERROR = 2;</code>
+     */
+    public static final int SL_API_ERROR_VALUE = 2;
+
+
+    public final int getNumber() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalArgumentException(
+            "Can't get the number of an unknown enum value.");
+      }
+      return value;
+    }
+
+    /**
+     * @deprecated Use {@link #forNumber(int)} instead.
+     */
+    @java.lang.Deprecated
+    public static ErrorType valueOf(int value) {
+      return forNumber(value);
+    }
+
+    public static ErrorType forNumber(int value) {
+      switch (value) {
+        case 0: return UNKNOWN_ERROR;
+        case 1: return NO_DEPARTURES;
+        case 2: return SL_API_ERROR;
+        default: return null;
+      }
+    }
+
+    public static com.google.protobuf.Internal.EnumLiteMap<ErrorType>
+        internalGetValueMap() {
+      return internalValueMap;
+    }
+    private static final com.google.protobuf.Internal.EnumLiteMap<
+        ErrorType> internalValueMap =
+          new com.google.protobuf.Internal.EnumLiteMap<ErrorType>() {
+            public ErrorType findValueByNumber(int number) {
+              return ErrorType.forNumber(number);
+            }
+          };
+
+    public final com.google.protobuf.Descriptors.EnumValueDescriptor
+        getValueDescriptor() {
+      return getDescriptor().getValues().get(ordinal());
+    }
+    public final com.google.protobuf.Descriptors.EnumDescriptor
+        getDescriptorForType() {
+      return getDescriptor();
+    }
+    public static final com.google.protobuf.Descriptors.EnumDescriptor
+        getDescriptor() {
+      return se.locutus.proto.Ng.getDescriptor().getEnumTypes().get(0);
+    }
+
+    private static final ErrorType[] VALUES = values();
+
+    public static ErrorType valueOf(
+        com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
+      if (desc.getType() != getDescriptor()) {
+        throw new java.lang.IllegalArgumentException(
+          "EnumValueDescriptor is not for this type.");
+      }
+      if (desc.getIndex() == -1) {
+        return UNRECOGNIZED;
+      }
+      return VALUES[desc.getIndex()];
+    }
+
+    private final int value;
+
+    private ErrorType(int value) {
+      this.value = value;
+    }
+
+    // @@protoc_insertion_point(enum_scope:se.locutus.proto.ErrorType)
+  }
+
+  /**
    * Protobuf enum {@code se.locutus.proto.NgTrafficType}
    */
   public enum NgTrafficType
       implements com.google.protobuf.ProtocolMessageEnum {
     /**
-     * <code>UNKNOWN = 0;</code>
+     * <code>UNKNOWN_TRAFFIC_TYPE = 0;</code>
      */
-    UNKNOWN(0),
+    UNKNOWN_TRAFFIC_TYPE(0),
     /**
      * <code>METRO = 1;</code>
      */
@@ -47,9 +154,9 @@ public final class Ng {
     ;
 
     /**
-     * <code>UNKNOWN = 0;</code>
+     * <code>UNKNOWN_TRAFFIC_TYPE = 0;</code>
      */
-    public static final int UNKNOWN_VALUE = 0;
+    public static final int UNKNOWN_TRAFFIC_TYPE_VALUE = 0;
     /**
      * <code>METRO = 1;</code>
      */
@@ -90,7 +197,7 @@ public final class Ng {
 
     public static NgTrafficType forNumber(int value) {
       switch (value) {
-        case 0: return UNKNOWN;
+        case 0: return UNKNOWN_TRAFFIC_TYPE;
         case 1: return METRO;
         case 2: return BUS;
         case 3: return TRAIN;
@@ -122,7 +229,7 @@ public final class Ng {
     }
     public static final com.google.protobuf.Descriptors.EnumDescriptor
         getDescriptor() {
-      return se.locutus.proto.Ng.getDescriptor().getEnumTypes().get(0);
+      return se.locutus.proto.Ng.getDescriptor().getEnumTypes().get(1);
     }
 
     private static final NgTrafficType[] VALUES = values();
@@ -2453,6 +2560,31 @@ public final class Ng {
      * <code>.se.locutus.proto.PingRequestResponse ping_response = 4;</code>
      */
     se.locutus.proto.Ng.PingRequestResponseOrBuilder getPingResponseOrBuilder();
+
+    /**
+     * <pre>
+     * Error response, set if we could handle the error
+     * </pre>
+     *
+     * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
+     */
+    boolean hasErrorResponse();
+    /**
+     * <pre>
+     * Error response, set if we could handle the error
+     * </pre>
+     *
+     * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
+     */
+    se.locutus.proto.Ng.LoadErrorResponse getErrorResponse();
+    /**
+     * <pre>
+     * Error response, set if we could handle the error
+     * </pre>
+     *
+     * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
+     */
+    se.locutus.proto.Ng.LoadErrorResponseOrBuilder getErrorResponseOrBuilder();
   }
   /**
    * <pre>
@@ -2545,6 +2677,19 @@ public final class Ng {
               if (subBuilder != null) {
                 subBuilder.mergeFrom(pingResponse_);
                 pingResponse_ = subBuilder.buildPartial();
+              }
+
+              break;
+            }
+            case 42: {
+              se.locutus.proto.Ng.LoadErrorResponse.Builder subBuilder = null;
+              if (errorResponse_ != null) {
+                subBuilder = errorResponse_.toBuilder();
+              }
+              errorResponse_ = input.readMessage(se.locutus.proto.Ng.LoadErrorResponse.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(errorResponse_);
+                errorResponse_ = subBuilder.buildPartial();
               }
 
               break;
@@ -2701,6 +2846,39 @@ public final class Ng {
       return getPingResponse();
     }
 
+    public static final int ERROR_RESPONSE_FIELD_NUMBER = 5;
+    private se.locutus.proto.Ng.LoadErrorResponse errorResponse_;
+    /**
+     * <pre>
+     * Error response, set if we could handle the error
+     * </pre>
+     *
+     * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
+     */
+    public boolean hasErrorResponse() {
+      return errorResponse_ != null;
+    }
+    /**
+     * <pre>
+     * Error response, set if we could handle the error
+     * </pre>
+     *
+     * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
+     */
+    public se.locutus.proto.Ng.LoadErrorResponse getErrorResponse() {
+      return errorResponse_ == null ? se.locutus.proto.Ng.LoadErrorResponse.getDefaultInstance() : errorResponse_;
+    }
+    /**
+     * <pre>
+     * Error response, set if we could handle the error
+     * </pre>
+     *
+     * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
+     */
+    public se.locutus.proto.Ng.LoadErrorResponseOrBuilder getErrorResponseOrBuilder() {
+      return getErrorResponse();
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -2727,6 +2905,9 @@ public final class Ng {
       if (pingResponse_ != null) {
         output.writeMessage(4, getPingResponse());
       }
+      if (errorResponse_ != null) {
+        output.writeMessage(5, getErrorResponse());
+      }
       unknownFields.writeTo(output);
     }
 
@@ -2751,6 +2932,10 @@ public final class Ng {
       if (pingResponse_ != null) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(4, getPingResponse());
+      }
+      if (errorResponse_ != null) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(5, getErrorResponse());
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -2788,6 +2973,11 @@ public final class Ng {
         result = result && getPingResponse()
             .equals(other.getPingResponse());
       }
+      result = result && (hasErrorResponse() == other.hasErrorResponse());
+      if (hasErrorResponse()) {
+        result = result && getErrorResponse()
+            .equals(other.getErrorResponse());
+      }
       result = result && unknownFields.equals(other.unknownFields);
       return result;
     }
@@ -2814,6 +3004,10 @@ public final class Ng {
       if (hasPingResponse()) {
         hash = (37 * hash) + PING_RESPONSE_FIELD_NUMBER;
         hash = (53 * hash) + getPingResponse().hashCode();
+      }
+      if (hasErrorResponse()) {
+        hash = (37 * hash) + ERROR_RESPONSE_FIELD_NUMBER;
+        hash = (53 * hash) + getErrorResponse().hashCode();
       }
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
@@ -2976,6 +3170,12 @@ public final class Ng {
           pingResponse_ = null;
           pingResponseBuilder_ = null;
         }
+        if (errorResponseBuilder_ == null) {
+          errorResponse_ = null;
+        } else {
+          errorResponse_ = null;
+          errorResponseBuilder_ = null;
+        }
         return this;
       }
 
@@ -3021,6 +3221,11 @@ public final class Ng {
           result.pingResponse_ = pingResponse_;
         } else {
           result.pingResponse_ = pingResponseBuilder_.build();
+        }
+        if (errorResponseBuilder_ == null) {
+          result.errorResponse_ = errorResponse_;
+        } else {
+          result.errorResponse_ = errorResponseBuilder_.build();
         }
         onBuilt();
         return result;
@@ -3081,6 +3286,9 @@ public final class Ng {
         }
         if (other.hasPingResponse()) {
           mergePingResponse(other.getPingResponse());
+        }
+        if (other.hasErrorResponse()) {
+          mergeErrorResponse(other.getErrorResponse());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -3686,6 +3894,159 @@ public final class Ng {
         }
         return pingResponseBuilder_;
       }
+
+      private se.locutus.proto.Ng.LoadErrorResponse errorResponse_ = null;
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.proto.Ng.LoadErrorResponse, se.locutus.proto.Ng.LoadErrorResponse.Builder, se.locutus.proto.Ng.LoadErrorResponseOrBuilder> errorResponseBuilder_;
+      /**
+       * <pre>
+       * Error response, set if we could handle the error
+       * </pre>
+       *
+       * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
+       */
+      public boolean hasErrorResponse() {
+        return errorResponseBuilder_ != null || errorResponse_ != null;
+      }
+      /**
+       * <pre>
+       * Error response, set if we could handle the error
+       * </pre>
+       *
+       * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
+       */
+      public se.locutus.proto.Ng.LoadErrorResponse getErrorResponse() {
+        if (errorResponseBuilder_ == null) {
+          return errorResponse_ == null ? se.locutus.proto.Ng.LoadErrorResponse.getDefaultInstance() : errorResponse_;
+        } else {
+          return errorResponseBuilder_.getMessage();
+        }
+      }
+      /**
+       * <pre>
+       * Error response, set if we could handle the error
+       * </pre>
+       *
+       * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
+       */
+      public Builder setErrorResponse(se.locutus.proto.Ng.LoadErrorResponse value) {
+        if (errorResponseBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          errorResponse_ = value;
+          onChanged();
+        } else {
+          errorResponseBuilder_.setMessage(value);
+        }
+
+        return this;
+      }
+      /**
+       * <pre>
+       * Error response, set if we could handle the error
+       * </pre>
+       *
+       * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
+       */
+      public Builder setErrorResponse(
+          se.locutus.proto.Ng.LoadErrorResponse.Builder builderForValue) {
+        if (errorResponseBuilder_ == null) {
+          errorResponse_ = builderForValue.build();
+          onChanged();
+        } else {
+          errorResponseBuilder_.setMessage(builderForValue.build());
+        }
+
+        return this;
+      }
+      /**
+       * <pre>
+       * Error response, set if we could handle the error
+       * </pre>
+       *
+       * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
+       */
+      public Builder mergeErrorResponse(se.locutus.proto.Ng.LoadErrorResponse value) {
+        if (errorResponseBuilder_ == null) {
+          if (errorResponse_ != null) {
+            errorResponse_ =
+              se.locutus.proto.Ng.LoadErrorResponse.newBuilder(errorResponse_).mergeFrom(value).buildPartial();
+          } else {
+            errorResponse_ = value;
+          }
+          onChanged();
+        } else {
+          errorResponseBuilder_.mergeFrom(value);
+        }
+
+        return this;
+      }
+      /**
+       * <pre>
+       * Error response, set if we could handle the error
+       * </pre>
+       *
+       * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
+       */
+      public Builder clearErrorResponse() {
+        if (errorResponseBuilder_ == null) {
+          errorResponse_ = null;
+          onChanged();
+        } else {
+          errorResponse_ = null;
+          errorResponseBuilder_ = null;
+        }
+
+        return this;
+      }
+      /**
+       * <pre>
+       * Error response, set if we could handle the error
+       * </pre>
+       *
+       * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
+       */
+      public se.locutus.proto.Ng.LoadErrorResponse.Builder getErrorResponseBuilder() {
+        
+        onChanged();
+        return getErrorResponseFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * Error response, set if we could handle the error
+       * </pre>
+       *
+       * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
+       */
+      public se.locutus.proto.Ng.LoadErrorResponseOrBuilder getErrorResponseOrBuilder() {
+        if (errorResponseBuilder_ != null) {
+          return errorResponseBuilder_.getMessageOrBuilder();
+        } else {
+          return errorResponse_ == null ?
+              se.locutus.proto.Ng.LoadErrorResponse.getDefaultInstance() : errorResponse_;
+        }
+      }
+      /**
+       * <pre>
+       * Error response, set if we could handle the error
+       * </pre>
+       *
+       * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.proto.Ng.LoadErrorResponse, se.locutus.proto.Ng.LoadErrorResponse.Builder, se.locutus.proto.Ng.LoadErrorResponseOrBuilder> 
+          getErrorResponseFieldBuilder() {
+        if (errorResponseBuilder_ == null) {
+          errorResponseBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              se.locutus.proto.Ng.LoadErrorResponse, se.locutus.proto.Ng.LoadErrorResponse.Builder, se.locutus.proto.Ng.LoadErrorResponseOrBuilder>(
+                  getErrorResponse(),
+                  getParentForChildren(),
+                  isClean());
+          errorResponse_ = null;
+        }
+        return errorResponseBuilder_;
+      }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
@@ -4287,7 +4648,7 @@ public final class Ng {
       if (color_ != 0) {
         output.writeInt32(5, color_);
       }
-      if (trafficType_ != se.locutus.proto.Ng.NgTrafficType.UNKNOWN.getNumber()) {
+      if (trafficType_ != se.locutus.proto.Ng.NgTrafficType.UNKNOWN_TRAFFIC_TYPE.getNumber()) {
         output.writeEnum(6, trafficType_);
       }
       if (!getIdleMessageBytes().isEmpty()) {
@@ -4322,7 +4683,7 @@ public final class Ng {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(5, color_);
       }
-      if (trafficType_ != se.locutus.proto.Ng.NgTrafficType.UNKNOWN.getNumber()) {
+      if (trafficType_ != se.locutus.proto.Ng.NgTrafficType.UNKNOWN_TRAFFIC_TYPE.getNumber()) {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(6, trafficType_);
       }
@@ -5316,6 +5677,650 @@ public final class Ng {
 
     @java.lang.Override
     public se.locutus.proto.Ng.WidgetLoadResponseData getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface LoadErrorResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:se.locutus.proto.LoadErrorResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>.se.locutus.proto.ErrorType error_type = 1;</code>
+     */
+    int getErrorTypeValue();
+    /**
+     * <code>.se.locutus.proto.ErrorType error_type = 1;</code>
+     */
+    se.locutus.proto.Ng.ErrorType getErrorType();
+
+    /**
+     * <code>string message = 2;</code>
+     */
+    java.lang.String getMessage();
+    /**
+     * <code>string message = 2;</code>
+     */
+    com.google.protobuf.ByteString
+        getMessageBytes();
+  }
+  /**
+   * Protobuf type {@code se.locutus.proto.LoadErrorResponse}
+   */
+  public  static final class LoadErrorResponse extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:se.locutus.proto.LoadErrorResponse)
+      LoadErrorResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use LoadErrorResponse.newBuilder() to construct.
+    private LoadErrorResponse(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private LoadErrorResponse() {
+      errorType_ = 0;
+      message_ = "";
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private LoadErrorResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 8: {
+              int rawValue = input.readEnum();
+
+              errorType_ = rawValue;
+              break;
+            }
+            case 18: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              message_ = s;
+              break;
+            }
+            default: {
+              if (!parseUnknownFieldProto3(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return se.locutus.proto.Ng.internal_static_se_locutus_proto_LoadErrorResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return se.locutus.proto.Ng.internal_static_se_locutus_proto_LoadErrorResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              se.locutus.proto.Ng.LoadErrorResponse.class, se.locutus.proto.Ng.LoadErrorResponse.Builder.class);
+    }
+
+    public static final int ERROR_TYPE_FIELD_NUMBER = 1;
+    private int errorType_;
+    /**
+     * <code>.se.locutus.proto.ErrorType error_type = 1;</code>
+     */
+    public int getErrorTypeValue() {
+      return errorType_;
+    }
+    /**
+     * <code>.se.locutus.proto.ErrorType error_type = 1;</code>
+     */
+    public se.locutus.proto.Ng.ErrorType getErrorType() {
+      @SuppressWarnings("deprecation")
+      se.locutus.proto.Ng.ErrorType result = se.locutus.proto.Ng.ErrorType.valueOf(errorType_);
+      return result == null ? se.locutus.proto.Ng.ErrorType.UNRECOGNIZED : result;
+    }
+
+    public static final int MESSAGE_FIELD_NUMBER = 2;
+    private volatile java.lang.Object message_;
+    /**
+     * <code>string message = 2;</code>
+     */
+    public java.lang.String getMessage() {
+      java.lang.Object ref = message_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        message_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string message = 2;</code>
+     */
+    public com.google.protobuf.ByteString
+        getMessageBytes() {
+      java.lang.Object ref = message_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        message_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (errorType_ != se.locutus.proto.Ng.ErrorType.UNKNOWN_ERROR.getNumber()) {
+        output.writeEnum(1, errorType_);
+      }
+      if (!getMessageBytes().isEmpty()) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 2, message_);
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (errorType_ != se.locutus.proto.Ng.ErrorType.UNKNOWN_ERROR.getNumber()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(1, errorType_);
+      }
+      if (!getMessageBytes().isEmpty()) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, message_);
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.locutus.proto.Ng.LoadErrorResponse)) {
+        return super.equals(obj);
+      }
+      se.locutus.proto.Ng.LoadErrorResponse other = (se.locutus.proto.Ng.LoadErrorResponse) obj;
+
+      boolean result = true;
+      result = result && errorType_ == other.errorType_;
+      result = result && getMessage()
+          .equals(other.getMessage());
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + ERROR_TYPE_FIELD_NUMBER;
+      hash = (53 * hash) + errorType_;
+      hash = (37 * hash) + MESSAGE_FIELD_NUMBER;
+      hash = (53 * hash) + getMessage().hashCode();
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static se.locutus.proto.Ng.LoadErrorResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.proto.Ng.LoadErrorResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.proto.Ng.LoadErrorResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.proto.Ng.LoadErrorResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.proto.Ng.LoadErrorResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.proto.Ng.LoadErrorResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.proto.Ng.LoadErrorResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.proto.Ng.LoadErrorResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static se.locutus.proto.Ng.LoadErrorResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static se.locutus.proto.Ng.LoadErrorResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static se.locutus.proto.Ng.LoadErrorResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.proto.Ng.LoadErrorResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(se.locutus.proto.Ng.LoadErrorResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code se.locutus.proto.LoadErrorResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:se.locutus.proto.LoadErrorResponse)
+        se.locutus.proto.Ng.LoadErrorResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return se.locutus.proto.Ng.internal_static_se_locutus_proto_LoadErrorResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return se.locutus.proto.Ng.internal_static_se_locutus_proto_LoadErrorResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                se.locutus.proto.Ng.LoadErrorResponse.class, se.locutus.proto.Ng.LoadErrorResponse.Builder.class);
+      }
+
+      // Construct using se.locutus.proto.Ng.LoadErrorResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        errorType_ = 0;
+
+        message_ = "";
+
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return se.locutus.proto.Ng.internal_static_se_locutus_proto_LoadErrorResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public se.locutus.proto.Ng.LoadErrorResponse getDefaultInstanceForType() {
+        return se.locutus.proto.Ng.LoadErrorResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public se.locutus.proto.Ng.LoadErrorResponse build() {
+        se.locutus.proto.Ng.LoadErrorResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public se.locutus.proto.Ng.LoadErrorResponse buildPartial() {
+        se.locutus.proto.Ng.LoadErrorResponse result = new se.locutus.proto.Ng.LoadErrorResponse(this);
+        result.errorType_ = errorType_;
+        result.message_ = message_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return (Builder) super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return (Builder) super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return (Builder) super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return (Builder) super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof se.locutus.proto.Ng.LoadErrorResponse) {
+          return mergeFrom((se.locutus.proto.Ng.LoadErrorResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(se.locutus.proto.Ng.LoadErrorResponse other) {
+        if (other == se.locutus.proto.Ng.LoadErrorResponse.getDefaultInstance()) return this;
+        if (other.errorType_ != 0) {
+          setErrorTypeValue(other.getErrorTypeValue());
+        }
+        if (!other.getMessage().isEmpty()) {
+          message_ = other.message_;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        se.locutus.proto.Ng.LoadErrorResponse parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (se.locutus.proto.Ng.LoadErrorResponse) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+
+      private int errorType_ = 0;
+      /**
+       * <code>.se.locutus.proto.ErrorType error_type = 1;</code>
+       */
+      public int getErrorTypeValue() {
+        return errorType_;
+      }
+      /**
+       * <code>.se.locutus.proto.ErrorType error_type = 1;</code>
+       */
+      public Builder setErrorTypeValue(int value) {
+        errorType_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.se.locutus.proto.ErrorType error_type = 1;</code>
+       */
+      public se.locutus.proto.Ng.ErrorType getErrorType() {
+        @SuppressWarnings("deprecation")
+        se.locutus.proto.Ng.ErrorType result = se.locutus.proto.Ng.ErrorType.valueOf(errorType_);
+        return result == null ? se.locutus.proto.Ng.ErrorType.UNRECOGNIZED : result;
+      }
+      /**
+       * <code>.se.locutus.proto.ErrorType error_type = 1;</code>
+       */
+      public Builder setErrorType(se.locutus.proto.Ng.ErrorType value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        
+        errorType_ = value.getNumber();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.se.locutus.proto.ErrorType error_type = 1;</code>
+       */
+      public Builder clearErrorType() {
+        
+        errorType_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object message_ = "";
+      /**
+       * <code>string message = 2;</code>
+       */
+      public java.lang.String getMessage() {
+        java.lang.Object ref = message_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          message_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string message = 2;</code>
+       */
+      public com.google.protobuf.ByteString
+          getMessageBytes() {
+        java.lang.Object ref = message_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          message_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string message = 2;</code>
+       */
+      public Builder setMessage(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        message_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string message = 2;</code>
+       */
+      public Builder clearMessage() {
+        
+        message_ = getDefaultInstance().getMessage();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string message = 2;</code>
+       */
+      public Builder setMessageBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        message_ = value;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFieldsProto3(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:se.locutus.proto.LoadErrorResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:se.locutus.proto.LoadErrorResponse)
+    private static final se.locutus.proto.Ng.LoadErrorResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new se.locutus.proto.Ng.LoadErrorResponse();
+    }
+
+    public static se.locutus.proto.Ng.LoadErrorResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<LoadErrorResponse>
+        PARSER = new com.google.protobuf.AbstractParser<LoadErrorResponse>() {
+      @java.lang.Override
+      public LoadErrorResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new LoadErrorResponse(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<LoadErrorResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<LoadErrorResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public se.locutus.proto.Ng.LoadErrorResponse getDefaultInstanceForType() {
       return DEFAULT_INSTANCE;
     }
 
@@ -6769,7 +7774,7 @@ public final class Ng {
       if (directionId_ != 0) {
         output.writeInt32(4, directionId_);
       }
-      if (trafficType_ != se.locutus.proto.Ng.NgTrafficType.UNKNOWN.getNumber()) {
+      if (trafficType_ != se.locutus.proto.Ng.NgTrafficType.UNKNOWN_TRAFFIC_TYPE.getNumber()) {
         output.writeEnum(5, trafficType_);
       }
       unknownFields.writeTo(output);
@@ -6796,7 +7801,7 @@ public final class Ng {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(4, directionId_);
       }
-      if (trafficType_ != se.locutus.proto.Ng.NgTrafficType.UNKNOWN.getNumber()) {
+      if (trafficType_ != se.locutus.proto.Ng.NgTrafficType.UNKNOWN_TRAFFIC_TYPE.getNumber()) {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(5, trafficType_);
       }
@@ -12941,6 +13946,1843 @@ public final class Ng {
 
   }
 
+  public interface ColorConfigOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:se.locutus.proto.ColorConfig)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>bool override_main_color = 1;</code>
+     */
+    boolean getOverrideMainColor();
+
+    /**
+     * <code>int32 main_color = 2;</code>
+     */
+    int getMainColor();
+
+    /**
+     * <code>bool override_text_color = 3;</code>
+     */
+    boolean getOverrideTextColor();
+
+    /**
+     * <code>int32 text_color = 4;</code>
+     */
+    int getTextColor();
+
+    /**
+     * <code>bool override_bg_color = 5;</code>
+     */
+    boolean getOverrideBgColor();
+
+    /**
+     * <code>int32 bg_color = 6;</code>
+     */
+    int getBgColor();
+  }
+  /**
+   * Protobuf type {@code se.locutus.proto.ColorConfig}
+   */
+  public  static final class ColorConfig extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:se.locutus.proto.ColorConfig)
+      ColorConfigOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use ColorConfig.newBuilder() to construct.
+    private ColorConfig(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private ColorConfig() {
+      overrideMainColor_ = false;
+      mainColor_ = 0;
+      overrideTextColor_ = false;
+      textColor_ = 0;
+      overrideBgColor_ = false;
+      bgColor_ = 0;
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private ColorConfig(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 8: {
+
+              overrideMainColor_ = input.readBool();
+              break;
+            }
+            case 16: {
+
+              mainColor_ = input.readInt32();
+              break;
+            }
+            case 24: {
+
+              overrideTextColor_ = input.readBool();
+              break;
+            }
+            case 32: {
+
+              textColor_ = input.readInt32();
+              break;
+            }
+            case 40: {
+
+              overrideBgColor_ = input.readBool();
+              break;
+            }
+            case 48: {
+
+              bgColor_ = input.readInt32();
+              break;
+            }
+            default: {
+              if (!parseUnknownFieldProto3(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return se.locutus.proto.Ng.internal_static_se_locutus_proto_ColorConfig_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return se.locutus.proto.Ng.internal_static_se_locutus_proto_ColorConfig_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              se.locutus.proto.Ng.ColorConfig.class, se.locutus.proto.Ng.ColorConfig.Builder.class);
+    }
+
+    public static final int OVERRIDE_MAIN_COLOR_FIELD_NUMBER = 1;
+    private boolean overrideMainColor_;
+    /**
+     * <code>bool override_main_color = 1;</code>
+     */
+    public boolean getOverrideMainColor() {
+      return overrideMainColor_;
+    }
+
+    public static final int MAIN_COLOR_FIELD_NUMBER = 2;
+    private int mainColor_;
+    /**
+     * <code>int32 main_color = 2;</code>
+     */
+    public int getMainColor() {
+      return mainColor_;
+    }
+
+    public static final int OVERRIDE_TEXT_COLOR_FIELD_NUMBER = 3;
+    private boolean overrideTextColor_;
+    /**
+     * <code>bool override_text_color = 3;</code>
+     */
+    public boolean getOverrideTextColor() {
+      return overrideTextColor_;
+    }
+
+    public static final int TEXT_COLOR_FIELD_NUMBER = 4;
+    private int textColor_;
+    /**
+     * <code>int32 text_color = 4;</code>
+     */
+    public int getTextColor() {
+      return textColor_;
+    }
+
+    public static final int OVERRIDE_BG_COLOR_FIELD_NUMBER = 5;
+    private boolean overrideBgColor_;
+    /**
+     * <code>bool override_bg_color = 5;</code>
+     */
+    public boolean getOverrideBgColor() {
+      return overrideBgColor_;
+    }
+
+    public static final int BG_COLOR_FIELD_NUMBER = 6;
+    private int bgColor_;
+    /**
+     * <code>int32 bg_color = 6;</code>
+     */
+    public int getBgColor() {
+      return bgColor_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (overrideMainColor_ != false) {
+        output.writeBool(1, overrideMainColor_);
+      }
+      if (mainColor_ != 0) {
+        output.writeInt32(2, mainColor_);
+      }
+      if (overrideTextColor_ != false) {
+        output.writeBool(3, overrideTextColor_);
+      }
+      if (textColor_ != 0) {
+        output.writeInt32(4, textColor_);
+      }
+      if (overrideBgColor_ != false) {
+        output.writeBool(5, overrideBgColor_);
+      }
+      if (bgColor_ != 0) {
+        output.writeInt32(6, bgColor_);
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (overrideMainColor_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(1, overrideMainColor_);
+      }
+      if (mainColor_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, mainColor_);
+      }
+      if (overrideTextColor_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(3, overrideTextColor_);
+      }
+      if (textColor_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, textColor_);
+      }
+      if (overrideBgColor_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(5, overrideBgColor_);
+      }
+      if (bgColor_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(6, bgColor_);
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.locutus.proto.Ng.ColorConfig)) {
+        return super.equals(obj);
+      }
+      se.locutus.proto.Ng.ColorConfig other = (se.locutus.proto.Ng.ColorConfig) obj;
+
+      boolean result = true;
+      result = result && (getOverrideMainColor()
+          == other.getOverrideMainColor());
+      result = result && (getMainColor()
+          == other.getMainColor());
+      result = result && (getOverrideTextColor()
+          == other.getOverrideTextColor());
+      result = result && (getTextColor()
+          == other.getTextColor());
+      result = result && (getOverrideBgColor()
+          == other.getOverrideBgColor());
+      result = result && (getBgColor()
+          == other.getBgColor());
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + OVERRIDE_MAIN_COLOR_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getOverrideMainColor());
+      hash = (37 * hash) + MAIN_COLOR_FIELD_NUMBER;
+      hash = (53 * hash) + getMainColor();
+      hash = (37 * hash) + OVERRIDE_TEXT_COLOR_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getOverrideTextColor());
+      hash = (37 * hash) + TEXT_COLOR_FIELD_NUMBER;
+      hash = (53 * hash) + getTextColor();
+      hash = (37 * hash) + OVERRIDE_BG_COLOR_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getOverrideBgColor());
+      hash = (37 * hash) + BG_COLOR_FIELD_NUMBER;
+      hash = (53 * hash) + getBgColor();
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static se.locutus.proto.Ng.ColorConfig parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.proto.Ng.ColorConfig parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.proto.Ng.ColorConfig parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.proto.Ng.ColorConfig parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.proto.Ng.ColorConfig parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.proto.Ng.ColorConfig parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.proto.Ng.ColorConfig parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.proto.Ng.ColorConfig parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static se.locutus.proto.Ng.ColorConfig parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static se.locutus.proto.Ng.ColorConfig parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static se.locutus.proto.Ng.ColorConfig parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.proto.Ng.ColorConfig parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(se.locutus.proto.Ng.ColorConfig prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code se.locutus.proto.ColorConfig}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:se.locutus.proto.ColorConfig)
+        se.locutus.proto.Ng.ColorConfigOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return se.locutus.proto.Ng.internal_static_se_locutus_proto_ColorConfig_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return se.locutus.proto.Ng.internal_static_se_locutus_proto_ColorConfig_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                se.locutus.proto.Ng.ColorConfig.class, se.locutus.proto.Ng.ColorConfig.Builder.class);
+      }
+
+      // Construct using se.locutus.proto.Ng.ColorConfig.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        overrideMainColor_ = false;
+
+        mainColor_ = 0;
+
+        overrideTextColor_ = false;
+
+        textColor_ = 0;
+
+        overrideBgColor_ = false;
+
+        bgColor_ = 0;
+
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return se.locutus.proto.Ng.internal_static_se_locutus_proto_ColorConfig_descriptor;
+      }
+
+      @java.lang.Override
+      public se.locutus.proto.Ng.ColorConfig getDefaultInstanceForType() {
+        return se.locutus.proto.Ng.ColorConfig.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public se.locutus.proto.Ng.ColorConfig build() {
+        se.locutus.proto.Ng.ColorConfig result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public se.locutus.proto.Ng.ColorConfig buildPartial() {
+        se.locutus.proto.Ng.ColorConfig result = new se.locutus.proto.Ng.ColorConfig(this);
+        result.overrideMainColor_ = overrideMainColor_;
+        result.mainColor_ = mainColor_;
+        result.overrideTextColor_ = overrideTextColor_;
+        result.textColor_ = textColor_;
+        result.overrideBgColor_ = overrideBgColor_;
+        result.bgColor_ = bgColor_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return (Builder) super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return (Builder) super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return (Builder) super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return (Builder) super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof se.locutus.proto.Ng.ColorConfig) {
+          return mergeFrom((se.locutus.proto.Ng.ColorConfig)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(se.locutus.proto.Ng.ColorConfig other) {
+        if (other == se.locutus.proto.Ng.ColorConfig.getDefaultInstance()) return this;
+        if (other.getOverrideMainColor() != false) {
+          setOverrideMainColor(other.getOverrideMainColor());
+        }
+        if (other.getMainColor() != 0) {
+          setMainColor(other.getMainColor());
+        }
+        if (other.getOverrideTextColor() != false) {
+          setOverrideTextColor(other.getOverrideTextColor());
+        }
+        if (other.getTextColor() != 0) {
+          setTextColor(other.getTextColor());
+        }
+        if (other.getOverrideBgColor() != false) {
+          setOverrideBgColor(other.getOverrideBgColor());
+        }
+        if (other.getBgColor() != 0) {
+          setBgColor(other.getBgColor());
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        se.locutus.proto.Ng.ColorConfig parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (se.locutus.proto.Ng.ColorConfig) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+
+      private boolean overrideMainColor_ ;
+      /**
+       * <code>bool override_main_color = 1;</code>
+       */
+      public boolean getOverrideMainColor() {
+        return overrideMainColor_;
+      }
+      /**
+       * <code>bool override_main_color = 1;</code>
+       */
+      public Builder setOverrideMainColor(boolean value) {
+        
+        overrideMainColor_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bool override_main_color = 1;</code>
+       */
+      public Builder clearOverrideMainColor() {
+        
+        overrideMainColor_ = false;
+        onChanged();
+        return this;
+      }
+
+      private int mainColor_ ;
+      /**
+       * <code>int32 main_color = 2;</code>
+       */
+      public int getMainColor() {
+        return mainColor_;
+      }
+      /**
+       * <code>int32 main_color = 2;</code>
+       */
+      public Builder setMainColor(int value) {
+        
+        mainColor_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 main_color = 2;</code>
+       */
+      public Builder clearMainColor() {
+        
+        mainColor_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private boolean overrideTextColor_ ;
+      /**
+       * <code>bool override_text_color = 3;</code>
+       */
+      public boolean getOverrideTextColor() {
+        return overrideTextColor_;
+      }
+      /**
+       * <code>bool override_text_color = 3;</code>
+       */
+      public Builder setOverrideTextColor(boolean value) {
+        
+        overrideTextColor_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bool override_text_color = 3;</code>
+       */
+      public Builder clearOverrideTextColor() {
+        
+        overrideTextColor_ = false;
+        onChanged();
+        return this;
+      }
+
+      private int textColor_ ;
+      /**
+       * <code>int32 text_color = 4;</code>
+       */
+      public int getTextColor() {
+        return textColor_;
+      }
+      /**
+       * <code>int32 text_color = 4;</code>
+       */
+      public Builder setTextColor(int value) {
+        
+        textColor_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 text_color = 4;</code>
+       */
+      public Builder clearTextColor() {
+        
+        textColor_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private boolean overrideBgColor_ ;
+      /**
+       * <code>bool override_bg_color = 5;</code>
+       */
+      public boolean getOverrideBgColor() {
+        return overrideBgColor_;
+      }
+      /**
+       * <code>bool override_bg_color = 5;</code>
+       */
+      public Builder setOverrideBgColor(boolean value) {
+        
+        overrideBgColor_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bool override_bg_color = 5;</code>
+       */
+      public Builder clearOverrideBgColor() {
+        
+        overrideBgColor_ = false;
+        onChanged();
+        return this;
+      }
+
+      private int bgColor_ ;
+      /**
+       * <code>int32 bg_color = 6;</code>
+       */
+      public int getBgColor() {
+        return bgColor_;
+      }
+      /**
+       * <code>int32 bg_color = 6;</code>
+       */
+      public Builder setBgColor(int value) {
+        
+        bgColor_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 bg_color = 6;</code>
+       */
+      public Builder clearBgColor() {
+        
+        bgColor_ = 0;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFieldsProto3(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:se.locutus.proto.ColorConfig)
+    }
+
+    // @@protoc_insertion_point(class_scope:se.locutus.proto.ColorConfig)
+    private static final se.locutus.proto.Ng.ColorConfig DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new se.locutus.proto.Ng.ColorConfig();
+    }
+
+    public static se.locutus.proto.Ng.ColorConfig getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ColorConfig>
+        PARSER = new com.google.protobuf.AbstractParser<ColorConfig>() {
+      @java.lang.Override
+      public ColorConfig parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new ColorConfig(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<ColorConfig> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ColorConfig> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public se.locutus.proto.Ng.ColorConfig getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface ThemeDataOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:se.locutus.proto.ThemeData)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * Color config.
+     * </pre>
+     *
+     * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
+     */
+    boolean hasColorConfig();
+    /**
+     * <pre>
+     * Color config.
+     * </pre>
+     *
+     * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
+     */
+    se.locutus.proto.Ng.ColorConfig getColorConfig();
+    /**
+     * <pre>
+     * Color config.
+     * </pre>
+     *
+     * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
+     */
+    se.locutus.proto.Ng.ColorConfigOrBuilder getColorConfigOrBuilder();
+
+    /**
+     * <pre>
+     * Custom departure names.
+     * </pre>
+     *
+     * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
+     */
+    int getDepartureNameMappingsCount();
+    /**
+     * <pre>
+     * Custom departure names.
+     * </pre>
+     *
+     * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
+     */
+    boolean containsDepartureNameMappings(
+        java.lang.String key);
+    /**
+     * Use {@link #getDepartureNameMappingsMap()} instead.
+     */
+    @java.lang.Deprecated
+    java.util.Map<java.lang.String, java.lang.String>
+    getDepartureNameMappings();
+    /**
+     * <pre>
+     * Custom departure names.
+     * </pre>
+     *
+     * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
+     */
+    java.util.Map<java.lang.String, java.lang.String>
+    getDepartureNameMappingsMap();
+    /**
+     * <pre>
+     * Custom departure names.
+     * </pre>
+     *
+     * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
+     */
+
+    java.lang.String getDepartureNameMappingsOrDefault(
+        java.lang.String key,
+        java.lang.String defaultValue);
+    /**
+     * <pre>
+     * Custom departure names.
+     * </pre>
+     *
+     * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
+     */
+
+    java.lang.String getDepartureNameMappingsOrThrow(
+        java.lang.String key);
+  }
+  /**
+   * Protobuf type {@code se.locutus.proto.ThemeData}
+   */
+  public  static final class ThemeData extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:se.locutus.proto.ThemeData)
+      ThemeDataOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use ThemeData.newBuilder() to construct.
+    private ThemeData(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private ThemeData() {
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private ThemeData(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              se.locutus.proto.Ng.ColorConfig.Builder subBuilder = null;
+              if (colorConfig_ != null) {
+                subBuilder = colorConfig_.toBuilder();
+              }
+              colorConfig_ = input.readMessage(se.locutus.proto.Ng.ColorConfig.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(colorConfig_);
+                colorConfig_ = subBuilder.buildPartial();
+              }
+
+              break;
+            }
+            case 18: {
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+                departureNameMappings_ = com.google.protobuf.MapField.newMapField(
+                    DepartureNameMappingsDefaultEntryHolder.defaultEntry);
+                mutable_bitField0_ |= 0x00000002;
+              }
+              com.google.protobuf.MapEntry<java.lang.String, java.lang.String>
+              departureNameMappings__ = input.readMessage(
+                  DepartureNameMappingsDefaultEntryHolder.defaultEntry.getParserForType(), extensionRegistry);
+              departureNameMappings_.getMutableMap().put(
+                  departureNameMappings__.getKey(), departureNameMappings__.getValue());
+              break;
+            }
+            default: {
+              if (!parseUnknownFieldProto3(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return se.locutus.proto.Ng.internal_static_se_locutus_proto_ThemeData_descriptor;
+    }
+
+    @SuppressWarnings({"rawtypes"})
+    @java.lang.Override
+    protected com.google.protobuf.MapField internalGetMapField(
+        int number) {
+      switch (number) {
+        case 2:
+          return internalGetDepartureNameMappings();
+        default:
+          throw new RuntimeException(
+              "Invalid map field number: " + number);
+      }
+    }
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return se.locutus.proto.Ng.internal_static_se_locutus_proto_ThemeData_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              se.locutus.proto.Ng.ThemeData.class, se.locutus.proto.Ng.ThemeData.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int COLOR_CONFIG_FIELD_NUMBER = 1;
+    private se.locutus.proto.Ng.ColorConfig colorConfig_;
+    /**
+     * <pre>
+     * Color config.
+     * </pre>
+     *
+     * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
+     */
+    public boolean hasColorConfig() {
+      return colorConfig_ != null;
+    }
+    /**
+     * <pre>
+     * Color config.
+     * </pre>
+     *
+     * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
+     */
+    public se.locutus.proto.Ng.ColorConfig getColorConfig() {
+      return colorConfig_ == null ? se.locutus.proto.Ng.ColorConfig.getDefaultInstance() : colorConfig_;
+    }
+    /**
+     * <pre>
+     * Color config.
+     * </pre>
+     *
+     * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
+     */
+    public se.locutus.proto.Ng.ColorConfigOrBuilder getColorConfigOrBuilder() {
+      return getColorConfig();
+    }
+
+    public static final int DEPARTURE_NAME_MAPPINGS_FIELD_NUMBER = 2;
+    private static final class DepartureNameMappingsDefaultEntryHolder {
+      static final com.google.protobuf.MapEntry<
+          java.lang.String, java.lang.String> defaultEntry =
+              com.google.protobuf.MapEntry
+              .<java.lang.String, java.lang.String>newDefaultInstance(
+                  se.locutus.proto.Ng.internal_static_se_locutus_proto_ThemeData_DepartureNameMappingsEntry_descriptor, 
+                  com.google.protobuf.WireFormat.FieldType.STRING,
+                  "",
+                  com.google.protobuf.WireFormat.FieldType.STRING,
+                  "");
+    }
+    private com.google.protobuf.MapField<
+        java.lang.String, java.lang.String> departureNameMappings_;
+    private com.google.protobuf.MapField<java.lang.String, java.lang.String>
+    internalGetDepartureNameMappings() {
+      if (departureNameMappings_ == null) {
+        return com.google.protobuf.MapField.emptyMapField(
+            DepartureNameMappingsDefaultEntryHolder.defaultEntry);
+      }
+      return departureNameMappings_;
+    }
+
+    public int getDepartureNameMappingsCount() {
+      return internalGetDepartureNameMappings().getMap().size();
+    }
+    /**
+     * <pre>
+     * Custom departure names.
+     * </pre>
+     *
+     * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
+     */
+
+    public boolean containsDepartureNameMappings(
+        java.lang.String key) {
+      if (key == null) { throw new java.lang.NullPointerException(); }
+      return internalGetDepartureNameMappings().getMap().containsKey(key);
+    }
+    /**
+     * Use {@link #getDepartureNameMappingsMap()} instead.
+     */
+    @java.lang.Deprecated
+    public java.util.Map<java.lang.String, java.lang.String> getDepartureNameMappings() {
+      return getDepartureNameMappingsMap();
+    }
+    /**
+     * <pre>
+     * Custom departure names.
+     * </pre>
+     *
+     * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
+     */
+
+    public java.util.Map<java.lang.String, java.lang.String> getDepartureNameMappingsMap() {
+      return internalGetDepartureNameMappings().getMap();
+    }
+    /**
+     * <pre>
+     * Custom departure names.
+     * </pre>
+     *
+     * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
+     */
+
+    public java.lang.String getDepartureNameMappingsOrDefault(
+        java.lang.String key,
+        java.lang.String defaultValue) {
+      if (key == null) { throw new java.lang.NullPointerException(); }
+      java.util.Map<java.lang.String, java.lang.String> map =
+          internalGetDepartureNameMappings().getMap();
+      return map.containsKey(key) ? map.get(key) : defaultValue;
+    }
+    /**
+     * <pre>
+     * Custom departure names.
+     * </pre>
+     *
+     * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
+     */
+
+    public java.lang.String getDepartureNameMappingsOrThrow(
+        java.lang.String key) {
+      if (key == null) { throw new java.lang.NullPointerException(); }
+      java.util.Map<java.lang.String, java.lang.String> map =
+          internalGetDepartureNameMappings().getMap();
+      if (!map.containsKey(key)) {
+        throw new java.lang.IllegalArgumentException();
+      }
+      return map.get(key);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (colorConfig_ != null) {
+        output.writeMessage(1, getColorConfig());
+      }
+      com.google.protobuf.GeneratedMessageV3
+        .serializeStringMapTo(
+          output,
+          internalGetDepartureNameMappings(),
+          DepartureNameMappingsDefaultEntryHolder.defaultEntry,
+          2);
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (colorConfig_ != null) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(1, getColorConfig());
+      }
+      for (java.util.Map.Entry<java.lang.String, java.lang.String> entry
+           : internalGetDepartureNameMappings().getMap().entrySet()) {
+        com.google.protobuf.MapEntry<java.lang.String, java.lang.String>
+        departureNameMappings__ = DepartureNameMappingsDefaultEntryHolder.defaultEntry.newBuilderForType()
+            .setKey(entry.getKey())
+            .setValue(entry.getValue())
+            .build();
+        size += com.google.protobuf.CodedOutputStream
+            .computeMessageSize(2, departureNameMappings__);
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.locutus.proto.Ng.ThemeData)) {
+        return super.equals(obj);
+      }
+      se.locutus.proto.Ng.ThemeData other = (se.locutus.proto.Ng.ThemeData) obj;
+
+      boolean result = true;
+      result = result && (hasColorConfig() == other.hasColorConfig());
+      if (hasColorConfig()) {
+        result = result && getColorConfig()
+            .equals(other.getColorConfig());
+      }
+      result = result && internalGetDepartureNameMappings().equals(
+          other.internalGetDepartureNameMappings());
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (hasColorConfig()) {
+        hash = (37 * hash) + COLOR_CONFIG_FIELD_NUMBER;
+        hash = (53 * hash) + getColorConfig().hashCode();
+      }
+      if (!internalGetDepartureNameMappings().getMap().isEmpty()) {
+        hash = (37 * hash) + DEPARTURE_NAME_MAPPINGS_FIELD_NUMBER;
+        hash = (53 * hash) + internalGetDepartureNameMappings().hashCode();
+      }
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static se.locutus.proto.Ng.ThemeData parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.proto.Ng.ThemeData parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.proto.Ng.ThemeData parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.proto.Ng.ThemeData parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.proto.Ng.ThemeData parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.proto.Ng.ThemeData parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.proto.Ng.ThemeData parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.proto.Ng.ThemeData parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static se.locutus.proto.Ng.ThemeData parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static se.locutus.proto.Ng.ThemeData parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static se.locutus.proto.Ng.ThemeData parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.proto.Ng.ThemeData parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(se.locutus.proto.Ng.ThemeData prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code se.locutus.proto.ThemeData}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:se.locutus.proto.ThemeData)
+        se.locutus.proto.Ng.ThemeDataOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return se.locutus.proto.Ng.internal_static_se_locutus_proto_ThemeData_descriptor;
+      }
+
+      @SuppressWarnings({"rawtypes"})
+      protected com.google.protobuf.MapField internalGetMapField(
+          int number) {
+        switch (number) {
+          case 2:
+            return internalGetDepartureNameMappings();
+          default:
+            throw new RuntimeException(
+                "Invalid map field number: " + number);
+        }
+      }
+      @SuppressWarnings({"rawtypes"})
+      protected com.google.protobuf.MapField internalGetMutableMapField(
+          int number) {
+        switch (number) {
+          case 2:
+            return internalGetMutableDepartureNameMappings();
+          default:
+            throw new RuntimeException(
+                "Invalid map field number: " + number);
+        }
+      }
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return se.locutus.proto.Ng.internal_static_se_locutus_proto_ThemeData_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                se.locutus.proto.Ng.ThemeData.class, se.locutus.proto.Ng.ThemeData.Builder.class);
+      }
+
+      // Construct using se.locutus.proto.Ng.ThemeData.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        if (colorConfigBuilder_ == null) {
+          colorConfig_ = null;
+        } else {
+          colorConfig_ = null;
+          colorConfigBuilder_ = null;
+        }
+        internalGetMutableDepartureNameMappings().clear();
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return se.locutus.proto.Ng.internal_static_se_locutus_proto_ThemeData_descriptor;
+      }
+
+      @java.lang.Override
+      public se.locutus.proto.Ng.ThemeData getDefaultInstanceForType() {
+        return se.locutus.proto.Ng.ThemeData.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public se.locutus.proto.Ng.ThemeData build() {
+        se.locutus.proto.Ng.ThemeData result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public se.locutus.proto.Ng.ThemeData buildPartial() {
+        se.locutus.proto.Ng.ThemeData result = new se.locutus.proto.Ng.ThemeData(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (colorConfigBuilder_ == null) {
+          result.colorConfig_ = colorConfig_;
+        } else {
+          result.colorConfig_ = colorConfigBuilder_.build();
+        }
+        result.departureNameMappings_ = internalGetDepartureNameMappings();
+        result.departureNameMappings_.makeImmutable();
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return (Builder) super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return (Builder) super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return (Builder) super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return (Builder) super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return (Builder) super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof se.locutus.proto.Ng.ThemeData) {
+          return mergeFrom((se.locutus.proto.Ng.ThemeData)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(se.locutus.proto.Ng.ThemeData other) {
+        if (other == se.locutus.proto.Ng.ThemeData.getDefaultInstance()) return this;
+        if (other.hasColorConfig()) {
+          mergeColorConfig(other.getColorConfig());
+        }
+        internalGetMutableDepartureNameMappings().mergeFrom(
+            other.internalGetDepartureNameMappings());
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        se.locutus.proto.Ng.ThemeData parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (se.locutus.proto.Ng.ThemeData) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private se.locutus.proto.Ng.ColorConfig colorConfig_ = null;
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.proto.Ng.ColorConfig, se.locutus.proto.Ng.ColorConfig.Builder, se.locutus.proto.Ng.ColorConfigOrBuilder> colorConfigBuilder_;
+      /**
+       * <pre>
+       * Color config.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
+       */
+      public boolean hasColorConfig() {
+        return colorConfigBuilder_ != null || colorConfig_ != null;
+      }
+      /**
+       * <pre>
+       * Color config.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
+       */
+      public se.locutus.proto.Ng.ColorConfig getColorConfig() {
+        if (colorConfigBuilder_ == null) {
+          return colorConfig_ == null ? se.locutus.proto.Ng.ColorConfig.getDefaultInstance() : colorConfig_;
+        } else {
+          return colorConfigBuilder_.getMessage();
+        }
+      }
+      /**
+       * <pre>
+       * Color config.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
+       */
+      public Builder setColorConfig(se.locutus.proto.Ng.ColorConfig value) {
+        if (colorConfigBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          colorConfig_ = value;
+          onChanged();
+        } else {
+          colorConfigBuilder_.setMessage(value);
+        }
+
+        return this;
+      }
+      /**
+       * <pre>
+       * Color config.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
+       */
+      public Builder setColorConfig(
+          se.locutus.proto.Ng.ColorConfig.Builder builderForValue) {
+        if (colorConfigBuilder_ == null) {
+          colorConfig_ = builderForValue.build();
+          onChanged();
+        } else {
+          colorConfigBuilder_.setMessage(builderForValue.build());
+        }
+
+        return this;
+      }
+      /**
+       * <pre>
+       * Color config.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
+       */
+      public Builder mergeColorConfig(se.locutus.proto.Ng.ColorConfig value) {
+        if (colorConfigBuilder_ == null) {
+          if (colorConfig_ != null) {
+            colorConfig_ =
+              se.locutus.proto.Ng.ColorConfig.newBuilder(colorConfig_).mergeFrom(value).buildPartial();
+          } else {
+            colorConfig_ = value;
+          }
+          onChanged();
+        } else {
+          colorConfigBuilder_.mergeFrom(value);
+        }
+
+        return this;
+      }
+      /**
+       * <pre>
+       * Color config.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
+       */
+      public Builder clearColorConfig() {
+        if (colorConfigBuilder_ == null) {
+          colorConfig_ = null;
+          onChanged();
+        } else {
+          colorConfig_ = null;
+          colorConfigBuilder_ = null;
+        }
+
+        return this;
+      }
+      /**
+       * <pre>
+       * Color config.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
+       */
+      public se.locutus.proto.Ng.ColorConfig.Builder getColorConfigBuilder() {
+        
+        onChanged();
+        return getColorConfigFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * Color config.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
+       */
+      public se.locutus.proto.Ng.ColorConfigOrBuilder getColorConfigOrBuilder() {
+        if (colorConfigBuilder_ != null) {
+          return colorConfigBuilder_.getMessageOrBuilder();
+        } else {
+          return colorConfig_ == null ?
+              se.locutus.proto.Ng.ColorConfig.getDefaultInstance() : colorConfig_;
+        }
+      }
+      /**
+       * <pre>
+       * Color config.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.proto.Ng.ColorConfig, se.locutus.proto.Ng.ColorConfig.Builder, se.locutus.proto.Ng.ColorConfigOrBuilder> 
+          getColorConfigFieldBuilder() {
+        if (colorConfigBuilder_ == null) {
+          colorConfigBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              se.locutus.proto.Ng.ColorConfig, se.locutus.proto.Ng.ColorConfig.Builder, se.locutus.proto.Ng.ColorConfigOrBuilder>(
+                  getColorConfig(),
+                  getParentForChildren(),
+                  isClean());
+          colorConfig_ = null;
+        }
+        return colorConfigBuilder_;
+      }
+
+      private com.google.protobuf.MapField<
+          java.lang.String, java.lang.String> departureNameMappings_;
+      private com.google.protobuf.MapField<java.lang.String, java.lang.String>
+      internalGetDepartureNameMappings() {
+        if (departureNameMappings_ == null) {
+          return com.google.protobuf.MapField.emptyMapField(
+              DepartureNameMappingsDefaultEntryHolder.defaultEntry);
+        }
+        return departureNameMappings_;
+      }
+      private com.google.protobuf.MapField<java.lang.String, java.lang.String>
+      internalGetMutableDepartureNameMappings() {
+        onChanged();;
+        if (departureNameMappings_ == null) {
+          departureNameMappings_ = com.google.protobuf.MapField.newMapField(
+              DepartureNameMappingsDefaultEntryHolder.defaultEntry);
+        }
+        if (!departureNameMappings_.isMutable()) {
+          departureNameMappings_ = departureNameMappings_.copy();
+        }
+        return departureNameMappings_;
+      }
+
+      public int getDepartureNameMappingsCount() {
+        return internalGetDepartureNameMappings().getMap().size();
+      }
+      /**
+       * <pre>
+       * Custom departure names.
+       * </pre>
+       *
+       * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
+       */
+
+      public boolean containsDepartureNameMappings(
+          java.lang.String key) {
+        if (key == null) { throw new java.lang.NullPointerException(); }
+        return internalGetDepartureNameMappings().getMap().containsKey(key);
+      }
+      /**
+       * Use {@link #getDepartureNameMappingsMap()} instead.
+       */
+      @java.lang.Deprecated
+      public java.util.Map<java.lang.String, java.lang.String> getDepartureNameMappings() {
+        return getDepartureNameMappingsMap();
+      }
+      /**
+       * <pre>
+       * Custom departure names.
+       * </pre>
+       *
+       * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
+       */
+
+      public java.util.Map<java.lang.String, java.lang.String> getDepartureNameMappingsMap() {
+        return internalGetDepartureNameMappings().getMap();
+      }
+      /**
+       * <pre>
+       * Custom departure names.
+       * </pre>
+       *
+       * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
+       */
+
+      public java.lang.String getDepartureNameMappingsOrDefault(
+          java.lang.String key,
+          java.lang.String defaultValue) {
+        if (key == null) { throw new java.lang.NullPointerException(); }
+        java.util.Map<java.lang.String, java.lang.String> map =
+            internalGetDepartureNameMappings().getMap();
+        return map.containsKey(key) ? map.get(key) : defaultValue;
+      }
+      /**
+       * <pre>
+       * Custom departure names.
+       * </pre>
+       *
+       * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
+       */
+
+      public java.lang.String getDepartureNameMappingsOrThrow(
+          java.lang.String key) {
+        if (key == null) { throw new java.lang.NullPointerException(); }
+        java.util.Map<java.lang.String, java.lang.String> map =
+            internalGetDepartureNameMappings().getMap();
+        if (!map.containsKey(key)) {
+          throw new java.lang.IllegalArgumentException();
+        }
+        return map.get(key);
+      }
+
+      public Builder clearDepartureNameMappings() {
+        internalGetMutableDepartureNameMappings().getMutableMap()
+            .clear();
+        return this;
+      }
+      /**
+       * <pre>
+       * Custom departure names.
+       * </pre>
+       *
+       * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
+       */
+
+      public Builder removeDepartureNameMappings(
+          java.lang.String key) {
+        if (key == null) { throw new java.lang.NullPointerException(); }
+        internalGetMutableDepartureNameMappings().getMutableMap()
+            .remove(key);
+        return this;
+      }
+      /**
+       * Use alternate mutation accessors instead.
+       */
+      @java.lang.Deprecated
+      public java.util.Map<java.lang.String, java.lang.String>
+      getMutableDepartureNameMappings() {
+        return internalGetMutableDepartureNameMappings().getMutableMap();
+      }
+      /**
+       * <pre>
+       * Custom departure names.
+       * </pre>
+       *
+       * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
+       */
+      public Builder putDepartureNameMappings(
+          java.lang.String key,
+          java.lang.String value) {
+        if (key == null) { throw new java.lang.NullPointerException(); }
+        if (value == null) { throw new java.lang.NullPointerException(); }
+        internalGetMutableDepartureNameMappings().getMutableMap()
+            .put(key, value);
+        return this;
+      }
+      /**
+       * <pre>
+       * Custom departure names.
+       * </pre>
+       *
+       * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
+       */
+
+      public Builder putAllDepartureNameMappings(
+          java.util.Map<java.lang.String, java.lang.String> values) {
+        internalGetMutableDepartureNameMappings().getMutableMap()
+            .putAll(values);
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFieldsProto3(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:se.locutus.proto.ThemeData)
+    }
+
+    // @@protoc_insertion_point(class_scope:se.locutus.proto.ThemeData)
+    private static final se.locutus.proto.Ng.ThemeData DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new se.locutus.proto.Ng.ThemeData();
+    }
+
+    public static se.locutus.proto.Ng.ThemeData getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ThemeData>
+        PARSER = new com.google.protobuf.AbstractParser<ThemeData>() {
+      @java.lang.Override
+      public ThemeData parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new ThemeData(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<ThemeData> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ThemeData> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public se.locutus.proto.Ng.ThemeData getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface StopConfigurationOrBuilder extends
       // @@protoc_insertion_point(interface_extends:se.locutus.proto.StopConfiguration)
       com.google.protobuf.MessageOrBuilder {
@@ -12983,6 +15825,19 @@ public final class Ng {
      * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
      */
     se.locutus.proto.Ng.LineFilterOrBuilder getLineFilterOrBuilder();
+
+    /**
+     * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
+     */
+    boolean hasThemeData();
+    /**
+     * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
+     */
+    se.locutus.proto.Ng.ThemeData getThemeData();
+    /**
+     * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
+     */
+    se.locutus.proto.Ng.ThemeDataOrBuilder getThemeDataOrBuilder();
   }
   /**
    * Protobuf type {@code se.locutus.proto.StopConfiguration}
@@ -13058,6 +15913,19 @@ public final class Ng {
               if (subBuilder != null) {
                 subBuilder.mergeFrom(lineFilter_);
                 lineFilter_ = subBuilder.buildPartial();
+              }
+
+              break;
+            }
+            case 34: {
+              se.locutus.proto.Ng.ThemeData.Builder subBuilder = null;
+              if (themeData_ != null) {
+                subBuilder = themeData_.toBuilder();
+              }
+              themeData_ = input.readMessage(se.locutus.proto.Ng.ThemeData.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(themeData_);
+                themeData_ = subBuilder.buildPartial();
               }
 
               break;
@@ -13157,6 +16025,27 @@ public final class Ng {
       return getLineFilter();
     }
 
+    public static final int THEME_DATA_FIELD_NUMBER = 4;
+    private se.locutus.proto.Ng.ThemeData themeData_;
+    /**
+     * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
+     */
+    public boolean hasThemeData() {
+      return themeData_ != null;
+    }
+    /**
+     * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
+     */
+    public se.locutus.proto.Ng.ThemeData getThemeData() {
+      return themeData_ == null ? se.locutus.proto.Ng.ThemeData.getDefaultInstance() : themeData_;
+    }
+    /**
+     * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
+     */
+    public se.locutus.proto.Ng.ThemeDataOrBuilder getThemeDataOrBuilder() {
+      return getThemeData();
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -13180,6 +16069,9 @@ public final class Ng {
       if (lineFilter_ != null) {
         output.writeMessage(3, getLineFilter());
       }
+      if (themeData_ != null) {
+        output.writeMessage(4, getThemeData());
+      }
       unknownFields.writeTo(output);
     }
 
@@ -13200,6 +16092,10 @@ public final class Ng {
       if (lineFilter_ != null) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(3, getLineFilter());
+      }
+      if (themeData_ != null) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(4, getThemeData());
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -13232,6 +16128,11 @@ public final class Ng {
         result = result && getLineFilter()
             .equals(other.getLineFilter());
       }
+      result = result && (hasThemeData() == other.hasThemeData());
+      if (hasThemeData()) {
+        result = result && getThemeData()
+            .equals(other.getThemeData());
+      }
       result = result && unknownFields.equals(other.unknownFields);
       return result;
     }
@@ -13254,6 +16155,10 @@ public final class Ng {
       if (hasLineFilter()) {
         hash = (37 * hash) + LINE_FILTER_FIELD_NUMBER;
         hash = (53 * hash) + getLineFilter().hashCode();
+      }
+      if (hasThemeData()) {
+        hash = (37 * hash) + THEME_DATA_FIELD_NUMBER;
+        hash = (53 * hash) + getThemeData().hashCode();
       }
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
@@ -13406,6 +16311,12 @@ public final class Ng {
           lineFilter_ = null;
           lineFilterBuilder_ = null;
         }
+        if (themeDataBuilder_ == null) {
+          themeData_ = null;
+        } else {
+          themeData_ = null;
+          themeDataBuilder_ = null;
+        }
         return this;
       }
 
@@ -13446,6 +16357,11 @@ public final class Ng {
           result.lineFilter_ = lineFilter_;
         } else {
           result.lineFilter_ = lineFilterBuilder_.build();
+        }
+        if (themeDataBuilder_ == null) {
+          result.themeData_ = themeData_;
+        } else {
+          result.themeData_ = themeDataBuilder_.build();
         }
         onBuilt();
         return result;
@@ -13503,6 +16419,9 @@ public final class Ng {
         }
         if (other.hasLineFilter()) {
           mergeLineFilter(other.getLineFilter());
+        }
+        if (other.hasThemeData()) {
+          mergeThemeData(other.getThemeData());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -13883,6 +16802,123 @@ public final class Ng {
         }
         return lineFilterBuilder_;
       }
+
+      private se.locutus.proto.Ng.ThemeData themeData_ = null;
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.proto.Ng.ThemeData, se.locutus.proto.Ng.ThemeData.Builder, se.locutus.proto.Ng.ThemeDataOrBuilder> themeDataBuilder_;
+      /**
+       * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
+       */
+      public boolean hasThemeData() {
+        return themeDataBuilder_ != null || themeData_ != null;
+      }
+      /**
+       * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
+       */
+      public se.locutus.proto.Ng.ThemeData getThemeData() {
+        if (themeDataBuilder_ == null) {
+          return themeData_ == null ? se.locutus.proto.Ng.ThemeData.getDefaultInstance() : themeData_;
+        } else {
+          return themeDataBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
+       */
+      public Builder setThemeData(se.locutus.proto.Ng.ThemeData value) {
+        if (themeDataBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          themeData_ = value;
+          onChanged();
+        } else {
+          themeDataBuilder_.setMessage(value);
+        }
+
+        return this;
+      }
+      /**
+       * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
+       */
+      public Builder setThemeData(
+          se.locutus.proto.Ng.ThemeData.Builder builderForValue) {
+        if (themeDataBuilder_ == null) {
+          themeData_ = builderForValue.build();
+          onChanged();
+        } else {
+          themeDataBuilder_.setMessage(builderForValue.build());
+        }
+
+        return this;
+      }
+      /**
+       * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
+       */
+      public Builder mergeThemeData(se.locutus.proto.Ng.ThemeData value) {
+        if (themeDataBuilder_ == null) {
+          if (themeData_ != null) {
+            themeData_ =
+              se.locutus.proto.Ng.ThemeData.newBuilder(themeData_).mergeFrom(value).buildPartial();
+          } else {
+            themeData_ = value;
+          }
+          onChanged();
+        } else {
+          themeDataBuilder_.mergeFrom(value);
+        }
+
+        return this;
+      }
+      /**
+       * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
+       */
+      public Builder clearThemeData() {
+        if (themeDataBuilder_ == null) {
+          themeData_ = null;
+          onChanged();
+        } else {
+          themeData_ = null;
+          themeDataBuilder_ = null;
+        }
+
+        return this;
+      }
+      /**
+       * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
+       */
+      public se.locutus.proto.Ng.ThemeData.Builder getThemeDataBuilder() {
+        
+        onChanged();
+        return getThemeDataFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
+       */
+      public se.locutus.proto.Ng.ThemeDataOrBuilder getThemeDataOrBuilder() {
+        if (themeDataBuilder_ != null) {
+          return themeDataBuilder_.getMessageOrBuilder();
+        } else {
+          return themeData_ == null ?
+              se.locutus.proto.Ng.ThemeData.getDefaultInstance() : themeData_;
+        }
+      }
+      /**
+       * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.proto.Ng.ThemeData, se.locutus.proto.Ng.ThemeData.Builder, se.locutus.proto.Ng.ThemeDataOrBuilder> 
+          getThemeDataFieldBuilder() {
+        if (themeDataBuilder_ == null) {
+          themeDataBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              se.locutus.proto.Ng.ThemeData, se.locutus.proto.Ng.ThemeData.Builder, se.locutus.proto.Ng.ThemeDataOrBuilder>(
+                  getThemeData(),
+                  getParentForChildren(),
+                  isClean());
+          themeData_ = null;
+        }
+        return themeDataBuilder_;
+      }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
@@ -13962,6 +16998,11 @@ public final class Ng {
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_se_locutus_proto_WidgetLoadResponseData_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_se_locutus_proto_LoadErrorResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_se_locutus_proto_LoadErrorResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_se_locutus_proto_AllDepaturesResponseData_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
@@ -14007,6 +17048,21 @@ public final class Ng {
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_se_locutus_proto_StopDataRequest_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_se_locutus_proto_ColorConfig_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_se_locutus_proto_ColorConfig_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_se_locutus_proto_ThemeData_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_se_locutus_proto_ThemeData_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_se_locutus_proto_ThemeData_DepartureNameMappingsEntry_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_se_locutus_proto_ThemeData_DepartureNameMappingsEntry_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_se_locutus_proto_StopConfiguration_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
@@ -14027,49 +17083,65 @@ public final class Ng {
       "proto.RequestHeader\022;\n\014ping_request\030\002 \001(" +
       "\0132%.se.locutus.proto.PingRequestResponse" +
       "\022<\n\021stop_data_request\030\003 \001(\0132!.se.locutus" +
-      ".proto.StopDataRequest\"\224\002\n\014ResponseData\022" +
+      ".proto.StopDataRequest\"\321\002\n\014ResponseData\022" +
       "9\n\017response_header\030\001 \001(\0132 .se.locutus.pr" +
       "oto.ResponseHeader\022?\n\rload_response\030\002 \001(" +
       "\0132(.se.locutus.proto.WidgetLoadResponseD" +
       "ata\022J\n\026all_depatures_response\030\003 \001(\0132*.se" +
       ".locutus.proto.AllDepaturesResponseData\022" +
       "<\n\rping_response\030\004 \001(\0132%.se.locutus.prot" +
-      "o.PingRequestResponse\"\301\001\n\026WidgetLoadResp" +
-      "onseData\022\r\n\005line1\030\001 \001(\t\022\r\n\005line2\030\002 \001(\t\022\017" +
-      "\n\007minutes\030\003 \001(\t\022\017\n\007seconds\030\004 \001(\005\022\r\n\005colo" +
-      "r\030\005 \001(\005\0225\n\014traffic_type\030\006 \001(\0162\037.se.locut" +
-      "us.proto.NgTrafficType\022\024\n\014idle_message\030\007" +
-      " \001(\t\022\013\n\003url\030\010 \001(\t\"\201\001\n\030AllDepaturesRespon" +
-      "seData\022-\n\tstop_data\030\001 \001(\0132\032.se.locutus.p" +
-      "roto.StopData\0226\n\rdepature_data\030\002 \003(\0132\037.s" +
-      "e.locutus.proto.DepartureData\"\235\001\n\rDepart" +
-      "ureData\022\026\n\016canonical_name\030\001 \001(\t\022\r\n\005color" +
-      "\030\002 \001(\005\022\030\n\020group_of_line_id\030\003 \001(\005\022\024\n\014dire" +
-      "ction_id\030\004 \001(\005\0225\n\014traffic_type\030\005 \001(\0162\037.s" +
-      "e.locutus.proto.NgTrafficType\"c\n\010StopDat" +
-      "a\022\017\n\007site_id\030\001 \001(\003\022\026\n\016canonical_name\030\002 \001" +
-      "(\t\022\024\n\014display_name\030\003 \001(\t\022\013\n\003lat\030\004 \001(\001\022\013\n" +
-      "\003lng\030\005 \001(\001\"5\n\023PingRequestResponse\022\036\n\026loc" +
-      "al_timestamp_millis\030\001 \001(\003\"<\n\nLineFilter\022" +
-      "\030\n\020group_of_line_id\030\001 \001(\005\022\024\n\014direction_i" +
-      "d\030\002 \001(\005\"&\n\020DeparturesFilter\022\022\n\ndeparture" +
-      "s\030\001 \003(\t\"i\n\023WidgetConfiguration\022\021\n\twidget" +
-      "_id\030\001 \001(\003\022?\n\022stop_configuration\030\002 \003(\0132#." +
-      "se.locutus.proto.StopConfiguration\"i\n\016St" +
-      "oredStopData\022\017\n\007site_id\030\001 \001(\003\022\026\n\016canonic" +
-      "al_name\030\002 \001(\t\022\024\n\014display_name\030\003 \001(\t\022\013\n\003l" +
-      "at\030\004 \001(\001\022\013\n\003lng\030\005 \001(\001\"\224\001\n\017StopDataReques" +
-      "t\022\017\n\007site_id\030\001 \001(\003\022=\n\021departures_filter\030" +
-      "\002 \001(\0132\".se.locutus.proto.DeparturesFilte" +
-      "r\0221\n\013line_filter\030\003 \001(\0132\034.se.locutus.prot" +
-      "o.LineFilter\"\272\001\n\021StopConfiguration\0223\n\tst" +
-      "op_data\030\001 \001(\0132 .se.locutus.proto.StoredS" +
-      "topData\022=\n\021departures_filter\030\002 \001(\0132\".se." +
-      "locutus.proto.DeparturesFilter\0221\n\013line_f" +
-      "ilter\030\003 \001(\0132\034.se.locutus.proto.LineFilte" +
-      "r*O\n\rNgTrafficType\022\013\n\007UNKNOWN\020\000\022\t\n\005METRO" +
-      "\020\001\022\007\n\003BUS\020\002\022\t\n\005TRAIN\020\003\022\010\n\004TRAM\020\004\022\010\n\004BOAT" +
-      "\020\005B\004B\002Ngb\006proto3"
+      "o.PingRequestResponse\022;\n\016error_response\030" +
+      "\005 \001(\0132#.se.locutus.proto.LoadErrorRespon" +
+      "se\"\301\001\n\026WidgetLoadResponseData\022\r\n\005line1\030\001" +
+      " \001(\t\022\r\n\005line2\030\002 \001(\t\022\017\n\007minutes\030\003 \001(\t\022\017\n\007" +
+      "seconds\030\004 \001(\005\022\r\n\005color\030\005 \001(\005\0225\n\014traffic_" +
+      "type\030\006 \001(\0162\037.se.locutus.proto.NgTrafficT" +
+      "ype\022\024\n\014idle_message\030\007 \001(\t\022\013\n\003url\030\010 \001(\t\"U" +
+      "\n\021LoadErrorResponse\022/\n\nerror_type\030\001 \001(\0162" +
+      "\033.se.locutus.proto.ErrorType\022\017\n\007message\030" +
+      "\002 \001(\t\"\201\001\n\030AllDepaturesResponseData\022-\n\tst" +
+      "op_data\030\001 \001(\0132\032.se.locutus.proto.StopDat" +
+      "a\0226\n\rdepature_data\030\002 \003(\0132\037.se.locutus.pr" +
+      "oto.DepartureData\"\235\001\n\rDepartureData\022\026\n\016c" +
+      "anonical_name\030\001 \001(\t\022\r\n\005color\030\002 \001(\005\022\030\n\020gr" +
+      "oup_of_line_id\030\003 \001(\005\022\024\n\014direction_id\030\004 \001" +
+      "(\005\0225\n\014traffic_type\030\005 \001(\0162\037.se.locutus.pr" +
+      "oto.NgTrafficType\"c\n\010StopData\022\017\n\007site_id" +
+      "\030\001 \001(\003\022\026\n\016canonical_name\030\002 \001(\t\022\024\n\014displa" +
+      "y_name\030\003 \001(\t\022\013\n\003lat\030\004 \001(\001\022\013\n\003lng\030\005 \001(\001\"5" +
+      "\n\023PingRequestResponse\022\036\n\026local_timestamp" +
+      "_millis\030\001 \001(\003\"<\n\nLineFilter\022\030\n\020group_of_" +
+      "line_id\030\001 \001(\005\022\024\n\014direction_id\030\002 \001(\005\"&\n\020D" +
+      "eparturesFilter\022\022\n\ndepartures\030\001 \003(\t\"i\n\023W" +
+      "idgetConfiguration\022\021\n\twidget_id\030\001 \001(\003\022?\n" +
+      "\022stop_configuration\030\002 \003(\0132#.se.locutus.p" +
+      "roto.StopConfiguration\"i\n\016StoredStopData" +
+      "\022\017\n\007site_id\030\001 \001(\003\022\026\n\016canonical_name\030\002 \001(" +
+      "\t\022\024\n\014display_name\030\003 \001(\t\022\013\n\003lat\030\004 \001(\001\022\013\n\003" +
+      "lng\030\005 \001(\001\"\224\001\n\017StopDataRequest\022\017\n\007site_id" +
+      "\030\001 \001(\003\022=\n\021departures_filter\030\002 \001(\0132\".se.l" +
+      "ocutus.proto.DeparturesFilter\0221\n\013line_fi" +
+      "lter\030\003 \001(\0132\034.se.locutus.proto.LineFilter" +
+      "\"\234\001\n\013ColorConfig\022\033\n\023override_main_color\030" +
+      "\001 \001(\010\022\022\n\nmain_color\030\002 \001(\005\022\033\n\023override_te" +
+      "xt_color\030\003 \001(\010\022\022\n\ntext_color\030\004 \001(\005\022\031\n\021ov" +
+      "erride_bg_color\030\005 \001(\010\022\020\n\010bg_color\030\006 \001(\005\"" +
+      "\327\001\n\tThemeData\0223\n\014color_config\030\001 \001(\0132\035.se" +
+      ".locutus.proto.ColorConfig\022W\n\027departure_" +
+      "name_mappings\030\002 \003(\01326.se.locutus.proto.T" +
+      "hemeData.DepartureNameMappingsEntry\032<\n\032D" +
+      "epartureNameMappingsEntry\022\013\n\003key\030\001 \001(\t\022\r" +
+      "\n\005value\030\002 \001(\t:\0028\001\"\353\001\n\021StopConfiguration\022" +
+      "3\n\tstop_data\030\001 \001(\0132 .se.locutus.proto.St" +
+      "oredStopData\022=\n\021departures_filter\030\002 \001(\0132" +
+      "\".se.locutus.proto.DeparturesFilter\0221\n\013l" +
+      "ine_filter\030\003 \001(\0132\034.se.locutus.proto.Line" +
+      "Filter\022/\n\ntheme_data\030\004 \001(\0132\033.se.locutus." +
+      "proto.ThemeData*C\n\tErrorType\022\021\n\rUNKNOWN_" +
+      "ERROR\020\000\022\021\n\rNO_DEPARTURES\020\001\022\020\n\014SL_API_ERR" +
+      "OR\020\002*\\\n\rNgTrafficType\022\030\n\024UNKNOWN_TRAFFIC" +
+      "_TYPE\020\000\022\t\n\005METRO\020\001\022\007\n\003BUS\020\002\022\t\n\005TRAIN\020\003\022\010" +
+      "\n\004TRAM\020\004\022\010\n\004BOAT\020\005B\004B\002Ngb\006proto3"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -14106,73 +17178,97 @@ public final class Ng {
     internal_static_se_locutus_proto_ResponseData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_ResponseData_descriptor,
-        new java.lang.String[] { "ResponseHeader", "LoadResponse", "AllDepaturesResponse", "PingResponse", });
+        new java.lang.String[] { "ResponseHeader", "LoadResponse", "AllDepaturesResponse", "PingResponse", "ErrorResponse", });
     internal_static_se_locutus_proto_WidgetLoadResponseData_descriptor =
       getDescriptor().getMessageTypes().get(4);
     internal_static_se_locutus_proto_WidgetLoadResponseData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_WidgetLoadResponseData_descriptor,
         new java.lang.String[] { "Line1", "Line2", "Minutes", "Seconds", "Color", "TrafficType", "IdleMessage", "Url", });
-    internal_static_se_locutus_proto_AllDepaturesResponseData_descriptor =
+    internal_static_se_locutus_proto_LoadErrorResponse_descriptor =
       getDescriptor().getMessageTypes().get(5);
+    internal_static_se_locutus_proto_LoadErrorResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_se_locutus_proto_LoadErrorResponse_descriptor,
+        new java.lang.String[] { "ErrorType", "Message", });
+    internal_static_se_locutus_proto_AllDepaturesResponseData_descriptor =
+      getDescriptor().getMessageTypes().get(6);
     internal_static_se_locutus_proto_AllDepaturesResponseData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_AllDepaturesResponseData_descriptor,
         new java.lang.String[] { "StopData", "DepatureData", });
     internal_static_se_locutus_proto_DepartureData_descriptor =
-      getDescriptor().getMessageTypes().get(6);
+      getDescriptor().getMessageTypes().get(7);
     internal_static_se_locutus_proto_DepartureData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_DepartureData_descriptor,
         new java.lang.String[] { "CanonicalName", "Color", "GroupOfLineId", "DirectionId", "TrafficType", });
     internal_static_se_locutus_proto_StopData_descriptor =
-      getDescriptor().getMessageTypes().get(7);
+      getDescriptor().getMessageTypes().get(8);
     internal_static_se_locutus_proto_StopData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_StopData_descriptor,
         new java.lang.String[] { "SiteId", "CanonicalName", "DisplayName", "Lat", "Lng", });
     internal_static_se_locutus_proto_PingRequestResponse_descriptor =
-      getDescriptor().getMessageTypes().get(8);
+      getDescriptor().getMessageTypes().get(9);
     internal_static_se_locutus_proto_PingRequestResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_PingRequestResponse_descriptor,
         new java.lang.String[] { "LocalTimestampMillis", });
     internal_static_se_locutus_proto_LineFilter_descriptor =
-      getDescriptor().getMessageTypes().get(9);
+      getDescriptor().getMessageTypes().get(10);
     internal_static_se_locutus_proto_LineFilter_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_LineFilter_descriptor,
         new java.lang.String[] { "GroupOfLineId", "DirectionId", });
     internal_static_se_locutus_proto_DeparturesFilter_descriptor =
-      getDescriptor().getMessageTypes().get(10);
+      getDescriptor().getMessageTypes().get(11);
     internal_static_se_locutus_proto_DeparturesFilter_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_DeparturesFilter_descriptor,
         new java.lang.String[] { "Departures", });
     internal_static_se_locutus_proto_WidgetConfiguration_descriptor =
-      getDescriptor().getMessageTypes().get(11);
+      getDescriptor().getMessageTypes().get(12);
     internal_static_se_locutus_proto_WidgetConfiguration_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_WidgetConfiguration_descriptor,
         new java.lang.String[] { "WidgetId", "StopConfiguration", });
     internal_static_se_locutus_proto_StoredStopData_descriptor =
-      getDescriptor().getMessageTypes().get(12);
+      getDescriptor().getMessageTypes().get(13);
     internal_static_se_locutus_proto_StoredStopData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_StoredStopData_descriptor,
         new java.lang.String[] { "SiteId", "CanonicalName", "DisplayName", "Lat", "Lng", });
     internal_static_se_locutus_proto_StopDataRequest_descriptor =
-      getDescriptor().getMessageTypes().get(13);
+      getDescriptor().getMessageTypes().get(14);
     internal_static_se_locutus_proto_StopDataRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_StopDataRequest_descriptor,
         new java.lang.String[] { "SiteId", "DeparturesFilter", "LineFilter", });
+    internal_static_se_locutus_proto_ColorConfig_descriptor =
+      getDescriptor().getMessageTypes().get(15);
+    internal_static_se_locutus_proto_ColorConfig_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_se_locutus_proto_ColorConfig_descriptor,
+        new java.lang.String[] { "OverrideMainColor", "MainColor", "OverrideTextColor", "TextColor", "OverrideBgColor", "BgColor", });
+    internal_static_se_locutus_proto_ThemeData_descriptor =
+      getDescriptor().getMessageTypes().get(16);
+    internal_static_se_locutus_proto_ThemeData_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_se_locutus_proto_ThemeData_descriptor,
+        new java.lang.String[] { "ColorConfig", "DepartureNameMappings", });
+    internal_static_se_locutus_proto_ThemeData_DepartureNameMappingsEntry_descriptor =
+      internal_static_se_locutus_proto_ThemeData_descriptor.getNestedTypes().get(0);
+    internal_static_se_locutus_proto_ThemeData_DepartureNameMappingsEntry_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_se_locutus_proto_ThemeData_DepartureNameMappingsEntry_descriptor,
+        new java.lang.String[] { "Key", "Value", });
     internal_static_se_locutus_proto_StopConfiguration_descriptor =
-      getDescriptor().getMessageTypes().get(14);
+      getDescriptor().getMessageTypes().get(17);
     internal_static_se_locutus_proto_StopConfiguration_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_StopConfiguration_descriptor,
-        new java.lang.String[] { "StopData", "DeparturesFilter", "LineFilter", });
+        new java.lang.String[] { "StopData", "DeparturesFilter", "LineFilter", "ThemeData", });
   }
 
   // @@protoc_insertion_point(outer_class_scope)
