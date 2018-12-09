@@ -16,6 +16,7 @@ import se.locutus.GenericDataLoadingCache;
 import se.locutus.PositionMappingProvider;
 import se.locutus.db.PositionMapping;
 import se.locutus.departuredata.DepartureData;
+import se.locutus.departuredata.SlApiError;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.proto.Ng;
 import se.locutus.proto.Ng.AllDepaturesResponseData;
@@ -75,6 +76,15 @@ public final class NgRequestHandler {
   }
   
   public ResponseData handle(RequestData request) {
+	  try {
+		  return handleInternal(request);
+	  } catch (SlApiError e) {
+		  // TODO: handle error here.
+		  throw e;
+	  }
+  }
+  
+  public ResponseData handleInternal(RequestData request) {
     ResponseData.Builder resultBuilder = ResponseData.newBuilder()
         .setResponseHeader(ResponseHeader.newBuilder()
             .setId(request.getRequestHeader().getId()));

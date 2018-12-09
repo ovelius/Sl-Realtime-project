@@ -57,7 +57,7 @@ public class StopDepartureData {
       this.createTime = clock.instant();
       StatusCode = json.getInt("StatusCode");
       Message = json.optString("Message");
-      Preconditions.checkState(StatusCode == 0,
+      SlApiError.checkState(StatusCode == 0,
           "%s StatusCode %s SiteId %s, output: %s", Message, StatusCode, sid, jsonData);
       ExecutionTime = json.getInt("ExecutionTime");
 
@@ -100,7 +100,7 @@ public class StopDepartureData {
       if (data.getTrafficType() != TrafficType.METRO) {
         continue;
       }
-      Preconditions.checkState(data.getJourneyDirection() != Integer.MIN_VALUE,
+      SlApiError.checkState(data.getJourneyDirection() != Integer.MIN_VALUE,
           "JourneyDirection not present on MetroDepartureData %s",
           data);
       int zeroIndexGroupOfLine = data.getMetroLineDesignation() - minGroupOfLineId;
@@ -137,7 +137,7 @@ public class StopDepartureData {
     for (JSONObject json : jsons) {
       try {
         DepartureData data = new DepartureData(createTime, json, secondsUntilDepartureFunction, clock);
-        Preconditions.checkState(data.getTrafficType() == trafficType,
+        SlApiError.checkState(data.getTrafficType() == trafficType,
             "Unexpected TrafficType, was %s expected %s",
             data.getTrafficType(), trafficType);
         builder.add(data);
