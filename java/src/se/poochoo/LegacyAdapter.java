@@ -195,7 +195,7 @@ public class LegacyAdapter {
     
     Preconditions.checkState(minutes > -2, "Invalid minutesLeft: %s\n%s", minutes, data);
     StringBuilder sb = new StringBuilder();
-    if (minutes == 0) {
+    if (minutes <= 0) {
       return "Nu";
     }
     if (small) {
