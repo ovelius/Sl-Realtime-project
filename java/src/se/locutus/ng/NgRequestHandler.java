@@ -102,6 +102,7 @@ public final class NgRequestHandler {
     } else if (stopDataRequest.getSiteId() != 0L) {
       int siteId = (int)stopDataRequest.getSiteId();
       if (stopDataRequest.getDeparturesFilter().getDeparturesCount() > 0) {
+        Statistics.report(getClass(), "DeparturesFilter");
         ImmutableSet<String> filterForDepartures = ImmutableSet.copyOf(
             stopDataRequest.getDeparturesFilter().getDeparturesList());
         StopDepartureData depatureData = forSingleStopWithDepatureFilter(siteId, filterForDepartures);
@@ -109,6 +110,7 @@ public final class NgRequestHandler {
             new Functions.MatchesDepartureString(filterForDepartures),
             resultBuilder.getLoadResponseBuilder());
       } else if (stopDataRequest.getLineFilter().getGroupOfLineId() != 0) {
+        Statistics.report(getClass(), "LineFilter");
         StopDepartureData depatureData = forSingleStopWithLineFilter(siteId, stopDataRequest.getLineFilter());
         filterAndSetResponse(depatureData, 
             new Functions.MatchesLineFilter(stopDataRequest.getLineFilter()),
