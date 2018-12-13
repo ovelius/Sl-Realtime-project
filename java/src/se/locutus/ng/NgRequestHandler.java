@@ -20,13 +20,16 @@ import se.locutus.departuredata.SlApiError;
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.proto.Ng;
 import se.locutus.proto.Ng.AllDepaturesResponseData;
+import se.locutus.proto.Ng.ErrorType;
 import se.locutus.proto.Ng.LineFilter;
+import se.locutus.proto.Ng.LoadErrorResponse;
 import se.locutus.proto.Ng.RequestData;
 import se.locutus.proto.Ng.ResponseData;
 import se.locutus.proto.Ng.ResponseHeader;
 import se.locutus.proto.Ng.StopData;
 import se.locutus.proto.Ng.StopDataRequest;
 import se.locutus.proto.Ng.WidgetLoadResponseData;
+import se.locutus.util.ExceptionTracker;
 import se.poochoo.Statistics;
 import se.poochoo.comparators.DepartureDataComparator;
 import se.poochoo.function.DepartureDataExpiredPredicate;
@@ -71,28 +74,35 @@ public final class NgRequestHandler {
     return dataCache.get(sid, cachePredicate);
   }
   
-  public ResponseData handle(RequestData request) {
-	  try {
-		  return handleInternal(request);
-	  } catch (SlApiError e) {
-		  // TODO: handle error here.
-		  throw e;
-	  }
-  }
-  
-  public ResponseData handleInternal(RequestData request) {
+  public ResponseData handle(RequestData request) {    
+    Statistics.reportNgApi(request.getRequestHeader().getApi());
     ResponseData.Builder resultBuilder = ResponseData.newBuilder()
         .setResponseHeader(ResponseHeader.newBuilder()
             .setId(request.getRequestHeader().getId()));
+	  try {
+		  return handleInternal(resultBuilder, request);
+	  } catch (SlApiError e) {
+	    // Started handling errors at API level 53
+	    if (request.getRequestHeader().getApi() > 52) {
+		  ExceptionTracker.reportException(e);
+		  resultBuilder.setErrorResponse(LoadErrorResponse.newBuilder()
+		      .setErrorType(ErrorType.SL_API_ERROR)
+		      .setMessage(e.getMessage()));
+	    } else {
+	      throw e;
+	    }
+	  }
+	  return resultBuilder.build();
+  }
+  
+  public ResponseData handleInternal(ResponseData.Builder resultBuilder, RequestData request) {
     StopDataRequest stopDataRequest = request.getStopDataRequest();
-    
-    Statistics.reportNgApi(request.getRequestHeader().getApi());
-
     if (request.getPingRequest().getLocalTimestampMillis() != 0) {
       resultBuilder.setPingResponse(request.getPingRequest());
     } else if (stopDataRequest.getSiteId() != 0L) {
       int siteId = (int)stopDataRequest.getSiteId();
       if (stopDataRequest.getDeparturesFilter().getDeparturesCount() > 0) {
+        Statistics.report(getClass(), "DeparturesFilter");
         ImmutableSet<String> filterForDepartures = ImmutableSet.copyOf(
             stopDataRequest.getDeparturesFilter().getDeparturesList());
         StopDepartureData depatureData = forSingleStopWithDepatureFilter(siteId, filterForDepartures);

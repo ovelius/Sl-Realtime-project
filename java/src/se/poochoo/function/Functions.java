@@ -10,7 +10,6 @@ import java.util.Calendar;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.GregorianCalendar;
-import java.util.List;
 import java.util.TimeZone;
 import java.util.concurrent.TimeUnit;
 
@@ -64,21 +63,16 @@ public class Functions {
    * group of line Id.
    */
   public static final class MatchesLineFilter implements Predicate<DepartureData> {
-    private final List<LineFilter> lineFilter;
+    private final LineFilter lineFilter;
     
-    public MatchesLineFilter(List<LineFilter> lineFilter) {
+    public MatchesLineFilter(LineFilter lineFilter) {
       this.lineFilter = lineFilter;
     }
   
     @Override
     public boolean apply(DepartureData data) {
-    	for (LineFilter filter : lineFilter) {
-    		if (data.getGroupOfLineId() == filter.getGroupOfLineId()
-    				&& data.getJourneyDirection() == filter.getDirectionId()) {
-    			return true;
-    		}
-    	}
-    	return false;
+      return data.getGroupOfLineId() == this.lineFilter.getGroupOfLineId() &&
+          data.getJourneyDirection() == this.lineFilter.getDirectionId();
     }
   }
   

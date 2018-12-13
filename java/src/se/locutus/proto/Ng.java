@@ -13048,44 +13048,25 @@ public final class Ng {
      * Give all the data for the step if empty.
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+     * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
      */
-    java.util.List<se.locutus.proto.Ng.LineFilter> 
-        getLineFilterList();
+    boolean hasLineFilter();
     /**
      * <pre>
      * Give all the data for the step if empty.
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+     * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
      */
-    se.locutus.proto.Ng.LineFilter getLineFilter(int index);
+    se.locutus.proto.Ng.LineFilter getLineFilter();
     /**
      * <pre>
      * Give all the data for the step if empty.
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+     * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
      */
-    int getLineFilterCount();
-    /**
-     * <pre>
-     * Give all the data for the step if empty.
-     * </pre>
-     *
-     * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
-     */
-    java.util.List<? extends se.locutus.proto.Ng.LineFilterOrBuilder> 
-        getLineFilterOrBuilderList();
-    /**
-     * <pre>
-     * Give all the data for the step if empty.
-     * </pre>
-     *
-     * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
-     */
-    se.locutus.proto.Ng.LineFilterOrBuilder getLineFilterOrBuilder(
-        int index);
+    se.locutus.proto.Ng.LineFilterOrBuilder getLineFilterOrBuilder();
   }
   /**
    * Protobuf type {@code se.locutus.proto.StopDataRequest}
@@ -13101,7 +13082,6 @@ public final class Ng {
     }
     private StopDataRequest() {
       siteId_ = 0L;
-      lineFilter_ = java.util.Collections.emptyList();
     }
 
     @java.lang.Override
@@ -13147,12 +13127,16 @@ public final class Ng {
               break;
             }
             case 26: {
-              if (!((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
-                lineFilter_ = new java.util.ArrayList<se.locutus.proto.Ng.LineFilter>();
-                mutable_bitField0_ |= 0x00000004;
+              se.locutus.proto.Ng.LineFilter.Builder subBuilder = null;
+              if (lineFilter_ != null) {
+                subBuilder = lineFilter_.toBuilder();
               }
-              lineFilter_.add(
-                  input.readMessage(se.locutus.proto.Ng.LineFilter.parser(), extensionRegistry));
+              lineFilter_ = input.readMessage(se.locutus.proto.Ng.LineFilter.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(lineFilter_);
+                lineFilter_ = subBuilder.buildPartial();
+              }
+
               break;
             }
             default: {
@@ -13170,9 +13154,6 @@ public final class Ng {
         throw new com.google.protobuf.InvalidProtocolBufferException(
             e).setUnfinishedMessage(this);
       } finally {
-        if (((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
-          lineFilter_ = java.util.Collections.unmodifiableList(lineFilter_);
-        }
         this.unknownFields = unknownFields.build();
         makeExtensionsImmutable();
       }
@@ -13190,7 +13171,6 @@ public final class Ng {
               se.locutus.proto.Ng.StopDataRequest.class, se.locutus.proto.Ng.StopDataRequest.Builder.class);
     }
 
-    private int bitField0_;
     public static final int SITE_ID_FIELD_NUMBER = 1;
     private long siteId_;
     /**
@@ -13222,58 +13202,36 @@ public final class Ng {
     }
 
     public static final int LINE_FILTER_FIELD_NUMBER = 3;
-    private java.util.List<se.locutus.proto.Ng.LineFilter> lineFilter_;
+    private se.locutus.proto.Ng.LineFilter lineFilter_;
     /**
      * <pre>
      * Give all the data for the step if empty.
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+     * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
      */
-    public java.util.List<se.locutus.proto.Ng.LineFilter> getLineFilterList() {
-      return lineFilter_;
+    public boolean hasLineFilter() {
+      return lineFilter_ != null;
     }
     /**
      * <pre>
      * Give all the data for the step if empty.
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+     * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
      */
-    public java.util.List<? extends se.locutus.proto.Ng.LineFilterOrBuilder> 
-        getLineFilterOrBuilderList() {
-      return lineFilter_;
+    public se.locutus.proto.Ng.LineFilter getLineFilter() {
+      return lineFilter_ == null ? se.locutus.proto.Ng.LineFilter.getDefaultInstance() : lineFilter_;
     }
     /**
      * <pre>
      * Give all the data for the step if empty.
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+     * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
      */
-    public int getLineFilterCount() {
-      return lineFilter_.size();
-    }
-    /**
-     * <pre>
-     * Give all the data for the step if empty.
-     * </pre>
-     *
-     * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
-     */
-    public se.locutus.proto.Ng.LineFilter getLineFilter(int index) {
-      return lineFilter_.get(index);
-    }
-    /**
-     * <pre>
-     * Give all the data for the step if empty.
-     * </pre>
-     *
-     * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
-     */
-    public se.locutus.proto.Ng.LineFilterOrBuilder getLineFilterOrBuilder(
-        int index) {
-      return lineFilter_.get(index);
+    public se.locutus.proto.Ng.LineFilterOrBuilder getLineFilterOrBuilder() {
+      return getLineFilter();
     }
 
     private byte memoizedIsInitialized = -1;
@@ -13296,8 +13254,8 @@ public final class Ng {
       if (departuresFilter_ != null) {
         output.writeMessage(2, getDeparturesFilter());
       }
-      for (int i = 0; i < lineFilter_.size(); i++) {
-        output.writeMessage(3, lineFilter_.get(i));
+      if (lineFilter_ != null) {
+        output.writeMessage(3, getLineFilter());
       }
       unknownFields.writeTo(output);
     }
@@ -13316,9 +13274,9 @@ public final class Ng {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(2, getDeparturesFilter());
       }
-      for (int i = 0; i < lineFilter_.size(); i++) {
+      if (lineFilter_ != null) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(3, lineFilter_.get(i));
+          .computeMessageSize(3, getLineFilter());
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -13343,8 +13301,11 @@ public final class Ng {
         result = result && getDeparturesFilter()
             .equals(other.getDeparturesFilter());
       }
-      result = result && getLineFilterList()
-          .equals(other.getLineFilterList());
+      result = result && (hasLineFilter() == other.hasLineFilter());
+      if (hasLineFilter()) {
+        result = result && getLineFilter()
+            .equals(other.getLineFilter());
+      }
       result = result && unknownFields.equals(other.unknownFields);
       return result;
     }
@@ -13363,9 +13324,9 @@ public final class Ng {
         hash = (37 * hash) + DEPARTURES_FILTER_FIELD_NUMBER;
         hash = (53 * hash) + getDeparturesFilter().hashCode();
       }
-      if (getLineFilterCount() > 0) {
+      if (hasLineFilter()) {
         hash = (37 * hash) + LINE_FILTER_FIELD_NUMBER;
-        hash = (53 * hash) + getLineFilterList().hashCode();
+        hash = (53 * hash) + getLineFilter().hashCode();
       }
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
@@ -13495,7 +13456,6 @@ public final class Ng {
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessageV3
                 .alwaysUseFieldBuilders) {
-          getLineFilterFieldBuilder();
         }
       }
       @java.lang.Override
@@ -13510,10 +13470,10 @@ public final class Ng {
           departuresFilterBuilder_ = null;
         }
         if (lineFilterBuilder_ == null) {
-          lineFilter_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000004);
+          lineFilter_ = null;
         } else {
-          lineFilterBuilder_.clear();
+          lineFilter_ = null;
+          lineFilterBuilder_ = null;
         }
         return this;
       }
@@ -13541,8 +13501,6 @@ public final class Ng {
       @java.lang.Override
       public se.locutus.proto.Ng.StopDataRequest buildPartial() {
         se.locutus.proto.Ng.StopDataRequest result = new se.locutus.proto.Ng.StopDataRequest(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
         result.siteId_ = siteId_;
         if (departuresFilterBuilder_ == null) {
           result.departuresFilter_ = departuresFilter_;
@@ -13550,15 +13508,10 @@ public final class Ng {
           result.departuresFilter_ = departuresFilterBuilder_.build();
         }
         if (lineFilterBuilder_ == null) {
-          if (((bitField0_ & 0x00000004) == 0x00000004)) {
-            lineFilter_ = java.util.Collections.unmodifiableList(lineFilter_);
-            bitField0_ = (bitField0_ & ~0x00000004);
-          }
           result.lineFilter_ = lineFilter_;
         } else {
           result.lineFilter_ = lineFilterBuilder_.build();
         }
-        result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
       }
@@ -13613,31 +13566,8 @@ public final class Ng {
         if (other.hasDeparturesFilter()) {
           mergeDeparturesFilter(other.getDeparturesFilter());
         }
-        if (lineFilterBuilder_ == null) {
-          if (!other.lineFilter_.isEmpty()) {
-            if (lineFilter_.isEmpty()) {
-              lineFilter_ = other.lineFilter_;
-              bitField0_ = (bitField0_ & ~0x00000004);
-            } else {
-              ensureLineFilterIsMutable();
-              lineFilter_.addAll(other.lineFilter_);
-            }
-            onChanged();
-          }
-        } else {
-          if (!other.lineFilter_.isEmpty()) {
-            if (lineFilterBuilder_.isEmpty()) {
-              lineFilterBuilder_.dispose();
-              lineFilterBuilder_ = null;
-              lineFilter_ = other.lineFilter_;
-              bitField0_ = (bitField0_ & ~0x00000004);
-              lineFilterBuilder_ = 
-                com.google.protobuf.GeneratedMessageV3.alwaysUseFieldBuilders ?
-                   getLineFilterFieldBuilder() : null;
-            } else {
-              lineFilterBuilder_.addAllMessages(other.lineFilter_);
-            }
-          }
+        if (other.hasLineFilter()) {
+          mergeLineFilter(other.getLineFilter());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -13667,7 +13597,6 @@ public final class Ng {
         }
         return this;
       }
-      private int bitField0_;
 
       private long siteId_ ;
       /**
@@ -13812,156 +13741,69 @@ public final class Ng {
         return departuresFilterBuilder_;
       }
 
-      private java.util.List<se.locutus.proto.Ng.LineFilter> lineFilter_ =
-        java.util.Collections.emptyList();
-      private void ensureLineFilterIsMutable() {
-        if (!((bitField0_ & 0x00000004) == 0x00000004)) {
-          lineFilter_ = new java.util.ArrayList<se.locutus.proto.Ng.LineFilter>(lineFilter_);
-          bitField0_ |= 0x00000004;
-         }
-      }
-
-      private com.google.protobuf.RepeatedFieldBuilderV3<
+      private se.locutus.proto.Ng.LineFilter lineFilter_ = null;
+      private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.proto.Ng.LineFilter, se.locutus.proto.Ng.LineFilter.Builder, se.locutus.proto.Ng.LineFilterOrBuilder> lineFilterBuilder_;
+      /**
+       * <pre>
+       * Give all the data for the step if empty.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
+       */
+      public boolean hasLineFilter() {
+        return lineFilterBuilder_ != null || lineFilter_ != null;
+      }
+      /**
+       * <pre>
+       * Give all the data for the step if empty.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
+       */
+      public se.locutus.proto.Ng.LineFilter getLineFilter() {
+        if (lineFilterBuilder_ == null) {
+          return lineFilter_ == null ? se.locutus.proto.Ng.LineFilter.getDefaultInstance() : lineFilter_;
+        } else {
+          return lineFilterBuilder_.getMessage();
+        }
+      }
+      /**
+       * <pre>
+       * Give all the data for the step if empty.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
+       */
+      public Builder setLineFilter(se.locutus.proto.Ng.LineFilter value) {
+        if (lineFilterBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          lineFilter_ = value;
+          onChanged();
+        } else {
+          lineFilterBuilder_.setMessage(value);
+        }
 
-      /**
-       * <pre>
-       * Give all the data for the step if empty.
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
-       */
-      public java.util.List<se.locutus.proto.Ng.LineFilter> getLineFilterList() {
-        if (lineFilterBuilder_ == null) {
-          return java.util.Collections.unmodifiableList(lineFilter_);
-        } else {
-          return lineFilterBuilder_.getMessageList();
-        }
+        return this;
       }
       /**
        * <pre>
        * Give all the data for the step if empty.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
-       */
-      public int getLineFilterCount() {
-        if (lineFilterBuilder_ == null) {
-          return lineFilter_.size();
-        } else {
-          return lineFilterBuilder_.getCount();
-        }
-      }
-      /**
-       * <pre>
-       * Give all the data for the step if empty.
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
-       */
-      public se.locutus.proto.Ng.LineFilter getLineFilter(int index) {
-        if (lineFilterBuilder_ == null) {
-          return lineFilter_.get(index);
-        } else {
-          return lineFilterBuilder_.getMessage(index);
-        }
-      }
-      /**
-       * <pre>
-       * Give all the data for the step if empty.
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+       * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
        */
       public Builder setLineFilter(
-          int index, se.locutus.proto.Ng.LineFilter value) {
-        if (lineFilterBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
-          }
-          ensureLineFilterIsMutable();
-          lineFilter_.set(index, value);
-          onChanged();
-        } else {
-          lineFilterBuilder_.setMessage(index, value);
-        }
-        return this;
-      }
-      /**
-       * <pre>
-       * Give all the data for the step if empty.
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
-       */
-      public Builder setLineFilter(
-          int index, se.locutus.proto.Ng.LineFilter.Builder builderForValue) {
-        if (lineFilterBuilder_ == null) {
-          ensureLineFilterIsMutable();
-          lineFilter_.set(index, builderForValue.build());
-          onChanged();
-        } else {
-          lineFilterBuilder_.setMessage(index, builderForValue.build());
-        }
-        return this;
-      }
-      /**
-       * <pre>
-       * Give all the data for the step if empty.
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
-       */
-      public Builder addLineFilter(se.locutus.proto.Ng.LineFilter value) {
-        if (lineFilterBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
-          }
-          ensureLineFilterIsMutable();
-          lineFilter_.add(value);
-          onChanged();
-        } else {
-          lineFilterBuilder_.addMessage(value);
-        }
-        return this;
-      }
-      /**
-       * <pre>
-       * Give all the data for the step if empty.
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
-       */
-      public Builder addLineFilter(
-          int index, se.locutus.proto.Ng.LineFilter value) {
-        if (lineFilterBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
-          }
-          ensureLineFilterIsMutable();
-          lineFilter_.add(index, value);
-          onChanged();
-        } else {
-          lineFilterBuilder_.addMessage(index, value);
-        }
-        return this;
-      }
-      /**
-       * <pre>
-       * Give all the data for the step if empty.
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
-       */
-      public Builder addLineFilter(
           se.locutus.proto.Ng.LineFilter.Builder builderForValue) {
         if (lineFilterBuilder_ == null) {
-          ensureLineFilterIsMutable();
-          lineFilter_.add(builderForValue.build());
+          lineFilter_ = builderForValue.build();
           onChanged();
         } else {
-          lineFilterBuilder_.addMessage(builderForValue.build());
+          lineFilterBuilder_.setMessage(builderForValue.build());
         }
+
         return this;
       }
       /**
@@ -13969,17 +13811,21 @@ public final class Ng {
        * Give all the data for the step if empty.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+       * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
        */
-      public Builder addLineFilter(
-          int index, se.locutus.proto.Ng.LineFilter.Builder builderForValue) {
+      public Builder mergeLineFilter(se.locutus.proto.Ng.LineFilter value) {
         if (lineFilterBuilder_ == null) {
-          ensureLineFilterIsMutable();
-          lineFilter_.add(index, builderForValue.build());
+          if (lineFilter_ != null) {
+            lineFilter_ =
+              se.locutus.proto.Ng.LineFilter.newBuilder(lineFilter_).mergeFrom(value).buildPartial();
+          } else {
+            lineFilter_ = value;
+          }
           onChanged();
         } else {
-          lineFilterBuilder_.addMessage(index, builderForValue.build());
+          lineFilterBuilder_.mergeFrom(value);
         }
+
         return this;
       }
       /**
@@ -13987,35 +13833,17 @@ public final class Ng {
        * Give all the data for the step if empty.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
-       */
-      public Builder addAllLineFilter(
-          java.lang.Iterable<? extends se.locutus.proto.Ng.LineFilter> values) {
-        if (lineFilterBuilder_ == null) {
-          ensureLineFilterIsMutable();
-          com.google.protobuf.AbstractMessageLite.Builder.addAll(
-              values, lineFilter_);
-          onChanged();
-        } else {
-          lineFilterBuilder_.addAllMessages(values);
-        }
-        return this;
-      }
-      /**
-       * <pre>
-       * Give all the data for the step if empty.
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+       * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
        */
       public Builder clearLineFilter() {
         if (lineFilterBuilder_ == null) {
-          lineFilter_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000004);
+          lineFilter_ = null;
           onChanged();
         } else {
-          lineFilterBuilder_.clear();
+          lineFilter_ = null;
+          lineFilterBuilder_ = null;
         }
+
         return this;
       }
       /**
@@ -14023,56 +13851,26 @@ public final class Ng {
        * Give all the data for the step if empty.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+       * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
        */
-      public Builder removeLineFilter(int index) {
-        if (lineFilterBuilder_ == null) {
-          ensureLineFilterIsMutable();
-          lineFilter_.remove(index);
-          onChanged();
-        } else {
-          lineFilterBuilder_.remove(index);
-        }
-        return this;
+      public se.locutus.proto.Ng.LineFilter.Builder getLineFilterBuilder() {
+        
+        onChanged();
+        return getLineFilterFieldBuilder().getBuilder();
       }
       /**
        * <pre>
        * Give all the data for the step if empty.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+       * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
        */
-      public se.locutus.proto.Ng.LineFilter.Builder getLineFilterBuilder(
-          int index) {
-        return getLineFilterFieldBuilder().getBuilder(index);
-      }
-      /**
-       * <pre>
-       * Give all the data for the step if empty.
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
-       */
-      public se.locutus.proto.Ng.LineFilterOrBuilder getLineFilterOrBuilder(
-          int index) {
-        if (lineFilterBuilder_ == null) {
-          return lineFilter_.get(index);  } else {
-          return lineFilterBuilder_.getMessageOrBuilder(index);
-        }
-      }
-      /**
-       * <pre>
-       * Give all the data for the step if empty.
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
-       */
-      public java.util.List<? extends se.locutus.proto.Ng.LineFilterOrBuilder> 
-           getLineFilterOrBuilderList() {
+      public se.locutus.proto.Ng.LineFilterOrBuilder getLineFilterOrBuilder() {
         if (lineFilterBuilder_ != null) {
-          return lineFilterBuilder_.getMessageOrBuilderList();
+          return lineFilterBuilder_.getMessageOrBuilder();
         } else {
-          return java.util.Collections.unmodifiableList(lineFilter_);
+          return lineFilter_ == null ?
+              se.locutus.proto.Ng.LineFilter.getDefaultInstance() : lineFilter_;
         }
       }
       /**
@@ -14080,43 +13878,15 @@ public final class Ng {
        * Give all the data for the step if empty.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+       * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
        */
-      public se.locutus.proto.Ng.LineFilter.Builder addLineFilterBuilder() {
-        return getLineFilterFieldBuilder().addBuilder(
-            se.locutus.proto.Ng.LineFilter.getDefaultInstance());
-      }
-      /**
-       * <pre>
-       * Give all the data for the step if empty.
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
-       */
-      public se.locutus.proto.Ng.LineFilter.Builder addLineFilterBuilder(
-          int index) {
-        return getLineFilterFieldBuilder().addBuilder(
-            index, se.locutus.proto.Ng.LineFilter.getDefaultInstance());
-      }
-      /**
-       * <pre>
-       * Give all the data for the step if empty.
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
-       */
-      public java.util.List<se.locutus.proto.Ng.LineFilter.Builder> 
-           getLineFilterBuilderList() {
-        return getLineFilterFieldBuilder().getBuilderList();
-      }
-      private com.google.protobuf.RepeatedFieldBuilderV3<
+      private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.proto.Ng.LineFilter, se.locutus.proto.Ng.LineFilter.Builder, se.locutus.proto.Ng.LineFilterOrBuilder> 
           getLineFilterFieldBuilder() {
         if (lineFilterBuilder_ == null) {
-          lineFilterBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
+          lineFilterBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
               se.locutus.proto.Ng.LineFilter, se.locutus.proto.Ng.LineFilter.Builder, se.locutus.proto.Ng.LineFilterOrBuilder>(
-                  lineFilter_,
-                  ((bitField0_ & 0x00000004) == 0x00000004),
+                  getLineFilter(),
                   getParentForChildren(),
                   isClean());
           lineFilter_ = null;
@@ -14209,26 +13979,6 @@ public final class Ng {
      * <code>int32 bg_color = 6;</code>
      */
     int getBgColor();
-
-    /**
-     * <code>bool override_tag_text_color = 7;</code>
-     */
-    boolean getOverrideTagTextColor();
-
-    /**
-     * <code>int32 tag_text_color = 8;</code>
-     */
-    int getTagTextColor();
-
-    /**
-     * <code>bool override_middle_bar_color = 9;</code>
-     */
-    boolean getOverrideMiddleBarColor();
-
-    /**
-     * <code>int32 middle_bar_color = 10;</code>
-     */
-    int getMiddleBarColor();
   }
   /**
    * Protobuf type {@code se.locutus.proto.ColorConfig}
@@ -14249,10 +13999,6 @@ public final class Ng {
       textColor_ = 0;
       overrideBgColor_ = false;
       bgColor_ = 0;
-      overrideTagTextColor_ = false;
-      tagTextColor_ = 0;
-      overrideMiddleBarColor_ = false;
-      middleBarColor_ = 0;
     }
 
     @java.lang.Override
@@ -14307,26 +14053,6 @@ public final class Ng {
             case 48: {
 
               bgColor_ = input.readInt32();
-              break;
-            }
-            case 56: {
-
-              overrideTagTextColor_ = input.readBool();
-              break;
-            }
-            case 64: {
-
-              tagTextColor_ = input.readInt32();
-              break;
-            }
-            case 72: {
-
-              overrideMiddleBarColor_ = input.readBool();
-              break;
-            }
-            case 80: {
-
-              middleBarColor_ = input.readInt32();
               break;
             }
             default: {
@@ -14415,42 +14141,6 @@ public final class Ng {
       return bgColor_;
     }
 
-    public static final int OVERRIDE_TAG_TEXT_COLOR_FIELD_NUMBER = 7;
-    private boolean overrideTagTextColor_;
-    /**
-     * <code>bool override_tag_text_color = 7;</code>
-     */
-    public boolean getOverrideTagTextColor() {
-      return overrideTagTextColor_;
-    }
-
-    public static final int TAG_TEXT_COLOR_FIELD_NUMBER = 8;
-    private int tagTextColor_;
-    /**
-     * <code>int32 tag_text_color = 8;</code>
-     */
-    public int getTagTextColor() {
-      return tagTextColor_;
-    }
-
-    public static final int OVERRIDE_MIDDLE_BAR_COLOR_FIELD_NUMBER = 9;
-    private boolean overrideMiddleBarColor_;
-    /**
-     * <code>bool override_middle_bar_color = 9;</code>
-     */
-    public boolean getOverrideMiddleBarColor() {
-      return overrideMiddleBarColor_;
-    }
-
-    public static final int MIDDLE_BAR_COLOR_FIELD_NUMBER = 10;
-    private int middleBarColor_;
-    /**
-     * <code>int32 middle_bar_color = 10;</code>
-     */
-    public int getMiddleBarColor() {
-      return middleBarColor_;
-    }
-
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -14482,18 +14172,6 @@ public final class Ng {
       }
       if (bgColor_ != 0) {
         output.writeInt32(6, bgColor_);
-      }
-      if (overrideTagTextColor_ != false) {
-        output.writeBool(7, overrideTagTextColor_);
-      }
-      if (tagTextColor_ != 0) {
-        output.writeInt32(8, tagTextColor_);
-      }
-      if (overrideMiddleBarColor_ != false) {
-        output.writeBool(9, overrideMiddleBarColor_);
-      }
-      if (middleBarColor_ != 0) {
-        output.writeInt32(10, middleBarColor_);
       }
       unknownFields.writeTo(output);
     }
@@ -14528,22 +14206,6 @@ public final class Ng {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(6, bgColor_);
       }
-      if (overrideTagTextColor_ != false) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBoolSize(7, overrideTagTextColor_);
-      }
-      if (tagTextColor_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(8, tagTextColor_);
-      }
-      if (overrideMiddleBarColor_ != false) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBoolSize(9, overrideMiddleBarColor_);
-      }
-      if (middleBarColor_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(10, middleBarColor_);
-      }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
       return size;
@@ -14572,14 +14234,6 @@ public final class Ng {
           == other.getOverrideBgColor());
       result = result && (getBgColor()
           == other.getBgColor());
-      result = result && (getOverrideTagTextColor()
-          == other.getOverrideTagTextColor());
-      result = result && (getTagTextColor()
-          == other.getTagTextColor());
-      result = result && (getOverrideMiddleBarColor()
-          == other.getOverrideMiddleBarColor());
-      result = result && (getMiddleBarColor()
-          == other.getMiddleBarColor());
       result = result && unknownFields.equals(other.unknownFields);
       return result;
     }
@@ -14606,16 +14260,6 @@ public final class Ng {
           getOverrideBgColor());
       hash = (37 * hash) + BG_COLOR_FIELD_NUMBER;
       hash = (53 * hash) + getBgColor();
-      hash = (37 * hash) + OVERRIDE_TAG_TEXT_COLOR_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
-          getOverrideTagTextColor());
-      hash = (37 * hash) + TAG_TEXT_COLOR_FIELD_NUMBER;
-      hash = (53 * hash) + getTagTextColor();
-      hash = (37 * hash) + OVERRIDE_MIDDLE_BAR_COLOR_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
-          getOverrideMiddleBarColor());
-      hash = (37 * hash) + MIDDLE_BAR_COLOR_FIELD_NUMBER;
-      hash = (53 * hash) + getMiddleBarColor();
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -14761,14 +14405,6 @@ public final class Ng {
 
         bgColor_ = 0;
 
-        overrideTagTextColor_ = false;
-
-        tagTextColor_ = 0;
-
-        overrideMiddleBarColor_ = false;
-
-        middleBarColor_ = 0;
-
         return this;
       }
 
@@ -14801,10 +14437,6 @@ public final class Ng {
         result.textColor_ = textColor_;
         result.overrideBgColor_ = overrideBgColor_;
         result.bgColor_ = bgColor_;
-        result.overrideTagTextColor_ = overrideTagTextColor_;
-        result.tagTextColor_ = tagTextColor_;
-        result.overrideMiddleBarColor_ = overrideMiddleBarColor_;
-        result.middleBarColor_ = middleBarColor_;
         onBuilt();
         return result;
       }
@@ -14870,18 +14502,6 @@ public final class Ng {
         }
         if (other.getBgColor() != 0) {
           setBgColor(other.getBgColor());
-        }
-        if (other.getOverrideTagTextColor() != false) {
-          setOverrideTagTextColor(other.getOverrideTagTextColor());
-        }
-        if (other.getTagTextColor() != 0) {
-          setTagTextColor(other.getTagTextColor());
-        }
-        if (other.getOverrideMiddleBarColor() != false) {
-          setOverrideMiddleBarColor(other.getOverrideMiddleBarColor());
-        }
-        if (other.getMiddleBarColor() != 0) {
-          setMiddleBarColor(other.getMiddleBarColor());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -15064,110 +14684,6 @@ public final class Ng {
       public Builder clearBgColor() {
         
         bgColor_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private boolean overrideTagTextColor_ ;
-      /**
-       * <code>bool override_tag_text_color = 7;</code>
-       */
-      public boolean getOverrideTagTextColor() {
-        return overrideTagTextColor_;
-      }
-      /**
-       * <code>bool override_tag_text_color = 7;</code>
-       */
-      public Builder setOverrideTagTextColor(boolean value) {
-        
-        overrideTagTextColor_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>bool override_tag_text_color = 7;</code>
-       */
-      public Builder clearOverrideTagTextColor() {
-        
-        overrideTagTextColor_ = false;
-        onChanged();
-        return this;
-      }
-
-      private int tagTextColor_ ;
-      /**
-       * <code>int32 tag_text_color = 8;</code>
-       */
-      public int getTagTextColor() {
-        return tagTextColor_;
-      }
-      /**
-       * <code>int32 tag_text_color = 8;</code>
-       */
-      public Builder setTagTextColor(int value) {
-        
-        tagTextColor_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>int32 tag_text_color = 8;</code>
-       */
-      public Builder clearTagTextColor() {
-        
-        tagTextColor_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private boolean overrideMiddleBarColor_ ;
-      /**
-       * <code>bool override_middle_bar_color = 9;</code>
-       */
-      public boolean getOverrideMiddleBarColor() {
-        return overrideMiddleBarColor_;
-      }
-      /**
-       * <code>bool override_middle_bar_color = 9;</code>
-       */
-      public Builder setOverrideMiddleBarColor(boolean value) {
-        
-        overrideMiddleBarColor_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>bool override_middle_bar_color = 9;</code>
-       */
-      public Builder clearOverrideMiddleBarColor() {
-        
-        overrideMiddleBarColor_ = false;
-        onChanged();
-        return this;
-      }
-
-      private int middleBarColor_ ;
-      /**
-       * <code>int32 middle_bar_color = 10;</code>
-       */
-      public int getMiddleBarColor() {
-        return middleBarColor_;
-      }
-      /**
-       * <code>int32 middle_bar_color = 10;</code>
-       */
-      public Builder setMiddleBarColor(int value) {
-        
-        middleBarColor_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>int32 middle_bar_color = 10;</code>
-       */
-      public Builder clearMiddleBarColor() {
-        
-        middleBarColor_ = 0;
         onChanged();
         return this;
       }
@@ -17605,30 +17121,27 @@ public final class Ng {
       "lng\030\005 \001(\001\"\224\001\n\017StopDataRequest\022\017\n\007site_id" +
       "\030\001 \001(\003\022=\n\021departures_filter\030\002 \001(\0132\".se.l" +
       "ocutus.proto.DeparturesFilter\0221\n\013line_fi" +
-      "lter\030\003 \003(\0132\034.se.locutus.proto.LineFilter" +
-      "\"\222\002\n\013ColorConfig\022\033\n\023override_main_color\030" +
+      "lter\030\003 \001(\0132\034.se.locutus.proto.LineFilter" +
+      "\"\234\001\n\013ColorConfig\022\033\n\023override_main_color\030" +
       "\001 \001(\010\022\022\n\nmain_color\030\002 \001(\005\022\033\n\023override_te" +
       "xt_color\030\003 \001(\010\022\022\n\ntext_color\030\004 \001(\005\022\031\n\021ov" +
-      "erride_bg_color\030\005 \001(\010\022\020\n\010bg_color\030\006 \001(\005\022" +
-      "\037\n\027override_tag_text_color\030\007 \001(\010\022\026\n\016tag_" +
-      "text_color\030\010 \001(\005\022!\n\031override_middle_bar_" +
-      "color\030\t \001(\010\022\030\n\020middle_bar_color\030\n \001(\005\"\327\001" +
-      "\n\tThemeData\0223\n\014color_config\030\001 \001(\0132\035.se.l" +
-      "ocutus.proto.ColorConfig\022W\n\027departure_na" +
-      "me_mappings\030\002 \003(\01326.se.locutus.proto.The" +
-      "meData.DepartureNameMappingsEntry\032<\n\032Dep" +
-      "artureNameMappingsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005" +
-      "value\030\002 \001(\t:\0028\001\"\353\001\n\021StopConfiguration\0223\n" +
-      "\tstop_data\030\001 \001(\0132 .se.locutus.proto.Stor" +
-      "edStopData\022=\n\021departures_filter\030\002 \001(\0132\"." +
-      "se.locutus.proto.DeparturesFilter\0221\n\013lin" +
-      "e_filter\030\003 \001(\0132\034.se.locutus.proto.LineFi" +
-      "lter\022/\n\ntheme_data\030\004 \001(\0132\033.se.locutus.pr" +
-      "oto.ThemeData*C\n\tErrorType\022\021\n\rUNKNOWN_ER" +
-      "ROR\020\000\022\021\n\rNO_DEPARTURES\020\001\022\020\n\014SL_API_ERROR" +
-      "\020\002*\\\n\rNgTrafficType\022\030\n\024UNKNOWN_TRAFFIC_T" +
-      "YPE\020\000\022\t\n\005METRO\020\001\022\007\n\003BUS\020\002\022\t\n\005TRAIN\020\003\022\010\n\004" +
-      "TRAM\020\004\022\010\n\004BOAT\020\005B\004B\002Ngb\006proto3"
+      "erride_bg_color\030\005 \001(\010\022\020\n\010bg_color\030\006 \001(\005\"" +
+      "\327\001\n\tThemeData\0223\n\014color_config\030\001 \001(\0132\035.se" +
+      ".locutus.proto.ColorConfig\022W\n\027departure_" +
+      "name_mappings\030\002 \003(\01326.se.locutus.proto.T" +
+      "hemeData.DepartureNameMappingsEntry\032<\n\032D" +
+      "epartureNameMappingsEntry\022\013\n\003key\030\001 \001(\t\022\r" +
+      "\n\005value\030\002 \001(\t:\0028\001\"\353\001\n\021StopConfiguration\022" +
+      "3\n\tstop_data\030\001 \001(\0132 .se.locutus.proto.St" +
+      "oredStopData\022=\n\021departures_filter\030\002 \001(\0132" +
+      "\".se.locutus.proto.DeparturesFilter\0221\n\013l" +
+      "ine_filter\030\003 \001(\0132\034.se.locutus.proto.Line" +
+      "Filter\022/\n\ntheme_data\030\004 \001(\0132\033.se.locutus." +
+      "proto.ThemeData*C\n\tErrorType\022\021\n\rUNKNOWN_" +
+      "ERROR\020\000\022\021\n\rNO_DEPARTURES\020\001\022\020\n\014SL_API_ERR" +
+      "OR\020\002*\\\n\rNgTrafficType\022\030\n\024UNKNOWN_TRAFFIC" +
+      "_TYPE\020\000\022\t\n\005METRO\020\001\022\007\n\003BUS\020\002\022\t\n\005TRAIN\020\003\022\010" +
+      "\n\004TRAM\020\004\022\010\n\004BOAT\020\005B\004B\002Ngb\006proto3"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -17737,7 +17250,7 @@ public final class Ng {
     internal_static_se_locutus_proto_ColorConfig_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_ColorConfig_descriptor,
-        new java.lang.String[] { "OverrideMainColor", "MainColor", "OverrideTextColor", "TextColor", "OverrideBgColor", "BgColor", "OverrideTagTextColor", "TagTextColor", "OverrideMiddleBarColor", "MiddleBarColor", });
+        new java.lang.String[] { "OverrideMainColor", "MainColor", "OverrideTextColor", "TextColor", "OverrideBgColor", "BgColor", });
     internal_static_se_locutus_proto_ThemeData_descriptor =
       getDescriptor().getMessageTypes().get(16);
     internal_static_se_locutus_proto_ThemeData_fieldAccessorTable = new

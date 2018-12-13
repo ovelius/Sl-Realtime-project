@@ -10,6 +10,8 @@ import org.junit.Test;
 import com.google.guiceberry.junit4.GuiceBerryRule;
 import com.google.inject.Inject;
 
+import se.locutus.PositionMappingProvider;
+import se.locutus.db.PositionMapping;
 import se.locutus.ng.NgRequestHandler;
 import se.locutus.proto.Ng.ResponseData;
 import se.locutus.proto.Ng.ResponseHeader;
@@ -23,6 +25,7 @@ import se.locutus.proto.Ng.RequestData;
 import se.locutus.proto.Ng.RequestHeader;
 import se.locutus.proto.Ng.StopDataRequest;
 import se.locutus.proto.Ng.WidgetLoadResponseData;
+import se.locutus.testing.MockHttpServletRequest;
 import se.locutus.testing.util.PooChooTestModule;
 import se.locutus.testing.util.TestDataLoader;
 import se.locutus.testing.util.TestUtil;
@@ -113,7 +116,7 @@ public class NgHandlerTest {
     ResponseData data = handler.handle(baseRequest()
         .setStopDataRequest(StopDataRequest.newBuilder()
             .setSiteId(9302L)
-            .addLineFilter(LineFilter.newBuilder()
+            .setLineFilter(LineFilter.newBuilder()
                 .setGroupOfLineId(1694)
                 .setDirectionId(2)))
         .build());
@@ -161,7 +164,7 @@ public class NgHandlerTest {
     ResponseData data1 = handler.handle(baseRequest()
         .setStopDataRequest(StopDataRequest.newBuilder()
             .setSiteId(9302L)
-            .addLineFilter(LineFilter.newBuilder()
+            .setLineFilter(LineFilter.newBuilder()
                 .setGroupOfLineId(220272046)
                 .setDirectionId(2)))
         .build());
@@ -182,34 +185,12 @@ public class NgHandlerTest {
     ResponseData data2 = handler.handle(baseRequest()
         .setStopDataRequest(StopDataRequest.newBuilder()
             .setSiteId(9302L)
-            .addLineFilter(LineFilter.newBuilder()
+            .setLineFilter(LineFilter.newBuilder()
                 .setGroupOfLineId(220272046)
                 .setDirectionId(1)))
         .build());
     
     assertEquals(expectedData2, data2);
-    
-    loader.addResponseFileAndClearCache("./testdata/realtimedepartures1002-ng.json");
-    ResponseData expectedData3 = ResponseData.newBuilder()
-        .setResponseHeader(ResponseHeader.newBuilder().setId(99))
-        .setLoadResponse(WidgetLoadResponseData.newBuilder()
-            .setLine1("14 Fruängen")
-            .setMinutes("1 min")
-            .setSeconds(60)
-            .setColor(-65536)
-            .setLine2("14 Mörby centrum 4 min,  13 Norsborg 6 min,  13 Ropsten 7 min,  14 Fruängen 12 min"))
-        .build();
-    ResponseData data3 = handler.handle(baseRequest()
-        .setStopDataRequest(StopDataRequest.newBuilder()
-            .setSiteId(9302L)
-            .addLineFilter(LineFilter.newBuilder()
-                    .setGroupOfLineId(220272046)
-                    .setDirectionId(2))
-            .addLineFilter(LineFilter.newBuilder()
-                .setGroupOfLineId(220272046)
-                .setDirectionId(1)))
-        .build());
-    assertEquals(expectedData3, data3);
   }
   
   

@@ -4,9 +4,11 @@ import java.io.IOException;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.InetAddress;
+import java.net.SocketException;
 import java.net.UnknownHostException;
 import java.nio.ByteBuffer;
 
+import com.google.common.primitives.Bytes;
 
 import se.locutus.proto.Ng;
 import se.locutus.proto.Ng.LineFilter;
@@ -26,7 +28,7 @@ public class UdpNgOneTimeTest {
             .setId(992))
         .setStopDataRequest(StopDataRequest.newBuilder()
             .setSiteId(1002L)
-            .addLineFilter(LineFilter.newBuilder()
+            .setLineFilter(LineFilter.newBuilder()
                 .setGroupOfLineId(-1131567644)
                 .setDirectionId(2)))
         .build();

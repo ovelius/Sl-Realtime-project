@@ -84,8 +84,8 @@ public class StopSearchData {
     try {
       JSONObject json = new JSONObject(jsonData);
       this.StatusCode = json.getInt("StatusCode");
-      Preconditions.checkState(StatusCode == 0, "StatusCode != 0, got data: %s", json);
       this.Message = json.optString("Message");
+      SlApiError.checkState(StatusCode == 0, "StatusCode %s, message: %s", StatusCode, Message);
       this.ExecutionTime = json.getInt("ExecutionTime");
       ImmutableList.Builder<SingleStopData> builder = ImmutableList.builder();
       for (JSONObject responseData : JSONUtils.getJSONArrayAsList(json, "ResponseData")) {
