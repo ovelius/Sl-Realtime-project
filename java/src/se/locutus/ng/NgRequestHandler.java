@@ -110,6 +110,7 @@ public final class NgRequestHandler {
             new Functions.MatchesDepartureString(filterForDepartures),
             resultBuilder.getLoadResponseBuilder());
       } else if (stopDataRequest.getLineFilterCount() > 0) {
+        Statistics.report(getClass(), "LineFilter");
         StopDepartureData depatureData = forSingleStopWithLineFilter(siteId, stopDataRequest.getLineFilterList());
         filterAndSetResponse(depatureData, 
             new Functions.MatchesLineFilter(stopDataRequest.getLineFilterList()),
