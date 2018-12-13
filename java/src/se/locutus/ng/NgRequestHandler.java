@@ -27,15 +27,11 @@ import se.locutus.proto.Ng.ResponseHeader;
 import se.locutus.proto.Ng.StopData;
 import se.locutus.proto.Ng.StopDataRequest;
 import se.locutus.proto.Ng.WidgetLoadResponseData;
-import se.poochoo.ColorAdapter;
-import se.poochoo.LegacyAdapter;
 import se.poochoo.Statistics;
-import se.poochoo.StopPopularity;
 import se.poochoo.comparators.DepartureDataComparator;
 import se.poochoo.function.DepartureDataExpiredPredicate;
 import se.poochoo.function.ExpiredPredicateWithSelectors;
 import se.poochoo.function.Functions;
-import se.poochoo.function.Functions.SecondsUntilDepartureFunction;
 
 public final class NgRequestHandler {
   private final GenericDataLoadingCache<Integer, StopDepartureData> dataCache;
@@ -63,7 +59,7 @@ public final class NgRequestHandler {
   }
   
   private StopDepartureData forSingleStopWithLineFilter(
-      int sid, LineFilter lineFilter) {
+      int sid, List<LineFilter> lineFilter) {
     ExpiredPredicateWithSelectors cachePredicate =
         ExpiredPredicateWithSelectors.forLineFilter(lineFilter, departureDataExpired);
     return dataCache.get(sid, cachePredicate);
@@ -103,10 +99,10 @@ public final class NgRequestHandler {
         filterAndSetResponse(depatureData, 
             new Functions.MatchesDepartureString(filterForDepartures),
             resultBuilder.getLoadResponseBuilder());
-      } else if (stopDataRequest.getLineFilter().getGroupOfLineId() != 0) {
-        StopDepartureData depatureData = forSingleStopWithLineFilter(siteId, stopDataRequest.getLineFilter());
+      } else if (stopDataRequest.getLineFilterCount() > 0) {
+        StopDepartureData depatureData = forSingleStopWithLineFilter(siteId, stopDataRequest.getLineFilterList());
         filterAndSetResponse(depatureData, 
-            new Functions.MatchesLineFilter(stopDataRequest.getLineFilter()),
+            new Functions.MatchesLineFilter(stopDataRequest.getLineFilterList()),
             resultBuilder.getLoadResponseBuilder());
       } else {
         StopDepartureData depatureData = forSingleStopAllDeps(siteId);

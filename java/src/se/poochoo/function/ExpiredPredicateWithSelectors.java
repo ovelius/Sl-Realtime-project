@@ -7,7 +7,6 @@ import java.util.List;
 
 import se.locutus.departuredata.DepartureData;
 import se.locutus.departuredata.StopDepartureData;
-import se.locutus.proto.Ng;
 import se.locutus.proto.Ng.LineFilter;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
@@ -75,10 +74,10 @@ public class ExpiredPredicateWithSelectors implements Predicate<StopDepartureDat
   }
   
   public static ExpiredPredicateWithSelectors forLineFilter(
-      LineFilter lineFiler,
+      List<LineFilter> lineFilter,
       Predicate<DepartureData> expiredPredicate) {
     return new ExpiredPredicateWithSelectors(
-        new Functions.MatchesLineFilter(lineFiler), expiredPredicate);
+        new Functions.MatchesLineFilter(lineFilter), expiredPredicate);
   }
 
   /**
