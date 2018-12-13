@@ -28,7 +28,7 @@ public class UdpNgOneTimeTest {
             .setId(992))
         .setStopDataRequest(StopDataRequest.newBuilder()
             .setSiteId(1002L)
-            .setLineFilter(LineFilter.newBuilder()
+            .addLineFilter(LineFilter.newBuilder()
                 .setGroupOfLineId(-1131567644)
                 .setDirectionId(2)))
         .build();
