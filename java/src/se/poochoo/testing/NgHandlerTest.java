@@ -10,6 +10,7 @@ import org.junit.Test;
 import com.google.guiceberry.junit4.GuiceBerryRule;
 import com.google.inject.Inject;
 
+import se.locutus.db.Message;
 import se.locutus.ng.NgRequestHandler;
 import se.locutus.proto.Ng.ResponseData;
 import se.locutus.proto.Ng.ResponseHeader;
@@ -40,6 +41,7 @@ public class NgHandlerTest {
   @Before
   public void before() throws Exception {
     TestUtil.clearDbAndPutTestMappings();
+    Message.createTable();
   }
   
   @After

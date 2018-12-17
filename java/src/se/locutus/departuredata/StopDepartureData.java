@@ -58,7 +58,7 @@ public class StopDepartureData {
       StatusCode = json.getInt("StatusCode");
       Message = json.optString("Message");
       SlApiError.checkState(StatusCode == 0,
-          "%s StatusCode %s SiteId %s, output: %s", Message, StatusCode, sid, jsonData);
+          "%s StatusCode %s SiteId %s", Message, StatusCode, sid);
       ExecutionTime = json.getInt("ExecutionTime");
 
       JSONObject responseData = json.getJSONObject("ResponseData");

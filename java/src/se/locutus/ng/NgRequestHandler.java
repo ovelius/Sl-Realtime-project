@@ -13,7 +13,9 @@ import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Sets;
 
 import se.locutus.GenericDataLoadingCache;
+import se.locutus.MessageRPC;
 import se.locutus.PositionMappingProvider;
+import se.locutus.db.Message;
 import se.locutus.db.PositionMapping;
 import se.locutus.departuredata.DepartureData;
 import se.locutus.departuredata.SlApiError;
@@ -42,16 +44,18 @@ public final class NgRequestHandler {
   private final DepartureDataComparator comparator;
   private final NgAdapter ngAdapter;
   private final PositionMappingProvider mappingProvider;
+  private final MessageRPC messageRPC;
   
   @Inject
   public NgRequestHandler(GenericDataLoadingCache<Integer, StopDepartureData> dataCache,
       DepartureDataExpiredPredicate departureDataExpired, DepartureDataComparator comparator,
-      NgAdapter ngAdapter, PositionMappingProvider mappingProvider) {
+      NgAdapter ngAdapter, PositionMappingProvider mappingProvider, MessageRPC messageRPC) {
     this.dataCache = dataCache;
     this.departureDataExpired = departureDataExpired;
     this.comparator = comparator;
     this.ngAdapter = ngAdapter;
     this.mappingProvider = mappingProvider;
+    this.messageRPC = messageRPC;
   }
  
   private StopDepartureData forSingleStopWithDepatureFilter(
@@ -97,6 +101,7 @@ public final class NgRequestHandler {
   
   public ResponseData handleInternal(ResponseData.Builder resultBuilder, RequestData request) {
     StopDataRequest stopDataRequest = request.getStopDataRequest();
+    Message message = messageRPC.getMessageForApi(request.getRequestHeader().getApi());
     if (request.getPingRequest().getLocalTimestampMillis() != 0) {
       resultBuilder.setPingResponse(request.getPingRequest());
     } else if (stopDataRequest.getSiteId() != 0L) {
@@ -109,12 +114,18 @@ public final class NgRequestHandler {
         filterAndSetResponse(depatureData, 
             new Functions.MatchesDepartureString(filterForDepartures),
             resultBuilder.getLoadResponseBuilder());
+        if (message.exists()) {
+        	resultBuilder.getLoadResponseBuilder().setIdleMessage(message.getLongMessage());
+        }
       } else if (stopDataRequest.getLineFilterCount() > 0) {
         Statistics.report(getClass(), "LineFilter");
         StopDepartureData depatureData = forSingleStopWithLineFilter(siteId, stopDataRequest.getLineFilterList());
         filterAndSetResponse(depatureData, 
             new Functions.MatchesLineFilter(stopDataRequest.getLineFilterList()),
             resultBuilder.getLoadResponseBuilder());
+        if (message.exists()) {
+        	resultBuilder.getLoadResponseBuilder().setIdleMessage(message.getLongMessage());
+        }
       } else {
         StopDepartureData depatureData = forSingleStopAllDeps(siteId);
         adaptAllDepatureData(siteId, depatureData, resultBuilder.getAllDepaturesResponseBuilder());

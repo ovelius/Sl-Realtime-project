@@ -35,6 +35,10 @@ public class MessageRPC implements RPCRemote {
             }
         });
   }
+  
+  public Message getMessageForApi(int api) {
+	  return getMessage(api);
+  }
 
   @Override
   public boolean parseMessage(HttpServletRequest request,
