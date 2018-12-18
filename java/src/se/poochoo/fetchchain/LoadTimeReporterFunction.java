@@ -35,7 +35,7 @@ public class LoadTimeReporterFunction
     try {
       data = inner.apply(sid);
     } catch (Exception e) {
-      Statistics.report(getClass(), "ExceptionLoading" +  sid);
+      Statistics.report(getClass(), "ExceptionLoading_" + e.getClass() + "_" +  sid);
       Throwables.propagate(e);
     }
     watch.stop();

@@ -24,6 +24,7 @@ import se.locutus.udp.UdpNgTransportMain;
 import se.locutus.udp.UdpTransportMain;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
+import se.locutus.util.ExceptionTracker;
 import se.poochoo.Statistics;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
@@ -132,6 +133,7 @@ public class Fetcher extends HttpServlet {
         return;
       }
     } catch (SlApiError e) {
+      ExceptionTracker.reportException(e);
       Statistics.report(getClass(), "SlApiErrorReturned");
       Content.slApiError(map);
     }
