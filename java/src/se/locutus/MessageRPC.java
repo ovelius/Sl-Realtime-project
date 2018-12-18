@@ -11,6 +11,7 @@ import javax.servlet.http.HttpServletResponse;
 import se.locutus.db.Message;
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.ResponseData;
+import se.poochoo.Statistics;
 
 import com.google.common.base.Throwables;
 import com.google.common.cache.CacheBuilder;
@@ -52,6 +53,7 @@ public class MessageRPC implements RPCRemote {
       return true;
     } else if(request.getParameter("a") != null){
         int api = Integer.parseInt(request.getParameter("a"));
+        Statistics.reportLegacyApi(api);
         Message m = getMessage(api);
         if (m != null) {
           m.toJSON(map);
@@ -63,6 +65,7 @@ public class MessageRPC implements RPCRemote {
   @Override
   public void respondToProtoMessage(RequestData input, ResponseData.Builder output) {
     int api = input.getApi();
+    Statistics.reportLegacyApi(api);
     Message m = getMessage(api);
     if (m != null && m.getLongMessage() != null) {
       output.setIdleMessage( m.getLongMessage());
