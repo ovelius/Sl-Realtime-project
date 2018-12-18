@@ -92,7 +92,11 @@ public class PositionMapping {
     if (name.contains("(")) 
       name = name.substring( 0, name.lastIndexOf("(")-1);
     this.name = name;
-    setBoxFromPosition();
+    try {
+      setBoxFromPosition();
+    } catch (StringIndexOutOfBoundsException e) {
+      throw new IllegalStateException("Corrupt Position " + sid, e);
+    }
   }
   
   public void setBoxFromPosition() {

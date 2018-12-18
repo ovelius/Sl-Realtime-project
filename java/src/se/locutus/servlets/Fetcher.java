@@ -18,11 +18,13 @@ import se.locutus.MessageRPC;
 import se.locutus.MetroRPC;
 import se.locutus.PositionRPC;
 import se.locutus.RPCRemote;
+import se.locutus.departuredata.SlApiError;
 import se.locutus.ng.NgRequestHandler;
 import se.locutus.udp.UdpNgTransportMain;
 import se.locutus.udp.UdpTransportMain;
 import se.locutus.util.Content;
 import se.locutus.util.Debug;
+import se.poochoo.Statistics;
 import se.poochoo.VariableValues;
 import se.poochoo.VariableValues.Variable;
 import se.poochoo.fetchchain.AutoFetcher;
@@ -125,8 +127,13 @@ public class Fetcher extends HttpServlet {
     Stopwatch watch = Stopwatch.createStarted();
     HashMap<String, Object> map = new HashMap<String,Object>();
 
-    if(rpcBundle.parseMessage(request, response, map)) {
-      return;
+    try {
+      if(rpcBundle.parseMessage(request, response, map)) {
+        return;
+      }
+    } catch (SlApiError e) {
+      Statistics.report(getClass(), "SlApiErrorReturned");
+      Content.slApiError(map);
     }
 
     if (map.size() == 0) {

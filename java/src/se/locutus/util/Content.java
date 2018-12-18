@@ -50,7 +50,14 @@ public class Content {
 	    map.put("dataAge", "45");
 	    map.put("notraffic", "true");
 	  }
-	  
+	 
+	 public static void slApiError(Map<String,Object> map) {
+       map.put("min", "");
+       map.put("line1", "SL server fel");
+       map.put("line2", "Kunde inte hämta avgångar från SL");
+       map.put("dataAge", "45");
+       map.put("notraffic", "true");
+     }
 	
 	public static void missing(HttpServletResponse response) throws IOException {
 		response.getWriter().println("Gee, must've taken a wrong turn at Albuquerque!");
