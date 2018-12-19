@@ -95,7 +95,8 @@ public class PositionMapping {
     try {
       setBoxFromPosition();
     } catch (StringIndexOutOfBoundsException e) {
-      throw new IllegalStateException("Corrupt Position " + sid, e);
+      throw new IllegalStateException(
+          String.format("Corrupt Position %s, lat %s lng %s ", sid, lat, lng), e);
     }
   }
   

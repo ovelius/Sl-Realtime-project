@@ -104,7 +104,10 @@ public class TestUtil {
   public static Instant instantFromLastUpdateTimeOf(String fileName)
       throws Exception {
     JSONObject json = new JSONObject(fileContents(fileName));
-    JSONObject responseData = json.getJSONObject("ResponseData");
+    JSONObject responseData = json.optJSONObject("ResponseData");
+    if (responseData == null) {
+      return Instant.now();
+    }
     return StopDepartureData.TIMESTAMP.parse(
         responseData.getString("LatestUpdate")).toInstant();
   }

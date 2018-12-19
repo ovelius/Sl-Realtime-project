@@ -73,6 +73,13 @@ public class Box {
 		public Box(String lat, String lng, boolean small) {
 			this.small = small;
 			
+			while (lat.length() < 8) {
+			  lat += "0";
+			}
+			while (lng.length() < 8) {
+              lng += "0";
+            }
+			
 			if( small) {
 				giganticBox(lat,lng);
 			 	//smallBox(lat,lng);
