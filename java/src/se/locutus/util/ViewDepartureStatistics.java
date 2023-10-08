@@ -7,8 +7,7 @@ import java.sql.SQLException;
 import java.text.DecimalFormat;
 import java.util.Map;
 
-import javax.servlet.http.HttpServletRequest;
-
+import jakarta.servlet.http.HttpServletRequest;
 import se.locutus.db.SQLWrapper;
 
 public class ViewDepartureStatistics {

@@ -3,12 +3,11 @@ package se.locutus.ng;
 import java.util.HashMap;
 import java.util.Map;
 
-import javax.inject.Inject;
-
 import com.google.common.collect.ImmutableList;
 
+import jakarta.inject.Inject;
+
 import se.locutus.db.TrafficTypes;
-import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.DepartureData;
 import se.locutus.proto.Ng;
 import se.locutus.proto.Ng.WidgetLoadResponseData;
@@ -18,9 +17,10 @@ import se.poochoo.function.Functions;
 import se.poochoo.function.Functions.SecondsUntilDepartureFunction;
 
 public final class NgAdapter {
+	
   private final ColorAdapter colorAdapter;
   private final Functions.SecondsUntilDepartureFunction secondsUntilDeparture;
- 
+
   @Inject
   public NgAdapter(ColorAdapter colorAdapter,
       SecondsUntilDepartureFunction secondsUntilDeparture) {

@@ -6,11 +6,11 @@ import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import javax.servlet.http.HttpServletRequest;
-
 import se.locutus.db.SQLWrapper;
+import se.locutus.ng.NgAdapter;
 import se.locutus.testing.MockHttpServletRequest;
 import se.locutus.util.DepartureStatistics;
+import se.poochoo.ColorAdapter;
 import se.poochoo.PooChooModule;
 import se.poochoo.net.HttpLoaderModule;
 
@@ -23,6 +23,8 @@ import com.google.inject.Provider;
 import com.google.inject.Scopes;
 import com.google.inject.servlet.RequestParameters;
 import com.google.inject.servlet.RequestScoped;
+
+import jakarta.servlet.http.HttpServletRequest;
 
 public class PooChooTestModule extends AbstractModule {
 

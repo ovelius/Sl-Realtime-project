@@ -32,19 +32,30 @@ public class FunctionChain implements Function<Integer, StopDepartureData> {
     return chain.apply(key);
   }
 
-  @Singleton
+  
   public static final class DepartureCacheProvider implements Provider<GenericDataLoadingCache<Integer, StopDepartureData>> {
     private final long LOCK_TIME_MILLIS = Duration.ofSeconds(5).toMillis();
     private final long CACHE_TIME_MILLIS = Duration.ofHours(1).toMillis();
+
+    private final FunctionChain functionChain;
+    private final Clock clock;
+
     @Inject
-    private FunctionChain functionChain;
-    @Inject
-    private Clock clock;
+    public DepartureCacheProvider(Clock clock, FunctionChain functionChain) {
+      this.clock = clock;
+      this.functionChain = functionChain;
+    }
+    
+    // Called twice in tests?
+    private static GenericDataLoadingCache<Integer, StopDepartureData> singleton;
 
     @Override
     public GenericDataLoadingCache<Integer, StopDepartureData> get() {
-      return new GenericDataLoadingCache<Integer, StopDepartureData>(
+      if (singleton == null) {
+		singleton = new GenericDataLoadingCache<Integer, StopDepartureData>(
           LOCK_TIME_MILLIS, CACHE_TIME_MILLIS, functionChain, clock);
+	  }
+      return singleton;
     }
   }
 }

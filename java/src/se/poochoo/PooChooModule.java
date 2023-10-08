@@ -13,6 +13,7 @@ import com.google.inject.Key;
 import com.google.inject.Scopes;
 import com.google.inject.TypeLiteral;
 import com.google.inject.servlet.RequestScoped;
+import com.google.inject.util.Providers;
 import com.google.protobuf.GeneratedMessage;
 import com.google.protobuf.GeneratedMessageV3;
 
@@ -33,7 +34,7 @@ public class PooChooModule extends AbstractModule {
     bind(PositionMappingProvider.class)
         .to(Autocomplete.class).in(Scopes.SINGLETON);
 
-    bind(new TypeLiteral<GenericDataLoadingCache<Integer, StopDepartureData>>() {})
+   bind(new TypeLiteral<GenericDataLoadingCache<Integer, StopDepartureData>>() {})
         .toProvider(FunctionChain.DepartureCacheProvider.class)
         .in(Scopes.SINGLETON);
   }

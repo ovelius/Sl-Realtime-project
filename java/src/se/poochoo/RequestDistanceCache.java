@@ -2,7 +2,7 @@ package se.poochoo;
 
 import java.util.concurrent.ConcurrentMap;
 
-import org.eclipse.jdt.annotation.Nullable;
+import javax.annotation.Nullable;
 
 import se.locutus.PositionMappingProvider;
 import se.locutus.db.PositionMapping;

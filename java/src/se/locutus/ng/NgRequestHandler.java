@@ -4,14 +4,13 @@ package se.locutus.ng;
 import java.util.List;
 import java.util.Set;
 
-import javax.inject.Inject;
-
 import com.google.common.base.Predicate;
 import com.google.common.collect.FluentIterable;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Sets;
 
+import jakarta.inject.Inject;
 import se.locutus.GenericDataLoadingCache;
 import se.locutus.MessageRPC;
 import se.locutus.PositionMappingProvider;

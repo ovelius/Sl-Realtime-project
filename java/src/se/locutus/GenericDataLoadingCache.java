@@ -16,6 +16,7 @@ import com.google.common.base.Stopwatch;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.google.inject.Singleton;
+import static com.google.common.base.Preconditions.checkNotNull;
 
 @Singleton
 public class GenericDataLoadingCache<K, V> {
@@ -29,12 +30,12 @@ public class GenericDataLoadingCache<K, V> {
   public GenericDataLoadingCache(
       long lockTimeMs, long expireTimeMs, Function<K, V> loader, Clock clock) {
     this.lockTimeMs = lockTimeMs;
-    this.loader = loader;
+    this.loader = checkNotNull(loader);
     this.cache = CacheBuilder.newBuilder()
         .expireAfterWrite(expireTimeMs, TimeUnit.MILLISECONDS)
         .build();
     // Samples over one minute, 120 minutes in total.
-    this.minuteSamples = new TimedDataSample(clock, 120, 1000 * 60);
+    this.minuteSamples = new TimedDataSample(checkNotNull(clock), 120, 1000 * 60);
   }
 
   public V get(

@@ -1,6 +1,7 @@
 package se.locutus.departuredata;
 
-import org.eclipse.jdt.annotation.Nullable;
+import javax.annotation.Nullable;
+
 import org.json.JSONException;
 import org.json.JSONObject;
 

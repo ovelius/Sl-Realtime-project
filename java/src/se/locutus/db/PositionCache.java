@@ -2,7 +2,7 @@ package se.locutus.db;
 
 import java.util.concurrent.TimeUnit;
 
-import org.eclipse.jdt.annotation.Nullable;
+import javax.annotation.Nullable;
 
 import se.locutus.departuredata.StopSearchData.SingleStopData;
 import se.poochoo.proto.Messages.SelectionDeviceData;

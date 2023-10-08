@@ -1,6 +1,7 @@
 package se.locutus.testing.util;
 
 import static org.junit.Assert.assertTrue;
+import static org.mockito.Mockito.mock;
 
 import java.io.File;
 import java.sql.Connection;
@@ -10,7 +11,6 @@ import java.time.Instant;
 import java.util.Scanner;
 
 import org.json.JSONObject;
-import org.mockito.Mockito;
 
 import se.locutus.db.PositionCache;
 import se.locutus.db.PositionMapping;
@@ -50,9 +50,9 @@ public class TestUtil {
   
   public static PositionQuery forTest(PositionMapping ... mappings) {
     PositionCache cache = new PositionCache(
-        Mockito.mock(StopByNameLoader.class),
-        Mockito.mock(StopByDepartureNameLoader.class), 
-        Mockito.mock(StopByPositionLoader.class));
+        mock(StopByNameLoader.class),
+        mock(StopByDepartureNameLoader.class), 
+        mock(StopByPositionLoader.class));
     for (PositionMapping mapping : mappings) {
       cache.put(mapping.getSid(), mapping);
     }

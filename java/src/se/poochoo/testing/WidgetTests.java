@@ -11,15 +11,19 @@ import org.junit.Test;
 
 import com.google.common.collect.ImmutableList;
 import com.google.guiceberry.junit4.GuiceBerryRule;
+import com.google.inject.AbstractModule;
+import com.google.inject.Guice;
 import com.google.inject.Inject;
 
 import se.locutus.DepartureRPC;
 import se.locutus.db.PositionMapping;
+import se.locutus.ng.NgAdapter;
 import se.locutus.testing.MockHttpServletRequest;
 import se.locutus.testing.util.PooChooTestModule;
 import se.locutus.testing.util.TestDataLoader;
 import se.locutus.testing.util.TestUtil;
 import se.locutus.util.Debug;
+import se.poochoo.ColorAdapter;
 
 public class WidgetTests {
   @Rule
@@ -39,7 +43,7 @@ public class WidgetTests {
   @Test
   public void testBasicWidgetLoad() throws IOException {
     loader.addResponseFileAndClearCache("./testdata/realtimedepartures9162-ng.json");
-   
+       
     // http://anka.locutus.se/F?sid=9162&t=3&a=123&d=165%20Farsta%20centrum
     request.putParameter("sid", "9162");
     request.putParameter("t", "3");
@@ -83,5 +87,14 @@ public class WidgetTests {
       assertEquals(responseData.get(key).toString(),
           expectedData.get(key).toString());
     }
+  }
+  
+  public static void main(String[] args) {
+	  Guice.createInjector(new  AbstractModule() {
+
+		@Override
+		protected void configure() {
+			bind(NgAdapter.class);
+		}}).getInstance(NgAdapter.class);
   }
 }

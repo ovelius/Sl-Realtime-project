@@ -4,7 +4,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-import javax.servlet.http.HttpServletRequest;
 
 import se.locutus.RequestMessage;
 import se.locutus.servlets.Fetcher;
@@ -19,6 +18,8 @@ import com.google.protobuf.GeneratedMessage;
 import com.google.protobuf.GeneratedMessageV3;
 import com.google.protobuf.InvalidProtocolBufferException;
 import com.googlecode.protobuf.format.JsonFormat;
+
+import jakarta.servlet.http.HttpServletRequest;
 
 public class SmartRequestProviders {
   public static byte[] readFully(InputStream input) throws IOException {
@@ -69,7 +70,9 @@ public class SmartRequestProviders {
         // Check if request is JSON.
         if (Fetcher.CONTENT_TYPE_JSON.equals(request.getContentType())) {
           SmartRequest.Builder builder = SmartRequest.newBuilder();
-          JsonFormat.merge(new String(bytes, request.getCharacterEncoding()), builder);
+         // JsonFormat format = new JsonFormat();
+         // format.merge(asciiData, null, builder);
+        //  format.merge(new String(bytes, request.getCharacterEncoding()), builder);
           return builder.build();
         }
         return tryParse(bytes);

@@ -3,11 +3,6 @@ package se.locutus.servlets;
 import java.io.IOException;
 import java.util.HashMap;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-
 import se.locutus.MessageRPC;
 import se.locutus.db.PositionQuery;
 import se.locutus.util.Clock;
@@ -16,6 +11,11 @@ import se.locutus.util.Debug;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 @Singleton
 public class TripSerlvet extends HttpServlet {

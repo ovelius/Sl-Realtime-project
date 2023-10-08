@@ -8,10 +8,9 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import se.locutus.DepartureRPC;
 import se.locutus.MessageRPC;
@@ -123,7 +122,7 @@ public class Fetcher extends HttpServlet {
    */
   @Override
   protected void doGet(HttpServletRequest request,
-      HttpServletResponse response) throws ServletException, IOException {
+      HttpServletResponse response) throws IOException {
     Debug.printFormat(getClass(), "GET: %s", request.getRequestURL());
     Stopwatch watch = Stopwatch.createStarted();
     HashMap<String, Object> map = new HashMap<String,Object>();
@@ -152,7 +151,7 @@ public class Fetcher extends HttpServlet {
 
   @Override
   protected void doPost(HttpServletRequest request,
-      HttpServletResponse response) throws ServletException, IOException {
+      HttpServletResponse response) throws IOException {
     Stopwatch watch = Stopwatch.createStarted();
     String asciiData = request.getParameter("ascii");
     boolean asciiRequest = asciiData != null;
@@ -165,7 +164,8 @@ public class Fetcher extends HttpServlet {
         watch.elapsed(TimeUnit.MILLISECONDS));
     if (jsonRequest) {
       response.setContentType(CONTENT_TYPE_JSON);
-      String responseString = JsonFormat.printToString(responseMessage);
+      JsonFormat format = new JsonFormat();
+      String responseString = format.printToString(responseMessage);
       response.getOutputStream().write(responseString.getBytes());
     } else if (asciiRequest) {
       String responseString = com.google.protobuf.TextFormat.printToString(responseMessage);

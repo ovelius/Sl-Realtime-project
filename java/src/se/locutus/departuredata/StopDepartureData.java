@@ -8,7 +8,8 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.TimeZone;
 
-import org.eclipse.jdt.annotation.Nullable;
+import javax.annotation.Nullable;
+
 import org.json.JSONException;
 import org.json.JSONObject;
 

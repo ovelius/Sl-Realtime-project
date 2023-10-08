@@ -9,11 +9,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.TreeMap;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-
 import se.locutus.Autocomplete;
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.util.Content;
@@ -22,6 +17,11 @@ import se.locutus.util.ViewDepartureStatistics;
 import com.google.inject.Inject;
 import com.google.inject.Provider;
 import com.google.inject.Singleton;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Servlet implementation class Ajax

@@ -3,9 +3,6 @@ package se.locutus;
 import java.io.IOException;
 import java.util.HashMap;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-
 import se.locutus.departuredata.StopDepartureData;
 import se.locutus.proto.Messages.RequestData;
 import se.locutus.proto.Messages.RequestType;
@@ -15,6 +12,9 @@ import se.poochoo.function.DepartureDataExpiredPredicate;
 import se.poochoo.function.ExpiredPredicateWithSelectors;
 
 import com.google.inject.Inject;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 public class MetroRPC implements RPCRemote {
   @Inject

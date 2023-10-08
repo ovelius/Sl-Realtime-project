@@ -1,13 +1,13 @@
 package se.poochoo;
 
-import org.eclipse.jdt.annotation.Nullable;
+import javax.annotation.Nullable;
 
 import se.locutus.db.TrafficTypes.TrafficType;
 import se.locutus.departuredata.DepartureData;
 import se.poochoo.VariableValues.Variable;
 
 public class ColorAdapter {
-
+   
   public static final int UNKNOWN_COLOR = 0x0;
 
   public int colorFor(DepartureData data) {
