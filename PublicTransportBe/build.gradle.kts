@@ -1,0 +1,40 @@
+plugins {
+    kotlin("jvm") version "1.9.0"
+    application
+    war
+    kotlin("kapt") version "1.9.10"
+}
+
+group = "org.example"
+version = "1.0-SNAPSHOT"
+
+repositories {
+    mavenCentral()
+}
+
+kapt {
+    correctErrorTypes = true
+}
+
+dependencies {
+    testImplementation(kotlin("test"))
+    testImplementation("org.hsqldb:hsqldb:2.3.2")
+    implementation("com.google.dagger:dagger:2.48.1")
+    implementation("com.mysql:mysql-connector-j:8.1.0")
+    implementation("jakarta.servlet:jakarta.servlet-api:5.0.0")
+    kapt("com.google.dagger:dagger-compiler:2.48.1")
+    kaptTest("com.google.dagger:dagger-compiler:2.48.1")
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
+
+kotlin {
+    jvmToolchain(8)
+}
+
+application {
+    mainClass.set("MainKt")
+}
+
