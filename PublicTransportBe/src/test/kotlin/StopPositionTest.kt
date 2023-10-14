@@ -30,6 +30,7 @@ class StopPositionTest {
     fun createTable() {
         db = DaggerStopPositionTest_TestDb.create()
         db.getConnection().createStatement().executeUpdate(StopPosition.CREATE_TABLE)
+        db.getConnection().createStatement().executeUpdate(StopPosition.CREATE_INDEX)
         db.getConnection().createStatement().executeUpdate(StopPosition.CREATE_DEPATURE_TABLE)
     }
 
@@ -42,7 +43,7 @@ class StopPositionTest {
     @Test
     fun testStopPositionPersistance() {
         val stop = StopPosition(
-            stopId1, "stop", "stop (gtb)", 1.0, 2.0, "area-box")
+            stopId1, "stop", "stop (gtb)", 1.0, 2.0)
         assert(!stop.persisted) { "Shouldn't be persisted!" }
 
         stop.persistToDb(db.getConnection())
@@ -56,14 +57,13 @@ class StopPositionTest {
     @Test
     fun testStopPositionUpdates() {
         val stop = StopPosition(
-            stopId1, "stop", "stop (gtb)", 1.0, 2.0, "area-box")
+            stopId1, "stop", "stop (gtb)", 1.0, 2.0)
         stop.persistToDb(db.getConnection())
 
         stop.name = "banana"
         stop.specificName = "banana2"
         stop.lng = 2.3
         stop.lat = 4.2
-        stop.box = "box2"
 
         stop.updateToDb(db.getConnection())
 
@@ -77,6 +77,5 @@ class StopPositionTest {
         assertEquals(stop.specificName, stop2.specificName)
         assertEquals(stop.lat, stop2.lat)
         assertEquals(stop.lng, stop2.lng)
-        assertEquals(stop.box, stop2.box)
     }
 }

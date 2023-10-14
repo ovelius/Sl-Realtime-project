@@ -12,8 +12,8 @@ class StopPosition(val sid : String) {
             specificName VARCHAR(100) NOT NULL,
             lng DOUBLE NOT NULL,
             lat DOUBLE NOT NULL,
-            box VARCHAR(200) NOT NULL,
             trafficTypes INT NOT NULL) """
+        val CREATE_INDEX = "CREATE INDEX position_by_location ON stop_position (lng, lat);"
         val DROP_TABLE = "DROP TABLE stop_position;"
         val CREATE_DEPATURE_TABLE = """CREATE TABLE IF NOT EXISTS stop_departures
             (sid VARCHAR(100) NOT NULL,
@@ -22,15 +22,14 @@ class StopPosition(val sid : String) {
             departure_data VARBINARY (10000) NOT NULL)"""
         val DROP_DEPARTURE_TABLE = "DROP TABLE stop_departures;"
         val INSERT =
-            "INSERT INTO stop_position (sid,name,specificName,lng,lat,box,trafficTypes) VALUES (?,?,?,?,? ,?,?);"
-        val UPDATE = "UPDATE stop_position SET name = ?, specificName = ?, lng = ?, lat = ?,  box = ?, trafficTypes = ? WHERE sid = ?";
+            "INSERT INTO stop_position (sid,name,specificName,lng,lat,trafficTypes) VALUES (?,?,?,?,? ,?);"
+        val UPDATE = "UPDATE stop_position SET name = ?, specificName = ?, lng = ?, lat = ?, trafficTypes = ? WHERE sid = ?";
     }
 
     var name = ""
     var specificName = ""
     var lng = 0.0
     var lat = 0.0
-    var box = ""
     var trafficTypes : Int = 0
     var persisted : Boolean = false
         private set
@@ -44,18 +43,16 @@ class StopPosition(val sid : String) {
             specificName = rs.getString("specificName")
             lat = rs.getDouble("lat")
             lng = rs.getDouble("lng")
-            box = rs.getString("box")
             trafficTypes = rs.getInt("trafficTypes")
             persisted = true
         }
     }
 
-    constructor(sid: String, name : String, specificName :String, lat :Double, lng: Double, box : String) :this(sid) {
+    constructor(sid: String, name : String, specificName :String, lat :Double, lng: Double) :this(sid) {
         this.name = name
         this.specificName = specificName
         this.lat = lat
         this.lng = lng
-        this.box = box
     }
 
     fun addTrafficType(trafficType:Int) {
@@ -70,8 +67,7 @@ class StopPosition(val sid : String) {
         statement.setString(3, specificName)
         statement.setDouble(4, lng)
         statement.setDouble(5, lat)
-        statement.setString(6, box)
-        statement.setInt(7, trafficTypes)
+        statement.setInt(6, trafficTypes)
 
         if (statement.executeUpdate() != 1) {
             throw IllegalStateException("Expected 1 row to be updated.");
@@ -86,9 +82,8 @@ class StopPosition(val sid : String) {
         statement.setString(2, specificName)
         statement.setDouble(3, lng)
         statement.setDouble(4, lat)
-        statement.setString(5, box)
-        statement.setInt(6, trafficTypes)
-        statement.setString(7, sid)
+        statement.setInt(5, trafficTypes)
+        statement.setString(6, sid)
 
         if (statement.executeUpdate() != 1) {
             throw IllegalStateException("Expected 1 row to be updated.");
