@@ -71,7 +71,7 @@ class StopPositionTest {
         assertAllPropertiesEqual(stop, stop2)
     }
 
-    fun assertAllPropertiesEqual(stop : StopPosition, stop2 : StopPosition) {
+    private fun assertAllPropertiesEqual(stop : StopPosition, stop2 : StopPosition) {
         assertEquals(stop, stop2)
         assertEquals(stop.name, stop2.name)
         assertEquals(stop.specificName, stop2.specificName)
