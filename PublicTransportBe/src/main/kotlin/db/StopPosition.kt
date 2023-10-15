@@ -1,5 +1,6 @@
 package db
 
+import se.locutus.proto.Ng
 import java.sql.Connection
 
 class StopPosition(val sid : String) {
@@ -9,7 +10,6 @@ class StopPosition(val sid : String) {
             (sid VARCHAR(100) NOT NULL,
             PRIMARY KEY(sid),
             name VARCHAR(50) NOT NULL,
-            specificName VARCHAR(100) NOT NULL,
             lng DOUBLE NOT NULL,
             lat DOUBLE NOT NULL,
             trafficTypes INT NOT NULL) """
@@ -22,12 +22,11 @@ class StopPosition(val sid : String) {
             departure_data VARBINARY (10000) NOT NULL)"""
         val DROP_DEPARTURE_TABLE = "DROP TABLE stop_departures;"
         val INSERT =
-            "INSERT INTO stop_position (sid,name,specificName,lng,lat,trafficTypes) VALUES (?,?,?,?,? ,?);"
-        val UPDATE = "UPDATE stop_position SET name = ?, specificName = ?, lng = ?, lat = ?, trafficTypes = ? WHERE sid = ?";
+            "INSERT INTO stop_position (sid,name,lng,lat,trafficTypes) VALUES (?,?,?,?,?);"
+        val UPDATE = "UPDATE stop_position SET name = ?, lng = ?, lat = ?, trafficTypes = ? WHERE sid = ?";
     }
 
     var name = ""
-    var specificName = ""
     var lng = 0.0
     var lat = 0.0
     var trafficTypes : Int = 0
@@ -40,7 +39,6 @@ class StopPosition(val sid : String) {
         val rs = statement.executeQuery()
         if (rs.next()) {
             name = rs.getString("name")
-            specificName = rs.getString("specificName")
             lat = rs.getDouble("lat")
             lng = rs.getDouble("lng")
             trafficTypes = rs.getInt("trafficTypes")
@@ -48,15 +46,24 @@ class StopPosition(val sid : String) {
         }
     }
 
-    constructor(sid: String, name : String, specificName :String, lat :Double, lng: Double) :this(sid) {
+    constructor(sid: String, name : String, lat :Double, lng: Double) :this(sid) {
         this.name = name
-        this.specificName = specificName
         this.lat = lat
         this.lng = lng
     }
 
-    fun addTrafficType(trafficType:Int) {
-        this.trafficTypes = this.trafficTypes or trafficTypes
+    fun addTrafficType(trafficType: Ng.NgTrafficType) {
+        val shiftNumber = trafficType.number - 1
+        check(shiftNumber>= 0) {
+            "Can't add traffic type $trafficType"
+        }
+        this.trafficTypes = this.trafficTypes or  (1 shl shiftNumber)
+    }
+
+    fun hasTrafficType(trafficType: Ng.NgTrafficType) : Boolean {
+        val shiftNumber = trafficType.number - 1
+        val trafficMask = (1 shl shiftNumber)
+        return this.trafficTypes and trafficMask == trafficMask
     }
 
     fun persistToDb(connection: Connection) {
@@ -64,10 +71,9 @@ class StopPosition(val sid : String) {
         val statement = connection.prepareStatement(INSERT)
         statement.setString(1, sid)
         statement.setString(2, name)
-        statement.setString(3, specificName)
-        statement.setDouble(4, lng)
-        statement.setDouble(5, lat)
-        statement.setInt(6, trafficTypes)
+        statement.setDouble(3, lng)
+        statement.setDouble(4, lat)
+        statement.setInt(5, trafficTypes)
 
         if (statement.executeUpdate() != 1) {
             throw IllegalStateException("Expected 1 row to be updated.");
@@ -79,11 +85,10 @@ class StopPosition(val sid : String) {
         check(persisted) {"Can not update in DB if not persisted!" }
         val statement = connection.prepareStatement(UPDATE)
         statement.setString(1, name)
-        statement.setString(2, specificName)
-        statement.setDouble(3, lng)
-        statement.setDouble(4, lat)
-        statement.setInt(5, trafficTypes)
-        statement.setString(6, sid)
+        statement.setDouble(2, lng)
+        statement.setDouble(3, lat)
+        statement.setInt(4, trafficTypes)
+        statement.setString(5, sid)
 
         if (statement.executeUpdate() != 1) {
             throw IllegalStateException("Expected 1 row to be updated.");

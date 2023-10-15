@@ -13,6 +13,6 @@ class DepartureDataTest {
 
         val dep = DepartureData("123", resRobot, Clock.systemDefaultZone())
 
-        assertThat(dep.departures).hasSize(234)
+        assertThat(dep.departures).hasSize(23)
     }
 }

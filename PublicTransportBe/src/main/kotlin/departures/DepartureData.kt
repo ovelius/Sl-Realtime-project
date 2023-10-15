@@ -16,7 +16,7 @@ class SingleDepartureData(resRobotData: ResRobotDeparture) {
     init {
         lineNumber = resRobotData.ProductAtStop.displayNumber
         destination = sanitizeDirection(resRobotData.direction)
-        trafficType = checkNotNull(trafficTypes[resRobotData.ProductAtStop.catCode]) {
+        trafficType = checkNotNull(trafficTypesCatCode[resRobotData.ProductAtStop.catCode]) {
             "Unmapped traffic type ${resRobotData.ProductAtStop.catCode}"
         }
         departureTime = resRobotTimeConvert(resRobotData.date, resRobotData.time)

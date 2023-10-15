@@ -1,5 +1,6 @@
 package departures
 
+import db.StopPosition
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import se.locutus.proto.Ng.NgTrafficType
@@ -27,8 +28,24 @@ fun fromJsonToResRobotData(json : String) : ResRobotData {
     return format.decodeFromString<ResRobotData>(json)
 }
 
+@Serializable
+data class ResRobotproductAtStop(val cls :  Int)
+@Serializable
+data class ResRobotStopLocation(val extId : String, val name: String, val lon : Double,val lat : Double,val productAtStop: List<ResRobotproductAtStop> )
+
+@Serializable
+data class ResRobotStopLocationDelegate(val StopLocation :  ResRobotStopLocation)
+
+@Serializable
+data class ResRobotStopData(val stopLocationOrCoordLocation: List<ResRobotStopLocationDelegate>)
+
+fun fromJsonToResRobotStopData(json : String) : ResRobotStopData {
+    val format = Json { ignoreUnknownKeys = true }
+    return format.decodeFromString<ResRobotStopData>(json)
+}
+
 // https://www.trafiklab.se/api/trafiklab-apis/resrobot-v21/common/
-val trafficTypes = mapOf(
+val trafficTypesCatCode = mapOf(
     1 to NgTrafficType.TRAIN, // Should be high speed train.
     2 to NgTrafficType.TRAIN,
     3 to NgTrafficType.BUS, // Fast busses.
@@ -38,6 +55,18 @@ val trafficTypes = mapOf(
     7 to NgTrafficType.BUS,
     8 to NgTrafficType.BOAT,
     8 to NgTrafficType.BUS, // Taxi... WTF?
+)
+val trafficTypesClsCode = mapOf(
+    1 to NgTrafficType.TRAIN, // Air, WTF
+    2 to NgTrafficType.TRAIN, // High speed trains.
+    4 to NgTrafficType.TRAIN, // Regional trains.
+    8 to NgTrafficType.BUS, // Fast busses.
+    16 to NgTrafficType.TRAIN, // Local trains.
+    32 to NgTrafficType.METRO, // Metro.
+    64 to NgTrafficType.TRAM,
+    128 to NgTrafficType.BUS,
+    256 to NgTrafficType.BOAT,
+    512 to NgTrafficType.BUS, // Taxi... WTF?
 )
 
 fun sanitizeDirection(direction : String) : String {
@@ -51,6 +80,17 @@ fun sanitizeDirection(direction : String) : String {
 // https://www.trafiklab.se/api/trafiklab-apis/resrobot-v21/timetables/
 fun resRobotTimeConvert(date : String, time : String) : Date {
     return format.get().parse("$date $time")
+}
+
+fun createStopPositionFromResRobotData(data : ResRobotStopLocation) : StopPosition {
+    val position = StopPosition(data.extId, data.name, data.lat, data.lon)
+    for (product in data.productAtStop) {
+        val type = checkNotNull(trafficTypesClsCode[product.cls]) {
+            "Unmapped CLS traffic type ${product.cls}"
+        }
+        position.addTrafficType(type)
+    }
+    return position
 }
 
 private var format: ThreadLocal<SimpleDateFormat> = object : ThreadLocal<SimpleDateFormat>() {
