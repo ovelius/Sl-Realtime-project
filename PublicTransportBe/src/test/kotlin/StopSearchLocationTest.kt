@@ -23,4 +23,17 @@ class StopSearchLocationTest {
             assertThat(position.hasTrafficType(type)).`as`("Has traffic type $type"). isTrue()
         }
     }
+
+    @Test
+    fun testParseResRobotStopDataWithMetro() {
+        val data = DepartureDataTest::class.java.getResource("stop_search_metro.json")!!.readText(Charsets.UTF_8)
+        val resRoboData = fromJsonToResRobotStopData(data)
+
+        val stopLocation = resRoboData.stopLocationOrCoordLocation[0].StopLocation
+        val position = createStopPositionFromResRobotData(stopLocation)
+
+        for (type in listOf(NgTrafficType.BUS, NgTrafficType.METRO)) {
+            assertThat(position.hasTrafficType(type)).`as`("Has traffic type $type"). isTrue()
+        }
+    }
 }
