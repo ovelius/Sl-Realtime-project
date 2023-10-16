@@ -23,6 +23,8 @@ dependencies {
     testImplementation("org.assertj:assertj-core:3.24.2")
     implementation("com.google.dagger:dagger:2.48.1")
     implementation("com.mysql:mysql-connector-j:8.1.0")
+    implementation("com.google.guava:guava:32.1.3-jre")
+    testImplementation("org.mockito.kotlin:mockito-kotlin:3.2.0")
     implementation("org.apache.httpcomponents:httpclient:4.5.14")
     implementation("jakarta.servlet:jakarta.servlet-api:5.0.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.6.0")

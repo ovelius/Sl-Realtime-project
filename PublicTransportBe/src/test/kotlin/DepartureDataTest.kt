@@ -8,9 +8,7 @@ class DepartureDataTest {
     @Test
     fun testParseResRobotData() {
         val data = DepartureDataTest::class.java.getResource("kista.json")!!.readText(Charsets.UTF_8)
-
         val resRobot = fromJsonToResRobotData(data)
-
         val dep = DepartureData("123", resRobot, Clock.systemDefaultZone())
 
         assertThat(dep.departures).hasSize(23)
