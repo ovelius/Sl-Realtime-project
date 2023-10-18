@@ -11,35 +11,24 @@ import kotlin.test.*
 
 class StopPositionTest {
     val stopId1 = "site1"
+
     lateinit var db : TestDb
+    lateinit var testDb : TestDbModule.TestDbCreator
 
-    @Component(modules = [TestStringHolderModule::class])
+    @Component(modules = [TestDbModule::class])
     interface TestDb : DatabaseComponent {
-    }
-
-    @Module
-    internal class TestStringHolderModule {
-        @Provides
-        fun getConnection() : Connection {
-            Class.forName("org.hsqldb.jdbcDriver");
-            val TEST_URL = "jdbc:hsqldb:mem:mymemdb"
-            return DriverManager
-                .getConnection(TEST_URL, "", "")
-        }
     }
 
     @BeforeTest
     fun createTable() {
         db = DaggerStopPositionTest_TestDb.create()
-        db.getConnection().createStatement().executeUpdate(StopPosition.CREATE_TABLE)
-        db.getConnection().createStatement().executeUpdate(StopPosition.CREATE_INDEX)
-        db.getConnection().createStatement().executeUpdate(StopPosition.CREATE_DEPATURE_TABLE)
+        testDb = TestDbModule.TestDbCreator(db.getConnection())
+        testDb.createTables()
     }
 
     @AfterTest
     fun dropTable() {
-        db.getConnection().createStatement().executeUpdate(StopPosition.DROP_TABLE)
-        db.getConnection().createStatement().executeUpdate(StopPosition.DROP_DEPARTURE_TABLE)
+        testDb.dropTables()
     }
 
     @Test

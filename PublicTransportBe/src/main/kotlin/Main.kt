@@ -7,5 +7,5 @@ fun main(args: Array<String>) {
 
     val p : MainComponent = DaggerMainComponent.create()
 
-    println("Hello : ${p.getHello()}")
+    println("Hello :!")
 }

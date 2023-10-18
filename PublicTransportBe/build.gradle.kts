@@ -24,6 +24,7 @@ dependencies {
     implementation("com.google.dagger:dagger:2.48.1")
     implementation("com.mysql:mysql-connector-j:8.1.0")
     implementation("com.google.guava:guava:32.1.3-jre")
+    implementation("com.google.protobuf:protobuf-kotlin:3.24.4")
     testImplementation("org.mockito.kotlin:mockito-kotlin:3.2.0")
     implementation("org.apache.httpcomponents:httpclient:4.5.14")
     implementation("jakarta.servlet:jakarta.servlet-api:5.0.0")

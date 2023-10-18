@@ -57,6 +57,8 @@ public final class Ng {
     }
 
     /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
      * @deprecated Use {@link #forNumber(int)} instead.
      */
     @java.lang.Deprecated
@@ -64,6 +66,10 @@ public final class Ng {
       return forNumber(value);
     }
 
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     */
     public static ErrorType forNumber(int value) {
       switch (value) {
         case 0: return UNKNOWN_ERROR;
@@ -87,6 +93,10 @@ public final class Ng {
 
     public final com.google.protobuf.Descriptors.EnumValueDescriptor
         getValueDescriptor() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalStateException(
+            "Can't get the descriptor of an unrecognized enum value.");
+      }
       return getDescriptor().getValues().get(ordinal());
     }
     public final com.google.protobuf.Descriptors.EnumDescriptor
@@ -188,6 +198,8 @@ public final class Ng {
     }
 
     /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
      * @deprecated Use {@link #forNumber(int)} instead.
      */
     @java.lang.Deprecated
@@ -195,6 +207,10 @@ public final class Ng {
       return forNumber(value);
     }
 
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     */
     public static NgTrafficType forNumber(int value) {
       switch (value) {
         case 0: return UNKNOWN_TRAFFIC_TYPE;
@@ -221,6 +237,10 @@ public final class Ng {
 
     public final com.google.protobuf.Descriptors.EnumValueDescriptor
         getValueDescriptor() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalStateException(
+            "Can't get the descriptor of an unrecognized enum value.");
+      }
       return getDescriptor().getValues().get(ordinal());
     }
     public final com.google.protobuf.Descriptors.EnumDescriptor
@@ -265,6 +285,7 @@ public final class Ng {
      * </pre>
      *
      * <code>int32 api = 1;</code>
+     * @return The api.
      */
     int getApi();
 
@@ -274,6 +295,7 @@ public final class Ng {
      * </pre>
      *
      * <code>int32 id = 2;</code>
+     * @return The id.
      */
     int getId();
   }
@@ -284,7 +306,7 @@ public final class Ng {
    *
    * Protobuf type {@code se.locutus.proto.RequestHeader}
    */
-  public  static final class RequestHeader extends
+  public static final class RequestHeader extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:se.locutus.proto.RequestHeader)
       RequestHeaderOrBuilder {
@@ -294,63 +316,15 @@ public final class Ng {
       super(builder);
     }
     private RequestHeader() {
-      api_ = 0;
-      id_ = 0;
     }
 
     @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
-      return this.unknownFields;
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new RequestHeader();
     }
-    private RequestHeader(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 8: {
 
-              api_ = input.readInt32();
-              break;
-            }
-            case 16: {
-
-              id_ = input.readInt32();
-              break;
-            }
-            default: {
-              if (!parseUnknownFieldProto3(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return se.locutus.proto.Ng.internal_static_se_locutus_proto_RequestHeader_descriptor;
@@ -365,27 +339,31 @@ public final class Ng {
     }
 
     public static final int API_FIELD_NUMBER = 1;
-    private int api_;
+    private int api_ = 0;
     /**
      * <pre>
      * Version ID from client.
      * </pre>
      *
      * <code>int32 api = 1;</code>
+     * @return The api.
      */
+    @java.lang.Override
     public int getApi() {
       return api_;
     }
 
     public static final int ID_FIELD_NUMBER = 2;
-    private int id_;
+    private int id_ = 0;
     /**
      * <pre>
      * ID of this request, so the response can be identified.
      * </pre>
      *
      * <code>int32 id = 2;</code>
+     * @return The id.
      */
+    @java.lang.Override
     public int getId() {
       return id_;
     }
@@ -410,7 +388,7 @@ public final class Ng {
       if (id_ != 0) {
         output.writeInt32(2, id_);
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -427,7 +405,7 @@ public final class Ng {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(2, id_);
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -442,13 +420,12 @@ public final class Ng {
       }
       se.locutus.proto.Ng.RequestHeader other = (se.locutus.proto.Ng.RequestHeader) obj;
 
-      boolean result = true;
-      result = result && (getApi()
-          == other.getApi());
-      result = result && (getId()
-          == other.getId());
-      result = result && unknownFields.equals(other.unknownFields);
-      return result;
+      if (getApi()
+          != other.getApi()) return false;
+      if (getId()
+          != other.getId()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
     }
 
     @java.lang.Override
@@ -462,7 +439,7 @@ public final class Ng {
       hash = (53 * hash) + getApi();
       hash = (37 * hash) + ID_FIELD_NUMBER;
       hash = (53 * hash) + getId();
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -511,11 +488,13 @@ public final class Ng {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
+
     public static se.locutus.proto.Ng.RequestHeader parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input);
     }
+
     public static se.locutus.proto.Ng.RequestHeader parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -583,26 +562,20 @@ public final class Ng {
 
       // Construct using se.locutus.proto.Ng.RequestHeader.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
+        bitField0_ = 0;
         api_ = 0;
-
         id_ = 0;
-
         return this;
       }
 
@@ -629,43 +602,52 @@ public final class Ng {
       @java.lang.Override
       public se.locutus.proto.Ng.RequestHeader buildPartial() {
         se.locutus.proto.Ng.RequestHeader result = new se.locutus.proto.Ng.RequestHeader(this);
-        result.api_ = api_;
-        result.id_ = id_;
+        if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
       }
 
+      private void buildPartial0(se.locutus.proto.Ng.RequestHeader result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.api_ = api_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.id_ = id_;
+        }
+      }
+
       @java.lang.Override
       public Builder clone() {
-        return (Builder) super.clone();
+        return super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.setField(field, value);
+        return super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return (Builder) super.clearField(field);
+        return super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return (Builder) super.clearOneof(oneof);
+        return super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return (Builder) super.setRepeatedField(field, index, value);
+        return super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.addRepeatedField(field, value);
+        return super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -685,7 +667,7 @@ public final class Ng {
         if (other.getId() != 0) {
           setId(other.getId());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -700,19 +682,43 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        se.locutus.proto.Ng.RequestHeader parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                api_ = input.readInt32();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              case 16: {
+                id_ = input.readInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (se.locutus.proto.Ng.RequestHeader) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
+      private int bitField0_;
 
       private int api_ ;
       /**
@@ -721,7 +727,9 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 api = 1;</code>
+       * @return The api.
        */
+      @java.lang.Override
       public int getApi() {
         return api_;
       }
@@ -731,10 +739,13 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 api = 1;</code>
+       * @param value The api to set.
+       * @return This builder for chaining.
        */
       public Builder setApi(int value) {
-        
+
         api_ = value;
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
@@ -744,9 +755,10 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 api = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearApi() {
-        
+        bitField0_ = (bitField0_ & ~0x00000001);
         api_ = 0;
         onChanged();
         return this;
@@ -759,7 +771,9 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 id = 2;</code>
+       * @return The id.
        */
+      @java.lang.Override
       public int getId() {
         return id_;
       }
@@ -769,10 +783,13 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 id = 2;</code>
+       * @param value The id to set.
+       * @return This builder for chaining.
        */
       public Builder setId(int value) {
-        
+
         id_ = value;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
@@ -782,9 +799,10 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 id = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearId() {
-        
+        bitField0_ = (bitField0_ & ~0x00000002);
         id_ = 0;
         onChanged();
         return this;
@@ -792,7 +810,7 @@ public final class Ng {
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFieldsProto3(unknownFields);
+        return super.setUnknownFields(unknownFields);
       }
 
       @java.lang.Override
@@ -822,7 +840,18 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new RequestHeader(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -852,6 +881,7 @@ public final class Ng {
      * </pre>
      *
      * <code>int32 id = 1;</code>
+     * @return The id.
      */
     int getId();
   }
@@ -862,7 +892,7 @@ public final class Ng {
    *
    * Protobuf type {@code se.locutus.proto.ResponseHeader}
    */
-  public  static final class ResponseHeader extends
+  public static final class ResponseHeader extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:se.locutus.proto.ResponseHeader)
       ResponseHeaderOrBuilder {
@@ -872,57 +902,15 @@ public final class Ng {
       super(builder);
     }
     private ResponseHeader() {
-      id_ = 0;
     }
 
     @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
-      return this.unknownFields;
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new ResponseHeader();
     }
-    private ResponseHeader(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 8: {
 
-              id_ = input.readInt32();
-              break;
-            }
-            default: {
-              if (!parseUnknownFieldProto3(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return se.locutus.proto.Ng.internal_static_se_locutus_proto_ResponseHeader_descriptor;
@@ -937,14 +925,16 @@ public final class Ng {
     }
 
     public static final int ID_FIELD_NUMBER = 1;
-    private int id_;
+    private int id_ = 0;
     /**
      * <pre>
      * ID from the incoming request.
      * </pre>
      *
      * <code>int32 id = 1;</code>
+     * @return The id.
      */
+    @java.lang.Override
     public int getId() {
       return id_;
     }
@@ -966,7 +956,7 @@ public final class Ng {
       if (id_ != 0) {
         output.writeInt32(1, id_);
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -979,7 +969,7 @@ public final class Ng {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(1, id_);
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -994,11 +984,10 @@ public final class Ng {
       }
       se.locutus.proto.Ng.ResponseHeader other = (se.locutus.proto.Ng.ResponseHeader) obj;
 
-      boolean result = true;
-      result = result && (getId()
-          == other.getId());
-      result = result && unknownFields.equals(other.unknownFields);
-      return result;
+      if (getId()
+          != other.getId()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
     }
 
     @java.lang.Override
@@ -1010,7 +999,7 @@ public final class Ng {
       hash = (19 * hash) + getDescriptor().hashCode();
       hash = (37 * hash) + ID_FIELD_NUMBER;
       hash = (53 * hash) + getId();
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -1059,11 +1048,13 @@ public final class Ng {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
+
     public static se.locutus.proto.Ng.ResponseHeader parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input);
     }
+
     public static se.locutus.proto.Ng.ResponseHeader parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -1131,24 +1122,19 @@ public final class Ng {
 
       // Construct using se.locutus.proto.Ng.ResponseHeader.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
+        bitField0_ = 0;
         id_ = 0;
-
         return this;
       }
 
@@ -1175,42 +1161,49 @@ public final class Ng {
       @java.lang.Override
       public se.locutus.proto.Ng.ResponseHeader buildPartial() {
         se.locutus.proto.Ng.ResponseHeader result = new se.locutus.proto.Ng.ResponseHeader(this);
-        result.id_ = id_;
+        if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
       }
 
+      private void buildPartial0(se.locutus.proto.Ng.ResponseHeader result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.id_ = id_;
+        }
+      }
+
       @java.lang.Override
       public Builder clone() {
-        return (Builder) super.clone();
+        return super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.setField(field, value);
+        return super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return (Builder) super.clearField(field);
+        return super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return (Builder) super.clearOneof(oneof);
+        return super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return (Builder) super.setRepeatedField(field, index, value);
+        return super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.addRepeatedField(field, value);
+        return super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -1227,7 +1220,7 @@ public final class Ng {
         if (other.getId() != 0) {
           setId(other.getId());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -1242,19 +1235,38 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        se.locutus.proto.Ng.ResponseHeader parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                id_ = input.readInt32();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (se.locutus.proto.Ng.ResponseHeader) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
+      private int bitField0_;
 
       private int id_ ;
       /**
@@ -1263,7 +1275,9 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 id = 1;</code>
+       * @return The id.
        */
+      @java.lang.Override
       public int getId() {
         return id_;
       }
@@ -1273,10 +1287,13 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 id = 1;</code>
+       * @param value The id to set.
+       * @return This builder for chaining.
        */
       public Builder setId(int value) {
-        
+
         id_ = value;
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
@@ -1286,9 +1303,10 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 id = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearId() {
-        
+        bitField0_ = (bitField0_ & ~0x00000001);
         id_ = 0;
         onChanged();
         return this;
@@ -1296,7 +1314,7 @@ public final class Ng {
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFieldsProto3(unknownFields);
+        return super.setUnknownFields(unknownFields);
       }
 
       @java.lang.Override
@@ -1326,7 +1344,18 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new ResponseHeader(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -1352,10 +1381,12 @@ public final class Ng {
 
     /**
      * <code>.se.locutus.proto.RequestHeader request_header = 1;</code>
+     * @return Whether the requestHeader field is set.
      */
     boolean hasRequestHeader();
     /**
      * <code>.se.locutus.proto.RequestHeader request_header = 1;</code>
+     * @return The requestHeader.
      */
     se.locutus.proto.Ng.RequestHeader getRequestHeader();
     /**
@@ -1369,6 +1400,7 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.PingRequestResponse ping_request = 2;</code>
+     * @return Whether the pingRequest field is set.
      */
     boolean hasPingRequest();
     /**
@@ -1377,6 +1409,7 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.PingRequestResponse ping_request = 2;</code>
+     * @return The pingRequest.
      */
     se.locutus.proto.Ng.PingRequestResponse getPingRequest();
     /**
@@ -1394,6 +1427,7 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.StopDataRequest stop_data_request = 3;</code>
+     * @return Whether the stopDataRequest field is set.
      */
     boolean hasStopDataRequest();
     /**
@@ -1402,6 +1436,7 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.StopDataRequest stop_data_request = 3;</code>
+     * @return The stopDataRequest.
      */
     se.locutus.proto.Ng.StopDataRequest getStopDataRequest();
     /**
@@ -1420,7 +1455,7 @@ public final class Ng {
    *
    * Protobuf type {@code se.locutus.proto.RequestData}
    */
-  public  static final class RequestData extends
+  public static final class RequestData extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:se.locutus.proto.RequestData)
       RequestDataOrBuilder {
@@ -1433,87 +1468,12 @@ public final class Ng {
     }
 
     @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
-      return this.unknownFields;
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new RequestData();
     }
-    private RequestData(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              se.locutus.proto.Ng.RequestHeader.Builder subBuilder = null;
-              if (requestHeader_ != null) {
-                subBuilder = requestHeader_.toBuilder();
-              }
-              requestHeader_ = input.readMessage(se.locutus.proto.Ng.RequestHeader.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(requestHeader_);
-                requestHeader_ = subBuilder.buildPartial();
-              }
 
-              break;
-            }
-            case 18: {
-              se.locutus.proto.Ng.PingRequestResponse.Builder subBuilder = null;
-              if (pingRequest_ != null) {
-                subBuilder = pingRequest_.toBuilder();
-              }
-              pingRequest_ = input.readMessage(se.locutus.proto.Ng.PingRequestResponse.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(pingRequest_);
-                pingRequest_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 26: {
-              se.locutus.proto.Ng.StopDataRequest.Builder subBuilder = null;
-              if (stopDataRequest_ != null) {
-                subBuilder = stopDataRequest_.toBuilder();
-              }
-              stopDataRequest_ = input.readMessage(se.locutus.proto.Ng.StopDataRequest.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(stopDataRequest_);
-                stopDataRequest_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            default: {
-              if (!parseUnknownFieldProto3(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return se.locutus.proto.Ng.internal_static_se_locutus_proto_RequestData_descriptor;
@@ -1527,25 +1487,31 @@ public final class Ng {
               se.locutus.proto.Ng.RequestData.class, se.locutus.proto.Ng.RequestData.Builder.class);
     }
 
+    private int bitField0_;
     public static final int REQUEST_HEADER_FIELD_NUMBER = 1;
     private se.locutus.proto.Ng.RequestHeader requestHeader_;
     /**
      * <code>.se.locutus.proto.RequestHeader request_header = 1;</code>
+     * @return Whether the requestHeader field is set.
      */
+    @java.lang.Override
     public boolean hasRequestHeader() {
-      return requestHeader_ != null;
+      return ((bitField0_ & 0x00000001) != 0);
     }
     /**
      * <code>.se.locutus.proto.RequestHeader request_header = 1;</code>
+     * @return The requestHeader.
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.RequestHeader getRequestHeader() {
       return requestHeader_ == null ? se.locutus.proto.Ng.RequestHeader.getDefaultInstance() : requestHeader_;
     }
     /**
      * <code>.se.locutus.proto.RequestHeader request_header = 1;</code>
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.RequestHeaderOrBuilder getRequestHeaderOrBuilder() {
-      return getRequestHeader();
+      return requestHeader_ == null ? se.locutus.proto.Ng.RequestHeader.getDefaultInstance() : requestHeader_;
     }
 
     public static final int PING_REQUEST_FIELD_NUMBER = 2;
@@ -1556,9 +1522,11 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.PingRequestResponse ping_request = 2;</code>
+     * @return Whether the pingRequest field is set.
      */
+    @java.lang.Override
     public boolean hasPingRequest() {
-      return pingRequest_ != null;
+      return ((bitField0_ & 0x00000002) != 0);
     }
     /**
      * <pre>
@@ -1566,7 +1534,9 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.PingRequestResponse ping_request = 2;</code>
+     * @return The pingRequest.
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.PingRequestResponse getPingRequest() {
       return pingRequest_ == null ? se.locutus.proto.Ng.PingRequestResponse.getDefaultInstance() : pingRequest_;
     }
@@ -1577,8 +1547,9 @@ public final class Ng {
      *
      * <code>.se.locutus.proto.PingRequestResponse ping_request = 2;</code>
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.PingRequestResponseOrBuilder getPingRequestOrBuilder() {
-      return getPingRequest();
+      return pingRequest_ == null ? se.locutus.proto.Ng.PingRequestResponse.getDefaultInstance() : pingRequest_;
     }
 
     public static final int STOP_DATA_REQUEST_FIELD_NUMBER = 3;
@@ -1589,9 +1560,11 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.StopDataRequest stop_data_request = 3;</code>
+     * @return Whether the stopDataRequest field is set.
      */
+    @java.lang.Override
     public boolean hasStopDataRequest() {
-      return stopDataRequest_ != null;
+      return ((bitField0_ & 0x00000004) != 0);
     }
     /**
      * <pre>
@@ -1599,7 +1572,9 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.StopDataRequest stop_data_request = 3;</code>
+     * @return The stopDataRequest.
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.StopDataRequest getStopDataRequest() {
       return stopDataRequest_ == null ? se.locutus.proto.Ng.StopDataRequest.getDefaultInstance() : stopDataRequest_;
     }
@@ -1610,8 +1585,9 @@ public final class Ng {
      *
      * <code>.se.locutus.proto.StopDataRequest stop_data_request = 3;</code>
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.StopDataRequestOrBuilder getStopDataRequestOrBuilder() {
-      return getStopDataRequest();
+      return stopDataRequest_ == null ? se.locutus.proto.Ng.StopDataRequest.getDefaultInstance() : stopDataRequest_;
     }
 
     private byte memoizedIsInitialized = -1;
@@ -1628,16 +1604,16 @@ public final class Ng {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (requestHeader_ != null) {
+      if (((bitField0_ & 0x00000001) != 0)) {
         output.writeMessage(1, getRequestHeader());
       }
-      if (pingRequest_ != null) {
+      if (((bitField0_ & 0x00000002) != 0)) {
         output.writeMessage(2, getPingRequest());
       }
-      if (stopDataRequest_ != null) {
+      if (((bitField0_ & 0x00000004) != 0)) {
         output.writeMessage(3, getStopDataRequest());
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -1646,19 +1622,19 @@ public final class Ng {
       if (size != -1) return size;
 
       size = 0;
-      if (requestHeader_ != null) {
+      if (((bitField0_ & 0x00000001) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(1, getRequestHeader());
       }
-      if (pingRequest_ != null) {
+      if (((bitField0_ & 0x00000002) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(2, getPingRequest());
       }
-      if (stopDataRequest_ != null) {
+      if (((bitField0_ & 0x00000004) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(3, getStopDataRequest());
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -1673,24 +1649,23 @@ public final class Ng {
       }
       se.locutus.proto.Ng.RequestData other = (se.locutus.proto.Ng.RequestData) obj;
 
-      boolean result = true;
-      result = result && (hasRequestHeader() == other.hasRequestHeader());
+      if (hasRequestHeader() != other.hasRequestHeader()) return false;
       if (hasRequestHeader()) {
-        result = result && getRequestHeader()
-            .equals(other.getRequestHeader());
+        if (!getRequestHeader()
+            .equals(other.getRequestHeader())) return false;
       }
-      result = result && (hasPingRequest() == other.hasPingRequest());
+      if (hasPingRequest() != other.hasPingRequest()) return false;
       if (hasPingRequest()) {
-        result = result && getPingRequest()
-            .equals(other.getPingRequest());
+        if (!getPingRequest()
+            .equals(other.getPingRequest())) return false;
       }
-      result = result && (hasStopDataRequest() == other.hasStopDataRequest());
+      if (hasStopDataRequest() != other.hasStopDataRequest()) return false;
       if (hasStopDataRequest()) {
-        result = result && getStopDataRequest()
-            .equals(other.getStopDataRequest());
+        if (!getStopDataRequest()
+            .equals(other.getStopDataRequest())) return false;
       }
-      result = result && unknownFields.equals(other.unknownFields);
-      return result;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
     }
 
     @java.lang.Override
@@ -1712,7 +1687,7 @@ public final class Ng {
         hash = (37 * hash) + STOP_DATA_REQUEST_FIELD_NUMBER;
         hash = (53 * hash) + getStopDataRequest().hashCode();
       }
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -1761,11 +1736,13 @@ public final class Ng {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
+
     public static se.locutus.proto.Ng.RequestData parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input);
     }
+
     public static se.locutus.proto.Ng.RequestData parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -1844,27 +1821,28 @@ public final class Ng {
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessageV3
                 .alwaysUseFieldBuilders) {
+          getRequestHeaderFieldBuilder();
+          getPingRequestFieldBuilder();
+          getStopDataRequestFieldBuilder();
         }
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
-        if (requestHeaderBuilder_ == null) {
-          requestHeader_ = null;
-        } else {
-          requestHeader_ = null;
+        bitField0_ = 0;
+        requestHeader_ = null;
+        if (requestHeaderBuilder_ != null) {
+          requestHeaderBuilder_.dispose();
           requestHeaderBuilder_ = null;
         }
-        if (pingRequestBuilder_ == null) {
-          pingRequest_ = null;
-        } else {
-          pingRequest_ = null;
+        pingRequest_ = null;
+        if (pingRequestBuilder_ != null) {
+          pingRequestBuilder_.dispose();
           pingRequestBuilder_ = null;
         }
-        if (stopDataRequestBuilder_ == null) {
-          stopDataRequest_ = null;
-        } else {
-          stopDataRequest_ = null;
+        stopDataRequest_ = null;
+        if (stopDataRequestBuilder_ != null) {
+          stopDataRequestBuilder_.dispose();
           stopDataRequestBuilder_ = null;
         }
         return this;
@@ -1893,56 +1871,66 @@ public final class Ng {
       @java.lang.Override
       public se.locutus.proto.Ng.RequestData buildPartial() {
         se.locutus.proto.Ng.RequestData result = new se.locutus.proto.Ng.RequestData(this);
-        if (requestHeaderBuilder_ == null) {
-          result.requestHeader_ = requestHeader_;
-        } else {
-          result.requestHeader_ = requestHeaderBuilder_.build();
-        }
-        if (pingRequestBuilder_ == null) {
-          result.pingRequest_ = pingRequest_;
-        } else {
-          result.pingRequest_ = pingRequestBuilder_.build();
-        }
-        if (stopDataRequestBuilder_ == null) {
-          result.stopDataRequest_ = stopDataRequest_;
-        } else {
-          result.stopDataRequest_ = stopDataRequestBuilder_.build();
-        }
+        if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
       }
 
+      private void buildPartial0(se.locutus.proto.Ng.RequestData result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.requestHeader_ = requestHeaderBuilder_ == null
+              ? requestHeader_
+              : requestHeaderBuilder_.build();
+          to_bitField0_ |= 0x00000001;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.pingRequest_ = pingRequestBuilder_ == null
+              ? pingRequest_
+              : pingRequestBuilder_.build();
+          to_bitField0_ |= 0x00000002;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.stopDataRequest_ = stopDataRequestBuilder_ == null
+              ? stopDataRequest_
+              : stopDataRequestBuilder_.build();
+          to_bitField0_ |= 0x00000004;
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
       @java.lang.Override
       public Builder clone() {
-        return (Builder) super.clone();
+        return super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.setField(field, value);
+        return super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return (Builder) super.clearField(field);
+        return super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return (Builder) super.clearOneof(oneof);
+        return super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return (Builder) super.setRepeatedField(field, index, value);
+        return super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.addRepeatedField(field, value);
+        return super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -1965,7 +1953,7 @@ public final class Ng {
         if (other.hasStopDataRequest()) {
           mergeStopDataRequest(other.getStopDataRequest());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -1980,31 +1968,68 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        se.locutus.proto.Ng.RequestData parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                input.readMessage(
+                    getRequestHeaderFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                input.readMessage(
+                    getPingRequestFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 26: {
+                input.readMessage(
+                    getStopDataRequestFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 26
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (se.locutus.proto.Ng.RequestData) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
+      private int bitField0_;
 
-      private se.locutus.proto.Ng.RequestHeader requestHeader_ = null;
+      private se.locutus.proto.Ng.RequestHeader requestHeader_;
       private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.proto.Ng.RequestHeader, se.locutus.proto.Ng.RequestHeader.Builder, se.locutus.proto.Ng.RequestHeaderOrBuilder> requestHeaderBuilder_;
       /**
        * <code>.se.locutus.proto.RequestHeader request_header = 1;</code>
+       * @return Whether the requestHeader field is set.
        */
       public boolean hasRequestHeader() {
-        return requestHeaderBuilder_ != null || requestHeader_ != null;
+        return ((bitField0_ & 0x00000001) != 0);
       }
       /**
        * <code>.se.locutus.proto.RequestHeader request_header = 1;</code>
+       * @return The requestHeader.
        */
       public se.locutus.proto.Ng.RequestHeader getRequestHeader() {
         if (requestHeaderBuilder_ == null) {
@@ -2022,11 +2047,11 @@ public final class Ng {
             throw new NullPointerException();
           }
           requestHeader_ = value;
-          onChanged();
         } else {
           requestHeaderBuilder_.setMessage(value);
         }
-
+        bitField0_ |= 0x00000001;
+        onChanged();
         return this;
       }
       /**
@@ -2036,11 +2061,11 @@ public final class Ng {
           se.locutus.proto.Ng.RequestHeader.Builder builderForValue) {
         if (requestHeaderBuilder_ == null) {
           requestHeader_ = builderForValue.build();
-          onChanged();
         } else {
           requestHeaderBuilder_.setMessage(builderForValue.build());
         }
-
+        bitField0_ |= 0x00000001;
+        onChanged();
         return this;
       }
       /**
@@ -2048,38 +2073,40 @@ public final class Ng {
        */
       public Builder mergeRequestHeader(se.locutus.proto.Ng.RequestHeader value) {
         if (requestHeaderBuilder_ == null) {
-          if (requestHeader_ != null) {
-            requestHeader_ =
-              se.locutus.proto.Ng.RequestHeader.newBuilder(requestHeader_).mergeFrom(value).buildPartial();
+          if (((bitField0_ & 0x00000001) != 0) &&
+            requestHeader_ != null &&
+            requestHeader_ != se.locutus.proto.Ng.RequestHeader.getDefaultInstance()) {
+            getRequestHeaderBuilder().mergeFrom(value);
           } else {
             requestHeader_ = value;
           }
-          onChanged();
         } else {
           requestHeaderBuilder_.mergeFrom(value);
         }
-
+        if (requestHeader_ != null) {
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
         return this;
       }
       /**
        * <code>.se.locutus.proto.RequestHeader request_header = 1;</code>
        */
       public Builder clearRequestHeader() {
-        if (requestHeaderBuilder_ == null) {
-          requestHeader_ = null;
-          onChanged();
-        } else {
-          requestHeader_ = null;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        requestHeader_ = null;
+        if (requestHeaderBuilder_ != null) {
+          requestHeaderBuilder_.dispose();
           requestHeaderBuilder_ = null;
         }
-
+        onChanged();
         return this;
       }
       /**
        * <code>.se.locutus.proto.RequestHeader request_header = 1;</code>
        */
       public se.locutus.proto.Ng.RequestHeader.Builder getRequestHeaderBuilder() {
-        
+        bitField0_ |= 0x00000001;
         onChanged();
         return getRequestHeaderFieldBuilder().getBuilder();
       }
@@ -2111,7 +2138,7 @@ public final class Ng {
         return requestHeaderBuilder_;
       }
 
-      private se.locutus.proto.Ng.PingRequestResponse pingRequest_ = null;
+      private se.locutus.proto.Ng.PingRequestResponse pingRequest_;
       private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.proto.Ng.PingRequestResponse, se.locutus.proto.Ng.PingRequestResponse.Builder, se.locutus.proto.Ng.PingRequestResponseOrBuilder> pingRequestBuilder_;
       /**
@@ -2120,9 +2147,10 @@ public final class Ng {
        * </pre>
        *
        * <code>.se.locutus.proto.PingRequestResponse ping_request = 2;</code>
+       * @return Whether the pingRequest field is set.
        */
       public boolean hasPingRequest() {
-        return pingRequestBuilder_ != null || pingRequest_ != null;
+        return ((bitField0_ & 0x00000002) != 0);
       }
       /**
        * <pre>
@@ -2130,6 +2158,7 @@ public final class Ng {
        * </pre>
        *
        * <code>.se.locutus.proto.PingRequestResponse ping_request = 2;</code>
+       * @return The pingRequest.
        */
       public se.locutus.proto.Ng.PingRequestResponse getPingRequest() {
         if (pingRequestBuilder_ == null) {
@@ -2151,11 +2180,11 @@ public final class Ng {
             throw new NullPointerException();
           }
           pingRequest_ = value;
-          onChanged();
         } else {
           pingRequestBuilder_.setMessage(value);
         }
-
+        bitField0_ |= 0x00000002;
+        onChanged();
         return this;
       }
       /**
@@ -2169,11 +2198,11 @@ public final class Ng {
           se.locutus.proto.Ng.PingRequestResponse.Builder builderForValue) {
         if (pingRequestBuilder_ == null) {
           pingRequest_ = builderForValue.build();
-          onChanged();
         } else {
           pingRequestBuilder_.setMessage(builderForValue.build());
         }
-
+        bitField0_ |= 0x00000002;
+        onChanged();
         return this;
       }
       /**
@@ -2185,17 +2214,20 @@ public final class Ng {
        */
       public Builder mergePingRequest(se.locutus.proto.Ng.PingRequestResponse value) {
         if (pingRequestBuilder_ == null) {
-          if (pingRequest_ != null) {
-            pingRequest_ =
-              se.locutus.proto.Ng.PingRequestResponse.newBuilder(pingRequest_).mergeFrom(value).buildPartial();
+          if (((bitField0_ & 0x00000002) != 0) &&
+            pingRequest_ != null &&
+            pingRequest_ != se.locutus.proto.Ng.PingRequestResponse.getDefaultInstance()) {
+            getPingRequestBuilder().mergeFrom(value);
           } else {
             pingRequest_ = value;
           }
-          onChanged();
         } else {
           pingRequestBuilder_.mergeFrom(value);
         }
-
+        if (pingRequest_ != null) {
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
         return this;
       }
       /**
@@ -2206,14 +2238,13 @@ public final class Ng {
        * <code>.se.locutus.proto.PingRequestResponse ping_request = 2;</code>
        */
       public Builder clearPingRequest() {
-        if (pingRequestBuilder_ == null) {
-          pingRequest_ = null;
-          onChanged();
-        } else {
-          pingRequest_ = null;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        pingRequest_ = null;
+        if (pingRequestBuilder_ != null) {
+          pingRequestBuilder_.dispose();
           pingRequestBuilder_ = null;
         }
-
+        onChanged();
         return this;
       }
       /**
@@ -2224,7 +2255,7 @@ public final class Ng {
        * <code>.se.locutus.proto.PingRequestResponse ping_request = 2;</code>
        */
       public se.locutus.proto.Ng.PingRequestResponse.Builder getPingRequestBuilder() {
-        
+        bitField0_ |= 0x00000002;
         onChanged();
         return getPingRequestFieldBuilder().getBuilder();
       }
@@ -2264,7 +2295,7 @@ public final class Ng {
         return pingRequestBuilder_;
       }
 
-      private se.locutus.proto.Ng.StopDataRequest stopDataRequest_ = null;
+      private se.locutus.proto.Ng.StopDataRequest stopDataRequest_;
       private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.proto.Ng.StopDataRequest, se.locutus.proto.Ng.StopDataRequest.Builder, se.locutus.proto.Ng.StopDataRequestOrBuilder> stopDataRequestBuilder_;
       /**
@@ -2273,9 +2304,10 @@ public final class Ng {
        * </pre>
        *
        * <code>.se.locutus.proto.StopDataRequest stop_data_request = 3;</code>
+       * @return Whether the stopDataRequest field is set.
        */
       public boolean hasStopDataRequest() {
-        return stopDataRequestBuilder_ != null || stopDataRequest_ != null;
+        return ((bitField0_ & 0x00000004) != 0);
       }
       /**
        * <pre>
@@ -2283,6 +2315,7 @@ public final class Ng {
        * </pre>
        *
        * <code>.se.locutus.proto.StopDataRequest stop_data_request = 3;</code>
+       * @return The stopDataRequest.
        */
       public se.locutus.proto.Ng.StopDataRequest getStopDataRequest() {
         if (stopDataRequestBuilder_ == null) {
@@ -2304,11 +2337,11 @@ public final class Ng {
             throw new NullPointerException();
           }
           stopDataRequest_ = value;
-          onChanged();
         } else {
           stopDataRequestBuilder_.setMessage(value);
         }
-
+        bitField0_ |= 0x00000004;
+        onChanged();
         return this;
       }
       /**
@@ -2322,11 +2355,11 @@ public final class Ng {
           se.locutus.proto.Ng.StopDataRequest.Builder builderForValue) {
         if (stopDataRequestBuilder_ == null) {
           stopDataRequest_ = builderForValue.build();
-          onChanged();
         } else {
           stopDataRequestBuilder_.setMessage(builderForValue.build());
         }
-
+        bitField0_ |= 0x00000004;
+        onChanged();
         return this;
       }
       /**
@@ -2338,17 +2371,20 @@ public final class Ng {
        */
       public Builder mergeStopDataRequest(se.locutus.proto.Ng.StopDataRequest value) {
         if (stopDataRequestBuilder_ == null) {
-          if (stopDataRequest_ != null) {
-            stopDataRequest_ =
-              se.locutus.proto.Ng.StopDataRequest.newBuilder(stopDataRequest_).mergeFrom(value).buildPartial();
+          if (((bitField0_ & 0x00000004) != 0) &&
+            stopDataRequest_ != null &&
+            stopDataRequest_ != se.locutus.proto.Ng.StopDataRequest.getDefaultInstance()) {
+            getStopDataRequestBuilder().mergeFrom(value);
           } else {
             stopDataRequest_ = value;
           }
-          onChanged();
         } else {
           stopDataRequestBuilder_.mergeFrom(value);
         }
-
+        if (stopDataRequest_ != null) {
+          bitField0_ |= 0x00000004;
+          onChanged();
+        }
         return this;
       }
       /**
@@ -2359,14 +2395,13 @@ public final class Ng {
        * <code>.se.locutus.proto.StopDataRequest stop_data_request = 3;</code>
        */
       public Builder clearStopDataRequest() {
-        if (stopDataRequestBuilder_ == null) {
-          stopDataRequest_ = null;
-          onChanged();
-        } else {
-          stopDataRequest_ = null;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        stopDataRequest_ = null;
+        if (stopDataRequestBuilder_ != null) {
+          stopDataRequestBuilder_.dispose();
           stopDataRequestBuilder_ = null;
         }
-
+        onChanged();
         return this;
       }
       /**
@@ -2377,7 +2412,7 @@ public final class Ng {
        * <code>.se.locutus.proto.StopDataRequest stop_data_request = 3;</code>
        */
       public se.locutus.proto.Ng.StopDataRequest.Builder getStopDataRequestBuilder() {
-        
+        bitField0_ |= 0x00000004;
         onChanged();
         return getStopDataRequestFieldBuilder().getBuilder();
       }
@@ -2419,7 +2454,7 @@ public final class Ng {
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFieldsProto3(unknownFields);
+        return super.setUnknownFields(unknownFields);
       }
 
       @java.lang.Override
@@ -2449,7 +2484,18 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new RequestData(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -2475,10 +2521,12 @@ public final class Ng {
 
     /**
      * <code>.se.locutus.proto.ResponseHeader response_header = 1;</code>
+     * @return Whether the responseHeader field is set.
      */
     boolean hasResponseHeader();
     /**
      * <code>.se.locutus.proto.ResponseHeader response_header = 1;</code>
+     * @return The responseHeader.
      */
     se.locutus.proto.Ng.ResponseHeader getResponseHeader();
     /**
@@ -2492,6 +2540,7 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.WidgetLoadResponseData load_response = 2;</code>
+     * @return Whether the loadResponse field is set.
      */
     boolean hasLoadResponse();
     /**
@@ -2500,6 +2549,7 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.WidgetLoadResponseData load_response = 2;</code>
+     * @return The loadResponse.
      */
     se.locutus.proto.Ng.WidgetLoadResponseData getLoadResponse();
     /**
@@ -2517,6 +2567,7 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
+     * @return Whether the allDepaturesResponse field is set.
      */
     boolean hasAllDepaturesResponse();
     /**
@@ -2525,6 +2576,7 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
+     * @return The allDepaturesResponse.
      */
     se.locutus.proto.Ng.AllDepaturesResponseData getAllDepaturesResponse();
     /**
@@ -2542,6 +2594,7 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.PingRequestResponse ping_response = 4;</code>
+     * @return Whether the pingResponse field is set.
      */
     boolean hasPingResponse();
     /**
@@ -2550,6 +2603,7 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.PingRequestResponse ping_response = 4;</code>
+     * @return The pingResponse.
      */
     se.locutus.proto.Ng.PingRequestResponse getPingResponse();
     /**
@@ -2567,6 +2621,7 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
+     * @return Whether the errorResponse field is set.
      */
     boolean hasErrorResponse();
     /**
@@ -2575,6 +2630,7 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
+     * @return The errorResponse.
      */
     se.locutus.proto.Ng.LoadErrorResponse getErrorResponse();
     /**
@@ -2593,7 +2649,7 @@ public final class Ng {
    *
    * Protobuf type {@code se.locutus.proto.ResponseData}
    */
-  public  static final class ResponseData extends
+  public static final class ResponseData extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:se.locutus.proto.ResponseData)
       ResponseDataOrBuilder {
@@ -2606,113 +2662,12 @@ public final class Ng {
     }
 
     @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
-      return this.unknownFields;
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new ResponseData();
     }
-    private ResponseData(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              se.locutus.proto.Ng.ResponseHeader.Builder subBuilder = null;
-              if (responseHeader_ != null) {
-                subBuilder = responseHeader_.toBuilder();
-              }
-              responseHeader_ = input.readMessage(se.locutus.proto.Ng.ResponseHeader.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(responseHeader_);
-                responseHeader_ = subBuilder.buildPartial();
-              }
 
-              break;
-            }
-            case 18: {
-              se.locutus.proto.Ng.WidgetLoadResponseData.Builder subBuilder = null;
-              if (loadResponse_ != null) {
-                subBuilder = loadResponse_.toBuilder();
-              }
-              loadResponse_ = input.readMessage(se.locutus.proto.Ng.WidgetLoadResponseData.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(loadResponse_);
-                loadResponse_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 26: {
-              se.locutus.proto.Ng.AllDepaturesResponseData.Builder subBuilder = null;
-              if (allDepaturesResponse_ != null) {
-                subBuilder = allDepaturesResponse_.toBuilder();
-              }
-              allDepaturesResponse_ = input.readMessage(se.locutus.proto.Ng.AllDepaturesResponseData.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(allDepaturesResponse_);
-                allDepaturesResponse_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 34: {
-              se.locutus.proto.Ng.PingRequestResponse.Builder subBuilder = null;
-              if (pingResponse_ != null) {
-                subBuilder = pingResponse_.toBuilder();
-              }
-              pingResponse_ = input.readMessage(se.locutus.proto.Ng.PingRequestResponse.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(pingResponse_);
-                pingResponse_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 42: {
-              se.locutus.proto.Ng.LoadErrorResponse.Builder subBuilder = null;
-              if (errorResponse_ != null) {
-                subBuilder = errorResponse_.toBuilder();
-              }
-              errorResponse_ = input.readMessage(se.locutus.proto.Ng.LoadErrorResponse.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(errorResponse_);
-                errorResponse_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            default: {
-              if (!parseUnknownFieldProto3(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return se.locutus.proto.Ng.internal_static_se_locutus_proto_ResponseData_descriptor;
@@ -2726,25 +2681,31 @@ public final class Ng {
               se.locutus.proto.Ng.ResponseData.class, se.locutus.proto.Ng.ResponseData.Builder.class);
     }
 
+    private int bitField0_;
     public static final int RESPONSE_HEADER_FIELD_NUMBER = 1;
     private se.locutus.proto.Ng.ResponseHeader responseHeader_;
     /**
      * <code>.se.locutus.proto.ResponseHeader response_header = 1;</code>
+     * @return Whether the responseHeader field is set.
      */
+    @java.lang.Override
     public boolean hasResponseHeader() {
-      return responseHeader_ != null;
+      return ((bitField0_ & 0x00000001) != 0);
     }
     /**
      * <code>.se.locutus.proto.ResponseHeader response_header = 1;</code>
+     * @return The responseHeader.
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.ResponseHeader getResponseHeader() {
       return responseHeader_ == null ? se.locutus.proto.Ng.ResponseHeader.getDefaultInstance() : responseHeader_;
     }
     /**
      * <code>.se.locutus.proto.ResponseHeader response_header = 1;</code>
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.ResponseHeaderOrBuilder getResponseHeaderOrBuilder() {
-      return getResponseHeader();
+      return responseHeader_ == null ? se.locutus.proto.Ng.ResponseHeader.getDefaultInstance() : responseHeader_;
     }
 
     public static final int LOAD_RESPONSE_FIELD_NUMBER = 2;
@@ -2755,9 +2716,11 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.WidgetLoadResponseData load_response = 2;</code>
+     * @return Whether the loadResponse field is set.
      */
+    @java.lang.Override
     public boolean hasLoadResponse() {
-      return loadResponse_ != null;
+      return ((bitField0_ & 0x00000002) != 0);
     }
     /**
      * <pre>
@@ -2765,7 +2728,9 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.WidgetLoadResponseData load_response = 2;</code>
+     * @return The loadResponse.
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.WidgetLoadResponseData getLoadResponse() {
       return loadResponse_ == null ? se.locutus.proto.Ng.WidgetLoadResponseData.getDefaultInstance() : loadResponse_;
     }
@@ -2776,8 +2741,9 @@ public final class Ng {
      *
      * <code>.se.locutus.proto.WidgetLoadResponseData load_response = 2;</code>
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.WidgetLoadResponseDataOrBuilder getLoadResponseOrBuilder() {
-      return getLoadResponse();
+      return loadResponse_ == null ? se.locutus.proto.Ng.WidgetLoadResponseData.getDefaultInstance() : loadResponse_;
     }
 
     public static final int ALL_DEPATURES_RESPONSE_FIELD_NUMBER = 3;
@@ -2788,9 +2754,11 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
+     * @return Whether the allDepaturesResponse field is set.
      */
+    @java.lang.Override
     public boolean hasAllDepaturesResponse() {
-      return allDepaturesResponse_ != null;
+      return ((bitField0_ & 0x00000004) != 0);
     }
     /**
      * <pre>
@@ -2798,7 +2766,9 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
+     * @return The allDepaturesResponse.
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.AllDepaturesResponseData getAllDepaturesResponse() {
       return allDepaturesResponse_ == null ? se.locutus.proto.Ng.AllDepaturesResponseData.getDefaultInstance() : allDepaturesResponse_;
     }
@@ -2809,8 +2779,9 @@ public final class Ng {
      *
      * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.AllDepaturesResponseDataOrBuilder getAllDepaturesResponseOrBuilder() {
-      return getAllDepaturesResponse();
+      return allDepaturesResponse_ == null ? se.locutus.proto.Ng.AllDepaturesResponseData.getDefaultInstance() : allDepaturesResponse_;
     }
 
     public static final int PING_RESPONSE_FIELD_NUMBER = 4;
@@ -2821,9 +2792,11 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.PingRequestResponse ping_response = 4;</code>
+     * @return Whether the pingResponse field is set.
      */
+    @java.lang.Override
     public boolean hasPingResponse() {
-      return pingResponse_ != null;
+      return ((bitField0_ & 0x00000008) != 0);
     }
     /**
      * <pre>
@@ -2831,7 +2804,9 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.PingRequestResponse ping_response = 4;</code>
+     * @return The pingResponse.
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.PingRequestResponse getPingResponse() {
       return pingResponse_ == null ? se.locutus.proto.Ng.PingRequestResponse.getDefaultInstance() : pingResponse_;
     }
@@ -2842,8 +2817,9 @@ public final class Ng {
      *
      * <code>.se.locutus.proto.PingRequestResponse ping_response = 4;</code>
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.PingRequestResponseOrBuilder getPingResponseOrBuilder() {
-      return getPingResponse();
+      return pingResponse_ == null ? se.locutus.proto.Ng.PingRequestResponse.getDefaultInstance() : pingResponse_;
     }
 
     public static final int ERROR_RESPONSE_FIELD_NUMBER = 5;
@@ -2854,9 +2830,11 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
+     * @return Whether the errorResponse field is set.
      */
+    @java.lang.Override
     public boolean hasErrorResponse() {
-      return errorResponse_ != null;
+      return ((bitField0_ & 0x00000010) != 0);
     }
     /**
      * <pre>
@@ -2864,7 +2842,9 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
+     * @return The errorResponse.
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.LoadErrorResponse getErrorResponse() {
       return errorResponse_ == null ? se.locutus.proto.Ng.LoadErrorResponse.getDefaultInstance() : errorResponse_;
     }
@@ -2875,8 +2855,9 @@ public final class Ng {
      *
      * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.LoadErrorResponseOrBuilder getErrorResponseOrBuilder() {
-      return getErrorResponse();
+      return errorResponse_ == null ? se.locutus.proto.Ng.LoadErrorResponse.getDefaultInstance() : errorResponse_;
     }
 
     private byte memoizedIsInitialized = -1;
@@ -2893,22 +2874,22 @@ public final class Ng {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (responseHeader_ != null) {
+      if (((bitField0_ & 0x00000001) != 0)) {
         output.writeMessage(1, getResponseHeader());
       }
-      if (loadResponse_ != null) {
+      if (((bitField0_ & 0x00000002) != 0)) {
         output.writeMessage(2, getLoadResponse());
       }
-      if (allDepaturesResponse_ != null) {
+      if (((bitField0_ & 0x00000004) != 0)) {
         output.writeMessage(3, getAllDepaturesResponse());
       }
-      if (pingResponse_ != null) {
+      if (((bitField0_ & 0x00000008) != 0)) {
         output.writeMessage(4, getPingResponse());
       }
-      if (errorResponse_ != null) {
+      if (((bitField0_ & 0x00000010) != 0)) {
         output.writeMessage(5, getErrorResponse());
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -2917,27 +2898,27 @@ public final class Ng {
       if (size != -1) return size;
 
       size = 0;
-      if (responseHeader_ != null) {
+      if (((bitField0_ & 0x00000001) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(1, getResponseHeader());
       }
-      if (loadResponse_ != null) {
+      if (((bitField0_ & 0x00000002) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(2, getLoadResponse());
       }
-      if (allDepaturesResponse_ != null) {
+      if (((bitField0_ & 0x00000004) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(3, getAllDepaturesResponse());
       }
-      if (pingResponse_ != null) {
+      if (((bitField0_ & 0x00000008) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(4, getPingResponse());
       }
-      if (errorResponse_ != null) {
+      if (((bitField0_ & 0x00000010) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(5, getErrorResponse());
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -2952,34 +2933,33 @@ public final class Ng {
       }
       se.locutus.proto.Ng.ResponseData other = (se.locutus.proto.Ng.ResponseData) obj;
 
-      boolean result = true;
-      result = result && (hasResponseHeader() == other.hasResponseHeader());
+      if (hasResponseHeader() != other.hasResponseHeader()) return false;
       if (hasResponseHeader()) {
-        result = result && getResponseHeader()
-            .equals(other.getResponseHeader());
+        if (!getResponseHeader()
+            .equals(other.getResponseHeader())) return false;
       }
-      result = result && (hasLoadResponse() == other.hasLoadResponse());
+      if (hasLoadResponse() != other.hasLoadResponse()) return false;
       if (hasLoadResponse()) {
-        result = result && getLoadResponse()
-            .equals(other.getLoadResponse());
+        if (!getLoadResponse()
+            .equals(other.getLoadResponse())) return false;
       }
-      result = result && (hasAllDepaturesResponse() == other.hasAllDepaturesResponse());
+      if (hasAllDepaturesResponse() != other.hasAllDepaturesResponse()) return false;
       if (hasAllDepaturesResponse()) {
-        result = result && getAllDepaturesResponse()
-            .equals(other.getAllDepaturesResponse());
+        if (!getAllDepaturesResponse()
+            .equals(other.getAllDepaturesResponse())) return false;
       }
-      result = result && (hasPingResponse() == other.hasPingResponse());
+      if (hasPingResponse() != other.hasPingResponse()) return false;
       if (hasPingResponse()) {
-        result = result && getPingResponse()
-            .equals(other.getPingResponse());
+        if (!getPingResponse()
+            .equals(other.getPingResponse())) return false;
       }
-      result = result && (hasErrorResponse() == other.hasErrorResponse());
+      if (hasErrorResponse() != other.hasErrorResponse()) return false;
       if (hasErrorResponse()) {
-        result = result && getErrorResponse()
-            .equals(other.getErrorResponse());
+        if (!getErrorResponse()
+            .equals(other.getErrorResponse())) return false;
       }
-      result = result && unknownFields.equals(other.unknownFields);
-      return result;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
     }
 
     @java.lang.Override
@@ -3009,7 +2989,7 @@ public final class Ng {
         hash = (37 * hash) + ERROR_RESPONSE_FIELD_NUMBER;
         hash = (53 * hash) + getErrorResponse().hashCode();
       }
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -3058,11 +3038,13 @@ public final class Ng {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
+
     public static se.locutus.proto.Ng.ResponseData parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input);
     }
+
     public static se.locutus.proto.Ng.ResponseData parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -3141,39 +3123,40 @@ public final class Ng {
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessageV3
                 .alwaysUseFieldBuilders) {
+          getResponseHeaderFieldBuilder();
+          getLoadResponseFieldBuilder();
+          getAllDepaturesResponseFieldBuilder();
+          getPingResponseFieldBuilder();
+          getErrorResponseFieldBuilder();
         }
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
-        if (responseHeaderBuilder_ == null) {
-          responseHeader_ = null;
-        } else {
-          responseHeader_ = null;
+        bitField0_ = 0;
+        responseHeader_ = null;
+        if (responseHeaderBuilder_ != null) {
+          responseHeaderBuilder_.dispose();
           responseHeaderBuilder_ = null;
         }
-        if (loadResponseBuilder_ == null) {
-          loadResponse_ = null;
-        } else {
-          loadResponse_ = null;
+        loadResponse_ = null;
+        if (loadResponseBuilder_ != null) {
+          loadResponseBuilder_.dispose();
           loadResponseBuilder_ = null;
         }
-        if (allDepaturesResponseBuilder_ == null) {
-          allDepaturesResponse_ = null;
-        } else {
-          allDepaturesResponse_ = null;
+        allDepaturesResponse_ = null;
+        if (allDepaturesResponseBuilder_ != null) {
+          allDepaturesResponseBuilder_.dispose();
           allDepaturesResponseBuilder_ = null;
         }
-        if (pingResponseBuilder_ == null) {
-          pingResponse_ = null;
-        } else {
-          pingResponse_ = null;
+        pingResponse_ = null;
+        if (pingResponseBuilder_ != null) {
+          pingResponseBuilder_.dispose();
           pingResponseBuilder_ = null;
         }
-        if (errorResponseBuilder_ == null) {
-          errorResponse_ = null;
-        } else {
-          errorResponse_ = null;
+        errorResponse_ = null;
+        if (errorResponseBuilder_ != null) {
+          errorResponseBuilder_.dispose();
           errorResponseBuilder_ = null;
         }
         return this;
@@ -3202,66 +3185,78 @@ public final class Ng {
       @java.lang.Override
       public se.locutus.proto.Ng.ResponseData buildPartial() {
         se.locutus.proto.Ng.ResponseData result = new se.locutus.proto.Ng.ResponseData(this);
-        if (responseHeaderBuilder_ == null) {
-          result.responseHeader_ = responseHeader_;
-        } else {
-          result.responseHeader_ = responseHeaderBuilder_.build();
-        }
-        if (loadResponseBuilder_ == null) {
-          result.loadResponse_ = loadResponse_;
-        } else {
-          result.loadResponse_ = loadResponseBuilder_.build();
-        }
-        if (allDepaturesResponseBuilder_ == null) {
-          result.allDepaturesResponse_ = allDepaturesResponse_;
-        } else {
-          result.allDepaturesResponse_ = allDepaturesResponseBuilder_.build();
-        }
-        if (pingResponseBuilder_ == null) {
-          result.pingResponse_ = pingResponse_;
-        } else {
-          result.pingResponse_ = pingResponseBuilder_.build();
-        }
-        if (errorResponseBuilder_ == null) {
-          result.errorResponse_ = errorResponse_;
-        } else {
-          result.errorResponse_ = errorResponseBuilder_.build();
-        }
+        if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
       }
 
+      private void buildPartial0(se.locutus.proto.Ng.ResponseData result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.responseHeader_ = responseHeaderBuilder_ == null
+              ? responseHeader_
+              : responseHeaderBuilder_.build();
+          to_bitField0_ |= 0x00000001;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.loadResponse_ = loadResponseBuilder_ == null
+              ? loadResponse_
+              : loadResponseBuilder_.build();
+          to_bitField0_ |= 0x00000002;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.allDepaturesResponse_ = allDepaturesResponseBuilder_ == null
+              ? allDepaturesResponse_
+              : allDepaturesResponseBuilder_.build();
+          to_bitField0_ |= 0x00000004;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.pingResponse_ = pingResponseBuilder_ == null
+              ? pingResponse_
+              : pingResponseBuilder_.build();
+          to_bitField0_ |= 0x00000008;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.errorResponse_ = errorResponseBuilder_ == null
+              ? errorResponse_
+              : errorResponseBuilder_.build();
+          to_bitField0_ |= 0x00000010;
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
       @java.lang.Override
       public Builder clone() {
-        return (Builder) super.clone();
+        return super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.setField(field, value);
+        return super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return (Builder) super.clearField(field);
+        return super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return (Builder) super.clearOneof(oneof);
+        return super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return (Builder) super.setRepeatedField(field, index, value);
+        return super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.addRepeatedField(field, value);
+        return super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -3290,7 +3285,7 @@ public final class Ng {
         if (other.hasErrorResponse()) {
           mergeErrorResponse(other.getErrorResponse());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -3305,31 +3300,82 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        se.locutus.proto.Ng.ResponseData parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                input.readMessage(
+                    getResponseHeaderFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                input.readMessage(
+                    getLoadResponseFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 26: {
+                input.readMessage(
+                    getAllDepaturesResponseFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 26
+              case 34: {
+                input.readMessage(
+                    getPingResponseFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 34
+              case 42: {
+                input.readMessage(
+                    getErrorResponseFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 42
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (se.locutus.proto.Ng.ResponseData) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
+      private int bitField0_;
 
-      private se.locutus.proto.Ng.ResponseHeader responseHeader_ = null;
+      private se.locutus.proto.Ng.ResponseHeader responseHeader_;
       private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.proto.Ng.ResponseHeader, se.locutus.proto.Ng.ResponseHeader.Builder, se.locutus.proto.Ng.ResponseHeaderOrBuilder> responseHeaderBuilder_;
       /**
        * <code>.se.locutus.proto.ResponseHeader response_header = 1;</code>
+       * @return Whether the responseHeader field is set.
        */
       public boolean hasResponseHeader() {
-        return responseHeaderBuilder_ != null || responseHeader_ != null;
+        return ((bitField0_ & 0x00000001) != 0);
       }
       /**
        * <code>.se.locutus.proto.ResponseHeader response_header = 1;</code>
+       * @return The responseHeader.
        */
       public se.locutus.proto.Ng.ResponseHeader getResponseHeader() {
         if (responseHeaderBuilder_ == null) {
@@ -3347,11 +3393,11 @@ public final class Ng {
             throw new NullPointerException();
           }
           responseHeader_ = value;
-          onChanged();
         } else {
           responseHeaderBuilder_.setMessage(value);
         }
-
+        bitField0_ |= 0x00000001;
+        onChanged();
         return this;
       }
       /**
@@ -3361,11 +3407,11 @@ public final class Ng {
           se.locutus.proto.Ng.ResponseHeader.Builder builderForValue) {
         if (responseHeaderBuilder_ == null) {
           responseHeader_ = builderForValue.build();
-          onChanged();
         } else {
           responseHeaderBuilder_.setMessage(builderForValue.build());
         }
-
+        bitField0_ |= 0x00000001;
+        onChanged();
         return this;
       }
       /**
@@ -3373,38 +3419,40 @@ public final class Ng {
        */
       public Builder mergeResponseHeader(se.locutus.proto.Ng.ResponseHeader value) {
         if (responseHeaderBuilder_ == null) {
-          if (responseHeader_ != null) {
-            responseHeader_ =
-              se.locutus.proto.Ng.ResponseHeader.newBuilder(responseHeader_).mergeFrom(value).buildPartial();
+          if (((bitField0_ & 0x00000001) != 0) &&
+            responseHeader_ != null &&
+            responseHeader_ != se.locutus.proto.Ng.ResponseHeader.getDefaultInstance()) {
+            getResponseHeaderBuilder().mergeFrom(value);
           } else {
             responseHeader_ = value;
           }
-          onChanged();
         } else {
           responseHeaderBuilder_.mergeFrom(value);
         }
-
+        if (responseHeader_ != null) {
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
         return this;
       }
       /**
        * <code>.se.locutus.proto.ResponseHeader response_header = 1;</code>
        */
       public Builder clearResponseHeader() {
-        if (responseHeaderBuilder_ == null) {
-          responseHeader_ = null;
-          onChanged();
-        } else {
-          responseHeader_ = null;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        responseHeader_ = null;
+        if (responseHeaderBuilder_ != null) {
+          responseHeaderBuilder_.dispose();
           responseHeaderBuilder_ = null;
         }
-
+        onChanged();
         return this;
       }
       /**
        * <code>.se.locutus.proto.ResponseHeader response_header = 1;</code>
        */
       public se.locutus.proto.Ng.ResponseHeader.Builder getResponseHeaderBuilder() {
-        
+        bitField0_ |= 0x00000001;
         onChanged();
         return getResponseHeaderFieldBuilder().getBuilder();
       }
@@ -3436,7 +3484,7 @@ public final class Ng {
         return responseHeaderBuilder_;
       }
 
-      private se.locutus.proto.Ng.WidgetLoadResponseData loadResponse_ = null;
+      private se.locutus.proto.Ng.WidgetLoadResponseData loadResponse_;
       private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.proto.Ng.WidgetLoadResponseData, se.locutus.proto.Ng.WidgetLoadResponseData.Builder, se.locutus.proto.Ng.WidgetLoadResponseDataOrBuilder> loadResponseBuilder_;
       /**
@@ -3445,9 +3493,10 @@ public final class Ng {
        * </pre>
        *
        * <code>.se.locutus.proto.WidgetLoadResponseData load_response = 2;</code>
+       * @return Whether the loadResponse field is set.
        */
       public boolean hasLoadResponse() {
-        return loadResponseBuilder_ != null || loadResponse_ != null;
+        return ((bitField0_ & 0x00000002) != 0);
       }
       /**
        * <pre>
@@ -3455,6 +3504,7 @@ public final class Ng {
        * </pre>
        *
        * <code>.se.locutus.proto.WidgetLoadResponseData load_response = 2;</code>
+       * @return The loadResponse.
        */
       public se.locutus.proto.Ng.WidgetLoadResponseData getLoadResponse() {
         if (loadResponseBuilder_ == null) {
@@ -3476,11 +3526,11 @@ public final class Ng {
             throw new NullPointerException();
           }
           loadResponse_ = value;
-          onChanged();
         } else {
           loadResponseBuilder_.setMessage(value);
         }
-
+        bitField0_ |= 0x00000002;
+        onChanged();
         return this;
       }
       /**
@@ -3494,11 +3544,11 @@ public final class Ng {
           se.locutus.proto.Ng.WidgetLoadResponseData.Builder builderForValue) {
         if (loadResponseBuilder_ == null) {
           loadResponse_ = builderForValue.build();
-          onChanged();
         } else {
           loadResponseBuilder_.setMessage(builderForValue.build());
         }
-
+        bitField0_ |= 0x00000002;
+        onChanged();
         return this;
       }
       /**
@@ -3510,17 +3560,20 @@ public final class Ng {
        */
       public Builder mergeLoadResponse(se.locutus.proto.Ng.WidgetLoadResponseData value) {
         if (loadResponseBuilder_ == null) {
-          if (loadResponse_ != null) {
-            loadResponse_ =
-              se.locutus.proto.Ng.WidgetLoadResponseData.newBuilder(loadResponse_).mergeFrom(value).buildPartial();
+          if (((bitField0_ & 0x00000002) != 0) &&
+            loadResponse_ != null &&
+            loadResponse_ != se.locutus.proto.Ng.WidgetLoadResponseData.getDefaultInstance()) {
+            getLoadResponseBuilder().mergeFrom(value);
           } else {
             loadResponse_ = value;
           }
-          onChanged();
         } else {
           loadResponseBuilder_.mergeFrom(value);
         }
-
+        if (loadResponse_ != null) {
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
         return this;
       }
       /**
@@ -3531,14 +3584,13 @@ public final class Ng {
        * <code>.se.locutus.proto.WidgetLoadResponseData load_response = 2;</code>
        */
       public Builder clearLoadResponse() {
-        if (loadResponseBuilder_ == null) {
-          loadResponse_ = null;
-          onChanged();
-        } else {
-          loadResponse_ = null;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        loadResponse_ = null;
+        if (loadResponseBuilder_ != null) {
+          loadResponseBuilder_.dispose();
           loadResponseBuilder_ = null;
         }
-
+        onChanged();
         return this;
       }
       /**
@@ -3549,7 +3601,7 @@ public final class Ng {
        * <code>.se.locutus.proto.WidgetLoadResponseData load_response = 2;</code>
        */
       public se.locutus.proto.Ng.WidgetLoadResponseData.Builder getLoadResponseBuilder() {
-        
+        bitField0_ |= 0x00000002;
         onChanged();
         return getLoadResponseFieldBuilder().getBuilder();
       }
@@ -3589,7 +3641,7 @@ public final class Ng {
         return loadResponseBuilder_;
       }
 
-      private se.locutus.proto.Ng.AllDepaturesResponseData allDepaturesResponse_ = null;
+      private se.locutus.proto.Ng.AllDepaturesResponseData allDepaturesResponse_;
       private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.proto.Ng.AllDepaturesResponseData, se.locutus.proto.Ng.AllDepaturesResponseData.Builder, se.locutus.proto.Ng.AllDepaturesResponseDataOrBuilder> allDepaturesResponseBuilder_;
       /**
@@ -3598,9 +3650,10 @@ public final class Ng {
        * </pre>
        *
        * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
+       * @return Whether the allDepaturesResponse field is set.
        */
       public boolean hasAllDepaturesResponse() {
-        return allDepaturesResponseBuilder_ != null || allDepaturesResponse_ != null;
+        return ((bitField0_ & 0x00000004) != 0);
       }
       /**
        * <pre>
@@ -3608,6 +3661,7 @@ public final class Ng {
        * </pre>
        *
        * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
+       * @return The allDepaturesResponse.
        */
       public se.locutus.proto.Ng.AllDepaturesResponseData getAllDepaturesResponse() {
         if (allDepaturesResponseBuilder_ == null) {
@@ -3629,11 +3683,11 @@ public final class Ng {
             throw new NullPointerException();
           }
           allDepaturesResponse_ = value;
-          onChanged();
         } else {
           allDepaturesResponseBuilder_.setMessage(value);
         }
-
+        bitField0_ |= 0x00000004;
+        onChanged();
         return this;
       }
       /**
@@ -3647,11 +3701,11 @@ public final class Ng {
           se.locutus.proto.Ng.AllDepaturesResponseData.Builder builderForValue) {
         if (allDepaturesResponseBuilder_ == null) {
           allDepaturesResponse_ = builderForValue.build();
-          onChanged();
         } else {
           allDepaturesResponseBuilder_.setMessage(builderForValue.build());
         }
-
+        bitField0_ |= 0x00000004;
+        onChanged();
         return this;
       }
       /**
@@ -3663,17 +3717,20 @@ public final class Ng {
        */
       public Builder mergeAllDepaturesResponse(se.locutus.proto.Ng.AllDepaturesResponseData value) {
         if (allDepaturesResponseBuilder_ == null) {
-          if (allDepaturesResponse_ != null) {
-            allDepaturesResponse_ =
-              se.locutus.proto.Ng.AllDepaturesResponseData.newBuilder(allDepaturesResponse_).mergeFrom(value).buildPartial();
+          if (((bitField0_ & 0x00000004) != 0) &&
+            allDepaturesResponse_ != null &&
+            allDepaturesResponse_ != se.locutus.proto.Ng.AllDepaturesResponseData.getDefaultInstance()) {
+            getAllDepaturesResponseBuilder().mergeFrom(value);
           } else {
             allDepaturesResponse_ = value;
           }
-          onChanged();
         } else {
           allDepaturesResponseBuilder_.mergeFrom(value);
         }
-
+        if (allDepaturesResponse_ != null) {
+          bitField0_ |= 0x00000004;
+          onChanged();
+        }
         return this;
       }
       /**
@@ -3684,14 +3741,13 @@ public final class Ng {
        * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
        */
       public Builder clearAllDepaturesResponse() {
-        if (allDepaturesResponseBuilder_ == null) {
-          allDepaturesResponse_ = null;
-          onChanged();
-        } else {
-          allDepaturesResponse_ = null;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        allDepaturesResponse_ = null;
+        if (allDepaturesResponseBuilder_ != null) {
+          allDepaturesResponseBuilder_.dispose();
           allDepaturesResponseBuilder_ = null;
         }
-
+        onChanged();
         return this;
       }
       /**
@@ -3702,7 +3758,7 @@ public final class Ng {
        * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
        */
       public se.locutus.proto.Ng.AllDepaturesResponseData.Builder getAllDepaturesResponseBuilder() {
-        
+        bitField0_ |= 0x00000004;
         onChanged();
         return getAllDepaturesResponseFieldBuilder().getBuilder();
       }
@@ -3742,7 +3798,7 @@ public final class Ng {
         return allDepaturesResponseBuilder_;
       }
 
-      private se.locutus.proto.Ng.PingRequestResponse pingResponse_ = null;
+      private se.locutus.proto.Ng.PingRequestResponse pingResponse_;
       private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.proto.Ng.PingRequestResponse, se.locutus.proto.Ng.PingRequestResponse.Builder, se.locutus.proto.Ng.PingRequestResponseOrBuilder> pingResponseBuilder_;
       /**
@@ -3751,9 +3807,10 @@ public final class Ng {
        * </pre>
        *
        * <code>.se.locutus.proto.PingRequestResponse ping_response = 4;</code>
+       * @return Whether the pingResponse field is set.
        */
       public boolean hasPingResponse() {
-        return pingResponseBuilder_ != null || pingResponse_ != null;
+        return ((bitField0_ & 0x00000008) != 0);
       }
       /**
        * <pre>
@@ -3761,6 +3818,7 @@ public final class Ng {
        * </pre>
        *
        * <code>.se.locutus.proto.PingRequestResponse ping_response = 4;</code>
+       * @return The pingResponse.
        */
       public se.locutus.proto.Ng.PingRequestResponse getPingResponse() {
         if (pingResponseBuilder_ == null) {
@@ -3782,11 +3840,11 @@ public final class Ng {
             throw new NullPointerException();
           }
           pingResponse_ = value;
-          onChanged();
         } else {
           pingResponseBuilder_.setMessage(value);
         }
-
+        bitField0_ |= 0x00000008;
+        onChanged();
         return this;
       }
       /**
@@ -3800,11 +3858,11 @@ public final class Ng {
           se.locutus.proto.Ng.PingRequestResponse.Builder builderForValue) {
         if (pingResponseBuilder_ == null) {
           pingResponse_ = builderForValue.build();
-          onChanged();
         } else {
           pingResponseBuilder_.setMessage(builderForValue.build());
         }
-
+        bitField0_ |= 0x00000008;
+        onChanged();
         return this;
       }
       /**
@@ -3816,17 +3874,20 @@ public final class Ng {
        */
       public Builder mergePingResponse(se.locutus.proto.Ng.PingRequestResponse value) {
         if (pingResponseBuilder_ == null) {
-          if (pingResponse_ != null) {
-            pingResponse_ =
-              se.locutus.proto.Ng.PingRequestResponse.newBuilder(pingResponse_).mergeFrom(value).buildPartial();
+          if (((bitField0_ & 0x00000008) != 0) &&
+            pingResponse_ != null &&
+            pingResponse_ != se.locutus.proto.Ng.PingRequestResponse.getDefaultInstance()) {
+            getPingResponseBuilder().mergeFrom(value);
           } else {
             pingResponse_ = value;
           }
-          onChanged();
         } else {
           pingResponseBuilder_.mergeFrom(value);
         }
-
+        if (pingResponse_ != null) {
+          bitField0_ |= 0x00000008;
+          onChanged();
+        }
         return this;
       }
       /**
@@ -3837,14 +3898,13 @@ public final class Ng {
        * <code>.se.locutus.proto.PingRequestResponse ping_response = 4;</code>
        */
       public Builder clearPingResponse() {
-        if (pingResponseBuilder_ == null) {
-          pingResponse_ = null;
-          onChanged();
-        } else {
-          pingResponse_ = null;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        pingResponse_ = null;
+        if (pingResponseBuilder_ != null) {
+          pingResponseBuilder_.dispose();
           pingResponseBuilder_ = null;
         }
-
+        onChanged();
         return this;
       }
       /**
@@ -3855,7 +3915,7 @@ public final class Ng {
        * <code>.se.locutus.proto.PingRequestResponse ping_response = 4;</code>
        */
       public se.locutus.proto.Ng.PingRequestResponse.Builder getPingResponseBuilder() {
-        
+        bitField0_ |= 0x00000008;
         onChanged();
         return getPingResponseFieldBuilder().getBuilder();
       }
@@ -3895,7 +3955,7 @@ public final class Ng {
         return pingResponseBuilder_;
       }
 
-      private se.locutus.proto.Ng.LoadErrorResponse errorResponse_ = null;
+      private se.locutus.proto.Ng.LoadErrorResponse errorResponse_;
       private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.proto.Ng.LoadErrorResponse, se.locutus.proto.Ng.LoadErrorResponse.Builder, se.locutus.proto.Ng.LoadErrorResponseOrBuilder> errorResponseBuilder_;
       /**
@@ -3904,9 +3964,10 @@ public final class Ng {
        * </pre>
        *
        * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
+       * @return Whether the errorResponse field is set.
        */
       public boolean hasErrorResponse() {
-        return errorResponseBuilder_ != null || errorResponse_ != null;
+        return ((bitField0_ & 0x00000010) != 0);
       }
       /**
        * <pre>
@@ -3914,6 +3975,7 @@ public final class Ng {
        * </pre>
        *
        * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
+       * @return The errorResponse.
        */
       public se.locutus.proto.Ng.LoadErrorResponse getErrorResponse() {
         if (errorResponseBuilder_ == null) {
@@ -3935,11 +3997,11 @@ public final class Ng {
             throw new NullPointerException();
           }
           errorResponse_ = value;
-          onChanged();
         } else {
           errorResponseBuilder_.setMessage(value);
         }
-
+        bitField0_ |= 0x00000010;
+        onChanged();
         return this;
       }
       /**
@@ -3953,11 +4015,11 @@ public final class Ng {
           se.locutus.proto.Ng.LoadErrorResponse.Builder builderForValue) {
         if (errorResponseBuilder_ == null) {
           errorResponse_ = builderForValue.build();
-          onChanged();
         } else {
           errorResponseBuilder_.setMessage(builderForValue.build());
         }
-
+        bitField0_ |= 0x00000010;
+        onChanged();
         return this;
       }
       /**
@@ -3969,17 +4031,20 @@ public final class Ng {
        */
       public Builder mergeErrorResponse(se.locutus.proto.Ng.LoadErrorResponse value) {
         if (errorResponseBuilder_ == null) {
-          if (errorResponse_ != null) {
-            errorResponse_ =
-              se.locutus.proto.Ng.LoadErrorResponse.newBuilder(errorResponse_).mergeFrom(value).buildPartial();
+          if (((bitField0_ & 0x00000010) != 0) &&
+            errorResponse_ != null &&
+            errorResponse_ != se.locutus.proto.Ng.LoadErrorResponse.getDefaultInstance()) {
+            getErrorResponseBuilder().mergeFrom(value);
           } else {
             errorResponse_ = value;
           }
-          onChanged();
         } else {
           errorResponseBuilder_.mergeFrom(value);
         }
-
+        if (errorResponse_ != null) {
+          bitField0_ |= 0x00000010;
+          onChanged();
+        }
         return this;
       }
       /**
@@ -3990,14 +4055,13 @@ public final class Ng {
        * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
        */
       public Builder clearErrorResponse() {
-        if (errorResponseBuilder_ == null) {
-          errorResponse_ = null;
-          onChanged();
-        } else {
-          errorResponse_ = null;
+        bitField0_ = (bitField0_ & ~0x00000010);
+        errorResponse_ = null;
+        if (errorResponseBuilder_ != null) {
+          errorResponseBuilder_.dispose();
           errorResponseBuilder_ = null;
         }
-
+        onChanged();
         return this;
       }
       /**
@@ -4008,7 +4072,7 @@ public final class Ng {
        * <code>.se.locutus.proto.LoadErrorResponse error_response = 5;</code>
        */
       public se.locutus.proto.Ng.LoadErrorResponse.Builder getErrorResponseBuilder() {
-        
+        bitField0_ |= 0x00000010;
         onChanged();
         return getErrorResponseFieldBuilder().getBuilder();
       }
@@ -4050,7 +4114,7 @@ public final class Ng {
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFieldsProto3(unknownFields);
+        return super.setUnknownFields(unknownFields);
       }
 
       @java.lang.Override
@@ -4080,7 +4144,18 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new ResponseData(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -4110,6 +4185,7 @@ public final class Ng {
      * </pre>
      *
      * <code>string line1 = 1;</code>
+     * @return The line1.
      */
     java.lang.String getLine1();
     /**
@@ -4118,6 +4194,7 @@ public final class Ng {
      * </pre>
      *
      * <code>string line1 = 1;</code>
+     * @return The bytes for line1.
      */
     com.google.protobuf.ByteString
         getLine1Bytes();
@@ -4128,6 +4205,7 @@ public final class Ng {
      * </pre>
      *
      * <code>string line2 = 2;</code>
+     * @return The line2.
      */
     java.lang.String getLine2();
     /**
@@ -4136,6 +4214,7 @@ public final class Ng {
      * </pre>
      *
      * <code>string line2 = 2;</code>
+     * @return The bytes for line2.
      */
     com.google.protobuf.ByteString
         getLine2Bytes();
@@ -4146,6 +4225,7 @@ public final class Ng {
      * </pre>
      *
      * <code>string minutes = 3;</code>
+     * @return The minutes.
      */
     java.lang.String getMinutes();
     /**
@@ -4154,6 +4234,7 @@ public final class Ng {
      * </pre>
      *
      * <code>string minutes = 3;</code>
+     * @return The bytes for minutes.
      */
     com.google.protobuf.ByteString
         getMinutesBytes();
@@ -4164,6 +4245,7 @@ public final class Ng {
      * </pre>
      *
      * <code>int32 seconds = 4;</code>
+     * @return The seconds.
      */
     int getSeconds();
 
@@ -4173,6 +4255,7 @@ public final class Ng {
      * </pre>
      *
      * <code>int32 color = 5;</code>
+     * @return The color.
      */
     int getColor();
 
@@ -4182,6 +4265,7 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.NgTrafficType traffic_type = 6;</code>
+     * @return The enum numeric value on the wire for trafficType.
      */
     int getTrafficTypeValue();
     /**
@@ -4190,6 +4274,7 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.NgTrafficType traffic_type = 6;</code>
+     * @return The trafficType.
      */
     se.locutus.proto.Ng.NgTrafficType getTrafficType();
 
@@ -4199,6 +4284,7 @@ public final class Ng {
      * </pre>
      *
      * <code>string idle_message = 7;</code>
+     * @return The idleMessage.
      */
     java.lang.String getIdleMessage();
     /**
@@ -4207,6 +4293,7 @@ public final class Ng {
      * </pre>
      *
      * <code>string idle_message = 7;</code>
+     * @return The bytes for idleMessage.
      */
     com.google.protobuf.ByteString
         getIdleMessageBytes();
@@ -4217,6 +4304,7 @@ public final class Ng {
      * </pre>
      *
      * <code>string url = 8;</code>
+     * @return The url.
      */
     java.lang.String getUrl();
     /**
@@ -4225,6 +4313,7 @@ public final class Ng {
      * </pre>
      *
      * <code>string url = 8;</code>
+     * @return The bytes for url.
      */
     com.google.protobuf.ByteString
         getUrlBytes();
@@ -4236,7 +4325,7 @@ public final class Ng {
    *
    * Protobuf type {@code se.locutus.proto.WidgetLoadResponseData}
    */
-  public  static final class WidgetLoadResponseData extends
+  public static final class WidgetLoadResponseData extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:se.locutus.proto.WidgetLoadResponseData)
       WidgetLoadResponseDataOrBuilder {
@@ -4249,102 +4338,18 @@ public final class Ng {
       line1_ = "";
       line2_ = "";
       minutes_ = "";
-      seconds_ = 0;
-      color_ = 0;
       trafficType_ = 0;
       idleMessage_ = "";
       url_ = "";
     }
 
     @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
-      return this.unknownFields;
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new WidgetLoadResponseData();
     }
-    private WidgetLoadResponseData(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              java.lang.String s = input.readStringRequireUtf8();
 
-              line1_ = s;
-              break;
-            }
-            case 18: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              line2_ = s;
-              break;
-            }
-            case 26: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              minutes_ = s;
-              break;
-            }
-            case 32: {
-
-              seconds_ = input.readInt32();
-              break;
-            }
-            case 40: {
-
-              color_ = input.readInt32();
-              break;
-            }
-            case 48: {
-              int rawValue = input.readEnum();
-
-              trafficType_ = rawValue;
-              break;
-            }
-            case 58: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              idleMessage_ = s;
-              break;
-            }
-            case 66: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              url_ = s;
-              break;
-            }
-            default: {
-              if (!parseUnknownFieldProto3(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return se.locutus.proto.Ng.internal_static_se_locutus_proto_WidgetLoadResponseData_descriptor;
@@ -4359,14 +4364,17 @@ public final class Ng {
     }
 
     public static final int LINE1_FIELD_NUMBER = 1;
-    private volatile java.lang.Object line1_;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object line1_ = "";
     /**
      * <pre>
      * What to put in line1.
      * </pre>
      *
      * <code>string line1 = 1;</code>
+     * @return The line1.
      */
+    @java.lang.Override
     public java.lang.String getLine1() {
       java.lang.Object ref = line1_;
       if (ref instanceof java.lang.String) {
@@ -4385,7 +4393,9 @@ public final class Ng {
      * </pre>
      *
      * <code>string line1 = 1;</code>
+     * @return The bytes for line1.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getLine1Bytes() {
       java.lang.Object ref = line1_;
@@ -4401,14 +4411,17 @@ public final class Ng {
     }
 
     public static final int LINE2_FIELD_NUMBER = 2;
-    private volatile java.lang.Object line2_;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object line2_ = "";
     /**
      * <pre>
      * What to put in line2.
      * </pre>
      *
      * <code>string line2 = 2;</code>
+     * @return The line2.
      */
+    @java.lang.Override
     public java.lang.String getLine2() {
       java.lang.Object ref = line2_;
       if (ref instanceof java.lang.String) {
@@ -4427,7 +4440,9 @@ public final class Ng {
      * </pre>
      *
      * <code>string line2 = 2;</code>
+     * @return The bytes for line2.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getLine2Bytes() {
       java.lang.Object ref = line2_;
@@ -4443,14 +4458,17 @@ public final class Ng {
     }
 
     public static final int MINUTES_FIELD_NUMBER = 3;
-    private volatile java.lang.Object minutes_;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object minutes_ = "";
     /**
      * <pre>
      * Minutes in the form of "x min", might have a "." indicating data isn't realtime.
      * </pre>
      *
      * <code>string minutes = 3;</code>
+     * @return The minutes.
      */
+    @java.lang.Override
     public java.lang.String getMinutes() {
       java.lang.Object ref = minutes_;
       if (ref instanceof java.lang.String) {
@@ -4469,7 +4487,9 @@ public final class Ng {
      * </pre>
      *
      * <code>string minutes = 3;</code>
+     * @return The bytes for minutes.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getMinutesBytes() {
       java.lang.Object ref = minutes_;
@@ -4485,41 +4505,46 @@ public final class Ng {
     }
 
     public static final int SECONDS_FIELD_NUMBER = 4;
-    private int seconds_;
+    private int seconds_ = 0;
     /**
      * <pre>
      * If realtime we include seconds to departure.
      * </pre>
      *
      * <code>int32 seconds = 4;</code>
+     * @return The seconds.
      */
+    @java.lang.Override
     public int getSeconds() {
       return seconds_;
     }
 
     public static final int COLOR_FIELD_NUMBER = 5;
-    private int color_;
+    private int color_ = 0;
     /**
      * <pre>
      * Color representing this departure.
      * </pre>
      *
      * <code>int32 color = 5;</code>
+     * @return The color.
      */
+    @java.lang.Override
     public int getColor() {
       return color_;
     }
 
     public static final int TRAFFIC_TYPE_FIELD_NUMBER = 6;
-    private int trafficType_;
+    private int trafficType_ = 0;
     /**
      * <pre>
      * Traffic type for the line1 departure.
      * </pre>
      *
      * <code>.se.locutus.proto.NgTrafficType traffic_type = 6;</code>
+     * @return The enum numeric value on the wire for trafficType.
      */
-    public int getTrafficTypeValue() {
+    @java.lang.Override public int getTrafficTypeValue() {
       return trafficType_;
     }
     /**
@@ -4528,22 +4553,25 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.NgTrafficType traffic_type = 6;</code>
+     * @return The trafficType.
      */
-    public se.locutus.proto.Ng.NgTrafficType getTrafficType() {
-      @SuppressWarnings("deprecation")
-      se.locutus.proto.Ng.NgTrafficType result = se.locutus.proto.Ng.NgTrafficType.valueOf(trafficType_);
+    @java.lang.Override public se.locutus.proto.Ng.NgTrafficType getTrafficType() {
+      se.locutus.proto.Ng.NgTrafficType result = se.locutus.proto.Ng.NgTrafficType.forNumber(trafficType_);
       return result == null ? se.locutus.proto.Ng.NgTrafficType.UNRECOGNIZED : result;
     }
 
     public static final int IDLE_MESSAGE_FIELD_NUMBER = 7;
-    private volatile java.lang.Object idleMessage_;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object idleMessage_ = "";
     /**
      * <pre>
      * What the widget should show when idle, at line 2.
      * </pre>
      *
      * <code>string idle_message = 7;</code>
+     * @return The idleMessage.
      */
+    @java.lang.Override
     public java.lang.String getIdleMessage() {
       java.lang.Object ref = idleMessage_;
       if (ref instanceof java.lang.String) {
@@ -4562,7 +4590,9 @@ public final class Ng {
      * </pre>
      *
      * <code>string idle_message = 7;</code>
+     * @return The bytes for idleMessage.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getIdleMessageBytes() {
       java.lang.Object ref = idleMessage_;
@@ -4578,14 +4608,17 @@ public final class Ng {
     }
 
     public static final int URL_FIELD_NUMBER = 8;
-    private volatile java.lang.Object url_;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object url_ = "";
     /**
      * <pre>
      * URL with information that opens when line2 is touched.
      * </pre>
      *
      * <code>string url = 8;</code>
+     * @return The url.
      */
+    @java.lang.Override
     public java.lang.String getUrl() {
       java.lang.Object ref = url_;
       if (ref instanceof java.lang.String) {
@@ -4604,7 +4637,9 @@ public final class Ng {
      * </pre>
      *
      * <code>string url = 8;</code>
+     * @return The bytes for url.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getUrlBytes() {
       java.lang.Object ref = url_;
@@ -4633,13 +4668,13 @@ public final class Ng {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (!getLine1Bytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(line1_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, line1_);
       }
-      if (!getLine2Bytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(line2_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 2, line2_);
       }
-      if (!getMinutesBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(minutes_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 3, minutes_);
       }
       if (seconds_ != 0) {
@@ -4651,13 +4686,13 @@ public final class Ng {
       if (trafficType_ != se.locutus.proto.Ng.NgTrafficType.UNKNOWN_TRAFFIC_TYPE.getNumber()) {
         output.writeEnum(6, trafficType_);
       }
-      if (!getIdleMessageBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(idleMessage_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 7, idleMessage_);
       }
-      if (!getUrlBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(url_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 8, url_);
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -4666,13 +4701,13 @@ public final class Ng {
       if (size != -1) return size;
 
       size = 0;
-      if (!getLine1Bytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(line1_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, line1_);
       }
-      if (!getLine2Bytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(line2_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, line2_);
       }
-      if (!getMinutesBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(minutes_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(3, minutes_);
       }
       if (seconds_ != 0) {
@@ -4687,13 +4722,13 @@ public final class Ng {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(6, trafficType_);
       }
-      if (!getIdleMessageBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(idleMessage_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(7, idleMessage_);
       }
-      if (!getUrlBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(url_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(8, url_);
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -4708,24 +4743,23 @@ public final class Ng {
       }
       se.locutus.proto.Ng.WidgetLoadResponseData other = (se.locutus.proto.Ng.WidgetLoadResponseData) obj;
 
-      boolean result = true;
-      result = result && getLine1()
-          .equals(other.getLine1());
-      result = result && getLine2()
-          .equals(other.getLine2());
-      result = result && getMinutes()
-          .equals(other.getMinutes());
-      result = result && (getSeconds()
-          == other.getSeconds());
-      result = result && (getColor()
-          == other.getColor());
-      result = result && trafficType_ == other.trafficType_;
-      result = result && getIdleMessage()
-          .equals(other.getIdleMessage());
-      result = result && getUrl()
-          .equals(other.getUrl());
-      result = result && unknownFields.equals(other.unknownFields);
-      return result;
+      if (!getLine1()
+          .equals(other.getLine1())) return false;
+      if (!getLine2()
+          .equals(other.getLine2())) return false;
+      if (!getMinutes()
+          .equals(other.getMinutes())) return false;
+      if (getSeconds()
+          != other.getSeconds()) return false;
+      if (getColor()
+          != other.getColor()) return false;
+      if (trafficType_ != other.trafficType_) return false;
+      if (!getIdleMessage()
+          .equals(other.getIdleMessage())) return false;
+      if (!getUrl()
+          .equals(other.getUrl())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
     }
 
     @java.lang.Override
@@ -4751,7 +4785,7 @@ public final class Ng {
       hash = (53 * hash) + getIdleMessage().hashCode();
       hash = (37 * hash) + URL_FIELD_NUMBER;
       hash = (53 * hash) + getUrl().hashCode();
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -4800,11 +4834,13 @@ public final class Ng {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
+
     public static se.locutus.proto.Ng.WidgetLoadResponseData parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input);
     }
+
     public static se.locutus.proto.Ng.WidgetLoadResponseData parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -4872,38 +4908,26 @@ public final class Ng {
 
       // Construct using se.locutus.proto.Ng.WidgetLoadResponseData.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
+        bitField0_ = 0;
         line1_ = "";
-
         line2_ = "";
-
         minutes_ = "";
-
         seconds_ = 0;
-
         color_ = 0;
-
         trafficType_ = 0;
-
         idleMessage_ = "";
-
         url_ = "";
-
         return this;
       }
 
@@ -4930,49 +4954,70 @@ public final class Ng {
       @java.lang.Override
       public se.locutus.proto.Ng.WidgetLoadResponseData buildPartial() {
         se.locutus.proto.Ng.WidgetLoadResponseData result = new se.locutus.proto.Ng.WidgetLoadResponseData(this);
-        result.line1_ = line1_;
-        result.line2_ = line2_;
-        result.minutes_ = minutes_;
-        result.seconds_ = seconds_;
-        result.color_ = color_;
-        result.trafficType_ = trafficType_;
-        result.idleMessage_ = idleMessage_;
-        result.url_ = url_;
+        if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
       }
 
+      private void buildPartial0(se.locutus.proto.Ng.WidgetLoadResponseData result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.line1_ = line1_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.line2_ = line2_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.minutes_ = minutes_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.seconds_ = seconds_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.color_ = color_;
+        }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          result.trafficType_ = trafficType_;
+        }
+        if (((from_bitField0_ & 0x00000040) != 0)) {
+          result.idleMessage_ = idleMessage_;
+        }
+        if (((from_bitField0_ & 0x00000080) != 0)) {
+          result.url_ = url_;
+        }
+      }
+
       @java.lang.Override
       public Builder clone() {
-        return (Builder) super.clone();
+        return super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.setField(field, value);
+        return super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return (Builder) super.clearField(field);
+        return super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return (Builder) super.clearOneof(oneof);
+        return super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return (Builder) super.setRepeatedField(field, index, value);
+        return super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.addRepeatedField(field, value);
+        return super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -4988,14 +5033,17 @@ public final class Ng {
         if (other == se.locutus.proto.Ng.WidgetLoadResponseData.getDefaultInstance()) return this;
         if (!other.getLine1().isEmpty()) {
           line1_ = other.line1_;
+          bitField0_ |= 0x00000001;
           onChanged();
         }
         if (!other.getLine2().isEmpty()) {
           line2_ = other.line2_;
+          bitField0_ |= 0x00000002;
           onChanged();
         }
         if (!other.getMinutes().isEmpty()) {
           minutes_ = other.minutes_;
+          bitField0_ |= 0x00000004;
           onChanged();
         }
         if (other.getSeconds() != 0) {
@@ -5009,13 +5057,15 @@ public final class Ng {
         }
         if (!other.getIdleMessage().isEmpty()) {
           idleMessage_ = other.idleMessage_;
+          bitField0_ |= 0x00000040;
           onChanged();
         }
         if (!other.getUrl().isEmpty()) {
           url_ = other.url_;
+          bitField0_ |= 0x00000080;
           onChanged();
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -5030,19 +5080,73 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        se.locutus.proto.Ng.WidgetLoadResponseData parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                line1_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                line2_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 26: {
+                minutes_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 26
+              case 32: {
+                seconds_ = input.readInt32();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 32
+              case 40: {
+                color_ = input.readInt32();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 40
+              case 48: {
+                trafficType_ = input.readEnum();
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 48
+              case 58: {
+                idleMessage_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000040;
+                break;
+              } // case 58
+              case 66: {
+                url_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000080;
+                break;
+              } // case 66
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (se.locutus.proto.Ng.WidgetLoadResponseData) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
+      private int bitField0_;
 
       private java.lang.Object line1_ = "";
       /**
@@ -5051,6 +5155,7 @@ public final class Ng {
        * </pre>
        *
        * <code>string line1 = 1;</code>
+       * @return The line1.
        */
       public java.lang.String getLine1() {
         java.lang.Object ref = line1_;
@@ -5070,6 +5175,7 @@ public final class Ng {
        * </pre>
        *
        * <code>string line1 = 1;</code>
+       * @return The bytes for line1.
        */
       public com.google.protobuf.ByteString
           getLine1Bytes() {
@@ -5090,14 +5196,14 @@ public final class Ng {
        * </pre>
        *
        * <code>string line1 = 1;</code>
+       * @param value The line1 to set.
+       * @return This builder for chaining.
        */
       public Builder setLine1(
           java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  
+        if (value == null) { throw new NullPointerException(); }
         line1_ = value;
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
@@ -5107,10 +5213,11 @@ public final class Ng {
        * </pre>
        *
        * <code>string line1 = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearLine1() {
-        
         line1_ = getDefaultInstance().getLine1();
+        bitField0_ = (bitField0_ & ~0x00000001);
         onChanged();
         return this;
       }
@@ -5120,15 +5227,15 @@ public final class Ng {
        * </pre>
        *
        * <code>string line1 = 1;</code>
+       * @param value The bytes for line1 to set.
+       * @return This builder for chaining.
        */
       public Builder setLine1Bytes(
           com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
-        
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
         line1_ = value;
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
@@ -5140,6 +5247,7 @@ public final class Ng {
        * </pre>
        *
        * <code>string line2 = 2;</code>
+       * @return The line2.
        */
       public java.lang.String getLine2() {
         java.lang.Object ref = line2_;
@@ -5159,6 +5267,7 @@ public final class Ng {
        * </pre>
        *
        * <code>string line2 = 2;</code>
+       * @return The bytes for line2.
        */
       public com.google.protobuf.ByteString
           getLine2Bytes() {
@@ -5179,14 +5288,14 @@ public final class Ng {
        * </pre>
        *
        * <code>string line2 = 2;</code>
+       * @param value The line2 to set.
+       * @return This builder for chaining.
        */
       public Builder setLine2(
           java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  
+        if (value == null) { throw new NullPointerException(); }
         line2_ = value;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
@@ -5196,10 +5305,11 @@ public final class Ng {
        * </pre>
        *
        * <code>string line2 = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearLine2() {
-        
         line2_ = getDefaultInstance().getLine2();
+        bitField0_ = (bitField0_ & ~0x00000002);
         onChanged();
         return this;
       }
@@ -5209,15 +5319,15 @@ public final class Ng {
        * </pre>
        *
        * <code>string line2 = 2;</code>
+       * @param value The bytes for line2 to set.
+       * @return This builder for chaining.
        */
       public Builder setLine2Bytes(
           com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
-        
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
         line2_ = value;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
@@ -5229,6 +5339,7 @@ public final class Ng {
        * </pre>
        *
        * <code>string minutes = 3;</code>
+       * @return The minutes.
        */
       public java.lang.String getMinutes() {
         java.lang.Object ref = minutes_;
@@ -5248,6 +5359,7 @@ public final class Ng {
        * </pre>
        *
        * <code>string minutes = 3;</code>
+       * @return The bytes for minutes.
        */
       public com.google.protobuf.ByteString
           getMinutesBytes() {
@@ -5268,14 +5380,14 @@ public final class Ng {
        * </pre>
        *
        * <code>string minutes = 3;</code>
+       * @param value The minutes to set.
+       * @return This builder for chaining.
        */
       public Builder setMinutes(
           java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  
+        if (value == null) { throw new NullPointerException(); }
         minutes_ = value;
+        bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
@@ -5285,10 +5397,11 @@ public final class Ng {
        * </pre>
        *
        * <code>string minutes = 3;</code>
+       * @return This builder for chaining.
        */
       public Builder clearMinutes() {
-        
         minutes_ = getDefaultInstance().getMinutes();
+        bitField0_ = (bitField0_ & ~0x00000004);
         onChanged();
         return this;
       }
@@ -5298,15 +5411,15 @@ public final class Ng {
        * </pre>
        *
        * <code>string minutes = 3;</code>
+       * @param value The bytes for minutes to set.
+       * @return This builder for chaining.
        */
       public Builder setMinutesBytes(
           com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
-        
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
         minutes_ = value;
+        bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
@@ -5318,7 +5431,9 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 seconds = 4;</code>
+       * @return The seconds.
        */
+      @java.lang.Override
       public int getSeconds() {
         return seconds_;
       }
@@ -5328,10 +5443,13 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 seconds = 4;</code>
+       * @param value The seconds to set.
+       * @return This builder for chaining.
        */
       public Builder setSeconds(int value) {
-        
+
         seconds_ = value;
+        bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
@@ -5341,9 +5459,10 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 seconds = 4;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSeconds() {
-        
+        bitField0_ = (bitField0_ & ~0x00000008);
         seconds_ = 0;
         onChanged();
         return this;
@@ -5356,7 +5475,9 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 color = 5;</code>
+       * @return The color.
        */
+      @java.lang.Override
       public int getColor() {
         return color_;
       }
@@ -5366,10 +5487,13 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 color = 5;</code>
+       * @param value The color to set.
+       * @return This builder for chaining.
        */
       public Builder setColor(int value) {
-        
+
         color_ = value;
+        bitField0_ |= 0x00000010;
         onChanged();
         return this;
       }
@@ -5379,9 +5503,10 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 color = 5;</code>
+       * @return This builder for chaining.
        */
       public Builder clearColor() {
-        
+        bitField0_ = (bitField0_ & ~0x00000010);
         color_ = 0;
         onChanged();
         return this;
@@ -5394,8 +5519,9 @@ public final class Ng {
        * </pre>
        *
        * <code>.se.locutus.proto.NgTrafficType traffic_type = 6;</code>
+       * @return The enum numeric value on the wire for trafficType.
        */
-      public int getTrafficTypeValue() {
+      @java.lang.Override public int getTrafficTypeValue() {
         return trafficType_;
       }
       /**
@@ -5404,9 +5530,12 @@ public final class Ng {
        * </pre>
        *
        * <code>.se.locutus.proto.NgTrafficType traffic_type = 6;</code>
+       * @param value The enum numeric value on the wire for trafficType to set.
+       * @return This builder for chaining.
        */
       public Builder setTrafficTypeValue(int value) {
         trafficType_ = value;
+        bitField0_ |= 0x00000020;
         onChanged();
         return this;
       }
@@ -5416,10 +5545,11 @@ public final class Ng {
        * </pre>
        *
        * <code>.se.locutus.proto.NgTrafficType traffic_type = 6;</code>
+       * @return The trafficType.
        */
+      @java.lang.Override
       public se.locutus.proto.Ng.NgTrafficType getTrafficType() {
-        @SuppressWarnings("deprecation")
-        se.locutus.proto.Ng.NgTrafficType result = se.locutus.proto.Ng.NgTrafficType.valueOf(trafficType_);
+        se.locutus.proto.Ng.NgTrafficType result = se.locutus.proto.Ng.NgTrafficType.forNumber(trafficType_);
         return result == null ? se.locutus.proto.Ng.NgTrafficType.UNRECOGNIZED : result;
       }
       /**
@@ -5428,12 +5558,14 @@ public final class Ng {
        * </pre>
        *
        * <code>.se.locutus.proto.NgTrafficType traffic_type = 6;</code>
+       * @param value The trafficType to set.
+       * @return This builder for chaining.
        */
       public Builder setTrafficType(se.locutus.proto.Ng.NgTrafficType value) {
         if (value == null) {
           throw new NullPointerException();
         }
-        
+        bitField0_ |= 0x00000020;
         trafficType_ = value.getNumber();
         onChanged();
         return this;
@@ -5444,9 +5576,10 @@ public final class Ng {
        * </pre>
        *
        * <code>.se.locutus.proto.NgTrafficType traffic_type = 6;</code>
+       * @return This builder for chaining.
        */
       public Builder clearTrafficType() {
-        
+        bitField0_ = (bitField0_ & ~0x00000020);
         trafficType_ = 0;
         onChanged();
         return this;
@@ -5459,6 +5592,7 @@ public final class Ng {
        * </pre>
        *
        * <code>string idle_message = 7;</code>
+       * @return The idleMessage.
        */
       public java.lang.String getIdleMessage() {
         java.lang.Object ref = idleMessage_;
@@ -5478,6 +5612,7 @@ public final class Ng {
        * </pre>
        *
        * <code>string idle_message = 7;</code>
+       * @return The bytes for idleMessage.
        */
       public com.google.protobuf.ByteString
           getIdleMessageBytes() {
@@ -5498,14 +5633,14 @@ public final class Ng {
        * </pre>
        *
        * <code>string idle_message = 7;</code>
+       * @param value The idleMessage to set.
+       * @return This builder for chaining.
        */
       public Builder setIdleMessage(
           java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  
+        if (value == null) { throw new NullPointerException(); }
         idleMessage_ = value;
+        bitField0_ |= 0x00000040;
         onChanged();
         return this;
       }
@@ -5515,10 +5650,11 @@ public final class Ng {
        * </pre>
        *
        * <code>string idle_message = 7;</code>
+       * @return This builder for chaining.
        */
       public Builder clearIdleMessage() {
-        
         idleMessage_ = getDefaultInstance().getIdleMessage();
+        bitField0_ = (bitField0_ & ~0x00000040);
         onChanged();
         return this;
       }
@@ -5528,15 +5664,15 @@ public final class Ng {
        * </pre>
        *
        * <code>string idle_message = 7;</code>
+       * @param value The bytes for idleMessage to set.
+       * @return This builder for chaining.
        */
       public Builder setIdleMessageBytes(
           com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
-        
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
         idleMessage_ = value;
+        bitField0_ |= 0x00000040;
         onChanged();
         return this;
       }
@@ -5548,6 +5684,7 @@ public final class Ng {
        * </pre>
        *
        * <code>string url = 8;</code>
+       * @return The url.
        */
       public java.lang.String getUrl() {
         java.lang.Object ref = url_;
@@ -5567,6 +5704,7 @@ public final class Ng {
        * </pre>
        *
        * <code>string url = 8;</code>
+       * @return The bytes for url.
        */
       public com.google.protobuf.ByteString
           getUrlBytes() {
@@ -5587,14 +5725,14 @@ public final class Ng {
        * </pre>
        *
        * <code>string url = 8;</code>
+       * @param value The url to set.
+       * @return This builder for chaining.
        */
       public Builder setUrl(
           java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  
+        if (value == null) { throw new NullPointerException(); }
         url_ = value;
+        bitField0_ |= 0x00000080;
         onChanged();
         return this;
       }
@@ -5604,10 +5742,11 @@ public final class Ng {
        * </pre>
        *
        * <code>string url = 8;</code>
+       * @return This builder for chaining.
        */
       public Builder clearUrl() {
-        
         url_ = getDefaultInstance().getUrl();
+        bitField0_ = (bitField0_ & ~0x00000080);
         onChanged();
         return this;
       }
@@ -5617,22 +5756,22 @@ public final class Ng {
        * </pre>
        *
        * <code>string url = 8;</code>
+       * @param value The bytes for url to set.
+       * @return This builder for chaining.
        */
       public Builder setUrlBytes(
           com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
-        
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
         url_ = value;
+        bitField0_ |= 0x00000080;
         onChanged();
         return this;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFieldsProto3(unknownFields);
+        return super.setUnknownFields(unknownFields);
       }
 
       @java.lang.Override
@@ -5662,7 +5801,18 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new WidgetLoadResponseData(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -5688,19 +5838,23 @@ public final class Ng {
 
     /**
      * <code>.se.locutus.proto.ErrorType error_type = 1;</code>
+     * @return The enum numeric value on the wire for errorType.
      */
     int getErrorTypeValue();
     /**
      * <code>.se.locutus.proto.ErrorType error_type = 1;</code>
+     * @return The errorType.
      */
     se.locutus.proto.Ng.ErrorType getErrorType();
 
     /**
      * <code>string message = 2;</code>
+     * @return The message.
      */
     java.lang.String getMessage();
     /**
      * <code>string message = 2;</code>
+     * @return The bytes for message.
      */
     com.google.protobuf.ByteString
         getMessageBytes();
@@ -5708,7 +5862,7 @@ public final class Ng {
   /**
    * Protobuf type {@code se.locutus.proto.LoadErrorResponse}
    */
-  public  static final class LoadErrorResponse extends
+  public static final class LoadErrorResponse extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:se.locutus.proto.LoadErrorResponse)
       LoadErrorResponseOrBuilder {
@@ -5723,60 +5877,12 @@ public final class Ng {
     }
 
     @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
-      return this.unknownFields;
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new LoadErrorResponse();
     }
-    private LoadErrorResponse(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 8: {
-              int rawValue = input.readEnum();
 
-              errorType_ = rawValue;
-              break;
-            }
-            case 18: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              message_ = s;
-              break;
-            }
-            default: {
-              if (!parseUnknownFieldProto3(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return se.locutus.proto.Ng.internal_static_se_locutus_proto_LoadErrorResponse_descriptor;
@@ -5791,27 +5897,31 @@ public final class Ng {
     }
 
     public static final int ERROR_TYPE_FIELD_NUMBER = 1;
-    private int errorType_;
+    private int errorType_ = 0;
     /**
      * <code>.se.locutus.proto.ErrorType error_type = 1;</code>
+     * @return The enum numeric value on the wire for errorType.
      */
-    public int getErrorTypeValue() {
+    @java.lang.Override public int getErrorTypeValue() {
       return errorType_;
     }
     /**
      * <code>.se.locutus.proto.ErrorType error_type = 1;</code>
+     * @return The errorType.
      */
-    public se.locutus.proto.Ng.ErrorType getErrorType() {
-      @SuppressWarnings("deprecation")
-      se.locutus.proto.Ng.ErrorType result = se.locutus.proto.Ng.ErrorType.valueOf(errorType_);
+    @java.lang.Override public se.locutus.proto.Ng.ErrorType getErrorType() {
+      se.locutus.proto.Ng.ErrorType result = se.locutus.proto.Ng.ErrorType.forNumber(errorType_);
       return result == null ? se.locutus.proto.Ng.ErrorType.UNRECOGNIZED : result;
     }
 
     public static final int MESSAGE_FIELD_NUMBER = 2;
-    private volatile java.lang.Object message_;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object message_ = "";
     /**
      * <code>string message = 2;</code>
+     * @return The message.
      */
+    @java.lang.Override
     public java.lang.String getMessage() {
       java.lang.Object ref = message_;
       if (ref instanceof java.lang.String) {
@@ -5826,7 +5936,9 @@ public final class Ng {
     }
     /**
      * <code>string message = 2;</code>
+     * @return The bytes for message.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getMessageBytes() {
       java.lang.Object ref = message_;
@@ -5858,10 +5970,10 @@ public final class Ng {
       if (errorType_ != se.locutus.proto.Ng.ErrorType.UNKNOWN_ERROR.getNumber()) {
         output.writeEnum(1, errorType_);
       }
-      if (!getMessageBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(message_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 2, message_);
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -5874,10 +5986,10 @@ public final class Ng {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(1, errorType_);
       }
-      if (!getMessageBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(message_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, message_);
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -5892,12 +6004,11 @@ public final class Ng {
       }
       se.locutus.proto.Ng.LoadErrorResponse other = (se.locutus.proto.Ng.LoadErrorResponse) obj;
 
-      boolean result = true;
-      result = result && errorType_ == other.errorType_;
-      result = result && getMessage()
-          .equals(other.getMessage());
-      result = result && unknownFields.equals(other.unknownFields);
-      return result;
+      if (errorType_ != other.errorType_) return false;
+      if (!getMessage()
+          .equals(other.getMessage())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
     }
 
     @java.lang.Override
@@ -5911,7 +6022,7 @@ public final class Ng {
       hash = (53 * hash) + errorType_;
       hash = (37 * hash) + MESSAGE_FIELD_NUMBER;
       hash = (53 * hash) + getMessage().hashCode();
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -5960,11 +6071,13 @@ public final class Ng {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
+
     public static se.locutus.proto.Ng.LoadErrorResponse parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input);
     }
+
     public static se.locutus.proto.Ng.LoadErrorResponse parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -6028,26 +6141,20 @@ public final class Ng {
 
       // Construct using se.locutus.proto.Ng.LoadErrorResponse.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
+        bitField0_ = 0;
         errorType_ = 0;
-
         message_ = "";
-
         return this;
       }
 
@@ -6074,43 +6181,52 @@ public final class Ng {
       @java.lang.Override
       public se.locutus.proto.Ng.LoadErrorResponse buildPartial() {
         se.locutus.proto.Ng.LoadErrorResponse result = new se.locutus.proto.Ng.LoadErrorResponse(this);
-        result.errorType_ = errorType_;
-        result.message_ = message_;
+        if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
       }
 
+      private void buildPartial0(se.locutus.proto.Ng.LoadErrorResponse result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.errorType_ = errorType_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.message_ = message_;
+        }
+      }
+
       @java.lang.Override
       public Builder clone() {
-        return (Builder) super.clone();
+        return super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.setField(field, value);
+        return super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return (Builder) super.clearField(field);
+        return super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return (Builder) super.clearOneof(oneof);
+        return super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return (Builder) super.setRepeatedField(field, index, value);
+        return super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.addRepeatedField(field, value);
+        return super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -6129,9 +6245,10 @@ public final class Ng {
         }
         if (!other.getMessage().isEmpty()) {
           message_ = other.message_;
+          bitField0_ |= 0x00000002;
           onChanged();
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -6146,60 +6263,92 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        se.locutus.proto.Ng.LoadErrorResponse parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                errorType_ = input.readEnum();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              case 18: {
+                message_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (se.locutus.proto.Ng.LoadErrorResponse) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
+      private int bitField0_;
 
       private int errorType_ = 0;
       /**
        * <code>.se.locutus.proto.ErrorType error_type = 1;</code>
+       * @return The enum numeric value on the wire for errorType.
        */
-      public int getErrorTypeValue() {
+      @java.lang.Override public int getErrorTypeValue() {
         return errorType_;
       }
       /**
        * <code>.se.locutus.proto.ErrorType error_type = 1;</code>
+       * @param value The enum numeric value on the wire for errorType to set.
+       * @return This builder for chaining.
        */
       public Builder setErrorTypeValue(int value) {
         errorType_ = value;
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
        * <code>.se.locutus.proto.ErrorType error_type = 1;</code>
+       * @return The errorType.
        */
+      @java.lang.Override
       public se.locutus.proto.Ng.ErrorType getErrorType() {
-        @SuppressWarnings("deprecation")
-        se.locutus.proto.Ng.ErrorType result = se.locutus.proto.Ng.ErrorType.valueOf(errorType_);
+        se.locutus.proto.Ng.ErrorType result = se.locutus.proto.Ng.ErrorType.forNumber(errorType_);
         return result == null ? se.locutus.proto.Ng.ErrorType.UNRECOGNIZED : result;
       }
       /**
        * <code>.se.locutus.proto.ErrorType error_type = 1;</code>
+       * @param value The errorType to set.
+       * @return This builder for chaining.
        */
       public Builder setErrorType(se.locutus.proto.Ng.ErrorType value) {
         if (value == null) {
           throw new NullPointerException();
         }
-        
+        bitField0_ |= 0x00000001;
         errorType_ = value.getNumber();
         onChanged();
         return this;
       }
       /**
        * <code>.se.locutus.proto.ErrorType error_type = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearErrorType() {
-        
+        bitField0_ = (bitField0_ & ~0x00000001);
         errorType_ = 0;
         onChanged();
         return this;
@@ -6208,6 +6357,7 @@ public final class Ng {
       private java.lang.Object message_ = "";
       /**
        * <code>string message = 2;</code>
+       * @return The message.
        */
       public java.lang.String getMessage() {
         java.lang.Object ref = message_;
@@ -6223,6 +6373,7 @@ public final class Ng {
       }
       /**
        * <code>string message = 2;</code>
+       * @return The bytes for message.
        */
       public com.google.protobuf.ByteString
           getMessageBytes() {
@@ -6239,44 +6390,45 @@ public final class Ng {
       }
       /**
        * <code>string message = 2;</code>
+       * @param value The message to set.
+       * @return This builder for chaining.
        */
       public Builder setMessage(
           java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  
+        if (value == null) { throw new NullPointerException(); }
         message_ = value;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
       /**
        * <code>string message = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearMessage() {
-        
         message_ = getDefaultInstance().getMessage();
+        bitField0_ = (bitField0_ & ~0x00000002);
         onChanged();
         return this;
       }
       /**
        * <code>string message = 2;</code>
+       * @param value The bytes for message to set.
+       * @return This builder for chaining.
        */
       public Builder setMessageBytes(
           com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
-        
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
         message_ = value;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFieldsProto3(unknownFields);
+        return super.setUnknownFields(unknownFields);
       }
 
       @java.lang.Override
@@ -6306,7 +6458,18 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new LoadErrorResponse(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -6336,6 +6499,7 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.StopData stop_data = 1;</code>
+     * @return Whether the stopData field is set.
      */
     boolean hasStopData();
     /**
@@ -6344,6 +6508,7 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.StopData stop_data = 1;</code>
+     * @return The stopData.
      */
     se.locutus.proto.Ng.StopData getStopData();
     /**
@@ -6406,7 +6571,7 @@ public final class Ng {
    *
    * Protobuf type {@code se.locutus.proto.AllDepaturesResponseData}
    */
-  public  static final class AllDepaturesResponseData extends
+  public static final class AllDepaturesResponseData extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:se.locutus.proto.AllDepaturesResponseData)
       AllDepaturesResponseDataOrBuilder {
@@ -6420,73 +6585,12 @@ public final class Ng {
     }
 
     @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
-      return this.unknownFields;
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new AllDepaturesResponseData();
     }
-    private AllDepaturesResponseData(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              se.locutus.proto.Ng.StopData.Builder subBuilder = null;
-              if (stopData_ != null) {
-                subBuilder = stopData_.toBuilder();
-              }
-              stopData_ = input.readMessage(se.locutus.proto.Ng.StopData.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(stopData_);
-                stopData_ = subBuilder.buildPartial();
-              }
 
-              break;
-            }
-            case 18: {
-              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
-                depatureData_ = new java.util.ArrayList<se.locutus.proto.Ng.DepartureData>();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              depatureData_.add(
-                  input.readMessage(se.locutus.proto.Ng.DepartureData.parser(), extensionRegistry));
-              break;
-            }
-            default: {
-              if (!parseUnknownFieldProto3(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
-          depatureData_ = java.util.Collections.unmodifiableList(depatureData_);
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return se.locutus.proto.Ng.internal_static_se_locutus_proto_AllDepaturesResponseData_descriptor;
@@ -6509,9 +6613,11 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.StopData stop_data = 1;</code>
+     * @return Whether the stopData field is set.
      */
+    @java.lang.Override
     public boolean hasStopData() {
-      return stopData_ != null;
+      return ((bitField0_ & 0x00000001) != 0);
     }
     /**
      * <pre>
@@ -6519,7 +6625,9 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.StopData stop_data = 1;</code>
+     * @return The stopData.
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.StopData getStopData() {
       return stopData_ == null ? se.locutus.proto.Ng.StopData.getDefaultInstance() : stopData_;
     }
@@ -6530,11 +6638,13 @@ public final class Ng {
      *
      * <code>.se.locutus.proto.StopData stop_data = 1;</code>
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.StopDataOrBuilder getStopDataOrBuilder() {
-      return getStopData();
+      return stopData_ == null ? se.locutus.proto.Ng.StopData.getDefaultInstance() : stopData_;
     }
 
     public static final int DEPATURE_DATA_FIELD_NUMBER = 2;
+    @SuppressWarnings("serial")
     private java.util.List<se.locutus.proto.Ng.DepartureData> depatureData_;
     /**
      * <pre>
@@ -6543,6 +6653,7 @@ public final class Ng {
      *
      * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
      */
+    @java.lang.Override
     public java.util.List<se.locutus.proto.Ng.DepartureData> getDepatureDataList() {
       return depatureData_;
     }
@@ -6553,6 +6664,7 @@ public final class Ng {
      *
      * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
      */
+    @java.lang.Override
     public java.util.List<? extends se.locutus.proto.Ng.DepartureDataOrBuilder> 
         getDepatureDataOrBuilderList() {
       return depatureData_;
@@ -6564,6 +6676,7 @@ public final class Ng {
      *
      * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
      */
+    @java.lang.Override
     public int getDepatureDataCount() {
       return depatureData_.size();
     }
@@ -6574,6 +6687,7 @@ public final class Ng {
      *
      * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.DepartureData getDepatureData(int index) {
       return depatureData_.get(index);
     }
@@ -6584,6 +6698,7 @@ public final class Ng {
      *
      * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.DepartureDataOrBuilder getDepatureDataOrBuilder(
         int index) {
       return depatureData_.get(index);
@@ -6603,13 +6718,13 @@ public final class Ng {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (stopData_ != null) {
+      if (((bitField0_ & 0x00000001) != 0)) {
         output.writeMessage(1, getStopData());
       }
       for (int i = 0; i < depatureData_.size(); i++) {
         output.writeMessage(2, depatureData_.get(i));
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -6618,7 +6733,7 @@ public final class Ng {
       if (size != -1) return size;
 
       size = 0;
-      if (stopData_ != null) {
+      if (((bitField0_ & 0x00000001) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(1, getStopData());
       }
@@ -6626,7 +6741,7 @@ public final class Ng {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(2, depatureData_.get(i));
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -6641,16 +6756,15 @@ public final class Ng {
       }
       se.locutus.proto.Ng.AllDepaturesResponseData other = (se.locutus.proto.Ng.AllDepaturesResponseData) obj;
 
-      boolean result = true;
-      result = result && (hasStopData() == other.hasStopData());
+      if (hasStopData() != other.hasStopData()) return false;
       if (hasStopData()) {
-        result = result && getStopData()
-            .equals(other.getStopData());
+        if (!getStopData()
+            .equals(other.getStopData())) return false;
       }
-      result = result && getDepatureDataList()
-          .equals(other.getDepatureDataList());
-      result = result && unknownFields.equals(other.unknownFields);
-      return result;
+      if (!getDepatureDataList()
+          .equals(other.getDepatureDataList())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
     }
 
     @java.lang.Override
@@ -6668,7 +6782,7 @@ public final class Ng {
         hash = (37 * hash) + DEPATURE_DATA_FIELD_NUMBER;
         hash = (53 * hash) + getDepatureDataList().hashCode();
       }
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -6717,11 +6831,13 @@ public final class Ng {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
+
     public static se.locutus.proto.Ng.AllDepaturesResponseData parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input);
     }
+
     public static se.locutus.proto.Ng.AllDepaturesResponseData parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -6800,24 +6916,26 @@ public final class Ng {
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessageV3
                 .alwaysUseFieldBuilders) {
+          getStopDataFieldBuilder();
           getDepatureDataFieldBuilder();
         }
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
-        if (stopDataBuilder_ == null) {
-          stopData_ = null;
-        } else {
-          stopData_ = null;
+        bitField0_ = 0;
+        stopData_ = null;
+        if (stopDataBuilder_ != null) {
+          stopDataBuilder_.dispose();
           stopDataBuilder_ = null;
         }
         if (depatureDataBuilder_ == null) {
           depatureData_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000002);
         } else {
+          depatureData_ = null;
           depatureDataBuilder_.clear();
         }
+        bitField0_ = (bitField0_ & ~0x00000002);
         return this;
       }
 
@@ -6844,15 +6962,15 @@ public final class Ng {
       @java.lang.Override
       public se.locutus.proto.Ng.AllDepaturesResponseData buildPartial() {
         se.locutus.proto.Ng.AllDepaturesResponseData result = new se.locutus.proto.Ng.AllDepaturesResponseData(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        if (stopDataBuilder_ == null) {
-          result.stopData_ = stopData_;
-        } else {
-          result.stopData_ = stopDataBuilder_.build();
-        }
+        buildPartialRepeatedFields(result);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartialRepeatedFields(se.locutus.proto.Ng.AllDepaturesResponseData result) {
         if (depatureDataBuilder_ == null) {
-          if (((bitField0_ & 0x00000002) == 0x00000002)) {
+          if (((bitField0_ & 0x00000002) != 0)) {
             depatureData_ = java.util.Collections.unmodifiableList(depatureData_);
             bitField0_ = (bitField0_ & ~0x00000002);
           }
@@ -6860,42 +6978,51 @@ public final class Ng {
         } else {
           result.depatureData_ = depatureDataBuilder_.build();
         }
-        result.bitField0_ = to_bitField0_;
-        onBuilt();
-        return result;
+      }
+
+      private void buildPartial0(se.locutus.proto.Ng.AllDepaturesResponseData result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.stopData_ = stopDataBuilder_ == null
+              ? stopData_
+              : stopDataBuilder_.build();
+          to_bitField0_ |= 0x00000001;
+        }
+        result.bitField0_ |= to_bitField0_;
       }
 
       @java.lang.Override
       public Builder clone() {
-        return (Builder) super.clone();
+        return super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.setField(field, value);
+        return super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return (Builder) super.clearField(field);
+        return super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return (Builder) super.clearOneof(oneof);
+        return super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return (Builder) super.setRepeatedField(field, index, value);
+        return super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.addRepeatedField(field, value);
+        return super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -6938,7 +7065,7 @@ public final class Ng {
             }
           }
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -6953,22 +7080,55 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        se.locutus.proto.Ng.AllDepaturesResponseData parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                input.readMessage(
+                    getStopDataFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                se.locutus.proto.Ng.DepartureData m =
+                    input.readMessage(
+                        se.locutus.proto.Ng.DepartureData.parser(),
+                        extensionRegistry);
+                if (depatureDataBuilder_ == null) {
+                  ensureDepatureDataIsMutable();
+                  depatureData_.add(m);
+                } else {
+                  depatureDataBuilder_.addMessage(m);
+                }
+                break;
+              } // case 18
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (se.locutus.proto.Ng.AllDepaturesResponseData) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
 
-      private se.locutus.proto.Ng.StopData stopData_ = null;
+      private se.locutus.proto.Ng.StopData stopData_;
       private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.proto.Ng.StopData, se.locutus.proto.Ng.StopData.Builder, se.locutus.proto.Ng.StopDataOrBuilder> stopDataBuilder_;
       /**
@@ -6977,9 +7137,10 @@ public final class Ng {
        * </pre>
        *
        * <code>.se.locutus.proto.StopData stop_data = 1;</code>
+       * @return Whether the stopData field is set.
        */
       public boolean hasStopData() {
-        return stopDataBuilder_ != null || stopData_ != null;
+        return ((bitField0_ & 0x00000001) != 0);
       }
       /**
        * <pre>
@@ -6987,6 +7148,7 @@ public final class Ng {
        * </pre>
        *
        * <code>.se.locutus.proto.StopData stop_data = 1;</code>
+       * @return The stopData.
        */
       public se.locutus.proto.Ng.StopData getStopData() {
         if (stopDataBuilder_ == null) {
@@ -7008,11 +7170,11 @@ public final class Ng {
             throw new NullPointerException();
           }
           stopData_ = value;
-          onChanged();
         } else {
           stopDataBuilder_.setMessage(value);
         }
-
+        bitField0_ |= 0x00000001;
+        onChanged();
         return this;
       }
       /**
@@ -7026,11 +7188,11 @@ public final class Ng {
           se.locutus.proto.Ng.StopData.Builder builderForValue) {
         if (stopDataBuilder_ == null) {
           stopData_ = builderForValue.build();
-          onChanged();
         } else {
           stopDataBuilder_.setMessage(builderForValue.build());
         }
-
+        bitField0_ |= 0x00000001;
+        onChanged();
         return this;
       }
       /**
@@ -7042,17 +7204,20 @@ public final class Ng {
        */
       public Builder mergeStopData(se.locutus.proto.Ng.StopData value) {
         if (stopDataBuilder_ == null) {
-          if (stopData_ != null) {
-            stopData_ =
-              se.locutus.proto.Ng.StopData.newBuilder(stopData_).mergeFrom(value).buildPartial();
+          if (((bitField0_ & 0x00000001) != 0) &&
+            stopData_ != null &&
+            stopData_ != se.locutus.proto.Ng.StopData.getDefaultInstance()) {
+            getStopDataBuilder().mergeFrom(value);
           } else {
             stopData_ = value;
           }
-          onChanged();
         } else {
           stopDataBuilder_.mergeFrom(value);
         }
-
+        if (stopData_ != null) {
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
         return this;
       }
       /**
@@ -7063,14 +7228,13 @@ public final class Ng {
        * <code>.se.locutus.proto.StopData stop_data = 1;</code>
        */
       public Builder clearStopData() {
-        if (stopDataBuilder_ == null) {
-          stopData_ = null;
-          onChanged();
-        } else {
-          stopData_ = null;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        stopData_ = null;
+        if (stopDataBuilder_ != null) {
+          stopDataBuilder_.dispose();
           stopDataBuilder_ = null;
         }
-
+        onChanged();
         return this;
       }
       /**
@@ -7081,7 +7245,7 @@ public final class Ng {
        * <code>.se.locutus.proto.StopData stop_data = 1;</code>
        */
       public se.locutus.proto.Ng.StopData.Builder getStopDataBuilder() {
-        
+        bitField0_ |= 0x00000001;
         onChanged();
         return getStopDataFieldBuilder().getBuilder();
       }
@@ -7124,7 +7288,7 @@ public final class Ng {
       private java.util.List<se.locutus.proto.Ng.DepartureData> depatureData_ =
         java.util.Collections.emptyList();
       private void ensureDepatureDataIsMutable() {
-        if (!((bitField0_ & 0x00000002) == 0x00000002)) {
+        if (!((bitField0_ & 0x00000002) != 0)) {
           depatureData_ = new java.util.ArrayList<se.locutus.proto.Ng.DepartureData>(depatureData_);
           bitField0_ |= 0x00000002;
          }
@@ -7425,7 +7589,7 @@ public final class Ng {
           depatureDataBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
               se.locutus.proto.Ng.DepartureData, se.locutus.proto.Ng.DepartureData.Builder, se.locutus.proto.Ng.DepartureDataOrBuilder>(
                   depatureData_,
-                  ((bitField0_ & 0x00000002) == 0x00000002),
+                  ((bitField0_ & 0x00000002) != 0),
                   getParentForChildren(),
                   isClean());
           depatureData_ = null;
@@ -7435,7 +7599,7 @@ public final class Ng {
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFieldsProto3(unknownFields);
+        return super.setUnknownFields(unknownFields);
       }
 
       @java.lang.Override
@@ -7465,7 +7629,18 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new AllDepaturesResponseData(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -7495,6 +7670,7 @@ public final class Ng {
      * </pre>
      *
      * <code>string canonical_name = 1;</code>
+     * @return The canonicalName.
      */
     java.lang.String getCanonicalName();
     /**
@@ -7503,6 +7679,7 @@ public final class Ng {
      * </pre>
      *
      * <code>string canonical_name = 1;</code>
+     * @return The bytes for canonicalName.
      */
     com.google.protobuf.ByteString
         getCanonicalNameBytes();
@@ -7513,6 +7690,7 @@ public final class Ng {
      * </pre>
      *
      * <code>int32 color = 2;</code>
+     * @return The color.
      */
     int getColor();
 
@@ -7522,6 +7700,7 @@ public final class Ng {
      * </pre>
      *
      * <code>int32 group_of_line_id = 3;</code>
+     * @return The groupOfLineId.
      */
     int getGroupOfLineId();
 
@@ -7531,15 +7710,18 @@ public final class Ng {
      * </pre>
      *
      * <code>int32 direction_id = 4;</code>
+     * @return The directionId.
      */
     int getDirectionId();
 
     /**
      * <code>.se.locutus.proto.NgTrafficType traffic_type = 5;</code>
+     * @return The enum numeric value on the wire for trafficType.
      */
     int getTrafficTypeValue();
     /**
      * <code>.se.locutus.proto.NgTrafficType traffic_type = 5;</code>
+     * @return The trafficType.
      */
     se.locutus.proto.Ng.NgTrafficType getTrafficType();
   }
@@ -7550,7 +7732,7 @@ public final class Ng {
    *
    * Protobuf type {@code se.locutus.proto.DepartureData}
    */
-  public  static final class DepartureData extends
+  public static final class DepartureData extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:se.locutus.proto.DepartureData)
       DepartureDataOrBuilder {
@@ -7561,82 +7743,16 @@ public final class Ng {
     }
     private DepartureData() {
       canonicalName_ = "";
-      color_ = 0;
-      groupOfLineId_ = 0;
-      directionId_ = 0;
       trafficType_ = 0;
     }
 
     @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
-      return this.unknownFields;
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new DepartureData();
     }
-    private DepartureData(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              java.lang.String s = input.readStringRequireUtf8();
 
-              canonicalName_ = s;
-              break;
-            }
-            case 16: {
-
-              color_ = input.readInt32();
-              break;
-            }
-            case 24: {
-
-              groupOfLineId_ = input.readInt32();
-              break;
-            }
-            case 32: {
-
-              directionId_ = input.readInt32();
-              break;
-            }
-            case 40: {
-              int rawValue = input.readEnum();
-
-              trafficType_ = rawValue;
-              break;
-            }
-            default: {
-              if (!parseUnknownFieldProto3(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return se.locutus.proto.Ng.internal_static_se_locutus_proto_DepartureData_descriptor;
@@ -7651,14 +7767,17 @@ public final class Ng {
     }
 
     public static final int CANONICAL_NAME_FIELD_NUMBER = 1;
-    private volatile java.lang.Object canonicalName_;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object canonicalName_ = "";
     /**
      * <pre>
      * String representing this unique departure, such as "11 Akalla".
      * </pre>
      *
      * <code>string canonical_name = 1;</code>
+     * @return The canonicalName.
      */
+    @java.lang.Override
     public java.lang.String getCanonicalName() {
       java.lang.Object ref = canonicalName_;
       if (ref instanceof java.lang.String) {
@@ -7677,7 +7796,9 @@ public final class Ng {
      * </pre>
      *
      * <code>string canonical_name = 1;</code>
+     * @return The bytes for canonicalName.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getCanonicalNameBytes() {
       java.lang.Object ref = canonicalName_;
@@ -7693,58 +7814,65 @@ public final class Ng {
     }
 
     public static final int COLOR_FIELD_NUMBER = 2;
-    private int color_;
+    private int color_ = 0;
     /**
      * <pre>
      * The color we think this depature has.
      * </pre>
      *
      * <code>int32 color = 2;</code>
+     * @return The color.
      */
+    @java.lang.Override
     public int getColor() {
       return color_;
     }
 
     public static final int GROUP_OF_LINE_ID_FIELD_NUMBER = 3;
-    private int groupOfLineId_;
+    private int groupOfLineId_ = 0;
     /**
      * <pre>
      * Same as color if null.
      * </pre>
      *
      * <code>int32 group_of_line_id = 3;</code>
+     * @return The groupOfLineId.
      */
+    @java.lang.Override
     public int getGroupOfLineId() {
       return groupOfLineId_;
     }
 
     public static final int DIRECTION_ID_FIELD_NUMBER = 4;
-    private int directionId_;
+    private int directionId_ = 0;
     /**
      * <pre>
      * Direction, subway usually have two directions per stop.
      * </pre>
      *
      * <code>int32 direction_id = 4;</code>
+     * @return The directionId.
      */
+    @java.lang.Override
     public int getDirectionId() {
       return directionId_;
     }
 
     public static final int TRAFFIC_TYPE_FIELD_NUMBER = 5;
-    private int trafficType_;
+    private int trafficType_ = 0;
     /**
      * <code>.se.locutus.proto.NgTrafficType traffic_type = 5;</code>
+     * @return The enum numeric value on the wire for trafficType.
      */
-    public int getTrafficTypeValue() {
+    @java.lang.Override public int getTrafficTypeValue() {
       return trafficType_;
     }
     /**
      * <code>.se.locutus.proto.NgTrafficType traffic_type = 5;</code>
+     * @return The trafficType.
      */
-    public se.locutus.proto.Ng.NgTrafficType getTrafficType() {
-      @SuppressWarnings("deprecation")
-      se.locutus.proto.Ng.NgTrafficType result = se.locutus.proto.Ng.NgTrafficType.valueOf(trafficType_);
+    @java.lang.Override public se.locutus.proto.Ng.NgTrafficType getTrafficType() {
+      se.locutus.proto.Ng.NgTrafficType result = se.locutus.proto.Ng.NgTrafficType.forNumber(trafficType_);
       return result == null ? se.locutus.proto.Ng.NgTrafficType.UNRECOGNIZED : result;
     }
 
@@ -7762,7 +7890,7 @@ public final class Ng {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (!getCanonicalNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(canonicalName_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, canonicalName_);
       }
       if (color_ != 0) {
@@ -7777,7 +7905,7 @@ public final class Ng {
       if (trafficType_ != se.locutus.proto.Ng.NgTrafficType.UNKNOWN_TRAFFIC_TYPE.getNumber()) {
         output.writeEnum(5, trafficType_);
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -7786,7 +7914,7 @@ public final class Ng {
       if (size != -1) return size;
 
       size = 0;
-      if (!getCanonicalNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(canonicalName_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, canonicalName_);
       }
       if (color_ != 0) {
@@ -7805,7 +7933,7 @@ public final class Ng {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(5, trafficType_);
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -7820,18 +7948,17 @@ public final class Ng {
       }
       se.locutus.proto.Ng.DepartureData other = (se.locutus.proto.Ng.DepartureData) obj;
 
-      boolean result = true;
-      result = result && getCanonicalName()
-          .equals(other.getCanonicalName());
-      result = result && (getColor()
-          == other.getColor());
-      result = result && (getGroupOfLineId()
-          == other.getGroupOfLineId());
-      result = result && (getDirectionId()
-          == other.getDirectionId());
-      result = result && trafficType_ == other.trafficType_;
-      result = result && unknownFields.equals(other.unknownFields);
-      return result;
+      if (!getCanonicalName()
+          .equals(other.getCanonicalName())) return false;
+      if (getColor()
+          != other.getColor()) return false;
+      if (getGroupOfLineId()
+          != other.getGroupOfLineId()) return false;
+      if (getDirectionId()
+          != other.getDirectionId()) return false;
+      if (trafficType_ != other.trafficType_) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
     }
 
     @java.lang.Override
@@ -7851,7 +7978,7 @@ public final class Ng {
       hash = (53 * hash) + getDirectionId();
       hash = (37 * hash) + TRAFFIC_TYPE_FIELD_NUMBER;
       hash = (53 * hash) + trafficType_;
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -7900,11 +8027,13 @@ public final class Ng {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
+
     public static se.locutus.proto.Ng.DepartureData parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input);
     }
+
     public static se.locutus.proto.Ng.DepartureData parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -7972,32 +8101,23 @@ public final class Ng {
 
       // Construct using se.locutus.proto.Ng.DepartureData.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
+        bitField0_ = 0;
         canonicalName_ = "";
-
         color_ = 0;
-
         groupOfLineId_ = 0;
-
         directionId_ = 0;
-
         trafficType_ = 0;
-
         return this;
       }
 
@@ -8024,46 +8144,61 @@ public final class Ng {
       @java.lang.Override
       public se.locutus.proto.Ng.DepartureData buildPartial() {
         se.locutus.proto.Ng.DepartureData result = new se.locutus.proto.Ng.DepartureData(this);
-        result.canonicalName_ = canonicalName_;
-        result.color_ = color_;
-        result.groupOfLineId_ = groupOfLineId_;
-        result.directionId_ = directionId_;
-        result.trafficType_ = trafficType_;
+        if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
       }
 
+      private void buildPartial0(se.locutus.proto.Ng.DepartureData result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.canonicalName_ = canonicalName_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.color_ = color_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.groupOfLineId_ = groupOfLineId_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.directionId_ = directionId_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.trafficType_ = trafficType_;
+        }
+      }
+
       @java.lang.Override
       public Builder clone() {
-        return (Builder) super.clone();
+        return super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.setField(field, value);
+        return super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return (Builder) super.clearField(field);
+        return super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return (Builder) super.clearOneof(oneof);
+        return super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return (Builder) super.setRepeatedField(field, index, value);
+        return super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.addRepeatedField(field, value);
+        return super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -8079,6 +8214,7 @@ public final class Ng {
         if (other == se.locutus.proto.Ng.DepartureData.getDefaultInstance()) return this;
         if (!other.getCanonicalName().isEmpty()) {
           canonicalName_ = other.canonicalName_;
+          bitField0_ |= 0x00000001;
           onChanged();
         }
         if (other.getColor() != 0) {
@@ -8093,7 +8229,7 @@ public final class Ng {
         if (other.trafficType_ != 0) {
           setTrafficTypeValue(other.getTrafficTypeValue());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -8108,19 +8244,58 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        se.locutus.proto.Ng.DepartureData parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                canonicalName_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 16: {
+                color_ = input.readInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              case 24: {
+                groupOfLineId_ = input.readInt32();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
+              case 32: {
+                directionId_ = input.readInt32();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 32
+              case 40: {
+                trafficType_ = input.readEnum();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 40
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (se.locutus.proto.Ng.DepartureData) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
+      private int bitField0_;
 
       private java.lang.Object canonicalName_ = "";
       /**
@@ -8129,6 +8304,7 @@ public final class Ng {
        * </pre>
        *
        * <code>string canonical_name = 1;</code>
+       * @return The canonicalName.
        */
       public java.lang.String getCanonicalName() {
         java.lang.Object ref = canonicalName_;
@@ -8148,6 +8324,7 @@ public final class Ng {
        * </pre>
        *
        * <code>string canonical_name = 1;</code>
+       * @return The bytes for canonicalName.
        */
       public com.google.protobuf.ByteString
           getCanonicalNameBytes() {
@@ -8168,14 +8345,14 @@ public final class Ng {
        * </pre>
        *
        * <code>string canonical_name = 1;</code>
+       * @param value The canonicalName to set.
+       * @return This builder for chaining.
        */
       public Builder setCanonicalName(
           java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  
+        if (value == null) { throw new NullPointerException(); }
         canonicalName_ = value;
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
@@ -8185,10 +8362,11 @@ public final class Ng {
        * </pre>
        *
        * <code>string canonical_name = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearCanonicalName() {
-        
         canonicalName_ = getDefaultInstance().getCanonicalName();
+        bitField0_ = (bitField0_ & ~0x00000001);
         onChanged();
         return this;
       }
@@ -8198,15 +8376,15 @@ public final class Ng {
        * </pre>
        *
        * <code>string canonical_name = 1;</code>
+       * @param value The bytes for canonicalName to set.
+       * @return This builder for chaining.
        */
       public Builder setCanonicalNameBytes(
           com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
-        
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
         canonicalName_ = value;
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
@@ -8218,7 +8396,9 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 color = 2;</code>
+       * @return The color.
        */
+      @java.lang.Override
       public int getColor() {
         return color_;
       }
@@ -8228,10 +8408,13 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 color = 2;</code>
+       * @param value The color to set.
+       * @return This builder for chaining.
        */
       public Builder setColor(int value) {
-        
+
         color_ = value;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
@@ -8241,9 +8424,10 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 color = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearColor() {
-        
+        bitField0_ = (bitField0_ & ~0x00000002);
         color_ = 0;
         onChanged();
         return this;
@@ -8256,7 +8440,9 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 group_of_line_id = 3;</code>
+       * @return The groupOfLineId.
        */
+      @java.lang.Override
       public int getGroupOfLineId() {
         return groupOfLineId_;
       }
@@ -8266,10 +8452,13 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 group_of_line_id = 3;</code>
+       * @param value The groupOfLineId to set.
+       * @return This builder for chaining.
        */
       public Builder setGroupOfLineId(int value) {
-        
+
         groupOfLineId_ = value;
+        bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
@@ -8279,9 +8468,10 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 group_of_line_id = 3;</code>
+       * @return This builder for chaining.
        */
       public Builder clearGroupOfLineId() {
-        
+        bitField0_ = (bitField0_ & ~0x00000004);
         groupOfLineId_ = 0;
         onChanged();
         return this;
@@ -8294,7 +8484,9 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 direction_id = 4;</code>
+       * @return The directionId.
        */
+      @java.lang.Override
       public int getDirectionId() {
         return directionId_;
       }
@@ -8304,10 +8496,13 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 direction_id = 4;</code>
+       * @param value The directionId to set.
+       * @return This builder for chaining.
        */
       public Builder setDirectionId(int value) {
-        
+
         directionId_ = value;
+        bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
@@ -8317,9 +8512,10 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 direction_id = 4;</code>
+       * @return This builder for chaining.
        */
       public Builder clearDirectionId() {
-        
+        bitField0_ = (bitField0_ & ~0x00000008);
         directionId_ = 0;
         onChanged();
         return this;
@@ -8328,43 +8524,51 @@ public final class Ng {
       private int trafficType_ = 0;
       /**
        * <code>.se.locutus.proto.NgTrafficType traffic_type = 5;</code>
+       * @return The enum numeric value on the wire for trafficType.
        */
-      public int getTrafficTypeValue() {
+      @java.lang.Override public int getTrafficTypeValue() {
         return trafficType_;
       }
       /**
        * <code>.se.locutus.proto.NgTrafficType traffic_type = 5;</code>
+       * @param value The enum numeric value on the wire for trafficType to set.
+       * @return This builder for chaining.
        */
       public Builder setTrafficTypeValue(int value) {
         trafficType_ = value;
+        bitField0_ |= 0x00000010;
         onChanged();
         return this;
       }
       /**
        * <code>.se.locutus.proto.NgTrafficType traffic_type = 5;</code>
+       * @return The trafficType.
        */
+      @java.lang.Override
       public se.locutus.proto.Ng.NgTrafficType getTrafficType() {
-        @SuppressWarnings("deprecation")
-        se.locutus.proto.Ng.NgTrafficType result = se.locutus.proto.Ng.NgTrafficType.valueOf(trafficType_);
+        se.locutus.proto.Ng.NgTrafficType result = se.locutus.proto.Ng.NgTrafficType.forNumber(trafficType_);
         return result == null ? se.locutus.proto.Ng.NgTrafficType.UNRECOGNIZED : result;
       }
       /**
        * <code>.se.locutus.proto.NgTrafficType traffic_type = 5;</code>
+       * @param value The trafficType to set.
+       * @return This builder for chaining.
        */
       public Builder setTrafficType(se.locutus.proto.Ng.NgTrafficType value) {
         if (value == null) {
           throw new NullPointerException();
         }
-        
+        bitField0_ |= 0x00000010;
         trafficType_ = value.getNumber();
         onChanged();
         return this;
       }
       /**
        * <code>.se.locutus.proto.NgTrafficType traffic_type = 5;</code>
+       * @return This builder for chaining.
        */
       public Builder clearTrafficType() {
-        
+        bitField0_ = (bitField0_ & ~0x00000010);
         trafficType_ = 0;
         onChanged();
         return this;
@@ -8372,7 +8576,7 @@ public final class Ng {
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFieldsProto3(unknownFields);
+        return super.setUnknownFields(unknownFields);
       }
 
       @java.lang.Override
@@ -8402,7 +8606,18 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new DepartureData(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -8432,6 +8647,7 @@ public final class Ng {
      * </pre>
      *
      * <code>int64 site_id = 1;</code>
+     * @return The siteId.
      */
     long getSiteId();
 
@@ -8441,6 +8657,7 @@ public final class Ng {
      * </pre>
      *
      * <code>string canonical_name = 2;</code>
+     * @return The canonicalName.
      */
     java.lang.String getCanonicalName();
     /**
@@ -8449,6 +8666,7 @@ public final class Ng {
      * </pre>
      *
      * <code>string canonical_name = 2;</code>
+     * @return The bytes for canonicalName.
      */
     com.google.protobuf.ByteString
         getCanonicalNameBytes();
@@ -8459,6 +8677,7 @@ public final class Ng {
      * </pre>
      *
      * <code>string display_name = 3;</code>
+     * @return The displayName.
      */
     java.lang.String getDisplayName();
     /**
@@ -8467,6 +8686,7 @@ public final class Ng {
      * </pre>
      *
      * <code>string display_name = 3;</code>
+     * @return The bytes for displayName.
      */
     com.google.protobuf.ByteString
         getDisplayNameBytes();
@@ -8477,6 +8697,7 @@ public final class Ng {
      * </pre>
      *
      * <code>double lat = 4;</code>
+     * @return The lat.
      */
     double getLat();
 
@@ -8486,6 +8707,7 @@ public final class Ng {
      * </pre>
      *
      * <code>double lng = 5;</code>
+     * @return The lng.
      */
     double getLng();
   }
@@ -8496,7 +8718,7 @@ public final class Ng {
    *
    * Protobuf type {@code se.locutus.proto.StopData}
    */
-  public  static final class StopData extends
+  public static final class StopData extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:se.locutus.proto.StopData)
       StopDataOrBuilder {
@@ -8506,83 +8728,17 @@ public final class Ng {
       super(builder);
     }
     private StopData() {
-      siteId_ = 0L;
       canonicalName_ = "";
       displayName_ = "";
-      lat_ = 0D;
-      lng_ = 0D;
     }
 
     @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
-      return this.unknownFields;
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new StopData();
     }
-    private StopData(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 8: {
 
-              siteId_ = input.readInt64();
-              break;
-            }
-            case 18: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              canonicalName_ = s;
-              break;
-            }
-            case 26: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              displayName_ = s;
-              break;
-            }
-            case 33: {
-
-              lat_ = input.readDouble();
-              break;
-            }
-            case 41: {
-
-              lng_ = input.readDouble();
-              break;
-            }
-            default: {
-              if (!parseUnknownFieldProto3(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return se.locutus.proto.Ng.internal_static_se_locutus_proto_StopData_descriptor;
@@ -8597,27 +8753,32 @@ public final class Ng {
     }
 
     public static final int SITE_ID_FIELD_NUMBER = 1;
-    private long siteId_;
+    private long siteId_ = 0L;
     /**
      * <pre>
      * Unique siteId.
      * </pre>
      *
      * <code>int64 site_id = 1;</code>
+     * @return The siteId.
      */
+    @java.lang.Override
     public long getSiteId() {
       return siteId_;
     }
 
     public static final int CANONICAL_NAME_FIELD_NUMBER = 2;
-    private volatile java.lang.Object canonicalName_;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object canonicalName_ = "";
     /**
      * <pre>
      * Unique canonical name, such as "Kista (Stockholm)".
      * </pre>
      *
      * <code>string canonical_name = 2;</code>
+     * @return The canonicalName.
      */
+    @java.lang.Override
     public java.lang.String getCanonicalName() {
       java.lang.Object ref = canonicalName_;
       if (ref instanceof java.lang.String) {
@@ -8636,7 +8797,9 @@ public final class Ng {
      * </pre>
      *
      * <code>string canonical_name = 2;</code>
+     * @return The bytes for canonicalName.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getCanonicalNameBytes() {
       java.lang.Object ref = canonicalName_;
@@ -8652,14 +8815,17 @@ public final class Ng {
     }
 
     public static final int DISPLAY_NAME_FIELD_NUMBER = 3;
-    private volatile java.lang.Object displayName_;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object displayName_ = "";
     /**
      * <pre>
      * Short display name, such as "Kista".
      * </pre>
      *
      * <code>string display_name = 3;</code>
+     * @return The displayName.
      */
+    @java.lang.Override
     public java.lang.String getDisplayName() {
       java.lang.Object ref = displayName_;
       if (ref instanceof java.lang.String) {
@@ -8678,7 +8844,9 @@ public final class Ng {
      * </pre>
      *
      * <code>string display_name = 3;</code>
+     * @return The bytes for displayName.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getDisplayNameBytes() {
       java.lang.Object ref = displayName_;
@@ -8694,27 +8862,31 @@ public final class Ng {
     }
 
     public static final int LAT_FIELD_NUMBER = 4;
-    private double lat_;
+    private double lat_ = 0D;
     /**
      * <pre>
      * Latitude of the stop.
      * </pre>
      *
      * <code>double lat = 4;</code>
+     * @return The lat.
      */
+    @java.lang.Override
     public double getLat() {
       return lat_;
     }
 
     public static final int LNG_FIELD_NUMBER = 5;
-    private double lng_;
+    private double lng_ = 0D;
     /**
      * <pre>
      * Longitude of the stop.
      * </pre>
      *
      * <code>double lng = 5;</code>
+     * @return The lng.
      */
+    @java.lang.Override
     public double getLng() {
       return lng_;
     }
@@ -8736,19 +8908,19 @@ public final class Ng {
       if (siteId_ != 0L) {
         output.writeInt64(1, siteId_);
       }
-      if (!getCanonicalNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(canonicalName_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 2, canonicalName_);
       }
-      if (!getDisplayNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(displayName_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 3, displayName_);
       }
-      if (lat_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(lat_) != 0) {
         output.writeDouble(4, lat_);
       }
-      if (lng_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(lng_) != 0) {
         output.writeDouble(5, lng_);
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -8761,21 +8933,21 @@ public final class Ng {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(1, siteId_);
       }
-      if (!getCanonicalNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(canonicalName_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, canonicalName_);
       }
-      if (!getDisplayNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(displayName_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(3, displayName_);
       }
-      if (lat_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(lat_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeDoubleSize(4, lat_);
       }
-      if (lng_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(lng_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeDoubleSize(5, lng_);
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -8790,23 +8962,20 @@ public final class Ng {
       }
       se.locutus.proto.Ng.StopData other = (se.locutus.proto.Ng.StopData) obj;
 
-      boolean result = true;
-      result = result && (getSiteId()
-          == other.getSiteId());
-      result = result && getCanonicalName()
-          .equals(other.getCanonicalName());
-      result = result && getDisplayName()
-          .equals(other.getDisplayName());
-      result = result && (
-          java.lang.Double.doubleToLongBits(getLat())
-          == java.lang.Double.doubleToLongBits(
-              other.getLat()));
-      result = result && (
-          java.lang.Double.doubleToLongBits(getLng())
-          == java.lang.Double.doubleToLongBits(
-              other.getLng()));
-      result = result && unknownFields.equals(other.unknownFields);
-      return result;
+      if (getSiteId()
+          != other.getSiteId()) return false;
+      if (!getCanonicalName()
+          .equals(other.getCanonicalName())) return false;
+      if (!getDisplayName()
+          .equals(other.getDisplayName())) return false;
+      if (java.lang.Double.doubleToLongBits(getLat())
+          != java.lang.Double.doubleToLongBits(
+              other.getLat())) return false;
+      if (java.lang.Double.doubleToLongBits(getLng())
+          != java.lang.Double.doubleToLongBits(
+              other.getLng())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
     }
 
     @java.lang.Override
@@ -8829,7 +8998,7 @@ public final class Ng {
       hash = (37 * hash) + LNG_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           java.lang.Double.doubleToLongBits(getLng()));
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -8878,11 +9047,13 @@ public final class Ng {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
+
     public static se.locutus.proto.Ng.StopData parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input);
     }
+
     public static se.locutus.proto.Ng.StopData parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -8950,32 +9121,23 @@ public final class Ng {
 
       // Construct using se.locutus.proto.Ng.StopData.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
+        bitField0_ = 0;
         siteId_ = 0L;
-
         canonicalName_ = "";
-
         displayName_ = "";
-
         lat_ = 0D;
-
         lng_ = 0D;
-
         return this;
       }
 
@@ -9002,46 +9164,61 @@ public final class Ng {
       @java.lang.Override
       public se.locutus.proto.Ng.StopData buildPartial() {
         se.locutus.proto.Ng.StopData result = new se.locutus.proto.Ng.StopData(this);
-        result.siteId_ = siteId_;
-        result.canonicalName_ = canonicalName_;
-        result.displayName_ = displayName_;
-        result.lat_ = lat_;
-        result.lng_ = lng_;
+        if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
       }
 
+      private void buildPartial0(se.locutus.proto.Ng.StopData result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.siteId_ = siteId_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.canonicalName_ = canonicalName_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.displayName_ = displayName_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.lat_ = lat_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.lng_ = lng_;
+        }
+      }
+
       @java.lang.Override
       public Builder clone() {
-        return (Builder) super.clone();
+        return super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.setField(field, value);
+        return super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return (Builder) super.clearField(field);
+        return super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return (Builder) super.clearOneof(oneof);
+        return super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return (Builder) super.setRepeatedField(field, index, value);
+        return super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.addRepeatedField(field, value);
+        return super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -9060,10 +9237,12 @@ public final class Ng {
         }
         if (!other.getCanonicalName().isEmpty()) {
           canonicalName_ = other.canonicalName_;
+          bitField0_ |= 0x00000002;
           onChanged();
         }
         if (!other.getDisplayName().isEmpty()) {
           displayName_ = other.displayName_;
+          bitField0_ |= 0x00000004;
           onChanged();
         }
         if (other.getLat() != 0D) {
@@ -9072,7 +9251,7 @@ public final class Ng {
         if (other.getLng() != 0D) {
           setLng(other.getLng());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -9087,19 +9266,58 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        se.locutus.proto.Ng.StopData parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                siteId_ = input.readInt64();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              case 18: {
+                canonicalName_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 26: {
+                displayName_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 26
+              case 33: {
+                lat_ = input.readDouble();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 33
+              case 41: {
+                lng_ = input.readDouble();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 41
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (se.locutus.proto.Ng.StopData) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
+      private int bitField0_;
 
       private long siteId_ ;
       /**
@@ -9108,7 +9326,9 @@ public final class Ng {
        * </pre>
        *
        * <code>int64 site_id = 1;</code>
+       * @return The siteId.
        */
+      @java.lang.Override
       public long getSiteId() {
         return siteId_;
       }
@@ -9118,10 +9338,13 @@ public final class Ng {
        * </pre>
        *
        * <code>int64 site_id = 1;</code>
+       * @param value The siteId to set.
+       * @return This builder for chaining.
        */
       public Builder setSiteId(long value) {
-        
+
         siteId_ = value;
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
@@ -9131,9 +9354,10 @@ public final class Ng {
        * </pre>
        *
        * <code>int64 site_id = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSiteId() {
-        
+        bitField0_ = (bitField0_ & ~0x00000001);
         siteId_ = 0L;
         onChanged();
         return this;
@@ -9146,6 +9370,7 @@ public final class Ng {
        * </pre>
        *
        * <code>string canonical_name = 2;</code>
+       * @return The canonicalName.
        */
       public java.lang.String getCanonicalName() {
         java.lang.Object ref = canonicalName_;
@@ -9165,6 +9390,7 @@ public final class Ng {
        * </pre>
        *
        * <code>string canonical_name = 2;</code>
+       * @return The bytes for canonicalName.
        */
       public com.google.protobuf.ByteString
           getCanonicalNameBytes() {
@@ -9185,14 +9411,14 @@ public final class Ng {
        * </pre>
        *
        * <code>string canonical_name = 2;</code>
+       * @param value The canonicalName to set.
+       * @return This builder for chaining.
        */
       public Builder setCanonicalName(
           java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  
+        if (value == null) { throw new NullPointerException(); }
         canonicalName_ = value;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
@@ -9202,10 +9428,11 @@ public final class Ng {
        * </pre>
        *
        * <code>string canonical_name = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearCanonicalName() {
-        
         canonicalName_ = getDefaultInstance().getCanonicalName();
+        bitField0_ = (bitField0_ & ~0x00000002);
         onChanged();
         return this;
       }
@@ -9215,15 +9442,15 @@ public final class Ng {
        * </pre>
        *
        * <code>string canonical_name = 2;</code>
+       * @param value The bytes for canonicalName to set.
+       * @return This builder for chaining.
        */
       public Builder setCanonicalNameBytes(
           com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
-        
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
         canonicalName_ = value;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
@@ -9235,6 +9462,7 @@ public final class Ng {
        * </pre>
        *
        * <code>string display_name = 3;</code>
+       * @return The displayName.
        */
       public java.lang.String getDisplayName() {
         java.lang.Object ref = displayName_;
@@ -9254,6 +9482,7 @@ public final class Ng {
        * </pre>
        *
        * <code>string display_name = 3;</code>
+       * @return The bytes for displayName.
        */
       public com.google.protobuf.ByteString
           getDisplayNameBytes() {
@@ -9274,14 +9503,14 @@ public final class Ng {
        * </pre>
        *
        * <code>string display_name = 3;</code>
+       * @param value The displayName to set.
+       * @return This builder for chaining.
        */
       public Builder setDisplayName(
           java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  
+        if (value == null) { throw new NullPointerException(); }
         displayName_ = value;
+        bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
@@ -9291,10 +9520,11 @@ public final class Ng {
        * </pre>
        *
        * <code>string display_name = 3;</code>
+       * @return This builder for chaining.
        */
       public Builder clearDisplayName() {
-        
         displayName_ = getDefaultInstance().getDisplayName();
+        bitField0_ = (bitField0_ & ~0x00000004);
         onChanged();
         return this;
       }
@@ -9304,15 +9534,15 @@ public final class Ng {
        * </pre>
        *
        * <code>string display_name = 3;</code>
+       * @param value The bytes for displayName to set.
+       * @return This builder for chaining.
        */
       public Builder setDisplayNameBytes(
           com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
-        
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
         displayName_ = value;
+        bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
@@ -9324,7 +9554,9 @@ public final class Ng {
        * </pre>
        *
        * <code>double lat = 4;</code>
+       * @return The lat.
        */
+      @java.lang.Override
       public double getLat() {
         return lat_;
       }
@@ -9334,10 +9566,13 @@ public final class Ng {
        * </pre>
        *
        * <code>double lat = 4;</code>
+       * @param value The lat to set.
+       * @return This builder for chaining.
        */
       public Builder setLat(double value) {
-        
+
         lat_ = value;
+        bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
@@ -9347,9 +9582,10 @@ public final class Ng {
        * </pre>
        *
        * <code>double lat = 4;</code>
+       * @return This builder for chaining.
        */
       public Builder clearLat() {
-        
+        bitField0_ = (bitField0_ & ~0x00000008);
         lat_ = 0D;
         onChanged();
         return this;
@@ -9362,7 +9598,9 @@ public final class Ng {
        * </pre>
        *
        * <code>double lng = 5;</code>
+       * @return The lng.
        */
+      @java.lang.Override
       public double getLng() {
         return lng_;
       }
@@ -9372,10 +9610,13 @@ public final class Ng {
        * </pre>
        *
        * <code>double lng = 5;</code>
+       * @param value The lng to set.
+       * @return This builder for chaining.
        */
       public Builder setLng(double value) {
-        
+
         lng_ = value;
+        bitField0_ |= 0x00000010;
         onChanged();
         return this;
       }
@@ -9385,9 +9626,10 @@ public final class Ng {
        * </pre>
        *
        * <code>double lng = 5;</code>
+       * @return This builder for chaining.
        */
       public Builder clearLng() {
-        
+        bitField0_ = (bitField0_ & ~0x00000010);
         lng_ = 0D;
         onChanged();
         return this;
@@ -9395,7 +9637,7 @@ public final class Ng {
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFieldsProto3(unknownFields);
+        return super.setUnknownFields(unknownFields);
       }
 
       @java.lang.Override
@@ -9425,7 +9667,18 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new StopData(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -9455,6 +9708,7 @@ public final class Ng {
      * </pre>
      *
      * <code>int64 local_timestamp_millis = 1;</code>
+     * @return The localTimestampMillis.
      */
     long getLocalTimestampMillis();
   }
@@ -9465,7 +9719,7 @@ public final class Ng {
    *
    * Protobuf type {@code se.locutus.proto.PingRequestResponse}
    */
-  public  static final class PingRequestResponse extends
+  public static final class PingRequestResponse extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:se.locutus.proto.PingRequestResponse)
       PingRequestResponseOrBuilder {
@@ -9475,57 +9729,15 @@ public final class Ng {
       super(builder);
     }
     private PingRequestResponse() {
-      localTimestampMillis_ = 0L;
     }
 
     @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
-      return this.unknownFields;
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new PingRequestResponse();
     }
-    private PingRequestResponse(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 8: {
 
-              localTimestampMillis_ = input.readInt64();
-              break;
-            }
-            default: {
-              if (!parseUnknownFieldProto3(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return se.locutus.proto.Ng.internal_static_se_locutus_proto_PingRequestResponse_descriptor;
@@ -9540,14 +9752,16 @@ public final class Ng {
     }
 
     public static final int LOCAL_TIMESTAMP_MILLIS_FIELD_NUMBER = 1;
-    private long localTimestampMillis_;
+    private long localTimestampMillis_ = 0L;
     /**
      * <pre>
      * Client should send us a local timestamp.
      * </pre>
      *
      * <code>int64 local_timestamp_millis = 1;</code>
+     * @return The localTimestampMillis.
      */
+    @java.lang.Override
     public long getLocalTimestampMillis() {
       return localTimestampMillis_;
     }
@@ -9569,7 +9783,7 @@ public final class Ng {
       if (localTimestampMillis_ != 0L) {
         output.writeInt64(1, localTimestampMillis_);
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -9582,7 +9796,7 @@ public final class Ng {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(1, localTimestampMillis_);
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -9597,11 +9811,10 @@ public final class Ng {
       }
       se.locutus.proto.Ng.PingRequestResponse other = (se.locutus.proto.Ng.PingRequestResponse) obj;
 
-      boolean result = true;
-      result = result && (getLocalTimestampMillis()
-          == other.getLocalTimestampMillis());
-      result = result && unknownFields.equals(other.unknownFields);
-      return result;
+      if (getLocalTimestampMillis()
+          != other.getLocalTimestampMillis()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
     }
 
     @java.lang.Override
@@ -9614,7 +9827,7 @@ public final class Ng {
       hash = (37 * hash) + LOCAL_TIMESTAMP_MILLIS_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getLocalTimestampMillis());
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -9663,11 +9876,13 @@ public final class Ng {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
+
     public static se.locutus.proto.Ng.PingRequestResponse parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input);
     }
+
     public static se.locutus.proto.Ng.PingRequestResponse parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -9735,24 +9950,19 @@ public final class Ng {
 
       // Construct using se.locutus.proto.Ng.PingRequestResponse.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
+        bitField0_ = 0;
         localTimestampMillis_ = 0L;
-
         return this;
       }
 
@@ -9779,42 +9989,49 @@ public final class Ng {
       @java.lang.Override
       public se.locutus.proto.Ng.PingRequestResponse buildPartial() {
         se.locutus.proto.Ng.PingRequestResponse result = new se.locutus.proto.Ng.PingRequestResponse(this);
-        result.localTimestampMillis_ = localTimestampMillis_;
+        if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
       }
 
+      private void buildPartial0(se.locutus.proto.Ng.PingRequestResponse result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.localTimestampMillis_ = localTimestampMillis_;
+        }
+      }
+
       @java.lang.Override
       public Builder clone() {
-        return (Builder) super.clone();
+        return super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.setField(field, value);
+        return super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return (Builder) super.clearField(field);
+        return super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return (Builder) super.clearOneof(oneof);
+        return super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return (Builder) super.setRepeatedField(field, index, value);
+        return super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.addRepeatedField(field, value);
+        return super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -9831,7 +10048,7 @@ public final class Ng {
         if (other.getLocalTimestampMillis() != 0L) {
           setLocalTimestampMillis(other.getLocalTimestampMillis());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -9846,19 +10063,38 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        se.locutus.proto.Ng.PingRequestResponse parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                localTimestampMillis_ = input.readInt64();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (se.locutus.proto.Ng.PingRequestResponse) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
+      private int bitField0_;
 
       private long localTimestampMillis_ ;
       /**
@@ -9867,7 +10103,9 @@ public final class Ng {
        * </pre>
        *
        * <code>int64 local_timestamp_millis = 1;</code>
+       * @return The localTimestampMillis.
        */
+      @java.lang.Override
       public long getLocalTimestampMillis() {
         return localTimestampMillis_;
       }
@@ -9877,10 +10115,13 @@ public final class Ng {
        * </pre>
        *
        * <code>int64 local_timestamp_millis = 1;</code>
+       * @param value The localTimestampMillis to set.
+       * @return This builder for chaining.
        */
       public Builder setLocalTimestampMillis(long value) {
-        
+
         localTimestampMillis_ = value;
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
@@ -9890,9 +10131,10 @@ public final class Ng {
        * </pre>
        *
        * <code>int64 local_timestamp_millis = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearLocalTimestampMillis() {
-        
+        bitField0_ = (bitField0_ & ~0x00000001);
         localTimestampMillis_ = 0L;
         onChanged();
         return this;
@@ -9900,7 +10142,7 @@ public final class Ng {
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFieldsProto3(unknownFields);
+        return super.setUnknownFields(unknownFields);
       }
 
       @java.lang.Override
@@ -9930,7 +10172,18 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new PingRequestResponse(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -9960,6 +10213,7 @@ public final class Ng {
      * </pre>
      *
      * <code>int32 group_of_line_id = 1;</code>
+     * @return The groupOfLineId.
      */
     int getGroupOfLineId();
 
@@ -9969,6 +10223,7 @@ public final class Ng {
      * </pre>
      *
      * <code>int32 direction_id = 2;</code>
+     * @return The directionId.
      */
     int getDirectionId();
   }
@@ -9979,7 +10234,7 @@ public final class Ng {
    *
    * Protobuf type {@code se.locutus.proto.LineFilter}
    */
-  public  static final class LineFilter extends
+  public static final class LineFilter extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:se.locutus.proto.LineFilter)
       LineFilterOrBuilder {
@@ -9989,63 +10244,15 @@ public final class Ng {
       super(builder);
     }
     private LineFilter() {
-      groupOfLineId_ = 0;
-      directionId_ = 0;
     }
 
     @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
-      return this.unknownFields;
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new LineFilter();
     }
-    private LineFilter(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 8: {
 
-              groupOfLineId_ = input.readInt32();
-              break;
-            }
-            case 16: {
-
-              directionId_ = input.readInt32();
-              break;
-            }
-            default: {
-              if (!parseUnknownFieldProto3(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return se.locutus.proto.Ng.internal_static_se_locutus_proto_LineFilter_descriptor;
@@ -10060,27 +10267,31 @@ public final class Ng {
     }
 
     public static final int GROUP_OF_LINE_ID_FIELD_NUMBER = 1;
-    private int groupOfLineId_;
+    private int groupOfLineId_ = 0;
     /**
      * <pre>
      * Group of line, such as the red subway line.
      * </pre>
      *
      * <code>int32 group_of_line_id = 1;</code>
+     * @return The groupOfLineId.
      */
+    @java.lang.Override
     public int getGroupOfLineId() {
       return groupOfLineId_;
     }
 
     public static final int DIRECTION_ID_FIELD_NUMBER = 2;
-    private int directionId_;
+    private int directionId_ = 0;
     /**
      * <pre>
      * Direction of this line we're interested in.
      * </pre>
      *
      * <code>int32 direction_id = 2;</code>
+     * @return The directionId.
      */
+    @java.lang.Override
     public int getDirectionId() {
       return directionId_;
     }
@@ -10105,7 +10316,7 @@ public final class Ng {
       if (directionId_ != 0) {
         output.writeInt32(2, directionId_);
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -10122,7 +10333,7 @@ public final class Ng {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(2, directionId_);
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -10137,13 +10348,12 @@ public final class Ng {
       }
       se.locutus.proto.Ng.LineFilter other = (se.locutus.proto.Ng.LineFilter) obj;
 
-      boolean result = true;
-      result = result && (getGroupOfLineId()
-          == other.getGroupOfLineId());
-      result = result && (getDirectionId()
-          == other.getDirectionId());
-      result = result && unknownFields.equals(other.unknownFields);
-      return result;
+      if (getGroupOfLineId()
+          != other.getGroupOfLineId()) return false;
+      if (getDirectionId()
+          != other.getDirectionId()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
     }
 
     @java.lang.Override
@@ -10157,7 +10367,7 @@ public final class Ng {
       hash = (53 * hash) + getGroupOfLineId();
       hash = (37 * hash) + DIRECTION_ID_FIELD_NUMBER;
       hash = (53 * hash) + getDirectionId();
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -10206,11 +10416,13 @@ public final class Ng {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
+
     public static se.locutus.proto.Ng.LineFilter parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input);
     }
+
     public static se.locutus.proto.Ng.LineFilter parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -10278,26 +10490,20 @@ public final class Ng {
 
       // Construct using se.locutus.proto.Ng.LineFilter.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
+        bitField0_ = 0;
         groupOfLineId_ = 0;
-
         directionId_ = 0;
-
         return this;
       }
 
@@ -10324,43 +10530,52 @@ public final class Ng {
       @java.lang.Override
       public se.locutus.proto.Ng.LineFilter buildPartial() {
         se.locutus.proto.Ng.LineFilter result = new se.locutus.proto.Ng.LineFilter(this);
-        result.groupOfLineId_ = groupOfLineId_;
-        result.directionId_ = directionId_;
+        if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
       }
 
+      private void buildPartial0(se.locutus.proto.Ng.LineFilter result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.groupOfLineId_ = groupOfLineId_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.directionId_ = directionId_;
+        }
+      }
+
       @java.lang.Override
       public Builder clone() {
-        return (Builder) super.clone();
+        return super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.setField(field, value);
+        return super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return (Builder) super.clearField(field);
+        return super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return (Builder) super.clearOneof(oneof);
+        return super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return (Builder) super.setRepeatedField(field, index, value);
+        return super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.addRepeatedField(field, value);
+        return super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -10380,7 +10595,7 @@ public final class Ng {
         if (other.getDirectionId() != 0) {
           setDirectionId(other.getDirectionId());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -10395,19 +10610,43 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        se.locutus.proto.Ng.LineFilter parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                groupOfLineId_ = input.readInt32();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              case 16: {
+                directionId_ = input.readInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (se.locutus.proto.Ng.LineFilter) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
+      private int bitField0_;
 
       private int groupOfLineId_ ;
       /**
@@ -10416,7 +10655,9 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 group_of_line_id = 1;</code>
+       * @return The groupOfLineId.
        */
+      @java.lang.Override
       public int getGroupOfLineId() {
         return groupOfLineId_;
       }
@@ -10426,10 +10667,13 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 group_of_line_id = 1;</code>
+       * @param value The groupOfLineId to set.
+       * @return This builder for chaining.
        */
       public Builder setGroupOfLineId(int value) {
-        
+
         groupOfLineId_ = value;
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
@@ -10439,9 +10683,10 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 group_of_line_id = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearGroupOfLineId() {
-        
+        bitField0_ = (bitField0_ & ~0x00000001);
         groupOfLineId_ = 0;
         onChanged();
         return this;
@@ -10454,7 +10699,9 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 direction_id = 2;</code>
+       * @return The directionId.
        */
+      @java.lang.Override
       public int getDirectionId() {
         return directionId_;
       }
@@ -10464,10 +10711,13 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 direction_id = 2;</code>
+       * @param value The directionId to set.
+       * @return This builder for chaining.
        */
       public Builder setDirectionId(int value) {
-        
+
         directionId_ = value;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
@@ -10477,9 +10727,10 @@ public final class Ng {
        * </pre>
        *
        * <code>int32 direction_id = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearDirectionId() {
-        
+        bitField0_ = (bitField0_ & ~0x00000002);
         directionId_ = 0;
         onChanged();
         return this;
@@ -10487,7 +10738,7 @@ public final class Ng {
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFieldsProto3(unknownFields);
+        return super.setUnknownFields(unknownFields);
       }
 
       @java.lang.Override
@@ -10517,7 +10768,18 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new LineFilter(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -10543,19 +10805,25 @@ public final class Ng {
 
     /**
      * <code>repeated string departures = 1;</code>
+     * @return A list containing the departures.
      */
     java.util.List<java.lang.String>
         getDeparturesList();
     /**
      * <code>repeated string departures = 1;</code>
+     * @return The count of departures.
      */
     int getDeparturesCount();
     /**
      * <code>repeated string departures = 1;</code>
+     * @param index The index of the element to return.
+     * @return The departures at the given index.
      */
     java.lang.String getDepartures(int index);
     /**
      * <code>repeated string departures = 1;</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the departures at the given index.
      */
     com.google.protobuf.ByteString
         getDeparturesBytes(int index);
@@ -10567,7 +10835,7 @@ public final class Ng {
    *
    * Protobuf type {@code se.locutus.proto.DeparturesFilter}
    */
-  public  static final class DeparturesFilter extends
+  public static final class DeparturesFilter extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:se.locutus.proto.DeparturesFilter)
       DeparturesFilterOrBuilder {
@@ -10577,64 +10845,17 @@ public final class Ng {
       super(builder);
     }
     private DeparturesFilter() {
-      departures_ = com.google.protobuf.LazyStringArrayList.EMPTY;
+      departures_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
     }
 
     @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
-      return this.unknownFields;
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new DeparturesFilter();
     }
-    private DeparturesFilter(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              java.lang.String s = input.readStringRequireUtf8();
-              if (!((mutable_bitField0_ & 0x00000001) == 0x00000001)) {
-                departures_ = new com.google.protobuf.LazyStringArrayList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              departures_.add(s);
-              break;
-            }
-            default: {
-              if (!parseUnknownFieldProto3(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) == 0x00000001)) {
-          departures_ = departures_.getUnmodifiableView();
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
+
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return se.locutus.proto.Ng.internal_static_se_locutus_proto_DeparturesFilter_descriptor;
@@ -10649,9 +10870,12 @@ public final class Ng {
     }
 
     public static final int DEPARTURES_FIELD_NUMBER = 1;
-    private com.google.protobuf.LazyStringList departures_;
+    @SuppressWarnings("serial")
+    private com.google.protobuf.LazyStringArrayList departures_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
     /**
      * <code>repeated string departures = 1;</code>
+     * @return A list containing the departures.
      */
     public com.google.protobuf.ProtocolStringList
         getDeparturesList() {
@@ -10659,18 +10883,23 @@ public final class Ng {
     }
     /**
      * <code>repeated string departures = 1;</code>
+     * @return The count of departures.
      */
     public int getDeparturesCount() {
       return departures_.size();
     }
     /**
      * <code>repeated string departures = 1;</code>
+     * @param index The index of the element to return.
+     * @return The departures at the given index.
      */
     public java.lang.String getDepartures(int index) {
       return departures_.get(index);
     }
     /**
      * <code>repeated string departures = 1;</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the departures at the given index.
      */
     public com.google.protobuf.ByteString
         getDeparturesBytes(int index) {
@@ -10694,7 +10923,7 @@ public final class Ng {
       for (int i = 0; i < departures_.size(); i++) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, departures_.getRaw(i));
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -10711,7 +10940,7 @@ public final class Ng {
         size += dataSize;
         size += 1 * getDeparturesList().size();
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -10726,11 +10955,10 @@ public final class Ng {
       }
       se.locutus.proto.Ng.DeparturesFilter other = (se.locutus.proto.Ng.DeparturesFilter) obj;
 
-      boolean result = true;
-      result = result && getDeparturesList()
-          .equals(other.getDeparturesList());
-      result = result && unknownFields.equals(other.unknownFields);
-      return result;
+      if (!getDeparturesList()
+          .equals(other.getDeparturesList())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
     }
 
     @java.lang.Override
@@ -10744,7 +10972,7 @@ public final class Ng {
         hash = (37 * hash) + DEPARTURES_FIELD_NUMBER;
         hash = (53 * hash) + getDeparturesList().hashCode();
       }
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -10793,11 +11021,13 @@ public final class Ng {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
+
     public static se.locutus.proto.Ng.DeparturesFilter parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input);
     }
+
     public static se.locutus.proto.Ng.DeparturesFilter parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -10865,24 +11095,20 @@ public final class Ng {
 
       // Construct using se.locutus.proto.Ng.DeparturesFilter.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
-        departures_ = com.google.protobuf.LazyStringArrayList.EMPTY;
-        bitField0_ = (bitField0_ & ~0x00000001);
+        bitField0_ = 0;
+        departures_ =
+            com.google.protobuf.LazyStringArrayList.emptyList();
         return this;
       }
 
@@ -10909,47 +11135,50 @@ public final class Ng {
       @java.lang.Override
       public se.locutus.proto.Ng.DeparturesFilter buildPartial() {
         se.locutus.proto.Ng.DeparturesFilter result = new se.locutus.proto.Ng.DeparturesFilter(this);
-        int from_bitField0_ = bitField0_;
-        if (((bitField0_ & 0x00000001) == 0x00000001)) {
-          departures_ = departures_.getUnmodifiableView();
-          bitField0_ = (bitField0_ & ~0x00000001);
-        }
-        result.departures_ = departures_;
+        if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
       }
 
+      private void buildPartial0(se.locutus.proto.Ng.DeparturesFilter result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          departures_.makeImmutable();
+          result.departures_ = departures_;
+        }
+      }
+
       @java.lang.Override
       public Builder clone() {
-        return (Builder) super.clone();
+        return super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.setField(field, value);
+        return super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return (Builder) super.clearField(field);
+        return super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return (Builder) super.clearOneof(oneof);
+        return super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return (Builder) super.setRepeatedField(field, index, value);
+        return super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.addRepeatedField(field, value);
+        return super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -10966,14 +11195,14 @@ public final class Ng {
         if (!other.departures_.isEmpty()) {
           if (departures_.isEmpty()) {
             departures_ = other.departures_;
-            bitField0_ = (bitField0_ & ~0x00000001);
+            bitField0_ |= 0x00000001;
           } else {
             ensureDeparturesIsMutable();
             departures_.addAll(other.departures_);
           }
           onChanged();
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -10988,49 +11217,76 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        se.locutus.proto.Ng.DeparturesFilter parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                java.lang.String s = input.readStringRequireUtf8();
+                ensureDeparturesIsMutable();
+                departures_.add(s);
+                break;
+              } // case 10
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (se.locutus.proto.Ng.DeparturesFilter) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
 
-      private com.google.protobuf.LazyStringList departures_ = com.google.protobuf.LazyStringArrayList.EMPTY;
+      private com.google.protobuf.LazyStringArrayList departures_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
       private void ensureDeparturesIsMutable() {
-        if (!((bitField0_ & 0x00000001) == 0x00000001)) {
+        if (!departures_.isModifiable()) {
           departures_ = new com.google.protobuf.LazyStringArrayList(departures_);
-          bitField0_ |= 0x00000001;
-         }
+        }
+        bitField0_ |= 0x00000001;
       }
       /**
        * <code>repeated string departures = 1;</code>
+       * @return A list containing the departures.
        */
       public com.google.protobuf.ProtocolStringList
           getDeparturesList() {
-        return departures_.getUnmodifiableView();
+        departures_.makeImmutable();
+        return departures_;
       }
       /**
        * <code>repeated string departures = 1;</code>
+       * @return The count of departures.
        */
       public int getDeparturesCount() {
         return departures_.size();
       }
       /**
        * <code>repeated string departures = 1;</code>
+       * @param index The index of the element to return.
+       * @return The departures at the given index.
        */
       public java.lang.String getDepartures(int index) {
         return departures_.get(index);
       }
       /**
        * <code>repeated string departures = 1;</code>
+       * @param index The index of the value to return.
+       * @return The bytes of the departures at the given index.
        */
       public com.google.protobuf.ByteString
           getDeparturesBytes(int index) {
@@ -11038,68 +11294,77 @@ public final class Ng {
       }
       /**
        * <code>repeated string departures = 1;</code>
+       * @param index The index to set the value at.
+       * @param value The departures to set.
+       * @return This builder for chaining.
        */
       public Builder setDepartures(
           int index, java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  ensureDeparturesIsMutable();
+        if (value == null) { throw new NullPointerException(); }
+        ensureDeparturesIsMutable();
         departures_.set(index, value);
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
        * <code>repeated string departures = 1;</code>
+       * @param value The departures to add.
+       * @return This builder for chaining.
        */
       public Builder addDepartures(
           java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  ensureDeparturesIsMutable();
+        if (value == null) { throw new NullPointerException(); }
+        ensureDeparturesIsMutable();
         departures_.add(value);
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
        * <code>repeated string departures = 1;</code>
+       * @param values The departures to add.
+       * @return This builder for chaining.
        */
       public Builder addAllDepartures(
           java.lang.Iterable<java.lang.String> values) {
         ensureDeparturesIsMutable();
         com.google.protobuf.AbstractMessageLite.Builder.addAll(
             values, departures_);
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
        * <code>repeated string departures = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearDepartures() {
-        departures_ = com.google.protobuf.LazyStringArrayList.EMPTY;
-        bitField0_ = (bitField0_ & ~0x00000001);
+        departures_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000001);;
         onChanged();
         return this;
       }
       /**
        * <code>repeated string departures = 1;</code>
+       * @param value The bytes of the departures to add.
+       * @return This builder for chaining.
        */
       public Builder addDeparturesBytes(
           com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
         ensureDeparturesIsMutable();
         departures_.add(value);
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFieldsProto3(unknownFields);
+        return super.setUnknownFields(unknownFields);
       }
 
       @java.lang.Override
@@ -11129,7 +11394,18 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new DeparturesFilter(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -11159,6 +11435,7 @@ public final class Ng {
      * </pre>
      *
      * <code>int64 widget_id = 1;</code>
+     * @return The widgetId.
      */
     long getWidgetId();
 
@@ -11205,6 +11482,33 @@ public final class Ng {
      */
     se.locutus.proto.Ng.StopConfigurationOrBuilder getStopConfigurationOrBuilder(
         int index);
+
+    /**
+     * <pre>
+     * Settings for how widget is updated.
+     * </pre>
+     *
+     * <code>.se.locutus.proto.UpdateSettings update_settings = 3;</code>
+     * @return Whether the updateSettings field is set.
+     */
+    boolean hasUpdateSettings();
+    /**
+     * <pre>
+     * Settings for how widget is updated.
+     * </pre>
+     *
+     * <code>.se.locutus.proto.UpdateSettings update_settings = 3;</code>
+     * @return The updateSettings.
+     */
+    se.locutus.proto.Ng.UpdateSettings getUpdateSettings();
+    /**
+     * <pre>
+     * Settings for how widget is updated.
+     * </pre>
+     *
+     * <code>.se.locutus.proto.UpdateSettings update_settings = 3;</code>
+     */
+    se.locutus.proto.Ng.UpdateSettingsOrBuilder getUpdateSettingsOrBuilder();
   }
   /**
    * <pre>
@@ -11213,7 +11517,7 @@ public final class Ng {
    *
    * Protobuf type {@code se.locutus.proto.WidgetConfiguration}
    */
-  public  static final class WidgetConfiguration extends
+  public static final class WidgetConfiguration extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:se.locutus.proto.WidgetConfiguration)
       WidgetConfigurationOrBuilder {
@@ -11223,70 +11527,16 @@ public final class Ng {
       super(builder);
     }
     private WidgetConfiguration() {
-      widgetId_ = 0L;
       stopConfiguration_ = java.util.Collections.emptyList();
     }
 
     @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
-      return this.unknownFields;
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new WidgetConfiguration();
     }
-    private WidgetConfiguration(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 8: {
 
-              widgetId_ = input.readInt64();
-              break;
-            }
-            case 18: {
-              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
-                stopConfiguration_ = new java.util.ArrayList<se.locutus.proto.Ng.StopConfiguration>();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              stopConfiguration_.add(
-                  input.readMessage(se.locutus.proto.Ng.StopConfiguration.parser(), extensionRegistry));
-              break;
-            }
-            default: {
-              if (!parseUnknownFieldProto3(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
-          stopConfiguration_ = java.util.Collections.unmodifiableList(stopConfiguration_);
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return se.locutus.proto.Ng.internal_static_se_locutus_proto_WidgetConfiguration_descriptor;
@@ -11302,19 +11552,22 @@ public final class Ng {
 
     private int bitField0_;
     public static final int WIDGET_ID_FIELD_NUMBER = 1;
-    private long widgetId_;
+    private long widgetId_ = 0L;
     /**
      * <pre>
      * Android widgetId.
      * </pre>
      *
      * <code>int64 widget_id = 1;</code>
+     * @return The widgetId.
      */
+    @java.lang.Override
     public long getWidgetId() {
       return widgetId_;
     }
 
     public static final int STOP_CONFIGURATION_FIELD_NUMBER = 2;
+    @SuppressWarnings("serial")
     private java.util.List<se.locutus.proto.Ng.StopConfiguration> stopConfiguration_;
     /**
      * <pre>
@@ -11323,6 +11576,7 @@ public final class Ng {
      *
      * <code>repeated .se.locutus.proto.StopConfiguration stop_configuration = 2;</code>
      */
+    @java.lang.Override
     public java.util.List<se.locutus.proto.Ng.StopConfiguration> getStopConfigurationList() {
       return stopConfiguration_;
     }
@@ -11333,6 +11587,7 @@ public final class Ng {
      *
      * <code>repeated .se.locutus.proto.StopConfiguration stop_configuration = 2;</code>
      */
+    @java.lang.Override
     public java.util.List<? extends se.locutus.proto.Ng.StopConfigurationOrBuilder> 
         getStopConfigurationOrBuilderList() {
       return stopConfiguration_;
@@ -11344,6 +11599,7 @@ public final class Ng {
      *
      * <code>repeated .se.locutus.proto.StopConfiguration stop_configuration = 2;</code>
      */
+    @java.lang.Override
     public int getStopConfigurationCount() {
       return stopConfiguration_.size();
     }
@@ -11354,6 +11610,7 @@ public final class Ng {
      *
      * <code>repeated .se.locutus.proto.StopConfiguration stop_configuration = 2;</code>
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.StopConfiguration getStopConfiguration(int index) {
       return stopConfiguration_.get(index);
     }
@@ -11364,9 +11621,48 @@ public final class Ng {
      *
      * <code>repeated .se.locutus.proto.StopConfiguration stop_configuration = 2;</code>
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.StopConfigurationOrBuilder getStopConfigurationOrBuilder(
         int index) {
       return stopConfiguration_.get(index);
+    }
+
+    public static final int UPDATE_SETTINGS_FIELD_NUMBER = 3;
+    private se.locutus.proto.Ng.UpdateSettings updateSettings_;
+    /**
+     * <pre>
+     * Settings for how widget is updated.
+     * </pre>
+     *
+     * <code>.se.locutus.proto.UpdateSettings update_settings = 3;</code>
+     * @return Whether the updateSettings field is set.
+     */
+    @java.lang.Override
+    public boolean hasUpdateSettings() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <pre>
+     * Settings for how widget is updated.
+     * </pre>
+     *
+     * <code>.se.locutus.proto.UpdateSettings update_settings = 3;</code>
+     * @return The updateSettings.
+     */
+    @java.lang.Override
+    public se.locutus.proto.Ng.UpdateSettings getUpdateSettings() {
+      return updateSettings_ == null ? se.locutus.proto.Ng.UpdateSettings.getDefaultInstance() : updateSettings_;
+    }
+    /**
+     * <pre>
+     * Settings for how widget is updated.
+     * </pre>
+     *
+     * <code>.se.locutus.proto.UpdateSettings update_settings = 3;</code>
+     */
+    @java.lang.Override
+    public se.locutus.proto.Ng.UpdateSettingsOrBuilder getUpdateSettingsOrBuilder() {
+      return updateSettings_ == null ? se.locutus.proto.Ng.UpdateSettings.getDefaultInstance() : updateSettings_;
     }
 
     private byte memoizedIsInitialized = -1;
@@ -11389,7 +11685,10 @@ public final class Ng {
       for (int i = 0; i < stopConfiguration_.size(); i++) {
         output.writeMessage(2, stopConfiguration_.get(i));
       }
-      unknownFields.writeTo(output);
+      if (((bitField0_ & 0x00000001) != 0)) {
+        output.writeMessage(3, getUpdateSettings());
+      }
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -11406,7 +11705,11 @@ public final class Ng {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(2, stopConfiguration_.get(i));
       }
-      size += unknownFields.getSerializedSize();
+      if (((bitField0_ & 0x00000001) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(3, getUpdateSettings());
+      }
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -11421,13 +11724,17 @@ public final class Ng {
       }
       se.locutus.proto.Ng.WidgetConfiguration other = (se.locutus.proto.Ng.WidgetConfiguration) obj;
 
-      boolean result = true;
-      result = result && (getWidgetId()
-          == other.getWidgetId());
-      result = result && getStopConfigurationList()
-          .equals(other.getStopConfigurationList());
-      result = result && unknownFields.equals(other.unknownFields);
-      return result;
+      if (getWidgetId()
+          != other.getWidgetId()) return false;
+      if (!getStopConfigurationList()
+          .equals(other.getStopConfigurationList())) return false;
+      if (hasUpdateSettings() != other.hasUpdateSettings()) return false;
+      if (hasUpdateSettings()) {
+        if (!getUpdateSettings()
+            .equals(other.getUpdateSettings())) return false;
+      }
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
     }
 
     @java.lang.Override
@@ -11444,7 +11751,11 @@ public final class Ng {
         hash = (37 * hash) + STOP_CONFIGURATION_FIELD_NUMBER;
         hash = (53 * hash) + getStopConfigurationList().hashCode();
       }
-      hash = (29 * hash) + unknownFields.hashCode();
+      if (hasUpdateSettings()) {
+        hash = (37 * hash) + UPDATE_SETTINGS_FIELD_NUMBER;
+        hash = (53 * hash) + getUpdateSettings().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -11493,11 +11804,13 @@ public final class Ng {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
+
     public static se.locutus.proto.Ng.WidgetConfiguration parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input);
     }
+
     public static se.locutus.proto.Ng.WidgetConfiguration parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -11577,18 +11890,25 @@ public final class Ng {
         if (com.google.protobuf.GeneratedMessageV3
                 .alwaysUseFieldBuilders) {
           getStopConfigurationFieldBuilder();
+          getUpdateSettingsFieldBuilder();
         }
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
+        bitField0_ = 0;
         widgetId_ = 0L;
-
         if (stopConfigurationBuilder_ == null) {
           stopConfiguration_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000002);
         } else {
+          stopConfiguration_ = null;
           stopConfigurationBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000002);
+        updateSettings_ = null;
+        if (updateSettingsBuilder_ != null) {
+          updateSettingsBuilder_.dispose();
+          updateSettingsBuilder_ = null;
         }
         return this;
       }
@@ -11616,11 +11936,15 @@ public final class Ng {
       @java.lang.Override
       public se.locutus.proto.Ng.WidgetConfiguration buildPartial() {
         se.locutus.proto.Ng.WidgetConfiguration result = new se.locutus.proto.Ng.WidgetConfiguration(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        result.widgetId_ = widgetId_;
+        buildPartialRepeatedFields(result);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartialRepeatedFields(se.locutus.proto.Ng.WidgetConfiguration result) {
         if (stopConfigurationBuilder_ == null) {
-          if (((bitField0_ & 0x00000002) == 0x00000002)) {
+          if (((bitField0_ & 0x00000002) != 0)) {
             stopConfiguration_ = java.util.Collections.unmodifiableList(stopConfiguration_);
             bitField0_ = (bitField0_ & ~0x00000002);
           }
@@ -11628,42 +11952,54 @@ public final class Ng {
         } else {
           result.stopConfiguration_ = stopConfigurationBuilder_.build();
         }
-        result.bitField0_ = to_bitField0_;
-        onBuilt();
-        return result;
+      }
+
+      private void buildPartial0(se.locutus.proto.Ng.WidgetConfiguration result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.widgetId_ = widgetId_;
+        }
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.updateSettings_ = updateSettingsBuilder_ == null
+              ? updateSettings_
+              : updateSettingsBuilder_.build();
+          to_bitField0_ |= 0x00000001;
+        }
+        result.bitField0_ |= to_bitField0_;
       }
 
       @java.lang.Override
       public Builder clone() {
-        return (Builder) super.clone();
+        return super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.setField(field, value);
+        return super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return (Builder) super.clearField(field);
+        return super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return (Builder) super.clearOneof(oneof);
+        return super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return (Builder) super.setRepeatedField(field, index, value);
+        return super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.addRepeatedField(field, value);
+        return super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -11706,7 +12042,10 @@ public final class Ng {
             }
           }
         }
-        this.mergeUnknownFields(other.unknownFields);
+        if (other.hasUpdateSettings()) {
+          mergeUpdateSettings(other.getUpdateSettings());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -11721,17 +12060,55 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        se.locutus.proto.Ng.WidgetConfiguration parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                widgetId_ = input.readInt64();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              case 18: {
+                se.locutus.proto.Ng.StopConfiguration m =
+                    input.readMessage(
+                        se.locutus.proto.Ng.StopConfiguration.parser(),
+                        extensionRegistry);
+                if (stopConfigurationBuilder_ == null) {
+                  ensureStopConfigurationIsMutable();
+                  stopConfiguration_.add(m);
+                } else {
+                  stopConfigurationBuilder_.addMessage(m);
+                }
+                break;
+              } // case 18
+              case 26: {
+                input.readMessage(
+                    getUpdateSettingsFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 26
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (se.locutus.proto.Ng.WidgetConfiguration) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -11743,7 +12120,9 @@ public final class Ng {
        * </pre>
        *
        * <code>int64 widget_id = 1;</code>
+       * @return The widgetId.
        */
+      @java.lang.Override
       public long getWidgetId() {
         return widgetId_;
       }
@@ -11753,10 +12132,13 @@ public final class Ng {
        * </pre>
        *
        * <code>int64 widget_id = 1;</code>
+       * @param value The widgetId to set.
+       * @return This builder for chaining.
        */
       public Builder setWidgetId(long value) {
-        
+
         widgetId_ = value;
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
@@ -11766,9 +12148,10 @@ public final class Ng {
        * </pre>
        *
        * <code>int64 widget_id = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearWidgetId() {
-        
+        bitField0_ = (bitField0_ & ~0x00000001);
         widgetId_ = 0L;
         onChanged();
         return this;
@@ -11777,7 +12160,7 @@ public final class Ng {
       private java.util.List<se.locutus.proto.Ng.StopConfiguration> stopConfiguration_ =
         java.util.Collections.emptyList();
       private void ensureStopConfigurationIsMutable() {
-        if (!((bitField0_ & 0x00000002) == 0x00000002)) {
+        if (!((bitField0_ & 0x00000002) != 0)) {
           stopConfiguration_ = new java.util.ArrayList<se.locutus.proto.Ng.StopConfiguration>(stopConfiguration_);
           bitField0_ |= 0x00000002;
          }
@@ -12078,17 +12461,174 @@ public final class Ng {
           stopConfigurationBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
               se.locutus.proto.Ng.StopConfiguration, se.locutus.proto.Ng.StopConfiguration.Builder, se.locutus.proto.Ng.StopConfigurationOrBuilder>(
                   stopConfiguration_,
-                  ((bitField0_ & 0x00000002) == 0x00000002),
+                  ((bitField0_ & 0x00000002) != 0),
                   getParentForChildren(),
                   isClean());
           stopConfiguration_ = null;
         }
         return stopConfigurationBuilder_;
       }
+
+      private se.locutus.proto.Ng.UpdateSettings updateSettings_;
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.proto.Ng.UpdateSettings, se.locutus.proto.Ng.UpdateSettings.Builder, se.locutus.proto.Ng.UpdateSettingsOrBuilder> updateSettingsBuilder_;
+      /**
+       * <pre>
+       * Settings for how widget is updated.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.UpdateSettings update_settings = 3;</code>
+       * @return Whether the updateSettings field is set.
+       */
+      public boolean hasUpdateSettings() {
+        return ((bitField0_ & 0x00000004) != 0);
+      }
+      /**
+       * <pre>
+       * Settings for how widget is updated.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.UpdateSettings update_settings = 3;</code>
+       * @return The updateSettings.
+       */
+      public se.locutus.proto.Ng.UpdateSettings getUpdateSettings() {
+        if (updateSettingsBuilder_ == null) {
+          return updateSettings_ == null ? se.locutus.proto.Ng.UpdateSettings.getDefaultInstance() : updateSettings_;
+        } else {
+          return updateSettingsBuilder_.getMessage();
+        }
+      }
+      /**
+       * <pre>
+       * Settings for how widget is updated.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.UpdateSettings update_settings = 3;</code>
+       */
+      public Builder setUpdateSettings(se.locutus.proto.Ng.UpdateSettings value) {
+        if (updateSettingsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          updateSettings_ = value;
+        } else {
+          updateSettingsBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Settings for how widget is updated.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.UpdateSettings update_settings = 3;</code>
+       */
+      public Builder setUpdateSettings(
+          se.locutus.proto.Ng.UpdateSettings.Builder builderForValue) {
+        if (updateSettingsBuilder_ == null) {
+          updateSettings_ = builderForValue.build();
+        } else {
+          updateSettingsBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Settings for how widget is updated.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.UpdateSettings update_settings = 3;</code>
+       */
+      public Builder mergeUpdateSettings(se.locutus.proto.Ng.UpdateSettings value) {
+        if (updateSettingsBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) != 0) &&
+            updateSettings_ != null &&
+            updateSettings_ != se.locutus.proto.Ng.UpdateSettings.getDefaultInstance()) {
+            getUpdateSettingsBuilder().mergeFrom(value);
+          } else {
+            updateSettings_ = value;
+          }
+        } else {
+          updateSettingsBuilder_.mergeFrom(value);
+        }
+        if (updateSettings_ != null) {
+          bitField0_ |= 0x00000004;
+          onChanged();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Settings for how widget is updated.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.UpdateSettings update_settings = 3;</code>
+       */
+      public Builder clearUpdateSettings() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        updateSettings_ = null;
+        if (updateSettingsBuilder_ != null) {
+          updateSettingsBuilder_.dispose();
+          updateSettingsBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Settings for how widget is updated.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.UpdateSettings update_settings = 3;</code>
+       */
+      public se.locutus.proto.Ng.UpdateSettings.Builder getUpdateSettingsBuilder() {
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return getUpdateSettingsFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * Settings for how widget is updated.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.UpdateSettings update_settings = 3;</code>
+       */
+      public se.locutus.proto.Ng.UpdateSettingsOrBuilder getUpdateSettingsOrBuilder() {
+        if (updateSettingsBuilder_ != null) {
+          return updateSettingsBuilder_.getMessageOrBuilder();
+        } else {
+          return updateSettings_ == null ?
+              se.locutus.proto.Ng.UpdateSettings.getDefaultInstance() : updateSettings_;
+        }
+      }
+      /**
+       * <pre>
+       * Settings for how widget is updated.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.UpdateSettings update_settings = 3;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.proto.Ng.UpdateSettings, se.locutus.proto.Ng.UpdateSettings.Builder, se.locutus.proto.Ng.UpdateSettingsOrBuilder> 
+          getUpdateSettingsFieldBuilder() {
+        if (updateSettingsBuilder_ == null) {
+          updateSettingsBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              se.locutus.proto.Ng.UpdateSettings, se.locutus.proto.Ng.UpdateSettings.Builder, se.locutus.proto.Ng.UpdateSettingsOrBuilder>(
+                  getUpdateSettings(),
+                  getParentForChildren(),
+                  isClean());
+          updateSettings_ = null;
+        }
+        return updateSettingsBuilder_;
+      }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFieldsProto3(unknownFields);
+        return super.setUnknownFields(unknownFields);
       }
 
       @java.lang.Override
@@ -12118,7 +12658,18 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new WidgetConfiguration(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -12138,49 +12689,1075 @@ public final class Ng {
 
   }
 
+  public interface UpdateSettingsOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:se.locutus.proto.UpdateSettings)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>.se.locutus.proto.UpdateSettings.UpdateMode update_mode = 1;</code>
+     * @return The enum numeric value on the wire for updateMode.
+     */
+    int getUpdateModeValue();
+    /**
+     * <code>.se.locutus.proto.UpdateSettings.UpdateMode update_mode = 1;</code>
+     * @return The updateMode.
+     */
+    se.locutus.proto.Ng.UpdateSettings.UpdateMode getUpdateMode();
+
+    /**
+     * <pre>
+     * Always update mode
+     * </pre>
+     *
+     * <code>bool update_when_screen_on = 2;</code>
+     * @return The updateWhenScreenOn.
+     */
+    boolean getUpdateWhenScreenOn();
+
+    /**
+     * <pre>
+     * In minutes, how long an update period lasts.
+     * </pre>
+     *
+     * <code>int32 update_sequence_length = 3;</code>
+     * @return The updateSequenceLength.
+     */
+    int getUpdateSequenceLength();
+
+    /**
+     * <pre>
+     *  Self-learning mode
+     * </pre>
+     *
+     * <code>int32 interactions_to_learn = 4;</code>
+     * @return The interactionsToLearn.
+     */
+    int getInteractionsToLearn();
+
+    /**
+     * <pre>
+     * How many periods to learn.
+     * </pre>
+     *
+     * <code>int32 learning_periods = 5;</code>
+     * @return The learningPeriods.
+     */
+    int getLearningPeriods();
+  }
+  /**
+   * Protobuf type {@code se.locutus.proto.UpdateSettings}
+   */
+  public static final class UpdateSettings extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:se.locutus.proto.UpdateSettings)
+      UpdateSettingsOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use UpdateSettings.newBuilder() to construct.
+    private UpdateSettings(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private UpdateSettings() {
+      updateMode_ = 0;
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new UpdateSettings();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return se.locutus.proto.Ng.internal_static_se_locutus_proto_UpdateSettings_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return se.locutus.proto.Ng.internal_static_se_locutus_proto_UpdateSettings_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              se.locutus.proto.Ng.UpdateSettings.class, se.locutus.proto.Ng.UpdateSettings.Builder.class);
+    }
+
+    /**
+     * Protobuf enum {@code se.locutus.proto.UpdateSettings.UpdateMode}
+     */
+    public enum UpdateMode
+        implements com.google.protobuf.ProtocolMessageEnum {
+      /**
+       * <pre>
+       * Learn when to update from user interaction. This is default.
+       * </pre>
+       *
+       * <code>LEARNING_UPDATE_MODE = 0;</code>
+       */
+      LEARNING_UPDATE_MODE(0),
+      /**
+       * <pre>
+       * Update only from user interaction.
+       * </pre>
+       *
+       * <code>MANUAL_UPDATE_MODE = 1;</code>
+       */
+      MANUAL_UPDATE_MODE(1),
+      /**
+       * <pre>
+       * Always keep updated when screen is on.
+       * </pre>
+       *
+       * <code>ALWAYS_UPDATE_MODE = 2;</code>
+       */
+      ALWAYS_UPDATE_MODE(2),
+      UNRECOGNIZED(-1),
+      ;
+
+      /**
+       * <pre>
+       * Learn when to update from user interaction. This is default.
+       * </pre>
+       *
+       * <code>LEARNING_UPDATE_MODE = 0;</code>
+       */
+      public static final int LEARNING_UPDATE_MODE_VALUE = 0;
+      /**
+       * <pre>
+       * Update only from user interaction.
+       * </pre>
+       *
+       * <code>MANUAL_UPDATE_MODE = 1;</code>
+       */
+      public static final int MANUAL_UPDATE_MODE_VALUE = 1;
+      /**
+       * <pre>
+       * Always keep updated when screen is on.
+       * </pre>
+       *
+       * <code>ALWAYS_UPDATE_MODE = 2;</code>
+       */
+      public static final int ALWAYS_UPDATE_MODE_VALUE = 2;
+
+
+      public final int getNumber() {
+        if (this == UNRECOGNIZED) {
+          throw new java.lang.IllegalArgumentException(
+              "Can't get the number of an unknown enum value.");
+        }
+        return value;
+      }
+
+      /**
+       * @param value The numeric wire value of the corresponding enum entry.
+       * @return The enum associated with the given numeric wire value.
+       * @deprecated Use {@link #forNumber(int)} instead.
+       */
+      @java.lang.Deprecated
+      public static UpdateMode valueOf(int value) {
+        return forNumber(value);
+      }
+
+      /**
+       * @param value The numeric wire value of the corresponding enum entry.
+       * @return The enum associated with the given numeric wire value.
+       */
+      public static UpdateMode forNumber(int value) {
+        switch (value) {
+          case 0: return LEARNING_UPDATE_MODE;
+          case 1: return MANUAL_UPDATE_MODE;
+          case 2: return ALWAYS_UPDATE_MODE;
+          default: return null;
+        }
+      }
+
+      public static com.google.protobuf.Internal.EnumLiteMap<UpdateMode>
+          internalGetValueMap() {
+        return internalValueMap;
+      }
+      private static final com.google.protobuf.Internal.EnumLiteMap<
+          UpdateMode> internalValueMap =
+            new com.google.protobuf.Internal.EnumLiteMap<UpdateMode>() {
+              public UpdateMode findValueByNumber(int number) {
+                return UpdateMode.forNumber(number);
+              }
+            };
+
+      public final com.google.protobuf.Descriptors.EnumValueDescriptor
+          getValueDescriptor() {
+        if (this == UNRECOGNIZED) {
+          throw new java.lang.IllegalStateException(
+              "Can't get the descriptor of an unrecognized enum value.");
+        }
+        return getDescriptor().getValues().get(ordinal());
+      }
+      public final com.google.protobuf.Descriptors.EnumDescriptor
+          getDescriptorForType() {
+        return getDescriptor();
+      }
+      public static final com.google.protobuf.Descriptors.EnumDescriptor
+          getDescriptor() {
+        return se.locutus.proto.Ng.UpdateSettings.getDescriptor().getEnumTypes().get(0);
+      }
+
+      private static final UpdateMode[] VALUES = values();
+
+      public static UpdateMode valueOf(
+          com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
+        if (desc.getType() != getDescriptor()) {
+          throw new java.lang.IllegalArgumentException(
+            "EnumValueDescriptor is not for this type.");
+        }
+        if (desc.getIndex() == -1) {
+          return UNRECOGNIZED;
+        }
+        return VALUES[desc.getIndex()];
+      }
+
+      private final int value;
+
+      private UpdateMode(int value) {
+        this.value = value;
+      }
+
+      // @@protoc_insertion_point(enum_scope:se.locutus.proto.UpdateSettings.UpdateMode)
+    }
+
+    public static final int UPDATE_MODE_FIELD_NUMBER = 1;
+    private int updateMode_ = 0;
+    /**
+     * <code>.se.locutus.proto.UpdateSettings.UpdateMode update_mode = 1;</code>
+     * @return The enum numeric value on the wire for updateMode.
+     */
+    @java.lang.Override public int getUpdateModeValue() {
+      return updateMode_;
+    }
+    /**
+     * <code>.se.locutus.proto.UpdateSettings.UpdateMode update_mode = 1;</code>
+     * @return The updateMode.
+     */
+    @java.lang.Override public se.locutus.proto.Ng.UpdateSettings.UpdateMode getUpdateMode() {
+      se.locutus.proto.Ng.UpdateSettings.UpdateMode result = se.locutus.proto.Ng.UpdateSettings.UpdateMode.forNumber(updateMode_);
+      return result == null ? se.locutus.proto.Ng.UpdateSettings.UpdateMode.UNRECOGNIZED : result;
+    }
+
+    public static final int UPDATE_WHEN_SCREEN_ON_FIELD_NUMBER = 2;
+    private boolean updateWhenScreenOn_ = false;
+    /**
+     * <pre>
+     * Always update mode
+     * </pre>
+     *
+     * <code>bool update_when_screen_on = 2;</code>
+     * @return The updateWhenScreenOn.
+     */
+    @java.lang.Override
+    public boolean getUpdateWhenScreenOn() {
+      return updateWhenScreenOn_;
+    }
+
+    public static final int UPDATE_SEQUENCE_LENGTH_FIELD_NUMBER = 3;
+    private int updateSequenceLength_ = 0;
+    /**
+     * <pre>
+     * In minutes, how long an update period lasts.
+     * </pre>
+     *
+     * <code>int32 update_sequence_length = 3;</code>
+     * @return The updateSequenceLength.
+     */
+    @java.lang.Override
+    public int getUpdateSequenceLength() {
+      return updateSequenceLength_;
+    }
+
+    public static final int INTERACTIONS_TO_LEARN_FIELD_NUMBER = 4;
+    private int interactionsToLearn_ = 0;
+    /**
+     * <pre>
+     *  Self-learning mode
+     * </pre>
+     *
+     * <code>int32 interactions_to_learn = 4;</code>
+     * @return The interactionsToLearn.
+     */
+    @java.lang.Override
+    public int getInteractionsToLearn() {
+      return interactionsToLearn_;
+    }
+
+    public static final int LEARNING_PERIODS_FIELD_NUMBER = 5;
+    private int learningPeriods_ = 0;
+    /**
+     * <pre>
+     * How many periods to learn.
+     * </pre>
+     *
+     * <code>int32 learning_periods = 5;</code>
+     * @return The learningPeriods.
+     */
+    @java.lang.Override
+    public int getLearningPeriods() {
+      return learningPeriods_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (updateMode_ != se.locutus.proto.Ng.UpdateSettings.UpdateMode.LEARNING_UPDATE_MODE.getNumber()) {
+        output.writeEnum(1, updateMode_);
+      }
+      if (updateWhenScreenOn_ != false) {
+        output.writeBool(2, updateWhenScreenOn_);
+      }
+      if (updateSequenceLength_ != 0) {
+        output.writeInt32(3, updateSequenceLength_);
+      }
+      if (interactionsToLearn_ != 0) {
+        output.writeInt32(4, interactionsToLearn_);
+      }
+      if (learningPeriods_ != 0) {
+        output.writeInt32(5, learningPeriods_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (updateMode_ != se.locutus.proto.Ng.UpdateSettings.UpdateMode.LEARNING_UPDATE_MODE.getNumber()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(1, updateMode_);
+      }
+      if (updateWhenScreenOn_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(2, updateWhenScreenOn_);
+      }
+      if (updateSequenceLength_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, updateSequenceLength_);
+      }
+      if (interactionsToLearn_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, interactionsToLearn_);
+      }
+      if (learningPeriods_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(5, learningPeriods_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof se.locutus.proto.Ng.UpdateSettings)) {
+        return super.equals(obj);
+      }
+      se.locutus.proto.Ng.UpdateSettings other = (se.locutus.proto.Ng.UpdateSettings) obj;
+
+      if (updateMode_ != other.updateMode_) return false;
+      if (getUpdateWhenScreenOn()
+          != other.getUpdateWhenScreenOn()) return false;
+      if (getUpdateSequenceLength()
+          != other.getUpdateSequenceLength()) return false;
+      if (getInteractionsToLearn()
+          != other.getInteractionsToLearn()) return false;
+      if (getLearningPeriods()
+          != other.getLearningPeriods()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + UPDATE_MODE_FIELD_NUMBER;
+      hash = (53 * hash) + updateMode_;
+      hash = (37 * hash) + UPDATE_WHEN_SCREEN_ON_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getUpdateWhenScreenOn());
+      hash = (37 * hash) + UPDATE_SEQUENCE_LENGTH_FIELD_NUMBER;
+      hash = (53 * hash) + getUpdateSequenceLength();
+      hash = (37 * hash) + INTERACTIONS_TO_LEARN_FIELD_NUMBER;
+      hash = (53 * hash) + getInteractionsToLearn();
+      hash = (37 * hash) + LEARNING_PERIODS_FIELD_NUMBER;
+      hash = (53 * hash) + getLearningPeriods();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static se.locutus.proto.Ng.UpdateSettings parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.proto.Ng.UpdateSettings parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.proto.Ng.UpdateSettings parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.proto.Ng.UpdateSettings parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.proto.Ng.UpdateSettings parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static se.locutus.proto.Ng.UpdateSettings parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static se.locutus.proto.Ng.UpdateSettings parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.proto.Ng.UpdateSettings parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static se.locutus.proto.Ng.UpdateSettings parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static se.locutus.proto.Ng.UpdateSettings parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static se.locutus.proto.Ng.UpdateSettings parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static se.locutus.proto.Ng.UpdateSettings parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(se.locutus.proto.Ng.UpdateSettings prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code se.locutus.proto.UpdateSettings}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:se.locutus.proto.UpdateSettings)
+        se.locutus.proto.Ng.UpdateSettingsOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return se.locutus.proto.Ng.internal_static_se_locutus_proto_UpdateSettings_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return se.locutus.proto.Ng.internal_static_se_locutus_proto_UpdateSettings_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                se.locutus.proto.Ng.UpdateSettings.class, se.locutus.proto.Ng.UpdateSettings.Builder.class);
+      }
+
+      // Construct using se.locutus.proto.Ng.UpdateSettings.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        updateMode_ = 0;
+        updateWhenScreenOn_ = false;
+        updateSequenceLength_ = 0;
+        interactionsToLearn_ = 0;
+        learningPeriods_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return se.locutus.proto.Ng.internal_static_se_locutus_proto_UpdateSettings_descriptor;
+      }
+
+      @java.lang.Override
+      public se.locutus.proto.Ng.UpdateSettings getDefaultInstanceForType() {
+        return se.locutus.proto.Ng.UpdateSettings.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public se.locutus.proto.Ng.UpdateSettings build() {
+        se.locutus.proto.Ng.UpdateSettings result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public se.locutus.proto.Ng.UpdateSettings buildPartial() {
+        se.locutus.proto.Ng.UpdateSettings result = new se.locutus.proto.Ng.UpdateSettings(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(se.locutus.proto.Ng.UpdateSettings result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.updateMode_ = updateMode_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.updateWhenScreenOn_ = updateWhenScreenOn_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.updateSequenceLength_ = updateSequenceLength_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.interactionsToLearn_ = interactionsToLearn_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.learningPeriods_ = learningPeriods_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof se.locutus.proto.Ng.UpdateSettings) {
+          return mergeFrom((se.locutus.proto.Ng.UpdateSettings)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(se.locutus.proto.Ng.UpdateSettings other) {
+        if (other == se.locutus.proto.Ng.UpdateSettings.getDefaultInstance()) return this;
+        if (other.updateMode_ != 0) {
+          setUpdateModeValue(other.getUpdateModeValue());
+        }
+        if (other.getUpdateWhenScreenOn() != false) {
+          setUpdateWhenScreenOn(other.getUpdateWhenScreenOn());
+        }
+        if (other.getUpdateSequenceLength() != 0) {
+          setUpdateSequenceLength(other.getUpdateSequenceLength());
+        }
+        if (other.getInteractionsToLearn() != 0) {
+          setInteractionsToLearn(other.getInteractionsToLearn());
+        }
+        if (other.getLearningPeriods() != 0) {
+          setLearningPeriods(other.getLearningPeriods());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                updateMode_ = input.readEnum();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              case 16: {
+                updateWhenScreenOn_ = input.readBool();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              case 24: {
+                updateSequenceLength_ = input.readInt32();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
+              case 32: {
+                interactionsToLearn_ = input.readInt32();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 32
+              case 40: {
+                learningPeriods_ = input.readInt32();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 40
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private int updateMode_ = 0;
+      /**
+       * <code>.se.locutus.proto.UpdateSettings.UpdateMode update_mode = 1;</code>
+       * @return The enum numeric value on the wire for updateMode.
+       */
+      @java.lang.Override public int getUpdateModeValue() {
+        return updateMode_;
+      }
+      /**
+       * <code>.se.locutus.proto.UpdateSettings.UpdateMode update_mode = 1;</code>
+       * @param value The enum numeric value on the wire for updateMode to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUpdateModeValue(int value) {
+        updateMode_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.se.locutus.proto.UpdateSettings.UpdateMode update_mode = 1;</code>
+       * @return The updateMode.
+       */
+      @java.lang.Override
+      public se.locutus.proto.Ng.UpdateSettings.UpdateMode getUpdateMode() {
+        se.locutus.proto.Ng.UpdateSettings.UpdateMode result = se.locutus.proto.Ng.UpdateSettings.UpdateMode.forNumber(updateMode_);
+        return result == null ? se.locutus.proto.Ng.UpdateSettings.UpdateMode.UNRECOGNIZED : result;
+      }
+      /**
+       * <code>.se.locutus.proto.UpdateSettings.UpdateMode update_mode = 1;</code>
+       * @param value The updateMode to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUpdateMode(se.locutus.proto.Ng.UpdateSettings.UpdateMode value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000001;
+        updateMode_ = value.getNumber();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.se.locutus.proto.UpdateSettings.UpdateMode update_mode = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUpdateMode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        updateMode_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private boolean updateWhenScreenOn_ ;
+      /**
+       * <pre>
+       * Always update mode
+       * </pre>
+       *
+       * <code>bool update_when_screen_on = 2;</code>
+       * @return The updateWhenScreenOn.
+       */
+      @java.lang.Override
+      public boolean getUpdateWhenScreenOn() {
+        return updateWhenScreenOn_;
+      }
+      /**
+       * <pre>
+       * Always update mode
+       * </pre>
+       *
+       * <code>bool update_when_screen_on = 2;</code>
+       * @param value The updateWhenScreenOn to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUpdateWhenScreenOn(boolean value) {
+
+        updateWhenScreenOn_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Always update mode
+       * </pre>
+       *
+       * <code>bool update_when_screen_on = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUpdateWhenScreenOn() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        updateWhenScreenOn_ = false;
+        onChanged();
+        return this;
+      }
+
+      private int updateSequenceLength_ ;
+      /**
+       * <pre>
+       * In minutes, how long an update period lasts.
+       * </pre>
+       *
+       * <code>int32 update_sequence_length = 3;</code>
+       * @return The updateSequenceLength.
+       */
+      @java.lang.Override
+      public int getUpdateSequenceLength() {
+        return updateSequenceLength_;
+      }
+      /**
+       * <pre>
+       * In minutes, how long an update period lasts.
+       * </pre>
+       *
+       * <code>int32 update_sequence_length = 3;</code>
+       * @param value The updateSequenceLength to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUpdateSequenceLength(int value) {
+
+        updateSequenceLength_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * In minutes, how long an update period lasts.
+       * </pre>
+       *
+       * <code>int32 update_sequence_length = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUpdateSequenceLength() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        updateSequenceLength_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int interactionsToLearn_ ;
+      /**
+       * <pre>
+       *  Self-learning mode
+       * </pre>
+       *
+       * <code>int32 interactions_to_learn = 4;</code>
+       * @return The interactionsToLearn.
+       */
+      @java.lang.Override
+      public int getInteractionsToLearn() {
+        return interactionsToLearn_;
+      }
+      /**
+       * <pre>
+       *  Self-learning mode
+       * </pre>
+       *
+       * <code>int32 interactions_to_learn = 4;</code>
+       * @param value The interactionsToLearn to set.
+       * @return This builder for chaining.
+       */
+      public Builder setInteractionsToLearn(int value) {
+
+        interactionsToLearn_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       *  Self-learning mode
+       * </pre>
+       *
+       * <code>int32 interactions_to_learn = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearInteractionsToLearn() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        interactionsToLearn_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int learningPeriods_ ;
+      /**
+       * <pre>
+       * How many periods to learn.
+       * </pre>
+       *
+       * <code>int32 learning_periods = 5;</code>
+       * @return The learningPeriods.
+       */
+      @java.lang.Override
+      public int getLearningPeriods() {
+        return learningPeriods_;
+      }
+      /**
+       * <pre>
+       * How many periods to learn.
+       * </pre>
+       *
+       * <code>int32 learning_periods = 5;</code>
+       * @param value The learningPeriods to set.
+       * @return This builder for chaining.
+       */
+      public Builder setLearningPeriods(int value) {
+
+        learningPeriods_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * How many periods to learn.
+       * </pre>
+       *
+       * <code>int32 learning_periods = 5;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearLearningPeriods() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        learningPeriods_ = 0;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:se.locutus.proto.UpdateSettings)
+    }
+
+    // @@protoc_insertion_point(class_scope:se.locutus.proto.UpdateSettings)
+    private static final se.locutus.proto.Ng.UpdateSettings DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new se.locutus.proto.Ng.UpdateSettings();
+    }
+
+    public static se.locutus.proto.Ng.UpdateSettings getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<UpdateSettings>
+        PARSER = new com.google.protobuf.AbstractParser<UpdateSettings>() {
+      @java.lang.Override
+      public UpdateSettings parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<UpdateSettings> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<UpdateSettings> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public se.locutus.proto.Ng.UpdateSettings getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface StoredStopDataOrBuilder extends
       // @@protoc_insertion_point(interface_extends:se.locutus.proto.StoredStopData)
       com.google.protobuf.MessageOrBuilder {
 
     /**
      * <code>int64 site_id = 1;</code>
+     * @return The siteId.
      */
     long getSiteId();
 
     /**
      * <code>string canonical_name = 2;</code>
+     * @return The canonicalName.
      */
     java.lang.String getCanonicalName();
     /**
      * <code>string canonical_name = 2;</code>
+     * @return The bytes for canonicalName.
      */
     com.google.protobuf.ByteString
         getCanonicalNameBytes();
 
     /**
      * <code>string display_name = 3;</code>
+     * @return The displayName.
      */
     java.lang.String getDisplayName();
     /**
      * <code>string display_name = 3;</code>
+     * @return The bytes for displayName.
      */
     com.google.protobuf.ByteString
         getDisplayNameBytes();
 
     /**
      * <code>double lat = 4;</code>
+     * @return The lat.
      */
     double getLat();
 
     /**
      * <code>double lng = 5;</code>
+     * @return The lng.
      */
     double getLng();
   }
   /**
    * Protobuf type {@code se.locutus.proto.StoredStopData}
    */
-  public  static final class StoredStopData extends
+  public static final class StoredStopData extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:se.locutus.proto.StoredStopData)
       StoredStopDataOrBuilder {
@@ -12190,83 +13767,17 @@ public final class Ng {
       super(builder);
     }
     private StoredStopData() {
-      siteId_ = 0L;
       canonicalName_ = "";
       displayName_ = "";
-      lat_ = 0D;
-      lng_ = 0D;
     }
 
     @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
-      return this.unknownFields;
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new StoredStopData();
     }
-    private StoredStopData(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 8: {
 
-              siteId_ = input.readInt64();
-              break;
-            }
-            case 18: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              canonicalName_ = s;
-              break;
-            }
-            case 26: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              displayName_ = s;
-              break;
-            }
-            case 33: {
-
-              lat_ = input.readDouble();
-              break;
-            }
-            case 41: {
-
-              lng_ = input.readDouble();
-              break;
-            }
-            default: {
-              if (!parseUnknownFieldProto3(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return se.locutus.proto.Ng.internal_static_se_locutus_proto_StoredStopData_descriptor;
@@ -12281,19 +13792,24 @@ public final class Ng {
     }
 
     public static final int SITE_ID_FIELD_NUMBER = 1;
-    private long siteId_;
+    private long siteId_ = 0L;
     /**
      * <code>int64 site_id = 1;</code>
+     * @return The siteId.
      */
+    @java.lang.Override
     public long getSiteId() {
       return siteId_;
     }
 
     public static final int CANONICAL_NAME_FIELD_NUMBER = 2;
-    private volatile java.lang.Object canonicalName_;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object canonicalName_ = "";
     /**
      * <code>string canonical_name = 2;</code>
+     * @return The canonicalName.
      */
+    @java.lang.Override
     public java.lang.String getCanonicalName() {
       java.lang.Object ref = canonicalName_;
       if (ref instanceof java.lang.String) {
@@ -12308,7 +13824,9 @@ public final class Ng {
     }
     /**
      * <code>string canonical_name = 2;</code>
+     * @return The bytes for canonicalName.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getCanonicalNameBytes() {
       java.lang.Object ref = canonicalName_;
@@ -12324,10 +13842,13 @@ public final class Ng {
     }
 
     public static final int DISPLAY_NAME_FIELD_NUMBER = 3;
-    private volatile java.lang.Object displayName_;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object displayName_ = "";
     /**
      * <code>string display_name = 3;</code>
+     * @return The displayName.
      */
+    @java.lang.Override
     public java.lang.String getDisplayName() {
       java.lang.Object ref = displayName_;
       if (ref instanceof java.lang.String) {
@@ -12342,7 +13863,9 @@ public final class Ng {
     }
     /**
      * <code>string display_name = 3;</code>
+     * @return The bytes for displayName.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getDisplayNameBytes() {
       java.lang.Object ref = displayName_;
@@ -12358,19 +13881,23 @@ public final class Ng {
     }
 
     public static final int LAT_FIELD_NUMBER = 4;
-    private double lat_;
+    private double lat_ = 0D;
     /**
      * <code>double lat = 4;</code>
+     * @return The lat.
      */
+    @java.lang.Override
     public double getLat() {
       return lat_;
     }
 
     public static final int LNG_FIELD_NUMBER = 5;
-    private double lng_;
+    private double lng_ = 0D;
     /**
      * <code>double lng = 5;</code>
+     * @return The lng.
      */
+    @java.lang.Override
     public double getLng() {
       return lng_;
     }
@@ -12392,19 +13919,19 @@ public final class Ng {
       if (siteId_ != 0L) {
         output.writeInt64(1, siteId_);
       }
-      if (!getCanonicalNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(canonicalName_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 2, canonicalName_);
       }
-      if (!getDisplayNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(displayName_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 3, displayName_);
       }
-      if (lat_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(lat_) != 0) {
         output.writeDouble(4, lat_);
       }
-      if (lng_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(lng_) != 0) {
         output.writeDouble(5, lng_);
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -12417,21 +13944,21 @@ public final class Ng {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(1, siteId_);
       }
-      if (!getCanonicalNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(canonicalName_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, canonicalName_);
       }
-      if (!getDisplayNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(displayName_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(3, displayName_);
       }
-      if (lat_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(lat_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeDoubleSize(4, lat_);
       }
-      if (lng_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(lng_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeDoubleSize(5, lng_);
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -12446,23 +13973,20 @@ public final class Ng {
       }
       se.locutus.proto.Ng.StoredStopData other = (se.locutus.proto.Ng.StoredStopData) obj;
 
-      boolean result = true;
-      result = result && (getSiteId()
-          == other.getSiteId());
-      result = result && getCanonicalName()
-          .equals(other.getCanonicalName());
-      result = result && getDisplayName()
-          .equals(other.getDisplayName());
-      result = result && (
-          java.lang.Double.doubleToLongBits(getLat())
-          == java.lang.Double.doubleToLongBits(
-              other.getLat()));
-      result = result && (
-          java.lang.Double.doubleToLongBits(getLng())
-          == java.lang.Double.doubleToLongBits(
-              other.getLng()));
-      result = result && unknownFields.equals(other.unknownFields);
-      return result;
+      if (getSiteId()
+          != other.getSiteId()) return false;
+      if (!getCanonicalName()
+          .equals(other.getCanonicalName())) return false;
+      if (!getDisplayName()
+          .equals(other.getDisplayName())) return false;
+      if (java.lang.Double.doubleToLongBits(getLat())
+          != java.lang.Double.doubleToLongBits(
+              other.getLat())) return false;
+      if (java.lang.Double.doubleToLongBits(getLng())
+          != java.lang.Double.doubleToLongBits(
+              other.getLng())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
     }
 
     @java.lang.Override
@@ -12485,7 +14009,7 @@ public final class Ng {
       hash = (37 * hash) + LNG_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           java.lang.Double.doubleToLongBits(getLng()));
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -12534,11 +14058,13 @@ public final class Ng {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
+
     public static se.locutus.proto.Ng.StoredStopData parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input);
     }
+
     public static se.locutus.proto.Ng.StoredStopData parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -12602,32 +14128,23 @@ public final class Ng {
 
       // Construct using se.locutus.proto.Ng.StoredStopData.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
+        bitField0_ = 0;
         siteId_ = 0L;
-
         canonicalName_ = "";
-
         displayName_ = "";
-
         lat_ = 0D;
-
         lng_ = 0D;
-
         return this;
       }
 
@@ -12654,46 +14171,61 @@ public final class Ng {
       @java.lang.Override
       public se.locutus.proto.Ng.StoredStopData buildPartial() {
         se.locutus.proto.Ng.StoredStopData result = new se.locutus.proto.Ng.StoredStopData(this);
-        result.siteId_ = siteId_;
-        result.canonicalName_ = canonicalName_;
-        result.displayName_ = displayName_;
-        result.lat_ = lat_;
-        result.lng_ = lng_;
+        if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
       }
 
+      private void buildPartial0(se.locutus.proto.Ng.StoredStopData result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.siteId_ = siteId_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.canonicalName_ = canonicalName_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.displayName_ = displayName_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.lat_ = lat_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.lng_ = lng_;
+        }
+      }
+
       @java.lang.Override
       public Builder clone() {
-        return (Builder) super.clone();
+        return super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.setField(field, value);
+        return super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return (Builder) super.clearField(field);
+        return super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return (Builder) super.clearOneof(oneof);
+        return super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return (Builder) super.setRepeatedField(field, index, value);
+        return super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.addRepeatedField(field, value);
+        return super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -12712,10 +14244,12 @@ public final class Ng {
         }
         if (!other.getCanonicalName().isEmpty()) {
           canonicalName_ = other.canonicalName_;
+          bitField0_ |= 0x00000002;
           onChanged();
         }
         if (!other.getDisplayName().isEmpty()) {
           displayName_ = other.displayName_;
+          bitField0_ |= 0x00000004;
           onChanged();
         }
         if (other.getLat() != 0D) {
@@ -12724,7 +14258,7 @@ public final class Ng {
         if (other.getLng() != 0D) {
           setLng(other.getLng());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -12739,41 +14273,86 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        se.locutus.proto.Ng.StoredStopData parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                siteId_ = input.readInt64();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              case 18: {
+                canonicalName_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 26: {
+                displayName_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 26
+              case 33: {
+                lat_ = input.readDouble();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 33
+              case 41: {
+                lng_ = input.readDouble();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 41
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (se.locutus.proto.Ng.StoredStopData) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
+      private int bitField0_;
 
       private long siteId_ ;
       /**
        * <code>int64 site_id = 1;</code>
+       * @return The siteId.
        */
+      @java.lang.Override
       public long getSiteId() {
         return siteId_;
       }
       /**
        * <code>int64 site_id = 1;</code>
+       * @param value The siteId to set.
+       * @return This builder for chaining.
        */
       public Builder setSiteId(long value) {
-        
+
         siteId_ = value;
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
        * <code>int64 site_id = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSiteId() {
-        
+        bitField0_ = (bitField0_ & ~0x00000001);
         siteId_ = 0L;
         onChanged();
         return this;
@@ -12782,6 +14361,7 @@ public final class Ng {
       private java.lang.Object canonicalName_ = "";
       /**
        * <code>string canonical_name = 2;</code>
+       * @return The canonicalName.
        */
       public java.lang.String getCanonicalName() {
         java.lang.Object ref = canonicalName_;
@@ -12797,6 +14377,7 @@ public final class Ng {
       }
       /**
        * <code>string canonical_name = 2;</code>
+       * @return The bytes for canonicalName.
        */
       public com.google.protobuf.ByteString
           getCanonicalNameBytes() {
@@ -12813,37 +14394,38 @@ public final class Ng {
       }
       /**
        * <code>string canonical_name = 2;</code>
+       * @param value The canonicalName to set.
+       * @return This builder for chaining.
        */
       public Builder setCanonicalName(
           java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  
+        if (value == null) { throw new NullPointerException(); }
         canonicalName_ = value;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
       /**
        * <code>string canonical_name = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearCanonicalName() {
-        
         canonicalName_ = getDefaultInstance().getCanonicalName();
+        bitField0_ = (bitField0_ & ~0x00000002);
         onChanged();
         return this;
       }
       /**
        * <code>string canonical_name = 2;</code>
+       * @param value The bytes for canonicalName to set.
+       * @return This builder for chaining.
        */
       public Builder setCanonicalNameBytes(
           com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
-        
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
         canonicalName_ = value;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
@@ -12851,6 +14433,7 @@ public final class Ng {
       private java.lang.Object displayName_ = "";
       /**
        * <code>string display_name = 3;</code>
+       * @return The displayName.
        */
       public java.lang.String getDisplayName() {
         java.lang.Object ref = displayName_;
@@ -12866,6 +14449,7 @@ public final class Ng {
       }
       /**
        * <code>string display_name = 3;</code>
+       * @return The bytes for displayName.
        */
       public com.google.protobuf.ByteString
           getDisplayNameBytes() {
@@ -12882,37 +14466,38 @@ public final class Ng {
       }
       /**
        * <code>string display_name = 3;</code>
+       * @param value The displayName to set.
+       * @return This builder for chaining.
        */
       public Builder setDisplayName(
           java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  
+        if (value == null) { throw new NullPointerException(); }
         displayName_ = value;
+        bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
       /**
        * <code>string display_name = 3;</code>
+       * @return This builder for chaining.
        */
       public Builder clearDisplayName() {
-        
         displayName_ = getDefaultInstance().getDisplayName();
+        bitField0_ = (bitField0_ & ~0x00000004);
         onChanged();
         return this;
       }
       /**
        * <code>string display_name = 3;</code>
+       * @param value The bytes for displayName to set.
+       * @return This builder for chaining.
        */
       public Builder setDisplayNameBytes(
           com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
-        
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
         displayName_ = value;
+        bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
@@ -12920,24 +14505,30 @@ public final class Ng {
       private double lat_ ;
       /**
        * <code>double lat = 4;</code>
+       * @return The lat.
        */
+      @java.lang.Override
       public double getLat() {
         return lat_;
       }
       /**
        * <code>double lat = 4;</code>
+       * @param value The lat to set.
+       * @return This builder for chaining.
        */
       public Builder setLat(double value) {
-        
+
         lat_ = value;
+        bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
       /**
        * <code>double lat = 4;</code>
+       * @return This builder for chaining.
        */
       public Builder clearLat() {
-        
+        bitField0_ = (bitField0_ & ~0x00000008);
         lat_ = 0D;
         onChanged();
         return this;
@@ -12946,24 +14537,30 @@ public final class Ng {
       private double lng_ ;
       /**
        * <code>double lng = 5;</code>
+       * @return The lng.
        */
+      @java.lang.Override
       public double getLng() {
         return lng_;
       }
       /**
        * <code>double lng = 5;</code>
+       * @param value The lng to set.
+       * @return This builder for chaining.
        */
       public Builder setLng(double value) {
-        
+
         lng_ = value;
+        bitField0_ |= 0x00000010;
         onChanged();
         return this;
       }
       /**
        * <code>double lng = 5;</code>
+       * @return This builder for chaining.
        */
       public Builder clearLng() {
-        
+        bitField0_ = (bitField0_ & ~0x00000010);
         lng_ = 0D;
         onChanged();
         return this;
@@ -12971,7 +14568,7 @@ public final class Ng {
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFieldsProto3(unknownFields);
+        return super.setUnknownFields(unknownFields);
       }
 
       @java.lang.Override
@@ -13001,7 +14598,18 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new StoredStopData(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -13027,15 +14635,18 @@ public final class Ng {
 
     /**
      * <code>int64 site_id = 1;</code>
+     * @return The siteId.
      */
     long getSiteId();
 
     /**
      * <code>.se.locutus.proto.DeparturesFilter departures_filter = 2;</code>
+     * @return Whether the departuresFilter field is set.
      */
     boolean hasDeparturesFilter();
     /**
      * <code>.se.locutus.proto.DeparturesFilter departures_filter = 2;</code>
+     * @return The departuresFilter.
      */
     se.locutus.proto.Ng.DeparturesFilter getDeparturesFilter();
     /**
@@ -13090,7 +14701,7 @@ public final class Ng {
   /**
    * Protobuf type {@code se.locutus.proto.StopDataRequest}
    */
-  public  static final class StopDataRequest extends
+  public static final class StopDataRequest extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:se.locutus.proto.StopDataRequest)
       StopDataRequestOrBuilder {
@@ -13100,83 +14711,16 @@ public final class Ng {
       super(builder);
     }
     private StopDataRequest() {
-      siteId_ = 0L;
       lineFilter_ = java.util.Collections.emptyList();
     }
 
     @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
-      return this.unknownFields;
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new StopDataRequest();
     }
-    private StopDataRequest(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 8: {
 
-              siteId_ = input.readInt64();
-              break;
-            }
-            case 18: {
-              se.locutus.proto.Ng.DeparturesFilter.Builder subBuilder = null;
-              if (departuresFilter_ != null) {
-                subBuilder = departuresFilter_.toBuilder();
-              }
-              departuresFilter_ = input.readMessage(se.locutus.proto.Ng.DeparturesFilter.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(departuresFilter_);
-                departuresFilter_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 26: {
-              if (!((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
-                lineFilter_ = new java.util.ArrayList<se.locutus.proto.Ng.LineFilter>();
-                mutable_bitField0_ |= 0x00000004;
-              }
-              lineFilter_.add(
-                  input.readMessage(se.locutus.proto.Ng.LineFilter.parser(), extensionRegistry));
-              break;
-            }
-            default: {
-              if (!parseUnknownFieldProto3(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
-          lineFilter_ = java.util.Collections.unmodifiableList(lineFilter_);
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return se.locutus.proto.Ng.internal_static_se_locutus_proto_StopDataRequest_descriptor;
@@ -13192,10 +14736,12 @@ public final class Ng {
 
     private int bitField0_;
     public static final int SITE_ID_FIELD_NUMBER = 1;
-    private long siteId_;
+    private long siteId_ = 0L;
     /**
      * <code>int64 site_id = 1;</code>
+     * @return The siteId.
      */
+    @java.lang.Override
     public long getSiteId() {
       return siteId_;
     }
@@ -13204,24 +14750,30 @@ public final class Ng {
     private se.locutus.proto.Ng.DeparturesFilter departuresFilter_;
     /**
      * <code>.se.locutus.proto.DeparturesFilter departures_filter = 2;</code>
+     * @return Whether the departuresFilter field is set.
      */
+    @java.lang.Override
     public boolean hasDeparturesFilter() {
-      return departuresFilter_ != null;
+      return ((bitField0_ & 0x00000001) != 0);
     }
     /**
      * <code>.se.locutus.proto.DeparturesFilter departures_filter = 2;</code>
+     * @return The departuresFilter.
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.DeparturesFilter getDeparturesFilter() {
       return departuresFilter_ == null ? se.locutus.proto.Ng.DeparturesFilter.getDefaultInstance() : departuresFilter_;
     }
     /**
      * <code>.se.locutus.proto.DeparturesFilter departures_filter = 2;</code>
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.DeparturesFilterOrBuilder getDeparturesFilterOrBuilder() {
-      return getDeparturesFilter();
+      return departuresFilter_ == null ? se.locutus.proto.Ng.DeparturesFilter.getDefaultInstance() : departuresFilter_;
     }
 
     public static final int LINE_FILTER_FIELD_NUMBER = 3;
+    @SuppressWarnings("serial")
     private java.util.List<se.locutus.proto.Ng.LineFilter> lineFilter_;
     /**
      * <pre>
@@ -13230,6 +14782,7 @@ public final class Ng {
      *
      * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
      */
+    @java.lang.Override
     public java.util.List<se.locutus.proto.Ng.LineFilter> getLineFilterList() {
       return lineFilter_;
     }
@@ -13240,6 +14793,7 @@ public final class Ng {
      *
      * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
      */
+    @java.lang.Override
     public java.util.List<? extends se.locutus.proto.Ng.LineFilterOrBuilder> 
         getLineFilterOrBuilderList() {
       return lineFilter_;
@@ -13251,6 +14805,7 @@ public final class Ng {
      *
      * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
      */
+    @java.lang.Override
     public int getLineFilterCount() {
       return lineFilter_.size();
     }
@@ -13261,6 +14816,7 @@ public final class Ng {
      *
      * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.LineFilter getLineFilter(int index) {
       return lineFilter_.get(index);
     }
@@ -13271,6 +14827,7 @@ public final class Ng {
      *
      * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.LineFilterOrBuilder getLineFilterOrBuilder(
         int index) {
       return lineFilter_.get(index);
@@ -13293,13 +14850,13 @@ public final class Ng {
       if (siteId_ != 0L) {
         output.writeInt64(1, siteId_);
       }
-      if (departuresFilter_ != null) {
+      if (((bitField0_ & 0x00000001) != 0)) {
         output.writeMessage(2, getDeparturesFilter());
       }
       for (int i = 0; i < lineFilter_.size(); i++) {
         output.writeMessage(3, lineFilter_.get(i));
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -13312,7 +14869,7 @@ public final class Ng {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(1, siteId_);
       }
-      if (departuresFilter_ != null) {
+      if (((bitField0_ & 0x00000001) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(2, getDeparturesFilter());
       }
@@ -13320,7 +14877,7 @@ public final class Ng {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(3, lineFilter_.get(i));
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -13335,18 +14892,17 @@ public final class Ng {
       }
       se.locutus.proto.Ng.StopDataRequest other = (se.locutus.proto.Ng.StopDataRequest) obj;
 
-      boolean result = true;
-      result = result && (getSiteId()
-          == other.getSiteId());
-      result = result && (hasDeparturesFilter() == other.hasDeparturesFilter());
+      if (getSiteId()
+          != other.getSiteId()) return false;
+      if (hasDeparturesFilter() != other.hasDeparturesFilter()) return false;
       if (hasDeparturesFilter()) {
-        result = result && getDeparturesFilter()
-            .equals(other.getDeparturesFilter());
+        if (!getDeparturesFilter()
+            .equals(other.getDeparturesFilter())) return false;
       }
-      result = result && getLineFilterList()
-          .equals(other.getLineFilterList());
-      result = result && unknownFields.equals(other.unknownFields);
-      return result;
+      if (!getLineFilterList()
+          .equals(other.getLineFilterList())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
     }
 
     @java.lang.Override
@@ -13367,7 +14923,7 @@ public final class Ng {
         hash = (37 * hash) + LINE_FILTER_FIELD_NUMBER;
         hash = (53 * hash) + getLineFilterList().hashCode();
       }
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -13416,11 +14972,13 @@ public final class Ng {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
+
     public static se.locutus.proto.Ng.StopDataRequest parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input);
     }
+
     public static se.locutus.proto.Ng.StopDataRequest parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -13495,26 +15053,27 @@ public final class Ng {
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessageV3
                 .alwaysUseFieldBuilders) {
+          getDeparturesFilterFieldBuilder();
           getLineFilterFieldBuilder();
         }
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
+        bitField0_ = 0;
         siteId_ = 0L;
-
-        if (departuresFilterBuilder_ == null) {
-          departuresFilter_ = null;
-        } else {
-          departuresFilter_ = null;
+        departuresFilter_ = null;
+        if (departuresFilterBuilder_ != null) {
+          departuresFilterBuilder_.dispose();
           departuresFilterBuilder_ = null;
         }
         if (lineFilterBuilder_ == null) {
           lineFilter_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000004);
         } else {
+          lineFilter_ = null;
           lineFilterBuilder_.clear();
         }
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
 
@@ -13541,16 +15100,15 @@ public final class Ng {
       @java.lang.Override
       public se.locutus.proto.Ng.StopDataRequest buildPartial() {
         se.locutus.proto.Ng.StopDataRequest result = new se.locutus.proto.Ng.StopDataRequest(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        result.siteId_ = siteId_;
-        if (departuresFilterBuilder_ == null) {
-          result.departuresFilter_ = departuresFilter_;
-        } else {
-          result.departuresFilter_ = departuresFilterBuilder_.build();
-        }
+        buildPartialRepeatedFields(result);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartialRepeatedFields(se.locutus.proto.Ng.StopDataRequest result) {
         if (lineFilterBuilder_ == null) {
-          if (((bitField0_ & 0x00000004) == 0x00000004)) {
+          if (((bitField0_ & 0x00000004) != 0)) {
             lineFilter_ = java.util.Collections.unmodifiableList(lineFilter_);
             bitField0_ = (bitField0_ & ~0x00000004);
           }
@@ -13558,42 +15116,54 @@ public final class Ng {
         } else {
           result.lineFilter_ = lineFilterBuilder_.build();
         }
-        result.bitField0_ = to_bitField0_;
-        onBuilt();
-        return result;
+      }
+
+      private void buildPartial0(se.locutus.proto.Ng.StopDataRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.siteId_ = siteId_;
+        }
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.departuresFilter_ = departuresFilterBuilder_ == null
+              ? departuresFilter_
+              : departuresFilterBuilder_.build();
+          to_bitField0_ |= 0x00000001;
+        }
+        result.bitField0_ |= to_bitField0_;
       }
 
       @java.lang.Override
       public Builder clone() {
-        return (Builder) super.clone();
+        return super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.setField(field, value);
+        return super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return (Builder) super.clearField(field);
+        return super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return (Builder) super.clearOneof(oneof);
+        return super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return (Builder) super.setRepeatedField(field, index, value);
+        return super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.addRepeatedField(field, value);
+        return super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -13639,7 +15209,7 @@ public final class Ng {
             }
           }
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -13654,17 +15224,55 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        se.locutus.proto.Ng.StopDataRequest parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                siteId_ = input.readInt64();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              case 18: {
+                input.readMessage(
+                    getDeparturesFilterFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 26: {
+                se.locutus.proto.Ng.LineFilter m =
+                    input.readMessage(
+                        se.locutus.proto.Ng.LineFilter.parser(),
+                        extensionRegistry);
+                if (lineFilterBuilder_ == null) {
+                  ensureLineFilterIsMutable();
+                  lineFilter_.add(m);
+                } else {
+                  lineFilterBuilder_.addMessage(m);
+                }
+                break;
+              } // case 26
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (se.locutus.proto.Ng.StopDataRequest) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -13672,40 +15280,48 @@ public final class Ng {
       private long siteId_ ;
       /**
        * <code>int64 site_id = 1;</code>
+       * @return The siteId.
        */
+      @java.lang.Override
       public long getSiteId() {
         return siteId_;
       }
       /**
        * <code>int64 site_id = 1;</code>
+       * @param value The siteId to set.
+       * @return This builder for chaining.
        */
       public Builder setSiteId(long value) {
-        
+
         siteId_ = value;
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
        * <code>int64 site_id = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSiteId() {
-        
+        bitField0_ = (bitField0_ & ~0x00000001);
         siteId_ = 0L;
         onChanged();
         return this;
       }
 
-      private se.locutus.proto.Ng.DeparturesFilter departuresFilter_ = null;
+      private se.locutus.proto.Ng.DeparturesFilter departuresFilter_;
       private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.proto.Ng.DeparturesFilter, se.locutus.proto.Ng.DeparturesFilter.Builder, se.locutus.proto.Ng.DeparturesFilterOrBuilder> departuresFilterBuilder_;
       /**
        * <code>.se.locutus.proto.DeparturesFilter departures_filter = 2;</code>
+       * @return Whether the departuresFilter field is set.
        */
       public boolean hasDeparturesFilter() {
-        return departuresFilterBuilder_ != null || departuresFilter_ != null;
+        return ((bitField0_ & 0x00000002) != 0);
       }
       /**
        * <code>.se.locutus.proto.DeparturesFilter departures_filter = 2;</code>
+       * @return The departuresFilter.
        */
       public se.locutus.proto.Ng.DeparturesFilter getDeparturesFilter() {
         if (departuresFilterBuilder_ == null) {
@@ -13723,11 +15339,11 @@ public final class Ng {
             throw new NullPointerException();
           }
           departuresFilter_ = value;
-          onChanged();
         } else {
           departuresFilterBuilder_.setMessage(value);
         }
-
+        bitField0_ |= 0x00000002;
+        onChanged();
         return this;
       }
       /**
@@ -13737,11 +15353,11 @@ public final class Ng {
           se.locutus.proto.Ng.DeparturesFilter.Builder builderForValue) {
         if (departuresFilterBuilder_ == null) {
           departuresFilter_ = builderForValue.build();
-          onChanged();
         } else {
           departuresFilterBuilder_.setMessage(builderForValue.build());
         }
-
+        bitField0_ |= 0x00000002;
+        onChanged();
         return this;
       }
       /**
@@ -13749,38 +15365,40 @@ public final class Ng {
        */
       public Builder mergeDeparturesFilter(se.locutus.proto.Ng.DeparturesFilter value) {
         if (departuresFilterBuilder_ == null) {
-          if (departuresFilter_ != null) {
-            departuresFilter_ =
-              se.locutus.proto.Ng.DeparturesFilter.newBuilder(departuresFilter_).mergeFrom(value).buildPartial();
+          if (((bitField0_ & 0x00000002) != 0) &&
+            departuresFilter_ != null &&
+            departuresFilter_ != se.locutus.proto.Ng.DeparturesFilter.getDefaultInstance()) {
+            getDeparturesFilterBuilder().mergeFrom(value);
           } else {
             departuresFilter_ = value;
           }
-          onChanged();
         } else {
           departuresFilterBuilder_.mergeFrom(value);
         }
-
+        if (departuresFilter_ != null) {
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
         return this;
       }
       /**
        * <code>.se.locutus.proto.DeparturesFilter departures_filter = 2;</code>
        */
       public Builder clearDeparturesFilter() {
-        if (departuresFilterBuilder_ == null) {
-          departuresFilter_ = null;
-          onChanged();
-        } else {
-          departuresFilter_ = null;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        departuresFilter_ = null;
+        if (departuresFilterBuilder_ != null) {
+          departuresFilterBuilder_.dispose();
           departuresFilterBuilder_ = null;
         }
-
+        onChanged();
         return this;
       }
       /**
        * <code>.se.locutus.proto.DeparturesFilter departures_filter = 2;</code>
        */
       public se.locutus.proto.Ng.DeparturesFilter.Builder getDeparturesFilterBuilder() {
-        
+        bitField0_ |= 0x00000002;
         onChanged();
         return getDeparturesFilterFieldBuilder().getBuilder();
       }
@@ -13815,7 +15433,7 @@ public final class Ng {
       private java.util.List<se.locutus.proto.Ng.LineFilter> lineFilter_ =
         java.util.Collections.emptyList();
       private void ensureLineFilterIsMutable() {
-        if (!((bitField0_ & 0x00000004) == 0x00000004)) {
+        if (!((bitField0_ & 0x00000004) != 0)) {
           lineFilter_ = new java.util.ArrayList<se.locutus.proto.Ng.LineFilter>(lineFilter_);
           bitField0_ |= 0x00000004;
          }
@@ -14116,7 +15734,7 @@ public final class Ng {
           lineFilterBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
               se.locutus.proto.Ng.LineFilter, se.locutus.proto.Ng.LineFilter.Builder, se.locutus.proto.Ng.LineFilterOrBuilder>(
                   lineFilter_,
-                  ((bitField0_ & 0x00000004) == 0x00000004),
+                  ((bitField0_ & 0x00000004) != 0),
                   getParentForChildren(),
                   isClean());
           lineFilter_ = null;
@@ -14126,7 +15744,7 @@ public final class Ng {
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFieldsProto3(unknownFields);
+        return super.setUnknownFields(unknownFields);
       }
 
       @java.lang.Override
@@ -14156,7 +15774,18 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new StopDataRequest(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -14182,58 +15811,68 @@ public final class Ng {
 
     /**
      * <code>bool override_main_color = 1;</code>
+     * @return The overrideMainColor.
      */
     boolean getOverrideMainColor();
 
     /**
      * <code>int32 main_color = 2;</code>
+     * @return The mainColor.
      */
     int getMainColor();
 
     /**
      * <code>bool override_text_color = 3;</code>
+     * @return The overrideTextColor.
      */
     boolean getOverrideTextColor();
 
     /**
      * <code>int32 text_color = 4;</code>
+     * @return The textColor.
      */
     int getTextColor();
 
     /**
      * <code>bool override_bg_color = 5;</code>
+     * @return The overrideBgColor.
      */
     boolean getOverrideBgColor();
 
     /**
      * <code>int32 bg_color = 6;</code>
+     * @return The bgColor.
      */
     int getBgColor();
 
     /**
      * <code>bool override_tag_text_color = 7;</code>
+     * @return The overrideTagTextColor.
      */
     boolean getOverrideTagTextColor();
 
     /**
      * <code>int32 tag_text_color = 8;</code>
+     * @return The tagTextColor.
      */
     int getTagTextColor();
 
     /**
      * <code>bool override_middle_bar_color = 9;</code>
+     * @return The overrideMiddleBarColor.
      */
     boolean getOverrideMiddleBarColor();
 
     /**
      * <code>int32 middle_bar_color = 10;</code>
+     * @return The middleBarColor.
      */
     int getMiddleBarColor();
   }
   /**
    * Protobuf type {@code se.locutus.proto.ColorConfig}
    */
-  public  static final class ColorConfig extends
+  public static final class ColorConfig extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:se.locutus.proto.ColorConfig)
       ColorConfigOrBuilder {
@@ -14243,111 +15882,15 @@ public final class Ng {
       super(builder);
     }
     private ColorConfig() {
-      overrideMainColor_ = false;
-      mainColor_ = 0;
-      overrideTextColor_ = false;
-      textColor_ = 0;
-      overrideBgColor_ = false;
-      bgColor_ = 0;
-      overrideTagTextColor_ = false;
-      tagTextColor_ = 0;
-      overrideMiddleBarColor_ = false;
-      middleBarColor_ = 0;
     }
 
     @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
-      return this.unknownFields;
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new ColorConfig();
     }
-    private ColorConfig(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 8: {
 
-              overrideMainColor_ = input.readBool();
-              break;
-            }
-            case 16: {
-
-              mainColor_ = input.readInt32();
-              break;
-            }
-            case 24: {
-
-              overrideTextColor_ = input.readBool();
-              break;
-            }
-            case 32: {
-
-              textColor_ = input.readInt32();
-              break;
-            }
-            case 40: {
-
-              overrideBgColor_ = input.readBool();
-              break;
-            }
-            case 48: {
-
-              bgColor_ = input.readInt32();
-              break;
-            }
-            case 56: {
-
-              overrideTagTextColor_ = input.readBool();
-              break;
-            }
-            case 64: {
-
-              tagTextColor_ = input.readInt32();
-              break;
-            }
-            case 72: {
-
-              overrideMiddleBarColor_ = input.readBool();
-              break;
-            }
-            case 80: {
-
-              middleBarColor_ = input.readInt32();
-              break;
-            }
-            default: {
-              if (!parseUnknownFieldProto3(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return se.locutus.proto.Ng.internal_static_se_locutus_proto_ColorConfig_descriptor;
@@ -14362,91 +15905,111 @@ public final class Ng {
     }
 
     public static final int OVERRIDE_MAIN_COLOR_FIELD_NUMBER = 1;
-    private boolean overrideMainColor_;
+    private boolean overrideMainColor_ = false;
     /**
      * <code>bool override_main_color = 1;</code>
+     * @return The overrideMainColor.
      */
+    @java.lang.Override
     public boolean getOverrideMainColor() {
       return overrideMainColor_;
     }
 
     public static final int MAIN_COLOR_FIELD_NUMBER = 2;
-    private int mainColor_;
+    private int mainColor_ = 0;
     /**
      * <code>int32 main_color = 2;</code>
+     * @return The mainColor.
      */
+    @java.lang.Override
     public int getMainColor() {
       return mainColor_;
     }
 
     public static final int OVERRIDE_TEXT_COLOR_FIELD_NUMBER = 3;
-    private boolean overrideTextColor_;
+    private boolean overrideTextColor_ = false;
     /**
      * <code>bool override_text_color = 3;</code>
+     * @return The overrideTextColor.
      */
+    @java.lang.Override
     public boolean getOverrideTextColor() {
       return overrideTextColor_;
     }
 
     public static final int TEXT_COLOR_FIELD_NUMBER = 4;
-    private int textColor_;
+    private int textColor_ = 0;
     /**
      * <code>int32 text_color = 4;</code>
+     * @return The textColor.
      */
+    @java.lang.Override
     public int getTextColor() {
       return textColor_;
     }
 
     public static final int OVERRIDE_BG_COLOR_FIELD_NUMBER = 5;
-    private boolean overrideBgColor_;
+    private boolean overrideBgColor_ = false;
     /**
      * <code>bool override_bg_color = 5;</code>
+     * @return The overrideBgColor.
      */
+    @java.lang.Override
     public boolean getOverrideBgColor() {
       return overrideBgColor_;
     }
 
     public static final int BG_COLOR_FIELD_NUMBER = 6;
-    private int bgColor_;
+    private int bgColor_ = 0;
     /**
      * <code>int32 bg_color = 6;</code>
+     * @return The bgColor.
      */
+    @java.lang.Override
     public int getBgColor() {
       return bgColor_;
     }
 
     public static final int OVERRIDE_TAG_TEXT_COLOR_FIELD_NUMBER = 7;
-    private boolean overrideTagTextColor_;
+    private boolean overrideTagTextColor_ = false;
     /**
      * <code>bool override_tag_text_color = 7;</code>
+     * @return The overrideTagTextColor.
      */
+    @java.lang.Override
     public boolean getOverrideTagTextColor() {
       return overrideTagTextColor_;
     }
 
     public static final int TAG_TEXT_COLOR_FIELD_NUMBER = 8;
-    private int tagTextColor_;
+    private int tagTextColor_ = 0;
     /**
      * <code>int32 tag_text_color = 8;</code>
+     * @return The tagTextColor.
      */
+    @java.lang.Override
     public int getTagTextColor() {
       return tagTextColor_;
     }
 
     public static final int OVERRIDE_MIDDLE_BAR_COLOR_FIELD_NUMBER = 9;
-    private boolean overrideMiddleBarColor_;
+    private boolean overrideMiddleBarColor_ = false;
     /**
      * <code>bool override_middle_bar_color = 9;</code>
+     * @return The overrideMiddleBarColor.
      */
+    @java.lang.Override
     public boolean getOverrideMiddleBarColor() {
       return overrideMiddleBarColor_;
     }
 
     public static final int MIDDLE_BAR_COLOR_FIELD_NUMBER = 10;
-    private int middleBarColor_;
+    private int middleBarColor_ = 0;
     /**
      * <code>int32 middle_bar_color = 10;</code>
+     * @return The middleBarColor.
      */
+    @java.lang.Override
     public int getMiddleBarColor() {
       return middleBarColor_;
     }
@@ -14495,7 +16058,7 @@ public final class Ng {
       if (middleBarColor_ != 0) {
         output.writeInt32(10, middleBarColor_);
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -14544,7 +16107,7 @@ public final class Ng {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(10, middleBarColor_);
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -14559,29 +16122,28 @@ public final class Ng {
       }
       se.locutus.proto.Ng.ColorConfig other = (se.locutus.proto.Ng.ColorConfig) obj;
 
-      boolean result = true;
-      result = result && (getOverrideMainColor()
-          == other.getOverrideMainColor());
-      result = result && (getMainColor()
-          == other.getMainColor());
-      result = result && (getOverrideTextColor()
-          == other.getOverrideTextColor());
-      result = result && (getTextColor()
-          == other.getTextColor());
-      result = result && (getOverrideBgColor()
-          == other.getOverrideBgColor());
-      result = result && (getBgColor()
-          == other.getBgColor());
-      result = result && (getOverrideTagTextColor()
-          == other.getOverrideTagTextColor());
-      result = result && (getTagTextColor()
-          == other.getTagTextColor());
-      result = result && (getOverrideMiddleBarColor()
-          == other.getOverrideMiddleBarColor());
-      result = result && (getMiddleBarColor()
-          == other.getMiddleBarColor());
-      result = result && unknownFields.equals(other.unknownFields);
-      return result;
+      if (getOverrideMainColor()
+          != other.getOverrideMainColor()) return false;
+      if (getMainColor()
+          != other.getMainColor()) return false;
+      if (getOverrideTextColor()
+          != other.getOverrideTextColor()) return false;
+      if (getTextColor()
+          != other.getTextColor()) return false;
+      if (getOverrideBgColor()
+          != other.getOverrideBgColor()) return false;
+      if (getBgColor()
+          != other.getBgColor()) return false;
+      if (getOverrideTagTextColor()
+          != other.getOverrideTagTextColor()) return false;
+      if (getTagTextColor()
+          != other.getTagTextColor()) return false;
+      if (getOverrideMiddleBarColor()
+          != other.getOverrideMiddleBarColor()) return false;
+      if (getMiddleBarColor()
+          != other.getMiddleBarColor()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
     }
 
     @java.lang.Override
@@ -14616,7 +16178,7 @@ public final class Ng {
           getOverrideMiddleBarColor());
       hash = (37 * hash) + MIDDLE_BAR_COLOR_FIELD_NUMBER;
       hash = (53 * hash) + getMiddleBarColor();
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -14665,11 +16227,13 @@ public final class Ng {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
+
     public static se.locutus.proto.Ng.ColorConfig parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input);
     }
+
     public static se.locutus.proto.Ng.ColorConfig parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -14733,42 +16297,28 @@ public final class Ng {
 
       // Construct using se.locutus.proto.Ng.ColorConfig.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
+        bitField0_ = 0;
         overrideMainColor_ = false;
-
         mainColor_ = 0;
-
         overrideTextColor_ = false;
-
         textColor_ = 0;
-
         overrideBgColor_ = false;
-
         bgColor_ = 0;
-
         overrideTagTextColor_ = false;
-
         tagTextColor_ = 0;
-
         overrideMiddleBarColor_ = false;
-
         middleBarColor_ = 0;
-
         return this;
       }
 
@@ -14795,51 +16345,76 @@ public final class Ng {
       @java.lang.Override
       public se.locutus.proto.Ng.ColorConfig buildPartial() {
         se.locutus.proto.Ng.ColorConfig result = new se.locutus.proto.Ng.ColorConfig(this);
-        result.overrideMainColor_ = overrideMainColor_;
-        result.mainColor_ = mainColor_;
-        result.overrideTextColor_ = overrideTextColor_;
-        result.textColor_ = textColor_;
-        result.overrideBgColor_ = overrideBgColor_;
-        result.bgColor_ = bgColor_;
-        result.overrideTagTextColor_ = overrideTagTextColor_;
-        result.tagTextColor_ = tagTextColor_;
-        result.overrideMiddleBarColor_ = overrideMiddleBarColor_;
-        result.middleBarColor_ = middleBarColor_;
+        if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
       }
 
+      private void buildPartial0(se.locutus.proto.Ng.ColorConfig result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.overrideMainColor_ = overrideMainColor_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.mainColor_ = mainColor_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.overrideTextColor_ = overrideTextColor_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.textColor_ = textColor_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.overrideBgColor_ = overrideBgColor_;
+        }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          result.bgColor_ = bgColor_;
+        }
+        if (((from_bitField0_ & 0x00000040) != 0)) {
+          result.overrideTagTextColor_ = overrideTagTextColor_;
+        }
+        if (((from_bitField0_ & 0x00000080) != 0)) {
+          result.tagTextColor_ = tagTextColor_;
+        }
+        if (((from_bitField0_ & 0x00000100) != 0)) {
+          result.overrideMiddleBarColor_ = overrideMiddleBarColor_;
+        }
+        if (((from_bitField0_ & 0x00000200) != 0)) {
+          result.middleBarColor_ = middleBarColor_;
+        }
+      }
+
       @java.lang.Override
       public Builder clone() {
-        return (Builder) super.clone();
+        return super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.setField(field, value);
+        return super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return (Builder) super.clearField(field);
+        return super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return (Builder) super.clearOneof(oneof);
+        return super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return (Builder) super.setRepeatedField(field, index, value);
+        return super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.addRepeatedField(field, value);
+        return super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -14883,7 +16458,7 @@ public final class Ng {
         if (other.getMiddleBarColor() != 0) {
           setMiddleBarColor(other.getMiddleBarColor());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -14898,41 +16473,111 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        se.locutus.proto.Ng.ColorConfig parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                overrideMainColor_ = input.readBool();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              case 16: {
+                mainColor_ = input.readInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              case 24: {
+                overrideTextColor_ = input.readBool();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
+              case 32: {
+                textColor_ = input.readInt32();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 32
+              case 40: {
+                overrideBgColor_ = input.readBool();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 40
+              case 48: {
+                bgColor_ = input.readInt32();
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 48
+              case 56: {
+                overrideTagTextColor_ = input.readBool();
+                bitField0_ |= 0x00000040;
+                break;
+              } // case 56
+              case 64: {
+                tagTextColor_ = input.readInt32();
+                bitField0_ |= 0x00000080;
+                break;
+              } // case 64
+              case 72: {
+                overrideMiddleBarColor_ = input.readBool();
+                bitField0_ |= 0x00000100;
+                break;
+              } // case 72
+              case 80: {
+                middleBarColor_ = input.readInt32();
+                bitField0_ |= 0x00000200;
+                break;
+              } // case 80
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (se.locutus.proto.Ng.ColorConfig) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
+      private int bitField0_;
 
       private boolean overrideMainColor_ ;
       /**
        * <code>bool override_main_color = 1;</code>
+       * @return The overrideMainColor.
        */
+      @java.lang.Override
       public boolean getOverrideMainColor() {
         return overrideMainColor_;
       }
       /**
        * <code>bool override_main_color = 1;</code>
+       * @param value The overrideMainColor to set.
+       * @return This builder for chaining.
        */
       public Builder setOverrideMainColor(boolean value) {
-        
+
         overrideMainColor_ = value;
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
        * <code>bool override_main_color = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearOverrideMainColor() {
-        
+        bitField0_ = (bitField0_ & ~0x00000001);
         overrideMainColor_ = false;
         onChanged();
         return this;
@@ -14941,24 +16586,30 @@ public final class Ng {
       private int mainColor_ ;
       /**
        * <code>int32 main_color = 2;</code>
+       * @return The mainColor.
        */
+      @java.lang.Override
       public int getMainColor() {
         return mainColor_;
       }
       /**
        * <code>int32 main_color = 2;</code>
+       * @param value The mainColor to set.
+       * @return This builder for chaining.
        */
       public Builder setMainColor(int value) {
-        
+
         mainColor_ = value;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
       /**
        * <code>int32 main_color = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearMainColor() {
-        
+        bitField0_ = (bitField0_ & ~0x00000002);
         mainColor_ = 0;
         onChanged();
         return this;
@@ -14967,24 +16618,30 @@ public final class Ng {
       private boolean overrideTextColor_ ;
       /**
        * <code>bool override_text_color = 3;</code>
+       * @return The overrideTextColor.
        */
+      @java.lang.Override
       public boolean getOverrideTextColor() {
         return overrideTextColor_;
       }
       /**
        * <code>bool override_text_color = 3;</code>
+       * @param value The overrideTextColor to set.
+       * @return This builder for chaining.
        */
       public Builder setOverrideTextColor(boolean value) {
-        
+
         overrideTextColor_ = value;
+        bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
       /**
        * <code>bool override_text_color = 3;</code>
+       * @return This builder for chaining.
        */
       public Builder clearOverrideTextColor() {
-        
+        bitField0_ = (bitField0_ & ~0x00000004);
         overrideTextColor_ = false;
         onChanged();
         return this;
@@ -14993,24 +16650,30 @@ public final class Ng {
       private int textColor_ ;
       /**
        * <code>int32 text_color = 4;</code>
+       * @return The textColor.
        */
+      @java.lang.Override
       public int getTextColor() {
         return textColor_;
       }
       /**
        * <code>int32 text_color = 4;</code>
+       * @param value The textColor to set.
+       * @return This builder for chaining.
        */
       public Builder setTextColor(int value) {
-        
+
         textColor_ = value;
+        bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
       /**
        * <code>int32 text_color = 4;</code>
+       * @return This builder for chaining.
        */
       public Builder clearTextColor() {
-        
+        bitField0_ = (bitField0_ & ~0x00000008);
         textColor_ = 0;
         onChanged();
         return this;
@@ -15019,24 +16682,30 @@ public final class Ng {
       private boolean overrideBgColor_ ;
       /**
        * <code>bool override_bg_color = 5;</code>
+       * @return The overrideBgColor.
        */
+      @java.lang.Override
       public boolean getOverrideBgColor() {
         return overrideBgColor_;
       }
       /**
        * <code>bool override_bg_color = 5;</code>
+       * @param value The overrideBgColor to set.
+       * @return This builder for chaining.
        */
       public Builder setOverrideBgColor(boolean value) {
-        
+
         overrideBgColor_ = value;
+        bitField0_ |= 0x00000010;
         onChanged();
         return this;
       }
       /**
        * <code>bool override_bg_color = 5;</code>
+       * @return This builder for chaining.
        */
       public Builder clearOverrideBgColor() {
-        
+        bitField0_ = (bitField0_ & ~0x00000010);
         overrideBgColor_ = false;
         onChanged();
         return this;
@@ -15045,24 +16714,30 @@ public final class Ng {
       private int bgColor_ ;
       /**
        * <code>int32 bg_color = 6;</code>
+       * @return The bgColor.
        */
+      @java.lang.Override
       public int getBgColor() {
         return bgColor_;
       }
       /**
        * <code>int32 bg_color = 6;</code>
+       * @param value The bgColor to set.
+       * @return This builder for chaining.
        */
       public Builder setBgColor(int value) {
-        
+
         bgColor_ = value;
+        bitField0_ |= 0x00000020;
         onChanged();
         return this;
       }
       /**
        * <code>int32 bg_color = 6;</code>
+       * @return This builder for chaining.
        */
       public Builder clearBgColor() {
-        
+        bitField0_ = (bitField0_ & ~0x00000020);
         bgColor_ = 0;
         onChanged();
         return this;
@@ -15071,24 +16746,30 @@ public final class Ng {
       private boolean overrideTagTextColor_ ;
       /**
        * <code>bool override_tag_text_color = 7;</code>
+       * @return The overrideTagTextColor.
        */
+      @java.lang.Override
       public boolean getOverrideTagTextColor() {
         return overrideTagTextColor_;
       }
       /**
        * <code>bool override_tag_text_color = 7;</code>
+       * @param value The overrideTagTextColor to set.
+       * @return This builder for chaining.
        */
       public Builder setOverrideTagTextColor(boolean value) {
-        
+
         overrideTagTextColor_ = value;
+        bitField0_ |= 0x00000040;
         onChanged();
         return this;
       }
       /**
        * <code>bool override_tag_text_color = 7;</code>
+       * @return This builder for chaining.
        */
       public Builder clearOverrideTagTextColor() {
-        
+        bitField0_ = (bitField0_ & ~0x00000040);
         overrideTagTextColor_ = false;
         onChanged();
         return this;
@@ -15097,24 +16778,30 @@ public final class Ng {
       private int tagTextColor_ ;
       /**
        * <code>int32 tag_text_color = 8;</code>
+       * @return The tagTextColor.
        */
+      @java.lang.Override
       public int getTagTextColor() {
         return tagTextColor_;
       }
       /**
        * <code>int32 tag_text_color = 8;</code>
+       * @param value The tagTextColor to set.
+       * @return This builder for chaining.
        */
       public Builder setTagTextColor(int value) {
-        
+
         tagTextColor_ = value;
+        bitField0_ |= 0x00000080;
         onChanged();
         return this;
       }
       /**
        * <code>int32 tag_text_color = 8;</code>
+       * @return This builder for chaining.
        */
       public Builder clearTagTextColor() {
-        
+        bitField0_ = (bitField0_ & ~0x00000080);
         tagTextColor_ = 0;
         onChanged();
         return this;
@@ -15123,24 +16810,30 @@ public final class Ng {
       private boolean overrideMiddleBarColor_ ;
       /**
        * <code>bool override_middle_bar_color = 9;</code>
+       * @return The overrideMiddleBarColor.
        */
+      @java.lang.Override
       public boolean getOverrideMiddleBarColor() {
         return overrideMiddleBarColor_;
       }
       /**
        * <code>bool override_middle_bar_color = 9;</code>
+       * @param value The overrideMiddleBarColor to set.
+       * @return This builder for chaining.
        */
       public Builder setOverrideMiddleBarColor(boolean value) {
-        
+
         overrideMiddleBarColor_ = value;
+        bitField0_ |= 0x00000100;
         onChanged();
         return this;
       }
       /**
        * <code>bool override_middle_bar_color = 9;</code>
+       * @return This builder for chaining.
        */
       public Builder clearOverrideMiddleBarColor() {
-        
+        bitField0_ = (bitField0_ & ~0x00000100);
         overrideMiddleBarColor_ = false;
         onChanged();
         return this;
@@ -15149,24 +16842,30 @@ public final class Ng {
       private int middleBarColor_ ;
       /**
        * <code>int32 middle_bar_color = 10;</code>
+       * @return The middleBarColor.
        */
+      @java.lang.Override
       public int getMiddleBarColor() {
         return middleBarColor_;
       }
       /**
        * <code>int32 middle_bar_color = 10;</code>
+       * @param value The middleBarColor to set.
+       * @return This builder for chaining.
        */
       public Builder setMiddleBarColor(int value) {
-        
+
         middleBarColor_ = value;
+        bitField0_ |= 0x00000200;
         onChanged();
         return this;
       }
       /**
        * <code>int32 middle_bar_color = 10;</code>
+       * @return This builder for chaining.
        */
       public Builder clearMiddleBarColor() {
-        
+        bitField0_ = (bitField0_ & ~0x00000200);
         middleBarColor_ = 0;
         onChanged();
         return this;
@@ -15174,7 +16873,7 @@ public final class Ng {
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFieldsProto3(unknownFields);
+        return super.setUnknownFields(unknownFields);
       }
 
       @java.lang.Override
@@ -15204,7 +16903,18 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new ColorConfig(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -15234,6 +16944,7 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
+     * @return Whether the colorConfig field is set.
      */
     boolean hasColorConfig();
     /**
@@ -15242,6 +16953,7 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
+     * @return The colorConfig.
      */
     se.locutus.proto.Ng.ColorConfig getColorConfig();
     /**
@@ -15292,10 +17004,11 @@ public final class Ng {
      *
      * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
      */
-
-    java.lang.String getDepartureNameMappingsOrDefault(
+    /* nullable */
+java.lang.String getDepartureNameMappingsOrDefault(
         java.lang.String key,
-        java.lang.String defaultValue);
+        /* nullable */
+java.lang.String defaultValue);
     /**
      * <pre>
      * Custom departure names.
@@ -15303,14 +17016,13 @@ public final class Ng {
      *
      * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
      */
-
     java.lang.String getDepartureNameMappingsOrThrow(
         java.lang.String key);
   }
   /**
    * Protobuf type {@code se.locutus.proto.ThemeData}
    */
-  public  static final class ThemeData extends
+  public static final class ThemeData extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:se.locutus.proto.ThemeData)
       ThemeDataOrBuilder {
@@ -15323,74 +17035,12 @@ public final class Ng {
     }
 
     @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
-      return this.unknownFields;
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new ThemeData();
     }
-    private ThemeData(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              se.locutus.proto.Ng.ColorConfig.Builder subBuilder = null;
-              if (colorConfig_ != null) {
-                subBuilder = colorConfig_.toBuilder();
-              }
-              colorConfig_ = input.readMessage(se.locutus.proto.Ng.ColorConfig.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(colorConfig_);
-                colorConfig_ = subBuilder.buildPartial();
-              }
 
-              break;
-            }
-            case 18: {
-              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
-                departureNameMappings_ = com.google.protobuf.MapField.newMapField(
-                    DepartureNameMappingsDefaultEntryHolder.defaultEntry);
-                mutable_bitField0_ |= 0x00000002;
-              }
-              com.google.protobuf.MapEntry<java.lang.String, java.lang.String>
-              departureNameMappings__ = input.readMessage(
-                  DepartureNameMappingsDefaultEntryHolder.defaultEntry.getParserForType(), extensionRegistry);
-              departureNameMappings_.getMutableMap().put(
-                  departureNameMappings__.getKey(), departureNameMappings__.getValue());
-              break;
-            }
-            default: {
-              if (!parseUnknownFieldProto3(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return se.locutus.proto.Ng.internal_static_se_locutus_proto_ThemeData_descriptor;
@@ -15425,9 +17075,11 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
+     * @return Whether the colorConfig field is set.
      */
+    @java.lang.Override
     public boolean hasColorConfig() {
-      return colorConfig_ != null;
+      return ((bitField0_ & 0x00000001) != 0);
     }
     /**
      * <pre>
@@ -15435,7 +17087,9 @@ public final class Ng {
      * </pre>
      *
      * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
+     * @return The colorConfig.
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.ColorConfig getColorConfig() {
       return colorConfig_ == null ? se.locutus.proto.Ng.ColorConfig.getDefaultInstance() : colorConfig_;
     }
@@ -15446,8 +17100,9 @@ public final class Ng {
      *
      * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.ColorConfigOrBuilder getColorConfigOrBuilder() {
-      return getColorConfig();
+      return colorConfig_ == null ? se.locutus.proto.Ng.ColorConfig.getDefaultInstance() : colorConfig_;
     }
 
     public static final int DEPARTURE_NAME_MAPPINGS_FIELD_NUMBER = 2;
@@ -15462,6 +17117,7 @@ public final class Ng {
                   com.google.protobuf.WireFormat.FieldType.STRING,
                   "");
     }
+    @SuppressWarnings("serial")
     private com.google.protobuf.MapField<
         java.lang.String, java.lang.String> departureNameMappings_;
     private com.google.protobuf.MapField<java.lang.String, java.lang.String>
@@ -15472,7 +17128,6 @@ public final class Ng {
       }
       return departureNameMappings_;
     }
-
     public int getDepartureNameMappingsCount() {
       return internalGetDepartureNameMappings().getMap().size();
     }
@@ -15483,15 +17138,16 @@ public final class Ng {
      *
      * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
      */
-
+    @java.lang.Override
     public boolean containsDepartureNameMappings(
         java.lang.String key) {
-      if (key == null) { throw new java.lang.NullPointerException(); }
+      if (key == null) { throw new NullPointerException("map key"); }
       return internalGetDepartureNameMappings().getMap().containsKey(key);
     }
     /**
      * Use {@link #getDepartureNameMappingsMap()} instead.
      */
+    @java.lang.Override
     @java.lang.Deprecated
     public java.util.Map<java.lang.String, java.lang.String> getDepartureNameMappings() {
       return getDepartureNameMappingsMap();
@@ -15503,7 +17159,7 @@ public final class Ng {
      *
      * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
      */
-
+    @java.lang.Override
     public java.util.Map<java.lang.String, java.lang.String> getDepartureNameMappingsMap() {
       return internalGetDepartureNameMappings().getMap();
     }
@@ -15514,11 +17170,13 @@ public final class Ng {
      *
      * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
      */
-
-    public java.lang.String getDepartureNameMappingsOrDefault(
+    @java.lang.Override
+    public /* nullable */
+java.lang.String getDepartureNameMappingsOrDefault(
         java.lang.String key,
-        java.lang.String defaultValue) {
-      if (key == null) { throw new java.lang.NullPointerException(); }
+        /* nullable */
+java.lang.String defaultValue) {
+      if (key == null) { throw new NullPointerException("map key"); }
       java.util.Map<java.lang.String, java.lang.String> map =
           internalGetDepartureNameMappings().getMap();
       return map.containsKey(key) ? map.get(key) : defaultValue;
@@ -15530,10 +17188,10 @@ public final class Ng {
      *
      * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
      */
-
+    @java.lang.Override
     public java.lang.String getDepartureNameMappingsOrThrow(
         java.lang.String key) {
-      if (key == null) { throw new java.lang.NullPointerException(); }
+      if (key == null) { throw new NullPointerException("map key"); }
       java.util.Map<java.lang.String, java.lang.String> map =
           internalGetDepartureNameMappings().getMap();
       if (!map.containsKey(key)) {
@@ -15556,7 +17214,7 @@ public final class Ng {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (colorConfig_ != null) {
+      if (((bitField0_ & 0x00000001) != 0)) {
         output.writeMessage(1, getColorConfig());
       }
       com.google.protobuf.GeneratedMessageV3
@@ -15565,7 +17223,7 @@ public final class Ng {
           internalGetDepartureNameMappings(),
           DepartureNameMappingsDefaultEntryHolder.defaultEntry,
           2);
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -15574,7 +17232,7 @@ public final class Ng {
       if (size != -1) return size;
 
       size = 0;
-      if (colorConfig_ != null) {
+      if (((bitField0_ & 0x00000001) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(1, getColorConfig());
       }
@@ -15588,7 +17246,7 @@ public final class Ng {
         size += com.google.protobuf.CodedOutputStream
             .computeMessageSize(2, departureNameMappings__);
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -15603,16 +17261,15 @@ public final class Ng {
       }
       se.locutus.proto.Ng.ThemeData other = (se.locutus.proto.Ng.ThemeData) obj;
 
-      boolean result = true;
-      result = result && (hasColorConfig() == other.hasColorConfig());
+      if (hasColorConfig() != other.hasColorConfig()) return false;
       if (hasColorConfig()) {
-        result = result && getColorConfig()
-            .equals(other.getColorConfig());
+        if (!getColorConfig()
+            .equals(other.getColorConfig())) return false;
       }
-      result = result && internalGetDepartureNameMappings().equals(
-          other.internalGetDepartureNameMappings());
-      result = result && unknownFields.equals(other.unknownFields);
-      return result;
+      if (!internalGetDepartureNameMappings().equals(
+          other.internalGetDepartureNameMappings())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
     }
 
     @java.lang.Override
@@ -15630,7 +17287,7 @@ public final class Ng {
         hash = (37 * hash) + DEPARTURE_NAME_MAPPINGS_FIELD_NUMBER;
         hash = (53 * hash) + internalGetDepartureNameMappings().hashCode();
       }
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -15679,11 +17336,13 @@ public final class Ng {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
+
     public static se.locutus.proto.Ng.ThemeData parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input);
     }
+
     public static se.locutus.proto.Ng.ThemeData parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -15780,15 +17439,16 @@ public final class Ng {
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessageV3
                 .alwaysUseFieldBuilders) {
+          getColorConfigFieldBuilder();
         }
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
-        if (colorConfigBuilder_ == null) {
-          colorConfig_ = null;
-        } else {
-          colorConfig_ = null;
+        bitField0_ = 0;
+        colorConfig_ = null;
+        if (colorConfigBuilder_ != null) {
+          colorConfigBuilder_.dispose();
           colorConfigBuilder_ = null;
         }
         internalGetMutableDepartureNameMappings().clear();
@@ -15818,51 +17478,58 @@ public final class Ng {
       @java.lang.Override
       public se.locutus.proto.Ng.ThemeData buildPartial() {
         se.locutus.proto.Ng.ThemeData result = new se.locutus.proto.Ng.ThemeData(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        if (colorConfigBuilder_ == null) {
-          result.colorConfig_ = colorConfig_;
-        } else {
-          result.colorConfig_ = colorConfigBuilder_.build();
-        }
-        result.departureNameMappings_ = internalGetDepartureNameMappings();
-        result.departureNameMappings_.makeImmutable();
-        result.bitField0_ = to_bitField0_;
+        if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
       }
 
+      private void buildPartial0(se.locutus.proto.Ng.ThemeData result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.colorConfig_ = colorConfigBuilder_ == null
+              ? colorConfig_
+              : colorConfigBuilder_.build();
+          to_bitField0_ |= 0x00000001;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.departureNameMappings_ = internalGetDepartureNameMappings();
+          result.departureNameMappings_.makeImmutable();
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
       @java.lang.Override
       public Builder clone() {
-        return (Builder) super.clone();
+        return super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.setField(field, value);
+        return super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return (Builder) super.clearField(field);
+        return super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return (Builder) super.clearOneof(oneof);
+        return super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return (Builder) super.setRepeatedField(field, index, value);
+        return super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.addRepeatedField(field, value);
+        return super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -15881,7 +17548,8 @@ public final class Ng {
         }
         internalGetMutableDepartureNameMappings().mergeFrom(
             other.internalGetDepartureNameMappings());
-        this.mergeUnknownFields(other.unknownFields);
+        bitField0_ |= 0x00000002;
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -15896,22 +17564,51 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        se.locutus.proto.Ng.ThemeData parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                input.readMessage(
+                    getColorConfigFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                com.google.protobuf.MapEntry<java.lang.String, java.lang.String>
+                departureNameMappings__ = input.readMessage(
+                    DepartureNameMappingsDefaultEntryHolder.defaultEntry.getParserForType(), extensionRegistry);
+                internalGetMutableDepartureNameMappings().getMutableMap().put(
+                    departureNameMappings__.getKey(), departureNameMappings__.getValue());
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (se.locutus.proto.Ng.ThemeData) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
 
-      private se.locutus.proto.Ng.ColorConfig colorConfig_ = null;
+      private se.locutus.proto.Ng.ColorConfig colorConfig_;
       private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.proto.Ng.ColorConfig, se.locutus.proto.Ng.ColorConfig.Builder, se.locutus.proto.Ng.ColorConfigOrBuilder> colorConfigBuilder_;
       /**
@@ -15920,9 +17617,10 @@ public final class Ng {
        * </pre>
        *
        * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
+       * @return Whether the colorConfig field is set.
        */
       public boolean hasColorConfig() {
-        return colorConfigBuilder_ != null || colorConfig_ != null;
+        return ((bitField0_ & 0x00000001) != 0);
       }
       /**
        * <pre>
@@ -15930,6 +17628,7 @@ public final class Ng {
        * </pre>
        *
        * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
+       * @return The colorConfig.
        */
       public se.locutus.proto.Ng.ColorConfig getColorConfig() {
         if (colorConfigBuilder_ == null) {
@@ -15951,11 +17650,11 @@ public final class Ng {
             throw new NullPointerException();
           }
           colorConfig_ = value;
-          onChanged();
         } else {
           colorConfigBuilder_.setMessage(value);
         }
-
+        bitField0_ |= 0x00000001;
+        onChanged();
         return this;
       }
       /**
@@ -15969,11 +17668,11 @@ public final class Ng {
           se.locutus.proto.Ng.ColorConfig.Builder builderForValue) {
         if (colorConfigBuilder_ == null) {
           colorConfig_ = builderForValue.build();
-          onChanged();
         } else {
           colorConfigBuilder_.setMessage(builderForValue.build());
         }
-
+        bitField0_ |= 0x00000001;
+        onChanged();
         return this;
       }
       /**
@@ -15985,17 +17684,20 @@ public final class Ng {
        */
       public Builder mergeColorConfig(se.locutus.proto.Ng.ColorConfig value) {
         if (colorConfigBuilder_ == null) {
-          if (colorConfig_ != null) {
-            colorConfig_ =
-              se.locutus.proto.Ng.ColorConfig.newBuilder(colorConfig_).mergeFrom(value).buildPartial();
+          if (((bitField0_ & 0x00000001) != 0) &&
+            colorConfig_ != null &&
+            colorConfig_ != se.locutus.proto.Ng.ColorConfig.getDefaultInstance()) {
+            getColorConfigBuilder().mergeFrom(value);
           } else {
             colorConfig_ = value;
           }
-          onChanged();
         } else {
           colorConfigBuilder_.mergeFrom(value);
         }
-
+        if (colorConfig_ != null) {
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
         return this;
       }
       /**
@@ -16006,14 +17708,13 @@ public final class Ng {
        * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
        */
       public Builder clearColorConfig() {
-        if (colorConfigBuilder_ == null) {
-          colorConfig_ = null;
-          onChanged();
-        } else {
-          colorConfig_ = null;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        colorConfig_ = null;
+        if (colorConfigBuilder_ != null) {
+          colorConfigBuilder_.dispose();
           colorConfigBuilder_ = null;
         }
-
+        onChanged();
         return this;
       }
       /**
@@ -16024,7 +17725,7 @@ public final class Ng {
        * <code>.se.locutus.proto.ColorConfig color_config = 1;</code>
        */
       public se.locutus.proto.Ng.ColorConfig.Builder getColorConfigBuilder() {
-        
+        bitField0_ |= 0x00000001;
         onChanged();
         return getColorConfigFieldBuilder().getBuilder();
       }
@@ -16067,7 +17768,7 @@ public final class Ng {
       private com.google.protobuf.MapField<
           java.lang.String, java.lang.String> departureNameMappings_;
       private com.google.protobuf.MapField<java.lang.String, java.lang.String>
-      internalGetDepartureNameMappings() {
+          internalGetDepartureNameMappings() {
         if (departureNameMappings_ == null) {
           return com.google.protobuf.MapField.emptyMapField(
               DepartureNameMappingsDefaultEntryHolder.defaultEntry);
@@ -16075,8 +17776,7 @@ public final class Ng {
         return departureNameMappings_;
       }
       private com.google.protobuf.MapField<java.lang.String, java.lang.String>
-      internalGetMutableDepartureNameMappings() {
-        onChanged();;
+          internalGetMutableDepartureNameMappings() {
         if (departureNameMappings_ == null) {
           departureNameMappings_ = com.google.protobuf.MapField.newMapField(
               DepartureNameMappingsDefaultEntryHolder.defaultEntry);
@@ -16084,9 +17784,10 @@ public final class Ng {
         if (!departureNameMappings_.isMutable()) {
           departureNameMappings_ = departureNameMappings_.copy();
         }
+        bitField0_ |= 0x00000002;
+        onChanged();
         return departureNameMappings_;
       }
-
       public int getDepartureNameMappingsCount() {
         return internalGetDepartureNameMappings().getMap().size();
       }
@@ -16097,15 +17798,16 @@ public final class Ng {
        *
        * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
        */
-
+      @java.lang.Override
       public boolean containsDepartureNameMappings(
           java.lang.String key) {
-        if (key == null) { throw new java.lang.NullPointerException(); }
+        if (key == null) { throw new NullPointerException("map key"); }
         return internalGetDepartureNameMappings().getMap().containsKey(key);
       }
       /**
        * Use {@link #getDepartureNameMappingsMap()} instead.
        */
+      @java.lang.Override
       @java.lang.Deprecated
       public java.util.Map<java.lang.String, java.lang.String> getDepartureNameMappings() {
         return getDepartureNameMappingsMap();
@@ -16117,7 +17819,7 @@ public final class Ng {
        *
        * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
        */
-
+      @java.lang.Override
       public java.util.Map<java.lang.String, java.lang.String> getDepartureNameMappingsMap() {
         return internalGetDepartureNameMappings().getMap();
       }
@@ -16128,11 +17830,13 @@ public final class Ng {
        *
        * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
        */
-
-      public java.lang.String getDepartureNameMappingsOrDefault(
+      @java.lang.Override
+      public /* nullable */
+java.lang.String getDepartureNameMappingsOrDefault(
           java.lang.String key,
-          java.lang.String defaultValue) {
-        if (key == null) { throw new java.lang.NullPointerException(); }
+          /* nullable */
+java.lang.String defaultValue) {
+        if (key == null) { throw new NullPointerException("map key"); }
         java.util.Map<java.lang.String, java.lang.String> map =
             internalGetDepartureNameMappings().getMap();
         return map.containsKey(key) ? map.get(key) : defaultValue;
@@ -16144,10 +17848,10 @@ public final class Ng {
        *
        * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
        */
-
+      @java.lang.Override
       public java.lang.String getDepartureNameMappingsOrThrow(
           java.lang.String key) {
-        if (key == null) { throw new java.lang.NullPointerException(); }
+        if (key == null) { throw new NullPointerException("map key"); }
         java.util.Map<java.lang.String, java.lang.String> map =
             internalGetDepartureNameMappings().getMap();
         if (!map.containsKey(key)) {
@@ -16155,8 +17859,8 @@ public final class Ng {
         }
         return map.get(key);
       }
-
       public Builder clearDepartureNameMappings() {
+        bitField0_ = (bitField0_ & ~0x00000002);
         internalGetMutableDepartureNameMappings().getMutableMap()
             .clear();
         return this;
@@ -16168,10 +17872,9 @@ public final class Ng {
        *
        * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
        */
-
       public Builder removeDepartureNameMappings(
           java.lang.String key) {
-        if (key == null) { throw new java.lang.NullPointerException(); }
+        if (key == null) { throw new NullPointerException("map key"); }
         internalGetMutableDepartureNameMappings().getMutableMap()
             .remove(key);
         return this;
@@ -16181,7 +17884,8 @@ public final class Ng {
        */
       @java.lang.Deprecated
       public java.util.Map<java.lang.String, java.lang.String>
-      getMutableDepartureNameMappings() {
+          getMutableDepartureNameMappings() {
+        bitField0_ |= 0x00000002;
         return internalGetMutableDepartureNameMappings().getMutableMap();
       }
       /**
@@ -16194,10 +17898,11 @@ public final class Ng {
       public Builder putDepartureNameMappings(
           java.lang.String key,
           java.lang.String value) {
-        if (key == null) { throw new java.lang.NullPointerException(); }
-        if (value == null) { throw new java.lang.NullPointerException(); }
+        if (key == null) { throw new NullPointerException("map key"); }
+        if (value == null) { throw new NullPointerException("map value"); }
         internalGetMutableDepartureNameMappings().getMutableMap()
             .put(key, value);
+        bitField0_ |= 0x00000002;
         return this;
       }
       /**
@@ -16207,17 +17912,17 @@ public final class Ng {
        *
        * <code>map&lt;string, string&gt; departure_name_mappings = 2;</code>
        */
-
       public Builder putAllDepartureNameMappings(
           java.util.Map<java.lang.String, java.lang.String> values) {
         internalGetMutableDepartureNameMappings().getMutableMap()
             .putAll(values);
+        bitField0_ |= 0x00000002;
         return this;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFieldsProto3(unknownFields);
+        return super.setUnknownFields(unknownFields);
       }
 
       @java.lang.Override
@@ -16247,7 +17952,18 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new ThemeData(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -16273,10 +17989,12 @@ public final class Ng {
 
     /**
      * <code>.se.locutus.proto.StoredStopData stop_data = 1;</code>
+     * @return Whether the stopData field is set.
      */
     boolean hasStopData();
     /**
      * <code>.se.locutus.proto.StoredStopData stop_data = 1;</code>
+     * @return The stopData.
      */
     se.locutus.proto.Ng.StoredStopData getStopData();
     /**
@@ -16286,10 +18004,12 @@ public final class Ng {
 
     /**
      * <code>.se.locutus.proto.DeparturesFilter departures_filter = 2;</code>
+     * @return Whether the departuresFilter field is set.
      */
     boolean hasDeparturesFilter();
     /**
      * <code>.se.locutus.proto.DeparturesFilter departures_filter = 2;</code>
+     * @return The departuresFilter.
      */
     se.locutus.proto.Ng.DeparturesFilter getDeparturesFilter();
     /**
@@ -16298,24 +18018,37 @@ public final class Ng {
     se.locutus.proto.Ng.DeparturesFilterOrBuilder getDeparturesFilterOrBuilder();
 
     /**
-     * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
+     * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
      */
-    boolean hasLineFilter();
+    java.util.List<se.locutus.proto.Ng.LineFilter> 
+        getLineFilterList();
     /**
-     * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
+     * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
      */
-    se.locutus.proto.Ng.LineFilter getLineFilter();
+    se.locutus.proto.Ng.LineFilter getLineFilter(int index);
     /**
-     * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
+     * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
      */
-    se.locutus.proto.Ng.LineFilterOrBuilder getLineFilterOrBuilder();
+    int getLineFilterCount();
+    /**
+     * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+     */
+    java.util.List<? extends se.locutus.proto.Ng.LineFilterOrBuilder> 
+        getLineFilterOrBuilderList();
+    /**
+     * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+     */
+    se.locutus.proto.Ng.LineFilterOrBuilder getLineFilterOrBuilder(
+        int index);
 
     /**
      * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
+     * @return Whether the themeData field is set.
      */
     boolean hasThemeData();
     /**
      * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
+     * @return The themeData.
      */
     se.locutus.proto.Ng.ThemeData getThemeData();
     /**
@@ -16326,7 +18059,7 @@ public final class Ng {
   /**
    * Protobuf type {@code se.locutus.proto.StopConfiguration}
    */
-  public  static final class StopConfiguration extends
+  public static final class StopConfiguration extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:se.locutus.proto.StopConfiguration)
       StopConfigurationOrBuilder {
@@ -16336,103 +18069,16 @@ public final class Ng {
       super(builder);
     }
     private StopConfiguration() {
+      lineFilter_ = java.util.Collections.emptyList();
     }
 
     @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
-      return this.unknownFields;
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new StopConfiguration();
     }
-    private StopConfiguration(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              se.locutus.proto.Ng.StoredStopData.Builder subBuilder = null;
-              if (stopData_ != null) {
-                subBuilder = stopData_.toBuilder();
-              }
-              stopData_ = input.readMessage(se.locutus.proto.Ng.StoredStopData.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(stopData_);
-                stopData_ = subBuilder.buildPartial();
-              }
 
-              break;
-            }
-            case 18: {
-              se.locutus.proto.Ng.DeparturesFilter.Builder subBuilder = null;
-              if (departuresFilter_ != null) {
-                subBuilder = departuresFilter_.toBuilder();
-              }
-              departuresFilter_ = input.readMessage(se.locutus.proto.Ng.DeparturesFilter.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(departuresFilter_);
-                departuresFilter_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 26: {
-              se.locutus.proto.Ng.LineFilter.Builder subBuilder = null;
-              if (lineFilter_ != null) {
-                subBuilder = lineFilter_.toBuilder();
-              }
-              lineFilter_ = input.readMessage(se.locutus.proto.Ng.LineFilter.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(lineFilter_);
-                lineFilter_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 34: {
-              se.locutus.proto.Ng.ThemeData.Builder subBuilder = null;
-              if (themeData_ != null) {
-                subBuilder = themeData_.toBuilder();
-              }
-              themeData_ = input.readMessage(se.locutus.proto.Ng.ThemeData.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(themeData_);
-                themeData_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            default: {
-              if (!parseUnknownFieldProto3(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return se.locutus.proto.Ng.internal_static_se_locutus_proto_StopConfiguration_descriptor;
@@ -16446,88 +18092,124 @@ public final class Ng {
               se.locutus.proto.Ng.StopConfiguration.class, se.locutus.proto.Ng.StopConfiguration.Builder.class);
     }
 
+    private int bitField0_;
     public static final int STOP_DATA_FIELD_NUMBER = 1;
     private se.locutus.proto.Ng.StoredStopData stopData_;
     /**
      * <code>.se.locutus.proto.StoredStopData stop_data = 1;</code>
+     * @return Whether the stopData field is set.
      */
+    @java.lang.Override
     public boolean hasStopData() {
-      return stopData_ != null;
+      return ((bitField0_ & 0x00000001) != 0);
     }
     /**
      * <code>.se.locutus.proto.StoredStopData stop_data = 1;</code>
+     * @return The stopData.
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.StoredStopData getStopData() {
       return stopData_ == null ? se.locutus.proto.Ng.StoredStopData.getDefaultInstance() : stopData_;
     }
     /**
      * <code>.se.locutus.proto.StoredStopData stop_data = 1;</code>
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.StoredStopDataOrBuilder getStopDataOrBuilder() {
-      return getStopData();
+      return stopData_ == null ? se.locutus.proto.Ng.StoredStopData.getDefaultInstance() : stopData_;
     }
 
     public static final int DEPARTURES_FILTER_FIELD_NUMBER = 2;
     private se.locutus.proto.Ng.DeparturesFilter departuresFilter_;
     /**
      * <code>.se.locutus.proto.DeparturesFilter departures_filter = 2;</code>
+     * @return Whether the departuresFilter field is set.
      */
+    @java.lang.Override
     public boolean hasDeparturesFilter() {
-      return departuresFilter_ != null;
+      return ((bitField0_ & 0x00000002) != 0);
     }
     /**
      * <code>.se.locutus.proto.DeparturesFilter departures_filter = 2;</code>
+     * @return The departuresFilter.
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.DeparturesFilter getDeparturesFilter() {
       return departuresFilter_ == null ? se.locutus.proto.Ng.DeparturesFilter.getDefaultInstance() : departuresFilter_;
     }
     /**
      * <code>.se.locutus.proto.DeparturesFilter departures_filter = 2;</code>
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.DeparturesFilterOrBuilder getDeparturesFilterOrBuilder() {
-      return getDeparturesFilter();
+      return departuresFilter_ == null ? se.locutus.proto.Ng.DeparturesFilter.getDefaultInstance() : departuresFilter_;
     }
 
     public static final int LINE_FILTER_FIELD_NUMBER = 3;
-    private se.locutus.proto.Ng.LineFilter lineFilter_;
+    @SuppressWarnings("serial")
+    private java.util.List<se.locutus.proto.Ng.LineFilter> lineFilter_;
     /**
-     * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
+     * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
      */
-    public boolean hasLineFilter() {
-      return lineFilter_ != null;
+    @java.lang.Override
+    public java.util.List<se.locutus.proto.Ng.LineFilter> getLineFilterList() {
+      return lineFilter_;
     }
     /**
-     * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
+     * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
      */
-    public se.locutus.proto.Ng.LineFilter getLineFilter() {
-      return lineFilter_ == null ? se.locutus.proto.Ng.LineFilter.getDefaultInstance() : lineFilter_;
+    @java.lang.Override
+    public java.util.List<? extends se.locutus.proto.Ng.LineFilterOrBuilder> 
+        getLineFilterOrBuilderList() {
+      return lineFilter_;
     }
     /**
-     * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
+     * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
      */
-    public se.locutus.proto.Ng.LineFilterOrBuilder getLineFilterOrBuilder() {
-      return getLineFilter();
+    @java.lang.Override
+    public int getLineFilterCount() {
+      return lineFilter_.size();
+    }
+    /**
+     * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+     */
+    @java.lang.Override
+    public se.locutus.proto.Ng.LineFilter getLineFilter(int index) {
+      return lineFilter_.get(index);
+    }
+    /**
+     * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+     */
+    @java.lang.Override
+    public se.locutus.proto.Ng.LineFilterOrBuilder getLineFilterOrBuilder(
+        int index) {
+      return lineFilter_.get(index);
     }
 
     public static final int THEME_DATA_FIELD_NUMBER = 4;
     private se.locutus.proto.Ng.ThemeData themeData_;
     /**
      * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
+     * @return Whether the themeData field is set.
      */
+    @java.lang.Override
     public boolean hasThemeData() {
-      return themeData_ != null;
+      return ((bitField0_ & 0x00000004) != 0);
     }
     /**
      * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
+     * @return The themeData.
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.ThemeData getThemeData() {
       return themeData_ == null ? se.locutus.proto.Ng.ThemeData.getDefaultInstance() : themeData_;
     }
     /**
      * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
      */
+    @java.lang.Override
     public se.locutus.proto.Ng.ThemeDataOrBuilder getThemeDataOrBuilder() {
-      return getThemeData();
+      return themeData_ == null ? se.locutus.proto.Ng.ThemeData.getDefaultInstance() : themeData_;
     }
 
     private byte memoizedIsInitialized = -1;
@@ -16544,19 +18226,19 @@ public final class Ng {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (stopData_ != null) {
+      if (((bitField0_ & 0x00000001) != 0)) {
         output.writeMessage(1, getStopData());
       }
-      if (departuresFilter_ != null) {
+      if (((bitField0_ & 0x00000002) != 0)) {
         output.writeMessage(2, getDeparturesFilter());
       }
-      if (lineFilter_ != null) {
-        output.writeMessage(3, getLineFilter());
+      for (int i = 0; i < lineFilter_.size(); i++) {
+        output.writeMessage(3, lineFilter_.get(i));
       }
-      if (themeData_ != null) {
+      if (((bitField0_ & 0x00000004) != 0)) {
         output.writeMessage(4, getThemeData());
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -16565,23 +18247,23 @@ public final class Ng {
       if (size != -1) return size;
 
       size = 0;
-      if (stopData_ != null) {
+      if (((bitField0_ & 0x00000001) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(1, getStopData());
       }
-      if (departuresFilter_ != null) {
+      if (((bitField0_ & 0x00000002) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(2, getDeparturesFilter());
       }
-      if (lineFilter_ != null) {
+      for (int i = 0; i < lineFilter_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(3, getLineFilter());
+          .computeMessageSize(3, lineFilter_.get(i));
       }
-      if (themeData_ != null) {
+      if (((bitField0_ & 0x00000004) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(4, getThemeData());
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -16596,29 +18278,25 @@ public final class Ng {
       }
       se.locutus.proto.Ng.StopConfiguration other = (se.locutus.proto.Ng.StopConfiguration) obj;
 
-      boolean result = true;
-      result = result && (hasStopData() == other.hasStopData());
+      if (hasStopData() != other.hasStopData()) return false;
       if (hasStopData()) {
-        result = result && getStopData()
-            .equals(other.getStopData());
+        if (!getStopData()
+            .equals(other.getStopData())) return false;
       }
-      result = result && (hasDeparturesFilter() == other.hasDeparturesFilter());
+      if (hasDeparturesFilter() != other.hasDeparturesFilter()) return false;
       if (hasDeparturesFilter()) {
-        result = result && getDeparturesFilter()
-            .equals(other.getDeparturesFilter());
+        if (!getDeparturesFilter()
+            .equals(other.getDeparturesFilter())) return false;
       }
-      result = result && (hasLineFilter() == other.hasLineFilter());
-      if (hasLineFilter()) {
-        result = result && getLineFilter()
-            .equals(other.getLineFilter());
-      }
-      result = result && (hasThemeData() == other.hasThemeData());
+      if (!getLineFilterList()
+          .equals(other.getLineFilterList())) return false;
+      if (hasThemeData() != other.hasThemeData()) return false;
       if (hasThemeData()) {
-        result = result && getThemeData()
-            .equals(other.getThemeData());
+        if (!getThemeData()
+            .equals(other.getThemeData())) return false;
       }
-      result = result && unknownFields.equals(other.unknownFields);
-      return result;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
     }
 
     @java.lang.Override
@@ -16636,15 +18314,15 @@ public final class Ng {
         hash = (37 * hash) + DEPARTURES_FILTER_FIELD_NUMBER;
         hash = (53 * hash) + getDeparturesFilter().hashCode();
       }
-      if (hasLineFilter()) {
+      if (getLineFilterCount() > 0) {
         hash = (37 * hash) + LINE_FILTER_FIELD_NUMBER;
-        hash = (53 * hash) + getLineFilter().hashCode();
+        hash = (53 * hash) + getLineFilterList().hashCode();
       }
       if (hasThemeData()) {
         hash = (37 * hash) + THEME_DATA_FIELD_NUMBER;
         hash = (53 * hash) + getThemeData().hashCode();
       }
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -16693,11 +18371,13 @@ public final class Ng {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
+
     public static se.locutus.proto.Ng.StopConfiguration parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input);
     }
+
     public static se.locutus.proto.Ng.StopConfiguration parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -16772,33 +18452,36 @@ public final class Ng {
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessageV3
                 .alwaysUseFieldBuilders) {
+          getStopDataFieldBuilder();
+          getDeparturesFilterFieldBuilder();
+          getLineFilterFieldBuilder();
+          getThemeDataFieldBuilder();
         }
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
-        if (stopDataBuilder_ == null) {
-          stopData_ = null;
-        } else {
-          stopData_ = null;
+        bitField0_ = 0;
+        stopData_ = null;
+        if (stopDataBuilder_ != null) {
+          stopDataBuilder_.dispose();
           stopDataBuilder_ = null;
         }
-        if (departuresFilterBuilder_ == null) {
-          departuresFilter_ = null;
-        } else {
-          departuresFilter_ = null;
+        departuresFilter_ = null;
+        if (departuresFilterBuilder_ != null) {
+          departuresFilterBuilder_.dispose();
           departuresFilterBuilder_ = null;
         }
         if (lineFilterBuilder_ == null) {
-          lineFilter_ = null;
+          lineFilter_ = java.util.Collections.emptyList();
         } else {
           lineFilter_ = null;
-          lineFilterBuilder_ = null;
+          lineFilterBuilder_.clear();
         }
-        if (themeDataBuilder_ == null) {
-          themeData_ = null;
-        } else {
-          themeData_ = null;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        themeData_ = null;
+        if (themeDataBuilder_ != null) {
+          themeDataBuilder_.dispose();
           themeDataBuilder_ = null;
         }
         return this;
@@ -16827,61 +18510,79 @@ public final class Ng {
       @java.lang.Override
       public se.locutus.proto.Ng.StopConfiguration buildPartial() {
         se.locutus.proto.Ng.StopConfiguration result = new se.locutus.proto.Ng.StopConfiguration(this);
-        if (stopDataBuilder_ == null) {
-          result.stopData_ = stopData_;
-        } else {
-          result.stopData_ = stopDataBuilder_.build();
-        }
-        if (departuresFilterBuilder_ == null) {
-          result.departuresFilter_ = departuresFilter_;
-        } else {
-          result.departuresFilter_ = departuresFilterBuilder_.build();
-        }
-        if (lineFilterBuilder_ == null) {
-          result.lineFilter_ = lineFilter_;
-        } else {
-          result.lineFilter_ = lineFilterBuilder_.build();
-        }
-        if (themeDataBuilder_ == null) {
-          result.themeData_ = themeData_;
-        } else {
-          result.themeData_ = themeDataBuilder_.build();
-        }
+        buildPartialRepeatedFields(result);
+        if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
       }
 
+      private void buildPartialRepeatedFields(se.locutus.proto.Ng.StopConfiguration result) {
+        if (lineFilterBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) != 0)) {
+            lineFilter_ = java.util.Collections.unmodifiableList(lineFilter_);
+            bitField0_ = (bitField0_ & ~0x00000004);
+          }
+          result.lineFilter_ = lineFilter_;
+        } else {
+          result.lineFilter_ = lineFilterBuilder_.build();
+        }
+      }
+
+      private void buildPartial0(se.locutus.proto.Ng.StopConfiguration result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.stopData_ = stopDataBuilder_ == null
+              ? stopData_
+              : stopDataBuilder_.build();
+          to_bitField0_ |= 0x00000001;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.departuresFilter_ = departuresFilterBuilder_ == null
+              ? departuresFilter_
+              : departuresFilterBuilder_.build();
+          to_bitField0_ |= 0x00000002;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.themeData_ = themeDataBuilder_ == null
+              ? themeData_
+              : themeDataBuilder_.build();
+          to_bitField0_ |= 0x00000004;
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
       @java.lang.Override
       public Builder clone() {
-        return (Builder) super.clone();
+        return super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.setField(field, value);
+        return super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return (Builder) super.clearField(field);
+        return super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return (Builder) super.clearOneof(oneof);
+        return super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return (Builder) super.setRepeatedField(field, index, value);
+        return super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return (Builder) super.addRepeatedField(field, value);
+        return super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -16901,13 +18602,36 @@ public final class Ng {
         if (other.hasDeparturesFilter()) {
           mergeDeparturesFilter(other.getDeparturesFilter());
         }
-        if (other.hasLineFilter()) {
-          mergeLineFilter(other.getLineFilter());
+        if (lineFilterBuilder_ == null) {
+          if (!other.lineFilter_.isEmpty()) {
+            if (lineFilter_.isEmpty()) {
+              lineFilter_ = other.lineFilter_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+            } else {
+              ensureLineFilterIsMutable();
+              lineFilter_.addAll(other.lineFilter_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.lineFilter_.isEmpty()) {
+            if (lineFilterBuilder_.isEmpty()) {
+              lineFilterBuilder_.dispose();
+              lineFilterBuilder_ = null;
+              lineFilter_ = other.lineFilter_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+              lineFilterBuilder_ = 
+                com.google.protobuf.GeneratedMessageV3.alwaysUseFieldBuilders ?
+                   getLineFilterFieldBuilder() : null;
+            } else {
+              lineFilterBuilder_.addAllMessages(other.lineFilter_);
+            }
+          }
         }
         if (other.hasThemeData()) {
           mergeThemeData(other.getThemeData());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -16922,31 +18646,81 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        se.locutus.proto.Ng.StopConfiguration parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                input.readMessage(
+                    getStopDataFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                input.readMessage(
+                    getDeparturesFilterFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 26: {
+                se.locutus.proto.Ng.LineFilter m =
+                    input.readMessage(
+                        se.locutus.proto.Ng.LineFilter.parser(),
+                        extensionRegistry);
+                if (lineFilterBuilder_ == null) {
+                  ensureLineFilterIsMutable();
+                  lineFilter_.add(m);
+                } else {
+                  lineFilterBuilder_.addMessage(m);
+                }
+                break;
+              } // case 26
+              case 34: {
+                input.readMessage(
+                    getThemeDataFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 34
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (se.locutus.proto.Ng.StopConfiguration) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
+      private int bitField0_;
 
-      private se.locutus.proto.Ng.StoredStopData stopData_ = null;
+      private se.locutus.proto.Ng.StoredStopData stopData_;
       private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.proto.Ng.StoredStopData, se.locutus.proto.Ng.StoredStopData.Builder, se.locutus.proto.Ng.StoredStopDataOrBuilder> stopDataBuilder_;
       /**
        * <code>.se.locutus.proto.StoredStopData stop_data = 1;</code>
+       * @return Whether the stopData field is set.
        */
       public boolean hasStopData() {
-        return stopDataBuilder_ != null || stopData_ != null;
+        return ((bitField0_ & 0x00000001) != 0);
       }
       /**
        * <code>.se.locutus.proto.StoredStopData stop_data = 1;</code>
+       * @return The stopData.
        */
       public se.locutus.proto.Ng.StoredStopData getStopData() {
         if (stopDataBuilder_ == null) {
@@ -16964,11 +18738,11 @@ public final class Ng {
             throw new NullPointerException();
           }
           stopData_ = value;
-          onChanged();
         } else {
           stopDataBuilder_.setMessage(value);
         }
-
+        bitField0_ |= 0x00000001;
+        onChanged();
         return this;
       }
       /**
@@ -16978,11 +18752,11 @@ public final class Ng {
           se.locutus.proto.Ng.StoredStopData.Builder builderForValue) {
         if (stopDataBuilder_ == null) {
           stopData_ = builderForValue.build();
-          onChanged();
         } else {
           stopDataBuilder_.setMessage(builderForValue.build());
         }
-
+        bitField0_ |= 0x00000001;
+        onChanged();
         return this;
       }
       /**
@@ -16990,38 +18764,40 @@ public final class Ng {
        */
       public Builder mergeStopData(se.locutus.proto.Ng.StoredStopData value) {
         if (stopDataBuilder_ == null) {
-          if (stopData_ != null) {
-            stopData_ =
-              se.locutus.proto.Ng.StoredStopData.newBuilder(stopData_).mergeFrom(value).buildPartial();
+          if (((bitField0_ & 0x00000001) != 0) &&
+            stopData_ != null &&
+            stopData_ != se.locutus.proto.Ng.StoredStopData.getDefaultInstance()) {
+            getStopDataBuilder().mergeFrom(value);
           } else {
             stopData_ = value;
           }
-          onChanged();
         } else {
           stopDataBuilder_.mergeFrom(value);
         }
-
+        if (stopData_ != null) {
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
         return this;
       }
       /**
        * <code>.se.locutus.proto.StoredStopData stop_data = 1;</code>
        */
       public Builder clearStopData() {
-        if (stopDataBuilder_ == null) {
-          stopData_ = null;
-          onChanged();
-        } else {
-          stopData_ = null;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        stopData_ = null;
+        if (stopDataBuilder_ != null) {
+          stopDataBuilder_.dispose();
           stopDataBuilder_ = null;
         }
-
+        onChanged();
         return this;
       }
       /**
        * <code>.se.locutus.proto.StoredStopData stop_data = 1;</code>
        */
       public se.locutus.proto.Ng.StoredStopData.Builder getStopDataBuilder() {
-        
+        bitField0_ |= 0x00000001;
         onChanged();
         return getStopDataFieldBuilder().getBuilder();
       }
@@ -17053,17 +18829,19 @@ public final class Ng {
         return stopDataBuilder_;
       }
 
-      private se.locutus.proto.Ng.DeparturesFilter departuresFilter_ = null;
+      private se.locutus.proto.Ng.DeparturesFilter departuresFilter_;
       private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.proto.Ng.DeparturesFilter, se.locutus.proto.Ng.DeparturesFilter.Builder, se.locutus.proto.Ng.DeparturesFilterOrBuilder> departuresFilterBuilder_;
       /**
        * <code>.se.locutus.proto.DeparturesFilter departures_filter = 2;</code>
+       * @return Whether the departuresFilter field is set.
        */
       public boolean hasDeparturesFilter() {
-        return departuresFilterBuilder_ != null || departuresFilter_ != null;
+        return ((bitField0_ & 0x00000002) != 0);
       }
       /**
        * <code>.se.locutus.proto.DeparturesFilter departures_filter = 2;</code>
+       * @return The departuresFilter.
        */
       public se.locutus.proto.Ng.DeparturesFilter getDeparturesFilter() {
         if (departuresFilterBuilder_ == null) {
@@ -17081,11 +18859,11 @@ public final class Ng {
             throw new NullPointerException();
           }
           departuresFilter_ = value;
-          onChanged();
         } else {
           departuresFilterBuilder_.setMessage(value);
         }
-
+        bitField0_ |= 0x00000002;
+        onChanged();
         return this;
       }
       /**
@@ -17095,11 +18873,11 @@ public final class Ng {
           se.locutus.proto.Ng.DeparturesFilter.Builder builderForValue) {
         if (departuresFilterBuilder_ == null) {
           departuresFilter_ = builderForValue.build();
-          onChanged();
         } else {
           departuresFilterBuilder_.setMessage(builderForValue.build());
         }
-
+        bitField0_ |= 0x00000002;
+        onChanged();
         return this;
       }
       /**
@@ -17107,38 +18885,40 @@ public final class Ng {
        */
       public Builder mergeDeparturesFilter(se.locutus.proto.Ng.DeparturesFilter value) {
         if (departuresFilterBuilder_ == null) {
-          if (departuresFilter_ != null) {
-            departuresFilter_ =
-              se.locutus.proto.Ng.DeparturesFilter.newBuilder(departuresFilter_).mergeFrom(value).buildPartial();
+          if (((bitField0_ & 0x00000002) != 0) &&
+            departuresFilter_ != null &&
+            departuresFilter_ != se.locutus.proto.Ng.DeparturesFilter.getDefaultInstance()) {
+            getDeparturesFilterBuilder().mergeFrom(value);
           } else {
             departuresFilter_ = value;
           }
-          onChanged();
         } else {
           departuresFilterBuilder_.mergeFrom(value);
         }
-
+        if (departuresFilter_ != null) {
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
         return this;
       }
       /**
        * <code>.se.locutus.proto.DeparturesFilter departures_filter = 2;</code>
        */
       public Builder clearDeparturesFilter() {
-        if (departuresFilterBuilder_ == null) {
-          departuresFilter_ = null;
-          onChanged();
-        } else {
-          departuresFilter_ = null;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        departuresFilter_ = null;
+        if (departuresFilterBuilder_ != null) {
+          departuresFilterBuilder_.dispose();
           departuresFilterBuilder_ = null;
         }
-
+        onChanged();
         return this;
       }
       /**
        * <code>.se.locutus.proto.DeparturesFilter departures_filter = 2;</code>
        */
       public se.locutus.proto.Ng.DeparturesFilter.Builder getDeparturesFilterBuilder() {
-        
+        bitField0_ |= 0x00000002;
         onChanged();
         return getDeparturesFilterFieldBuilder().getBuilder();
       }
@@ -17170,116 +18950,239 @@ public final class Ng {
         return departuresFilterBuilder_;
       }
 
-      private se.locutus.proto.Ng.LineFilter lineFilter_ = null;
-      private com.google.protobuf.SingleFieldBuilderV3<
-          se.locutus.proto.Ng.LineFilter, se.locutus.proto.Ng.LineFilter.Builder, se.locutus.proto.Ng.LineFilterOrBuilder> lineFilterBuilder_;
-      /**
-       * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
-       */
-      public boolean hasLineFilter() {
-        return lineFilterBuilder_ != null || lineFilter_ != null;
+      private java.util.List<se.locutus.proto.Ng.LineFilter> lineFilter_ =
+        java.util.Collections.emptyList();
+      private void ensureLineFilterIsMutable() {
+        if (!((bitField0_ & 0x00000004) != 0)) {
+          lineFilter_ = new java.util.ArrayList<se.locutus.proto.Ng.LineFilter>(lineFilter_);
+          bitField0_ |= 0x00000004;
+         }
       }
+
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          se.locutus.proto.Ng.LineFilter, se.locutus.proto.Ng.LineFilter.Builder, se.locutus.proto.Ng.LineFilterOrBuilder> lineFilterBuilder_;
+
       /**
-       * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
+       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
        */
-      public se.locutus.proto.Ng.LineFilter getLineFilter() {
+      public java.util.List<se.locutus.proto.Ng.LineFilter> getLineFilterList() {
         if (lineFilterBuilder_ == null) {
-          return lineFilter_ == null ? se.locutus.proto.Ng.LineFilter.getDefaultInstance() : lineFilter_;
+          return java.util.Collections.unmodifiableList(lineFilter_);
         } else {
-          return lineFilterBuilder_.getMessage();
+          return lineFilterBuilder_.getMessageList();
         }
       }
       /**
-       * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
+       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
        */
-      public Builder setLineFilter(se.locutus.proto.Ng.LineFilter value) {
+      public int getLineFilterCount() {
+        if (lineFilterBuilder_ == null) {
+          return lineFilter_.size();
+        } else {
+          return lineFilterBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+       */
+      public se.locutus.proto.Ng.LineFilter getLineFilter(int index) {
+        if (lineFilterBuilder_ == null) {
+          return lineFilter_.get(index);
+        } else {
+          return lineFilterBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+       */
+      public Builder setLineFilter(
+          int index, se.locutus.proto.Ng.LineFilter value) {
         if (lineFilterBuilder_ == null) {
           if (value == null) {
             throw new NullPointerException();
           }
-          lineFilter_ = value;
+          ensureLineFilterIsMutable();
+          lineFilter_.set(index, value);
           onChanged();
         } else {
-          lineFilterBuilder_.setMessage(value);
+          lineFilterBuilder_.setMessage(index, value);
         }
-
         return this;
       }
       /**
-       * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
+       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
        */
       public Builder setLineFilter(
+          int index, se.locutus.proto.Ng.LineFilter.Builder builderForValue) {
+        if (lineFilterBuilder_ == null) {
+          ensureLineFilterIsMutable();
+          lineFilter_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          lineFilterBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+       */
+      public Builder addLineFilter(se.locutus.proto.Ng.LineFilter value) {
+        if (lineFilterBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureLineFilterIsMutable();
+          lineFilter_.add(value);
+          onChanged();
+        } else {
+          lineFilterBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+       */
+      public Builder addLineFilter(
+          int index, se.locutus.proto.Ng.LineFilter value) {
+        if (lineFilterBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureLineFilterIsMutable();
+          lineFilter_.add(index, value);
+          onChanged();
+        } else {
+          lineFilterBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+       */
+      public Builder addLineFilter(
           se.locutus.proto.Ng.LineFilter.Builder builderForValue) {
         if (lineFilterBuilder_ == null) {
-          lineFilter_ = builderForValue.build();
+          ensureLineFilterIsMutable();
+          lineFilter_.add(builderForValue.build());
           onChanged();
         } else {
-          lineFilterBuilder_.setMessage(builderForValue.build());
+          lineFilterBuilder_.addMessage(builderForValue.build());
         }
-
         return this;
       }
       /**
-       * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
+       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
        */
-      public Builder mergeLineFilter(se.locutus.proto.Ng.LineFilter value) {
+      public Builder addLineFilter(
+          int index, se.locutus.proto.Ng.LineFilter.Builder builderForValue) {
         if (lineFilterBuilder_ == null) {
-          if (lineFilter_ != null) {
-            lineFilter_ =
-              se.locutus.proto.Ng.LineFilter.newBuilder(lineFilter_).mergeFrom(value).buildPartial();
-          } else {
-            lineFilter_ = value;
-          }
+          ensureLineFilterIsMutable();
+          lineFilter_.add(index, builderForValue.build());
           onChanged();
         } else {
-          lineFilterBuilder_.mergeFrom(value);
+          lineFilterBuilder_.addMessage(index, builderForValue.build());
         }
-
         return this;
       }
       /**
-       * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
+       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+       */
+      public Builder addAllLineFilter(
+          java.lang.Iterable<? extends se.locutus.proto.Ng.LineFilter> values) {
+        if (lineFilterBuilder_ == null) {
+          ensureLineFilterIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, lineFilter_);
+          onChanged();
+        } else {
+          lineFilterBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
        */
       public Builder clearLineFilter() {
         if (lineFilterBuilder_ == null) {
-          lineFilter_ = null;
+          lineFilter_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
           onChanged();
         } else {
-          lineFilter_ = null;
-          lineFilterBuilder_ = null;
+          lineFilterBuilder_.clear();
         }
-
         return this;
       }
       /**
-       * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
+       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
        */
-      public se.locutus.proto.Ng.LineFilter.Builder getLineFilterBuilder() {
-        
-        onChanged();
-        return getLineFilterFieldBuilder().getBuilder();
+      public Builder removeLineFilter(int index) {
+        if (lineFilterBuilder_ == null) {
+          ensureLineFilterIsMutable();
+          lineFilter_.remove(index);
+          onChanged();
+        } else {
+          lineFilterBuilder_.remove(index);
+        }
+        return this;
       }
       /**
-       * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
+       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
        */
-      public se.locutus.proto.Ng.LineFilterOrBuilder getLineFilterOrBuilder() {
-        if (lineFilterBuilder_ != null) {
-          return lineFilterBuilder_.getMessageOrBuilder();
-        } else {
-          return lineFilter_ == null ?
-              se.locutus.proto.Ng.LineFilter.getDefaultInstance() : lineFilter_;
+      public se.locutus.proto.Ng.LineFilter.Builder getLineFilterBuilder(
+          int index) {
+        return getLineFilterFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+       */
+      public se.locutus.proto.Ng.LineFilterOrBuilder getLineFilterOrBuilder(
+          int index) {
+        if (lineFilterBuilder_ == null) {
+          return lineFilter_.get(index);  } else {
+          return lineFilterBuilder_.getMessageOrBuilder(index);
         }
       }
       /**
-       * <code>.se.locutus.proto.LineFilter line_filter = 3;</code>
+       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
        */
-      private com.google.protobuf.SingleFieldBuilderV3<
+      public java.util.List<? extends se.locutus.proto.Ng.LineFilterOrBuilder> 
+           getLineFilterOrBuilderList() {
+        if (lineFilterBuilder_ != null) {
+          return lineFilterBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(lineFilter_);
+        }
+      }
+      /**
+       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+       */
+      public se.locutus.proto.Ng.LineFilter.Builder addLineFilterBuilder() {
+        return getLineFilterFieldBuilder().addBuilder(
+            se.locutus.proto.Ng.LineFilter.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+       */
+      public se.locutus.proto.Ng.LineFilter.Builder addLineFilterBuilder(
+          int index) {
+        return getLineFilterFieldBuilder().addBuilder(
+            index, se.locutus.proto.Ng.LineFilter.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .se.locutus.proto.LineFilter line_filter = 3;</code>
+       */
+      public java.util.List<se.locutus.proto.Ng.LineFilter.Builder> 
+           getLineFilterBuilderList() {
+        return getLineFilterFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilderV3<
           se.locutus.proto.Ng.LineFilter, se.locutus.proto.Ng.LineFilter.Builder, se.locutus.proto.Ng.LineFilterOrBuilder> 
           getLineFilterFieldBuilder() {
         if (lineFilterBuilder_ == null) {
-          lineFilterBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+          lineFilterBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
               se.locutus.proto.Ng.LineFilter, se.locutus.proto.Ng.LineFilter.Builder, se.locutus.proto.Ng.LineFilterOrBuilder>(
-                  getLineFilter(),
+                  lineFilter_,
+                  ((bitField0_ & 0x00000004) != 0),
                   getParentForChildren(),
                   isClean());
           lineFilter_ = null;
@@ -17287,17 +19190,19 @@ public final class Ng {
         return lineFilterBuilder_;
       }
 
-      private se.locutus.proto.Ng.ThemeData themeData_ = null;
+      private se.locutus.proto.Ng.ThemeData themeData_;
       private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.proto.Ng.ThemeData, se.locutus.proto.Ng.ThemeData.Builder, se.locutus.proto.Ng.ThemeDataOrBuilder> themeDataBuilder_;
       /**
        * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
+       * @return Whether the themeData field is set.
        */
       public boolean hasThemeData() {
-        return themeDataBuilder_ != null || themeData_ != null;
+        return ((bitField0_ & 0x00000008) != 0);
       }
       /**
        * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
+       * @return The themeData.
        */
       public se.locutus.proto.Ng.ThemeData getThemeData() {
         if (themeDataBuilder_ == null) {
@@ -17315,11 +19220,11 @@ public final class Ng {
             throw new NullPointerException();
           }
           themeData_ = value;
-          onChanged();
         } else {
           themeDataBuilder_.setMessage(value);
         }
-
+        bitField0_ |= 0x00000008;
+        onChanged();
         return this;
       }
       /**
@@ -17329,11 +19234,11 @@ public final class Ng {
           se.locutus.proto.Ng.ThemeData.Builder builderForValue) {
         if (themeDataBuilder_ == null) {
           themeData_ = builderForValue.build();
-          onChanged();
         } else {
           themeDataBuilder_.setMessage(builderForValue.build());
         }
-
+        bitField0_ |= 0x00000008;
+        onChanged();
         return this;
       }
       /**
@@ -17341,38 +19246,40 @@ public final class Ng {
        */
       public Builder mergeThemeData(se.locutus.proto.Ng.ThemeData value) {
         if (themeDataBuilder_ == null) {
-          if (themeData_ != null) {
-            themeData_ =
-              se.locutus.proto.Ng.ThemeData.newBuilder(themeData_).mergeFrom(value).buildPartial();
+          if (((bitField0_ & 0x00000008) != 0) &&
+            themeData_ != null &&
+            themeData_ != se.locutus.proto.Ng.ThemeData.getDefaultInstance()) {
+            getThemeDataBuilder().mergeFrom(value);
           } else {
             themeData_ = value;
           }
-          onChanged();
         } else {
           themeDataBuilder_.mergeFrom(value);
         }
-
+        if (themeData_ != null) {
+          bitField0_ |= 0x00000008;
+          onChanged();
+        }
         return this;
       }
       /**
        * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
        */
       public Builder clearThemeData() {
-        if (themeDataBuilder_ == null) {
-          themeData_ = null;
-          onChanged();
-        } else {
-          themeData_ = null;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        themeData_ = null;
+        if (themeDataBuilder_ != null) {
+          themeDataBuilder_.dispose();
           themeDataBuilder_ = null;
         }
-
+        onChanged();
         return this;
       }
       /**
        * <code>.se.locutus.proto.ThemeData theme_data = 4;</code>
        */
       public se.locutus.proto.Ng.ThemeData.Builder getThemeDataBuilder() {
-        
+        bitField0_ |= 0x00000008;
         onChanged();
         return getThemeDataFieldBuilder().getBuilder();
       }
@@ -17406,7 +19313,7 @@ public final class Ng {
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFieldsProto3(unknownFields);
+        return super.setUnknownFields(unknownFields);
       }
 
       @java.lang.Override
@@ -17436,7 +19343,18 @@ public final class Ng {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new StopConfiguration(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -17522,6 +19440,11 @@ public final class Ng {
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_se_locutus_proto_WidgetConfiguration_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_se_locutus_proto_UpdateSettings_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_se_locutus_proto_UpdateSettings_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_se_locutus_proto_StoredStopData_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
@@ -17596,52 +19519,53 @@ public final class Ng {
       "\n\023PingRequestResponse\022\036\n\026local_timestamp" +
       "_millis\030\001 \001(\003\"<\n\nLineFilter\022\030\n\020group_of_" +
       "line_id\030\001 \001(\005\022\024\n\014direction_id\030\002 \001(\005\"&\n\020D" +
-      "eparturesFilter\022\022\n\ndepartures\030\001 \003(\t\"i\n\023W" +
-      "idgetConfiguration\022\021\n\twidget_id\030\001 \001(\003\022?\n" +
-      "\022stop_configuration\030\002 \003(\0132#.se.locutus.p" +
-      "roto.StopConfiguration\"i\n\016StoredStopData" +
-      "\022\017\n\007site_id\030\001 \001(\003\022\026\n\016canonical_name\030\002 \001(" +
-      "\t\022\024\n\014display_name\030\003 \001(\t\022\013\n\003lat\030\004 \001(\001\022\013\n\003" +
-      "lng\030\005 \001(\001\"\224\001\n\017StopDataRequest\022\017\n\007site_id" +
-      "\030\001 \001(\003\022=\n\021departures_filter\030\002 \001(\0132\".se.l" +
-      "ocutus.proto.DeparturesFilter\0221\n\013line_fi" +
-      "lter\030\003 \003(\0132\034.se.locutus.proto.LineFilter" +
-      "\"\222\002\n\013ColorConfig\022\033\n\023override_main_color\030" +
-      "\001 \001(\010\022\022\n\nmain_color\030\002 \001(\005\022\033\n\023override_te" +
-      "xt_color\030\003 \001(\010\022\022\n\ntext_color\030\004 \001(\005\022\031\n\021ov" +
-      "erride_bg_color\030\005 \001(\010\022\020\n\010bg_color\030\006 \001(\005\022" +
-      "\037\n\027override_tag_text_color\030\007 \001(\010\022\026\n\016tag_" +
-      "text_color\030\010 \001(\005\022!\n\031override_middle_bar_" +
-      "color\030\t \001(\010\022\030\n\020middle_bar_color\030\n \001(\005\"\327\001" +
-      "\n\tThemeData\0223\n\014color_config\030\001 \001(\0132\035.se.l" +
-      "ocutus.proto.ColorConfig\022W\n\027departure_na" +
-      "me_mappings\030\002 \003(\01326.se.locutus.proto.The" +
-      "meData.DepartureNameMappingsEntry\032<\n\032Dep" +
-      "artureNameMappingsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005" +
-      "value\030\002 \001(\t:\0028\001\"\353\001\n\021StopConfiguration\0223\n" +
-      "\tstop_data\030\001 \001(\0132 .se.locutus.proto.Stor" +
-      "edStopData\022=\n\021departures_filter\030\002 \001(\0132\"." +
-      "se.locutus.proto.DeparturesFilter\0221\n\013lin" +
-      "e_filter\030\003 \001(\0132\034.se.locutus.proto.LineFi" +
-      "lter\022/\n\ntheme_data\030\004 \001(\0132\033.se.locutus.pr" +
-      "oto.ThemeData*C\n\tErrorType\022\021\n\rUNKNOWN_ER" +
-      "ROR\020\000\022\021\n\rNO_DEPARTURES\020\001\022\020\n\014SL_API_ERROR" +
-      "\020\002*\\\n\rNgTrafficType\022\030\n\024UNKNOWN_TRAFFIC_T" +
-      "YPE\020\000\022\t\n\005METRO\020\001\022\007\n\003BUS\020\002\022\t\n\005TRAIN\020\003\022\010\n\004" +
-      "TRAM\020\004\022\010\n\004BOAT\020\005B\004B\002Ngb\006proto3"
+      "eparturesFilter\022\022\n\ndepartures\030\001 \003(\t\"\244\001\n\023" +
+      "WidgetConfiguration\022\021\n\twidget_id\030\001 \001(\003\022?" +
+      "\n\022stop_configuration\030\002 \003(\0132#.se.locutus." +
+      "proto.StopConfiguration\0229\n\017update_settin" +
+      "gs\030\003 \001(\0132 .se.locutus.proto.UpdateSettin" +
+      "gs\"\242\002\n\016UpdateSettings\022@\n\013update_mode\030\001 \001" +
+      "(\0162+.se.locutus.proto.UpdateSettings.Upd" +
+      "ateMode\022\035\n\025update_when_screen_on\030\002 \001(\010\022\036" +
+      "\n\026update_sequence_length\030\003 \001(\005\022\035\n\025intera" +
+      "ctions_to_learn\030\004 \001(\005\022\030\n\020learning_period" +
+      "s\030\005 \001(\005\"V\n\nUpdateMode\022\030\n\024LEARNING_UPDATE" +
+      "_MODE\020\000\022\026\n\022MANUAL_UPDATE_MODE\020\001\022\026\n\022ALWAY" +
+      "S_UPDATE_MODE\020\002\"i\n\016StoredStopData\022\017\n\007sit" +
+      "e_id\030\001 \001(\003\022\026\n\016canonical_name\030\002 \001(\t\022\024\n\014di" +
+      "splay_name\030\003 \001(\t\022\013\n\003lat\030\004 \001(\001\022\013\n\003lng\030\005 \001" +
+      "(\001\"\224\001\n\017StopDataRequest\022\017\n\007site_id\030\001 \001(\003\022" +
+      "=\n\021departures_filter\030\002 \001(\0132\".se.locutus." +
+      "proto.DeparturesFilter\0221\n\013line_filter\030\003 " +
+      "\003(\0132\034.se.locutus.proto.LineFilter\"\222\002\n\013Co" +
+      "lorConfig\022\033\n\023override_main_color\030\001 \001(\010\022\022" +
+      "\n\nmain_color\030\002 \001(\005\022\033\n\023override_text_colo" +
+      "r\030\003 \001(\010\022\022\n\ntext_color\030\004 \001(\005\022\031\n\021override_" +
+      "bg_color\030\005 \001(\010\022\020\n\010bg_color\030\006 \001(\005\022\037\n\027over" +
+      "ride_tag_text_color\030\007 \001(\010\022\026\n\016tag_text_co" +
+      "lor\030\010 \001(\005\022!\n\031override_middle_bar_color\030\t" +
+      " \001(\010\022\030\n\020middle_bar_color\030\n \001(\005\"\327\001\n\tTheme" +
+      "Data\0223\n\014color_config\030\001 \001(\0132\035.se.locutus." +
+      "proto.ColorConfig\022W\n\027departure_name_mapp" +
+      "ings\030\002 \003(\01326.se.locutus.proto.ThemeData." +
+      "DepartureNameMappingsEntry\032<\n\032DepartureN" +
+      "ameMappingsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002" +
+      " \001(\t:\0028\001\"\353\001\n\021StopConfiguration\0223\n\tstop_d" +
+      "ata\030\001 \001(\0132 .se.locutus.proto.StoredStopD" +
+      "ata\022=\n\021departures_filter\030\002 \001(\0132\".se.locu" +
+      "tus.proto.DeparturesFilter\0221\n\013line_filte" +
+      "r\030\003 \003(\0132\034.se.locutus.proto.LineFilter\022/\n" +
+      "\ntheme_data\030\004 \001(\0132\033.se.locutus.proto.The" +
+      "meData*C\n\tErrorType\022\021\n\rUNKNOWN_ERROR\020\000\022\021" +
+      "\n\rNO_DEPARTURES\020\001\022\020\n\014SL_API_ERROR\020\002*\\\n\rN" +
+      "gTrafficType\022\030\n\024UNKNOWN_TRAFFIC_TYPE\020\000\022\t" +
+      "\n\005METRO\020\001\022\007\n\003BUS\020\002\022\t\n\005TRAIN\020\003\022\010\n\004TRAM\020\004\022" +
+      "\010\n\004BOAT\020\005B\004B\002Ngb\006proto3"
     };
-    com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
-        new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
-          public com.google.protobuf.ExtensionRegistry assignDescriptors(
-              com.google.protobuf.Descriptors.FileDescriptor root) {
-            descriptor = root;
-            return null;
-          }
-        };
-    com.google.protobuf.Descriptors.FileDescriptor
+    descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
         new com.google.protobuf.Descriptors.FileDescriptor[] {
-        }, assigner);
+        });
     internal_static_se_locutus_proto_RequestHeader_descriptor =
       getDescriptor().getMessageTypes().get(0);
     internal_static_se_locutus_proto_RequestHeader_fieldAccessorTable = new
@@ -17719,27 +19643,33 @@ public final class Ng {
     internal_static_se_locutus_proto_WidgetConfiguration_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_WidgetConfiguration_descriptor,
-        new java.lang.String[] { "WidgetId", "StopConfiguration", });
-    internal_static_se_locutus_proto_StoredStopData_descriptor =
+        new java.lang.String[] { "WidgetId", "StopConfiguration", "UpdateSettings", });
+    internal_static_se_locutus_proto_UpdateSettings_descriptor =
       getDescriptor().getMessageTypes().get(13);
+    internal_static_se_locutus_proto_UpdateSettings_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_se_locutus_proto_UpdateSettings_descriptor,
+        new java.lang.String[] { "UpdateMode", "UpdateWhenScreenOn", "UpdateSequenceLength", "InteractionsToLearn", "LearningPeriods", });
+    internal_static_se_locutus_proto_StoredStopData_descriptor =
+      getDescriptor().getMessageTypes().get(14);
     internal_static_se_locutus_proto_StoredStopData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_StoredStopData_descriptor,
         new java.lang.String[] { "SiteId", "CanonicalName", "DisplayName", "Lat", "Lng", });
     internal_static_se_locutus_proto_StopDataRequest_descriptor =
-      getDescriptor().getMessageTypes().get(14);
+      getDescriptor().getMessageTypes().get(15);
     internal_static_se_locutus_proto_StopDataRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_StopDataRequest_descriptor,
         new java.lang.String[] { "SiteId", "DeparturesFilter", "LineFilter", });
     internal_static_se_locutus_proto_ColorConfig_descriptor =
-      getDescriptor().getMessageTypes().get(15);
+      getDescriptor().getMessageTypes().get(16);
     internal_static_se_locutus_proto_ColorConfig_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_ColorConfig_descriptor,
         new java.lang.String[] { "OverrideMainColor", "MainColor", "OverrideTextColor", "TextColor", "OverrideBgColor", "BgColor", "OverrideTagTextColor", "TagTextColor", "OverrideMiddleBarColor", "MiddleBarColor", });
     internal_static_se_locutus_proto_ThemeData_descriptor =
-      getDescriptor().getMessageTypes().get(16);
+      getDescriptor().getMessageTypes().get(17);
     internal_static_se_locutus_proto_ThemeData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_ThemeData_descriptor,
@@ -17751,7 +19681,7 @@ public final class Ng {
         internal_static_se_locutus_proto_ThemeData_DepartureNameMappingsEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
     internal_static_se_locutus_proto_StopConfiguration_descriptor =
-      getDescriptor().getMessageTypes().get(17);
+      getDescriptor().getMessageTypes().get(18);
     internal_static_se_locutus_proto_StopConfiguration_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_StopConfiguration_descriptor,

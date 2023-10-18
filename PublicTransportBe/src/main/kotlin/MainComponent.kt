@@ -1,9 +1,11 @@
 import dagger.Component
+import db.DbConnectionModule
+import java.sql.Connection
 import javax.inject.Singleton
 
-@Singleton
-@Component( modules = [MainModule::class])
+@Component( modules = [MainModule::class, DbConnectionModule::class])
 interface MainComponent {
-    fun getHello() : String
-    fun getHello2() : Boolean
+    fun getConnection() : Connection
+
+    fun getMainHandler() : MainHandler
 }
