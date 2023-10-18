@@ -1,3 +1,4 @@
+import com.google.common.base.Ticker
 import dagger.Module
 import dagger.Provides
 
@@ -11,5 +12,10 @@ class MainModule {
     @Provides
     fun hello2() : Boolean {
         return false
+    }
+
+    @Provides
+    fun ticker() : Ticker {
+        return Ticker.systemTicker()
     }
 }

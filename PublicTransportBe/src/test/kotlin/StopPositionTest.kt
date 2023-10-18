@@ -1,12 +1,8 @@
 import dagger.Component
-import dagger.Module
-import dagger.Provides
 import db.DatabaseComponent
 import db.StopPosition
 import se.locutus.proto.Ng
-import java.sql.Connection
 import org.assertj.core.api.Assertions.assertThat
-import java.sql.DriverManager
 import kotlin.test.*
 
 class StopPositionTest {
