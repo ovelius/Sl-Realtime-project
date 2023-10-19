@@ -3,6 +3,7 @@ import db.DatabaseComponent
 import db.StopPosition
 import se.locutus.proto.Ng
 import org.assertj.core.api.Assertions.assertThat
+import se.locutus.proto.Ng.DepartureData
 import kotlin.test.*
 
 class StopPositionTest {
@@ -94,5 +95,44 @@ class StopPositionTest {
         assertThat(stop.hasTrafficType(Ng.NgTrafficType.BUS)).isTrue()
         assertThat(stop.hasTrafficType(Ng.NgTrafficType.BOAT)).isTrue()
         assertThat(stop.hasTrafficType(Ng.NgTrafficType.TRAIN)).isTrue()
+    }
+
+    @Test
+    fun testStoreDepartures() {
+        val stop = StopPosition(
+            stopId1, "stop", 1.0, 2.0
+        )
+
+        stop.persistToDb(db.getConnection())
+
+        assertThat(stop.maybeUpdateDepartures(db.getConnection(), listOf(newDeparture("123 Kista"))))
+            .isEqualTo(1)
+        // Not stored again.
+        assertThat(stop.maybeUpdateDepartures(db.getConnection(), listOf(newDeparture("123 Kista"))))
+            .isEqualTo(0)
+
+        assertThat(stop.maybeUpdateDepartures(db.getConnection(), listOf(newDeparture("123 Akalla"),
+                newDeparture("1234 BBB"))))
+            .isEqualTo(2)
+
+        val stop2 = StopPosition(
+            stopId1, "stop", 1.0, 2.0
+        )
+
+        assertThat(stop2.getAllDepartures(db.getConnection())).isEqualTo(mapOf(
+            "123 Kista" to newDeparture("123 Kista"),
+            "123 Akalla" to newDeparture("123 Akalla"),
+            "1234 BBB" to newDeparture("1234 BBB")
+        ))
+    }
+
+    fun newDeparture(name : String) : DepartureData {
+        return DepartureData.newBuilder()
+            .setCanonicalName(name)
+            .setColor(123)
+            .setGroupOfLineId(23)
+            .setTrafficType(Ng.NgTrafficType.METRO)
+            .setDirectionId(2)
+            .build()
     }
 }

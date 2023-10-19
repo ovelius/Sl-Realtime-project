@@ -1,6 +1,7 @@
 package db
 
 import se.locutus.proto.Ng
+import se.locutus.proto.Ng.DepartureData
 import java.sql.Connection
 
 class StopPosition(val sid : String) {
@@ -15,12 +16,16 @@ class StopPosition(val sid : String) {
             trafficTypes INT NOT NULL) """
         val CREATE_INDEX = "CREATE INDEX position_by_location ON stop_position (lng, lat);"
         val DROP_TABLE = "DROP TABLE stop_position;"
+
         val CREATE_DEPATURE_TABLE = """CREATE TABLE IF NOT EXISTS stop_departures
             (sid VARCHAR(100) NOT NULL,
-            canonical_name VARCHAR(100) NOT NULL,
+            canonical_name VARCHAR(200) NOT NULL,
             PRIMARY KEY(sid, canonical_name),
             departure_data VARBINARY (10000) NOT NULL)"""
         val DROP_DEPARTURE_TABLE = "DROP TABLE stop_departures;"
+        val QUERY_DEPARTURES = "SELECT * FROM stop_departures WHERE sid = ?"
+        val INSERT_NG_DEPARTURE = "INSERT INTO stop_departures (sid,canonical_name, departure_data) VALUES(?, ?, ?);"
+
         val INSERT =
             "INSERT INTO stop_position (sid,name,lng,lat,trafficTypes) VALUES (?,?,?,?,?);"
         val UPDATE = "UPDATE stop_position SET name = ?, lng = ?, lat = ?, trafficTypes = ? WHERE sid = ?";
@@ -32,6 +37,9 @@ class StopPosition(val sid : String) {
     var trafficTypes : Int = 0
     var persisted : Boolean = false
         private set
+
+    // If loaded from db, store here.
+    var inMemoryDepartures : Map<String, DepartureData> = emptyMap()
 
     constructor(sid: String, connection: Connection) :this(sid) {
         val statement = connection.prepareCall(CREATE_FROM_DB)
@@ -93,6 +101,44 @@ class StopPosition(val sid : String) {
         if (statement.executeUpdate() != 1) {
             throw IllegalStateException("Expected 1 row to be updated.");
         }
+    }
+
+    fun maybeUpdateDepartures(connection: Connection, departures :List<DepartureData>) : Int {
+        var departureMap = inMemoryDepartures.toMutableMap()
+        if (departureMap.isEmpty()) {
+            departureMap = getAllDepartures(connection).toMutableMap()
+        }
+
+        val filteredList = departures.filter { it ->  !departureMap.containsKey(it.canonicalName) }
+        var added = 0
+        for (departure in filteredList) {
+            departureMap[departure.canonicalName] = departure
+            val insert = connection.prepareStatement(INSERT_NG_DEPARTURE).apply {
+                setString(1, sid)
+                setString(2, departure.canonicalName)
+                setBytes(3, departure.toByteArray())
+            }
+            added += insert.executeUpdate()
+        }
+        if (added > 0) {
+            inMemoryDepartures = departureMap.toMap()
+        }
+        return added
+    }
+
+    fun getAllDepartures(connection: Connection) : Map<String, DepartureData> {
+        val departureMap = mutableMapOf<String, DepartureData>()
+        val statement = connection.prepareStatement(QUERY_DEPARTURES).apply {
+            setString(1, sid)
+        }
+        val result = statement.executeQuery()
+        while (result.next()) {
+            val data = DepartureData.parseFrom(result.getBytes("departure_data"))
+            val name = result.getString("canonical_name")
+            departureMap[name] = data
+        }
+        this.inMemoryDepartures = departureMap
+        return departureMap
     }
 
     override fun equals(other: Any?): Boolean {
