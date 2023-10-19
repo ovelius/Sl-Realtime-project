@@ -124,6 +124,12 @@ class StopPositionTest {
             "123 Akalla" to newDeparture("123 Akalla"),
             "1234 BBB" to newDeparture("1234 BBB")
         ))
+        // Is cached.
+        assertThat(stop2.inMemoryDepartures).isEqualTo(mapOf(
+            "123 Kista" to newDeparture("123 Kista"),
+            "123 Akalla" to newDeparture("123 Akalla"),
+            "1234 BBB" to newDeparture("1234 BBB")
+        ))
     }
 
     fun newDeparture(name : String) : DepartureData {
