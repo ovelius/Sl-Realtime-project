@@ -198,6 +198,42 @@ public object ResponseDataKt {
     public fun hasErrorResponse(): kotlin.Boolean {
       return _builder.hasErrorResponse()
     }
+
+    /**
+     * ```
+     * Return list of stops that matched our search.
+     * ```
+     *
+     * `.se.locutus.proto.StopSearchResponse stop_search_response = 6;`
+     */
+    public var stopSearchResponse: se.locutus.proto.Ng.StopSearchResponse
+      @JvmName("getStopSearchResponse")
+      get() = _builder.getStopSearchResponse()
+      @JvmName("setStopSearchResponse")
+      set(value) {
+        _builder.setStopSearchResponse(value)
+      }
+    /**
+     * ```
+     * Return list of stops that matched our search.
+     * ```
+     *
+     * `.se.locutus.proto.StopSearchResponse stop_search_response = 6;`
+     */
+    public fun clearStopSearchResponse() {
+      _builder.clearStopSearchResponse()
+    }
+    /**
+     * ```
+     * Return list of stops that matched our search.
+     * ```
+     *
+     * `.se.locutus.proto.StopSearchResponse stop_search_response = 6;`
+     * @return Whether the stopSearchResponse field is set.
+     */
+    public fun hasStopSearchResponse(): kotlin.Boolean {
+      return _builder.hasStopSearchResponse()
+    }
   }
 }
 @kotlin.jvm.JvmSynthetic
@@ -218,4 +254,7 @@ public val se.locutus.proto.Ng.ResponseDataOrBuilder.pingResponseOrNull: se.locu
 
 public val se.locutus.proto.Ng.ResponseDataOrBuilder.errorResponseOrNull: se.locutus.proto.Ng.LoadErrorResponse?
   get() = if (hasErrorResponse()) getErrorResponse() else null
+
+public val se.locutus.proto.Ng.ResponseDataOrBuilder.stopSearchResponseOrNull: se.locutus.proto.Ng.StopSearchResponse?
+  get() = if (hasStopSearchResponse()) getStopSearchResponse() else null
 

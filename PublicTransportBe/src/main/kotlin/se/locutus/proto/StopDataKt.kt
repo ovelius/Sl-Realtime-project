@@ -58,6 +58,42 @@ public object StopDataKt {
 
     /**
      * ```
+     * Use this instead!
+     * ```
+     *
+     * `.se.locutus.proto.SiteId site = 6;`
+     */
+    public var site: se.locutus.proto.Ng.SiteId
+      @JvmName("getSite")
+      get() = _builder.getSite()
+      @JvmName("setSite")
+      set(value) {
+        _builder.setSite(value)
+      }
+    /**
+     * ```
+     * Use this instead!
+     * ```
+     *
+     * `.se.locutus.proto.SiteId site = 6;`
+     */
+    public fun clearSite() {
+      _builder.clearSite()
+    }
+    /**
+     * ```
+     * Use this instead!
+     * ```
+     *
+     * `.se.locutus.proto.SiteId site = 6;`
+     * @return Whether the site field is set.
+     */
+    public fun hasSite(): kotlin.Boolean {
+      return _builder.hasSite()
+    }
+
+    /**
+     * ```
      * Unique canonical name, such as "Kista (Stockholm)".
      * ```
      *
@@ -160,4 +196,7 @@ public object StopDataKt {
 @kotlin.jvm.JvmSynthetic
 public inline fun se.locutus.proto.Ng.StopData.copy(block: se.locutus.proto.StopDataKt.Dsl.() -> kotlin.Unit): se.locutus.proto.Ng.StopData =
   se.locutus.proto.StopDataKt.Dsl._create(this.toBuilder()).apply { block() }._build()
+
+public val se.locutus.proto.Ng.StopDataOrBuilder.siteOrNull: se.locutus.proto.Ng.SiteId?
+  get() = if (hasSite()) getSite() else null
 

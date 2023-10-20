@@ -28,9 +28,9 @@ public object StopDataRequestKt {
     internal fun _build(): se.locutus.proto.Ng.StopDataRequest = _builder.build()
 
     /**
-     * `int64 site_id = 1;`
+     * `int64 site_id = 1 [deprecated = true];`
      */
-    public var siteId: kotlin.Long
+    @kotlin.Deprecated(message = "Field siteId is deprecated") public var siteId: kotlin.Long
       @JvmName("getSiteId")
       get() = _builder.getSiteId()
       @JvmName("setSiteId")
@@ -38,10 +38,34 @@ public object StopDataRequestKt {
         _builder.setSiteId(value)
       }
     /**
-     * `int64 site_id = 1;`
+     * `int64 site_id = 1 [deprecated = true];`
      */
     public fun clearSiteId() {
       _builder.clearSiteId()
+    }
+
+    /**
+     * `.se.locutus.proto.SiteId site = 4;`
+     */
+    public var site: se.locutus.proto.Ng.SiteId
+      @JvmName("getSite")
+      get() = _builder.getSite()
+      @JvmName("setSite")
+      set(value) {
+        _builder.setSite(value)
+      }
+    /**
+     * `.se.locutus.proto.SiteId site = 4;`
+     */
+    public fun clearSite() {
+      _builder.clearSite()
+    }
+    /**
+     * `.se.locutus.proto.SiteId site = 4;`
+     * @return Whether the site field is set.
+     */
+    public fun hasSite(): kotlin.Boolean {
+      return _builder.hasSite()
     }
 
     /**
@@ -172,6 +196,9 @@ public object StopDataRequestKt {
 @kotlin.jvm.JvmSynthetic
 public inline fun se.locutus.proto.Ng.StopDataRequest.copy(block: se.locutus.proto.StopDataRequestKt.Dsl.() -> kotlin.Unit): se.locutus.proto.Ng.StopDataRequest =
   se.locutus.proto.StopDataRequestKt.Dsl._create(this.toBuilder()).apply { block() }._build()
+
+public val se.locutus.proto.Ng.StopDataRequestOrBuilder.siteOrNull: se.locutus.proto.Ng.SiteId?
+  get() = if (hasSite()) getSite() else null
 
 public val se.locutus.proto.Ng.StopDataRequestOrBuilder.departuresFilterOrNull: se.locutus.proto.Ng.DeparturesFilter?
   get() = if (hasDeparturesFilter()) getDeparturesFilter() else null

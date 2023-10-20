@@ -126,6 +126,42 @@ public object RequestDataKt {
     public fun hasStopDataRequest(): kotlin.Boolean {
       return _builder.hasStopDataRequest()
     }
+
+    /**
+     * ```
+     * Search for stops.
+     * ```
+     *
+     * `.se.locutus.proto.StopSearchRequest stop_search_request = 4;`
+     */
+    public var stopSearchRequest: se.locutus.proto.Ng.StopSearchRequest
+      @JvmName("getStopSearchRequest")
+      get() = _builder.getStopSearchRequest()
+      @JvmName("setStopSearchRequest")
+      set(value) {
+        _builder.setStopSearchRequest(value)
+      }
+    /**
+     * ```
+     * Search for stops.
+     * ```
+     *
+     * `.se.locutus.proto.StopSearchRequest stop_search_request = 4;`
+     */
+    public fun clearStopSearchRequest() {
+      _builder.clearStopSearchRequest()
+    }
+    /**
+     * ```
+     * Search for stops.
+     * ```
+     *
+     * `.se.locutus.proto.StopSearchRequest stop_search_request = 4;`
+     * @return Whether the stopSearchRequest field is set.
+     */
+    public fun hasStopSearchRequest(): kotlin.Boolean {
+      return _builder.hasStopSearchRequest()
+    }
   }
 }
 @kotlin.jvm.JvmSynthetic
@@ -140,4 +176,7 @@ public val se.locutus.proto.Ng.RequestDataOrBuilder.pingRequestOrNull: se.locutu
 
 public val se.locutus.proto.Ng.RequestDataOrBuilder.stopDataRequestOrNull: se.locutus.proto.Ng.StopDataRequest?
   get() = if (hasStopDataRequest()) getStopDataRequest() else null
+
+public val se.locutus.proto.Ng.RequestDataOrBuilder.stopSearchRequestOrNull: se.locutus.proto.Ng.StopSearchRequest?
+  get() = if (hasStopSearchRequest()) getStopSearchRequest() else null
 
