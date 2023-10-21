@@ -1,12 +1,15 @@
+import com.google.common.base.Predicates
 import com.google.common.base.Ticker
 import com.google.common.cache.Cache
 import com.google.common.cache.CacheBuilder
 import db.StopPosition
+import departures.DepartureCache
 import departures.createStopPositionFromResRobotData
 import departures.fromJsonToResRobotStopData
 import departures.stopSearchUrl
 import net.HttpLoader
 import se.locutus.proto.Ng
+import se.locutus.proto.Ng.ResponseData
 import java.sql.Connection
 import java.time.Duration
 import javax.inject.Inject
@@ -14,6 +17,7 @@ import javax.inject.Provider
 
 
 class MainHandler @Inject constructor(val connectionProvider : Provider<Connection>,
+                                      val departureCache : DepartureCache,
                                       val httpLoader : HttpLoader, ticker: Ticker) {
 
     val positionCache : Cache<String, StopPosition> = CacheBuilder.newBuilder()
@@ -35,6 +39,9 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
 
         if (req.hasStopSearchRequest()) {
             responseData.setStopSearchResponse(handleStopSearch(req.stopSearchRequest))
+        }
+        if (req.hasStopDataRequest()) {
+            handleStopLoadData(req.stopDataRequest, responseData)
         }
 
         return responseData.build()
@@ -76,5 +83,15 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         // Put in cache.
         positionCache.put(sid, result)
         return result
+    }
+
+    private fun handleStopLoadData(request : Ng.StopDataRequest, response : ResponseData.Builder) {
+        val site = request.site.strSiteId
+        check(site.isNotEmpty()) { "Missing SiteId!" }
+
+        // TODO: Replace with smarter caching function.
+        val departures = departureCache.get(request.site, Predicates.alwaysTrue())
+
+
     }
 }

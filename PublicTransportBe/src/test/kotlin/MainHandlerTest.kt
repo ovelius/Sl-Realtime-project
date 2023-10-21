@@ -1,6 +1,8 @@
 import dagger.Component
 import db.DatabaseComponent
 import db.StopPosition
+import departures.DeparturesModule
+import departures.departureBoardFUrlFor
 import departures.stopSearchUrl
 import org.assertj.core.api.Assertions
 import org.assertj.core.api.Assertions.assertThat
@@ -9,6 +11,8 @@ import se.locutus.proto.Ng.RequestData
 import se.locutus.proto.Ng.RequestHeader
 import se.locutus.proto.Ng.ResponseData
 import se.locutus.proto.Ng.ResponseHeader
+import se.locutus.proto.Ng.SiteId
+import se.locutus.proto.Ng.StopDataRequest
 import se.locutus.proto.Ng.StopSearchRequest
 import java.sql.Connection
 import javax.inject.Inject
@@ -27,7 +31,7 @@ class MainHandlerTest {
     @Inject
     lateinit var connection : Connection
 
-    @Component(modules = [MainModule::class, TestDbModule::class])
+    @Component(modules = [MainModule::class, TestDbModule::class, DeparturesModule::class])
     interface TestComponentMain : MainComponent {
         fun inject(test : MainHandlerTest)
     }
@@ -81,5 +85,21 @@ class MainHandlerTest {
             assertThat(loadStop.persisted).`as`("Stop got persisted").isTrue()
         }
         assertThat(mainHandler.positionCache.size()).isEqualTo(10)
+    }
+
+    @Test
+    fun testGetDepartures() {
+        val url = departureBoardFUrlFor("123").toString()
+        val data = DepartureDataTest::class.java.getResource("kista.json")!!.readText(Charsets.UTF_8)
+        fakeLoader.putFakeResponse(url, data)
+
+        val req = RequestData.newBuilder()
+            .setStopDataRequest(StopDataRequest.newBuilder().setSite(SiteId.newBuilder().setStrSiteId("123")))
+            .build()
+
+        val res = mainHandler.handleRequest(req)
+
+        // TODO: Complete this test!
+
     }
 }

@@ -29,8 +29,10 @@ class TestDbModule {
             check(responses.containsKey(key)) {
                 "Missing faked response for $key"
             }
+            val response = responses[key]!!
+            responses.remove(key)
 
-            responses[key]!!
+            response
         }
 
         fun putFakeResponse(url : String, data : String) {

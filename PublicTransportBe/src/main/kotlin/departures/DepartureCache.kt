@@ -3,28 +3,32 @@ package departures
 import com.google.common.base.Ticker
 import com.google.common.cache.Cache
 import com.google.common.cache.CacheBuilder
+import se.locutus.proto.Ng.SiteId
 import java.time.Duration
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.locks.Lock
 import java.util.concurrent.locks.ReentrantLock
 import java.util.function.Predicate
+import javax.inject.Inject
 
 
-typealias DepartureDataLoader = (String) -> DepartureData
+typealias DepartureDataLoader = (@JvmSuppressWildcards SiteId) -> DepartureData
 
-class DepatureCache(val loader : DepartureDataLoader,
-                    val lockTimeMillis : Long,
-                    ticker : Ticker,
-                    cacheExpireTime : Duration) {
+annotation class CacheLockTime
 
-    private val cache : Cache<String, DepartureData> = CacheBuilder.newBuilder()
+class DepartureCache @Inject constructor(val loader : DepartureDataLoader,
+                                         @CacheLockTime val lockTimeMillis : Long,
+                                         ticker : Ticker,
+                                         cacheExpireTime : Duration) {
+
+    private val cache : Cache<SiteId, DepartureData> = CacheBuilder.newBuilder()
         .expireAfterWrite(cacheExpireTime)
         .ticker(ticker)
         .build()
-    private val locks = ConcurrentHashMap<String, Lock>()
+    private val locks = ConcurrentHashMap<SiteId, Lock>()
 
-    fun get(key: String, expiredPredicate: Predicate<DepartureData>): DepartureData {
+    fun get(key: SiteId, expiredPredicate: Predicate<DepartureData>): DepartureData {
         var cacheData: DepartureData? = getIfValid(key, expiredPredicate)
         if (cacheData == null) {
             try {
@@ -40,7 +44,7 @@ class DepatureCache(val loader : DepartureDataLoader,
      * Grab the lock for the key and try filling the cache by calling the Function.
      */
     @Throws(InterruptedException::class)
-    private fun lockAndLoad(key: String,  expiredPredicate: Predicate<DepartureData>): DepartureData {
+    private fun lockAndLoad(key: SiteId,  expiredPredicate: Predicate<DepartureData>): DepartureData {
         var lock: Lock? = locks[key]
         if (lock == null) {
             lock = ReentrantLock()
@@ -64,7 +68,7 @@ class DepatureCache(val loader : DepartureDataLoader,
         }
     }
 
-    private fun getIfValid(key: String, expiredPredicate: Predicate<DepartureData>): DepartureData? {
+    private fun getIfValid(key: SiteId, expiredPredicate: Predicate<DepartureData>): DepartureData? {
         val data: DepartureData? = cache.getIfPresent(key)
         return if (data != null && !expiredPredicate.test(data)) {
             data

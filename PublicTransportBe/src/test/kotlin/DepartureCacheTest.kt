@@ -2,12 +2,13 @@ import com.google.common.base.Predicates
 import com.google.common.base.Ticker
 import departures.DepartureData
 import departures.DepartureDataLoader
-import departures.DepatureCache
+import departures.DepartureCache
 import departures.fromJsonToResRobotData
 import org.mockito.kotlin.mock
 import java.time.Clock
 
 import org.assertj.core.api.Assertions.assertThat
+import se.locutus.proto.Ng.SiteId
 import java.time.Duration
 import kotlin.test.Test
 
@@ -25,7 +26,11 @@ class DepartureCacheTest {
         loaderCalls++
         data!!
     }
-    val cache = DepatureCache(fakeLoader, 500, ticker, Duration.ofMillis(500))
+    val cache = DepartureCache(fakeLoader, 500, ticker, Duration.ofMillis(500))
+
+    fun sid(str: String) :SiteId {
+        return SiteId.newBuilder().setStrSiteId(str).build()
+    }
 
     @Test
     fun testCacheLoading() {
@@ -33,15 +38,15 @@ class DepartureCacheTest {
         val resRobot = fromJsonToResRobotData(file)
         data = DepartureData("123", resRobot, Clock.systemDefaultZone())
 
-        val got = cache.get("123", Predicates.alwaysTrue())
+        val got = cache.get(sid("123"), Predicates.alwaysTrue())
 
         assertThat(got).isEqualTo(data)
         assertThat(loaderCalls).isEqualTo(1)
-        cache.get("123", Predicates.alwaysTrue())
+        cache.get(sid("123"), Predicates.alwaysTrue())
         assertThat(loaderCalls).isEqualTo(2)
 
         // Never expired.
-        cache.get("123", Predicates.alwaysFalse())
+        cache.get(sid("123"), Predicates.alwaysFalse())
         assertThat(loaderCalls).isEqualTo(2)
     }
 }
