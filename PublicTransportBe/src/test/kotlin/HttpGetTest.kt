@@ -22,7 +22,7 @@ class HttpGetTest {
     @Ignore
     fun testGetStop() {
         val url = stopSearchUrl("Nyköpin")
-        val data = loader(URI.create(url))
+        val data = loader(url)
 
         println("Got data $data")
     }
@@ -31,7 +31,7 @@ class HttpGetTest {
     @Ignore
     fun getDataForStop() {
         val url = departureBoardFUrlFor("740000050")
-        val data = loader(URI.create(url))
+        val data = loader(url)
 
         println("Got data $data")
     }

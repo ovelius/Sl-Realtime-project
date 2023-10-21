@@ -11,7 +11,7 @@ import org.apache.http.util.EntityUtils
 import java.net.URI
 
 
-typealias HttpLoader = (URI) -> String
+typealias HttpLoader = (@JvmSuppressWildcards URI) -> String
 
 @Module
 class HttpClientModule {

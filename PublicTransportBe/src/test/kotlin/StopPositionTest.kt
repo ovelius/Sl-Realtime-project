@@ -4,6 +4,9 @@ import db.StopPosition
 import se.locutus.proto.Ng
 import org.assertj.core.api.Assertions.assertThat
 import se.locutus.proto.Ng.DepartureData
+import se.locutus.proto.Ng.SiteId
+import se.locutus.proto.Ng.StopData
+import se.locutus.proto.StopDataKt
 import kotlin.test.*
 
 class StopPositionTest {
@@ -40,6 +43,48 @@ class StopPositionTest {
         assert(stop2.persisted) { "Should be persisted!" }
 
         assertAllPropertiesEqual(stop, stop2)
+    }
+
+    @Test
+    fun testStopPositionSameInformation() {
+        val stop = StopPosition(
+            stopId1, "stop", 1.0, 2.0
+        )
+        val stop2 = StopPosition(
+            stopId1, "stop", 2.0, 2.0
+        )
+        stop2.addTrafficType(Ng.NgTrafficType.TRAIN)
+
+        assertThat(stop.maybeUpdateWithInfoFrom(stop2)).isTrue()
+        // It got updated, false now.
+        assertThat(stop.maybeUpdateWithInfoFrom(stop2)).isFalse()
+    }
+
+    @Test
+    fun testToStopData() {
+        val stop = StopPosition(
+            stopId1, "stop(banana)", 3.0, 5.0
+        )
+        val stop2 = StopPosition(
+            stopId1, "stop2", 2.0, 2.0
+        )
+
+        assertThat(stop.toStopData()).isEqualTo(
+            StopData.newBuilder()
+                .setLat(3.0)
+                .setLng(5.0)
+                .setCanonicalName("stop(banana)")
+                .setDisplayName("stop")
+                .setSite(SiteId.newBuilder().setStrSiteId(stopId1))
+                .build())
+        assertThat(stop2.toStopData()).isEqualTo(
+            StopData.newBuilder()
+                .setLat(2.0)
+                .setLng(2.0)
+                .setCanonicalName("stop2")
+                .setSite(SiteId.newBuilder().setStrSiteId(stopId1))
+                .setDisplayName("stop2")
+                .build())
     }
 
     @Test

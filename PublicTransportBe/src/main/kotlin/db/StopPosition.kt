@@ -2,7 +2,10 @@ package db
 
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.DepartureData
+import se.locutus.proto.Ng.SiteId
+import se.locutus.proto.Ng.StopData
 import java.sql.Connection
+import kotlin.math.ln
 
 class StopPosition(val sid : String) {
     companion object {
@@ -150,5 +153,30 @@ class StopPosition(val sid : String) {
 
     override fun hashCode(): Int {
         return sid.hashCode()
+    }
+
+    fun maybeUpdateWithInfoFrom(other : StopPosition) : Boolean {
+        assert(sid === other.sid) {"Can only compare with same SID!"}
+        val sameInfo = (name === other.name && lat == other.lat && lng == other.lng
+                && trafficTypes == other.trafficTypes)
+        if (sameInfo) return false
+
+        name = other.name
+        lat = other.lat
+        lng = other.lng
+        trafficTypes = other.trafficTypes
+
+        return true
+    }
+
+    fun toStopData() : StopData {
+        val display = if (name.contains("(")) name.substring(0, name.indexOf("(")) else name
+        return StopData.newBuilder()
+            .setLng(lng)
+            .setLat(lat)
+            .setCanonicalName(name)
+            .setDisplayName(display)
+            .setSite(SiteId.newBuilder().setStrSiteId(sid))
+            .build()
     }
 }

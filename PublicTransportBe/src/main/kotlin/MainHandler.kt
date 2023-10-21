@@ -2,6 +2,10 @@ import com.google.common.base.Ticker
 import com.google.common.cache.Cache
 import com.google.common.cache.CacheBuilder
 import db.StopPosition
+import departures.createStopPositionFromResRobotData
+import departures.fromJsonToResRobotStopData
+import departures.stopSearchUrl
+import net.HttpLoader
 import se.locutus.proto.Ng
 import java.sql.Connection
 import java.time.Duration
@@ -10,9 +14,9 @@ import javax.inject.Provider
 
 
 class MainHandler @Inject constructor(val connectionProvider : Provider<Connection>,
-    ticker: Ticker) {
+                                      val httpLoader : HttpLoader, ticker: Ticker) {
 
-    private val cache : Cache<String, StopPosition> = CacheBuilder.newBuilder()
+    private val positionCache : Cache<String, StopPosition> = CacheBuilder.newBuilder()
         .expireAfterAccess(Duration.ofHours(6))
         .ticker(ticker)
         .build()
@@ -29,6 +33,48 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             ))
         }
 
+        if (req.hasStopSearchRequest()) {
+            responseData.setStopSearchResponse(handleStopSearch(req.stopSearchRequest))
+        }
+
         return responseData.build()
+    }
+
+    private fun handleStopSearch(req: Ng.StopSearchRequest) : Ng.StopSearchResponse {
+        val url = stopSearchUrl(req.query)
+        val data = fromJsonToResRobotStopData(httpLoader(url))
+        val response = Ng.StopSearchResponse.newBuilder()
+
+        for (stop in data.stopLocationOrCoordLocation) {
+            val newStop = createStopPositionFromResRobotData(stop.StopLocation)
+            val existingStop = ensureStopExists(newStop)
+
+            check(existingStop.persisted) { "Should get a persisted stop.."}
+
+            if (existingStop.maybeUpdateWithInfoFrom(newStop)) {
+                existingStop.updateToDb(connectionProvider.get())
+            }
+
+            response.addStopData(existingStop.toStopData())
+        }
+        return response.build()
+    }
+
+    private fun ensureStopExists(transient: StopPosition) : StopPosition {
+        val sid = transient.sid
+        val fromCache =  positionCache.getIfPresent(sid)
+        // Data is in cache, good.
+        if (fromCache != null) {
+            return fromCache
+        }
+        val fromDb = StopPosition(sid, connectionProvider.get())
+        // Found in db.
+        if (fromDb.persisted) {
+            positionCache.put(sid, fromDb)
+            return fromDb
+        }
+        // New stop.
+        transient.persistToDb(connectionProvider.get())
+        return transient
     }
 }

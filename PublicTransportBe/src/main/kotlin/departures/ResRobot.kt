@@ -4,17 +4,18 @@ import db.StopPosition
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import se.locutus.proto.Ng.NgTrafficType
+import java.net.URI
 import java.text.SimpleDateFormat
 import java.util.*
 
 private  val API_KEY = "2d20b659-eeb6-4dd4-ad62-8850e64ccc24"
 
-fun departureBoardFUrlFor(sid : String) : String {
-    return "https://api.resrobot.se/v2.1/departureBoard?id=$sid&format=json&accessId=$API_KEY"
+fun departureBoardFUrlFor(sid : String) : URI {
+    return URI("https://api.resrobot.se/v2.1/departureBoard?id=$sid&format=json&accessId=$API_KEY")
 }
 
-fun stopSearchUrl(q : String) : String {
-    return "https://api.resrobot.se/v2.1/location.name?input=$q&format=json&accessId=$API_KEY"
+fun stopSearchUrl(q : String) : URI {
+    return URI("https://api.resrobot.se/v2.1/location.name?input=$q&format=json&accessId=$API_KEY")
 }
 
 @Serializable
