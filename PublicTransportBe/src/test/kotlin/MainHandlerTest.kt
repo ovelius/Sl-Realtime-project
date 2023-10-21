@@ -18,35 +18,31 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 
 class MainHandlerTest {
+    @Inject
     lateinit var mainHandler: MainHandler
+    @Inject
     lateinit var fakeLoader : TestDbModule.FakeHttpLoader
+    @Inject
     lateinit var testDb : TestDbModule.TestDbCreator
+    @Inject
     lateinit var connection : Connection
 
     @Component(modules = [MainModule::class, TestDbModule::class])
     interface TestComponentMain : MainComponent {
         fun inject(test : MainHandlerTest)
-
-        fun testDb() : TestDbModule.TestDbCreator
-
-        fun loader():  TestDbModule.FakeHttpLoader
     }
 
     @BeforeTest
     fun createMain() {
         val componentMain = DaggerMainHandlerTest_TestComponentMain.create()
         componentMain.inject(this)
-
-        connection = componentMain.getConnection()
-        mainHandler = componentMain.getMainHandler()
-        fakeLoader = componentMain.loader()
-        testDb = componentMain.testDb()
         testDb.createTables()
     }
 
     @AfterTest
     fun after() {
         testDb.dropTables()
+        fakeLoader.reset()
     }
 
     @Test
@@ -71,16 +67,19 @@ class MainHandlerTest {
             .setStopSearchRequest(StopSearchRequest.newBuilder().setQuery("test"))
             .build()
 
+        val url = stopSearchUrl("test").toString()
         val data = DepartureDataTest::class.java.getResource("stop_search.json")!!.readText(Charsets.UTF_8)
-        fakeLoader.putFakeResponse(stopSearchUrl("test").toString(), data)
+        fakeLoader.putFakeResponse(url, data)
 
         val res = mainHandler.handleRequest(req)
 
+        assertThat(fakeLoader.requests).isEqualTo(mapOf(url to 1))
         assertThat(res.stopSearchResponse.stopDataCount).isEqualTo(10)
 
         for (stop in res.stopSearchResponse.stopDataList) {
             val loadStop = StopPosition(stop.site.strSiteId, connection)
             assertThat(loadStop.persisted).`as`("Stop got persisted").isTrue()
         }
+        assertThat(mainHandler.positionCache.size()).isEqualTo(10)
     }
 }

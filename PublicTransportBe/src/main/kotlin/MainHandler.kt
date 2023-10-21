@@ -16,7 +16,7 @@ import javax.inject.Provider
 class MainHandler @Inject constructor(val connectionProvider : Provider<Connection>,
                                       val httpLoader : HttpLoader, ticker: Ticker) {
 
-    private val positionCache : Cache<String, StopPosition> = CacheBuilder.newBuilder()
+    val positionCache : Cache<String, StopPosition> = CacheBuilder.newBuilder()
         .expireAfterAccess(Duration.ofHours(6))
         .ticker(ticker)
         .build()
@@ -68,13 +68,13 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             return fromCache
         }
         val fromDb = StopPosition(sid, connectionProvider.get())
-        // Found in db.
-        if (fromDb.persisted) {
-            positionCache.put(sid, fromDb)
-            return fromDb
+        val result = if (fromDb.persisted) fromDb else transient
+        // Store new in db.
+        if (!result.persisted) {
+            transient.persistToDb(connectionProvider.get())
         }
-        // New stop.
-        transient.persistToDb(connectionProvider.get())
-        return transient
+        // Put in cache.
+        positionCache.put(sid, result)
+        return result
     }
 }
