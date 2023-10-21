@@ -1,5 +1,6 @@
 package departures
 
+import se.locutus.proto.Ng
 import se.locutus.proto.Ng.NgTrafficType
 import java.text.SimpleDateFormat
 import java.time.Clock
@@ -25,6 +26,13 @@ class SingleDepartureData(resRobotData: ResRobotDeparture) {
 
     override fun toString(): String {
         return "SingleDepartureData(lineNumber='$lineNumber', destination='$destination', trafficType=$trafficType, departureTime=$departureTime, realtimeDeparture=$realtimeDeparture)"
+    }
+
+    fun toDepartureData() : Ng.DepartureData {
+        return Ng.DepartureData.newBuilder()
+            .setCanonicalName("$lineNumber $destination")
+            .setTrafficType(trafficType)
+            .build()
     }
 }
 

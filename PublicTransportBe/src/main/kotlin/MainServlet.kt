@@ -5,6 +5,7 @@ import MainComponent
 import MainHandler
 import com.google.protobuf.kotlin.toByteStringUtf8
 import com.google.protobuf.util.JsonFormat
+import db.StopPosition
 import jakarta.servlet.ServletException
 import jakarta.servlet.annotation.WebServlet
 import jakarta.servlet.http.HttpServlet
@@ -21,6 +22,11 @@ class MainServlet : HttpServlet() {
     init {
         val p : MainComponent = DaggerMainComponent.create()
         handler = p.getMainHandler()
+
+        val connection = p.getConnection()
+        connection.createStatement().executeUpdate(StopPosition.CREATE_TABLE)
+        connection.createStatement().executeUpdate(StopPosition.CREATE_INDEX)
+        connection.createStatement().executeUpdate(StopPosition.CREATE_DEPATURE_TABLE)
     }
 
     @kotlin.Throws(ServletException::class, java.io.IOException::class)
@@ -33,11 +39,18 @@ class MainServlet : HttpServlet() {
 
     @kotlin.Throws(ServletException::class, java.io.IOException::class)
     protected override fun doPost(request: HttpServletRequest?, response: HttpServletResponse) {
-        val inputAsString = request!!.inputStream.bufferedReader().use { it.readText() }
+        val inputAsString = checkNotNull(request!!.parameterMap["protoJson"]) {
+          "missing parameter 'protoJson'"
+        }[0]
         val req = Ng.RequestData.newBuilder()
         JsonFormat.parser().merge(inputAsString, req)
-        val outputAsString = JsonFormat.printer().print(handler.handleRequest(req.build()))
-        response.writer.append(outputAsString)
+        try {
+            val outputAsString = JsonFormat.printer().print(handler.handleRequest(req.build()))
+            response.writer.append(outputAsString)
+        } catch (e : Exception) {
+            reportException(e)
+            e.printStackTrace(response.writer)
+        }
     }
 
     companion object {

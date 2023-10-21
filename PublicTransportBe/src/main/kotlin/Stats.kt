@@ -1,3 +1,5 @@
+package se.locutus
+
 import com.google.common.collect.Maps
 import java.lang.Exception
 import java.lang.StackWalker.*
@@ -6,7 +8,7 @@ import java.util.concurrent.atomic.AtomicInteger
 
 private fun functionNameWithStackWalker(): String? {
     return getInstance().walk { frames ->
-        frames.filter { it.className != "StatsKt" }
+        frames.filter { !it.className.endsWith("StatsKt") }
             .findFirst().map { it.className }.orElse(null)
     }
 }
@@ -45,4 +47,9 @@ fun getAllStats() : Map<String, Int> {
 
 fun getAllExceptions() : Map<String, Int> {
     return exceptions.toMap()
+}
+
+fun resetAll() {
+    exceptions.clear()
+    stats.clear()
 }

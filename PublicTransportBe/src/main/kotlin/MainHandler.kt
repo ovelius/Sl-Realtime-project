@@ -9,6 +9,7 @@ import departures.fromJsonToResRobotStopData
 import departures.stopSearchUrl
 import net.HttpLoader
 import se.locutus.proto.Ng
+import se.locutus.proto.Ng.AllDepaturesResponseData
 import se.locutus.proto.Ng.ResponseData
 import java.sql.Connection
 import java.time.Duration
@@ -90,8 +91,11 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         check(site.isNotEmpty()) { "Missing SiteId!" }
 
         // TODO: Replace with smarter caching function.
+        val allDep = response.allDepaturesResponseBuilder
         val departures = departureCache.get(request.site, Predicates.alwaysTrue())
 
-
+        for (dep in departures.departures) {
+            allDep.addDepatureData(dep.toDepartureData())
+        }
     }
 }

@@ -1,8 +1,15 @@
 import kotlin.test.Test
 import org.assertj.core.api.Assertions.assertThat
+import se.locutus.*
 import java.lang.IllegalStateException
+import kotlin.test.BeforeTest
 
 class StatsTest {
+
+    @BeforeTest
+    fun reset() {
+        resetAll()
+    }
 
     @Test
     fun testStats() {
@@ -27,7 +34,7 @@ class StatsTest {
         reportException(e2)
 
         assertThat(getAllExceptions()).isEqualTo(mapOf(
-            "java.lang.IllegalArgumentException:StatsTest:22" to 2,
-            "java.lang.IllegalStateException:StatsTest:23" to 1))
+            "java.lang.IllegalArgumentException:StatsTest:${e.stackTrace[0].lineNumber}" to 2,
+            "java.lang.IllegalStateException:StatsTest:${e2.stackTrace[0].lineNumber}" to 1))
     }
 }

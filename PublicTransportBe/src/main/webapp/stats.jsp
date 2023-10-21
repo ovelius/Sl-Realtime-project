@@ -1,0 +1,28 @@
+<%@ page import="se.locutus.StatsKt,java.util.Map" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+		<title>SL Realtime Dashboard</title>
+		<style>
+		#box-table-a th{font-size: 13px;font-weight: normal;background: #B9C9FE;border-top: 4px solid #AABCFE;border-bottom: 1px solid white;color: #039;padding: 8px;}
+		#box-table-a{float:left;font-family:"Lucida Sans Unicode", "Lucida Grande", Sans-Serif;font-size:12px;width:480px;text-align:left;border-collapse:collapse;margin:20px;}
+		#box-table-a th{font-size:13px;font-weight:normal;background:#b9c9fe;border-top:4px solid #aabcfe;border-bottom:1px solid #fff;color:#039;padding:8px;}
+		#box-table-a td{background:#e8edff;border-bottom:1px solid #fff;color:#669;border-top:1px solid transparent;padding:8px;}
+		#box-table-a tr:hover td{background:#d0dafd;color:#339;}
+		</style>
+	</head>
+<body>
+
+<h1>Statistics</h1>
+<table id="box-table-a">
+<%
+Map<String, Integer> stats = StatsKt.getAllStats();
+for(String k : stats.keySet()) { %>
+ <tr><td><%=k%></td><td><%=stats.get(k)%></td></tr>
+<% } %>
+
+</table>
+</body>
+</html>

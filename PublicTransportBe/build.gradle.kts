@@ -19,7 +19,7 @@ kapt {
 
 dependencies {
     testImplementation(kotlin("test"))
-    testImplementation("org.hsqldb:hsqldb:2.3.2")
+    implementation("org.hsqldb:hsqldb:2.3.2")
     testImplementation("org.assertj:assertj-core:3.24.2")
     implementation("com.google.dagger:dagger:2.48.1")
     implementation("com.mysql:mysql-connector-j:8.1.0")
