@@ -19,7 +19,7 @@ fun stopSearchUrl(q : String) : URI {
 }
 
 @Serializable
-data class ProductAtStop(val displayNumber : String, val catCode : Int)
+data class ProductAtStop(val displayNumber : String, val catCode : Int, val lineId: String,)
 
 @Serializable
 data class ResRobotDeparture(
