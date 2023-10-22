@@ -2,17 +2,18 @@ package departures
 
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.NgTrafficType
-import java.text.SimpleDateFormat
 import java.time.Clock
 import java.time.Instant
 import java.util.Date
+import java.util.function.Predicate
+
 
 class SingleDepartureData(resRobotData: ResRobotDeparture) {
     private val lineNumber : String
     val lineId : String
     private val destination : String
     val directionFlag : String
-    private val trafficType : NgTrafficType
+    val trafficType : NgTrafficType
     private val departureTime : Date
     private val realtimeDeparture : Date?
 
@@ -32,13 +33,26 @@ class SingleDepartureData(resRobotData: ResRobotDeparture) {
         return "SingleDepartureData(lineNumber='$lineNumber', destination='$destination', trafficType=$trafficType, departureTime=$departureTime, realtimeDeparture=$realtimeDeparture)"
     }
 
+    fun getCanonicalName() : String {
+        if (lineNumber.isEmpty() || lineNumber == ".") {
+            return destination
+        }
+        return "$lineNumber $destination"
+    }
+
+    fun getLineId() : Int {
+        return lineId.toIntOrNull() ?: lineId.hashCode()
+    }
+
+    fun getDirectionId() : Int {
+        return directionFlag.toIntOrNull() ?: directionFlag.hashCode()
+    }
+
     fun toDepartureData() : Ng.DepartureData {
-        val groupOfLine = lineId.toIntOrNull()
-        val direction = directionFlag.toIntOrNull()
         return Ng.DepartureData.newBuilder()
-            .setCanonicalName("$lineNumber $destination")
-            .setGroupOfLineId(groupOfLine ?: lineId.hashCode())
-            .setDirectionId(direction ?: directionFlag.hashCode())
+            .setCanonicalName(getCanonicalName())
+            .setGroupOfLineId(getLineId())
+            .setDirectionId(getDirectionId())
             .setTrafficType(trafficType)
             .build()
     }

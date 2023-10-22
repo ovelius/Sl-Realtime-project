@@ -6,6 +6,7 @@ import departures.departureBoardFUrlFor
 import departures.stopSearchUrl
 import org.assertj.core.api.Assertions
 import org.assertj.core.api.Assertions.assertThat
+import se.locutus.proto.Ng
 import se.locutus.proto.Ng.PingRequestResponse
 import se.locutus.proto.Ng.RequestData
 import se.locutus.proto.Ng.RequestHeader
@@ -105,5 +106,44 @@ class MainHandlerTest {
         assertThat(res.allDepaturesResponse.depatureDataCount).isEqualTo(23)
         // TODO: Complete this test!
 
+    }
+
+    @Test
+    fun testGetWidgetResponseData() {
+        val url = departureBoardFUrlFor("123").toString()
+        val data = DepartureDataTest::class.java.getResource("fridhemsplan.json")!!.readText(Charsets.UTF_8)
+        fakeLoader.putFakeResponse(url, data)
+
+        val req = RequestData.newBuilder()
+            .setStopDataRequest(StopDataRequest.newBuilder()
+                .setDeparturesFilter(Ng.DeparturesFilter.newBuilder()
+                    .addDepartures("61 Moa Martinsons torg")
+                    .addDepartures("Arlanda terminal 2-3 buss"))
+                .setSite(SiteId.newBuilder().setStrSiteId("123")))
+            .build()
+
+        val res = mainHandler.handleRequest(req)
+
+        assertThat(res.loadResponse.line1).isEqualTo("61 Moa Martinsons torg")
+        assertThat(res.loadResponse.line2).isEqualTo("Arlanda terminal 2-3 buss,  61 Moa Martinsons torg,  Arlanda terminal 2-3 buss,  61 Moa Martinsons torg")
+
+        fakeLoader.putFakeResponse(url, data)
+        val req2 = RequestData.newBuilder()
+            .setStopDataRequest(StopDataRequest.newBuilder()
+                .setDeparturesFilter(Ng.DeparturesFilter.newBuilder()
+                    .addDepartures("61 Moa Martinsons torg"))
+                .addLineFilter(Ng.LineFilter.newBuilder()
+                    .setGroupOfLineId("1275001900001".hashCode())
+                    .setDirectionId(2))
+                .addLineFilter(Ng.LineFilter.newBuilder()
+                    .setGroupOfLineId("1275001900001".hashCode())
+                    .setDirectionId(1))
+                .setSite(SiteId.newBuilder().setStrSiteId("123")))
+            .build()
+
+        val res2 = mainHandler.handleRequest(req2)
+
+        assertThat(res2.loadResponse.line1).isEqualTo("19 Alvik T-bana")
+        assertThat(res2.loadResponse.line2).isEqualTo("19 Hagsätra T-bana,  61 Moa Martinsons torg,  19 Alvik T-bana,  19 Hagsätra T-bana")
     }
 }

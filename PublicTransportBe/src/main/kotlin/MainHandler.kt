@@ -3,15 +3,12 @@ import com.google.common.base.Ticker
 import com.google.common.cache.Cache
 import com.google.common.cache.CacheBuilder
 import db.StopPosition
-import departures.DepartureCache
-import departures.createStopPositionFromResRobotData
-import departures.fromJsonToResRobotStopData
-import departures.stopSearchUrl
+import departures.*
 import mu.KLogging
 import net.HttpLoader
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.ResponseData
-import se.locutus.reportStat
+import se.locutus.proto.Ng.WidgetLoadResponseData
 import java.sql.Connection
 import java.time.Duration
 import javax.inject.Inject
@@ -97,12 +94,40 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         val site = request.site.strSiteId
         check(site.isNotEmpty()) { "Missing SiteId!" }
 
+        val filterPredicate = FilterPredicate(request)
         // TODO: Replace with smarter caching function.
-        val allDep = response.allDepaturesResponseBuilder
         val departures = departureCache.get(request.site, Predicates.alwaysTrue())
 
-        for (dep in departures.departures) {
-            allDep.addDepatureData(dep.toDepartureData())
+        if (!filterPredicate.isInitialized()) {
+            val allDep = response.allDepaturesResponseBuilder
+            for (dep in departures.departures) {
+                allDep.addDepatureData(dep.toDepartureData())
+            }
+            return
         }
+
+        response.setLoadResponse(createWidgetLoadResponse(
+            departures.departures.filter { filterPredicate.test(it) }
+        ))
+    }
+
+    private fun createWidgetLoadResponse(data : List<SingleDepartureData>) : WidgetLoadResponseData {
+        val firstItem = data[0]
+
+        val builder = WidgetLoadResponseData.newBuilder()
+            .setTrafficType(data[0].trafficType)
+            .setLine1(firstItem.getCanonicalName())
+
+        val line2 = StringBuilder()
+        for (i in 1 until data.size) {
+            if (i > 4) break
+            line2.append(data[i].getCanonicalName())
+            if (i != data.size - 1 && i != 4) {
+                line2.append(",  ")
+            }
+        }
+        builder.setLine2(line2.toString())
+
+        return builder.build()
     }
 }
