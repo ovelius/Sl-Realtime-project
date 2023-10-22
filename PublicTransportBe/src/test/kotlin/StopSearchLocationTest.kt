@@ -13,7 +13,7 @@ class StopSearchLocationTest {
 
         assertThat(resRoboData.stopLocationOrCoordLocation).hasSize(10)
 
-        val stopLocation = resRoboData.stopLocationOrCoordLocation[0].StopLocation
+        val stopLocation = checkNotNull(resRoboData.stopLocationOrCoordLocation[0].StopLocation)
         val position = createStopPositionFromResRobotData(stopLocation)
 
         assertThat(position.name).isEqualTo(stopLocation.name)
@@ -29,11 +29,27 @@ class StopSearchLocationTest {
         val data = DepartureDataTest::class.java.getResource("stop_search_metro.json")!!.readText(Charsets.UTF_8)
         val resRoboData = fromJsonToResRobotStopData(data)
 
-        val stopLocation = resRoboData.stopLocationOrCoordLocation[0].StopLocation
+        val stopLocation = checkNotNull(resRoboData.stopLocationOrCoordLocation[0].StopLocation)
         val position = createStopPositionFromResRobotData(stopLocation)
 
         for (type in listOf(NgTrafficType.BUS, NgTrafficType.METRO)) {
             assertThat(position.hasTrafficType(type)).`as`("Has traffic type $type"). isTrue()
         }
+    }
+
+
+    @Test
+    fun testParseResRobotStopDataWithStrangeName() {
+        val data = DepartureDataTest::class.java.getResource("stop_jenny.json")!!.readText(Charsets.UTF_8)
+        val resRoboData = fromJsonToResRobotStopData(data)
+
+        var withStopLocation = 0
+        for (stop in resRoboData.stopLocationOrCoordLocation) {
+            if (stop.StopLocation != null) {
+                withStopLocation ++
+            }
+        }
+
+        assertThat(withStopLocation).isEqualTo(3)
     }
 }

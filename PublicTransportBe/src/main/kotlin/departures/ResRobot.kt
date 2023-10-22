@@ -45,7 +45,7 @@ data class ResRobotproductAtStop(val cls :  Int)
 data class ResRobotStopLocation(val extId : String, val name: String, val lon : Double,val lat : Double,val productAtStop: List<ResRobotproductAtStop> )
 
 @Serializable
-data class ResRobotStopLocationDelegate(val StopLocation :  ResRobotStopLocation)
+data class ResRobotStopLocationDelegate(val StopLocation :  ResRobotStopLocation? = null)
 
 @Serializable
 data class ResRobotStopData(val stopLocationOrCoordLocation: List<ResRobotStopLocationDelegate>)

@@ -7,10 +7,11 @@ import departures.DepartureCache
 import departures.createStopPositionFromResRobotData
 import departures.fromJsonToResRobotStopData
 import departures.stopSearchUrl
+import mu.KLogging
 import net.HttpLoader
 import se.locutus.proto.Ng
-import se.locutus.proto.Ng.AllDepaturesResponseData
 import se.locutus.proto.Ng.ResponseData
+import se.locutus.reportStat
 import java.sql.Connection
 import java.time.Duration
 import javax.inject.Inject
@@ -20,6 +21,8 @@ import javax.inject.Provider
 class MainHandler @Inject constructor(val connectionProvider : Provider<Connection>,
                                       val departureCache : DepartureCache,
                                       val httpLoader : HttpLoader, ticker: Ticker) {
+
+    companion object: KLogging()
 
     val positionCache : Cache<String, StopPosition> = CacheBuilder.newBuilder()
         .expireAfterAccess(Duration.ofHours(6))
@@ -54,6 +57,10 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         val response = Ng.StopSearchResponse.newBuilder()
 
         for (stop in data.stopLocationOrCoordLocation) {
+            if (stop.StopLocation == null) {
+                continue
+            }
+
             val newStop = createStopPositionFromResRobotData(stop.StopLocation)
             val existingStop = ensureStopExists(newStop)
 

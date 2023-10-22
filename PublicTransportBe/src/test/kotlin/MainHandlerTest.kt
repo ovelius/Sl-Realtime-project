@@ -34,12 +34,14 @@ class MainHandlerTest {
     @Component(modules = [MainModule::class, TestDbModule::class, DeparturesModule::class])
     interface TestComponentMain : MainComponent {
         fun inject(test : MainHandlerTest)
+        fun testDb() : TestDbModule.TestDbCreator
     }
 
     @BeforeTest
     fun createMain() {
         val componentMain = DaggerMainHandlerTest_TestComponentMain.create()
         componentMain.inject(this)
+        testDb = componentMain.testDb()
         testDb.createTables()
     }
 
