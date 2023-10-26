@@ -1,3 +1,4 @@
+import db.DepartureMetaData
 import departures.DepartureData
 import departures.SingleDepartureData
 import departures.fromJsonToResRobotData
@@ -6,8 +7,14 @@ import org.assertj.core.util.Maps
 import se.locutus.proto.Ng
 import java.time.Clock
 import kotlin.test.Test
+import kotlin.test.fail
 
 class DepartureDataTest {
+    val metaDataFunction : (key : String) -> DepartureMetaData = {
+        println("Loading Metadata for $it")
+        DepartureMetaData(it, Ng.TrafficMetaData.newBuilder().setColor(123).build())
+            .markPersistedForTest()
+    }
     @Test
     fun testParseResRobotData() {
         val data = DepartureDataTest::class.java.getResource("kista.json")!!.readText(Charsets.UTF_8)
@@ -16,11 +23,12 @@ class DepartureDataTest {
 
         assertThat(dep.departures).hasSize(23)
 
-        val departure = dep.departures[0].toDepartureData()
+        val departure = dep.departures[0].toDepartureData(metaDataFunction)
 
         assertThat(departure).isEqualTo( Ng.DepartureData.newBuilder()
             .setCanonicalName("179 Sollentuna station")
             .setGroupOfLineId(679587727)
+            .setColor(123)
             .setDirectionId(1)
             .setTrafficType(Ng.NgTrafficType.BUS)
             .build())
@@ -114,5 +122,28 @@ class DepartureDataTest {
             */
         }
         assertThat(dep.departures).hasSize(110)
+    }
+
+    @Test
+    fun testMultipleDepartures() {
+        loadDeparturesFrom("hallsberg.json", 7)
+        loadDeparturesFrom("malmo.json", 69)
+        loadDeparturesFrom("centralen.json", 126)
+    }
+
+    private fun loadDeparturesFrom(depFile : String, expectedCount : Int) {
+        try {
+            val depFile = DepartureDataTest::class.java.getResource(depFile)!!.readText(Charsets.UTF_8)
+            val deps = DepartureData("123", fromJsonToResRobotData(depFile), Clock.systemDefaultZone())
+
+            assertThat(deps.departures).hasSize(expectedCount)
+
+            // Make it pass.
+            for (departure in deps.departures) {
+                departure.toDepartureData(metaDataFunction)
+            }
+        } catch (e : Exception) {
+            fail("Couldn't load departures from $depFile: $e")
+        }
     }
 }

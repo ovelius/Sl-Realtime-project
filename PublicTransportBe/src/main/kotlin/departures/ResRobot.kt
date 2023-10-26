@@ -4,6 +4,7 @@ import db.StopPosition
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import se.locutus.proto.Ng.NgTrafficType
+import se.locutus.reportStat
 import java.net.URI
 import java.text.SimpleDateFormat
 import java.util.*
@@ -19,21 +20,44 @@ fun stopSearchUrl(q : String) : URI {
 }
 
 @Serializable
-data class ProductAtStop(val displayNumber : String, val catCode : Int, val lineId: String,
+data class ProductAtStop(val displayNumber : String, val catCode : Int, val lineId: String? = null,
                          val operator: String)
 
 @Serializable
 data class ResRobotDeparture(
     val ProductAtStop: ProductAtStop,
     val direction: String,
-    val directionFlag: String,
+    val directionFlag: String? = null,
     val time: String,
     val rtTime: String? = null,
     val date: String,
     val rtDate: String? = null,
-)
+) {
+    override fun toString(): String {
+        return "direction_${direction}_displayNumber${ProductAtStop.displayNumber}"
+    }
+}
+
 @Serializable
 data class ResRobotData(val Departure: List<ResRobotDeparture>)
+
+fun validateResRobotData(stopId : String, dep : ResRobotDeparture) : Boolean {
+    if (dep.directionFlag == null) {
+        reportStat("${stopId}_${dep}_missing_direction_flag")
+        return false
+    }
+    if (dep.ProductAtStop.lineId == null) {
+        reportStat("${stopId}_${dep}_missing_line_id")
+        return false
+    }
+    val code = trafficTypesCatCode[dep.ProductAtStop.catCode]
+    if (code == null) {
+        reportStat("${stopId}_${dep}_unknown_cat_code_${dep.ProductAtStop.catCode}")
+        return false
+    }
+
+    return true
+}
 
 fun fromJsonToResRobotData(json : String) : ResRobotData {
     val format = Json { ignoreUnknownKeys = true }

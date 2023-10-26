@@ -145,5 +145,7 @@ class MainHandlerTest {
 
         assertThat(res2.loadResponse.line1).isEqualTo("19 Alvik T-bana")
         assertThat(res2.loadResponse.line2).isEqualTo("19 Hagsätra T-bana,  61 Moa Martinsons torg,  19 Alvik T-bana,  19 Hagsätra T-bana")
+
+        assertThat(mainHandler.metaDataCache.size()).isEqualTo(4)
     }
 }

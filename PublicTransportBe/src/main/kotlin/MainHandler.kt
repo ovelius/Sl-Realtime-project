@@ -2,6 +2,9 @@ import com.google.common.base.Predicates
 import com.google.common.base.Ticker
 import com.google.common.cache.Cache
 import com.google.common.cache.CacheBuilder
+import com.google.common.cache.CacheLoader
+import com.google.common.cache.LoadingCache
+import db.DepartureMetaData
 import db.StopPosition
 import departures.*
 import mu.KLogging
@@ -17,14 +20,27 @@ import javax.inject.Provider
 
 class MainHandler @Inject constructor(val connectionProvider : Provider<Connection>,
                                       val departureCache : DepartureCache,
-                                      val httpLoader : HttpLoader, ticker: Ticker) {
+                                      val httpLoader : HttpLoader, ticker: Ticker,
+                                      val configProvider: ConfigProvider) {
 
     companion object: KLogging()
 
     val positionCache : Cache<String, StopPosition> = CacheBuilder.newBuilder()
-        .expireAfterAccess(Duration.ofHours(6))
+        .expireAfterAccess(Duration.ofHours(
+            configProvider.readIntValueOrDefault("position_expire_hours", 6)
+                .toLong()))
         .ticker(ticker)
         .build()
+    val metaDataCache : LoadingCache<String, DepartureMetaData> = CacheBuilder.newBuilder()
+        .expireAfterAccess(Duration.ofHours(configProvider.readIntValueOrDefault("metadata_cache_expire_hours",24)
+            .toLong()))
+        .ticker(ticker)
+        .build(
+             object : CacheLoader<String, DepartureMetaData>() {
+                override fun load(key: String): DepartureMetaData {
+                    return DepartureMetaData(key, connectionProvider.get())
+                }
+            });
 
     fun handleRequest(req : Ng.RequestData) : Ng.ResponseData {
 
@@ -101,7 +117,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         if (!filterPredicate.isInitialized()) {
             val allDep = response.allDepaturesResponseBuilder
             for (dep in departures.departures) {
-                allDep.addDepatureData(dep.toDepartureData())
+                allDep.addDepatureData(dep.toDepartureData(metaDataCache))
             }
             return
         }
@@ -117,6 +133,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         val builder = WidgetLoadResponseData.newBuilder()
             .setTrafficType(data[0].trafficType)
             .setLine1(firstItem.getCanonicalName())
+            .setColor(firstItem.getColor(metaDataCache))
 
         val line2 = StringBuilder()
         for (i in 1 until data.size) {
@@ -130,4 +147,6 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
 
         return builder.build()
     }
+
+
 }

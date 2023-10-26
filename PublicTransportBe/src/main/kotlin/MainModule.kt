@@ -1,14 +1,48 @@
 import com.google.common.base.Ticker
-import dagger.Binds
+import com.google.protobuf.util.JsonFormat
 import dagger.Module
 import dagger.Provides
-import departures.DepartureDataLoader
-import departures.DepartureDataLoaderImpl
+import se.locutus.proto.Ng
 import java.time.Duration
+import java.util.concurrent.atomic.AtomicReference
 
+fun configFromResourceFile() : Ng.ServerSideConfig {
+    val fileData = MainModule::class.java.getResource("config.json")!!.readText(Charsets.UTF_8)
+    val newConfig = Ng.ServerSideConfig.newBuilder()
+    JsonFormat.parser().merge(fileData, newConfig)
+    return newConfig.build()
+}
+class ConfigProvider (private val config : Ng.ServerSideConfig = configFromResourceFile()) {
+    fun readIntValueOrDefault(key : String, default : Int) : Int {
+        val value = config.variableSettingsMap[key]
+        if (value != null) {
+            return value.intValue
+        }
+        return default
+    }
+
+    fun readStringValueOrDefault(key : String, default : String) : String {
+        val value = config.variableSettingsMap[key]
+        if (value != null) {
+            return value.strValue
+        }
+        return default
+    }
+}
 
 @Module
 class MainModule {
+
+    private var config : ConfigProvider? = null
+
+    @Provides
+    @Synchronized fun getConfig() : ConfigProvider {
+        if (config == null) {
+            config = ConfigProvider()
+        }
+        return config!!
+    }
+
     @Provides
     fun ticker() : Ticker {
         return Ticker.systemTicker()

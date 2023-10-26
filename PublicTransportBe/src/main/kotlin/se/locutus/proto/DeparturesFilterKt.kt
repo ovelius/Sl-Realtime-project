@@ -100,6 +100,99 @@ public object DeparturesFilterKt {
     @kotlin.jvm.JvmName("clearDepartures")
     public fun com.google.protobuf.kotlin.DslList<kotlin.String, DeparturesProxy>.clear() {
       _builder.clearDepartures()
+    }
+    /**
+     * An uninstantiable, behaviorless type to represent the field in
+     * generics.
+     */
+    @kotlin.OptIn(com.google.protobuf.kotlin.OnlyForUseByGeneratedProtoCode::class)
+    public class DeparturesHashProxy private constructor() : com.google.protobuf.kotlin.DslProxy()
+    /**
+     * ```
+     * Can specificy hash instead.
+     * ```
+     *
+     * `repeated int32 departures_hash = 2;`
+     */
+     public val departuresHash: com.google.protobuf.kotlin.DslList<kotlin.Int, DeparturesHashProxy>
+      @kotlin.jvm.JvmSynthetic
+      get() = com.google.protobuf.kotlin.DslList(
+        _builder.getDeparturesHashList()
+      )
+    /**
+     * ```
+     * Can specificy hash instead.
+     * ```
+     *
+     * `repeated int32 departures_hash = 2;`
+     * @param value The departuresHash to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("addDeparturesHash")
+    public fun com.google.protobuf.kotlin.DslList<kotlin.Int, DeparturesHashProxy>.add(value: kotlin.Int) {
+      _builder.addDeparturesHash(value)
+    }/**
+     * ```
+     * Can specificy hash instead.
+     * ```
+     *
+     * `repeated int32 departures_hash = 2;`
+     * @param value The departuresHash to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("plusAssignDeparturesHash")
+    @Suppress("NOTHING_TO_INLINE")
+    public inline operator fun com.google.protobuf.kotlin.DslList<kotlin.Int, DeparturesHashProxy>.plusAssign(value: kotlin.Int) {
+      add(value)
+    }/**
+     * ```
+     * Can specificy hash instead.
+     * ```
+     *
+     * `repeated int32 departures_hash = 2;`
+     * @param values The departuresHash to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("addAllDeparturesHash")
+    public fun com.google.protobuf.kotlin.DslList<kotlin.Int, DeparturesHashProxy>.addAll(values: kotlin.collections.Iterable<kotlin.Int>) {
+      _builder.addAllDeparturesHash(values)
+    }/**
+     * ```
+     * Can specificy hash instead.
+     * ```
+     *
+     * `repeated int32 departures_hash = 2;`
+     * @param values The departuresHash to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("plusAssignAllDeparturesHash")
+    @Suppress("NOTHING_TO_INLINE")
+    public inline operator fun com.google.protobuf.kotlin.DslList<kotlin.Int, DeparturesHashProxy>.plusAssign(values: kotlin.collections.Iterable<kotlin.Int>) {
+      addAll(values)
+    }/**
+     * ```
+     * Can specificy hash instead.
+     * ```
+     *
+     * `repeated int32 departures_hash = 2;`
+     * @param index The index to set the value at.
+     * @param value The departuresHash to set.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("setDeparturesHash")
+    public operator fun com.google.protobuf.kotlin.DslList<kotlin.Int, DeparturesHashProxy>.set(index: kotlin.Int, value: kotlin.Int) {
+      _builder.setDeparturesHash(index, value)
+    }/**
+     * ```
+     * Can specificy hash instead.
+     * ```
+     *
+     * `repeated int32 departures_hash = 2;`
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("clearDeparturesHash")
+    public fun com.google.protobuf.kotlin.DslList<kotlin.Int, DeparturesHashProxy>.clear() {
+      _builder.clearDeparturesHash()
     }}
 }
 @kotlin.jvm.JvmSynthetic

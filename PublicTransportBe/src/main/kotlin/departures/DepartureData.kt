@@ -1,7 +1,13 @@
 package departures
 
+import com.google.common.base.Function
+import com.google.common.cache.Cache
+import com.google.common.cache.LoadingCache
+import db.DepartureMetaData
+import mu.KLogging
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.NgTrafficType
+import se.locutus.reportStat
 import java.time.Clock
 import java.time.Instant
 import java.util.Date
@@ -9,6 +15,8 @@ import java.util.function.Predicate
 
 
 class SingleDepartureData(resRobotData: ResRobotDeparture) {
+    companion object: KLogging()
+
     private val lineNumber : String
     val lineId : String
     private val destination : String
@@ -16,15 +24,21 @@ class SingleDepartureData(resRobotData: ResRobotDeparture) {
     val trafficType : NgTrafficType
     private val departureTime : Date
     private val realtimeDeparture : Date?
+    private val operator: String
 
     init {
         lineNumber = resRobotData.ProductAtStop.displayNumber
-        lineId = resRobotData.ProductAtStop.lineId
-        directionFlag = resRobotData.directionFlag
         destination = sanitizeDirection(resRobotData.direction)
         trafficType = checkNotNull(trafficTypesCatCode[resRobotData.ProductAtStop.catCode]) {
             "Unmapped traffic type ${resRobotData.ProductAtStop.catCode}"
         }
+        directionFlag = checkNotNull(resRobotData.directionFlag) {
+            "Missing directionFlag: ${getCanonicalName()}"
+        }
+        lineId = checkNotNull(resRobotData.ProductAtStop.lineId) {
+            "Missing lineId: ${getCanonicalName()}"
+        }
+        operator = resRobotData.ProductAtStop.operator
         departureTime = resRobotTimeConvert(resRobotData.date, resRobotData.time)
         realtimeDeparture = if (resRobotData.rtDate != null && resRobotData.rtTime != null) (resRobotTimeConvert(resRobotData.rtDate, resRobotData.rtTime)) else null
     }
@@ -48,13 +62,42 @@ class SingleDepartureData(resRobotData: ResRobotDeparture) {
         return directionFlag.toIntOrNull() ?: directionFlag.hashCode()
     }
 
-    fun toDepartureData() : Ng.DepartureData {
+    fun getColor(cache : Function<String, DepartureMetaData>) : Int {
+        val primaryKey = primaryConfigurationKey()
+        val secondaryKey = secondaryConfigurationKey()
+
+        val primaryConfig = cache.apply(primaryKey)
+        if (primaryConfig.persisted) {
+            return primaryConfig.data.color
+        }
+
+        val secondaryConfig = cache.apply(secondaryKey)
+        if (secondaryConfig.persisted) {
+            return secondaryConfig.data.color
+        }
+        // Report missing data.
+        reportStat("missing_metadata_$primaryKey")
+        return 0
+    }
+
+    fun toDepartureData(cache : Function<String, DepartureMetaData>) : Ng.DepartureData {
         return Ng.DepartureData.newBuilder()
             .setCanonicalName(getCanonicalName())
             .setGroupOfLineId(getLineId())
+            .setColor(getColor(cache))
             .setDirectionId(getDirectionId())
             .setTrafficType(trafficType)
             .build()
+    }
+
+    // How we should appear in the TrafficMetaData configuration.
+    // Primary key identifies a specific line for a specific operator.
+    private fun primaryConfigurationKey() : String {
+        return "${operator}_${trafficType}_${lineNumber}"
+    }
+    // Secondary key is more generic & fallback.
+    private fun secondaryConfigurationKey() : String {
+        return "${operator}_${trafficType}"
     }
 }
 
@@ -68,6 +111,10 @@ class DepartureData(sid : String, resRobotData: ResRobotData, clock: Clock) {
         this.sid = sid
         val list = mutableListOf<SingleDepartureData>()
         for (departure in resRobotData.Departure) {
+            if (!validateResRobotData(sid, departure)) {
+                continue
+            }
+
             list.add(SingleDepartureData(departure))
         }
         departures = list.toList()

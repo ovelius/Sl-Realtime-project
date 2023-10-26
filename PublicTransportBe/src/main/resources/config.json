@@ -1,0 +1,20 @@
+{
+  "trafficMetaData": {
+    "test": {
+      "color": 213
+    },
+    "test2": {
+      "color": 213
+    }
+  },
+  "variableSettings": {
+    "variable": {
+      "intValue": 2,
+      "strValue": "asd"
+    },
+    "variable2": {
+      "intValue": 22,
+      "strValue": "asd"
+    }
+  }
+}

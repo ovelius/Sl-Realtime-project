@@ -34,6 +34,7 @@ public object LineFilterKt {
     /**
      * ```
      * Group of line, such as the red subway line.
+     * Renamed to lineId interally.
      * ```
      *
      * `int32 group_of_line_id = 1;`
@@ -48,6 +49,7 @@ public object LineFilterKt {
     /**
      * ```
      * Group of line, such as the red subway line.
+     * Renamed to lineId interally.
      * ```
      *
      * `int32 group_of_line_id = 1;`

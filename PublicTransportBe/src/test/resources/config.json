@@ -1,0 +1,50 @@
+{
+  "trafficMetaData": {
+    "SL_BUS": {
+      "color": -48060
+    },
+    "SL_BUS_1": {
+      "color": -13388315
+    },
+    "SL_BUS_2": {
+      "color": -13388315
+    },
+    "SL_BUS_177": {
+      "color": -13388315
+    },
+    "SL_METRO_11": {
+      "color": -16777063
+    },
+    "SL_METRO_10": {
+      "color": -16777063
+    },
+
+    "SL_METRO_17": {
+      "color": -16738048
+    },
+    "SL_METRO_18": {
+      "color": -16738048
+    },
+    "SL_METRO_19": {
+      "color": -16738048
+    },
+    // Red line.
+    "SL_METRO_13": {
+      "color": -6750208
+    },
+
+    "SL_BUS_178": {
+      "color": -13388315
+    }
+  },
+  "variableSettings": {
+    "variable": {
+      "intValue": 2,
+      "strValue": "asd"
+    },
+    "variable2": {
+      "intValue": 22,
+      "strValue": "asd"
+    }
+  }
+}
