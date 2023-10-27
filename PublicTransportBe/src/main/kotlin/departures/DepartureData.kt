@@ -14,7 +14,7 @@ import java.util.Date
 import java.util.function.Predicate
 
 
-class SingleDepartureData(resRobotData: ResRobotDeparture) {
+class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDeparture) {
     companion object: KLogging()
 
     private val lineNumber : String
@@ -22,8 +22,8 @@ class SingleDepartureData(resRobotData: ResRobotDeparture) {
     private val destination : String
     val directionFlag : String
     val trafficType : NgTrafficType
-    private val departureTime : Date
-    private val realtimeDeparture : Date?
+    val departureTime : Date
+    val realtimeDeparture : Date?
     private val operator: String
 
     init {
@@ -41,6 +41,10 @@ class SingleDepartureData(resRobotData: ResRobotDeparture) {
         operator = resRobotData.ProductAtStop.operator
         departureTime = resRobotTimeConvert(resRobotData.date, resRobotData.time)
         realtimeDeparture = if (resRobotData.rtDate != null && resRobotData.rtTime != null) (resRobotTimeConvert(resRobotData.rtDate, resRobotData.rtTime)) else null
+    }
+
+    fun isRealtime() : Boolean {
+        return realtimeDeparture != null
     }
 
     override fun toString(): String {
@@ -115,9 +119,13 @@ class DepartureData(sid : String, resRobotData: ResRobotData, clock: Clock) {
                 continue
             }
 
-            list.add(SingleDepartureData(departure))
+            list.add(SingleDepartureData(createdAt, departure))
         }
         departures = list.toList()
+    }
+
+    fun secondsSinceLoaded(clock : Clock) : Long {
+        return (clock.instant()!!.epochSecond - createdAt.epochSecond)
     }
 
     override fun toString(): String {

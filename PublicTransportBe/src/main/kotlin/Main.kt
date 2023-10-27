@@ -2,6 +2,9 @@ import com.google.protobuf.util.JsonFormat
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.ServerSideConfig
 import se.locutus.proto.Ng.TrafficMetaData
+import java.text.SimpleDateFormat
+import java.util.*
+
 
 fun main(args: Array<String>) {
     println("Hello World!")
@@ -22,6 +25,13 @@ fun main(args: Array<String>) {
         .build()
 
 
-    println(JsonFormat.printer().print(config))
+    val isoFormat = SimpleDateFormat("yyyy-MM-dd HH:mm Z")
+    isoFormat.timeZone = TimeZone.getTimeZone("CEST")
+
+    val d = isoFormat.parse("2023-10-26 23:10 CEST")
+
+    println("Data is $d")
+
+            //println(JsonFormat.printer().print(config))
 
 }

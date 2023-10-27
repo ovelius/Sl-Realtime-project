@@ -9,6 +9,9 @@ import java.net.URI
 import java.text.SimpleDateFormat
 import java.util.*
 
+
+// Assume CEST times.
+private val RESROBOT_TZ = "CEST"
 private  val API_KEY = "2d20b659-eeb6-4dd4-ad62-8850e64ccc24"
 
 fun departureBoardFUrlFor(sid : String) : URI {
@@ -115,7 +118,7 @@ fun sanitizeDirection(direction : String) : String {
 
 // https://www.trafiklab.se/api/trafiklab-apis/resrobot-v21/timetables/
 fun resRobotTimeConvert(date : String, time : String) : Date {
-    return format.get().parse("$date $time")
+    return format.get().parse("$date $time $RESROBOT_TZ")
 }
 
 fun createStopPositionFromResRobotData(data : ResRobotStopLocation) : StopPosition {
@@ -131,6 +134,6 @@ fun createStopPositionFromResRobotData(data : ResRobotStopLocation) : StopPositi
 
 private var format: ThreadLocal<SimpleDateFormat> = object : ThreadLocal<SimpleDateFormat>() {
     override fun initialValue(): SimpleDateFormat {
-        return SimpleDateFormat("yyyy-MM-dd HH:mm")
+        return SimpleDateFormat("yyyy-MM-dd HH:mm:ss Z")
     }
 }
