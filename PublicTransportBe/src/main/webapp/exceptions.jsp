@@ -19,12 +19,17 @@
 
 <table id="box-table-a">
 	<tr>
-	  <th colspan="2">Exceptions</th>
+	  <th colspan="3">Exceptions</th>
     </tr>
 	<%
 	Map<String, Integer> stats = StatsKt.getAllExceptions();
+	Map<String, Exception> samples = StatsKt.getExceptionSamples();
 	for(String k : stats.keySet()) { %>
-		<tr><td><%=k%></td><td><%=stats.get(k)%></td></tr>
+		<tr>
+		  <td><%=k%></td>
+		  <td><%=stats.get(k)%></td>
+		  <td><%=samples.get(k)%></td>
+		</tr>
 	<% } %>
 </table>
 </body>
