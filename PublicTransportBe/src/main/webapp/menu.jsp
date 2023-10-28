@@ -34,6 +34,7 @@ $(document).ready(function(){
   <li><a href="./test_stop_search.jsp" target="content">Test stop search</a></li>
   <li><a href="./test_fetch_stop_data.jsp" target="content">Test fetch stop data</a></li>
   <li><a href="./stats.jsp" target="content">Statistics</a></li>
+  <li><a href="./exceptions.jsp" target="content">Exceptions</a></li>
 </ul>
  <img id="footer" width="200" style="position:aboslute; bottom 5px;">
 </body>

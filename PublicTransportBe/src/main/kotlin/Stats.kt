@@ -68,7 +68,12 @@ fun getAllExceptions() : Map<String, Int> {
     return exceptions.toMap()
 }
 
+fun getExceptionSamples() : Map<String, Exception> {
+    return exceptionSamples.toMap()
+}
+
 fun resetAll() {
     exceptions.clear()
+    exceptionSamples.clear()
     stats.clear()
 }

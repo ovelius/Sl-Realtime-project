@@ -90,8 +90,10 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
         if (secondaryConfig.persisted) {
             return secondaryConfig.data.color
         }
-        // Report missing data.
-        reportStat("missing_metadata_$primaryKey")
+        // Report missing data if we know the operator.
+        if (operatorEnum != ResRobotOperatorEnum.UKNOWN_OPERATOR) {
+            reportStat("missing_metadata_$primaryKey")
+        }
         return 0
     }
 

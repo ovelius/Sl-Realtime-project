@@ -16,13 +16,21 @@
 <body>
 
 <h1>Statistics</h1>
-<table id="box-table-a">
-<%
-Map<String, Integer> stats = StatsKt.getAllStats();
-for(String k : stats.keySet()) { %>
- <tr><td><%=k%></td><td><%=stats.get(k)%></td></tr>
-<% } %>
 
+<%
+Map<String, Map<String, Integer>> klassStats = StatsKt.partitionStatsByClass();
+for(String klassKey : klassStats.keySet()) { %>
+<table id="box-table-a">
+	<tr>
+	  <th colspan="2"><%=klassKey%></th>
+    </tr>
+
+	<%
+	Map<String, Integer> stats = klassStats.get(klassKey);
+	for(String k : stats.keySet()) { %>
+		<tr><td><%=k%></td><td><%=stats.get(k)%></td></tr>
+	<% } %>
 </table>
+<% } %>
 </body>
 </html>

@@ -42,7 +42,7 @@ data class ResRobotDeparture(
 }
 
 @Serializable
-data class ResRobotData(val Departure: List<ResRobotDeparture>)
+data class ResRobotData(val Departure: List<ResRobotDeparture> = listOf())
 
 fun validateResRobotData(stopId : String, dep : ResRobotDeparture) : Boolean {
     if (dep.directionFlag == null) {

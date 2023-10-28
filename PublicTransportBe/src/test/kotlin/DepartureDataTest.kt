@@ -46,6 +46,15 @@ class DepartureDataTest {
     }
 
     @Test
+    fun testNoDepartures() {
+        val data = DepartureDataTest::class.java.getResource("empty.json")!!.readText(Charsets.UTF_8)
+        val resRobot = fromJsonToResRobotData(data)
+        val dep = DepartureData("123", resRobot, Clock.systemDefaultZone())
+
+        assertThat(dep.departures).isEmpty()
+    }
+
+    @Test
     fun testParseResRobotDataMapDepartures() {
         val data = DepartureDataTest::class.java.getResource("fridhemsplan.json")!!.readText(Charsets.UTF_8)
         val resRobot = fromJsonToResRobotData(data)
