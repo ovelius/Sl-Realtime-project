@@ -30,6 +30,14 @@ class DepartureMetaData(val key : String,  var data : Ng.TrafficMetaData) {
         }
     }
 
+    fun updateOrPersist(connection: Connection) {
+        if (persisted) {
+            updateToDb(connection)
+        } else {
+            persistToDb(connection)
+        }
+    }
+
     fun persistToDb(connection: Connection) {
         check(!persisted) {"Can not save to DB if already persisted!" }
         val statement = connection.prepareStatement(INSERT_DEPARTURE_META)

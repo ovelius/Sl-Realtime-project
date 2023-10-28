@@ -162,6 +162,42 @@ public object RequestDataKt {
     public fun hasStopSearchRequest(): kotlin.Boolean {
       return _builder.hasStopSearchRequest()
     }
+
+    /**
+     * ```
+     * Request from client to set departure metadata.
+     * ```
+     *
+     * `.se.locutus.proto.SetDepartureMetaData set_depature_meta_data = 5;`
+     */
+    public var setDepatureMetaData: se.locutus.proto.Ng.SetDepartureMetaData
+      @JvmName("getSetDepatureMetaData")
+      get() = _builder.getSetDepatureMetaData()
+      @JvmName("setSetDepatureMetaData")
+      set(value) {
+        _builder.setSetDepatureMetaData(value)
+      }
+    /**
+     * ```
+     * Request from client to set departure metadata.
+     * ```
+     *
+     * `.se.locutus.proto.SetDepartureMetaData set_depature_meta_data = 5;`
+     */
+    public fun clearSetDepatureMetaData() {
+      _builder.clearSetDepatureMetaData()
+    }
+    /**
+     * ```
+     * Request from client to set departure metadata.
+     * ```
+     *
+     * `.se.locutus.proto.SetDepartureMetaData set_depature_meta_data = 5;`
+     * @return Whether the setDepatureMetaData field is set.
+     */
+    public fun hasSetDepatureMetaData(): kotlin.Boolean {
+      return _builder.hasSetDepatureMetaData()
+    }
   }
 }
 @kotlin.jvm.JvmSynthetic
@@ -179,4 +215,7 @@ public val se.locutus.proto.Ng.RequestDataOrBuilder.stopDataRequestOrNull: se.lo
 
 public val se.locutus.proto.Ng.RequestDataOrBuilder.stopSearchRequestOrNull: se.locutus.proto.Ng.StopSearchRequest?
   get() = if (hasStopSearchRequest()) getStopSearchRequest() else null
+
+public val se.locutus.proto.Ng.RequestDataOrBuilder.setDepatureMetaDataOrNull: se.locutus.proto.Ng.SetDepartureMetaData?
+  get() = if (hasSetDepatureMetaData()) getSetDepatureMetaData() else null
 

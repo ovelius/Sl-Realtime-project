@@ -1,20 +1,22 @@
 import dagger.Component
 import db.DatabaseComponent
+import db.DepartureMetaData
 import db.StopPosition
-import departures.DeparturesModule
-import departures.departureBoardFUrlFor
-import departures.stopSearchUrl
+import departures.*
 import org.assertj.core.api.Assertions.assertThat
+import se.locutus.getAllStats
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.PingRequestResponse
 import se.locutus.proto.Ng.RequestData
 import se.locutus.proto.Ng.RequestHeader
 import se.locutus.proto.Ng.ResponseData
 import se.locutus.proto.Ng.ResponseHeader
+import se.locutus.proto.Ng.SetDepartureMetaData
 import se.locutus.proto.Ng.SiteId
 import se.locutus.proto.Ng.StopDataRequest
 import se.locutus.proto.Ng.StopSearchRequest
 import se.locutus.proto.Ng.WidgetLoadResponseData
+import se.locutus.resetAll
 import java.sql.Connection
 import javax.inject.Inject
 import kotlin.test.AfterTest
@@ -41,6 +43,7 @@ class MainHandlerTest {
 
     @BeforeTest
     fun createMain() {
+        resetAll()
         val componentMain = DaggerMainHandlerTest_TestComponentMain.create()
         componentMain.inject(this)
         testDb = componentMain.testDb()
@@ -161,5 +164,32 @@ class MainHandlerTest {
 
 
         assertThat(mainHandler.metaDataCache.size()).isEqualTo(4)
+    }
+
+
+    @Test
+    fun testHandleUpdateMetadata() {
+        val req = RequestData.newBuilder()
+            .setRequestHeader(RequestHeader.newBuilder().setId(111))
+            .setSetDepatureMetaData(SetDepartureMetaData.newBuilder()
+                .setDepartureData(Ng.DepartureData.newBuilder()
+                    .setTrafficType(Ng.NgTrafficType.TRAM)
+                    .setOperator(Ng.ResRobotOperatorEnum.BAS4YOU)
+                    .setColor(555)))
+            .build()
+
+        val res = mainHandler.handleRequest(req)
+
+        val wantResponse = ResponseData.newBuilder()
+            .setResponseHeader(ResponseHeader.newBuilder().setId(111))
+            .build()
+
+        assertThat(res).isEqualTo(wantResponse)
+
+        val key = fallBackMetaDataKey(Ng.ResRobotOperatorEnum.BAS4YOU, Ng.NgTrafficType.TRAM)
+        val meta = DepartureMetaData(key, connection)
+
+        assertThat(meta.persisted).isTrue()
+        assertThat(meta.data.color).isEqualTo(555)
     }
 }

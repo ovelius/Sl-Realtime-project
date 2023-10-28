@@ -4,8 +4,11 @@ import departures.SingleDepartureData
 import departures.fromJsonToResRobotData
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.util.Maps
+import se.locutus.getAllStats
 import se.locutus.proto.Ng
+import se.locutus.resetAll
 import java.time.Clock
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.fail
 
@@ -15,6 +18,12 @@ class DepartureDataTest {
         DepartureMetaData(it, Ng.TrafficMetaData.newBuilder().setColor(123).build())
             .markPersistedForTest()
     }
+
+    @BeforeTest
+    fun reset() {
+        resetAll()
+    }
+
     @Test
     fun testParseResRobotData() {
         val data = DepartureDataTest::class.java.getResource("kista.json")!!.readText(Charsets.UTF_8)
@@ -31,6 +40,8 @@ class DepartureDataTest {
             .setColor(123)
             .setDirectionId(1)
             .setTrafficType(Ng.NgTrafficType.BUS)
+            .setOperator(Ng.ResRobotOperatorEnum.SL)
+            .setOperatorName("SL")
             .build())
     }
 
@@ -129,6 +140,14 @@ class DepartureDataTest {
         loadDeparturesFrom("hallsberg.json", 7)
         loadDeparturesFrom("malmo.json", 69)
         loadDeparturesFrom("centralen.json", 126)
+        loadDeparturesFrom("karlstad.json", 80)
+        loadDeparturesFrom("goteborg.json", 73)
+        loadDeparturesFrom("orebro.json", 49)
+        loadDeparturesFrom("copenhagen.json", 8)
+
+        // Check for unexpected events.
+        assertThat(getAllStats()).isEqualTo(
+            mapOf("departures.ResRobotKt/123_direction_Kungsträdgården_displayNumber11_missing_direction_flag" to 1))
     }
 
     private fun loadDeparturesFrom(depFile : String, expectedCount : Int) {

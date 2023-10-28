@@ -43,6 +43,23 @@ public object TrafficMetaDataKt {
     public fun clearColor() {
       _builder.clearColor()
     }
+
+    /**
+     * `bool has_realtime_data = 2;`
+     */
+    public var hasRealtimeData: kotlin.Boolean
+      @JvmName("getHasRealtimeData")
+      get() = _builder.getHasRealtimeData()
+      @JvmName("setHasRealtimeData")
+      set(value) {
+        _builder.setHasRealtimeData(value)
+      }
+    /**
+     * `bool has_realtime_data = 2;`
+     */
+    public fun clearHasRealtimeData() {
+      _builder.clearHasRealtimeData()
+    }
   }
 }
 @kotlin.jvm.JvmSynthetic

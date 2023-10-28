@@ -62,6 +62,9 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         if (req.hasStopDataRequest()) {
             handleStopLoadData(req.stopDataRequest, responseData)
         }
+        if (req.hasSetDepatureMetaData()) {
+            handleSetStopMetaData(req.setDepatureMetaData)
+        }
 
         return responseData.build()
     }
@@ -108,13 +111,24 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         return result
     }
 
+    private fun handleSetStopMetaData(request : Ng.SetDepartureMetaData) {
+        check(request.hasDepartureData()) { "Missing departureData? Was $request" }
+
+        val departureData = request.departureData
+        val key = fallBackMetaDataKey(departureData.operator, departureData.trafficType)
+
+        val metaData = DepartureMetaData(key, connectionProvider.get())
+
+        metaData.data = metaData.data.toBuilder().setColor(departureData.color).build()
+        metaData.updateOrPersist(connectionProvider.get())
+    }
+
     private fun handleStopLoadData(request : Ng.StopDataRequest, response : ResponseData.Builder) {
         val site = request.site.strSiteId
         check(site.isNotEmpty()) { "Missing SiteId!" }
 
         val filterPredicate = FilterPredicate(request)
         val cacheExpiredPredicate = CacheExpiredPredicate(configProvider, clock, filterPredicate)
-        // TODO: Replace with smarter caching function.
         val departures = departureCache.get(request.site, cacheExpiredPredicate)
 
         if (!filterPredicate.isInitialized()) {

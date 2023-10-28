@@ -18,8 +18,6 @@ fun main(args: Array<String>) {
     println("Hello :!")
 
     val config = ServerSideConfig.newBuilder()
-        .putTrafficMetaData("test", TrafficMetaData.newBuilder().setColor(213).build())
-        .putTrafficMetaData("test2", TrafficMetaData.newBuilder().setColor(213).build())
         .putVariableSettings("variable", Ng.VariableSetting.newBuilder().setIntValue(2).setStrValue("asd").build())
         .putVariableSettings("variable2", Ng.VariableSetting.newBuilder().setIntValue(22).setStrValue("asd").build())
         .build()

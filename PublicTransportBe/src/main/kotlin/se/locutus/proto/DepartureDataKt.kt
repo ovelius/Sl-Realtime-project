@@ -154,6 +154,63 @@ public object DepartureDataKt {
     public fun clearTrafficType() {
       _builder.clearTrafficType()
     }
+
+    /**
+     * ```
+     * Name of traffic operator.
+     * ```
+     *
+     * `.se.locutus.proto.ResRobotOperatorEnum operator = 6;`
+     */
+    public var operator: se.locutus.proto.Ng.ResRobotOperatorEnum
+      @JvmName("getOperator")
+      get() = _builder.getOperator()
+      @JvmName("setOperator")
+      set(value) {
+        _builder.setOperator(value)
+      }
+    public var operatorValue: kotlin.Int
+      @JvmName("getOperatorValue")
+      get() = _builder.getOperatorValue()
+      @JvmName("setOperatorValue")
+      set(value) {
+        _builder.setOperatorValue(value)
+      }
+    /**
+     * ```
+     * Name of traffic operator.
+     * ```
+     *
+     * `.se.locutus.proto.ResRobotOperatorEnum operator = 6;`
+     */
+    public fun clearOperator() {
+      _builder.clearOperator()
+    }
+
+    /**
+     * ```
+     * Actual text representation of operator.
+     * ```
+     *
+     * `string operator_name = 7;`
+     */
+    public var operatorName: kotlin.String
+      @JvmName("getOperatorName")
+      get() = _builder.getOperatorName()
+      @JvmName("setOperatorName")
+      set(value) {
+        _builder.setOperatorName(value)
+      }
+    /**
+     * ```
+     * Actual text representation of operator.
+     * ```
+     *
+     * `string operator_name = 7;`
+     */
+    public fun clearOperatorName() {
+      _builder.clearOperatorName()
+    }
   }
 }
 @kotlin.jvm.JvmSynthetic

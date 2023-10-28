@@ -1,18 +1,19 @@
 package departures
 
 import com.google.common.base.Function
-import com.google.common.cache.Cache
-import com.google.common.cache.LoadingCache
 import db.DepartureMetaData
 import mu.KLogging
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.NgTrafficType
+import se.locutus.proto.Ng.ResRobotOperatorEnum
 import se.locutus.reportStat
 import java.time.Clock
 import java.time.Instant
 import java.util.Date
-import java.util.function.Predicate
 
+fun fallBackMetaDataKey(operatorEnum: ResRobotOperatorEnum, trafficType: NgTrafficType) : String {
+    return "${operatorEnum}_${trafficType}"
+}
 
 class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDeparture) {
     companion object: KLogging()
@@ -22,6 +23,7 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
     private val destination : String
     val directionFlag : String
     val trafficType : NgTrafficType
+    val operatorEnum : ResRobotOperatorEnum
     val departureTime : Date
     val realtimeDeparture : Date?
     private val operator: String
@@ -39,6 +41,15 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
             "Missing lineId: ${getCanonicalName()}"
         }
         operator = resRobotData.ProductAtStop.operator
+        val code = resRobotData.ProductAtStop.operatorCode
+        var maybeOperator = ResRobotOperatorEnum.forNumber(code)
+        if (maybeOperator == null) {
+            reportStat("unknown_operator_${code}_name_${operator}")
+            maybeOperator = ResRobotOperatorEnum.UKNOWN_OPERATOR
+        }
+        operatorEnum = checkNotNull(maybeOperator) {
+            "Unknown operatorCode ${resRobotData.ProductAtStop.operatorCode} named $operator"
+        }
         departureTime = resRobotTimeConvert(resRobotData.date, resRobotData.time)
         realtimeDeparture = if (resRobotData.rtDate != null && resRobotData.rtTime != null) (resRobotTimeConvert(resRobotData.rtDate, resRobotData.rtTime)) else null
     }
@@ -87,6 +98,8 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
     fun toDepartureData(cache : Function<String, DepartureMetaData>) : Ng.DepartureData {
         return Ng.DepartureData.newBuilder()
             .setCanonicalName(getCanonicalName())
+            .setOperator(operatorEnum)
+            .setOperatorName(operator)
             .setGroupOfLineId(getLineId())
             .setColor(getColor(cache))
             .setDirectionId(getDirectionId())
@@ -97,11 +110,11 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
     // How we should appear in the TrafficMetaData configuration.
     // Primary key identifies a specific line for a specific operator.
     private fun primaryConfigurationKey() : String {
-        return "${operator}_${trafficType}_${lineNumber}"
+        return "${operatorEnum}_${trafficType}_${lineNumber}"
     }
     // Secondary key is more generic & fallback.
     private fun secondaryConfigurationKey() : String {
-        return "${operator}_${trafficType}"
+        return fallBackMetaDataKey(operatorEnum, trafficType)
     }
 
     fun computeMinuteString(clock : Clock) : String {
