@@ -1,16 +1,27 @@
+import com.google.common.base.Ticker
 import com.google.common.collect.Maps
 import dagger.Module
 import dagger.Provides
 import db.DepartureMetaData
 import db.StopPosition
+import departures.DepartureData
+import departures.fromJsonToResRobotData
 import net.HttpLoader
-import org.apache.http.HttpResponse
-import org.apache.http.client.methods.HttpGet
-import org.apache.http.impl.client.HttpClients
-import org.apache.http.util.EntityUtils
 import java.sql.Connection
 import java.sql.DriverManager
+import java.time.Clock
+import java.time.Instant
+import java.time.ZoneId
 import javax.inject.Inject
+
+
+fun setLoadFileAndSetClockFromIt(file : String, clock : TestDbModule.FakeClock) : String {
+    val depFile = DepartureDataTest::class.java.getResource(file)!!.readText(Charsets.UTF_8)
+    val baseDep = DepartureData("123", fromJsonToResRobotData(depFile), clock).departures[0]
+    // Set time to first departure time.
+    clock.timeInstant = baseDep.departureTime.toInstant()
+    return depFile
+}
 
 @Module
 class TestDbModule {
@@ -61,6 +72,22 @@ class TestDbModule {
         }
     }
 
+
+    class FakeClock @Inject constructor(): Clock() {
+        var timeInstant = Instant.now()
+        override fun getZone(): ZoneId {
+            TODO("Not yet implemented")
+        }
+
+        override fun withZone(zone: ZoneId?): Clock {
+            TODO("Not yet implemented")
+        }
+
+        override fun instant(): Instant {
+            return timeInstant
+        }
+    }
+
     @Provides
     fun getConnection() : Connection {
         Class.forName("org.hsqldb.jdbcDriver");
@@ -77,5 +104,22 @@ class TestDbModule {
     @Provides
     fun getFakeLoader() : FakeHttpLoader {
         return fakeHttpLoader
+    }
+
+
+    val singleFakeClock = FakeClock()
+    @Provides
+    fun getClock() : Clock {
+        return singleFakeClock
+    }
+
+    @Provides
+    fun getFakeClock() : FakeClock {
+        return singleFakeClock
+    }
+
+    @Provides
+    fun getTicker() : Ticker {
+        return Ticker.systemTicker()
     }
 }

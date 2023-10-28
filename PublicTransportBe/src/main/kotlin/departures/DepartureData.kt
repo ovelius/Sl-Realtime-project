@@ -103,6 +103,22 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
     private fun secondaryConfigurationKey() : String {
         return "${operator}_${trafficType}"
     }
+
+    fun computeMinuteString(clock : Clock) : String {
+        val seconds = secondsUntilDeparture(clock, this)
+        if (seconds <= 55) {
+            return "Nu"
+        }
+        val realtimeEnding = if (isRealtime()) "" else "."
+        if (seconds < 90) {
+            return "1 min$realtimeEnding"
+        }
+        if (seconds < 150) {
+            return "2 min$realtimeEnding"
+        }
+        val minutes = seconds/60
+        return "$minutes min$realtimeEnding"
+    }
 }
 
 class DepartureData(sid : String, resRobotData: ResRobotData, clock: Clock) {

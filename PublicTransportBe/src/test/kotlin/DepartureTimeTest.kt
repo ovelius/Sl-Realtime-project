@@ -1,53 +1,27 @@
 import com.google.common.base.Predicate
 import com.google.common.base.Predicates
-import com.google.common.base.Ticker
 import departures.*
-import org.assertj.core.api.Assertions
-import org.mockito.kotlin.mock
-import java.time.Clock
 import org.assertj.core.api.Assertions.assertThat
-import se.locutus.proto.Ng
-import java.time.Instant
-import java.time.ZoneId
 import kotlin.test.Test
 
 class DepartureTimeTest {
 
-    var timeInstant = Instant.now()
-    var clock  = object : Clock() {
-        override fun getZone(): ZoneId {
-            TODO("Not yet implemented")
-        }
-        override fun withZone(zone: ZoneId?): Clock {
-            TODO("Not implemented")
-        }
-        override fun instant(): Instant {
-            return timeInstant
-        }
-    }
-
-    fun setClockFromDepFile(file : String) : String {
-        val depFile = DepartureDataTest::class.java.getResource(file)!!.readText(Charsets.UTF_8)
-        val baseDep = DepartureData("123", fromJsonToResRobotData(depFile), clock).departures[0]
-        // Set time to first departure time.
-        timeInstant = baseDep.departureTime.toInstant()
-        return depFile
-    }
+    private var clock  = TestDbModule.FakeClock()
 
     @Test
     fun testSecondsUntilDeparture() {
-        val depFile = setClockFromDepFile("malmo.json")
+        val depFile = setLoadFileAndSetClockFromIt("malmo.json", clock)
         val baseDep = DepartureData("123", fromJsonToResRobotData(depFile), clock).departures[0]
 
         // Set to departure time, should be 0
-        timeInstant = baseDep.departureTime.toInstant()
+        clock.timeInstant = baseDep.departureTime.toInstant()
         assertThat(secondsUntilDeparture(clock, baseDep)).isEqualTo(0)
         // Add 10 seconds.
-        timeInstant = baseDep.departureTime.toInstant().plusSeconds(10)
+        clock.timeInstant = baseDep.departureTime.toInstant().plusSeconds(10)
         // Past departure is still 0 seconds.
         assertThat(secondsUntilDeparture(clock, baseDep)).isEqualTo(0)
         // Now we have 10 seconds until departure.
-        timeInstant = baseDep.departureTime.toInstant().minusSeconds(10)
+        clock.timeInstant = baseDep.departureTime.toInstant().minusSeconds(10)
         assertThat(secondsUntilDeparture(clock, baseDep)).isEqualTo(10)
 
         // Reload the data.
@@ -65,7 +39,7 @@ class DepartureTimeTest {
 
     @Test
     fun testSecondsUntilDepartureWithRealtime() {
-        val depFile = setClockFromDepFile("centralen.json")
+        val depFile = setLoadFileAndSetClockFromIt("centralen.json", clock)
         val newData = DepartureData("123", fromJsonToResRobotData(depFile), clock)
         val dep2 = newData.departures[2]
 
@@ -75,7 +49,7 @@ class DepartureTimeTest {
 
     @Test
     fun testDataExpiredPredicate() {
-        val depFile = setClockFromDepFile("centralen.json")
+        val depFile = setLoadFileAndSetClockFromIt("centralen.json", clock)
         val config = ConfigProvider()
 
         val newData = DepartureData("123", fromJsonToResRobotData(depFile), clock)
@@ -84,11 +58,11 @@ class DepartureTimeTest {
 
         // Not expired!
         assertThat(predicate.test(newData)).isFalse()
-        timeInstant = timeInstant.plusSeconds(5000)
+        clock.timeInstant = clock.timeInstant.plusSeconds(5000)
         // Now expired!
         assertThat(predicate.test(newData)).isTrue()
         // Back to 10 seconds having passed.
-        timeInstant = timeInstant.minusSeconds(4990)
+        clock.timeInstant = clock.timeInstant.minusSeconds(4990)
 
 
         var filterForDeparture = "40 Södertälje centrum station"
@@ -108,11 +82,11 @@ class DepartureTimeTest {
         // This filter hasn't expired yet.
         assertThat(predicate2.test(newData)).isFalse()
 
-        timeInstant = timeInstant.plusSeconds(180)
+        clock.timeInstant = clock.timeInstant.plusSeconds(180)
         // Still not expired.
         assertThat(predicate2.test(newData)).isFalse()
         // Now enough time has passed.
-        timeInstant = timeInstant.plusSeconds(100)
+        clock.timeInstant = clock.timeInstant.plusSeconds(100)
         // It has expired.
         assertThat(predicate2.test(newData)).isTrue()
     }

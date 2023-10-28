@@ -13,6 +13,7 @@ import se.locutus.proto.Ng
 import se.locutus.proto.Ng.ResponseData
 import se.locutus.proto.Ng.WidgetLoadResponseData
 import java.sql.Connection
+import java.time.Clock
 import java.time.Duration
 import javax.inject.Inject
 import javax.inject.Provider
@@ -20,6 +21,7 @@ import javax.inject.Provider
 
 class MainHandler @Inject constructor(val connectionProvider : Provider<Connection>,
                                       val departureCache : DepartureCache,
+                                      val clock: Clock,
                                       val httpLoader : HttpLoader, ticker: Ticker,
                                       val configProvider: ConfigProvider) {
 
@@ -111,8 +113,9 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         check(site.isNotEmpty()) { "Missing SiteId!" }
 
         val filterPredicate = FilterPredicate(request)
+        val cacheExpiredPredicate = CacheExpiredPredicate(configProvider, clock, filterPredicate)
         // TODO: Replace with smarter caching function.
-        val departures = departureCache.get(request.site, Predicates.alwaysTrue())
+        val departures = departureCache.get(request.site, cacheExpiredPredicate)
 
         if (!filterPredicate.isInitialized()) {
             val allDep = response.allDepaturesResponseBuilder
@@ -134,11 +137,12 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             .setTrafficType(data[0].trafficType)
             .setLine1(firstItem.getCanonicalName())
             .setColor(firstItem.getColor(metaDataCache))
+            .setMinutes(firstItem.computeMinuteString(clock))
 
         val line2 = StringBuilder()
         for (i in 1..<data.size) {
             if (i > 4) break
-            line2.append(data[i].getCanonicalName())
+            line2.append("${data[i].getCanonicalName()} ${data[i].computeMinuteString(clock)}")
             if (i != data.size - 1 && i != 4) {
                 line2.append(",  ")
             }

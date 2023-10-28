@@ -4,7 +4,6 @@ import db.StopPosition
 import departures.DeparturesModule
 import departures.departureBoardFUrlFor
 import departures.stopSearchUrl
-import org.assertj.core.api.Assertions
 import org.assertj.core.api.Assertions.assertThat
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.PingRequestResponse
@@ -15,9 +14,9 @@ import se.locutus.proto.Ng.ResponseHeader
 import se.locutus.proto.Ng.SiteId
 import se.locutus.proto.Ng.StopDataRequest
 import se.locutus.proto.Ng.StopSearchRequest
+import se.locutus.proto.Ng.WidgetLoadResponseData
 import java.sql.Connection
 import javax.inject.Inject
-import javax.inject.Provider
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -31,6 +30,8 @@ class MainHandlerTest {
     lateinit var testDb : TestDbModule.TestDbCreator
     @Inject
     lateinit var connection : Connection
+    @Inject
+    lateinit var fakeClock: TestDbModule.FakeClock
 
     @Component(modules = [MainModule::class, TestDbModule::class, DeparturesModule::class])
     interface TestComponentMain : MainComponent {
@@ -93,7 +94,7 @@ class MainHandlerTest {
     @Test
     fun testGetDepartures() {
         val url = departureBoardFUrlFor("123").toString()
-        val data = DepartureDataTest::class.java.getResource("kista.json")!!.readText(Charsets.UTF_8)
+        val data = setLoadFileAndSetClockFromIt("kista.json", fakeClock)
         fakeLoader.putFakeResponse(url, data)
 
         val req = RequestData.newBuilder()
@@ -111,7 +112,7 @@ class MainHandlerTest {
     @Test
     fun testGetWidgetResponseData() {
         val url = departureBoardFUrlFor("123").toString()
-        val data = DepartureDataTest::class.java.getResource("fridhemsplan.json")!!.readText(Charsets.UTF_8)
+        val data = setLoadFileAndSetClockFromIt("fridhemsplan.json", fakeClock)
         fakeLoader.putFakeResponse(url, data)
 
         val req = RequestData.newBuilder()
@@ -124,8 +125,14 @@ class MainHandlerTest {
 
         val res = mainHandler.handleRequest(req)
 
-        assertThat(res.loadResponse.line1).isEqualTo("61 Moa Martinsons torg")
-        assertThat(res.loadResponse.line2).isEqualTo("Arlanda terminal 2-3 buss,  61 Moa Martinsons torg,  Arlanda terminal 2-3 buss,  61 Moa Martinsons torg")
+        var expectedLoadResponse = WidgetLoadResponseData.newBuilder()
+            .setLine1("61 Moa Martinsons torg")
+            .setLine2("Arlanda terminal 2-3 buss 18 min.,  61 Moa Martinsons torg 33 min.,  Arlanda terminal 2-3 buss 38 min.,  61 Moa Martinsons torg 53 min.")
+            .setMinutes("13 min")
+            .setTrafficType(Ng.NgTrafficType.BUS)
+            .build()
+
+        assertThat(res.loadResponse).isEqualTo(expectedLoadResponse)
 
         fakeLoader.putFakeResponse(url, data)
         val req2 = RequestData.newBuilder()
@@ -143,8 +150,15 @@ class MainHandlerTest {
 
         val res2 = mainHandler.handleRequest(req2)
 
-        assertThat(res2.loadResponse.line1).isEqualTo("19 Alvik T-bana")
-        assertThat(res2.loadResponse.line2).isEqualTo("19 Hagsätra T-bana,  61 Moa Martinsons torg,  19 Alvik T-bana,  19 Hagsätra T-bana")
+        expectedLoadResponse = WidgetLoadResponseData.newBuilder()
+            .setLine1("19 Alvik T-bana")
+            .setMinutes("3 min")
+            .setTrafficType(Ng.NgTrafficType.METRO)
+            .setLine2("19 Hagsätra T-bana 11 min.,  61 Moa Martinsons torg 13 min,  19 Alvik T-bana 13 min,  19 Hagsätra T-bana 21 min.")
+            .build()
+
+        assertThat(res2.loadResponse).isEqualTo(expectedLoadResponse)
+
 
         assertThat(mainHandler.metaDataCache.size()).isEqualTo(4)
     }

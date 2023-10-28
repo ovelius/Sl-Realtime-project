@@ -4,6 +4,7 @@ import com.google.common.base.Ticker
 import com.google.common.cache.Cache
 import com.google.common.cache.CacheBuilder
 import se.locutus.proto.Ng.SiteId
+import se.locutus.reportStat
 import java.time.Duration
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
@@ -31,11 +32,14 @@ class DepartureCache @Inject constructor(val loader : DepartureDataLoader,
     fun get(key: SiteId, expiredPredicate: Predicate<DepartureData>): DepartureData {
         var cacheData: DepartureData? = getIfValid(key, expiredPredicate)
         if (cacheData == null) {
+            reportStat("departure_cache_miss")
             try {
                 cacheData = lockAndLoad(key, expiredPredicate)
             } catch (e: InterruptedException) {
                 throw RuntimeException(e)
             }
+        } else {
+            reportStat("departure_cache_hit")
         }
         return cacheData
     }
@@ -61,6 +65,8 @@ class DepartureCache @Inject constructor(val loader : DepartureDataLoader,
             if (data == null) {
                 data = loader(key)
                 cache.put(key, data)
+            } else {
+                reportStat("departure_cache_filled_waiting")
             }
             data
         } finally {

@@ -3,6 +3,7 @@ import com.google.protobuf.util.JsonFormat
 import dagger.Module
 import dagger.Provides
 import se.locutus.proto.Ng
+import java.time.Clock
 import java.time.Duration
 import java.util.concurrent.atomic.AtomicReference
 
@@ -31,6 +32,20 @@ class ConfigProvider (private val config : Ng.ServerSideConfig = configFromResou
 }
 
 @Module
+class TimeModule {
+    @Provides
+    fun ticker() : Ticker {
+        return Ticker.systemTicker()
+    }
+
+    @Provides
+    fun clock() : Clock {
+        return Clock.systemUTC()
+    }
+
+}
+
+@Module
 class MainModule {
 
     private var config : ConfigProvider? = null
@@ -41,11 +56,6 @@ class MainModule {
             config = ConfigProvider()
         }
         return config!!
-    }
-
-    @Provides
-    fun ticker() : Ticker {
-        return Ticker.systemTicker()
     }
 
     @Provides
