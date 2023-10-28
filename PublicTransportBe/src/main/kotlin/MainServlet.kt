@@ -5,7 +5,9 @@ import MainComponent
 import MainHandler
 import com.google.protobuf.kotlin.toByteStringUtf8
 import com.google.protobuf.util.JsonFormat
+import db.DepartureMetaData
 import db.StopPosition
+import departures.DepartureData
 import jakarta.servlet.ServletException
 import jakarta.servlet.annotation.WebServlet
 import jakarta.servlet.http.HttpServlet
@@ -27,6 +29,7 @@ class MainServlet : HttpServlet() {
         connection.createStatement().executeUpdate(StopPosition.CREATE_TABLE)
         connection.createStatement().executeUpdate(StopPosition.CREATE_INDEX)
         connection.createStatement().executeUpdate(StopPosition.CREATE_DEPATURE_TABLE)
+        connection.createStatement().executeUpdate(DepartureMetaData.CREATE_DEPATURE_META_TABLE)
     }
 
     @kotlin.Throws(ServletException::class, java.io.IOException::class)

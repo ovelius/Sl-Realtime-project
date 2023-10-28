@@ -22,6 +22,10 @@ class StatsTest {
             "StatsTest/my_event" to 2,
             "StatsTest/my_event2" to 1,
             "StatsTest/my_event3" to 3))
+
+        assertThat(partitionStatsByClass())
+            .isEqualTo(mapOf(
+                "StatsTest" to mapOf("my_event" to 2, "my_event2" to 1, "my_event3" to 3)))
     }
 
     @Test

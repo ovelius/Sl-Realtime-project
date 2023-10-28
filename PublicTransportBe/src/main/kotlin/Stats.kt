@@ -6,6 +6,8 @@ import java.lang.StackWalker.*
 import java.util.concurrent.ConcurrentMap
 import java.util.concurrent.atomic.AtomicInteger
 
+const val DELIMITER = "/"
+
 private fun functionNameWithStackWalker(): String? {
     return getInstance().walk { frames ->
         frames.filter { !it.className.endsWith("StatsKt") }
@@ -22,7 +24,7 @@ fun reportStat(key : String) {
 }
 fun reportStat(key : String, count : Int) {
     val klass = functionNameWithStackWalker()
-    val fullKey = "$klass/$key"
+    val fullKey = "$klass${DELIMITER}$key"
     if (!stats.containsKey(fullKey)) {
         stats[fullKey] = count
     } else {
@@ -43,6 +45,23 @@ fun reportException(exception: Exception) {
 
 fun getAllStats() : Map<String, Int> {
     return stats.toMap()
+}
+
+fun partitionStatsByClass() : Map<String, Map<String, Int>> {
+    val stats = getAllStats()
+    val partitioned = mutableMapOf<String, MutableMap<String, Int>>()
+
+    for (key in stats.keys) {
+        val split = key.split(DELIMITER)
+        val classKey = split[0]
+        val statsKey = split[1]
+
+        if (!partitioned.containsKey(classKey)) {
+            partitioned[classKey] = mutableMapOf()
+        }
+        partitioned[classKey]!![statsKey] = stats[key]!!
+    }
+    return partitioned
 }
 
 fun getAllExceptions() : Map<String, Int> {
