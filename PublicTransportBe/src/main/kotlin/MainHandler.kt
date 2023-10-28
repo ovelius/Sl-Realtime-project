@@ -136,7 +136,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             .setColor(firstItem.getColor(metaDataCache))
 
         val line2 = StringBuilder()
-        for (i in 1 until data.size) {
+        for (i in 1..<data.size) {
             if (i > 4) break
             line2.append(data[i].getCanonicalName())
             if (i != data.size - 1 && i != 4) {

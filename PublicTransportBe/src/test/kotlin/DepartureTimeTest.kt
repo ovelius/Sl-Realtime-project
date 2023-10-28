@@ -1,13 +1,12 @@
+import com.google.common.base.Predicate
 import com.google.common.base.Predicates
 import com.google.common.base.Ticker
-import departures.CacheExpiredPredicate
-import departures.DepartureData
-import departures.fromJsonToResRobotData
-import departures.secondsUntilDeparture
+import departures.*
 import org.assertj.core.api.Assertions
 import org.mockito.kotlin.mock
 import java.time.Clock
 import org.assertj.core.api.Assertions.assertThat
+import se.locutus.proto.Ng
 import java.time.Instant
 import java.time.ZoneId
 import kotlin.test.Test
@@ -88,11 +87,33 @@ class DepartureTimeTest {
         timeInstant = timeInstant.plusSeconds(5000)
         // Now expired!
         assertThat(predicate.test(newData)).isTrue()
-
-
+        // Back to 10 seconds having passed.
         timeInstant = timeInstant.minusSeconds(4990)
-        assertThat(predicate.test(newData)).isTrue()
 
-        // TODO complete test!
+
+        var filterForDeparture = "40 Södertälje centrum station"
+        // 40 Södertälje centrum station for filter, seconds left: 50 =)
+        val filterPredicate = Predicate<SingleDepartureData> { input ->
+            println("Looking at '${input?.getCanonicalName()}' for '$filterForDeparture' filter, seconds left: ${secondsUntilDeparture(clock, input)} =)")
+            // input.trafficType != Ng.NgTrafficType.METRO
+            input?.getCanonicalName().equals(filterForDeparture)
+        }
+        val predicate2 = CacheExpiredPredicate(config, clock, filterPredicate)
+        // 50 seconds will always be considered expired.
+        assertThat(predicate2.test(newData)).isTrue()
+
+
+        // Looking at 7 Stockholm Waldemarsudde for filter, seconds left: 410 =)
+        filterForDeparture = "7 Stockholm Waldemarsudde"
+        // This filter hasn't expired yet.
+        assertThat(predicate2.test(newData)).isFalse()
+
+        timeInstant = timeInstant.plusSeconds(180)
+        // Still not expired.
+        assertThat(predicate2.test(newData)).isFalse()
+        // Now enough time has passed.
+        timeInstant = timeInstant.plusSeconds(100)
+        // It has expired.
+        assertThat(predicate2.test(newData)).isTrue()
     }
 }

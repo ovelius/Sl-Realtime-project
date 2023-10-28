@@ -55,6 +55,9 @@ class CacheExpiredPredicate(
             return true
         }
         // Refresh at half the time.
-        return secondsSinceLoaded > (secondsUntilDeparture / 2)
+        // secondsSinceLoaded counts upwards, secondsUntilDeparture counts downwards.
+        // If first secondsSinceLoaded=0, secondsUntilDeparture=20. Then 10 seconds later:
+        // secondsSinceLoaded=10 and secondsUntilDeparture=10 and the data is now expired.
+        return secondsSinceLoaded >= secondsUntilDeparture
     }
 }
