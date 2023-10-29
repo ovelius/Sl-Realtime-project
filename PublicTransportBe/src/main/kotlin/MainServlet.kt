@@ -40,16 +40,38 @@ class MainServlet : HttpServlet() {
         response.getWriter().append("Hello! Is Gradle working for you? ${res}\n")
     }
 
-    @kotlin.Throws(ServletException::class, java.io.IOException::class)
-    protected override fun doPost(request: HttpServletRequest?, response: HttpServletResponse) {
+    fun binaryContentType(request: HttpServletRequest) : Boolean {
+        return request.getHeader("Content-Type").equals("application/octet-stream")
+    }
+
+    fun parseRequest(request: HttpServletRequest) : Ng.RequestData {
+        if (binaryContentType(request)) {
+            reportStat("binary_request_input")
+            val bytes = request.inputStream.readBytes()
+            return Ng.RequestData.parseFrom(bytes)
+        }
         val inputAsString = checkNotNull(request!!.parameterMap["protoJson"]) {
-          "missing parameter 'protoJson'"
+            "missing parameter 'protoJson'"
         }[0]
         val req = Ng.RequestData.newBuilder()
         JsonFormat.parser().merge(inputAsString, req)
+        reportStat("json_request_input")
+        return req.build()
+    }
+
+    @kotlin.Throws(ServletException::class, java.io.IOException::class)
+    protected override fun doPost(request: HttpServletRequest?, response: HttpServletResponse) {
         try {
-            val outputAsString = JsonFormat.printer().print(handler.handleRequest(req.build()))
-            response.writer.append(outputAsString)
+            val protoRequest = parseRequest(request!!)
+            val protoResponse = handler.handleRequest(protoRequest)
+
+            if (binaryContentType(request)) {
+                response.setHeader("Content-Type", "application/octet-stream")
+                protoResponse.writeTo(response.outputStream)
+            } else {
+                val outputAsString = JsonFormat.printer().print(protoResponse)
+                response.writer.append(outputAsString)
+            }
         } catch (e : Exception) {
             reportException(e)
             e.printStackTrace(response.writer)
