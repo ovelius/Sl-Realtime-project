@@ -30,7 +30,7 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
 
     init {
         lineNumber = resRobotData.ProductAtStop.displayNumber
-        destination = sanitizeDirection(resRobotData.direction)
+        destination = sanitizeDirection(replaceStrangeStrings(resRobotData.direction))
         trafficType = checkNotNull(trafficTypesCatCode[resRobotData.ProductAtStop.catCode]) {
             "Unmapped traffic type ${resRobotData.ProductAtStop.catCode}"
         }

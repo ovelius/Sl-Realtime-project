@@ -113,7 +113,11 @@ fun sanitizeDirection(direction : String) : String {
     if (indexOfSeparator > 0) {
         return direction.substring(0, indexOfSeparator)
     }
-    return direction
+    return direction.trim()
+}
+
+fun replaceStrangeStrings(str : String) : String {
+    return str.replace("T-bana ","")
 }
 
 // https://www.trafiklab.se/api/trafiklab-apis/resrobot-v21/timetables/

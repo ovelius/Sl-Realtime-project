@@ -154,16 +154,37 @@ class MainHandlerTest {
         val res2 = mainHandler.handleRequest(req2)
 
         expectedLoadResponse = WidgetLoadResponseData.newBuilder()
-            .setLine1("19 Alvik T-bana")
+            .setLine1("19 Alvik")
             .setMinutes("3 min")
             .setTrafficType(Ng.NgTrafficType.METRO)
-            .setLine2("19 Hagsätra T-bana 11 min.,  61 Moa Martinsons torg 13 min,  19 Alvik T-bana 13 min,  19 Hagsätra T-bana 21 min.")
+            .setLine2("19 Hagsätra 11 min.,  61 Moa Martinsons torg 13 min,  19 Alvik 13 min,  19 Hagsätra 21 min.")
             .build()
 
         assertThat(res2.loadResponse).isEqualTo(expectedLoadResponse)
 
 
         assertThat(mainHandler.metaDataCache.size()).isEqualTo(4)
+    }
+
+    @Test
+    fun testGetWidgetNoDeparturesResponse() {
+        val url = departureBoardFUrlFor("123").toString()
+        val data = setLoadFileAndSetClockFromIt("fridhemsplan.json", fakeClock)
+        fakeLoader.putFakeResponse(url, data)
+
+        val req = RequestData.newBuilder()
+            .setStopDataRequest(StopDataRequest.newBuilder()
+                .setDeparturesFilter(Ng.DeparturesFilter.newBuilder()
+                    .addDepartures("yheheh garbage"))
+                .setSite(SiteId.newBuilder().setStrSiteId("123")))
+            .build()
+
+        val res = mainHandler.handleRequest(req)
+
+        var expectedLoadResponse = WidgetLoadResponseData.newBuilder()
+            .build()
+
+        assertThat(res.loadResponse).isEqualTo(expectedLoadResponse)
     }
 
 

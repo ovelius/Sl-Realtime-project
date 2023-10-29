@@ -145,23 +145,26 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
     }
 
     private fun createWidgetLoadResponse(data : List<SingleDepartureData>) : WidgetLoadResponseData {
-        val firstItem = data[0]
-
         val builder = WidgetLoadResponseData.newBuilder()
-            .setTrafficType(data[0].trafficType)
-            .setLine1(firstItem.getCanonicalName())
-            .setColor(firstItem.getColor(metaDataCache))
-            .setMinutes(firstItem.computeMinuteString(clock))
 
-        val line2 = StringBuilder()
-        for (i in 1..<data.size) {
-            if (i > 4) break
-            line2.append("${data[i].getCanonicalName()} ${data[i].computeMinuteString(clock)}")
-            if (i != data.size - 1 && i != 4) {
-                line2.append(",  ")
+        if (data.isNotEmpty()) {
+            val firstItem = data[0]
+            builder
+                .setTrafficType(data[0].trafficType)
+                .setLine1(firstItem.getCanonicalName())
+                .setColor(firstItem.getColor(metaDataCache))
+                .setMinutes(firstItem.computeMinuteString(clock))
+
+            val line2 = StringBuilder()
+            for (i in 1..<data.size) {
+                if (i > 4) break
+                line2.append("${data[i].getCanonicalName()} ${data[i].computeMinuteString(clock)}")
+                if (i != data.size - 1 && i != 4) {
+                    line2.append(",  ")
+                }
             }
+            builder.setLine2(line2.toString())
         }
-        builder.setLine2(line2.toString())
 
         return builder.build()
     }
