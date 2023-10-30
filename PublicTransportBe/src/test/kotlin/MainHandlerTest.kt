@@ -17,6 +17,7 @@ import se.locutus.proto.Ng.StopDataRequest
 import se.locutus.proto.Ng.StopSearchRequest
 import se.locutus.proto.Ng.WidgetLoadResponseData
 import se.locutus.resetAll
+import java.net.URLEncoder
 import java.sql.Connection
 import javax.inject.Inject
 import kotlin.test.AfterTest
@@ -75,10 +76,9 @@ class MainHandlerTest {
     @Test
     fun testStopSearch() {
         val req = RequestData.newBuilder()
-            .setStopSearchRequest(StopSearchRequest.newBuilder().setQuery("test"))
+            .setStopSearchRequest(StopSearchRequest.newBuilder().setQuery("test& "))
             .build()
-
-        val url = stopSearchUrl("test").toString()
+        val url = stopSearchUrl(URLEncoder.encode("test& ", "UTF-8")).toString()
         val data = DepartureDataTest::class.java.getResource("stop_search.json")!!.readText(Charsets.UTF_8)
         fakeLoader.putFakeResponse(url, data)
 

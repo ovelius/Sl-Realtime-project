@@ -11,7 +11,9 @@ import mu.KLogging
 import net.HttpLoader
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.ResponseData
+import se.locutus.proto.Ng.StopData
 import se.locutus.proto.Ng.WidgetLoadResponseData
+import java.net.URLEncoder
 import java.sql.Connection
 import java.time.Clock
 import java.time.Duration
@@ -70,7 +72,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
     }
 
     private fun handleStopSearch(req: Ng.StopSearchRequest) : Ng.StopSearchResponse {
-        val url = stopSearchUrl(req.query)
+        val url = stopSearchUrl(URLEncoder.encode(req.query, "UTF-8"))
         val data = fromJsonToResRobotStopData(httpLoader(url))
         val response = Ng.StopSearchResponse.newBuilder()
 
@@ -132,7 +134,12 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         val departures = departureCache.get(request.site, cacheExpiredPredicate)
 
         if (!filterPredicate.isInitialized()) {
+            val fromCache =  positionCache.getIfPresent(site)
             val allDep = response.allDepaturesResponseBuilder
+            if (fromCache?.persisted == true) {
+                // TODO: Handle if not in cache?
+                allDep.setStopData(fromCache.toStopData())
+            }
             for (dep in departures.departures) {
                 allDep.addDepatureData(dep.toDepartureData(metaDataCache))
             }
