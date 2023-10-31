@@ -106,8 +106,7 @@ class MainHandlerTest {
 
         val res = mainHandler.handleRequest(req)
 
-
-        assertThat(res.allDepaturesResponse.depatureDataCount).isEqualTo(23)
+        assertThat(res.allDepaturesResponse.depatureDataCount).isEqualTo(10)
         // TODO: Complete this test!
 
     }

@@ -94,7 +94,7 @@ val trafficTypesCatCode = mapOf(
     6 to NgTrafficType.TRAM,
     7 to NgTrafficType.BUS,
     8 to NgTrafficType.BOAT,
-    8 to NgTrafficType.BUS, // Taxi... WTF?
+    9 to NgTrafficType.BUS, // Taxi... WTF?
 )
 val trafficTypesClsCode = mapOf(
     1 to NgTrafficType.TRAIN, // Air, WTF

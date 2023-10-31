@@ -42,7 +42,7 @@ public object ServerSideConfigKt {
      * Whatever variable needs to be store & parsed server side.
      * ```
      *
-     * `map<string, .se.locutus.proto.VariableSetting> variable_settings = 2;`
+     * `map<string, .se.locutus.proto.VariableSetting> variable_settings = 1;`
      */
      public val variableSettings: com.google.protobuf.kotlin.DslMap<kotlin.String, se.locutus.proto.Ng.VariableSetting, VariableSettingsProxy>
       @kotlin.jvm.JvmSynthetic
@@ -55,7 +55,7 @@ public object ServerSideConfigKt {
      * Whatever variable needs to be store & parsed server side.
      * ```
      *
-     * `map<string, .se.locutus.proto.VariableSetting> variable_settings = 2;`
+     * `map<string, .se.locutus.proto.VariableSetting> variable_settings = 1;`
      */
     @JvmName("putVariableSettings")
     public fun com.google.protobuf.kotlin.DslMap<kotlin.String, se.locutus.proto.Ng.VariableSetting, VariableSettingsProxy>
@@ -67,7 +67,7 @@ public object ServerSideConfigKt {
      * Whatever variable needs to be store & parsed server side.
      * ```
      *
-     * `map<string, .se.locutus.proto.VariableSetting> variable_settings = 2;`
+     * `map<string, .se.locutus.proto.VariableSetting> variable_settings = 1;`
      */
     @kotlin.jvm.JvmSynthetic
     @JvmName("setVariableSettings")
@@ -81,7 +81,7 @@ public object ServerSideConfigKt {
      * Whatever variable needs to be store & parsed server side.
      * ```
      *
-     * `map<string, .se.locutus.proto.VariableSetting> variable_settings = 2;`
+     * `map<string, .se.locutus.proto.VariableSetting> variable_settings = 1;`
      */
     @kotlin.jvm.JvmSynthetic
     @JvmName("removeVariableSettings")
@@ -94,7 +94,7 @@ public object ServerSideConfigKt {
      * Whatever variable needs to be store & parsed server side.
      * ```
      *
-     * `map<string, .se.locutus.proto.VariableSetting> variable_settings = 2;`
+     * `map<string, .se.locutus.proto.VariableSetting> variable_settings = 1;`
      */
     @kotlin.jvm.JvmSynthetic
     @JvmName("putAllVariableSettings")
@@ -107,7 +107,7 @@ public object ServerSideConfigKt {
      * Whatever variable needs to be store & parsed server side.
      * ```
      *
-     * `map<string, .se.locutus.proto.VariableSetting> variable_settings = 2;`
+     * `map<string, .se.locutus.proto.VariableSetting> variable_settings = 1;`
      */
     @kotlin.jvm.JvmSynthetic
     @JvmName("clearVariableSettings")
@@ -115,6 +115,106 @@ public object ServerSideConfigKt {
       .clear() {
          _builder.clearVariableSettings()
        }
+
+    /**
+     * An uninstantiable, behaviorless type to represent the field in
+     * generics.
+     */
+    @kotlin.OptIn(com.google.protobuf.kotlin.OnlyForUseByGeneratedProtoCode::class)
+    public class OperatorConfigProxy private constructor() : com.google.protobuf.kotlin.DslProxy()
+    /**
+     * ```
+     * ResRobotOperatorEnum to OperatorConfig
+     * ```
+     *
+     * `repeated .se.locutus.proto.OperatorConfig operator_config = 2;`
+     */
+     public val operatorConfig: com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.OperatorConfig, OperatorConfigProxy>
+      @kotlin.jvm.JvmSynthetic
+      get() = com.google.protobuf.kotlin.DslList(
+        _builder.getOperatorConfigList()
+      )
+    /**
+     * ```
+     * ResRobotOperatorEnum to OperatorConfig
+     * ```
+     *
+     * `repeated .se.locutus.proto.OperatorConfig operator_config = 2;`
+     * @param value The operatorConfig to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("addOperatorConfig")
+    public fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.OperatorConfig, OperatorConfigProxy>.add(value: se.locutus.proto.Ng.OperatorConfig) {
+      _builder.addOperatorConfig(value)
+    }
+    /**
+     * ```
+     * ResRobotOperatorEnum to OperatorConfig
+     * ```
+     *
+     * `repeated .se.locutus.proto.OperatorConfig operator_config = 2;`
+     * @param value The operatorConfig to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("plusAssignOperatorConfig")
+    @Suppress("NOTHING_TO_INLINE")
+    public inline operator fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.OperatorConfig, OperatorConfigProxy>.plusAssign(value: se.locutus.proto.Ng.OperatorConfig) {
+      add(value)
+    }
+    /**
+     * ```
+     * ResRobotOperatorEnum to OperatorConfig
+     * ```
+     *
+     * `repeated .se.locutus.proto.OperatorConfig operator_config = 2;`
+     * @param values The operatorConfig to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("addAllOperatorConfig")
+    public fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.OperatorConfig, OperatorConfigProxy>.addAll(values: kotlin.collections.Iterable<se.locutus.proto.Ng.OperatorConfig>) {
+      _builder.addAllOperatorConfig(values)
+    }
+    /**
+     * ```
+     * ResRobotOperatorEnum to OperatorConfig
+     * ```
+     *
+     * `repeated .se.locutus.proto.OperatorConfig operator_config = 2;`
+     * @param values The operatorConfig to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("plusAssignAllOperatorConfig")
+    @Suppress("NOTHING_TO_INLINE")
+    public inline operator fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.OperatorConfig, OperatorConfigProxy>.plusAssign(values: kotlin.collections.Iterable<se.locutus.proto.Ng.OperatorConfig>) {
+      addAll(values)
+    }
+    /**
+     * ```
+     * ResRobotOperatorEnum to OperatorConfig
+     * ```
+     *
+     * `repeated .se.locutus.proto.OperatorConfig operator_config = 2;`
+     * @param index The index to set the value at.
+     * @param value The operatorConfig to set.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("setOperatorConfig")
+    public operator fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.OperatorConfig, OperatorConfigProxy>.set(index: kotlin.Int, value: se.locutus.proto.Ng.OperatorConfig) {
+      _builder.setOperatorConfig(index, value)
+    }
+    /**
+     * ```
+     * ResRobotOperatorEnum to OperatorConfig
+     * ```
+     *
+     * `repeated .se.locutus.proto.OperatorConfig operator_config = 2;`
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("clearOperatorConfig")
+    public fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.OperatorConfig, OperatorConfigProxy>.clear() {
+      _builder.clearOperatorConfig()
+    }
+
   }
 }
 @kotlin.jvm.JvmSynthetic

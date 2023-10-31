@@ -140,8 +140,14 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
                 // TODO: Handle if not in cache?
                 allDep.setStopData(fromCache.toStopData())
             }
+            val addedSet = mutableSetOf<String>()
             for (dep in departures.departures) {
+                val name = dep.getCanonicalName()
+                if (addedSet.contains(name)) {
+                    continue
+                }
                 allDep.addDepatureData(dep.toDepartureData(metaDataCache))
+                addedSet.add(name)
             }
             return
         }
