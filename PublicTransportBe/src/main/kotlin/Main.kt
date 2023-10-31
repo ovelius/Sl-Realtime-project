@@ -3,6 +3,9 @@ import se.locutus.proto.Ng
 import se.locutus.proto.Ng.ServerSideConfig
 import se.locutus.proto.Ng.TrafficMetaData
 import java.text.SimpleDateFormat
+import java.time.Clock
+import java.time.Instant
+import java.time.ZoneId
 import java.util.*
 
 
@@ -23,13 +26,14 @@ fun main(args: Array<String>) {
         .build()
 
 
-    val isoFormat = SimpleDateFormat("yyyy-MM-dd HH:mm Z")
-    isoFormat.timeZone = TimeZone.getTimeZone("CEST")
+    val tz = TimeZone.getTimeZone("Europe/Stockholm")
+    val isoFormat = SimpleDateFormat("yyyy-MM-dd HH:mm").apply {
+        timeZone = tz
+    }
+    val d = isoFormat.parse("2023-10-31 20:10")
 
-    val d = isoFormat.parse("2023-10-26 23:10 CEST")
 
-    println("Data is $d")
+    println("Parsed ${d} ")
 
-            //println(JsonFormat.printer().print(config))
 
 }
