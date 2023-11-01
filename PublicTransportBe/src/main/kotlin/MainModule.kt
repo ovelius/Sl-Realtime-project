@@ -3,6 +3,8 @@ import com.google.protobuf.util.JsonFormat
 import dagger.Module
 import dagger.Provides
 import se.locutus.proto.Ng
+import se.locutus.proto.Ng.OperatorConfig
+import se.locutus.proto.Ng.ResRobotOperatorEnum
 import java.time.Clock
 import java.time.Duration
 import java.util.concurrent.atomic.AtomicReference
@@ -13,7 +15,27 @@ fun configFromResourceFile() : Ng.ServerSideConfig {
     JsonFormat.parser().merge(fileData, newConfig)
     return newConfig.build()
 }
-class ConfigProvider (private val config : Ng.ServerSideConfig = configFromResourceFile()) {
+class ConfigProvider (private var config : Ng.ServerSideConfig = configFromResourceFile()) {
+    var operatorConfigs : Map<ResRobotOperatorEnum, OperatorConfig> = mapOf()
+        private set
+
+    init {
+        computeOperatorConfigs()
+    }
+
+    fun reload() {
+        config = configFromResourceFile()
+        computeOperatorConfigs()
+    }
+
+    private fun computeOperatorConfigs() {
+        val configs = mutableMapOf<ResRobotOperatorEnum, OperatorConfig>()
+        for (operator in config.operatorConfigList) {
+            configs[operator.operator] = operator
+        }
+        operatorConfigs = configs.toMap()
+    }
+
     fun readIntValueOrDefault(key : String, default : Int) : Int {
         val value = config.variableSettingsMap[key]
         if (value != null) {

@@ -234,6 +234,106 @@ public object ResponseDataKt {
     public fun hasStopSearchResponse(): kotlin.Boolean {
       return _builder.hasStopSearchResponse()
     }
+
+    /**
+     * An uninstantiable, behaviorless type to represent the field in
+     * generics.
+     */
+    @kotlin.OptIn(com.google.protobuf.kotlin.OnlyForUseByGeneratedProtoCode::class)
+    public class OperatorConfigProxy private constructor() : com.google.protobuf.kotlin.DslProxy()
+    /**
+     * ```
+     * Returns list of operator configs.
+     * ```
+     *
+     * `repeated .se.locutus.proto.OperatorConfig operator_config = 7;`
+     */
+     public val operatorConfig: com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.OperatorConfig, OperatorConfigProxy>
+      @kotlin.jvm.JvmSynthetic
+      get() = com.google.protobuf.kotlin.DslList(
+        _builder.getOperatorConfigList()
+      )
+    /**
+     * ```
+     * Returns list of operator configs.
+     * ```
+     *
+     * `repeated .se.locutus.proto.OperatorConfig operator_config = 7;`
+     * @param value The operatorConfig to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("addOperatorConfig")
+    public fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.OperatorConfig, OperatorConfigProxy>.add(value: se.locutus.proto.Ng.OperatorConfig) {
+      _builder.addOperatorConfig(value)
+    }
+    /**
+     * ```
+     * Returns list of operator configs.
+     * ```
+     *
+     * `repeated .se.locutus.proto.OperatorConfig operator_config = 7;`
+     * @param value The operatorConfig to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("plusAssignOperatorConfig")
+    @Suppress("NOTHING_TO_INLINE")
+    public inline operator fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.OperatorConfig, OperatorConfigProxy>.plusAssign(value: se.locutus.proto.Ng.OperatorConfig) {
+      add(value)
+    }
+    /**
+     * ```
+     * Returns list of operator configs.
+     * ```
+     *
+     * `repeated .se.locutus.proto.OperatorConfig operator_config = 7;`
+     * @param values The operatorConfig to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("addAllOperatorConfig")
+    public fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.OperatorConfig, OperatorConfigProxy>.addAll(values: kotlin.collections.Iterable<se.locutus.proto.Ng.OperatorConfig>) {
+      _builder.addAllOperatorConfig(values)
+    }
+    /**
+     * ```
+     * Returns list of operator configs.
+     * ```
+     *
+     * `repeated .se.locutus.proto.OperatorConfig operator_config = 7;`
+     * @param values The operatorConfig to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("plusAssignAllOperatorConfig")
+    @Suppress("NOTHING_TO_INLINE")
+    public inline operator fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.OperatorConfig, OperatorConfigProxy>.plusAssign(values: kotlin.collections.Iterable<se.locutus.proto.Ng.OperatorConfig>) {
+      addAll(values)
+    }
+    /**
+     * ```
+     * Returns list of operator configs.
+     * ```
+     *
+     * `repeated .se.locutus.proto.OperatorConfig operator_config = 7;`
+     * @param index The index to set the value at.
+     * @param value The operatorConfig to set.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("setOperatorConfig")
+    public operator fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.OperatorConfig, OperatorConfigProxy>.set(index: kotlin.Int, value: se.locutus.proto.Ng.OperatorConfig) {
+      _builder.setOperatorConfig(index, value)
+    }
+    /**
+     * ```
+     * Returns list of operator configs.
+     * ```
+     *
+     * `repeated .se.locutus.proto.OperatorConfig operator_config = 7;`
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("clearOperatorConfig")
+    public fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.OperatorConfig, OperatorConfigProxy>.clear() {
+      _builder.clearOperatorConfig()
+    }
+
   }
 }
 @kotlin.jvm.JvmSynthetic

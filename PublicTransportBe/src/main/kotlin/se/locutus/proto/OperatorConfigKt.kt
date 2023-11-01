@@ -67,6 +67,23 @@ public object OperatorConfigKt {
     public fun clearFaviconUrl() {
       _builder.clearFaviconUrl()
     }
+
+    /**
+     * `bytes favicon_bytes_png = 3;`
+     */
+    public var faviconBytesPng: com.google.protobuf.ByteString
+      @JvmName("getFaviconBytesPng")
+      get() = _builder.getFaviconBytesPng()
+      @JvmName("setFaviconBytesPng")
+      set(value) {
+        _builder.setFaviconBytesPng(value)
+      }
+    /**
+     * `bytes favicon_bytes_png = 3;`
+     */
+    public fun clearFaviconBytesPng() {
+      _builder.clearFaviconBytesPng()
+    }
   }
 }
 @kotlin.jvm.JvmSynthetic

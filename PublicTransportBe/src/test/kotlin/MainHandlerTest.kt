@@ -107,8 +107,10 @@ class MainHandlerTest {
         val res = mainHandler.handleRequest(req)
 
         assertThat(res.allDepaturesResponse.depatureDataCount).isEqualTo(10)
-        // TODO: Complete this test!
+        assertThat(res.operatorConfigList).isNotEmpty()
 
+        val slOperator = res.operatorConfigList.find { it.operator == Ng.ResRobotOperatorEnum.SL }
+        assertThat(slOperator).isNotNull()
     }
 
     @Test

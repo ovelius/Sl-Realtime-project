@@ -37,7 +37,12 @@ class MainServlet : HttpServlet() {
 
         val res = handler.handleRequest(Ng.RequestData.getDefaultInstance())
 
-        response.getWriter().append("Hello! Is Gradle working for you? ${res}\n")
+        if (request?.getParameter("reload_config") != null) {
+            handler.configProvider.reload()
+            response.getWriter().append("Config data was reloaded!")
+        } else {
+            response.getWriter().append("Hello! Is Gradle working for you? ${res}\n")
+        }
     }
 
     fun binaryContentType(request: HttpServletRequest) : Boolean {

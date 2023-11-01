@@ -13,6 +13,7 @@ import se.locutus.proto.Ng
 import se.locutus.proto.Ng.ResponseData
 import se.locutus.proto.Ng.StopData
 import se.locutus.proto.Ng.WidgetLoadResponseData
+import se.locutus.reportStat
 import java.net.URLEncoder
 import java.sql.Connection
 import java.time.Clock
@@ -145,6 +146,12 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
                 val name = dep.getCanonicalName()
                 if (addedSet.contains(name)) {
                     continue
+                }
+                val operator = configProvider.operatorConfigs[dep.operatorEnum]
+                if (operator != null) {
+                    response.addOperatorConfig(operator)
+                } else {
+                    reportStat("missing_operator_config_${dep.operatorEnum}")
                 }
                 allDep.addDepatureData(dep.toDepartureData(metaDataCache))
                 addedSet.add(name)

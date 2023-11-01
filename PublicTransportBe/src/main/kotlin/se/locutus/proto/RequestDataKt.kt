@@ -198,7 +198,100 @@ public object RequestDataKt {
     public fun hasSetDepatureMetaData(): kotlin.Boolean {
       return _builder.hasSetDepatureMetaData()
     }
-  }
+
+    /**
+     * An uninstantiable, behaviorless type to represent the field in
+     * generics.
+     */
+    @kotlin.OptIn(com.google.protobuf.kotlin.OnlyForUseByGeneratedProtoCode::class)
+    public class RequestOperatorConfigProxy private constructor() : com.google.protobuf.kotlin.DslProxy()
+    /**
+     * ```
+     * Request operator config.
+     * ```
+     *
+     * `repeated .se.locutus.proto.ResRobotOperatorEnum request_operator_config = 6;`
+     */
+    public val requestOperatorConfig: com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.ResRobotOperatorEnum, RequestOperatorConfigProxy>
+      @kotlin.jvm.JvmSynthetic
+      get() = com.google.protobuf.kotlin.DslList(
+        _builder.getRequestOperatorConfigList()
+      )
+    /**
+     * ```
+     * Request operator config.
+     * ```
+     *
+     * `repeated .se.locutus.proto.ResRobotOperatorEnum request_operator_config = 6;`
+     * @param value The requestOperatorConfig to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("addRequestOperatorConfig")
+    public fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.ResRobotOperatorEnum, RequestOperatorConfigProxy>.add(value: se.locutus.proto.Ng.ResRobotOperatorEnum) {
+      _builder.addRequestOperatorConfig(value)
+    }/**
+     * ```
+     * Request operator config.
+     * ```
+     *
+     * `repeated .se.locutus.proto.ResRobotOperatorEnum request_operator_config = 6;`
+     * @param value The requestOperatorConfig to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("plusAssignRequestOperatorConfig")
+    @Suppress("NOTHING_TO_INLINE")
+    public inline operator fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.ResRobotOperatorEnum, RequestOperatorConfigProxy>.plusAssign(value: se.locutus.proto.Ng.ResRobotOperatorEnum) {
+      add(value)
+    }/**
+     * ```
+     * Request operator config.
+     * ```
+     *
+     * `repeated .se.locutus.proto.ResRobotOperatorEnum request_operator_config = 6;`
+     * @param values The requestOperatorConfig to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("addAllRequestOperatorConfig")
+    public fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.ResRobotOperatorEnum, RequestOperatorConfigProxy>.addAll(values: kotlin.collections.Iterable<se.locutus.proto.Ng.ResRobotOperatorEnum>) {
+      _builder.addAllRequestOperatorConfig(values)
+    }/**
+     * ```
+     * Request operator config.
+     * ```
+     *
+     * `repeated .se.locutus.proto.ResRobotOperatorEnum request_operator_config = 6;`
+     * @param values The requestOperatorConfig to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("plusAssignAllRequestOperatorConfig")
+    @Suppress("NOTHING_TO_INLINE")
+    public inline operator fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.ResRobotOperatorEnum, RequestOperatorConfigProxy>.plusAssign(values: kotlin.collections.Iterable<se.locutus.proto.Ng.ResRobotOperatorEnum>) {
+      addAll(values)
+    }/**
+     * ```
+     * Request operator config.
+     * ```
+     *
+     * `repeated .se.locutus.proto.ResRobotOperatorEnum request_operator_config = 6;`
+     * @param index The index to set the value at.
+     * @param value The requestOperatorConfig to set.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("setRequestOperatorConfig")
+    public operator fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.ResRobotOperatorEnum, RequestOperatorConfigProxy>.set(index: kotlin.Int, value: se.locutus.proto.Ng.ResRobotOperatorEnum) {
+      _builder.setRequestOperatorConfig(index, value)
+    }/**
+     * ```
+     * Request operator config.
+     * ```
+     *
+     * `repeated .se.locutus.proto.ResRobotOperatorEnum request_operator_config = 6;`
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("clearRequestOperatorConfig")
+    public fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.ResRobotOperatorEnum, RequestOperatorConfigProxy>.clear() {
+      _builder.clearRequestOperatorConfig()
+    }}
 }
 @kotlin.jvm.JvmSynthetic
 public inline fun se.locutus.proto.Ng.RequestData.copy(block: se.locutus.proto.RequestDataKt.Dsl.() -> kotlin.Unit): se.locutus.proto.Ng.RequestData =
