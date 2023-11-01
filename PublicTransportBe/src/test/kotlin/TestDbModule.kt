@@ -6,7 +6,9 @@ import db.DepartureMetaData
 import db.StopPosition
 import departures.DepartureData
 import departures.fromJsonToResRobotData
+import net.HttpBytesLoader
 import net.HttpLoader
+import java.net.URI
 import java.sql.Connection
 import java.sql.DriverManager
 import java.time.Clock
@@ -29,21 +31,37 @@ class TestDbModule {
     val fakeHttpLoader = FakeHttpLoader()
     class FakeHttpLoader() {
         val responses = Maps.newHashMap<String, String>()
+        val responsesBytes = Maps.newHashMap<String, ByteArray>()
         val requests = Maps.newHashMap<String, Int>()
 
-        val httpGet: HttpLoader = {
-            val key = it.toString()
+        private fun logRequest(key : String) {
             if (!requests.containsKey(key)) {
                 requests[key] = 0
             }
             requests[key] = requests[key]!! + 1
+        }
+
+        val httpGet: HttpLoader = {
+            val key = it.toString()
+            logRequest(key)
 
             check(responses.containsKey(key)) {
                 "Missing faked response for $key"
             }
             val response = responses[key]!!
             responses.remove(key)
+            response
+        }
 
+        val httpBytesGet: HttpBytesLoader = {
+            val key = it.toString()
+            logRequest(key)
+
+            check(responsesBytes.containsKey(key)) {
+                "Missing faked response for $key"
+            }
+            val response = responsesBytes[key]!!
+            responsesBytes.remove(key)
             response
         }
 
@@ -51,9 +69,14 @@ class TestDbModule {
             responses[url] = data
         }
 
+        fun putFakeResponse(url : String, data : ByteArray) {
+            responsesBytes[url] = data
+        }
+
         fun reset() {
             requests.clear()
             responses.clear()
+            responsesBytes.clear()
         }
     }
 
@@ -99,6 +122,11 @@ class TestDbModule {
     @Provides
     fun getHttpLoader() : HttpLoader {
         return fakeHttpLoader.httpGet
+    }
+
+    @Provides
+    fun getHttpBytesLoader() : HttpBytesLoader {
+        return fakeHttpLoader.httpBytesGet
     }
 
     @Provides

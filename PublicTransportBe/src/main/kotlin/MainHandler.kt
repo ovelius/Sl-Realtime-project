@@ -4,16 +4,21 @@ import com.google.common.cache.Cache
 import com.google.common.cache.CacheBuilder
 import com.google.common.cache.CacheLoader
 import com.google.common.cache.LoadingCache
+import com.google.protobuf.ByteString
 import db.DepartureMetaData
 import db.StopPosition
 import departures.*
 import mu.KLogging
+import net.HttpBytesLoader
 import net.HttpLoader
 import se.locutus.proto.Ng
+import se.locutus.proto.Ng.OperatorConfig
 import se.locutus.proto.Ng.ResponseData
 import se.locutus.proto.Ng.StopData
 import se.locutus.proto.Ng.WidgetLoadResponseData
+import se.locutus.reportException
 import se.locutus.reportStat
+import java.net.URI
 import java.net.URLEncoder
 import java.sql.Connection
 import java.time.Clock
@@ -25,7 +30,9 @@ import javax.inject.Provider
 class MainHandler @Inject constructor(val connectionProvider : Provider<Connection>,
                                       val departureCache : DepartureCache,
                                       val clock: Clock,
-                                      val httpLoader : HttpLoader, ticker: Ticker,
+                                      val httpLoader : HttpLoader,
+                                      val httpBytesLoader: HttpBytesLoader,
+                                      ticker: Ticker,
                                       val configProvider: ConfigProvider) {
 
     companion object: KLogging()
@@ -48,7 +55,6 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             });
 
     fun handleRequest(req : Ng.RequestData) : Ng.ResponseData {
-
         val responseData = Ng.ResponseData.newBuilder()
             .setResponseHeader(Ng.ResponseHeader.newBuilder().setId(req.requestHeader.id))
 
@@ -149,7 +155,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
                 }
                 val operator = configProvider.operatorConfigs[dep.operatorEnum]
                 if (operator != null) {
-                    response.addOperatorConfig(operator)
+                    response.addOperatorConfig(validateAndLoadOperatorConfig(operator))
                 } else {
                     reportStat("missing_operator_config_${dep.operatorEnum}")
                 }
@@ -189,5 +195,16 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         return builder.build()
     }
 
-
+    private fun validateAndLoadOperatorConfig(config : OperatorConfig) : OperatorConfig {
+        if (config.faviconBytesPng.isEmpty && config.faviconUrl.isNotEmpty()) {
+            val isPng = config.faviconUrl.endsWith(".png", ignoreCase = true)
+            try {
+                val data = httpBytesLoader(URI.create(config.faviconUrl))
+                return config.toBuilder().setFaviconBytesPng(ByteString.copyFrom(data)).build()
+            } catch (e : Exception) {
+                reportException(e)
+            }
+        }
+        return config
+    }
 }
