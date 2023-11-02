@@ -96,18 +96,33 @@ class MainHandlerTest {
 
     @Test
     fun testGetDepartures() {
-        val url = departureBoardFUrlFor("123").toString()
+        val url = departureBoardFUrlFor("1234").toString()
         val data = setLoadFileAndSetClockFromIt("kista.json", fakeClock)
         fakeLoader.putFakeResponse(url, data)
 
+        val stop = StopPosition(
+            "1234", "SuperStop", 1.0, 2.0
+        )
+        stop.persistToDb(connection)
+        assertThat(stop.maybeUpdateDepartures(connection, listOf(newDeparture("999 Kista")
+            // A different operator!
+            .setOperator(Ng.ResRobotOperatorEnum.VY_NATTAG)
+            .build())))
+            .isEqualTo(1)
+
         val req = RequestData.newBuilder()
-            .setStopDataRequest(StopDataRequest.newBuilder().setSite(SiteId.newBuilder().setStrSiteId("123")))
+            .setStopDataRequest(StopDataRequest.newBuilder().setSite(SiteId.newBuilder().setStrSiteId("1234")))
             .build()
 
         val res = mainHandler.handleRequest(req)
 
-        assertThat(res.allDepaturesResponse.depatureDataCount).isEqualTo(10)
-        assertThat(res.operatorConfigList).isNotEmpty()
+        val expectedSize = 11
+        assertThat(res.allDepaturesResponse.depatureDataCount).isEqualTo(expectedSize)
+        // Was sorted last =)
+        assertThat(res.allDepaturesResponse.depatureDataList[expectedSize - 1].canonicalName).isEqualTo("999 Kista")
+        assertThat(res.allDepaturesResponse.stopData.canonicalName).isEqualTo("SuperStop")
+        assertThat(res.operatorConfigCount).isEqualTo(2)
+
 
         val slOperator = res.operatorConfigList.find { it.operator == Ng.ResRobotOperatorEnum.SL }
         assertThat(slOperator).isNotNull()

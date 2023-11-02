@@ -8,6 +8,7 @@ import departures.DepartureData
 import departures.fromJsonToResRobotData
 import net.HttpBytesLoader
 import net.HttpLoader
+import se.locutus.proto.Ng
 import java.net.URI
 import java.sql.Connection
 import java.sql.DriverManager
@@ -23,6 +24,15 @@ fun setLoadFileAndSetClockFromIt(file : String, clock : TestDbModule.FakeClock) 
     // Set time to first departure time.
     clock.timeInstant = baseDep.departureTime.toInstant()
     return depFile
+}
+
+fun newDeparture(name : String) : Ng.DepartureData.Builder {
+    return Ng.DepartureData.newBuilder()
+        .setCanonicalName(name)
+        .setColor(123)
+        .setGroupOfLineId(23)
+        .setTrafficType(Ng.NgTrafficType.METRO)
+        .setDirectionId(2)
 }
 
 @Module

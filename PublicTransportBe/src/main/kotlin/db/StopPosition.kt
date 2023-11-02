@@ -112,6 +112,7 @@ class StopPosition(val sid : String) {
             departureMap = getAllDepartures(connection).toMutableMap()
         }
 
+        // TODO: Check equality here?
         val filteredList = departures.filter { it ->  !departureMap.containsKey(it.canonicalName) }
         var added = 0
         for (departure in filteredList) {

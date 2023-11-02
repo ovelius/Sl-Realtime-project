@@ -150,14 +150,14 @@ class StopPositionTest {
 
         stop.persistToDb(db.getConnection())
 
-        assertThat(stop.maybeUpdateDepartures(db.getConnection(), listOf(newDeparture("123 Kista"))))
+        assertThat(stop.maybeUpdateDepartures(db.getConnection(), listOf(newDeparture("123 Kista").build())))
             .isEqualTo(1)
         // Not stored again.
-        assertThat(stop.maybeUpdateDepartures(db.getConnection(), listOf(newDeparture("123 Kista"))))
+        assertThat(stop.maybeUpdateDepartures(db.getConnection(), listOf(newDeparture("123 Kista").build())))
             .isEqualTo(0)
 
-        assertThat(stop.maybeUpdateDepartures(db.getConnection(), listOf(newDeparture("123 Akalla"),
-                newDeparture("1234 BBB"))))
+        assertThat(stop.maybeUpdateDepartures(db.getConnection(), listOf(newDeparture("123 Akalla").build(),
+                newDeparture("1234 BBB").build())))
             .isEqualTo(2)
 
         val stop2 = StopPosition(
@@ -165,25 +165,16 @@ class StopPositionTest {
         )
 
         assertThat(stop2.getAllDepartures(db.getConnection())).isEqualTo(mapOf(
-            "123 Kista" to newDeparture("123 Kista"),
-            "123 Akalla" to newDeparture("123 Akalla"),
-            "1234 BBB" to newDeparture("1234 BBB")
+            "123 Kista" to newDeparture("123 Kista").build(),
+            "123 Akalla" to newDeparture("123 Akalla").build(),
+            "1234 BBB" to newDeparture("1234 BBB").build()
         ))
         // Is cached.
         assertThat(stop2.inMemoryDepartures).isEqualTo(mapOf(
-            "123 Kista" to newDeparture("123 Kista"),
-            "123 Akalla" to newDeparture("123 Akalla"),
-            "1234 BBB" to newDeparture("1234 BBB")
+            "123 Kista" to newDeparture("123 Kista").build(),
+            "123 Akalla" to newDeparture("123 Akalla").build(),
+            "1234 BBB" to newDeparture("1234 BBB").build()
         ))
     }
 
-    fun newDeparture(name : String) : DepartureData {
-        return DepartureData.newBuilder()
-            .setCanonicalName(name)
-            .setColor(123)
-            .setGroupOfLineId(23)
-            .setTrafficType(Ng.NgTrafficType.METRO)
-            .setDirectionId(2)
-            .build()
-    }
 }

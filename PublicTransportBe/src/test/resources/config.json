@@ -10,6 +10,7 @@
     }
   },
   "operator_config": [
-    {"operator":"SL", "favicon_url":"https://afde-slweb-prod-axgjc2gedaepaveg.z01.azurefd.net/frontend/2.8/favicon-32x32.png"}
+    {"operator":"SL", "favicon_url":"https://afde-slweb-prod-axgjc2gedaepaveg.z01.azurefd.net/frontend/2.8/favicon-32x32.png"},
+	{operator:"VY_NATTAG", "favicon_url":"https://www.vy.se/images/favicon.png"}
   ]
 }

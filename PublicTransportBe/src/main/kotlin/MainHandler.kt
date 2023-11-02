@@ -1,4 +1,3 @@
-import com.google.common.base.Predicates
 import com.google.common.base.Ticker
 import com.google.common.cache.Cache
 import com.google.common.cache.CacheBuilder
@@ -14,7 +13,6 @@ import net.HttpLoader
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.OperatorConfig
 import se.locutus.proto.Ng.ResponseData
-import se.locutus.proto.Ng.StopData
 import se.locutus.proto.Ng.WidgetLoadResponseData
 import se.locutus.reportException
 import se.locutus.reportStat
@@ -120,6 +118,19 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         return result
     }
 
+    private fun getStopPositionFromCacheOrDb(sid : String) : StopPosition? {
+        val fromCache =  positionCache.getIfPresent(sid)
+        if (fromCache != null) {
+            return fromCache
+        }
+        val fromDb = StopPosition(sid, connectionProvider.get())
+        if (fromDb.persisted) {
+            positionCache.put(sid, fromDb)
+            return fromDb
+        }
+        return null
+    }
+
     private fun handleSetStopMetaData(request : Ng.SetDepartureMetaData) {
         check(request.hasDepartureData()) { "Missing departureData? Was $request" }
 
@@ -141,25 +152,41 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         val departures = departureCache.get(request.site, cacheExpiredPredicate)
 
         if (!filterPredicate.isInitialized()) {
-            val fromCache =  positionCache.getIfPresent(site)
+            val stopData =  getStopPositionFromCacheOrDb(site)
             val allDep = response.allDepaturesResponseBuilder
-            if (fromCache?.persisted == true) {
-                // TODO: Handle if not in cache?
-                allDep.setStopData(fromCache.toStopData())
-            }
             val addedSet = mutableSetOf<String>()
+            val addedOperatorsSet = mutableSetOf<Ng.ResRobotOperatorEnum>()
+            val departureList = mutableListOf<Ng.DepartureData>()
+
             for (dep in departures.departures) {
+                val data = dep.toDepartureData(metaDataCache)
+                departureList.add(data)
+            }
+
+            if (stopData != null) {
+                allDep.setStopData(stopData.toStopData())
+                for (dep in stopData.getAllDepartures(connectionProvider.get())) {
+                    departureList.add(dep.value)
+                }
+            }
+
+            departureList.sortBy { it.canonicalName }
+
+            for (dep in departureList) {
                 val name = dep.getCanonicalName()
                 if (addedSet.contains(name)) {
                     continue
                 }
-                val operator = configProvider.operatorConfigs[dep.operatorEnum]
+                val operator = configProvider.operatorConfigs[dep.operator]
                 if (operator != null) {
-                    response.addOperatorConfig(validateAndLoadOperatorConfig(operator))
+                    if (!addedOperatorsSet.contains(operator.operator)) {
+                        response.addOperatorConfig(validateAndLoadOperatorConfig(operator))
+                        addedOperatorsSet.add(operator.operator)
+                    }
                 } else {
-                    reportStat("missing_operator_config_${dep.operatorEnum}")
+                    reportStat("missing_operator_config_${dep.operator}")
                 }
-                allDep.addDepatureData(dep.toDepartureData(metaDataCache))
+                allDep.addDepatureData(dep)
                 addedSet.add(name)
             }
             return
