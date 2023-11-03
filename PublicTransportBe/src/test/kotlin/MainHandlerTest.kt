@@ -6,6 +6,7 @@ import departures.*
 import org.assertj.core.api.Assertions.assertThat
 import se.locutus.getAllStats
 import se.locutus.proto.Ng
+import se.locutus.proto.Ng.LineFilter
 import se.locutus.proto.Ng.PingRequestResponse
 import se.locutus.proto.Ng.RequestData
 import se.locutus.proto.Ng.RequestHeader
@@ -159,10 +160,10 @@ class MainHandlerTest {
                 .setDeparturesFilter(Ng.DeparturesFilter.newBuilder()
                     .addDepartures("61 Moa Martinsons torg"))
                 .addLineFilter(Ng.LineFilter.newBuilder()
-                    .setGroupOfLineId("1275001900001".hashCode())
+                    .setGroupOfLineId("19".hashCode())
                     .setDirectionId(2))
                 .addLineFilter(Ng.LineFilter.newBuilder()
-                    .setGroupOfLineId("1275001900001".hashCode())
+                    .setGroupOfLineId("19".hashCode())
                     .setDirectionId(1))
                 .setSite(SiteId.newBuilder().setStrSiteId("123")))
             .build()
@@ -180,6 +181,31 @@ class MainHandlerTest {
 
 
         assertThat(mainHandler.metaDataCache.size()).isEqualTo(4)
+    }
+
+    @Test
+    fun testGetLegacyMetroResponseData() {
+        val url = departureBoardFUrlFor("111").toString()
+        val data = setLoadFileAndSetClockFromIt("fridhemsplan.json", fakeClock)
+        fakeLoader.putFakeResponse(url, data)
+
+        val req = RequestData.newBuilder()
+            .setStopDataRequest(
+                StopDataRequest.newBuilder()
+                    .addLineFilter(LineFilter.newBuilder().setGroupOfLineId(-477668346).setDirectionId(1))
+              .setSite(SiteId.newBuilder().setStrSiteId("111")))
+            .build()
+
+        val res = mainHandler.handleRequest(req)
+
+        var expectedLoadResponse = WidgetLoadResponseData.newBuilder()
+            .setLine1("11 Akalla")
+            .setLine2("10 Hjulsta 7 min,  11 Akalla 12 min,  10 Hjulsta 17 min,  11 Akalla 22 min")
+            .setMinutes("3 min")
+            .setTrafficType(Ng.NgTrafficType.METRO)
+            .build()
+
+        assertThat(res.loadResponse).isEqualTo(expectedLoadResponse)
     }
 
     @Test

@@ -36,7 +36,7 @@ class DepartureDataTest {
 
         assertThat(departure).isEqualTo( Ng.DepartureData.newBuilder()
             .setCanonicalName("179 Sollentuna station")
-            .setGroupOfLineId(679587727)
+            .setGroupOfLineId("179".hashCode())
             .setColor(123)
             .setDirectionId(1)
             .setTrafficType(Ng.NgTrafficType.BUS)

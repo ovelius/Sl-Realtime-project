@@ -70,7 +70,7 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
     }
 
     fun getLineId() : Int {
-        return lineId.toIntOrNull() ?: lineId.hashCode()
+        return lineNumber.hashCode()
     }
 
     fun getDirectionId() : Int {
