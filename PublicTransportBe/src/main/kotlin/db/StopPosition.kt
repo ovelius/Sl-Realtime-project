@@ -2,6 +2,7 @@ package db
 
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.DepartureData
+import se.locutus.proto.Ng.NgTrafficType
 import se.locutus.proto.Ng.SiteId
 import se.locutus.proto.Ng.StopData
 import java.sql.Connection
@@ -32,6 +33,7 @@ class StopPosition(val sid : String) {
         val INSERT =
             "INSERT INTO stop_position (sid,name,lng,lat,trafficTypes) VALUES (?,?,?,?,?);"
         val UPDATE = "UPDATE stop_position SET name = ?, lng = ?, lat = ?, trafficTypes = ? WHERE sid = ?";
+        const val META_STOP_BIT = 24
     }
 
     var name = ""
@@ -71,10 +73,30 @@ class StopPosition(val sid : String) {
         this.trafficTypes = this.trafficTypes or  (1 shl shiftNumber)
     }
 
+    fun setMetaStop() {
+        this.trafficTypes = this.trafficTypes or  (1 shl META_STOP_BIT)
+    }
+
+    fun isMetaStop() : Boolean {
+        val trafficMask = (1 shl META_STOP_BIT)
+        return this.trafficTypes and trafficMask == trafficMask
+    }
+
     fun hasTrafficType(trafficType: Ng.NgTrafficType) : Boolean {
         val shiftNumber = trafficType.number - 1
         val trafficMask = (1 shl shiftNumber)
         return this.trafficTypes and trafficMask == trafficMask
+    }
+
+    fun listAllTrafficTypes() : Set<Ng.NgTrafficType> {
+        val set = mutableSetOf<NgTrafficType>()
+        for (type in Ng.NgTrafficType.entries) {
+            if (type == Ng.NgTrafficType.UNRECOGNIZED || type == NgTrafficType.UNKNOWN_TRAFFIC_TYPE) continue
+            if (hasTrafficType(type)) {
+                set.add(type)
+            }
+        }
+        return set
     }
 
     fun persistToDb(connection: Connection) {
@@ -172,9 +194,12 @@ class StopPosition(val sid : String) {
 
     fun toStopData() : StopData {
         val display = if (name.contains("(")) name.substring(0, name.indexOf("(")) else name
+
         return StopData.newBuilder()
+            .addAllTrafficType(listAllTrafficTypes())
             .setLng(lng)
             .setLat(lat)
+            .setMetaStop(isMetaStop())
             .setCanonicalName(name)
             .setDisplayName(display)
             .setSite(SiteId.newBuilder().setStrSiteId(sid))

@@ -13,7 +13,9 @@ import net.HttpLoader
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.OperatorConfig
 import se.locutus.proto.Ng.ResponseData
+import se.locutus.proto.Ng.SiteId
 import se.locutus.proto.Ng.WidgetLoadResponseData
+import se.locutus.proto.siteId
 import se.locutus.reportException
 import se.locutus.reportStat
 import java.net.URI
@@ -144,15 +146,21 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
     }
 
     private fun handleStopLoadData(request : Ng.StopDataRequest, response : ResponseData.Builder) {
-        val site = request.site.strSiteId
-        check(site.isNotEmpty()) { "Missing SiteId!" }
+        var site = request.site
+        if (site.strSiteId.isEmpty() && request.siteId != 0L) {
+            val legacySite = request.siteId
+            reportStat("LegacySiteHandled_$legacySite")
+            val newSite = configProvider.legacyMapping(legacySite)
+            site = SiteId.newBuilder().setStrSiteId(newSite).build()
+        }
+        check(site.strSiteId.isNotEmpty()) { "Missing SiteId!" }
 
         val filterPredicate = FilterPredicate(request)
         val cacheExpiredPredicate = CacheExpiredPredicate(configProvider, clock, filterPredicate)
-        val departures = departureCache.get(request.site, cacheExpiredPredicate)
+        val departures = departureCache.get(site, cacheExpiredPredicate)
 
         if (!filterPredicate.isInitialized()) {
-            val stopData =  getStopPositionFromCacheOrDb(site)
+            val stopData =  getStopPositionFromCacheOrDb(site.strSiteId)
             val allDep = response.allDepaturesResponseBuilder
             val addedSet = mutableSetOf<String>()
             val addedOperatorsSet = mutableSetOf<Ng.ResRobotOperatorEnum>()

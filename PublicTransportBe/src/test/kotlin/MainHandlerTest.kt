@@ -6,6 +6,7 @@ import departures.*
 import org.assertj.core.api.Assertions.assertThat
 import se.locutus.getAllStats
 import se.locutus.proto.Ng
+import se.locutus.proto.Ng.DeparturesFilter
 import se.locutus.proto.Ng.LineFilter
 import se.locutus.proto.Ng.PingRequestResponse
 import se.locutus.proto.Ng.RequestData
@@ -87,6 +88,7 @@ class MainHandlerTest {
 
         assertThat(fakeLoader.requests).isEqualTo(mapOf(url to 1))
         assertThat(res.stopSearchResponse.stopDataCount).isEqualTo(10)
+        assertThat(res.stopSearchResponse.stopDataList[0].trafficTypeCount).isEqualTo(4)
 
         for (stop in res.stopSearchResponse.stopDataList) {
             val loadStop = StopPosition(stop.site.strSiteId, connection)
@@ -127,6 +129,37 @@ class MainHandlerTest {
 
         val slOperator = res.operatorConfigList.find { it.operator == Ng.ResRobotOperatorEnum.SL }
         assertThat(slOperator).isNotNull()
+    }
+
+    @Test
+    fun testGetDeparturesLegacy() {
+        val url = departureBoardFUrlFor("740012883").toString()
+        val data = setLoadFileAndSetClockFromIt("kista.json", fakeClock)
+        fakeLoader.putFakeResponse(url, data)
+
+        val stop = StopPosition(
+            "1234", "SuperStop", 1.0, 2.0
+        )
+        stop.persistToDb(connection)
+
+        val req = RequestData.newBuilder()
+            .setStopDataRequest(
+                StopDataRequest.newBuilder()
+                     .addLineFilter(LineFilter.newBuilder().setGroupOfLineId(-477668346).setDirectionId(1))
+                    .setSiteId(9302))
+            .build()
+
+
+        val res = mainHandler.handleRequest(req)
+
+        var expectedLoadResponse = WidgetLoadResponseData.newBuilder()
+            .setLine1("11 Akalla")
+            .setLine2("11 Akalla 29 min,  11 Akalla 44 min.,  11 Akalla 59 min.")
+            .setMinutes("14 min")
+            .setTrafficType(Ng.NgTrafficType.METRO)
+            .build()
+
+        assertThat(res.loadResponse).isEqualTo(expectedLoadResponse)
     }
 
     @Test

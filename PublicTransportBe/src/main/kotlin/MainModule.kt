@@ -2,12 +2,12 @@ import com.google.common.base.Ticker
 import com.google.protobuf.util.JsonFormat
 import dagger.Module
 import dagger.Provides
+import org.apache.lucene.util.SloppyMath
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.OperatorConfig
 import se.locutus.proto.Ng.ResRobotOperatorEnum
 import java.time.Clock
 import java.time.Duration
-import java.util.concurrent.atomic.AtomicReference
 
 fun configFromResourceFile() : Ng.ServerSideConfig {
     val fileData = MainModule::class.java.getResource("config.json")!!.readText(Charsets.UTF_8)
@@ -15,6 +15,14 @@ fun configFromResourceFile() : Ng.ServerSideConfig {
     JsonFormat.parser().merge(fileData, newConfig)
     return newConfig.build()
 }
+
+fun calculateDistanceInMeters(
+    lat1: Double, long1: Double, lat2: Double,
+    long2: Double
+): Double {
+    return SloppyMath.haversinMeters(lat1, long1, lat2, long2)
+}
+
 class ConfigProvider (private var config : Ng.ServerSideConfig = configFromResourceFile()) {
     var operatorConfigs : Map<ResRobotOperatorEnum, OperatorConfig> = mapOf()
         private set
@@ -50,6 +58,10 @@ class ConfigProvider (private var config : Ng.ServerSideConfig = configFromResou
             return value.strValue
         }
         return default
+    }
+
+    fun legacyMapping(sid : Long) : String? {
+        return config.legacyStopMappingMap[sid]
     }
 }
 

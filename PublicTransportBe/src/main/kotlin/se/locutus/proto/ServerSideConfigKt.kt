@@ -215,6 +215,91 @@ public object ServerSideConfigKt {
       _builder.clearOperatorConfig()
     }
 
+
+    /**
+     * An uninstantiable, behaviorless type to represent the field in
+     * generics.
+     */
+    @kotlin.OptIn(com.google.protobuf.kotlin.OnlyForUseByGeneratedProtoCode::class)
+    public class LegacyStopMappingProxy private constructor() : com.google.protobuf.kotlin.DslProxy()
+    /**
+     * ```
+     * Map SID to siteString.
+     * ```
+     *
+     * `map<int64, string> legacy_stop_mapping = 3;`
+     */
+     public val legacyStopMapping: com.google.protobuf.kotlin.DslMap<kotlin.Long, kotlin.String, LegacyStopMappingProxy>
+      @kotlin.jvm.JvmSynthetic
+      @JvmName("getLegacyStopMappingMap")
+      get() = com.google.protobuf.kotlin.DslMap(
+        _builder.getLegacyStopMappingMap()
+      )
+    /**
+     * ```
+     * Map SID to siteString.
+     * ```
+     *
+     * `map<int64, string> legacy_stop_mapping = 3;`
+     */
+    @JvmName("putLegacyStopMapping")
+    public fun com.google.protobuf.kotlin.DslMap<kotlin.Long, kotlin.String, LegacyStopMappingProxy>
+      .put(key: kotlin.Long, value: kotlin.String) {
+         _builder.putLegacyStopMapping(key, value)
+       }
+    /**
+     * ```
+     * Map SID to siteString.
+     * ```
+     *
+     * `map<int64, string> legacy_stop_mapping = 3;`
+     */
+    @kotlin.jvm.JvmSynthetic
+    @JvmName("setLegacyStopMapping")
+    @Suppress("NOTHING_TO_INLINE")
+    public inline operator fun com.google.protobuf.kotlin.DslMap<kotlin.Long, kotlin.String, LegacyStopMappingProxy>
+      .set(key: kotlin.Long, value: kotlin.String) {
+         put(key, value)
+       }
+    /**
+     * ```
+     * Map SID to siteString.
+     * ```
+     *
+     * `map<int64, string> legacy_stop_mapping = 3;`
+     */
+    @kotlin.jvm.JvmSynthetic
+    @JvmName("removeLegacyStopMapping")
+    public fun com.google.protobuf.kotlin.DslMap<kotlin.Long, kotlin.String, LegacyStopMappingProxy>
+      .remove(key: kotlin.Long) {
+         _builder.removeLegacyStopMapping(key)
+       }
+    /**
+     * ```
+     * Map SID to siteString.
+     * ```
+     *
+     * `map<int64, string> legacy_stop_mapping = 3;`
+     */
+    @kotlin.jvm.JvmSynthetic
+    @JvmName("putAllLegacyStopMapping")
+    public fun com.google.protobuf.kotlin.DslMap<kotlin.Long, kotlin.String, LegacyStopMappingProxy>
+      .putAll(map: kotlin.collections.Map<kotlin.Long, kotlin.String>) {
+         _builder.putAllLegacyStopMapping(map)
+       }
+    /**
+     * ```
+     * Map SID to siteString.
+     * ```
+     *
+     * `map<int64, string> legacy_stop_mapping = 3;`
+     */
+    @kotlin.jvm.JvmSynthetic
+    @JvmName("clearLegacyStopMapping")
+    public fun com.google.protobuf.kotlin.DslMap<kotlin.Long, kotlin.String, LegacyStopMappingProxy>
+      .clear() {
+         _builder.clearLegacyStopMapping()
+       }
   }
 }
 @kotlin.jvm.JvmSynthetic

@@ -31,6 +31,7 @@ dependencies {
     testImplementation("org.mockito.kotlin:mockito-kotlin:3.2.0")
     implementation("org.apache.httpcomponents:httpclient:4.5.14")
     implementation("jakarta.servlet:jakarta.servlet-api:5.0.0")
+    implementation("org.apache.lucene:lucene-spatial:8.4.1")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.6.0")
     kapt("com.google.dagger:dagger-compiler:2.48.1")
     kaptTest("com.google.dagger:dagger-compiler:2.48.1")

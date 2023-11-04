@@ -1,39 +1,102 @@
 import com.google.protobuf.util.JsonFormat
+import db.StopPosition
+import departures.*
 import se.locutus.proto.Ng
+import se.locutus.proto.Ng.RequestData
 import se.locutus.proto.Ng.ServerSideConfig
+import se.locutus.proto.Ng.StopData
 import se.locutus.proto.Ng.TrafficMetaData
+import java.sql.Connection
+import java.sql.DriverManager
+import java.sql.ResultSet
 import java.text.SimpleDateFormat
 import java.time.Clock
 import java.time.Instant
 import java.time.ZoneId
 import java.util.*
+import kotlin.math.ln
 
+fun  stopSearch(q : String) : RequestData {
+    return Ng.RequestData.newBuilder()
+        .setStopSearchRequest(Ng.StopSearchRequest.newBuilder().setQuery(q))
+        .build()
+}
+
+fun realConnection() : Connection {
+    val jdbcUrl = "jdbc:mysql://anka.locutus.se:3307/sl"
+     return DriverManager
+        .getConnection(jdbcUrl, "slrealtime", "keytronic")
+}
+
+fun prepTables(connection: Connection) {
+    connection.createStatement().executeUpdate(StopPosition.CREATE_TABLE)
+    connection.createStatement().executeUpdate(StopPosition.CREATE_INDEX)
+    connection.createStatement().executeUpdate(StopPosition.CREATE_DEPATURE_TABLE)
+}
+
+
+
+
+val red = "\u001b[31m"
+val reset = "\u001b[0m"
+
+
+fun main3(args: Array<String>) {
+    println("Name ${sanitizeName("Rinkeby T-bana (Stockholm kn)")}")
+}
 
 fun main(args: Array<String>) {
-    println("Hello World!")
-
-    // Try adding program arguments via Run/Debug configuration.
-    // Learn more about running applications: https://www.jetbrains.com/help/idea/running-applications.html.
-    println("Program arguments: ${args.joinToString()}")
-
+    val config = ConfigProvider()
     val p : MainComponent = DaggerMainComponent.create()
+    val handler = p.getMainHandler()
+    prepTables(p.getConnection())
 
-    println("Hello :!")
+    val connection = realConnection()
+    val st = connection.prepareStatement("SELECT * FROM position LIMIT 99999")
+    val rs = st.executeQuery()
 
-    val config = ServerSideConfig.newBuilder()
-        .putVariableSettings("variable", Ng.VariableSetting.newBuilder().setIntValue(2).setStrValue("asd").build())
-        .putVariableSettings("variable2", Ng.VariableSetting.newBuilder().setIntValue(22).setStrValue("asd").build())
-        .build()
+    val mapStops = mutableMapOf<Long, String>()
+    var count = 0
+    var handled = 0;
+
+    while (rs.next()) {
+        val legacy = LegacyStop(rs)
+
+        val existing = config.legacyMapping(legacy.sid)
+        if (existing != null) {
+            //print(".") // already mapped =)
+            continue
+        }
+
+        // Check only subway...
+        if (!hasLegacyTrafficType(Ng.NgTrafficType.METRO, legacy.trafficTypes)) {
+            print("!m")
+            continue
+        }
+        println()
+
+        if (count++ % 1 == 0) {
+            val req = stopSearch(sanitizeSearchQuery(legacy.name))
+            val res = handler.handleRequest(req)
+
+            val bestMatch = findBestMatch(legacy, res.stopSearchResponse.stopDataList)
 
 
-    val tz = TimeZone.getTimeZone("Europe/Stockholm")
-    val isoFormat = SimpleDateFormat("yyyy-MM-dd HH:mm").apply {
-        timeZone = tz
+            if (bestMatch.score < 1.0) {
+                println("$red FAILED to find match for ${legacy.sid} - ${legacy.cName} (best guess was $bestMatch) $reset")
+            } else {
+                println("Best match for ${legacy.cName} is $bestMatch")
+                mapStops[legacy.sid] = bestMatch.stopData.site.strSiteId
+            }
+
+            if (handled++ > 20) break
+        }
+        count++
     }
-    val d = isoFormat.parse("2023-10-31 20:10")
 
+    println("\nLooped $count stops, handled $handled")
 
-    println("Parsed ${d} ")
-
-
+    for (entry in mapStops) {
+        println("\"${entry.key}\": \"${entry.value}\",");
+    }
 }

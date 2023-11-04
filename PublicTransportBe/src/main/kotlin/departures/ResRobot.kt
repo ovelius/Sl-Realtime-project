@@ -16,7 +16,7 @@ fun departureBoardFUrlFor(sid : String) : URI {
 }
 
 fun stopSearchUrl(q : String) : URI {
-    return URI("https://api.resrobot.se/v2.1/location.name?input=$q&format=json&accessId=$API_KEY")
+    return URI("https://api.resrobot.se/v2.1/location.name?input=$q&maxNo=300&format=json&accessId=$API_KEY")
 }
 
 @Serializable
@@ -67,7 +67,13 @@ fun fromJsonToResRobotData(json : String) : ResRobotData {
 @Serializable
 data class ResRobotproductAtStop(val cls :  Int)
 @Serializable
-data class ResRobotStopLocation(val extId : String, val name: String, val lon : Double,val lat : Double,val productAtStop: List<ResRobotproductAtStop> )
+data class ResRobotStopLocation(val extId : String,
+                                val name: String,
+                                val lon : Double,
+                                val lat : Double,
+                                val meta: Boolean = false,
+                                val products: Int,
+                                val productAtStop: List<ResRobotproductAtStop> = listOf())
 
 @Serializable
 data class ResRobotStopLocationDelegate(val StopLocation :  ResRobotStopLocation? = null)
@@ -110,11 +116,13 @@ val trafficTypesClsCode = mapOf(
 )
 
 fun sanitizeDirection(direction : String) : String {
-    val indexOfSeparator = direction.indexOf(" (")
+    var new = direction
+    val indexOfSeparator = new.indexOf(" (")
     if (indexOfSeparator > 0) {
-        return direction.substring(0, indexOfSeparator)
+        new = new.substring(0, indexOfSeparator)
     }
-    return direction.trim()
+    new = replaceStrangeStrings(new)
+    return new.trim()
 }
 
 fun replaceStrangeStrings(str : String) : String {
@@ -133,6 +141,9 @@ fun createStopPositionFromResRobotData(data : ResRobotStopLocation) : StopPositi
             "Unmapped CLS traffic type ${product.cls}"
         }
         position.addTrafficType(type)
+    }
+    if (data.meta) {
+        position.setMetaStop()
     }
     return position
 }

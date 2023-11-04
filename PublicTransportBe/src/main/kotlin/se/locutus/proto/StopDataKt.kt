@@ -191,6 +191,124 @@ public object StopDataKt {
     public fun clearLng() {
       _builder.clearLng()
     }
+
+    /**
+     * An uninstantiable, behaviorless type to represent the field in
+     * generics.
+     */
+    @kotlin.OptIn(com.google.protobuf.kotlin.OnlyForUseByGeneratedProtoCode::class)
+    public class TrafficTypeProxy private constructor() : com.google.protobuf.kotlin.DslProxy()
+    /**
+     * ```
+     * What we know about traffic at this stop.
+     * ```
+     *
+     * `repeated .se.locutus.proto.NgTrafficType traffic_type = 7;`
+     */
+    public val trafficType: com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.NgTrafficType, TrafficTypeProxy>
+      @kotlin.jvm.JvmSynthetic
+      get() = com.google.protobuf.kotlin.DslList(
+        _builder.getTrafficTypeList()
+      )
+    /**
+     * ```
+     * What we know about traffic at this stop.
+     * ```
+     *
+     * `repeated .se.locutus.proto.NgTrafficType traffic_type = 7;`
+     * @param value The trafficType to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("addTrafficType")
+    public fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.NgTrafficType, TrafficTypeProxy>.add(value: se.locutus.proto.Ng.NgTrafficType) {
+      _builder.addTrafficType(value)
+    }/**
+     * ```
+     * What we know about traffic at this stop.
+     * ```
+     *
+     * `repeated .se.locutus.proto.NgTrafficType traffic_type = 7;`
+     * @param value The trafficType to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("plusAssignTrafficType")
+    @Suppress("NOTHING_TO_INLINE")
+    public inline operator fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.NgTrafficType, TrafficTypeProxy>.plusAssign(value: se.locutus.proto.Ng.NgTrafficType) {
+      add(value)
+    }/**
+     * ```
+     * What we know about traffic at this stop.
+     * ```
+     *
+     * `repeated .se.locutus.proto.NgTrafficType traffic_type = 7;`
+     * @param values The trafficType to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("addAllTrafficType")
+    public fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.NgTrafficType, TrafficTypeProxy>.addAll(values: kotlin.collections.Iterable<se.locutus.proto.Ng.NgTrafficType>) {
+      _builder.addAllTrafficType(values)
+    }/**
+     * ```
+     * What we know about traffic at this stop.
+     * ```
+     *
+     * `repeated .se.locutus.proto.NgTrafficType traffic_type = 7;`
+     * @param values The trafficType to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("plusAssignAllTrafficType")
+    @Suppress("NOTHING_TO_INLINE")
+    public inline operator fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.NgTrafficType, TrafficTypeProxy>.plusAssign(values: kotlin.collections.Iterable<se.locutus.proto.Ng.NgTrafficType>) {
+      addAll(values)
+    }/**
+     * ```
+     * What we know about traffic at this stop.
+     * ```
+     *
+     * `repeated .se.locutus.proto.NgTrafficType traffic_type = 7;`
+     * @param index The index to set the value at.
+     * @param value The trafficType to set.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("setTrafficType")
+    public operator fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.NgTrafficType, TrafficTypeProxy>.set(index: kotlin.Int, value: se.locutus.proto.Ng.NgTrafficType) {
+      _builder.setTrafficType(index, value)
+    }/**
+     * ```
+     * What we know about traffic at this stop.
+     * ```
+     *
+     * `repeated .se.locutus.proto.NgTrafficType traffic_type = 7;`
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("clearTrafficType")
+    public fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.NgTrafficType, TrafficTypeProxy>.clear() {
+      _builder.clearTrafficType()
+    }
+    /**
+     * ```
+     * Combined stop?
+     * ```
+     *
+     * `bool meta_stop = 8;`
+     */
+    public var metaStop: kotlin.Boolean
+      @JvmName("getMetaStop")
+      get() = _builder.getMetaStop()
+      @JvmName("setMetaStop")
+      set(value) {
+        _builder.setMetaStop(value)
+      }
+    /**
+     * ```
+     * Combined stop?
+     * ```
+     *
+     * `bool meta_stop = 8;`
+     */
+    public fun clearMetaStop() {
+      _builder.clearMetaStop()
+    }
   }
 }
 @kotlin.jvm.JvmSynthetic

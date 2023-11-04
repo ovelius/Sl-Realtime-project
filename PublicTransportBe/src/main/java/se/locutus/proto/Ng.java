@@ -369,6 +369,10 @@ public final class Ng {
      */
     BAS4YOU(327),
     /**
+     * <code>ORESUNDSLINJEN = 370;</code>
+     */
+    ORESUNDSLINJEN(370),
+    /**
      * <code>SNALLTAGET = 380;</code>
      */
     SNALLTAGET(380),
@@ -476,6 +480,10 @@ public final class Ng {
      */
     public static final int BAS4YOU_VALUE = 327;
     /**
+     * <code>ORESUNDSLINJEN = 370;</code>
+     */
+    public static final int ORESUNDSLINJEN_VALUE = 370;
+    /**
      * <code>SNALLTAGET = 380;</code>
      */
     public static final int SNALLTAGET_VALUE = 380;
@@ -542,6 +550,7 @@ public final class Ng {
         case 317: return VARMLANDSTRAFIK_TRAIN;
         case 324: return FLIXTRAIN;
         case 327: return BAS4YOU;
+        case 370: return ORESUNDSLINJEN;
         case 380: return SNALLTAGET;
         case 512: return VY_NATTAG;
         case 601: return KARLSTADSBUSS;
@@ -13671,6 +13680,65 @@ public final class Ng {
      * @return The lng.
      */
     double getLng();
+
+    /**
+     * <pre>
+     * What we know about traffic at this stop.
+     * </pre>
+     *
+     * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+     * @return A list containing the trafficType.
+     */
+    java.util.List<se.locutus.proto.Ng.NgTrafficType> getTrafficTypeList();
+    /**
+     * <pre>
+     * What we know about traffic at this stop.
+     * </pre>
+     *
+     * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+     * @return The count of trafficType.
+     */
+    int getTrafficTypeCount();
+    /**
+     * <pre>
+     * What we know about traffic at this stop.
+     * </pre>
+     *
+     * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+     * @param index The index of the element to return.
+     * @return The trafficType at the given index.
+     */
+    se.locutus.proto.Ng.NgTrafficType getTrafficType(int index);
+    /**
+     * <pre>
+     * What we know about traffic at this stop.
+     * </pre>
+     *
+     * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+     * @return A list containing the enum numeric values on the wire for trafficType.
+     */
+    java.util.List<java.lang.Integer>
+    getTrafficTypeValueList();
+    /**
+     * <pre>
+     * What we know about traffic at this stop.
+     * </pre>
+     *
+     * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+     * @param index The index of the value to return.
+     * @return The enum numeric value on the wire of trafficType at the given index.
+     */
+    int getTrafficTypeValue(int index);
+
+    /**
+     * <pre>
+     * Combined stop?
+     * </pre>
+     *
+     * <code>bool meta_stop = 8;</code>
+     * @return The metaStop.
+     */
+    boolean getMetaStop();
   }
   /**
    * <pre>
@@ -13691,6 +13759,7 @@ public final class Ng {
     private StopData() {
       canonicalName_ = "";
       displayName_ = "";
+      trafficType_ = java.util.Collections.emptyList();
     }
 
     @java.lang.Override
@@ -13891,6 +13960,99 @@ public final class Ng {
       return lng_;
     }
 
+    public static final int TRAFFIC_TYPE_FIELD_NUMBER = 7;
+    @SuppressWarnings("serial")
+    private java.util.List<java.lang.Integer> trafficType_;
+    private static final com.google.protobuf.Internal.ListAdapter.Converter<
+        java.lang.Integer, se.locutus.proto.Ng.NgTrafficType> trafficType_converter_ =
+            new com.google.protobuf.Internal.ListAdapter.Converter<
+                java.lang.Integer, se.locutus.proto.Ng.NgTrafficType>() {
+              public se.locutus.proto.Ng.NgTrafficType convert(java.lang.Integer from) {
+                se.locutus.proto.Ng.NgTrafficType result = se.locutus.proto.Ng.NgTrafficType.forNumber(from);
+                return result == null ? se.locutus.proto.Ng.NgTrafficType.UNRECOGNIZED : result;
+              }
+            };
+    /**
+     * <pre>
+     * What we know about traffic at this stop.
+     * </pre>
+     *
+     * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+     * @return A list containing the trafficType.
+     */
+    @java.lang.Override
+    public java.util.List<se.locutus.proto.Ng.NgTrafficType> getTrafficTypeList() {
+      return new com.google.protobuf.Internal.ListAdapter<
+          java.lang.Integer, se.locutus.proto.Ng.NgTrafficType>(trafficType_, trafficType_converter_);
+    }
+    /**
+     * <pre>
+     * What we know about traffic at this stop.
+     * </pre>
+     *
+     * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+     * @return The count of trafficType.
+     */
+    @java.lang.Override
+    public int getTrafficTypeCount() {
+      return trafficType_.size();
+    }
+    /**
+     * <pre>
+     * What we know about traffic at this stop.
+     * </pre>
+     *
+     * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+     * @param index The index of the element to return.
+     * @return The trafficType at the given index.
+     */
+    @java.lang.Override
+    public se.locutus.proto.Ng.NgTrafficType getTrafficType(int index) {
+      return trafficType_converter_.convert(trafficType_.get(index));
+    }
+    /**
+     * <pre>
+     * What we know about traffic at this stop.
+     * </pre>
+     *
+     * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+     * @return A list containing the enum numeric values on the wire for trafficType.
+     */
+    @java.lang.Override
+    public java.util.List<java.lang.Integer>
+    getTrafficTypeValueList() {
+      return trafficType_;
+    }
+    /**
+     * <pre>
+     * What we know about traffic at this stop.
+     * </pre>
+     *
+     * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+     * @param index The index of the value to return.
+     * @return The enum numeric value on the wire of trafficType at the given index.
+     */
+    @java.lang.Override
+    public int getTrafficTypeValue(int index) {
+      return trafficType_.get(index);
+    }
+    private int trafficTypeMemoizedSerializedSize;
+
+    public static final int META_STOP_FIELD_NUMBER = 8;
+    private boolean metaStop_ = false;
+    /**
+     * <pre>
+     * Combined stop?
+     * </pre>
+     *
+     * <code>bool meta_stop = 8;</code>
+     * @return The metaStop.
+     */
+    @java.lang.Override
+    public boolean getMetaStop() {
+      return metaStop_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -13905,6 +14067,7 @@ public final class Ng {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
+      getSerializedSize();
       if (siteId_ != 0L) {
         output.writeInt64(1, siteId_);
       }
@@ -13922,6 +14085,16 @@ public final class Ng {
       }
       if (((bitField0_ & 0x00000001) != 0)) {
         output.writeMessage(6, getSite());
+      }
+      if (getTrafficTypeList().size() > 0) {
+        output.writeUInt32NoTag(58);
+        output.writeUInt32NoTag(trafficTypeMemoizedSerializedSize);
+      }
+      for (int i = 0; i < trafficType_.size(); i++) {
+        output.writeEnumNoTag(trafficType_.get(i));
+      }
+      if (metaStop_ != false) {
+        output.writeBool(8, metaStop_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -13953,6 +14126,22 @@ public final class Ng {
       if (((bitField0_ & 0x00000001) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(6, getSite());
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < trafficType_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeEnumSizeNoTag(trafficType_.get(i));
+        }
+        size += dataSize;
+        if (!getTrafficTypeList().isEmpty()) {  size += 1;
+          size += com.google.protobuf.CodedOutputStream
+            .computeUInt32SizeNoTag(dataSize);
+        }trafficTypeMemoizedSerializedSize = dataSize;
+      }
+      if (metaStop_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(8, metaStop_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -13986,6 +14175,9 @@ public final class Ng {
       if (java.lang.Double.doubleToLongBits(getLng())
           != java.lang.Double.doubleToLongBits(
               other.getLng())) return false;
+      if (!trafficType_.equals(other.trafficType_)) return false;
+      if (getMetaStop()
+          != other.getMetaStop()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -14014,6 +14206,13 @@ public final class Ng {
       hash = (37 * hash) + LNG_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           java.lang.Double.doubleToLongBits(getLng()));
+      if (getTrafficTypeCount() > 0) {
+        hash = (37 * hash) + TRAFFIC_TYPE_FIELD_NUMBER;
+        hash = (53 * hash) + trafficType_.hashCode();
+      }
+      hash = (37 * hash) + META_STOP_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getMetaStop());
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -14165,6 +14364,9 @@ public final class Ng {
         displayName_ = "";
         lat_ = 0D;
         lng_ = 0D;
+        trafficType_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000040);
+        metaStop_ = false;
         return this;
       }
 
@@ -14191,9 +14393,18 @@ public final class Ng {
       @java.lang.Override
       public se.locutus.proto.Ng.StopData buildPartial() {
         se.locutus.proto.Ng.StopData result = new se.locutus.proto.Ng.StopData(this);
+        buildPartialRepeatedFields(result);
         if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
+      }
+
+      private void buildPartialRepeatedFields(se.locutus.proto.Ng.StopData result) {
+        if (((bitField0_ & 0x00000040) != 0)) {
+          trafficType_ = java.util.Collections.unmodifiableList(trafficType_);
+          bitField0_ = (bitField0_ & ~0x00000040);
+        }
+        result.trafficType_ = trafficType_;
       }
 
       private void buildPartial0(se.locutus.proto.Ng.StopData result) {
@@ -14219,6 +14430,9 @@ public final class Ng {
         }
         if (((from_bitField0_ & 0x00000020) != 0)) {
           result.lng_ = lng_;
+        }
+        if (((from_bitField0_ & 0x00000080) != 0)) {
+          result.metaStop_ = metaStop_;
         }
         result.bitField0_ |= to_bitField0_;
       }
@@ -14289,6 +14503,19 @@ public final class Ng {
         if (other.getLng() != 0D) {
           setLng(other.getLng());
         }
+        if (!other.trafficType_.isEmpty()) {
+          if (trafficType_.isEmpty()) {
+            trafficType_ = other.trafficType_;
+            bitField0_ = (bitField0_ & ~0x00000040);
+          } else {
+            ensureTrafficTypeIsMutable();
+            trafficType_.addAll(other.trafficType_);
+          }
+          onChanged();
+        }
+        if (other.getMetaStop() != false) {
+          setMetaStop(other.getMetaStop());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -14347,6 +14574,28 @@ public final class Ng {
                 bitField0_ |= 0x00000002;
                 break;
               } // case 50
+              case 56: {
+                int tmpRaw = input.readEnum();
+                ensureTrafficTypeIsMutable();
+                trafficType_.add(tmpRaw);
+                break;
+              } // case 56
+              case 58: {
+                int length = input.readRawVarint32();
+                int oldLimit = input.pushLimit(length);
+                while(input.getBytesUntilLimit() > 0) {
+                  int tmpRaw = input.readEnum();
+                  ensureTrafficTypeIsMutable();
+                  trafficType_.add(tmpRaw);
+                }
+                input.popLimit(oldLimit);
+                break;
+              } // case 58
+              case 64: {
+                metaStop_ = input.readBool();
+                bitField0_ |= 0x00000080;
+                break;
+              } // case 64
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -14833,6 +15082,238 @@ public final class Ng {
       public Builder clearLng() {
         bitField0_ = (bitField0_ & ~0x00000020);
         lng_ = 0D;
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<java.lang.Integer> trafficType_ =
+        java.util.Collections.emptyList();
+      private void ensureTrafficTypeIsMutable() {
+        if (!((bitField0_ & 0x00000040) != 0)) {
+          trafficType_ = new java.util.ArrayList<java.lang.Integer>(trafficType_);
+          bitField0_ |= 0x00000040;
+        }
+      }
+      /**
+       * <pre>
+       * What we know about traffic at this stop.
+       * </pre>
+       *
+       * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+       * @return A list containing the trafficType.
+       */
+      public java.util.List<se.locutus.proto.Ng.NgTrafficType> getTrafficTypeList() {
+        return new com.google.protobuf.Internal.ListAdapter<
+            java.lang.Integer, se.locutus.proto.Ng.NgTrafficType>(trafficType_, trafficType_converter_);
+      }
+      /**
+       * <pre>
+       * What we know about traffic at this stop.
+       * </pre>
+       *
+       * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+       * @return The count of trafficType.
+       */
+      public int getTrafficTypeCount() {
+        return trafficType_.size();
+      }
+      /**
+       * <pre>
+       * What we know about traffic at this stop.
+       * </pre>
+       *
+       * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+       * @param index The index of the element to return.
+       * @return The trafficType at the given index.
+       */
+      public se.locutus.proto.Ng.NgTrafficType getTrafficType(int index) {
+        return trafficType_converter_.convert(trafficType_.get(index));
+      }
+      /**
+       * <pre>
+       * What we know about traffic at this stop.
+       * </pre>
+       *
+       * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+       * @param index The index to set the value at.
+       * @param value The trafficType to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTrafficType(
+          int index, se.locutus.proto.Ng.NgTrafficType value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureTrafficTypeIsMutable();
+        trafficType_.set(index, value.getNumber());
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * What we know about traffic at this stop.
+       * </pre>
+       *
+       * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+       * @param value The trafficType to add.
+       * @return This builder for chaining.
+       */
+      public Builder addTrafficType(se.locutus.proto.Ng.NgTrafficType value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureTrafficTypeIsMutable();
+        trafficType_.add(value.getNumber());
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * What we know about traffic at this stop.
+       * </pre>
+       *
+       * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+       * @param values The trafficType to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllTrafficType(
+          java.lang.Iterable<? extends se.locutus.proto.Ng.NgTrafficType> values) {
+        ensureTrafficTypeIsMutable();
+        for (se.locutus.proto.Ng.NgTrafficType value : values) {
+          trafficType_.add(value.getNumber());
+        }
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * What we know about traffic at this stop.
+       * </pre>
+       *
+       * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTrafficType() {
+        trafficType_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000040);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * What we know about traffic at this stop.
+       * </pre>
+       *
+       * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+       * @return A list containing the enum numeric values on the wire for trafficType.
+       */
+      public java.util.List<java.lang.Integer>
+      getTrafficTypeValueList() {
+        return java.util.Collections.unmodifiableList(trafficType_);
+      }
+      /**
+       * <pre>
+       * What we know about traffic at this stop.
+       * </pre>
+       *
+       * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+       * @param index The index of the value to return.
+       * @return The enum numeric value on the wire of trafficType at the given index.
+       */
+      public int getTrafficTypeValue(int index) {
+        return trafficType_.get(index);
+      }
+      /**
+       * <pre>
+       * What we know about traffic at this stop.
+       * </pre>
+       *
+       * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+       * @param index The index to set the value at.
+       * @param value The enum numeric value on the wire for trafficType to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTrafficTypeValue(
+          int index, int value) {
+        ensureTrafficTypeIsMutable();
+        trafficType_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * What we know about traffic at this stop.
+       * </pre>
+       *
+       * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+       * @param value The enum numeric value on the wire for trafficType to add.
+       * @return This builder for chaining.
+       */
+      public Builder addTrafficTypeValue(int value) {
+        ensureTrafficTypeIsMutable();
+        trafficType_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * What we know about traffic at this stop.
+       * </pre>
+       *
+       * <code>repeated .se.locutus.proto.NgTrafficType traffic_type = 7;</code>
+       * @param values The enum numeric values on the wire for trafficType to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllTrafficTypeValue(
+          java.lang.Iterable<java.lang.Integer> values) {
+        ensureTrafficTypeIsMutable();
+        for (int value : values) {
+          trafficType_.add(value);
+        }
+        onChanged();
+        return this;
+      }
+
+      private boolean metaStop_ ;
+      /**
+       * <pre>
+       * Combined stop?
+       * </pre>
+       *
+       * <code>bool meta_stop = 8;</code>
+       * @return The metaStop.
+       */
+      @java.lang.Override
+      public boolean getMetaStop() {
+        return metaStop_;
+      }
+      /**
+       * <pre>
+       * Combined stop?
+       * </pre>
+       *
+       * <code>bool meta_stop = 8;</code>
+       * @param value The metaStop to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMetaStop(boolean value) {
+
+        metaStop_ = value;
+        bitField0_ |= 0x00000080;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Combined stop?
+       * </pre>
+       *
+       * <code>bool meta_stop = 8;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMetaStop() {
+        bitField0_ = (bitField0_ & ~0x00000080);
+        metaStop_ = false;
         onChanged();
         return this;
       }
@@ -19166,7 +19647,7 @@ public final class Ng {
     /**
      * <code>int64 site_id = 1 [deprecated = true];</code>
      * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-     *     See messages.proto;l=239
+     *     See messages.proto;l=246
      * @return The siteId.
      */
     @java.lang.Deprecated long getSiteId();
@@ -19265,7 +19746,7 @@ public final class Ng {
     /**
      * <code>int64 site_id = 1 [deprecated = true];</code>
      * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-     *     See messages.proto;l=239
+     *     See messages.proto;l=246
      * @return The siteId.
      */
     @java.lang.Override
@@ -19872,7 +20353,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-       *     See messages.proto;l=239
+       *     See messages.proto;l=246
        * @return The siteId.
        */
       @java.lang.Override
@@ -19882,7 +20363,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-       *     See messages.proto;l=239
+       *     See messages.proto;l=246
        * @param value The siteId to set.
        * @return This builder for chaining.
        */
@@ -19896,7 +20377,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-       *     See messages.proto;l=239
+       *     See messages.proto;l=246
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearSiteId() {
@@ -20305,7 +20786,7 @@ public final class Ng {
     /**
      * <code>int64 site_id = 1 [deprecated = true];</code>
      * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-     *     See messages.proto;l=249
+     *     See messages.proto;l=256
      * @return The siteId.
      */
     @java.lang.Deprecated long getSiteId();
@@ -20426,7 +20907,7 @@ public final class Ng {
     /**
      * <code>int64 site_id = 1 [deprecated = true];</code>
      * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-     *     See messages.proto;l=249
+     *     See messages.proto;l=256
      * @return The siteId.
      */
     @java.lang.Override
@@ -21033,7 +21514,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-       *     See messages.proto;l=249
+       *     See messages.proto;l=256
        * @return The siteId.
        */
       @java.lang.Override
@@ -21043,7 +21524,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-       *     See messages.proto;l=249
+       *     See messages.proto;l=256
        * @param value The siteId to set.
        * @return This builder for chaining.
        */
@@ -21057,7 +21538,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-       *     See messages.proto;l=249
+       *     See messages.proto;l=256
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearSiteId() {
@@ -27257,6 +27738,60 @@ se.locutus.proto.Ng.VariableSetting defaultValue);
      */
     se.locutus.proto.Ng.OperatorConfigOrBuilder getOperatorConfigOrBuilder(
         int index);
+
+    /**
+     * <pre>
+     * Map SID to siteString.
+     * </pre>
+     *
+     * <code>map&lt;int64, string&gt; legacy_stop_mapping = 3;</code>
+     */
+    int getLegacyStopMappingCount();
+    /**
+     * <pre>
+     * Map SID to siteString.
+     * </pre>
+     *
+     * <code>map&lt;int64, string&gt; legacy_stop_mapping = 3;</code>
+     */
+    boolean containsLegacyStopMapping(
+        long key);
+    /**
+     * Use {@link #getLegacyStopMappingMap()} instead.
+     */
+    @java.lang.Deprecated
+    java.util.Map<java.lang.Long, java.lang.String>
+    getLegacyStopMapping();
+    /**
+     * <pre>
+     * Map SID to siteString.
+     * </pre>
+     *
+     * <code>map&lt;int64, string&gt; legacy_stop_mapping = 3;</code>
+     */
+    java.util.Map<java.lang.Long, java.lang.String>
+    getLegacyStopMappingMap();
+    /**
+     * <pre>
+     * Map SID to siteString.
+     * </pre>
+     *
+     * <code>map&lt;int64, string&gt; legacy_stop_mapping = 3;</code>
+     */
+    /* nullable */
+java.lang.String getLegacyStopMappingOrDefault(
+        long key,
+        /* nullable */
+java.lang.String defaultValue);
+    /**
+     * <pre>
+     * Map SID to siteString.
+     * </pre>
+     *
+     * <code>map&lt;int64, string&gt; legacy_stop_mapping = 3;</code>
+     */
+    java.lang.String getLegacyStopMappingOrThrow(
+        long key);
   }
   /**
    * <pre>
@@ -27297,6 +27832,8 @@ se.locutus.proto.Ng.VariableSetting defaultValue);
       switch (number) {
         case 1:
           return internalGetVariableSettings();
+        case 3:
+          return internalGetLegacyStopMapping();
         default:
           throw new RuntimeException(
               "Invalid map field number: " + number);
@@ -27466,6 +28003,101 @@ se.locutus.proto.Ng.VariableSetting defaultValue) {
       return operatorConfig_.get(index);
     }
 
+    public static final int LEGACY_STOP_MAPPING_FIELD_NUMBER = 3;
+    private static final class LegacyStopMappingDefaultEntryHolder {
+      static final com.google.protobuf.MapEntry<
+          java.lang.Long, java.lang.String> defaultEntry =
+              com.google.protobuf.MapEntry
+              .<java.lang.Long, java.lang.String>newDefaultInstance(
+                  se.locutus.proto.Ng.internal_static_se_locutus_proto_ServerSideConfig_LegacyStopMappingEntry_descriptor, 
+                  com.google.protobuf.WireFormat.FieldType.INT64,
+                  0L,
+                  com.google.protobuf.WireFormat.FieldType.STRING,
+                  "");
+    }
+    @SuppressWarnings("serial")
+    private com.google.protobuf.MapField<
+        java.lang.Long, java.lang.String> legacyStopMapping_;
+    private com.google.protobuf.MapField<java.lang.Long, java.lang.String>
+    internalGetLegacyStopMapping() {
+      if (legacyStopMapping_ == null) {
+        return com.google.protobuf.MapField.emptyMapField(
+            LegacyStopMappingDefaultEntryHolder.defaultEntry);
+      }
+      return legacyStopMapping_;
+    }
+    public int getLegacyStopMappingCount() {
+      return internalGetLegacyStopMapping().getMap().size();
+    }
+    /**
+     * <pre>
+     * Map SID to siteString.
+     * </pre>
+     *
+     * <code>map&lt;int64, string&gt; legacy_stop_mapping = 3;</code>
+     */
+    @java.lang.Override
+    public boolean containsLegacyStopMapping(
+        long key) {
+
+      return internalGetLegacyStopMapping().getMap().containsKey(key);
+    }
+    /**
+     * Use {@link #getLegacyStopMappingMap()} instead.
+     */
+    @java.lang.Override
+    @java.lang.Deprecated
+    public java.util.Map<java.lang.Long, java.lang.String> getLegacyStopMapping() {
+      return getLegacyStopMappingMap();
+    }
+    /**
+     * <pre>
+     * Map SID to siteString.
+     * </pre>
+     *
+     * <code>map&lt;int64, string&gt; legacy_stop_mapping = 3;</code>
+     */
+    @java.lang.Override
+    public java.util.Map<java.lang.Long, java.lang.String> getLegacyStopMappingMap() {
+      return internalGetLegacyStopMapping().getMap();
+    }
+    /**
+     * <pre>
+     * Map SID to siteString.
+     * </pre>
+     *
+     * <code>map&lt;int64, string&gt; legacy_stop_mapping = 3;</code>
+     */
+    @java.lang.Override
+    public /* nullable */
+java.lang.String getLegacyStopMappingOrDefault(
+        long key,
+        /* nullable */
+java.lang.String defaultValue) {
+
+      java.util.Map<java.lang.Long, java.lang.String> map =
+          internalGetLegacyStopMapping().getMap();
+      return map.containsKey(key) ? map.get(key) : defaultValue;
+    }
+    /**
+     * <pre>
+     * Map SID to siteString.
+     * </pre>
+     *
+     * <code>map&lt;int64, string&gt; legacy_stop_mapping = 3;</code>
+     */
+    @java.lang.Override
+    public java.lang.String getLegacyStopMappingOrThrow(
+        long key) {
+
+      java.util.Map<java.lang.Long, java.lang.String> map =
+          internalGetLegacyStopMapping().getMap();
+      if (!map.containsKey(key)) {
+        throw new java.lang.IllegalArgumentException();
+      }
+      return map.get(key);
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -27489,6 +28121,12 @@ se.locutus.proto.Ng.VariableSetting defaultValue) {
       for (int i = 0; i < operatorConfig_.size(); i++) {
         output.writeMessage(2, operatorConfig_.get(i));
       }
+      com.google.protobuf.GeneratedMessageV3
+        .serializeLongMapTo(
+          output,
+          internalGetLegacyStopMapping(),
+          LegacyStopMappingDefaultEntryHolder.defaultEntry,
+          3);
       getUnknownFields().writeTo(output);
     }
 
@@ -27512,6 +28150,16 @@ se.locutus.proto.Ng.VariableSetting defaultValue) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(2, operatorConfig_.get(i));
       }
+      for (java.util.Map.Entry<java.lang.Long, java.lang.String> entry
+           : internalGetLegacyStopMapping().getMap().entrySet()) {
+        com.google.protobuf.MapEntry<java.lang.Long, java.lang.String>
+        legacyStopMapping__ = LegacyStopMappingDefaultEntryHolder.defaultEntry.newBuilderForType()
+            .setKey(entry.getKey())
+            .setValue(entry.getValue())
+            .build();
+        size += com.google.protobuf.CodedOutputStream
+            .computeMessageSize(3, legacyStopMapping__);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -27531,6 +28179,8 @@ se.locutus.proto.Ng.VariableSetting defaultValue) {
           other.internalGetVariableSettings())) return false;
       if (!getOperatorConfigList()
           .equals(other.getOperatorConfigList())) return false;
+      if (!internalGetLegacyStopMapping().equals(
+          other.internalGetLegacyStopMapping())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -27549,6 +28199,10 @@ se.locutus.proto.Ng.VariableSetting defaultValue) {
       if (getOperatorConfigCount() > 0) {
         hash = (37 * hash) + OPERATOR_CONFIG_FIELD_NUMBER;
         hash = (53 * hash) + getOperatorConfigList().hashCode();
+      }
+      if (!internalGetLegacyStopMapping().getMap().isEmpty()) {
+        hash = (37 * hash) + LEGACY_STOP_MAPPING_FIELD_NUMBER;
+        hash = (53 * hash) + internalGetLegacyStopMapping().hashCode();
       }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
@@ -27669,6 +28323,8 @@ se.locutus.proto.Ng.VariableSetting defaultValue) {
         switch (number) {
           case 1:
             return internalGetVariableSettings();
+          case 3:
+            return internalGetLegacyStopMapping();
           default:
             throw new RuntimeException(
                 "Invalid map field number: " + number);
@@ -27680,6 +28336,8 @@ se.locutus.proto.Ng.VariableSetting defaultValue) {
         switch (number) {
           case 1:
             return internalGetMutableVariableSettings();
+          case 3:
+            return internalGetMutableLegacyStopMapping();
           default:
             throw new RuntimeException(
                 "Invalid map field number: " + number);
@@ -27715,6 +28373,7 @@ se.locutus.proto.Ng.VariableSetting defaultValue) {
           operatorConfigBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000002);
+        internalGetMutableLegacyStopMapping().clear();
         return this;
       }
 
@@ -27764,6 +28423,10 @@ se.locutus.proto.Ng.VariableSetting defaultValue) {
         if (((from_bitField0_ & 0x00000001) != 0)) {
           result.variableSettings_ = internalGetVariableSettings();
           result.variableSettings_.makeImmutable();
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.legacyStopMapping_ = internalGetLegacyStopMapping();
+          result.legacyStopMapping_.makeImmutable();
         }
       }
 
@@ -27840,6 +28503,9 @@ se.locutus.proto.Ng.VariableSetting defaultValue) {
             }
           }
         }
+        internalGetMutableLegacyStopMapping().mergeFrom(
+            other.internalGetLegacyStopMapping());
+        bitField0_ |= 0x00000004;
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -27888,6 +28554,15 @@ se.locutus.proto.Ng.VariableSetting defaultValue) {
                 }
                 break;
               } // case 18
+              case 26: {
+                com.google.protobuf.MapEntry<java.lang.Long, java.lang.String>
+                legacyStopMapping__ = input.readMessage(
+                    LegacyStopMappingDefaultEntryHolder.defaultEntry.getParserForType(), extensionRegistry);
+                internalGetMutableLegacyStopMapping().getMutableMap().put(
+                    legacyStopMapping__.getKey(), legacyStopMapping__.getValue());
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 26
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -28371,6 +29046,161 @@ se.locutus.proto.Ng.VariableSetting defaultValue) {
         }
         return operatorConfigBuilder_;
       }
+
+      private com.google.protobuf.MapField<
+          java.lang.Long, java.lang.String> legacyStopMapping_;
+      private com.google.protobuf.MapField<java.lang.Long, java.lang.String>
+          internalGetLegacyStopMapping() {
+        if (legacyStopMapping_ == null) {
+          return com.google.protobuf.MapField.emptyMapField(
+              LegacyStopMappingDefaultEntryHolder.defaultEntry);
+        }
+        return legacyStopMapping_;
+      }
+      private com.google.protobuf.MapField<java.lang.Long, java.lang.String>
+          internalGetMutableLegacyStopMapping() {
+        if (legacyStopMapping_ == null) {
+          legacyStopMapping_ = com.google.protobuf.MapField.newMapField(
+              LegacyStopMappingDefaultEntryHolder.defaultEntry);
+        }
+        if (!legacyStopMapping_.isMutable()) {
+          legacyStopMapping_ = legacyStopMapping_.copy();
+        }
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return legacyStopMapping_;
+      }
+      public int getLegacyStopMappingCount() {
+        return internalGetLegacyStopMapping().getMap().size();
+      }
+      /**
+       * <pre>
+       * Map SID to siteString.
+       * </pre>
+       *
+       * <code>map&lt;int64, string&gt; legacy_stop_mapping = 3;</code>
+       */
+      @java.lang.Override
+      public boolean containsLegacyStopMapping(
+          long key) {
+
+        return internalGetLegacyStopMapping().getMap().containsKey(key);
+      }
+      /**
+       * Use {@link #getLegacyStopMappingMap()} instead.
+       */
+      @java.lang.Override
+      @java.lang.Deprecated
+      public java.util.Map<java.lang.Long, java.lang.String> getLegacyStopMapping() {
+        return getLegacyStopMappingMap();
+      }
+      /**
+       * <pre>
+       * Map SID to siteString.
+       * </pre>
+       *
+       * <code>map&lt;int64, string&gt; legacy_stop_mapping = 3;</code>
+       */
+      @java.lang.Override
+      public java.util.Map<java.lang.Long, java.lang.String> getLegacyStopMappingMap() {
+        return internalGetLegacyStopMapping().getMap();
+      }
+      /**
+       * <pre>
+       * Map SID to siteString.
+       * </pre>
+       *
+       * <code>map&lt;int64, string&gt; legacy_stop_mapping = 3;</code>
+       */
+      @java.lang.Override
+      public /* nullable */
+java.lang.String getLegacyStopMappingOrDefault(
+          long key,
+          /* nullable */
+java.lang.String defaultValue) {
+
+        java.util.Map<java.lang.Long, java.lang.String> map =
+            internalGetLegacyStopMapping().getMap();
+        return map.containsKey(key) ? map.get(key) : defaultValue;
+      }
+      /**
+       * <pre>
+       * Map SID to siteString.
+       * </pre>
+       *
+       * <code>map&lt;int64, string&gt; legacy_stop_mapping = 3;</code>
+       */
+      @java.lang.Override
+      public java.lang.String getLegacyStopMappingOrThrow(
+          long key) {
+
+        java.util.Map<java.lang.Long, java.lang.String> map =
+            internalGetLegacyStopMapping().getMap();
+        if (!map.containsKey(key)) {
+          throw new java.lang.IllegalArgumentException();
+        }
+        return map.get(key);
+      }
+      public Builder clearLegacyStopMapping() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        internalGetMutableLegacyStopMapping().getMutableMap()
+            .clear();
+        return this;
+      }
+      /**
+       * <pre>
+       * Map SID to siteString.
+       * </pre>
+       *
+       * <code>map&lt;int64, string&gt; legacy_stop_mapping = 3;</code>
+       */
+      public Builder removeLegacyStopMapping(
+          long key) {
+
+        internalGetMutableLegacyStopMapping().getMutableMap()
+            .remove(key);
+        return this;
+      }
+      /**
+       * Use alternate mutation accessors instead.
+       */
+      @java.lang.Deprecated
+      public java.util.Map<java.lang.Long, java.lang.String>
+          getMutableLegacyStopMapping() {
+        bitField0_ |= 0x00000004;
+        return internalGetMutableLegacyStopMapping().getMutableMap();
+      }
+      /**
+       * <pre>
+       * Map SID to siteString.
+       * </pre>
+       *
+       * <code>map&lt;int64, string&gt; legacy_stop_mapping = 3;</code>
+       */
+      public Builder putLegacyStopMapping(
+          long key,
+          java.lang.String value) {
+
+        if (value == null) { throw new NullPointerException("map value"); }
+        internalGetMutableLegacyStopMapping().getMutableMap()
+            .put(key, value);
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      /**
+       * <pre>
+       * Map SID to siteString.
+       * </pre>
+       *
+       * <code>map&lt;int64, string&gt; legacy_stop_mapping = 3;</code>
+       */
+      public Builder putAllLegacyStopMapping(
+          java.util.Map<java.lang.Long, java.lang.String> values) {
+        internalGetMutableLegacyStopMapping().getMutableMap()
+            .putAll(values);
+        bitField0_ |= 0x00000004;
+        return this;
+      }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
@@ -28580,6 +29410,11 @@ se.locutus.proto.Ng.VariableSetting defaultValue) {
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_se_locutus_proto_ServerSideConfig_VariableSettingsEntry_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_se_locutus_proto_ServerSideConfig_LegacyStopMappingEntry_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_se_locutus_proto_ServerSideConfig_LegacyStopMappingEntry_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -28635,84 +29470,90 @@ se.locutus.proto.Ng.VariableSetting defaultValue) {
       "s.proto.NgTrafficType\0228\n\010operator\030\006 \001(\0162" +
       "&.se.locutus.proto.ResRobotOperatorEnum\022" +
       "\025\n\roperator_name\030\007 \001(\t\".\n\006SiteId\022\017\n\007site" +
-      "_id\030\001 \001(\003\022\023\n\013str_site_id\030\002 \001(\t\"\213\001\n\010StopD" +
+      "_id\030\001 \001(\003\022\023\n\013str_site_id\030\002 \001(\t\"\325\001\n\010StopD" +
       "ata\022\017\n\007site_id\030\001 \001(\003\022&\n\004site\030\006 \001(\0132\030.se." +
       "locutus.proto.SiteId\022\026\n\016canonical_name\030\002" +
       " \001(\t\022\024\n\014display_name\030\003 \001(\t\022\013\n\003lat\030\004 \001(\001\022" +
-      "\013\n\003lng\030\005 \001(\001\"5\n\023PingRequestResponse\022\036\n\026l" +
-      "ocal_timestamp_millis\030\001 \001(\003\"<\n\nLineFilte" +
-      "r\022\030\n\020group_of_line_id\030\001 \001(\005\022\024\n\014direction" +
-      "_id\030\002 \001(\005\"?\n\020DeparturesFilter\022\022\n\ndepartu" +
-      "res\030\001 \003(\t\022\027\n\017departures_hash\030\002 \003(\005\"\244\001\n\023W" +
-      "idgetConfiguration\022\021\n\twidget_id\030\001 \001(\003\022?\n" +
-      "\022stop_configuration\030\002 \003(\0132#.se.locutus.p" +
-      "roto.StopConfiguration\0229\n\017update_setting" +
-      "s\030\003 \001(\0132 .se.locutus.proto.UpdateSetting" +
-      "s\"\242\002\n\016UpdateSettings\022@\n\013update_mode\030\001 \001(" +
-      "\0162+.se.locutus.proto.UpdateSettings.Upda" +
-      "teMode\022\035\n\025update_when_screen_on\030\002 \001(\010\022\036\n" +
-      "\026update_sequence_length\030\003 \001(\005\022\035\n\025interac" +
-      "tions_to_learn\030\004 \001(\005\022\030\n\020learning_periods" +
-      "\030\005 \001(\005\"V\n\nUpdateMode\022\030\n\024LEARNING_UPDATE_" +
-      "MODE\020\000\022\026\n\022MANUAL_UPDATE_MODE\020\001\022\026\n\022ALWAYS" +
-      "_UPDATE_MODE\020\002\"\225\001\n\016StoredStopData\022\023\n\007sit" +
-      "e_id\030\001 \001(\003B\002\030\001\022&\n\004site\030\006 \001(\0132\030.se.locutu" +
-      "s.proto.SiteId\022\026\n\016canonical_name\030\002 \001(\t\022\024" +
-      "\n\014display_name\030\003 \001(\t\022\013\n\003lat\030\004 \001(\001\022\013\n\003lng" +
-      "\030\005 \001(\001\"\300\001\n\017StopDataRequest\022\023\n\007site_id\030\001 " +
-      "\001(\003B\002\030\001\022&\n\004site\030\004 \001(\0132\030.se.locutus.proto" +
-      ".SiteId\022=\n\021departures_filter\030\002 \001(\0132\".se." +
-      "locutus.proto.DeparturesFilter\0221\n\013line_f" +
-      "ilter\030\003 \003(\0132\034.se.locutus.proto.LineFilte" +
-      "r\"\222\002\n\013ColorConfig\022\033\n\023override_main_color" +
-      "\030\001 \001(\010\022\022\n\nmain_color\030\002 \001(\005\022\033\n\023override_t" +
-      "ext_color\030\003 \001(\010\022\022\n\ntext_color\030\004 \001(\005\022\031\n\021o" +
-      "verride_bg_color\030\005 \001(\010\022\020\n\010bg_color\030\006 \001(\005" +
-      "\022\037\n\027override_tag_text_color\030\007 \001(\010\022\026\n\016tag" +
-      "_text_color\030\010 \001(\005\022!\n\031override_middle_bar" +
-      "_color\030\t \001(\010\022\030\n\020middle_bar_color\030\n \001(\005\"\327" +
-      "\001\n\tThemeData\0223\n\014color_config\030\001 \001(\0132\035.se." +
-      "locutus.proto.ColorConfig\022W\n\027departure_n" +
-      "ame_mappings\030\002 \003(\01326.se.locutus.proto.Th" +
-      "emeData.DepartureNameMappingsEntry\032<\n\032De" +
-      "partureNameMappingsEntry\022\013\n\003key\030\001 \001(\t\022\r\n" +
-      "\005value\030\002 \001(\t:\0028\001\"\353\001\n\021StopConfiguration\0223" +
-      "\n\tstop_data\030\001 \001(\0132 .se.locutus.proto.Sto" +
-      "redStopData\022=\n\021departures_filter\030\002 \001(\0132\"" +
-      ".se.locutus.proto.DeparturesFilter\0221\n\013li" +
-      "ne_filter\030\003 \003(\0132\034.se.locutus.proto.LineF" +
-      "ilter\022/\n\ntheme_data\030\004 \001(\0132\033.se.locutus.p" +
-      "roto.ThemeData\";\n\017TrafficMetaData\022\r\n\005col" +
-      "or\030\001 \001(\005\022\031\n\021has_realtime_data\030\002 \001(\010\"7\n\017V" +
-      "ariableSetting\022\021\n\tint_value\030\001 \001(\005\022\021\n\tstr" +
-      "_value\030\002 \001(\t\"z\n\016OperatorConfig\0228\n\010operat" +
-      "or\030\001 \001(\0162&.se.locutus.proto.ResRobotOper" +
-      "atorEnum\022\023\n\013favicon_url\030\002 \001(\t\022\031\n\021favicon" +
-      "_bytes_png\030\003 \001(\014\"\376\001\n\020ServerSideConfig\022S\n" +
-      "\021variable_settings\030\001 \003(\01328.se.locutus.pr" +
-      "oto.ServerSideConfig.VariableSettingsEnt" +
-      "ry\0229\n\017operator_config\030\002 \003(\0132 .se.locutus" +
-      ".proto.OperatorConfig\032Z\n\025VariableSetting" +
-      "sEntry\022\013\n\003key\030\001 \001(\t\0220\n\005value\030\002 \001(\0132!.se." +
-      "locutus.proto.VariableSetting:\0028\001*C\n\tErr" +
-      "orType\022\021\n\rUNKNOWN_ERROR\020\000\022\021\n\rNO_DEPARTUR" +
-      "ES\020\001\022\020\n\014SL_API_ERROR\020\002*\\\n\rNgTrafficType\022" +
-      "\030\n\024UNKNOWN_TRAFFIC_TYPE\020\000\022\t\n\005METRO\020\001\022\007\n\003" +
-      "BUS\020\002\022\t\n\005TRAIN\020\003\022\010\n\004TRAM\020\004\022\010\n\004BOAT\020\005*\377\003\n" +
-      "\024ResRobotOperatorEnum\022\023\n\017UKNOWN_OPERATOR" +
-      "\020\000\022\006\n\002SJ\020J\022\007\n\002UL\020\373\001\022\026\n\021SORMLANDSTRAFIKEN" +
-      "\020\374\001\022\024\n\017OSTGOTATRAFIKEN\020\375\001\022\025\n\020HALLANDSTRA" +
-      "FIKEN\020\205\002\022\024\n\017VARMLANDSTRAFIK\020\211\002\022\017\n\nDALATR" +
-      "AFIK\020\213\002\022\r\n\010X_TRAFIK\020\214\002\022\036\n\031LANSTRAFIKEN_V" +
-      "ASTERBOTTEN\020\220\002\022\007\n\002SL\020\223\002\022\022\n\rSKANETRAFIKEN" +
-      "\020\224\002\022\022\n\rFLYGBUSSSARNA\020\225\002\022\017\n\nVASTTRAFIK\020\227\002" +
-      "\022\024\n\017ARLANDA_EXPRESS\020\237\002\022\030\n\023LANSTRAFIKEN_O" +
-      "REBRO\020\241\002\022\020\n\013ORESUNDSTAG\020\254\002\022\r\n\010MALARTAG\020\271" +
-      "\002\022\032\n\025VARMLANDSTRAFIK_TRAIN\020\275\002\022\016\n\tFLIXTRA" +
-      "IN\020\304\002\022\014\n\007BAS4YOU\020\307\002\022\017\n\nSNALLTAGET\020\374\002\022\016\n\t" +
-      "VY_NATTAG\020\200\004\022\022\n\rKARLSTADSBUSS\020\331\004\022\026\n\021LULE" +
-      "A_LOKALTRAFIK\020\332\004\022\014\n\007FLIXBUS\020\306\006B\004B\002Ngb\006pr" +
-      "oto3"
+      "\013\n\003lng\030\005 \001(\001\0225\n\014traffic_type\030\007 \003(\0162\037.se." +
+      "locutus.proto.NgTrafficType\022\021\n\tmeta_stop" +
+      "\030\010 \001(\010\"5\n\023PingRequestResponse\022\036\n\026local_t" +
+      "imestamp_millis\030\001 \001(\003\"<\n\nLineFilter\022\030\n\020g" +
+      "roup_of_line_id\030\001 \001(\005\022\024\n\014direction_id\030\002 " +
+      "\001(\005\"?\n\020DeparturesFilter\022\022\n\ndepartures\030\001 " +
+      "\003(\t\022\027\n\017departures_hash\030\002 \003(\005\"\244\001\n\023WidgetC" +
+      "onfiguration\022\021\n\twidget_id\030\001 \001(\003\022?\n\022stop_" +
+      "configuration\030\002 \003(\0132#.se.locutus.proto.S" +
+      "topConfiguration\0229\n\017update_settings\030\003 \001(" +
+      "\0132 .se.locutus.proto.UpdateSettings\"\242\002\n\016" +
+      "UpdateSettings\022@\n\013update_mode\030\001 \001(\0162+.se" +
+      ".locutus.proto.UpdateSettings.UpdateMode" +
+      "\022\035\n\025update_when_screen_on\030\002 \001(\010\022\036\n\026updat" +
+      "e_sequence_length\030\003 \001(\005\022\035\n\025interactions_" +
+      "to_learn\030\004 \001(\005\022\030\n\020learning_periods\030\005 \001(\005" +
+      "\"V\n\nUpdateMode\022\030\n\024LEARNING_UPDATE_MODE\020\000" +
+      "\022\026\n\022MANUAL_UPDATE_MODE\020\001\022\026\n\022ALWAYS_UPDAT" +
+      "E_MODE\020\002\"\225\001\n\016StoredStopData\022\023\n\007site_id\030\001" +
+      " \001(\003B\002\030\001\022&\n\004site\030\006 \001(\0132\030.se.locutus.prot" +
+      "o.SiteId\022\026\n\016canonical_name\030\002 \001(\t\022\024\n\014disp" +
+      "lay_name\030\003 \001(\t\022\013\n\003lat\030\004 \001(\001\022\013\n\003lng\030\005 \001(\001" +
+      "\"\300\001\n\017StopDataRequest\022\023\n\007site_id\030\001 \001(\003B\002\030" +
+      "\001\022&\n\004site\030\004 \001(\0132\030.se.locutus.proto.SiteI" +
+      "d\022=\n\021departures_filter\030\002 \001(\0132\".se.locutu" +
+      "s.proto.DeparturesFilter\0221\n\013line_filter\030" +
+      "\003 \003(\0132\034.se.locutus.proto.LineFilter\"\222\002\n\013" +
+      "ColorConfig\022\033\n\023override_main_color\030\001 \001(\010" +
+      "\022\022\n\nmain_color\030\002 \001(\005\022\033\n\023override_text_co" +
+      "lor\030\003 \001(\010\022\022\n\ntext_color\030\004 \001(\005\022\031\n\021overrid" +
+      "e_bg_color\030\005 \001(\010\022\020\n\010bg_color\030\006 \001(\005\022\037\n\027ov" +
+      "erride_tag_text_color\030\007 \001(\010\022\026\n\016tag_text_" +
+      "color\030\010 \001(\005\022!\n\031override_middle_bar_color" +
+      "\030\t \001(\010\022\030\n\020middle_bar_color\030\n \001(\005\"\327\001\n\tThe" +
+      "meData\0223\n\014color_config\030\001 \001(\0132\035.se.locutu" +
+      "s.proto.ColorConfig\022W\n\027departure_name_ma" +
+      "ppings\030\002 \003(\01326.se.locutus.proto.ThemeDat" +
+      "a.DepartureNameMappingsEntry\032<\n\032Departur" +
+      "eNameMappingsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value" +
+      "\030\002 \001(\t:\0028\001\"\353\001\n\021StopConfiguration\0223\n\tstop" +
+      "_data\030\001 \001(\0132 .se.locutus.proto.StoredSto" +
+      "pData\022=\n\021departures_filter\030\002 \001(\0132\".se.lo" +
+      "cutus.proto.DeparturesFilter\0221\n\013line_fil" +
+      "ter\030\003 \003(\0132\034.se.locutus.proto.LineFilter\022" +
+      "/\n\ntheme_data\030\004 \001(\0132\033.se.locutus.proto.T" +
+      "hemeData\";\n\017TrafficMetaData\022\r\n\005color\030\001 \001" +
+      "(\005\022\031\n\021has_realtime_data\030\002 \001(\010\"7\n\017Variabl" +
+      "eSetting\022\021\n\tint_value\030\001 \001(\005\022\021\n\tstr_value" +
+      "\030\002 \001(\t\"z\n\016OperatorConfig\0228\n\010operator\030\001 \001" +
+      "(\0162&.se.locutus.proto.ResRobotOperatorEn" +
+      "um\022\023\n\013favicon_url\030\002 \001(\t\022\031\n\021favicon_bytes" +
+      "_png\030\003 \001(\014\"\220\003\n\020ServerSideConfig\022S\n\021varia" +
+      "ble_settings\030\001 \003(\01328.se.locutus.proto.Se" +
+      "rverSideConfig.VariableSettingsEntry\0229\n\017" +
+      "operator_config\030\002 \003(\0132 .se.locutus.proto" +
+      ".OperatorConfig\022V\n\023legacy_stop_mapping\030\003" +
+      " \003(\01329.se.locutus.proto.ServerSideConfig" +
+      ".LegacyStopMappingEntry\032Z\n\025VariableSetti" +
+      "ngsEntry\022\013\n\003key\030\001 \001(\t\0220\n\005value\030\002 \001(\0132!.s" +
+      "e.locutus.proto.VariableSetting:\0028\001\0328\n\026L" +
+      "egacyStopMappingEntry\022\013\n\003key\030\001 \001(\003\022\r\n\005va" +
+      "lue\030\002 \001(\t:\0028\001*C\n\tErrorType\022\021\n\rUNKNOWN_ER" +
+      "ROR\020\000\022\021\n\rNO_DEPARTURES\020\001\022\020\n\014SL_API_ERROR" +
+      "\020\002*\\\n\rNgTrafficType\022\030\n\024UNKNOWN_TRAFFIC_T" +
+      "YPE\020\000\022\t\n\005METRO\020\001\022\007\n\003BUS\020\002\022\t\n\005TRAIN\020\003\022\010\n\004" +
+      "TRAM\020\004\022\010\n\004BOAT\020\005*\224\004\n\024ResRobotOperatorEnu" +
+      "m\022\023\n\017UKNOWN_OPERATOR\020\000\022\006\n\002SJ\020J\022\007\n\002UL\020\373\001\022" +
+      "\026\n\021SORMLANDSTRAFIKEN\020\374\001\022\024\n\017OSTGOTATRAFIK" +
+      "EN\020\375\001\022\025\n\020HALLANDSTRAFIKEN\020\205\002\022\024\n\017VARMLAND" +
+      "STRAFIK\020\211\002\022\017\n\nDALATRAFIK\020\213\002\022\r\n\010X_TRAFIK\020" +
+      "\214\002\022\036\n\031LANSTRAFIKEN_VASTERBOTTEN\020\220\002\022\007\n\002SL" +
+      "\020\223\002\022\022\n\rSKANETRAFIKEN\020\224\002\022\022\n\rFLYGBUSSSARNA" +
+      "\020\225\002\022\017\n\nVASTTRAFIK\020\227\002\022\024\n\017ARLANDA_EXPRESS\020" +
+      "\237\002\022\030\n\023LANSTRAFIKEN_OREBRO\020\241\002\022\020\n\013ORESUNDS" +
+      "TAG\020\254\002\022\r\n\010MALARTAG\020\271\002\022\032\n\025VARMLANDSTRAFIK" +
+      "_TRAIN\020\275\002\022\016\n\tFLIXTRAIN\020\304\002\022\014\n\007BAS4YOU\020\307\002\022" +
+      "\023\n\016ORESUNDSLINJEN\020\362\002\022\017\n\nSNALLTAGET\020\374\002\022\016\n" +
+      "\tVY_NATTAG\020\200\004\022\022\n\rKARLSTADSBUSS\020\331\004\022\026\n\021LUL" +
+      "EA_LOKALTRAFIK\020\332\004\022\014\n\007FLIXBUS\020\306\006B\004B\002Ngb\006p" +
+      "roto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -28795,7 +29636,7 @@ se.locutus.proto.Ng.VariableSetting defaultValue) {
     internal_static_se_locutus_proto_StopData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_StopData_descriptor,
-        new java.lang.String[] { "SiteId", "Site", "CanonicalName", "DisplayName", "Lat", "Lng", });
+        new java.lang.String[] { "SiteId", "Site", "CanonicalName", "DisplayName", "Lat", "Lng", "TrafficType", "MetaStop", });
     internal_static_se_locutus_proto_PingRequestResponse_descriptor =
       getDescriptor().getMessageTypes().get(13);
     internal_static_se_locutus_proto_PingRequestResponse_fieldAccessorTable = new
@@ -28885,12 +29726,18 @@ se.locutus.proto.Ng.VariableSetting defaultValue) {
     internal_static_se_locutus_proto_ServerSideConfig_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_ServerSideConfig_descriptor,
-        new java.lang.String[] { "VariableSettings", "OperatorConfig", });
+        new java.lang.String[] { "VariableSettings", "OperatorConfig", "LegacyStopMapping", });
     internal_static_se_locutus_proto_ServerSideConfig_VariableSettingsEntry_descriptor =
       internal_static_se_locutus_proto_ServerSideConfig_descriptor.getNestedTypes().get(0);
     internal_static_se_locutus_proto_ServerSideConfig_VariableSettingsEntry_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_ServerSideConfig_VariableSettingsEntry_descriptor,
+        new java.lang.String[] { "Key", "Value", });
+    internal_static_se_locutus_proto_ServerSideConfig_LegacyStopMappingEntry_descriptor =
+      internal_static_se_locutus_proto_ServerSideConfig_descriptor.getNestedTypes().get(1);
+    internal_static_se_locutus_proto_ServerSideConfig_LegacyStopMappingEntry_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_se_locutus_proto_ServerSideConfig_LegacyStopMappingEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
   }
 

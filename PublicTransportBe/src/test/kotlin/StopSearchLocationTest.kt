@@ -52,4 +52,20 @@ class StopSearchLocationTest {
 
         assertThat(withStopLocation).isEqualTo(3)
     }
+
+    @Test
+    fun testParseResRobotMetaStop() {
+        val data = DepartureDataTest::class.java.getResource("stop_search_meta.json")!!.readText(Charsets.UTF_8)
+        val resRoboData = fromJsonToResRobotStopData(data)
+
+        val stopData = resRoboData.stopLocationOrCoordLocation[0]
+
+        assertThat(stopData.StopLocation?.name).isEqualTo("SOLNA CENTRUM")
+        assertThat(stopData.StopLocation?.meta).isTrue()
+
+        val stopPosition = createStopPositionFromResRobotData(stopData.StopLocation!!)
+
+        assertThat(stopPosition.listAllTrafficTypes()).isEqualTo(setOf(NgTrafficType.METRO, NgTrafficType.TRAM, NgTrafficType.BUS))
+        assertThat(stopPosition.isMetaStop()).isTrue()
+    }
 }
