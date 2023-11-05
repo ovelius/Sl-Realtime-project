@@ -1,0 +1,76 @@
+package db
+
+import se.locutus.proto.Ng
+import se.locutus.proto.Ng.OperatorConfig
+import java.sql.Connection
+
+class OperatorConfigDb(val key : Ng.ResRobotOperatorEnum, var data : Ng.OperatorConfig) {
+
+    companion object {
+        val CREATE_OPERATOR_CONFIG_TABLE = """CREATE TABLE IF NOT EXISTS operator_config
+            (key VARCHAR(200) NOT NULL,
+            PRIMARY KEY(key),
+            data VARBINARY (10000) NOT NULL)"""
+        val DROP_OPERATOR_CONFIG_TABLE = "DROP TABLE operator_config;"
+
+        val CREATE_FROM_DB = "SELECT * FROM operator_config WHERE key = ?"
+        val INSERT_OPERATOR_CONFIG = "INSERT INTO operator_config (key,data) VALUES(?, ?);"
+        val UPDATE_OPERATOR_CONFIG = "UPDATE operator_config SET data = ? WHERE key = ?";
+    }
+
+    var persisted = false
+        private set
+
+    constructor(key: Ng.ResRobotOperatorEnum, connection: Connection) : this(key, Ng.OperatorConfig.getDefaultInstance())  {
+        val statement = connection.prepareCall(CREATE_FROM_DB)
+        statement.setString(1, key.toString())
+        val rs = statement.executeQuery()
+        if (rs.next()) {
+            data = Ng.OperatorConfig.parseFrom(rs.getBytes("data"))
+            persisted = true
+        }
+    }
+
+    private val writeLock = Any()
+
+    fun updateOrPersist(connection: Connection) {
+        val expected = data
+        synchronized(writeLock) {
+            if (expected != data) {
+                throw IllegalStateException("Data doesn't, match. Race?")
+            }
+            if (persisted) {
+                updateToDb(connection)
+            } else {
+                persistToDb(connection)
+            }
+        }
+    }
+
+    private fun persistToDb(connection: Connection) {
+        check(!persisted) {"Can not save to DB if already persisted!" }
+        val statement = connection.prepareStatement(INSERT_OPERATOR_CONFIG)
+        statement.setString(1, key.toString())
+        statement.setBytes(2, data.toByteArray())
+
+        if (statement.executeUpdate() != 1) {
+            throw IllegalStateException("Expected 1 row to be updated.");
+        }
+        persisted = true
+    }
+
+    private fun updateToDb(connection: Connection) {
+        check(persisted) {"Can not update in DB if not persisted!" }
+        val statement = connection.prepareStatement(UPDATE_OPERATOR_CONFIG)
+        statement.setBytes(1, data.toByteArray())
+        statement.setString(2, key.toString())
+        if (statement.executeUpdate() != 1) {
+            throw IllegalStateException("Expected 1 row to be updated.");
+        }
+    }
+
+    fun markPersistedForTest() : OperatorConfigDb {
+        persisted = true
+        return this
+    }
+}

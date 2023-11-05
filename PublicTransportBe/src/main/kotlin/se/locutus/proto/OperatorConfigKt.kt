@@ -52,6 +52,10 @@ public object OperatorConfigKt {
     }
 
     /**
+     * ```
+     * URL for fetching Favicon.
+     * ```
+     *
      * `string favicon_url = 2;`
      */
     public var faviconUrl: kotlin.String
@@ -62,6 +66,10 @@ public object OperatorConfigKt {
         _builder.setFaviconUrl(value)
       }
     /**
+     * ```
+     * URL for fetching Favicon.
+     * ```
+     *
      * `string favicon_url = 2;`
      */
     public fun clearFaviconUrl() {
@@ -69,6 +77,10 @@ public object OperatorConfigKt {
     }
 
     /**
+     * ```
+     * Bytes of favicon in PNG format.
+     * ```
+     *
      * `bytes favicon_bytes_png = 3;`
      */
     public var faviconBytesPng: com.google.protobuf.ByteString
@@ -79,11 +91,100 @@ public object OperatorConfigKt {
         _builder.setFaviconBytesPng(value)
       }
     /**
+     * ```
+     * Bytes of favicon in PNG format.
+     * ```
+     *
      * `bytes favicon_bytes_png = 3;`
      */
     public fun clearFaviconBytesPng() {
       _builder.clearFaviconBytesPng()
     }
+
+    /**
+     * An uninstantiable, behaviorless type to represent the field in
+     * generics.
+     */
+    @kotlin.OptIn(com.google.protobuf.kotlin.OnlyForUseByGeneratedProtoCode::class)
+    public class DepartureMetadataProxy private constructor() : com.google.protobuf.kotlin.DslProxy()
+    /**
+     * ```
+     * MetaData about departures.
+     * ```
+     *
+     * `map<string, .se.locutus.proto.TrafficMetaData> departure_metadata = 4;`
+     */
+     public val departureMetadata: com.google.protobuf.kotlin.DslMap<kotlin.String, se.locutus.proto.Ng.TrafficMetaData, DepartureMetadataProxy>
+      @kotlin.jvm.JvmSynthetic
+      @JvmName("getDepartureMetadataMap")
+      get() = com.google.protobuf.kotlin.DslMap(
+        _builder.getDepartureMetadataMap()
+      )
+    /**
+     * ```
+     * MetaData about departures.
+     * ```
+     *
+     * `map<string, .se.locutus.proto.TrafficMetaData> departure_metadata = 4;`
+     */
+    @JvmName("putDepartureMetadata")
+    public fun com.google.protobuf.kotlin.DslMap<kotlin.String, se.locutus.proto.Ng.TrafficMetaData, DepartureMetadataProxy>
+      .put(key: kotlin.String, value: se.locutus.proto.Ng.TrafficMetaData) {
+         _builder.putDepartureMetadata(key, value)
+       }
+    /**
+     * ```
+     * MetaData about departures.
+     * ```
+     *
+     * `map<string, .se.locutus.proto.TrafficMetaData> departure_metadata = 4;`
+     */
+    @kotlin.jvm.JvmSynthetic
+    @JvmName("setDepartureMetadata")
+    @Suppress("NOTHING_TO_INLINE")
+    public inline operator fun com.google.protobuf.kotlin.DslMap<kotlin.String, se.locutus.proto.Ng.TrafficMetaData, DepartureMetadataProxy>
+      .set(key: kotlin.String, value: se.locutus.proto.Ng.TrafficMetaData) {
+         put(key, value)
+       }
+    /**
+     * ```
+     * MetaData about departures.
+     * ```
+     *
+     * `map<string, .se.locutus.proto.TrafficMetaData> departure_metadata = 4;`
+     */
+    @kotlin.jvm.JvmSynthetic
+    @JvmName("removeDepartureMetadata")
+    public fun com.google.protobuf.kotlin.DslMap<kotlin.String, se.locutus.proto.Ng.TrafficMetaData, DepartureMetadataProxy>
+      .remove(key: kotlin.String) {
+         _builder.removeDepartureMetadata(key)
+       }
+    /**
+     * ```
+     * MetaData about departures.
+     * ```
+     *
+     * `map<string, .se.locutus.proto.TrafficMetaData> departure_metadata = 4;`
+     */
+    @kotlin.jvm.JvmSynthetic
+    @JvmName("putAllDepartureMetadata")
+    public fun com.google.protobuf.kotlin.DslMap<kotlin.String, se.locutus.proto.Ng.TrafficMetaData, DepartureMetadataProxy>
+      .putAll(map: kotlin.collections.Map<kotlin.String, se.locutus.proto.Ng.TrafficMetaData>) {
+         _builder.putAllDepartureMetadata(map)
+       }
+    /**
+     * ```
+     * MetaData about departures.
+     * ```
+     *
+     * `map<string, .se.locutus.proto.TrafficMetaData> departure_metadata = 4;`
+     */
+    @kotlin.jvm.JvmSynthetic
+    @JvmName("clearDepartureMetadata")
+    public fun com.google.protobuf.kotlin.DslMap<kotlin.String, se.locutus.proto.Ng.TrafficMetaData, DepartureMetadataProxy>
+      .clear() {
+         _builder.clearDepartureMetadata()
+       }
   }
 }
 @kotlin.jvm.JvmSynthetic

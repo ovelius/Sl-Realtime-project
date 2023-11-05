@@ -1,12 +1,9 @@
 import dagger.Component
-import db.DatabaseComponent
-import db.DepartureMetaData
+import db.OperatorConfigDb
 import db.StopPosition
 import departures.*
 import org.assertj.core.api.Assertions.assertThat
-import se.locutus.getAllStats
 import se.locutus.proto.Ng
-import se.locutus.proto.Ng.DeparturesFilter
 import se.locutus.proto.Ng.LineFilter
 import se.locutus.proto.Ng.PingRequestResponse
 import se.locutus.proto.Ng.RequestData
@@ -213,7 +210,7 @@ class MainHandlerTest {
         assertThat(res2.loadResponse).isEqualTo(expectedLoadResponse)
 
 
-        assertThat(mainHandler.metaDataCache.size()).isEqualTo(4)
+        assertThat(mainHandler.operatorConfigCache.size()).isEqualTo(1)
     }
 
     @Test
@@ -282,10 +279,10 @@ class MainHandlerTest {
 
         assertThat(res).isEqualTo(wantResponse)
 
-        val key = fallBackMetaDataKey(Ng.ResRobotOperatorEnum.BAS4YOU, Ng.NgTrafficType.TRAM)
-        val meta = DepartureMetaData(key, connection)
+        val key = fallBackMetaDataKey(Ng.NgTrafficType.TRAM)
+        val meta = OperatorConfigDb(Ng.ResRobotOperatorEnum.BAS4YOU, connection)
 
         assertThat(meta.persisted).isTrue()
-        assertThat(meta.data.color).isEqualTo(555)
+        assertThat(meta.data.departureMetadataMap["Main_TRAM"]!!.color).isEqualTo(555)
     }
 }

@@ -2,14 +2,13 @@ import com.google.common.base.Ticker
 import com.google.common.collect.Maps
 import dagger.Module
 import dagger.Provides
-import db.DepartureMetaData
+import db.OperatorConfigDb
 import db.StopPosition
 import departures.DepartureData
 import departures.fromJsonToResRobotData
 import net.HttpBytesLoader
 import net.HttpLoader
 import se.locutus.proto.Ng
-import java.net.URI
 import java.sql.Connection
 import java.sql.DriverManager
 import java.time.Clock
@@ -95,13 +94,13 @@ class TestDbModule {
             connection.createStatement().executeUpdate(StopPosition.CREATE_TABLE)
             connection.createStatement().executeUpdate(StopPosition.CREATE_INDEX)
             connection.createStatement().executeUpdate(StopPosition.CREATE_DEPATURE_TABLE)
-            connection.createStatement().executeUpdate(DepartureMetaData.CREATE_DEPATURE_META_TABLE)
+            connection.createStatement().executeUpdate(OperatorConfigDb.CREATE_OPERATOR_CONFIG_TABLE)
         }
 
         fun dropTables() {
             connection.createStatement().executeUpdate(StopPosition.DROP_TABLE)
             connection.createStatement().executeUpdate(StopPosition.DROP_DEPARTURE_TABLE)
-            connection.createStatement().executeUpdate(DepartureMetaData.DROP_DEPATURE_META_TABLE)
+            connection.createStatement().executeUpdate(OperatorConfigDb.DROP_OPERATOR_CONFIG_TABLE)
         }
     }
 

@@ -1,7 +1,7 @@
 package departures
 
 import com.google.common.base.Function
-import db.DepartureMetaData
+import db.OperatorConfigDb
 import mu.KLogging
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.NgTrafficType
@@ -11,8 +11,8 @@ import java.time.Clock
 import java.time.Instant
 import java.util.Date
 
-fun fallBackMetaDataKey(operatorEnum: ResRobotOperatorEnum, trafficType: NgTrafficType) : String {
-    return "${operatorEnum}_${trafficType}"
+fun fallBackMetaDataKey(trafficType: NgTrafficType) : String {
+    return "Main_${trafficType}"
 }
 
 class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDeparture) {
@@ -77,27 +77,29 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
         return directionFlag.toIntOrNull() ?: directionFlag.hashCode()
     }
 
-    fun getColor(cache : Function<String, DepartureMetaData>) : Int {
+    fun getColor(cache : Function<ResRobotOperatorEnum, OperatorConfigDb>) : Int {
+        val config = cache.apply(operatorEnum)
         val primaryKey = primaryConfigurationKey()
         val secondaryKey = secondaryConfigurationKey()
 
-        val primaryConfig = cache.apply(primaryKey)
-        if (primaryConfig.persisted) {
-            return primaryConfig.data.color
-        }
-
-        val secondaryConfig = cache.apply(secondaryKey)
-        if (secondaryConfig.persisted) {
-            return secondaryConfig.data.color
-        }
-        // Report missing data if we know the operator.
-        if (operatorEnum != ResRobotOperatorEnum.UKNOWN_OPERATOR) {
-            reportStat("missing_metadata_$primaryKey")
+        if (config.persisted) {
+            val primaryConfig = config.data.departureMetadataMap[primaryKey]
+            if (primaryConfig != null) {
+                return primaryConfig.color
+            }
+            val secondaryConfig = config.data.departureMetadataMap[secondaryKey]
+            if (secondaryConfig != null) {
+                return secondaryConfig.color
+            }
+            // Report missing data if we know the operator.
+            if (operatorEnum != ResRobotOperatorEnum.UKNOWN_OPERATOR) {
+                reportStat("missing_metadata_${operatorEnum}_key_$primaryKey")
+            }
         }
         return 0
     }
 
-    fun toDepartureData(cache : Function<String, DepartureMetaData>) : Ng.DepartureData {
+    fun toDepartureData(cache : Function<ResRobotOperatorEnum, OperatorConfigDb>) : Ng.DepartureData {
         return Ng.DepartureData.newBuilder()
             .setCanonicalName(getCanonicalName())
             .setOperator(operatorEnum)
@@ -112,11 +114,11 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
     // How we should appear in the TrafficMetaData configuration.
     // Primary key identifies a specific line for a specific operator.
     private fun primaryConfigurationKey() : String {
-        return "${operatorEnum}_${trafficType}_${lineNumber}"
+        return "${trafficType}_${lineNumber}"
     }
     // Secondary key is more generic & fallback.
     private fun secondaryConfigurationKey() : String {
-        return fallBackMetaDataKey(operatorEnum, trafficType)
+        return fallBackMetaDataKey(trafficType)
     }
 
     fun computeMinuteString(clock : Clock) : String {

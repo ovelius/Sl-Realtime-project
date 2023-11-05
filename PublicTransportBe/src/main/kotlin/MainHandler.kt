@@ -4,7 +4,7 @@ import com.google.common.cache.CacheBuilder
 import com.google.common.cache.CacheLoader
 import com.google.common.cache.LoadingCache
 import com.google.protobuf.ByteString
-import db.DepartureMetaData
+import db.OperatorConfigDb
 import db.StopPosition
 import departures.*
 import mu.KLogging
@@ -16,7 +16,7 @@ import se.locutus.proto.Ng.ResRobotOperatorEnum
 import se.locutus.proto.Ng.ResponseData
 import se.locutus.proto.Ng.SiteId
 import se.locutus.proto.Ng.WidgetLoadResponseData
-import se.locutus.proto.siteId
+import se.locutus.proto.OperatorConfigKt
 import se.locutus.reportException
 import se.locutus.reportStat
 import java.net.URI
@@ -44,14 +44,14 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
                 .toLong()))
         .ticker(ticker)
         .build()
-    val metaDataCache : LoadingCache<String, DepartureMetaData> = CacheBuilder.newBuilder()
-        .expireAfterAccess(Duration.ofHours(configProvider.readIntValueOrDefault("metadata_cache_expire_hours",24)
+    val operatorConfigCache : LoadingCache<ResRobotOperatorEnum, OperatorConfigDb> = CacheBuilder.newBuilder()
+        .expireAfterAccess(Duration.ofHours(configProvider.readIntValueOrDefault("operator_config_cache_expire_hours",24)
             .toLong()))
         .ticker(ticker)
         .build(
-             object : CacheLoader<String, DepartureMetaData>() {
-                override fun load(key: String): DepartureMetaData {
-                    return DepartureMetaData(key, connectionProvider.get())
+             object : CacheLoader<ResRobotOperatorEnum, OperatorConfigDb>() {
+                override fun load(key: ResRobotOperatorEnum): OperatorConfigDb {
+                    return OperatorConfigDb(key, connectionProvider.get())
                 }
             });
 
@@ -138,12 +138,20 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         check(request.hasDepartureData()) { "Missing departureData? Was $request" }
 
         val departureData = request.departureData
-        val key = fallBackMetaDataKey(departureData.operator, departureData.trafficType)
+        val key = fallBackMetaDataKey(departureData.trafficType)
 
-        val metaData = DepartureMetaData(key, connectionProvider.get())
+        val operatorConfig = OperatorConfigDb(departureData.operator, connectionProvider.get())
 
-        metaData.data = metaData.data.toBuilder().setColor(departureData.color).build()
-        metaData.updateOrPersist(connectionProvider.get())
+        val newConfig = operatorConfig.data.toBuilder().putDepartureMetadata(
+            key,
+            Ng.TrafficMetaData.newBuilder().setColor(departureData.color).build()
+        )
+
+        operatorConfig.data = newConfig.build()
+        operatorConfig.updateOrPersist(connectionProvider.get())
+
+        // Update cache!
+        operatorConfigCache.put(departureData.operator, operatorConfig)
     }
 
     private fun handleStopLoadData(request : Ng.StopDataRequest, response : ResponseData.Builder) {
@@ -168,7 +176,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             val departureList = mutableListOf<Ng.DepartureData>()
 
             for (dep in departures.departures) {
-                val data = dep.toDepartureData(metaDataCache)
+                val data = dep.toDepartureData(operatorConfigCache)
                 departureList.add(data)
             }
 
@@ -214,7 +222,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             builder
                 .setTrafficType(data[0].trafficType)
                 .setLine1(firstItem.getCanonicalName())
-                .setColor(firstItem.getColor(metaDataCache))
+                .setColor(firstItem.getColor(operatorConfigCache))
                 .setMinutes(firstItem.computeMinuteString(clock))
 
             val line2 = StringBuilder()
@@ -235,6 +243,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         if (config.faviconBytesPng.isEmpty && config.faviconUrl.isNotEmpty()) {
             val isPng = config.faviconUrl.endsWith(".png", ignoreCase = true)
             try {
+                check(isPng) {"Can only handle PNG icons right now" }
                 val data = httpBytesLoader(URI.create(config.faviconUrl))
                 return config.toBuilder().setFaviconBytesPng(ByteString.copyFrom(data)).build()
             } catch (e : Exception) {

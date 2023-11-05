@@ -1,11 +1,12 @@
-import db.DepartureMetaData
+import db.OperatorConfigDb
 import departures.DepartureData
 import departures.SingleDepartureData
 import departures.fromJsonToResRobotData
 import org.assertj.core.api.Assertions.assertThat
-import org.assertj.core.util.Maps
 import se.locutus.getAllStats
 import se.locutus.proto.Ng
+import se.locutus.proto.Ng.OperatorConfig
+import se.locutus.proto.Ng.ResRobotOperatorEnum
 import se.locutus.resetAll
 import java.time.Clock
 import kotlin.test.BeforeTest
@@ -13,9 +14,11 @@ import kotlin.test.Test
 import kotlin.test.fail
 
 class DepartureDataTest {
-    val metaDataFunction : (key : String) -> DepartureMetaData = {
+    val metaDataFunction : (key : ResRobotOperatorEnum) -> OperatorConfigDb = {
         println("Loading Metadata for $it")
-        DepartureMetaData(it, Ng.TrafficMetaData.newBuilder().setColor(123).build())
+        OperatorConfigDb(it,
+            OperatorConfig.newBuilder()
+                .putDepartureMetadata("BUS_179", Ng.TrafficMetaData.newBuilder().setColor(123).build()).build())
             .markPersistedForTest()
     }
 
@@ -155,7 +158,8 @@ class DepartureDataTest {
         loadDeparturesFrom("copenhagen.json", 8)
 
         // Check for unexpected events.
-        assertThat(getAllStats()).isEqualTo(
+        val allStats = getAllStats().filter { !it.key.contains("missing_metadata") }
+        assertThat(allStats).isEqualTo(
             mapOf("departures.ResRobotKt/123_direction_Kungsträdgården_displayNumber11_missing_direction_flag" to 1))
     }
 

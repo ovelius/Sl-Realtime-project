@@ -1,6 +1,6 @@
 import dagger.Component
 import db.DatabaseComponent
-import db.DepartureMetaData
+import db.OperatorConfigDb
 import org.assertj.core.api.Assertions.assertThat
 import se.locutus.proto.Ng
 import kotlin.test.AfterTest
@@ -30,22 +30,29 @@ class DepartureMetaDataTest {
 
     @Test
     fun testPersistence() {
-        val meta = DepartureMetaData("123", Ng.TrafficMetaData.newBuilder().setColor(123).build())
+        val config = OperatorConfigDb(Ng.ResRobotOperatorEnum.BAS4YOU, Ng.OperatorConfig.newBuilder()
+            .putDepartureMetadata("test", Ng.TrafficMetaData.newBuilder().setColor(123).build())
+            .build())
 
-        meta.persistToDb(db.getConnection())
+        config.updateOrPersist(db.getConnection())
 
-        assertThat(meta.persisted).isTrue()
+        assertThat(config.persisted).isTrue()
 
-        val meta2 = DepartureMetaData("123", db.getConnection())
+        val config2 = OperatorConfigDb(Ng.ResRobotOperatorEnum.BAS4YOU, db.getConnection())
 
-        assertThat(meta2.persisted).isTrue()
-        assertThat(meta.data).isEqualTo(meta2.data)
+        assertThat(config2.persisted).isTrue()
+        assertThat(config.data).isEqualTo(config2.data)
 
-        meta.data = Ng.TrafficMetaData.newBuilder().setColor(333).build()
+        config.data = Ng.OperatorConfig.newBuilder()
+            .putDepartureMetadata("test", Ng.TrafficMetaData.newBuilder()
+                .setColor(456)
+                .build())
+            .build()
 
-        meta.updateToDb(db.getConnection())
+        config.updateOrPersist(db.getConnection())
 
-        val meta3 = DepartureMetaData("123", db.getConnection())
-        assertThat(meta2.data).isNotEqualTo(meta3.data)
+        val config3 = OperatorConfigDb(Ng.ResRobotOperatorEnum.BAS4YOU, db.getConnection())
+        assertThat(config3.data).isEqualTo(config.data)
+        assertThat(config3.data).isNotEqualTo(config2.data)
     }
 }
