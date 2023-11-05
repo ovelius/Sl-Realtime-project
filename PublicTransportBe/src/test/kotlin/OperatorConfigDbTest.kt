@@ -7,7 +7,7 @@ import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 
-class DepartureMetaDataTest {
+class OperatorConfigDbTest {
 
     lateinit var db : TestDb
     lateinit var testDb : TestDbModule.TestDbCreator
@@ -18,7 +18,7 @@ class DepartureMetaDataTest {
 
     @BeforeTest
     fun createTable() {
-        db = DaggerDepartureMetaDataTest_TestDb.create()
+        db = DaggerOperatorConfigDbTest_TestDb.create()
         testDb = TestDbModule.TestDbCreator(db.getConnection())
         testDb.createTables()
     }
