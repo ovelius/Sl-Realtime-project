@@ -21,12 +21,13 @@ class OperatorConfigDb(val key : Ng.ResRobotOperatorEnum, var data : Ng.Operator
     var persisted = false
         private set
 
-    constructor(key: Ng.ResRobotOperatorEnum, connection: Connection) : this(key, Ng.OperatorConfig.getDefaultInstance())  {
+    constructor(key: Ng.ResRobotOperatorEnum, connection: Connection) : this(key, Ng.OperatorConfig.newBuilder().setOperator(key).build())  {
         val statement = connection.prepareCall(CREATE_FROM_DB)
         statement.setString(1, key.toString())
         val rs = statement.executeQuery()
         if (rs.next()) {
             data = Ng.OperatorConfig.parseFrom(rs.getBytes("data"))
+            check(key == data.operator) { "Data ${data.operator} must equal key $key! "}
             persisted = true
         }
     }
@@ -39,6 +40,7 @@ class OperatorConfigDb(val key : Ng.ResRobotOperatorEnum, var data : Ng.Operator
             if (expected != data) {
                 throw IllegalStateException("Data doesn't, match. Race?")
             }
+            check(key == data.operator) { "Can't persist: Data ${data.operator} must equal key $key! "}
             if (persisted) {
                 updateToDb(connection)
             } else {

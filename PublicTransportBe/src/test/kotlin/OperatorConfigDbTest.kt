@@ -30,7 +30,8 @@ class OperatorConfigDbTest {
 
     @Test
     fun testPersistence() {
-        val config = OperatorConfigDb(Ng.ResRobotOperatorEnum.BAS4YOU, Ng.OperatorConfig.newBuilder()
+        val config = OperatorConfigDb(Ng.ResRobotOperatorEnum.BUS4YOU, Ng.OperatorConfig.newBuilder()
+            .setOperator(Ng.ResRobotOperatorEnum.BUS4YOU)
             .putDepartureMetadata("test", Ng.TrafficMetaData.newBuilder().setColor(123).build())
             .build())
 
@@ -38,12 +39,13 @@ class OperatorConfigDbTest {
 
         assertThat(config.persisted).isTrue()
 
-        val config2 = OperatorConfigDb(Ng.ResRobotOperatorEnum.BAS4YOU, db.getConnection())
+        val config2 = OperatorConfigDb(Ng.ResRobotOperatorEnum.BUS4YOU, db.getConnection())
 
         assertThat(config2.persisted).isTrue()
         assertThat(config.data).isEqualTo(config2.data)
 
         config.data = Ng.OperatorConfig.newBuilder()
+            .setOperator(Ng.ResRobotOperatorEnum.BUS4YOU)
             .putDepartureMetadata("test", Ng.TrafficMetaData.newBuilder()
                 .setColor(456)
                 .build())
@@ -51,7 +53,7 @@ class OperatorConfigDbTest {
 
         config.updateOrPersist(db.getConnection())
 
-        val config3 = OperatorConfigDb(Ng.ResRobotOperatorEnum.BAS4YOU, db.getConnection())
+        val config3 = OperatorConfigDb(Ng.ResRobotOperatorEnum.BUS4YOU, db.getConnection())
         assertThat(config3.data).isEqualTo(config.data)
         assertThat(config3.data).isNotEqualTo(config2.data)
     }

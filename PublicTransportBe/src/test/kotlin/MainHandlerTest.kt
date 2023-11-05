@@ -1,3 +1,4 @@
+import com.google.common.base.Utf8
 import dagger.Component
 import db.OperatorConfigDb
 import db.StopPosition
@@ -5,6 +6,7 @@ import departures.*
 import org.assertj.core.api.Assertions.assertThat
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.LineFilter
+import se.locutus.proto.Ng.OperatorConfig
 import se.locutus.proto.Ng.PingRequestResponse
 import se.locutus.proto.Ng.RequestData
 import se.locutus.proto.Ng.RequestHeader
@@ -100,6 +102,11 @@ class MainHandlerTest {
         val data = setLoadFileAndSetClockFromIt("kista.json", fakeClock)
         fakeLoader.putFakeResponse(url, data)
 
+        fakeLoader.putFakeResponse("https://afde-slweb-prod-axgjc2gedaepaveg.z01.azurefd.net/frontend/2.8/favicon-32x32.png",
+            "img".toByteArray())
+        fakeLoader.putFakeResponse("https://www.vy.se/images/favicon.png",
+            "img".toByteArray())
+
         val stop = StopPosition(
             "1234", "SuperStop", 1.0, 2.0
         )
@@ -125,7 +132,8 @@ class MainHandlerTest {
 
 
         val slOperator = res.operatorConfigList.find { it.operator == Ng.ResRobotOperatorEnum.SL }
-        assertThat(slOperator).isNotNull()
+        assertThat(slOperator?.faviconUrl).isNotEmpty()
+        assertThat(slOperator?.faviconBytesPng).isNotEmpty()
     }
 
     @Test
@@ -262,12 +270,16 @@ class MainHandlerTest {
 
     @Test
     fun testHandleUpdateMetadata() {
+        val firstConfig = OperatorConfigDb(Ng.ResRobotOperatorEnum.BUS4YOU, connection)
+        firstConfig.data = OperatorConfig.newBuilder().setOperator(Ng.ResRobotOperatorEnum.BUS4YOU).build()
+        firstConfig.updateOrPersist(connection)
+
         val req = RequestData.newBuilder()
             .setRequestHeader(RequestHeader.newBuilder().setId(111))
             .setSetDepatureMetaData(SetDepartureMetaData.newBuilder()
                 .setDepartureData(Ng.DepartureData.newBuilder()
                     .setTrafficType(Ng.NgTrafficType.TRAM)
-                    .setOperator(Ng.ResRobotOperatorEnum.BAS4YOU)
+                    .setOperator(Ng.ResRobotOperatorEnum.BUS4YOU)
                     .setColor(555)))
             .build()
 
@@ -280,7 +292,7 @@ class MainHandlerTest {
         assertThat(res).isEqualTo(wantResponse)
 
         val key = fallBackMetaDataKey(Ng.NgTrafficType.TRAM)
-        val meta = OperatorConfigDb(Ng.ResRobotOperatorEnum.BAS4YOU, connection)
+        val meta = OperatorConfigDb(Ng.ResRobotOperatorEnum.BUS4YOU, connection)
 
         assertThat(meta.persisted).isTrue()
         assertThat(meta.data.departureMetadataMap["Main_TRAM"]!!.color).isEqualTo(555)

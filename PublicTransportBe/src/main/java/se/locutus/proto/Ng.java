@@ -365,9 +365,9 @@ public final class Ng {
      */
     FLIXTRAIN(324),
     /**
-     * <code>BAS4YOU = 327;</code>
+     * <code>BUS4YOU = 327;</code>
      */
-    BAS4YOU(327),
+    BUS4YOU(327),
     /**
      * <code>VY_EXPRESS = 328;</code>
      */
@@ -484,9 +484,9 @@ public final class Ng {
      */
     public static final int FLIXTRAIN_VALUE = 324;
     /**
-     * <code>BAS4YOU = 327;</code>
+     * <code>BUS4YOU = 327;</code>
      */
-    public static final int BAS4YOU_VALUE = 327;
+    public static final int BUS4YOU_VALUE = 327;
     /**
      * <code>VY_EXPRESS = 328;</code>
      */
@@ -565,7 +565,7 @@ public final class Ng {
         case 313: return MALARTAG;
         case 317: return VARMLANDSTRAFIK_TRAIN;
         case 324: return FLIXTRAIN;
-        case 327: return BAS4YOU;
+        case 327: return BUS4YOU;
         case 328: return VY_EXPRESS;
         case 370: return ORESUNDSLINJEN;
         case 380: return SNALLTAGET;
@@ -28148,47 +28148,57 @@ se.locutus.proto.Ng.VariableSetting defaultValue);
 
     /**
      * <pre>
-     * ResRobotOperatorEnum to OperatorConfig
+     * ResRobotOperatorEnum to URL. 
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
+     * <code>map&lt;string, string&gt; operator_icon_urls = 2;</code>
      */
-    java.util.List<se.locutus.proto.Ng.OperatorConfig> 
-        getOperatorConfigList();
+    int getOperatorIconUrlsCount();
     /**
      * <pre>
-     * ResRobotOperatorEnum to OperatorConfig
+     * ResRobotOperatorEnum to URL. 
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
+     * <code>map&lt;string, string&gt; operator_icon_urls = 2;</code>
      */
-    se.locutus.proto.Ng.OperatorConfig getOperatorConfig(int index);
+    boolean containsOperatorIconUrls(
+        java.lang.String key);
+    /**
+     * Use {@link #getOperatorIconUrlsMap()} instead.
+     */
+    @java.lang.Deprecated
+    java.util.Map<java.lang.String, java.lang.String>
+    getOperatorIconUrls();
     /**
      * <pre>
-     * ResRobotOperatorEnum to OperatorConfig
+     * ResRobotOperatorEnum to URL. 
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
+     * <code>map&lt;string, string&gt; operator_icon_urls = 2;</code>
      */
-    int getOperatorConfigCount();
+    java.util.Map<java.lang.String, java.lang.String>
+    getOperatorIconUrlsMap();
     /**
      * <pre>
-     * ResRobotOperatorEnum to OperatorConfig
+     * ResRobotOperatorEnum to URL. 
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
+     * <code>map&lt;string, string&gt; operator_icon_urls = 2;</code>
      */
-    java.util.List<? extends se.locutus.proto.Ng.OperatorConfigOrBuilder> 
-        getOperatorConfigOrBuilderList();
+    /* nullable */
+java.lang.String getOperatorIconUrlsOrDefault(
+        java.lang.String key,
+        /* nullable */
+java.lang.String defaultValue);
     /**
      * <pre>
-     * ResRobotOperatorEnum to OperatorConfig
+     * ResRobotOperatorEnum to URL. 
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
+     * <code>map&lt;string, string&gt; operator_icon_urls = 2;</code>
      */
-    se.locutus.proto.Ng.OperatorConfigOrBuilder getOperatorConfigOrBuilder(
-        int index);
+    java.lang.String getOperatorIconUrlsOrThrow(
+        java.lang.String key);
 
     /**
      * <pre>
@@ -28261,7 +28271,6 @@ java.lang.String defaultValue);
       super(builder);
     }
     private ServerSideConfig() {
-      operatorConfig_ = java.util.Collections.emptyList();
     }
 
     @java.lang.Override
@@ -28283,6 +28292,8 @@ java.lang.String defaultValue);
       switch (number) {
         case 1:
           return internalGetVariableSettings();
+        case 2:
+          return internalGetOperatorIconUrls();
         case 3:
           return internalGetLegacyStopMapping();
         default:
@@ -28393,65 +28404,99 @@ se.locutus.proto.Ng.VariableSetting defaultValue) {
       return map.get(key);
     }
 
-    public static final int OPERATOR_CONFIG_FIELD_NUMBER = 2;
+    public static final int OPERATOR_ICON_URLS_FIELD_NUMBER = 2;
+    private static final class OperatorIconUrlsDefaultEntryHolder {
+      static final com.google.protobuf.MapEntry<
+          java.lang.String, java.lang.String> defaultEntry =
+              com.google.protobuf.MapEntry
+              .<java.lang.String, java.lang.String>newDefaultInstance(
+                  se.locutus.proto.Ng.internal_static_se_locutus_proto_ServerSideConfig_OperatorIconUrlsEntry_descriptor, 
+                  com.google.protobuf.WireFormat.FieldType.STRING,
+                  "",
+                  com.google.protobuf.WireFormat.FieldType.STRING,
+                  "");
+    }
     @SuppressWarnings("serial")
-    private java.util.List<se.locutus.proto.Ng.OperatorConfig> operatorConfig_;
-    /**
-     * <pre>
-     * ResRobotOperatorEnum to OperatorConfig
-     * </pre>
-     *
-     * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
-     */
-    @java.lang.Override
-    public java.util.List<se.locutus.proto.Ng.OperatorConfig> getOperatorConfigList() {
-      return operatorConfig_;
+    private com.google.protobuf.MapField<
+        java.lang.String, java.lang.String> operatorIconUrls_;
+    private com.google.protobuf.MapField<java.lang.String, java.lang.String>
+    internalGetOperatorIconUrls() {
+      if (operatorIconUrls_ == null) {
+        return com.google.protobuf.MapField.emptyMapField(
+            OperatorIconUrlsDefaultEntryHolder.defaultEntry);
+      }
+      return operatorIconUrls_;
+    }
+    public int getOperatorIconUrlsCount() {
+      return internalGetOperatorIconUrls().getMap().size();
     }
     /**
      * <pre>
-     * ResRobotOperatorEnum to OperatorConfig
+     * ResRobotOperatorEnum to URL. 
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
+     * <code>map&lt;string, string&gt; operator_icon_urls = 2;</code>
      */
     @java.lang.Override
-    public java.util.List<? extends se.locutus.proto.Ng.OperatorConfigOrBuilder> 
-        getOperatorConfigOrBuilderList() {
-      return operatorConfig_;
+    public boolean containsOperatorIconUrls(
+        java.lang.String key) {
+      if (key == null) { throw new NullPointerException("map key"); }
+      return internalGetOperatorIconUrls().getMap().containsKey(key);
+    }
+    /**
+     * Use {@link #getOperatorIconUrlsMap()} instead.
+     */
+    @java.lang.Override
+    @java.lang.Deprecated
+    public java.util.Map<java.lang.String, java.lang.String> getOperatorIconUrls() {
+      return getOperatorIconUrlsMap();
     }
     /**
      * <pre>
-     * ResRobotOperatorEnum to OperatorConfig
+     * ResRobotOperatorEnum to URL. 
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
+     * <code>map&lt;string, string&gt; operator_icon_urls = 2;</code>
      */
     @java.lang.Override
-    public int getOperatorConfigCount() {
-      return operatorConfig_.size();
+    public java.util.Map<java.lang.String, java.lang.String> getOperatorIconUrlsMap() {
+      return internalGetOperatorIconUrls().getMap();
     }
     /**
      * <pre>
-     * ResRobotOperatorEnum to OperatorConfig
+     * ResRobotOperatorEnum to URL. 
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
+     * <code>map&lt;string, string&gt; operator_icon_urls = 2;</code>
      */
     @java.lang.Override
-    public se.locutus.proto.Ng.OperatorConfig getOperatorConfig(int index) {
-      return operatorConfig_.get(index);
+    public /* nullable */
+java.lang.String getOperatorIconUrlsOrDefault(
+        java.lang.String key,
+        /* nullable */
+java.lang.String defaultValue) {
+      if (key == null) { throw new NullPointerException("map key"); }
+      java.util.Map<java.lang.String, java.lang.String> map =
+          internalGetOperatorIconUrls().getMap();
+      return map.containsKey(key) ? map.get(key) : defaultValue;
     }
     /**
      * <pre>
-     * ResRobotOperatorEnum to OperatorConfig
+     * ResRobotOperatorEnum to URL. 
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
+     * <code>map&lt;string, string&gt; operator_icon_urls = 2;</code>
      */
     @java.lang.Override
-    public se.locutus.proto.Ng.OperatorConfigOrBuilder getOperatorConfigOrBuilder(
-        int index) {
-      return operatorConfig_.get(index);
+    public java.lang.String getOperatorIconUrlsOrThrow(
+        java.lang.String key) {
+      if (key == null) { throw new NullPointerException("map key"); }
+      java.util.Map<java.lang.String, java.lang.String> map =
+          internalGetOperatorIconUrls().getMap();
+      if (!map.containsKey(key)) {
+        throw new java.lang.IllegalArgumentException();
+      }
+      return map.get(key);
     }
 
     public static final int LEGACY_STOP_MAPPING_FIELD_NUMBER = 3;
@@ -28569,9 +28614,12 @@ java.lang.String defaultValue) {
           internalGetVariableSettings(),
           VariableSettingsDefaultEntryHolder.defaultEntry,
           1);
-      for (int i = 0; i < operatorConfig_.size(); i++) {
-        output.writeMessage(2, operatorConfig_.get(i));
-      }
+      com.google.protobuf.GeneratedMessageV3
+        .serializeStringMapTo(
+          output,
+          internalGetOperatorIconUrls(),
+          OperatorIconUrlsDefaultEntryHolder.defaultEntry,
+          2);
       com.google.protobuf.GeneratedMessageV3
         .serializeLongMapTo(
           output,
@@ -28597,9 +28645,15 @@ java.lang.String defaultValue) {
         size += com.google.protobuf.CodedOutputStream
             .computeMessageSize(1, variableSettings__);
       }
-      for (int i = 0; i < operatorConfig_.size(); i++) {
+      for (java.util.Map.Entry<java.lang.String, java.lang.String> entry
+           : internalGetOperatorIconUrls().getMap().entrySet()) {
+        com.google.protobuf.MapEntry<java.lang.String, java.lang.String>
+        operatorIconUrls__ = OperatorIconUrlsDefaultEntryHolder.defaultEntry.newBuilderForType()
+            .setKey(entry.getKey())
+            .setValue(entry.getValue())
+            .build();
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(2, operatorConfig_.get(i));
+            .computeMessageSize(2, operatorIconUrls__);
       }
       for (java.util.Map.Entry<java.lang.Long, java.lang.String> entry
            : internalGetLegacyStopMapping().getMap().entrySet()) {
@@ -28628,8 +28682,8 @@ java.lang.String defaultValue) {
 
       if (!internalGetVariableSettings().equals(
           other.internalGetVariableSettings())) return false;
-      if (!getOperatorConfigList()
-          .equals(other.getOperatorConfigList())) return false;
+      if (!internalGetOperatorIconUrls().equals(
+          other.internalGetOperatorIconUrls())) return false;
       if (!internalGetLegacyStopMapping().equals(
           other.internalGetLegacyStopMapping())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
@@ -28647,9 +28701,9 @@ java.lang.String defaultValue) {
         hash = (37 * hash) + VARIABLE_SETTINGS_FIELD_NUMBER;
         hash = (53 * hash) + internalGetVariableSettings().hashCode();
       }
-      if (getOperatorConfigCount() > 0) {
-        hash = (37 * hash) + OPERATOR_CONFIG_FIELD_NUMBER;
-        hash = (53 * hash) + getOperatorConfigList().hashCode();
+      if (!internalGetOperatorIconUrls().getMap().isEmpty()) {
+        hash = (37 * hash) + OPERATOR_ICON_URLS_FIELD_NUMBER;
+        hash = (53 * hash) + internalGetOperatorIconUrls().hashCode();
       }
       if (!internalGetLegacyStopMapping().getMap().isEmpty()) {
         hash = (37 * hash) + LEGACY_STOP_MAPPING_FIELD_NUMBER;
@@ -28774,6 +28828,8 @@ java.lang.String defaultValue) {
         switch (number) {
           case 1:
             return internalGetVariableSettings();
+          case 2:
+            return internalGetOperatorIconUrls();
           case 3:
             return internalGetLegacyStopMapping();
           default:
@@ -28787,6 +28843,8 @@ java.lang.String defaultValue) {
         switch (number) {
           case 1:
             return internalGetMutableVariableSettings();
+          case 2:
+            return internalGetMutableOperatorIconUrls();
           case 3:
             return internalGetMutableLegacyStopMapping();
           default:
@@ -28817,13 +28875,7 @@ java.lang.String defaultValue) {
         super.clear();
         bitField0_ = 0;
         internalGetMutableVariableSettings().clear();
-        if (operatorConfigBuilder_ == null) {
-          operatorConfig_ = java.util.Collections.emptyList();
-        } else {
-          operatorConfig_ = null;
-          operatorConfigBuilder_.clear();
-        }
-        bitField0_ = (bitField0_ & ~0x00000002);
+        internalGetMutableOperatorIconUrls().clear();
         internalGetMutableLegacyStopMapping().clear();
         return this;
       }
@@ -28851,22 +28903,9 @@ java.lang.String defaultValue) {
       @java.lang.Override
       public se.locutus.proto.Ng.ServerSideConfig buildPartial() {
         se.locutus.proto.Ng.ServerSideConfig result = new se.locutus.proto.Ng.ServerSideConfig(this);
-        buildPartialRepeatedFields(result);
         if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
-      }
-
-      private void buildPartialRepeatedFields(se.locutus.proto.Ng.ServerSideConfig result) {
-        if (operatorConfigBuilder_ == null) {
-          if (((bitField0_ & 0x00000002) != 0)) {
-            operatorConfig_ = java.util.Collections.unmodifiableList(operatorConfig_);
-            bitField0_ = (bitField0_ & ~0x00000002);
-          }
-          result.operatorConfig_ = operatorConfig_;
-        } else {
-          result.operatorConfig_ = operatorConfigBuilder_.build();
-        }
       }
 
       private void buildPartial0(se.locutus.proto.Ng.ServerSideConfig result) {
@@ -28874,6 +28913,10 @@ java.lang.String defaultValue) {
         if (((from_bitField0_ & 0x00000001) != 0)) {
           result.variableSettings_ = internalGetVariableSettings();
           result.variableSettings_.makeImmutable();
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.operatorIconUrls_ = internalGetOperatorIconUrls();
+          result.operatorIconUrls_.makeImmutable();
         }
         if (((from_bitField0_ & 0x00000004) != 0)) {
           result.legacyStopMapping_ = internalGetLegacyStopMapping();
@@ -28928,32 +28971,9 @@ java.lang.String defaultValue) {
         internalGetMutableVariableSettings().mergeFrom(
             other.internalGetVariableSettings());
         bitField0_ |= 0x00000001;
-        if (operatorConfigBuilder_ == null) {
-          if (!other.operatorConfig_.isEmpty()) {
-            if (operatorConfig_.isEmpty()) {
-              operatorConfig_ = other.operatorConfig_;
-              bitField0_ = (bitField0_ & ~0x00000002);
-            } else {
-              ensureOperatorConfigIsMutable();
-              operatorConfig_.addAll(other.operatorConfig_);
-            }
-            onChanged();
-          }
-        } else {
-          if (!other.operatorConfig_.isEmpty()) {
-            if (operatorConfigBuilder_.isEmpty()) {
-              operatorConfigBuilder_.dispose();
-              operatorConfigBuilder_ = null;
-              operatorConfig_ = other.operatorConfig_;
-              bitField0_ = (bitField0_ & ~0x00000002);
-              operatorConfigBuilder_ = 
-                com.google.protobuf.GeneratedMessageV3.alwaysUseFieldBuilders ?
-                   getOperatorConfigFieldBuilder() : null;
-            } else {
-              operatorConfigBuilder_.addAllMessages(other.operatorConfig_);
-            }
-          }
-        }
+        internalGetMutableOperatorIconUrls().mergeFrom(
+            other.internalGetOperatorIconUrls());
+        bitField0_ |= 0x00000002;
         internalGetMutableLegacyStopMapping().mergeFrom(
             other.internalGetLegacyStopMapping());
         bitField0_ |= 0x00000004;
@@ -28993,16 +29013,12 @@ java.lang.String defaultValue) {
                 break;
               } // case 10
               case 18: {
-                se.locutus.proto.Ng.OperatorConfig m =
-                    input.readMessage(
-                        se.locutus.proto.Ng.OperatorConfig.parser(),
-                        extensionRegistry);
-                if (operatorConfigBuilder_ == null) {
-                  ensureOperatorConfigIsMutable();
-                  operatorConfig_.add(m);
-                } else {
-                  operatorConfigBuilder_.addMessage(m);
-                }
+                com.google.protobuf.MapEntry<java.lang.String, java.lang.String>
+                operatorIconUrls__ = input.readMessage(
+                    OperatorIconUrlsDefaultEntryHolder.defaultEntry.getParserForType(), extensionRegistry);
+                internalGetMutableOperatorIconUrls().getMutableMap().put(
+                    operatorIconUrls__.getKey(), operatorIconUrls__.getValue());
+                bitField0_ |= 0x00000002;
                 break;
               } // case 18
               case 26: {
@@ -29186,316 +29202,159 @@ se.locutus.proto.Ng.VariableSetting defaultValue) {
         return this;
       }
 
-      private java.util.List<se.locutus.proto.Ng.OperatorConfig> operatorConfig_ =
-        java.util.Collections.emptyList();
-      private void ensureOperatorConfigIsMutable() {
-        if (!((bitField0_ & 0x00000002) != 0)) {
-          operatorConfig_ = new java.util.ArrayList<se.locutus.proto.Ng.OperatorConfig>(operatorConfig_);
-          bitField0_ |= 0x00000002;
-         }
-      }
-
-      private com.google.protobuf.RepeatedFieldBuilderV3<
-          se.locutus.proto.Ng.OperatorConfig, se.locutus.proto.Ng.OperatorConfig.Builder, se.locutus.proto.Ng.OperatorConfigOrBuilder> operatorConfigBuilder_;
-
-      /**
-       * <pre>
-       * ResRobotOperatorEnum to OperatorConfig
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
-       */
-      public java.util.List<se.locutus.proto.Ng.OperatorConfig> getOperatorConfigList() {
-        if (operatorConfigBuilder_ == null) {
-          return java.util.Collections.unmodifiableList(operatorConfig_);
-        } else {
-          return operatorConfigBuilder_.getMessageList();
+      private com.google.protobuf.MapField<
+          java.lang.String, java.lang.String> operatorIconUrls_;
+      private com.google.protobuf.MapField<java.lang.String, java.lang.String>
+          internalGetOperatorIconUrls() {
+        if (operatorIconUrls_ == null) {
+          return com.google.protobuf.MapField.emptyMapField(
+              OperatorIconUrlsDefaultEntryHolder.defaultEntry);
         }
+        return operatorIconUrls_;
       }
-      /**
-       * <pre>
-       * ResRobotOperatorEnum to OperatorConfig
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
-       */
-      public int getOperatorConfigCount() {
-        if (operatorConfigBuilder_ == null) {
-          return operatorConfig_.size();
-        } else {
-          return operatorConfigBuilder_.getCount();
+      private com.google.protobuf.MapField<java.lang.String, java.lang.String>
+          internalGetMutableOperatorIconUrls() {
+        if (operatorIconUrls_ == null) {
+          operatorIconUrls_ = com.google.protobuf.MapField.newMapField(
+              OperatorIconUrlsDefaultEntryHolder.defaultEntry);
         }
+        if (!operatorIconUrls_.isMutable()) {
+          operatorIconUrls_ = operatorIconUrls_.copy();
+        }
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return operatorIconUrls_;
+      }
+      public int getOperatorIconUrlsCount() {
+        return internalGetOperatorIconUrls().getMap().size();
       }
       /**
        * <pre>
-       * ResRobotOperatorEnum to OperatorConfig
+       * ResRobotOperatorEnum to URL. 
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
+       * <code>map&lt;string, string&gt; operator_icon_urls = 2;</code>
        */
-      public se.locutus.proto.Ng.OperatorConfig getOperatorConfig(int index) {
-        if (operatorConfigBuilder_ == null) {
-          return operatorConfig_.get(index);
-        } else {
-          return operatorConfigBuilder_.getMessage(index);
-        }
+      @java.lang.Override
+      public boolean containsOperatorIconUrls(
+          java.lang.String key) {
+        if (key == null) { throw new NullPointerException("map key"); }
+        return internalGetOperatorIconUrls().getMap().containsKey(key);
+      }
+      /**
+       * Use {@link #getOperatorIconUrlsMap()} instead.
+       */
+      @java.lang.Override
+      @java.lang.Deprecated
+      public java.util.Map<java.lang.String, java.lang.String> getOperatorIconUrls() {
+        return getOperatorIconUrlsMap();
       }
       /**
        * <pre>
-       * ResRobotOperatorEnum to OperatorConfig
+       * ResRobotOperatorEnum to URL. 
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
+       * <code>map&lt;string, string&gt; operator_icon_urls = 2;</code>
        */
-      public Builder setOperatorConfig(
-          int index, se.locutus.proto.Ng.OperatorConfig value) {
-        if (operatorConfigBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
-          }
-          ensureOperatorConfigIsMutable();
-          operatorConfig_.set(index, value);
-          onChanged();
-        } else {
-          operatorConfigBuilder_.setMessage(index, value);
+      @java.lang.Override
+      public java.util.Map<java.lang.String, java.lang.String> getOperatorIconUrlsMap() {
+        return internalGetOperatorIconUrls().getMap();
+      }
+      /**
+       * <pre>
+       * ResRobotOperatorEnum to URL. 
+       * </pre>
+       *
+       * <code>map&lt;string, string&gt; operator_icon_urls = 2;</code>
+       */
+      @java.lang.Override
+      public /* nullable */
+java.lang.String getOperatorIconUrlsOrDefault(
+          java.lang.String key,
+          /* nullable */
+java.lang.String defaultValue) {
+        if (key == null) { throw new NullPointerException("map key"); }
+        java.util.Map<java.lang.String, java.lang.String> map =
+            internalGetOperatorIconUrls().getMap();
+        return map.containsKey(key) ? map.get(key) : defaultValue;
+      }
+      /**
+       * <pre>
+       * ResRobotOperatorEnum to URL. 
+       * </pre>
+       *
+       * <code>map&lt;string, string&gt; operator_icon_urls = 2;</code>
+       */
+      @java.lang.Override
+      public java.lang.String getOperatorIconUrlsOrThrow(
+          java.lang.String key) {
+        if (key == null) { throw new NullPointerException("map key"); }
+        java.util.Map<java.lang.String, java.lang.String> map =
+            internalGetOperatorIconUrls().getMap();
+        if (!map.containsKey(key)) {
+          throw new java.lang.IllegalArgumentException();
         }
+        return map.get(key);
+      }
+      public Builder clearOperatorIconUrls() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        internalGetMutableOperatorIconUrls().getMutableMap()
+            .clear();
         return this;
       }
       /**
        * <pre>
-       * ResRobotOperatorEnum to OperatorConfig
+       * ResRobotOperatorEnum to URL. 
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
+       * <code>map&lt;string, string&gt; operator_icon_urls = 2;</code>
        */
-      public Builder setOperatorConfig(
-          int index, se.locutus.proto.Ng.OperatorConfig.Builder builderForValue) {
-        if (operatorConfigBuilder_ == null) {
-          ensureOperatorConfigIsMutable();
-          operatorConfig_.set(index, builderForValue.build());
-          onChanged();
-        } else {
-          operatorConfigBuilder_.setMessage(index, builderForValue.build());
-        }
+      public Builder removeOperatorIconUrls(
+          java.lang.String key) {
+        if (key == null) { throw new NullPointerException("map key"); }
+        internalGetMutableOperatorIconUrls().getMutableMap()
+            .remove(key);
+        return this;
+      }
+      /**
+       * Use alternate mutation accessors instead.
+       */
+      @java.lang.Deprecated
+      public java.util.Map<java.lang.String, java.lang.String>
+          getMutableOperatorIconUrls() {
+        bitField0_ |= 0x00000002;
+        return internalGetMutableOperatorIconUrls().getMutableMap();
+      }
+      /**
+       * <pre>
+       * ResRobotOperatorEnum to URL. 
+       * </pre>
+       *
+       * <code>map&lt;string, string&gt; operator_icon_urls = 2;</code>
+       */
+      public Builder putOperatorIconUrls(
+          java.lang.String key,
+          java.lang.String value) {
+        if (key == null) { throw new NullPointerException("map key"); }
+        if (value == null) { throw new NullPointerException("map value"); }
+        internalGetMutableOperatorIconUrls().getMutableMap()
+            .put(key, value);
+        bitField0_ |= 0x00000002;
         return this;
       }
       /**
        * <pre>
-       * ResRobotOperatorEnum to OperatorConfig
+       * ResRobotOperatorEnum to URL. 
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
+       * <code>map&lt;string, string&gt; operator_icon_urls = 2;</code>
        */
-      public Builder addOperatorConfig(se.locutus.proto.Ng.OperatorConfig value) {
-        if (operatorConfigBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
-          }
-          ensureOperatorConfigIsMutable();
-          operatorConfig_.add(value);
-          onChanged();
-        } else {
-          operatorConfigBuilder_.addMessage(value);
-        }
+      public Builder putAllOperatorIconUrls(
+          java.util.Map<java.lang.String, java.lang.String> values) {
+        internalGetMutableOperatorIconUrls().getMutableMap()
+            .putAll(values);
+        bitField0_ |= 0x00000002;
         return this;
-      }
-      /**
-       * <pre>
-       * ResRobotOperatorEnum to OperatorConfig
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
-       */
-      public Builder addOperatorConfig(
-          int index, se.locutus.proto.Ng.OperatorConfig value) {
-        if (operatorConfigBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
-          }
-          ensureOperatorConfigIsMutable();
-          operatorConfig_.add(index, value);
-          onChanged();
-        } else {
-          operatorConfigBuilder_.addMessage(index, value);
-        }
-        return this;
-      }
-      /**
-       * <pre>
-       * ResRobotOperatorEnum to OperatorConfig
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
-       */
-      public Builder addOperatorConfig(
-          se.locutus.proto.Ng.OperatorConfig.Builder builderForValue) {
-        if (operatorConfigBuilder_ == null) {
-          ensureOperatorConfigIsMutable();
-          operatorConfig_.add(builderForValue.build());
-          onChanged();
-        } else {
-          operatorConfigBuilder_.addMessage(builderForValue.build());
-        }
-        return this;
-      }
-      /**
-       * <pre>
-       * ResRobotOperatorEnum to OperatorConfig
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
-       */
-      public Builder addOperatorConfig(
-          int index, se.locutus.proto.Ng.OperatorConfig.Builder builderForValue) {
-        if (operatorConfigBuilder_ == null) {
-          ensureOperatorConfigIsMutable();
-          operatorConfig_.add(index, builderForValue.build());
-          onChanged();
-        } else {
-          operatorConfigBuilder_.addMessage(index, builderForValue.build());
-        }
-        return this;
-      }
-      /**
-       * <pre>
-       * ResRobotOperatorEnum to OperatorConfig
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
-       */
-      public Builder addAllOperatorConfig(
-          java.lang.Iterable<? extends se.locutus.proto.Ng.OperatorConfig> values) {
-        if (operatorConfigBuilder_ == null) {
-          ensureOperatorConfigIsMutable();
-          com.google.protobuf.AbstractMessageLite.Builder.addAll(
-              values, operatorConfig_);
-          onChanged();
-        } else {
-          operatorConfigBuilder_.addAllMessages(values);
-        }
-        return this;
-      }
-      /**
-       * <pre>
-       * ResRobotOperatorEnum to OperatorConfig
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
-       */
-      public Builder clearOperatorConfig() {
-        if (operatorConfigBuilder_ == null) {
-          operatorConfig_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000002);
-          onChanged();
-        } else {
-          operatorConfigBuilder_.clear();
-        }
-        return this;
-      }
-      /**
-       * <pre>
-       * ResRobotOperatorEnum to OperatorConfig
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
-       */
-      public Builder removeOperatorConfig(int index) {
-        if (operatorConfigBuilder_ == null) {
-          ensureOperatorConfigIsMutable();
-          operatorConfig_.remove(index);
-          onChanged();
-        } else {
-          operatorConfigBuilder_.remove(index);
-        }
-        return this;
-      }
-      /**
-       * <pre>
-       * ResRobotOperatorEnum to OperatorConfig
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
-       */
-      public se.locutus.proto.Ng.OperatorConfig.Builder getOperatorConfigBuilder(
-          int index) {
-        return getOperatorConfigFieldBuilder().getBuilder(index);
-      }
-      /**
-       * <pre>
-       * ResRobotOperatorEnum to OperatorConfig
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
-       */
-      public se.locutus.proto.Ng.OperatorConfigOrBuilder getOperatorConfigOrBuilder(
-          int index) {
-        if (operatorConfigBuilder_ == null) {
-          return operatorConfig_.get(index);  } else {
-          return operatorConfigBuilder_.getMessageOrBuilder(index);
-        }
-      }
-      /**
-       * <pre>
-       * ResRobotOperatorEnum to OperatorConfig
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
-       */
-      public java.util.List<? extends se.locutus.proto.Ng.OperatorConfigOrBuilder> 
-           getOperatorConfigOrBuilderList() {
-        if (operatorConfigBuilder_ != null) {
-          return operatorConfigBuilder_.getMessageOrBuilderList();
-        } else {
-          return java.util.Collections.unmodifiableList(operatorConfig_);
-        }
-      }
-      /**
-       * <pre>
-       * ResRobotOperatorEnum to OperatorConfig
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
-       */
-      public se.locutus.proto.Ng.OperatorConfig.Builder addOperatorConfigBuilder() {
-        return getOperatorConfigFieldBuilder().addBuilder(
-            se.locutus.proto.Ng.OperatorConfig.getDefaultInstance());
-      }
-      /**
-       * <pre>
-       * ResRobotOperatorEnum to OperatorConfig
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
-       */
-      public se.locutus.proto.Ng.OperatorConfig.Builder addOperatorConfigBuilder(
-          int index) {
-        return getOperatorConfigFieldBuilder().addBuilder(
-            index, se.locutus.proto.Ng.OperatorConfig.getDefaultInstance());
-      }
-      /**
-       * <pre>
-       * ResRobotOperatorEnum to OperatorConfig
-       * </pre>
-       *
-       * <code>repeated .se.locutus.proto.OperatorConfig operator_config = 2;</code>
-       */
-      public java.util.List<se.locutus.proto.Ng.OperatorConfig.Builder> 
-           getOperatorConfigBuilderList() {
-        return getOperatorConfigFieldBuilder().getBuilderList();
-      }
-      private com.google.protobuf.RepeatedFieldBuilderV3<
-          se.locutus.proto.Ng.OperatorConfig, se.locutus.proto.Ng.OperatorConfig.Builder, se.locutus.proto.Ng.OperatorConfigOrBuilder> 
-          getOperatorConfigFieldBuilder() {
-        if (operatorConfigBuilder_ == null) {
-          operatorConfigBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
-              se.locutus.proto.Ng.OperatorConfig, se.locutus.proto.Ng.OperatorConfig.Builder, se.locutus.proto.Ng.OperatorConfigOrBuilder>(
-                  operatorConfig_,
-                  ((bitField0_ & 0x00000002) != 0),
-                  getParentForChildren(),
-                  isClean());
-          operatorConfig_ = null;
-        }
-        return operatorConfigBuilder_;
       }
 
       private com.google.protobuf.MapField<
@@ -29867,6 +29726,11 @@ java.lang.String defaultValue) {
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_se_locutus_proto_ServerSideConfig_VariableSettingsEntry_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_se_locutus_proto_ServerSideConfig_OperatorIconUrlsEntry_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_se_locutus_proto_ServerSideConfig_OperatorIconUrlsEntry_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_se_locutus_proto_ServerSideConfig_LegacyStopMappingEntry_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
@@ -29985,36 +29849,38 @@ java.lang.String defaultValue) {
       "7.se.locutus.proto.OperatorConfig.Depart" +
       "ureMetadataEntry\032[\n\026DepartureMetadataEnt" +
       "ry\022\013\n\003key\030\001 \001(\t\0220\n\005value\030\002 \001(\0132!.se.locu" +
-      "tus.proto.TrafficMetaData:\0028\001\"\220\003\n\020Server" +
+      "tus.proto.TrafficMetaData:\0028\001\"\344\003\n\020Server" +
       "SideConfig\022S\n\021variable_settings\030\001 \003(\01328." +
       "se.locutus.proto.ServerSideConfig.Variab" +
-      "leSettingsEntry\0229\n\017operator_config\030\002 \003(\013" +
-      "2 .se.locutus.proto.OperatorConfig\022V\n\023le" +
-      "gacy_stop_mapping\030\003 \003(\01329.se.locutus.pro" +
-      "to.ServerSideConfig.LegacyStopMappingEnt" +
-      "ry\032Z\n\025VariableSettingsEntry\022\013\n\003key\030\001 \001(\t" +
-      "\0220\n\005value\030\002 \001(\0132!.se.locutus.proto.Varia" +
-      "bleSetting:\0028\001\0328\n\026LegacyStopMappingEntry" +
-      "\022\013\n\003key\030\001 \001(\003\022\r\n\005value\030\002 \001(\t:\0028\001*C\n\tErro" +
-      "rType\022\021\n\rUNKNOWN_ERROR\020\000\022\021\n\rNO_DEPARTURE" +
-      "S\020\001\022\020\n\014SL_API_ERROR\020\002*\\\n\rNgTrafficType\022\030" +
-      "\n\024UNKNOWN_TRAFFIC_TYPE\020\000\022\t\n\005METRO\020\001\022\007\n\003B" +
-      "US\020\002\022\t\n\005TRAIN\020\003\022\010\n\004TRAM\020\004\022\010\n\004BOAT\020\005*\260\004\n\024" +
-      "ResRobotOperatorEnum\022\023\n\017UKNOWN_OPERATOR\020" +
-      "\000\022\006\n\002SJ\020J\022\007\n\002UL\020\373\001\022\026\n\021SORMLANDSTRAFIKEN\020" +
-      "\374\001\022\024\n\017OSTGOTATRAFIKEN\020\375\001\022\025\n\020HALLANDSTRAF" +
-      "IKEN\020\205\002\022\024\n\017VARMLANDSTRAFIK\020\211\002\022\017\n\nDALATRA" +
-      "FIK\020\213\002\022\r\n\010X_TRAFIK\020\214\002\022\036\n\031LANSTRAFIKEN_VA" +
-      "STERBOTTEN\020\220\002\022\007\n\002SL\020\223\002\022\022\n\rSKANETRAFIKEN\020" +
-      "\224\002\022\022\n\rFLYGBUSSSARNA\020\225\002\022\017\n\nVASTTRAFIK\020\227\002\022" +
-      "\024\n\017ARLANDA_EXPRESS\020\237\002\022\030\n\023LANSTRAFIKEN_OR" +
-      "EBRO\020\241\002\022\020\n\013ORESUNDSTAG\020\254\002\022\r\n\010MALARTAG\020\271\002" +
-      "\022\032\n\025VARMLANDSTRAFIK_TRAIN\020\275\002\022\016\n\tFLIXTRAI" +
-      "N\020\304\002\022\014\n\007BAS4YOU\020\307\002\022\017\n\nVY_EXPRESS\020\310\002\022\023\n\016O" +
-      "RESUNDSLINJEN\020\362\002\022\017\n\nSNALLTAGET\020\374\002\022\016\n\tVY_" +
-      "NATTAG\020\200\004\022\022\n\rKARLSTADSBUSS\020\331\004\022\026\n\021LULEA_L" +
-      "OKALTRAFIK\020\332\004\022\t\n\004MTRX\020\254\006\022\014\n\007FLIXBUS\020\306\006B\004" +
-      "B\002Ngb\006proto3"
+      "leSettingsEntry\022T\n\022operator_icon_urls\030\002 " +
+      "\003(\01328.se.locutus.proto.ServerSideConfig." +
+      "OperatorIconUrlsEntry\022V\n\023legacy_stop_map" +
+      "ping\030\003 \003(\01329.se.locutus.proto.ServerSide" +
+      "Config.LegacyStopMappingEntry\032Z\n\025Variabl" +
+      "eSettingsEntry\022\013\n\003key\030\001 \001(\t\0220\n\005value\030\002 \001" +
+      "(\0132!.se.locutus.proto.VariableSetting:\0028" +
+      "\001\0327\n\025OperatorIconUrlsEntry\022\013\n\003key\030\001 \001(\t\022" +
+      "\r\n\005value\030\002 \001(\t:\0028\001\0328\n\026LegacyStopMappingE" +
+      "ntry\022\013\n\003key\030\001 \001(\003\022\r\n\005value\030\002 \001(\t:\0028\001*C\n\t" +
+      "ErrorType\022\021\n\rUNKNOWN_ERROR\020\000\022\021\n\rNO_DEPAR" +
+      "TURES\020\001\022\020\n\014SL_API_ERROR\020\002*\\\n\rNgTrafficTy" +
+      "pe\022\030\n\024UNKNOWN_TRAFFIC_TYPE\020\000\022\t\n\005METRO\020\001\022" +
+      "\007\n\003BUS\020\002\022\t\n\005TRAIN\020\003\022\010\n\004TRAM\020\004\022\010\n\004BOAT\020\005*" +
+      "\260\004\n\024ResRobotOperatorEnum\022\023\n\017UKNOWN_OPERA" +
+      "TOR\020\000\022\006\n\002SJ\020J\022\007\n\002UL\020\373\001\022\026\n\021SORMLANDSTRAFI" +
+      "KEN\020\374\001\022\024\n\017OSTGOTATRAFIKEN\020\375\001\022\025\n\020HALLANDS" +
+      "TRAFIKEN\020\205\002\022\024\n\017VARMLANDSTRAFIK\020\211\002\022\017\n\nDAL" +
+      "ATRAFIK\020\213\002\022\r\n\010X_TRAFIK\020\214\002\022\036\n\031LANSTRAFIKE" +
+      "N_VASTERBOTTEN\020\220\002\022\007\n\002SL\020\223\002\022\022\n\rSKANETRAFI" +
+      "KEN\020\224\002\022\022\n\rFLYGBUSSSARNA\020\225\002\022\017\n\nVASTTRAFIK" +
+      "\020\227\002\022\024\n\017ARLANDA_EXPRESS\020\237\002\022\030\n\023LANSTRAFIKE" +
+      "N_OREBRO\020\241\002\022\020\n\013ORESUNDSTAG\020\254\002\022\r\n\010MALARTA" +
+      "G\020\271\002\022\032\n\025VARMLANDSTRAFIK_TRAIN\020\275\002\022\016\n\tFLIX" +
+      "TRAIN\020\304\002\022\014\n\007BUS4YOU\020\307\002\022\017\n\nVY_EXPRESS\020\310\002\022" +
+      "\023\n\016ORESUNDSLINJEN\020\362\002\022\017\n\nSNALLTAGET\020\374\002\022\016\n" +
+      "\tVY_NATTAG\020\200\004\022\022\n\rKARLSTADSBUSS\020\331\004\022\026\n\021LUL" +
+      "EA_LOKALTRAFIK\020\332\004\022\t\n\004MTRX\020\254\006\022\014\n\007FLIXBUS\020" +
+      "\306\006B\004B\002Ngb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -30193,15 +30059,21 @@ java.lang.String defaultValue) {
     internal_static_se_locutus_proto_ServerSideConfig_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_ServerSideConfig_descriptor,
-        new java.lang.String[] { "VariableSettings", "OperatorConfig", "LegacyStopMapping", });
+        new java.lang.String[] { "VariableSettings", "OperatorIconUrls", "LegacyStopMapping", });
     internal_static_se_locutus_proto_ServerSideConfig_VariableSettingsEntry_descriptor =
       internal_static_se_locutus_proto_ServerSideConfig_descriptor.getNestedTypes().get(0);
     internal_static_se_locutus_proto_ServerSideConfig_VariableSettingsEntry_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_ServerSideConfig_VariableSettingsEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
-    internal_static_se_locutus_proto_ServerSideConfig_LegacyStopMappingEntry_descriptor =
+    internal_static_se_locutus_proto_ServerSideConfig_OperatorIconUrlsEntry_descriptor =
       internal_static_se_locutus_proto_ServerSideConfig_descriptor.getNestedTypes().get(1);
+    internal_static_se_locutus_proto_ServerSideConfig_OperatorIconUrlsEntry_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_se_locutus_proto_ServerSideConfig_OperatorIconUrlsEntry_descriptor,
+        new java.lang.String[] { "Key", "Value", });
+    internal_static_se_locutus_proto_ServerSideConfig_LegacyStopMappingEntry_descriptor =
+      internal_static_se_locutus_proto_ServerSideConfig_descriptor.getNestedTypes().get(2);
     internal_static_se_locutus_proto_ServerSideConfig_LegacyStopMappingEntry_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_ServerSideConfig_LegacyStopMappingEntry_descriptor,

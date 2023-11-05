@@ -24,24 +24,13 @@ fun calculateDistanceInMeters(
 }
 
 class ConfigProvider (private var config : Ng.ServerSideConfig = configFromResourceFile()) {
-    var operatorConfigs : Map<ResRobotOperatorEnum, OperatorConfig> = mapOf()
-        private set
-
-    init {
-        computeOperatorConfigs()
-    }
 
     fun reload() {
         config = configFromResourceFile()
-        computeOperatorConfigs()
     }
 
-    private fun computeOperatorConfigs() {
-        val configs = mutableMapOf<ResRobotOperatorEnum, OperatorConfig>()
-        for (operator in config.operatorConfigList) {
-            configs[operator.operator] = operator
-        }
-        operatorConfigs = configs.toMap()
+    fun operatorIconUrl(operator: Ng.ResRobotOperatorEnum) : String? {
+        return config.operatorIconUrlsMap[operator.toString()]
     }
 
     fun readIntValueOrDefault(key : String, default : Int) : Int {

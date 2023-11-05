@@ -9,11 +9,10 @@
       "strValue": "asd"
     }
   },
-  "operator_config": [
-    {"operator":"SL", "favicon_url":"https://afde-slweb-prod-axgjc2gedaepaveg.z01.azurefd.net/frontend/2.8/favicon-32x32.png"},
-	{operator:"VY_NATTAG", "favicon_url":"https://www.vy.se/images/favicon.png"}
-  ],
-  
+   "operator_icon_urls": {
+     "SL":"https://afde-slweb-prod-axgjc2gedaepaveg.z01.azurefd.net/frontend/2.8/favicon-32x32.png",
+	 "VY_NATTAG":"https://www.vy.se/images/favicon.png"
+  },
 "legacy_stop_mapping": {
 	"1079": "740021013",
 	"9286": "740021727",

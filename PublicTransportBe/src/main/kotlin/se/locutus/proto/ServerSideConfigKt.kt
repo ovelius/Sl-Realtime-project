@@ -121,100 +121,85 @@ public object ServerSideConfigKt {
      * generics.
      */
     @kotlin.OptIn(com.google.protobuf.kotlin.OnlyForUseByGeneratedProtoCode::class)
-    public class OperatorConfigProxy private constructor() : com.google.protobuf.kotlin.DslProxy()
+    public class OperatorIconUrlsProxy private constructor() : com.google.protobuf.kotlin.DslProxy()
     /**
      * ```
-     * ResRobotOperatorEnum to OperatorConfig
+     * ResRobotOperatorEnum to URL. 
      * ```
      *
-     * `repeated .se.locutus.proto.OperatorConfig operator_config = 2;`
+     * `map<string, string> operator_icon_urls = 2;`
      */
-     public val operatorConfig: com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.OperatorConfig, OperatorConfigProxy>
+     public val operatorIconUrls: com.google.protobuf.kotlin.DslMap<kotlin.String, kotlin.String, OperatorIconUrlsProxy>
       @kotlin.jvm.JvmSynthetic
-      get() = com.google.protobuf.kotlin.DslList(
-        _builder.getOperatorConfigList()
+      @JvmName("getOperatorIconUrlsMap")
+      get() = com.google.protobuf.kotlin.DslMap(
+        _builder.getOperatorIconUrlsMap()
       )
     /**
      * ```
-     * ResRobotOperatorEnum to OperatorConfig
+     * ResRobotOperatorEnum to URL. 
      * ```
      *
-     * `repeated .se.locutus.proto.OperatorConfig operator_config = 2;`
-     * @param value The operatorConfig to add.
+     * `map<string, string> operator_icon_urls = 2;`
      */
-    @kotlin.jvm.JvmSynthetic
-    @kotlin.jvm.JvmName("addOperatorConfig")
-    public fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.OperatorConfig, OperatorConfigProxy>.add(value: se.locutus.proto.Ng.OperatorConfig) {
-      _builder.addOperatorConfig(value)
-    }
+    @JvmName("putOperatorIconUrls")
+    public fun com.google.protobuf.kotlin.DslMap<kotlin.String, kotlin.String, OperatorIconUrlsProxy>
+      .put(key: kotlin.String, value: kotlin.String) {
+         _builder.putOperatorIconUrls(key, value)
+       }
     /**
      * ```
-     * ResRobotOperatorEnum to OperatorConfig
+     * ResRobotOperatorEnum to URL. 
      * ```
      *
-     * `repeated .se.locutus.proto.OperatorConfig operator_config = 2;`
-     * @param value The operatorConfig to add.
+     * `map<string, string> operator_icon_urls = 2;`
      */
     @kotlin.jvm.JvmSynthetic
-    @kotlin.jvm.JvmName("plusAssignOperatorConfig")
+    @JvmName("setOperatorIconUrls")
     @Suppress("NOTHING_TO_INLINE")
-    public inline operator fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.OperatorConfig, OperatorConfigProxy>.plusAssign(value: se.locutus.proto.Ng.OperatorConfig) {
-      add(value)
-    }
+    public inline operator fun com.google.protobuf.kotlin.DslMap<kotlin.String, kotlin.String, OperatorIconUrlsProxy>
+      .set(key: kotlin.String, value: kotlin.String) {
+         put(key, value)
+       }
     /**
      * ```
-     * ResRobotOperatorEnum to OperatorConfig
+     * ResRobotOperatorEnum to URL. 
      * ```
      *
-     * `repeated .se.locutus.proto.OperatorConfig operator_config = 2;`
-     * @param values The operatorConfig to add.
+     * `map<string, string> operator_icon_urls = 2;`
      */
     @kotlin.jvm.JvmSynthetic
-    @kotlin.jvm.JvmName("addAllOperatorConfig")
-    public fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.OperatorConfig, OperatorConfigProxy>.addAll(values: kotlin.collections.Iterable<se.locutus.proto.Ng.OperatorConfig>) {
-      _builder.addAllOperatorConfig(values)
-    }
+    @JvmName("removeOperatorIconUrls")
+    public fun com.google.protobuf.kotlin.DslMap<kotlin.String, kotlin.String, OperatorIconUrlsProxy>
+      .remove(key: kotlin.String) {
+         _builder.removeOperatorIconUrls(key)
+       }
     /**
      * ```
-     * ResRobotOperatorEnum to OperatorConfig
+     * ResRobotOperatorEnum to URL. 
      * ```
      *
-     * `repeated .se.locutus.proto.OperatorConfig operator_config = 2;`
-     * @param values The operatorConfig to add.
+     * `map<string, string> operator_icon_urls = 2;`
      */
     @kotlin.jvm.JvmSynthetic
-    @kotlin.jvm.JvmName("plusAssignAllOperatorConfig")
-    @Suppress("NOTHING_TO_INLINE")
-    public inline operator fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.OperatorConfig, OperatorConfigProxy>.plusAssign(values: kotlin.collections.Iterable<se.locutus.proto.Ng.OperatorConfig>) {
-      addAll(values)
-    }
+    @JvmName("putAllOperatorIconUrls")
+    public fun com.google.protobuf.kotlin.DslMap<kotlin.String, kotlin.String, OperatorIconUrlsProxy>
+      .putAll(map: kotlin.collections.Map<kotlin.String, kotlin.String>) {
+         _builder.putAllOperatorIconUrls(map)
+       }
     /**
      * ```
-     * ResRobotOperatorEnum to OperatorConfig
+     * ResRobotOperatorEnum to URL. 
      * ```
      *
-     * `repeated .se.locutus.proto.OperatorConfig operator_config = 2;`
-     * @param index The index to set the value at.
-     * @param value The operatorConfig to set.
+     * `map<string, string> operator_icon_urls = 2;`
      */
     @kotlin.jvm.JvmSynthetic
-    @kotlin.jvm.JvmName("setOperatorConfig")
-    public operator fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.OperatorConfig, OperatorConfigProxy>.set(index: kotlin.Int, value: se.locutus.proto.Ng.OperatorConfig) {
-      _builder.setOperatorConfig(index, value)
-    }
-    /**
-     * ```
-     * ResRobotOperatorEnum to OperatorConfig
-     * ```
-     *
-     * `repeated .se.locutus.proto.OperatorConfig operator_config = 2;`
-     */
-    @kotlin.jvm.JvmSynthetic
-    @kotlin.jvm.JvmName("clearOperatorConfig")
-    public fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.OperatorConfig, OperatorConfigProxy>.clear() {
-      _builder.clearOperatorConfig()
-    }
-
+    @JvmName("clearOperatorIconUrls")
+    public fun com.google.protobuf.kotlin.DslMap<kotlin.String, kotlin.String, OperatorIconUrlsProxy>
+      .clear() {
+         _builder.clearOperatorIconUrls()
+       }
 
     /**
      * An uninstantiable, behaviorless type to represent the field in

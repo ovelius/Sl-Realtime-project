@@ -142,16 +142,23 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
 
         val operatorConfig = OperatorConfigDb(departureData.operator, connectionProvider.get())
 
+        if (!operatorConfig.persisted) {
+            reportStat("cant_update_config_doesnt_exist_${departureData.operator}")
+            return
+        }
+
         val newConfig = operatorConfig.data.toBuilder().putDepartureMetadata(
             key,
             Ng.TrafficMetaData.newBuilder().setColor(departureData.color).build()
         )
 
-        operatorConfig.data = newConfig.build()
-        operatorConfig.updateOrPersist(connectionProvider.get())
+        refreshConfig(operatorConfig, newConfig.build())
+    }
 
-        // Update cache!
-        operatorConfigCache.put(departureData.operator, operatorConfig)
+    private fun refreshConfig(operatorConfigDb: OperatorConfigDb, data : OperatorConfig) {
+        operatorConfigDb.data = data
+        operatorConfigDb.updateOrPersist(connectionProvider.get())
+        operatorConfigCache.put(operatorConfigDb.key, operatorConfigDb)
     }
 
     private fun handleStopLoadData(request : Ng.StopDataRequest, response : ResponseData.Builder) {
@@ -194,11 +201,14 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
                 if (addedSet.contains(name)) {
                     continue
                 }
-                val operator = configProvider.operatorConfigs[dep.operator]
-                if (operator != null) {
-                    if (!addedOperatorsSet.contains(operator.operator)) {
-                        response.addOperatorConfig(validateAndLoadOperatorConfig(operator))
-                        addedOperatorsSet.add(operator.operator)
+                val operator = operatorConfigCache[dep.operator]
+                val url = configProvider.operatorIconUrl(dep.operator)
+                if (url?.isNotEmpty() == true) {
+                    if (!addedOperatorsSet.contains(dep.operator)) {
+                        val config = validateAndLoadOperatorConfig(operator, url)
+                        check(config.operator == dep.operator) { "Returned with incorrect operator!"}
+                        response.addOperatorConfig(config)
+                        addedOperatorsSet.add(dep.operator)
                     }
                 } else if (dep.operator != ResRobotOperatorEnum.UKNOWN_OPERATOR ){
                     reportStat("missing_operator_config_${dep.operator}")
@@ -239,17 +249,25 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         return builder.build()
     }
 
-    private fun validateAndLoadOperatorConfig(config : OperatorConfig) : OperatorConfig {
-        if (config.faviconBytesPng.isEmpty && config.faviconUrl.isNotEmpty()) {
-            val isPng = config.faviconUrl.endsWith(".png", ignoreCase = true)
+    private fun validateAndLoadOperatorConfig(config : OperatorConfigDb,
+        url : String) : OperatorConfig {
+
+        val data = config.data
+        if (data.faviconBytesPng.isEmpty || data.faviconUrl != url) {
+            val isPng = url.endsWith(".png", ignoreCase = true)
             try {
                 check(isPng) {"Can only handle PNG icons right now" }
-                val data = httpBytesLoader(URI.create(config.faviconUrl))
-                return config.toBuilder().setFaviconBytesPng(ByteString.copyFrom(data)).build()
+                val imageData = httpBytesLoader(URI.create(url))
+                val newConfig = data.toBuilder().setFaviconBytesPng(ByteString.copyFrom(imageData))
+                    .setOperator(config.key)
+                    .setFaviconUrl(url)
+                    .build()
+                refreshConfig(config, newConfig)
+                return newConfig
             } catch (e : Exception) {
                 reportException(e)
             }
         }
-        return config
+        return config.data
     }
 }
