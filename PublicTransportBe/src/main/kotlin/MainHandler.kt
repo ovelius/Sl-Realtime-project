@@ -12,6 +12,7 @@ import net.HttpBytesLoader
 import net.HttpLoader
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.OperatorConfig
+import se.locutus.proto.Ng.ResRobotOperatorEnum
 import se.locutus.proto.Ng.ResponseData
 import se.locutus.proto.Ng.SiteId
 import se.locutus.proto.Ng.WidgetLoadResponseData
@@ -191,7 +192,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
                         response.addOperatorConfig(validateAndLoadOperatorConfig(operator))
                         addedOperatorsSet.add(operator.operator)
                     }
-                } else {
+                } else if (dep.operator != ResRobotOperatorEnum.UKNOWN_OPERATOR ){
                     reportStat("missing_operator_config_${dep.operator}")
                 }
                 allDep.addDepatureData(dep)
