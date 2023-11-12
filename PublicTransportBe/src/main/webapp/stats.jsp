@@ -32,5 +32,25 @@ for(String klassKey : klassStats.keySet()) { %>
 	<% } %>
 </table>
 <% } %>
+
+<h1>Exceptions</h1>
+
+<table id="box-table-a">
+   <tr>
+     <th>Class/line</th>
+	 <th>Count</th>
+	 <th>Example</th>
+   </tr>
+	<%
+	Map<String, Integer> eStats = StatsKt.getAllExceptions();
+	Map<String, Exception> examples = StatsKt.getExceptionSamples();
+	for(String k : eStats.keySet()) { %>
+			<tr>
+			  <td><%=k%></td><td><%=eStats.get(k)%></td>
+			  <td><%=examples.get(k)%></td>
+			</tr>
+	<% } %>
+</table>
+
 </body>
 </html>
