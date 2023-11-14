@@ -11,6 +11,8 @@
   },
    "operator_icon_urls": {
      "SL":"https://afde-slweb-prod-axgjc2gedaepaveg.z01.azurefd.net/frontend/2.8/favicon-32x32.png",
+	 "SJ":"https://www.sj.se/etc/designs/sj/common/clientlib/img/favicon-32x32.png",
+	 "MALARTAG":"https://malartag.se/images/fav/favicon_red.png",
 	 "VY_NATTAG":"https://www.vy.se/images/favicon.png"
   },
   "legacy_stop_mapping": {

@@ -4,7 +4,7 @@ import db.OperatorConfigDb
 import db.StopPosition
 import departures.*
 import org.assertj.core.api.Assertions.assertThat
-import se.locutus.proto.Ng
+import se.locutus.proto.*
 import se.locutus.proto.Ng.LineFilter
 import se.locutus.proto.Ng.OperatorConfig
 import se.locutus.proto.Ng.PingRequestResponse
@@ -116,6 +116,7 @@ class MainHandlerTest {
             .setOperator(Ng.ResRobotOperatorEnum.VY_NATTAG)
             .build())))
             .isEqualTo(1)
+        assertThat(stop.getAllDepartures(connection)).hasSize(1)
 
         val req = RequestData.newBuilder()
             .setStopDataRequest(StopDataRequest.newBuilder().setSite(SiteId.newBuilder().setStrSiteId("1234")))
@@ -134,6 +135,9 @@ class MainHandlerTest {
         val slOperator = res.operatorConfigList.find { it.operator == Ng.ResRobotOperatorEnum.SL }
         assertThat(slOperator?.faviconUrl).isNotEmpty()
         assertThat(slOperator?.faviconBytesPng).isNotEmpty()
+
+        // New departures was put in!
+        assertThat(stop.getAllDepartures(connection)).hasSize(11)
     }
 
     @Test
@@ -265,6 +269,44 @@ class MainHandlerTest {
             .build()
 
         assertThat(res.loadResponse).isEqualTo(expectedLoadResponse)
+    }
+
+    @Test
+    fun testUpdateDeparturesFromWidgetLoadResponseAfterStopSearch() {
+        val req = RequestData.newBuilder()
+            .setStopSearchRequest(StopSearchRequest.newBuilder().setQuery("test& "))
+            .build()
+        val url = stopSearchUrl(URLEncoder.encode("test& ", "UTF-8")).toString()
+        val data = DepartureDataTest::class.java.getResource("stop_search.json")!!.readText(Charsets.UTF_8)
+        fakeLoader.putFakeResponse(url, data)
+
+        val res = mainHandler.handleRequest(req)
+
+        val firstStop = res.stopSearchResponse.stopDataList[0]
+        val firstSite = firstStop.site
+
+        val url2 = departureBoardFUrlFor(firstSite.strSiteId).toString()
+        val data2 = setLoadFileAndSetClockFromIt("fridhemsplan.json", fakeClock)
+        fakeLoader.putFakeResponse(url2, data2)
+
+        // Make sure map isn't empty =)
+        val stop = mainHandler.positionCache.getIfPresent(firstSite.strSiteId)
+        assertThat(stop).isNotNull()
+        stop!!.inMemoryDepartures = mutableMapOf("11 Hjulsta" to Ng.DepartureData.getDefaultInstance())
+
+        val req2 = requestData {
+            stopDataRequest = stopDataRequest{
+                site = firstSite
+                departuresFilter = departuresFilter {
+                    departures.add("11 Hjulsta")
+                    departures.add("11 Akalla")
+                }
+            }
+        }
+        mainHandler.handleRequest(req2)
+
+        // It was updated, yay!
+        assertThat(stop.getAllDepartures(connection)).hasSize(21)
     }
 
 

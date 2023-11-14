@@ -40,7 +40,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
 
     val positionCache : Cache<String, StopPosition> = CacheBuilder.newBuilder()
         .expireAfterAccess(Duration.ofHours(
-            configProvider.readIntValueOrDefault("position_expire_hours", 6)
+            configProvider.readIntValueOrDefault("position_expire_hours", 2)
                 .toLong()))
         .ticker(ticker)
         .build()
@@ -176,53 +176,75 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         val departures = departureCache.get(site, cacheExpiredPredicate)
 
         if (!filterPredicate.isInitialized()) {
-            val stopData =  getStopPositionFromCacheOrDb(site.strSiteId)
-            val allDep = response.allDepaturesResponseBuilder
-            val addedSet = mutableSetOf<String>()
-            val addedOperatorsSet = mutableSetOf<Ng.ResRobotOperatorEnum>()
-            val departureList = mutableListOf<Ng.DepartureData>()
-
-            for (dep in departures.departures) {
-                val data = dep.toDepartureData(operatorConfigCache)
-                departureList.add(data)
-            }
-
-            if (stopData != null) {
-                allDep.setStopData(stopData.toStopData())
-                for (dep in stopData.getAllDepartures(connectionProvider.get())) {
-                    departureList.add(dep.value)
-                }
-            }
-
-            departureList.sortBy { it.canonicalName }
-
-            for (dep in departureList) {
-                val name = dep.getCanonicalName()
-                if (addedSet.contains(name)) {
-                    continue
-                }
-                val operator = operatorConfigCache[dep.operator]
-                val url = configProvider.operatorIconUrl(dep.operator)
-                if (url?.isNotEmpty() == true) {
-                    if (!addedOperatorsSet.contains(dep.operator)) {
-                        val config = validateAndLoadOperatorConfig(operator, url)
-                        check(config.operator == dep.operator) { "Returned with incorrect operator!"}
-                        response.addOperatorConfig(config)
-                        addedOperatorsSet.add(dep.operator)
-                    }
-                } else if (dep.operator != ResRobotOperatorEnum.UKNOWN_OPERATOR ){
-                    reportStat("missing_operator_config_${dep.operator}")
-                }
-                allDep.addDepatureData(dep)
-                addedSet.add(name)
-            }
+            addAllDeparturesResponse(site, departures, response)
             return
+        }
+
+        val stopData =  positionCache.getIfPresent(site.strSiteId)
+        // Could be a good time to discover new stop departures.
+        if (stopData != null && stopData.inMemoryDepartures.isNotEmpty()) {
+            val cached = stopData.inMemoryDepartures
+            val departureList = mutableListOf<Ng.DepartureData>()
+            for (departure in departures.departures) {
+                if (!cached.containsKey(departure.getCanonicalName())) {
+                    departureList.add(departure.toDepartureData(operatorConfigCache))
+                }
+            }
+            if (departureList.isNotEmpty()) {
+                stopData.maybeUpdateDepartures(connectionProvider.get(), departureList)
+            }
         }
 
         response.setLoadResponse(createWidgetLoadResponse(
             departures.departures.filter { filterPredicate.test(it) }
         ))
     }
+
+    private fun addAllDeparturesResponse(site: SiteId, departures : DepartureData, response : ResponseData.Builder) {
+        val stopData =  getStopPositionFromCacheOrDb(site.strSiteId)
+        val allDep = response.allDepaturesResponseBuilder
+        val addedSet = mutableSetOf<String>()
+        val addedOperatorsSet = mutableSetOf<Ng.ResRobotOperatorEnum>()
+        val departureList = mutableListOf<Ng.DepartureData>()
+
+        for (dep in departures.departures) {
+            val data = dep.toDepartureData(operatorConfigCache)
+            departureList.add(data)
+        }
+
+        if (stopData != null) {
+            allDep.setStopData(stopData.toStopData())
+            for (dep in stopData.getAllDepartures(connectionProvider.get())) {
+                departureList.add(dep.value)
+            }
+            // StopData should have recent departures cached, good idea to update with any new data.
+            stopData.maybeUpdateDepartures(connectionProvider.get(), departureList)
+        }
+
+        departureList.sortBy { it.canonicalName }
+
+        for (dep in departureList) {
+            val name = dep.getCanonicalName()
+            if (addedSet.contains(name)) {
+                continue
+            }
+            val operator = operatorConfigCache[dep.operator]
+            val url = configProvider.operatorIconUrl(dep.operator)
+            if (url?.isNotEmpty() == true) {
+                if (!addedOperatorsSet.contains(dep.operator)) {
+                    val config = validateAndLoadOperatorConfig(operator, url)
+                    check(config.operator == dep.operator) { "Returned with incorrect operator!"}
+                    response.addOperatorConfig(config)
+                    addedOperatorsSet.add(dep.operator)
+                }
+            } else if (dep.operator != ResRobotOperatorEnum.UKNOWN_OPERATOR ){
+                reportStat("missing_operator_config_${dep.operator}")
+            }
+            allDep.addDepatureData(dep)
+            addedSet.add(name)
+        }
+    }
+
 
     private fun createWidgetLoadResponse(data : List<SingleDepartureData>) : WidgetLoadResponseData {
         val builder = WidgetLoadResponseData.newBuilder()

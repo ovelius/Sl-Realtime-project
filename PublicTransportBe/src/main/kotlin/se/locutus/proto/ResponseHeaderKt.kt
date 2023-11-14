@@ -55,6 +55,31 @@ public object ResponseHeaderKt {
     public fun clearId() {
       _builder.clearId()
     }
+
+    /**
+     * ```
+     * VersionCode from server.
+     * ```
+     *
+     * `int32 server_version = 2;`
+     */
+    public var serverVersion: kotlin.Int
+      @JvmName("getServerVersion")
+      get() = _builder.getServerVersion()
+      @JvmName("setServerVersion")
+      set(value) {
+        _builder.setServerVersion(value)
+      }
+    /**
+     * ```
+     * VersionCode from server.
+     * ```
+     *
+     * `int32 server_version = 2;`
+     */
+    public fun clearServerVersion() {
+      _builder.clearServerVersion()
+    }
   }
 }
 @kotlin.jvm.JvmSynthetic

@@ -134,10 +134,13 @@ class StopPosition(val sid : String) {
             departureMap = getAllDepartures(connection).toMutableMap()
         }
 
-        // TODO: Check equality here?
-        val filteredList = departures.filter { it ->  !departureMap.containsKey(it.canonicalName) }
         var added = 0
-        for (departure in filteredList) {
+        for (departure in departures) {
+            // TODO: Check equality here?
+            if (departureMap.containsKey(departure.canonicalName)) {
+                continue
+            }
+
             departureMap[departure.canonicalName] = departure
             val insert = connection.prepareStatement(INSERT_NG_DEPARTURE).apply {
                 setString(1, sid)
@@ -145,6 +148,8 @@ class StopPosition(val sid : String) {
                 setBytes(3, departure.toByteArray())
             }
             added += insert.executeUpdate()
+            // Added to map.
+            departureMap[departure.canonicalName] = departure
         }
         if (added > 0) {
             inMemoryDepartures = departureMap.toMap()
