@@ -50,7 +50,6 @@ public class NgServlet extends HttpServlet {
 	  }
 	  ResponseData responseData = handler.handle(data);
 	  watch.stop();
-	  System.err.println("Got response " + responseData + " in " + watch.elapsed(TimeUnit.MILLISECONDS) + " millis");
 	  response.setContentType(BINARY_CONTENT);
 	  response.getOutputStream().write(responseData.toByteArray());	 
 	  Statistics.report(getClass(), "request_handled");
