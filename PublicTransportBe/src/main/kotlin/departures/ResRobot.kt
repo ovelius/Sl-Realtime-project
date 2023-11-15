@@ -92,10 +92,10 @@ fun fromJsonToResRobotStopData(json : String) : ResRobotStopData {
 
 // https://www.trafiklab.se/api/trafiklab-apis/resrobot-v21/common/
 val trafficTypesCatCode = mapOf(
-    1 to NgTrafficType.TRAIN, // Should be high speed train.
-    2 to NgTrafficType.TRAIN,
+    1 to NgTrafficType.SPEED_TRAIN, // Should be high speed train.
+    2 to NgTrafficType.REGIONAL_TRAIN, // Mälartåg =(
     3 to NgTrafficType.BUS, // Fast busses.
-    4 to NgTrafficType.TRAIN, // Regional trains
+    4 to NgTrafficType.TRAIN, // Regional trains / Pendeltåg
     5 to NgTrafficType.METRO,
     6 to NgTrafficType.TRAM,
     7 to NgTrafficType.BUS,
@@ -103,9 +103,9 @@ val trafficTypesCatCode = mapOf(
     9 to NgTrafficType.BUS, // Taxi... WTF?
 )
 val trafficTypesClsCode = mapOf(
-    1 to NgTrafficType.TRAIN, // Air, WTF
-    2 to NgTrafficType.TRAIN, // High speed trains.
-    4 to NgTrafficType.TRAIN, // Regional trains.
+    1 to NgTrafficType.SPEED_TRAIN, // Air, WTF
+    2 to NgTrafficType.SPEED_TRAIN, // High speed trains.
+    4 to NgTrafficType.REGIONAL_TRAIN, // Regional trains.
     8 to NgTrafficType.BUS, // Fast busses.
     16 to NgTrafficType.TRAIN, // Local trains.
     32 to NgTrafficType.METRO, // Metro.

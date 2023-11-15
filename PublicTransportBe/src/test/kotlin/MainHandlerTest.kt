@@ -87,7 +87,7 @@ class MainHandlerTest {
 
         assertThat(fakeLoader.requests).isEqualTo(mapOf(url to 1))
         assertThat(res.stopSearchResponse.stopDataCount).isEqualTo(10)
-        assertThat(res.stopSearchResponse.stopDataList[0].trafficTypeCount).isEqualTo(4)
+        assertThat(res.stopSearchResponse.stopDataList[0].trafficTypeCount).isEqualTo(6)
 
         for (stop in res.stopSearchResponse.stopDataList) {
             val loadStop = StopPosition(stop.site.strSiteId, connection)

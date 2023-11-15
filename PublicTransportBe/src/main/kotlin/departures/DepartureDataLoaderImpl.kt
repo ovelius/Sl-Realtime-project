@@ -15,7 +15,6 @@ class DepartureDataLoaderImpl @Inject constructor(val httpLoader : HttpLoader): 
             val data = httpLoader(url)
             val resRobot = fromJsonToResRobotData(data)
             val returnData = DepartureData(siteId.strSiteId, resRobot, Clock.systemDefaultZone())
-            reportStat("loaded_${siteId}")
             return returnData
         } catch (e: Exception) {
             reportStat("exception_loading_${siteId}")

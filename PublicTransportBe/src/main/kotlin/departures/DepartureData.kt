@@ -62,14 +62,38 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
         return "SingleDepartureData(lineNumber='$lineNumber', destination='$destination', trafficType=$trafficType, departureTime=$departureTime, realtimeDeparture=$realtimeDeparture)"
     }
 
-    fun getCanonicalName() : String {
+    private fun shouldUseLineNumber() : Boolean {
         if (lineNumber.isEmpty() || lineNumber == ".") {
+            return false
+        }
+        if (trafficType == NgTrafficType.SPEED_TRAIN) {
+            return false
+        }
+        if (lineNumber.length >= 4) {
+            return false
+        }
+        if (lineNumber.length >= 3) {
+            if (trafficType == NgTrafficType.TRAIN) {
+                return false
+            }
+            if (trafficType == NgTrafficType.REGIONAL_TRAIN) {
+                return false
+            }
+        }
+        return true
+    }
+
+    fun getCanonicalName() : String {
+        if (!shouldUseLineNumber()) {
             return destination
         }
         return "$lineNumber $destination"
     }
 
     fun getLineId() : Int {
+        if (!shouldUseLineNumber()) {
+            return destination.hashCode()
+        }
         return lineNumber.hashCode()
     }
 
