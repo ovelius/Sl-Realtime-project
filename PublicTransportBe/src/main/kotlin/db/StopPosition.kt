@@ -18,7 +18,7 @@ class StopPosition(val sid : String) {
             lng DOUBLE NOT NULL,
             lat DOUBLE NOT NULL,
             trafficTypes INT NOT NULL) """
-        val CREATE_INDEX = "CREATE INDEX position_by_location ON stop_position (lng, lat);"
+        val TRY_CREATE_INDEX = "CREATE INDEX position_by_location ON stop_position (lng, lat);"
         val DROP_TABLE = "DROP TABLE stop_position;"
 
         val CREATE_DEPATURE_TABLE = """CREATE TABLE IF NOT EXISTS stop_departures

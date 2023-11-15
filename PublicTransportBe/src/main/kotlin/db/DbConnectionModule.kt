@@ -3,8 +3,10 @@ package db
 import dagger.Component
 import dagger.Module
 import dagger.Provides
+import org.apache.commons.dbcp2.BasicDataSource
 import java.sql.Connection
 import java.sql.DriverManager
+
 
 @Component(modules = [DbConnectionModule::class])
 interface DatabaseComponent {
@@ -13,15 +15,21 @@ interface DatabaseComponent {
 
 @Module
 class DbConnectionModule {
+    private val ds = BasicDataSource()
+
+    init
+    {
+        Class.forName("com.mysql.jdbc.Driver");
+        ds.url = "jdbc:mysql://anka.locutus.se:3307/sl";
+        ds.username = "slrealtime";
+        ds.password = "keytronic";
+        ds.abandonedUsageTracking = true
+        ds.setMinIdle(5);
+        ds.setMaxIdle(10);
+        ds.maxOpenPreparedStatements = 100;
+    }
     @Provides
     fun sqlConnection() : Connection {
-        Class.forName("org.hsqldb.jdbcDriver");
-        val TEST_URL = "jdbc:hsqldb:mem:mymemdb"
-        return DriverManager
-            .getConnection(TEST_URL, "", "")
-        // Fake to avoid connecting to real db..
-        //val jdbcUrl = "jdbc:mysql://anka2.locutus.se:3307/sl"
-        //return DriverManager
-          //  .getConnection(jdbcUrl, "slrealtime", "keytronic")
+        return ds.connection
     }
 }

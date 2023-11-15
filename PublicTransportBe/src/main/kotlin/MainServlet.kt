@@ -25,9 +25,15 @@ class MainServlet : HttpServlet() {
 
         val connection = p.getConnection()
         connection.createStatement().executeUpdate(StopPosition.CREATE_TABLE)
-        connection.createStatement().executeUpdate(StopPosition.CREATE_INDEX)
         connection.createStatement().executeUpdate(StopPosition.CREATE_DEPATURE_TABLE)
         connection.createStatement().executeUpdate(OperatorConfigDb.CREATE_OPERATOR_CONFIG_TABLE)
+        try {
+            connection.createStatement().executeUpdate(StopPosition.TRY_CREATE_INDEX)
+        } catch (e : Exception) {
+            System.err.println("Failed to create index $e")
+            e.printStackTrace()
+        }
+        connection.close()
     }
 
     @kotlin.Throws(ServletException::class, java.io.IOException::class)

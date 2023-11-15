@@ -8,14 +8,14 @@ class OperatorConfigDb(val key : Ng.ResRobotOperatorEnum, var data : Ng.Operator
 
     companion object {
         val CREATE_OPERATOR_CONFIG_TABLE = """CREATE TABLE IF NOT EXISTS operator_config
-            (key VARCHAR(200) NOT NULL,
-            PRIMARY KEY(key),
-            data VARBINARY (10000) NOT NULL)"""
+            (operator_key VARCHAR(200) NOT NULL,
+            PRIMARY KEY(operator_key),
+            data_blob VARBINARY (10000) NOT NULL)"""
         val DROP_OPERATOR_CONFIG_TABLE = "DROP TABLE operator_config;"
 
-        val CREATE_FROM_DB = "SELECT * FROM operator_config WHERE key = ?"
-        val INSERT_OPERATOR_CONFIG = "INSERT INTO operator_config (key,data) VALUES(?, ?);"
-        val UPDATE_OPERATOR_CONFIG = "UPDATE operator_config SET data = ? WHERE key = ?";
+        val CREATE_FROM_DB = "SELECT * FROM operator_config WHERE operator_key = ?"
+        val INSERT_OPERATOR_CONFIG = "INSERT INTO operator_config (operator_key,data_blob) VALUES(?, ?);"
+        val UPDATE_OPERATOR_CONFIG = "UPDATE operator_config SET data_blob = ? WHERE operator_key = ?";
     }
 
     var persisted = false
@@ -26,7 +26,7 @@ class OperatorConfigDb(val key : Ng.ResRobotOperatorEnum, var data : Ng.Operator
         statement.setString(1, key.toString())
         val rs = statement.executeQuery()
         if (rs.next()) {
-            data = Ng.OperatorConfig.parseFrom(rs.getBytes("data"))
+            data = Ng.OperatorConfig.parseFrom(rs.getBytes("data_blob"))
             check(key == data.operator) { "Data ${data.operator} must equal key $key! "}
             persisted = true
         }

@@ -30,7 +30,7 @@ fun realConnection() : Connection {
 
 fun prepTables(connection: Connection) {
     connection.createStatement().executeUpdate(StopPosition.CREATE_TABLE)
-    connection.createStatement().executeUpdate(StopPosition.CREATE_INDEX)
+    connection.createStatement().executeUpdate(StopPosition.TRY_CREATE_INDEX)
     connection.createStatement().executeUpdate(StopPosition.CREATE_DEPATURE_TABLE)
 }
 

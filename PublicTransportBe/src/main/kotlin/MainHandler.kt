@@ -51,7 +51,9 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         .build(
              object : CacheLoader<ResRobotOperatorEnum, OperatorConfigDb>() {
                 override fun load(key: ResRobotOperatorEnum): OperatorConfigDb {
-                    return OperatorConfigDb(key, connectionProvider.get())
+                    return withConnection {
+                        OperatorConfigDb(key, it)
+                    }
                 }
             });
 
@@ -79,6 +81,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         return responseData.build()
     }
 
+
     private fun handleStopSearch(req: Ng.StopSearchRequest) : Ng.StopSearchResponse {
         val url = stopSearchUrl(URLEncoder.encode(req.query, "UTF-8"))
         val data = fromJsonToResRobotStopData(httpLoader(url))
@@ -95,7 +98,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             check(existingStop.persisted) { "Should get a persisted stop.."}
 
             if (existingStop.maybeUpdateWithInfoFrom(newStop)) {
-                existingStop.updateToDb(connectionProvider.get())
+                withConnection { existingStop.updateToDb(it)}
             }
 
             response.addStopData(existingStop.toStopData())
@@ -110,11 +113,11 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         if (fromCache != null) {
             return fromCache
         }
-        val fromDb = StopPosition(sid, connectionProvider.get())
+        val fromDb = withConnection{StopPosition(sid, it)}
         val result = if (fromDb.persisted) fromDb else transient
         // Store new in db.
         if (!result.persisted) {
-            transient.persistToDb(connectionProvider.get())
+            withConnection { transient.persistToDb(it) }
         }
         // Put in cache.
         positionCache.put(sid, result)
@@ -126,7 +129,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         if (fromCache != null) {
             return fromCache
         }
-        val fromDb = StopPosition(sid, connectionProvider.get())
+        val fromDb = withConnection{StopPosition(sid, it)}
         if (fromDb.persisted) {
             positionCache.put(sid, fromDb)
             return fromDb
@@ -140,7 +143,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         val departureData = request.departureData
         val key = fallBackMetaDataKey(departureData.trafficType)
 
-        val operatorConfig = OperatorConfigDb(departureData.operator, connectionProvider.get())
+        val operatorConfig = withConnection { OperatorConfigDb(departureData.operator, it) }
 
         if (!operatorConfig.persisted) {
             reportStat("cant_update_config_doesnt_exist_${departureData.operator}")
@@ -157,8 +160,10 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
 
     private fun refreshConfig(operatorConfigDb: OperatorConfigDb, data : OperatorConfig) {
         operatorConfigDb.data = data
-        operatorConfigDb.updateOrPersist(connectionProvider.get())
-        operatorConfigCache.put(operatorConfigDb.key, operatorConfigDb)
+        withConnection {
+          operatorConfigDb.updateOrPersist(it)
+          operatorConfigCache.put(operatorConfigDb.key, operatorConfigDb)
+        }
     }
 
     private fun handleStopLoadData(request : Ng.StopDataRequest, response : ResponseData.Builder) {
@@ -191,7 +196,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
                 }
             }
             if (departureList.isNotEmpty()) {
-                stopData.maybeUpdateDepartures(connectionProvider.get(), departureList)
+                withConnection { stopData.maybeUpdateDepartures(it, departureList) }
             }
         }
 
@@ -214,11 +219,13 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
 
         if (stopData != null) {
             allDep.setStopData(stopData.toStopData())
-            for (dep in stopData.getAllDepartures(connectionProvider.get())) {
-                departureList.add(dep.value)
+            withConnection {
+                for (dep in stopData.getAllDepartures(it)) {
+                    departureList.add(dep.value)
+                }
+                // StopData should have recent departures cached, good idea to update with any new data.
+                stopData.maybeUpdateDepartures(it, departureList)
             }
-            // StopData should have recent departures cached, good idea to update with any new data.
-            stopData.maybeUpdateDepartures(connectionProvider.get(), departureList)
         }
 
         departureList.sortBy { it.canonicalName }
@@ -291,5 +298,11 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             }
         }
         return config.data
+    }
+
+    fun<T> withConnection(op : (connect : Connection) -> T) : T {
+        connectionProvider.get().use { it ->
+            return op(it)
+        }
     }
 }

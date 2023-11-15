@@ -92,7 +92,7 @@ class TestDbModule {
     class TestDbCreator @Inject constructor(val connection: Connection) {
         fun createTables() {
             connection.createStatement().executeUpdate(StopPosition.CREATE_TABLE)
-            connection.createStatement().executeUpdate(StopPosition.CREATE_INDEX)
+            connection.createStatement().executeUpdate(StopPosition.TRY_CREATE_INDEX)
             connection.createStatement().executeUpdate(StopPosition.CREATE_DEPATURE_TABLE)
             connection.createStatement().executeUpdate(OperatorConfigDb.CREATE_OPERATOR_CONFIG_TABLE)
         }
