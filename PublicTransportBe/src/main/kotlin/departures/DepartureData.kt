@@ -1,5 +1,6 @@
 package departures
 
+import ConfigProvider
 import com.google.common.base.Function
 import db.OperatorConfigDb
 import mu.KLogging
@@ -101,10 +102,12 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
         return directionFlag.toIntOrNull() ?: directionFlag.hashCode()
     }
 
-    fun getColor(cache : Function<ResRobotOperatorEnum, OperatorConfigDb>) : Int {
+    fun getColor(cache : Function<ResRobotOperatorEnum, OperatorConfigDb>,
+                 configProvider : ConfigProvider) : Int {
         val config = cache.apply(operatorEnum)
         val primaryKey = primaryConfigurationKey()
         val secondaryKey = secondaryConfigurationKey()
+        val colorFromConfig = configProvider.colorFromConfig(operatorEnum, primaryKey)
 
         if (config.persisted) {
             val primaryConfig = config.data.departureMetadataMap[primaryKey]
@@ -115,6 +118,9 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
             if (secondaryConfig != null) {
                 return secondaryConfig.color
             }
+            if (colorFromConfig != null) {
+                return colorFromConfig
+            }
             // Report missing data if we know the operator.
             if (operatorEnum != ResRobotOperatorEnum.UKNOWN_OPERATOR) {
                 reportStat("missing_metadata_${operatorEnum}_key_$primaryKey")
@@ -123,13 +129,14 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
         return 0
     }
 
-    fun toDepartureData(cache : Function<ResRobotOperatorEnum, OperatorConfigDb>) : Ng.DepartureData {
+    fun toDepartureData(cache : Function<ResRobotOperatorEnum, OperatorConfigDb>,
+                        configProvider : ConfigProvider) : Ng.DepartureData {
         return Ng.DepartureData.newBuilder()
             .setCanonicalName(getCanonicalName())
             .setOperator(operatorEnum)
             .setOperatorName(operator)
             .setGroupOfLineId(getLineId())
-            .setColor(getColor(cache))
+            .setColor(getColor(cache, configProvider))
             .setDirectionId(getDirectionId())
             .setTrafficType(trafficType)
             .build()
@@ -138,7 +145,11 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
     // How we should appear in the TrafficMetaData configuration.
     // Primary key identifies a specific line for a specific operator.
     private fun primaryConfigurationKey() : String {
-        return "${trafficType}_${lineNumber}"
+        if (shouldUseLineNumber()) {
+            return "${trafficType}_${lineNumber}"
+        } else {
+            return "$trafficType"
+        }
     }
     // Secondary key is more generic & fallback.
     private fun secondaryConfigurationKey() : String {

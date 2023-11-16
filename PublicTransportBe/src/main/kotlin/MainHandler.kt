@@ -192,7 +192,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             val departureList = mutableListOf<Ng.DepartureData>()
             for (departure in departures.departures) {
                 if (!cached.containsKey(departure.getCanonicalName())) {
-                    departureList.add(departure.toDepartureData(operatorConfigCache))
+                    departureList.add(departure.toDepartureData(operatorConfigCache, configProvider))
                 }
             }
             if (departureList.isNotEmpty()) {
@@ -213,7 +213,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         val departureList = mutableListOf<Ng.DepartureData>()
 
         for (dep in departures.departures) {
-            val data = dep.toDepartureData(operatorConfigCache)
+            val data = dep.toDepartureData(operatorConfigCache, configProvider)
             departureList.add(data)
         }
 
@@ -261,7 +261,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             builder
                 .setTrafficType(data[0].trafficType)
                 .setLine1(firstItem.getCanonicalName())
-                .setColor(firstItem.getColor(operatorConfigCache))
+                .setColor(firstItem.getColor(operatorConfigCache, configProvider))
                 .setMinutes(firstItem.computeMinuteString(clock))
 
             val line2 = StringBuilder()

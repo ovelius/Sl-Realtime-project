@@ -33,6 +33,11 @@ class ConfigProvider (private var config : Ng.ServerSideConfig = configFromResou
         return config.operatorIconUrlsMap[operator.toString()]
     }
 
+    fun colorFromConfig(operator: Ng.ResRobotOperatorEnum, key : String) : Int? {
+        val configKey = "${operator}_$key"
+        return config.hardcodedColorMappingsMap[configKey]
+    }
+
     fun readIntValueOrDefault(key : String, default : Int) : Int {
         val value = config.variableSettingsMap[key]
         if (value != null) {

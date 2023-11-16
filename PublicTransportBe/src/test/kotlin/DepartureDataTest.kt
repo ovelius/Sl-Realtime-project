@@ -35,7 +35,7 @@ class DepartureDataTest {
 
         assertThat(dep.departures).hasSize(23)
 
-        val departure = dep.departures[0].toDepartureData(metaDataFunction)
+        val departure = dep.departures[0].toDepartureData(metaDataFunction, ConfigProvider(Ng.ServerSideConfig.getDefaultInstance()))
 
         assertThat(departure).isEqualTo( Ng.DepartureData.newBuilder()
             .setCanonicalName("179 Sollentuna station")
@@ -172,7 +172,7 @@ class DepartureDataTest {
 
             // Make it pass.
             for (departure in deps.departures) {
-                departure.toDepartureData(metaDataFunction)
+                departure.toDepartureData(metaDataFunction, ConfigProvider(Ng.ServerSideConfig.getDefaultInstance()))
             }
         } catch (e : Exception) {
             fail("Couldn't load departures from $depFile: $e")

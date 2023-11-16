@@ -10,6 +10,7 @@
     }
   },
    "operator_icon_urls": {
+	"ORESUNDSTAG": "https://www.datocms-assets.com/56794/1637330182-favicon.png?w=32&h=32",
 	"SL":"https://afde-slweb-prod-axgjc2gedaepaveg.z01.azurefd.net/frontend/2.8/favicon-32x32.png",
 	"SJ":"https://www.sj.se/etc/designs/sj/common/clientlib/img/favicon-32x32.png",
 	"ARLANDA_EXPRESS":"https://www.arlandaexpress.se/assets3/favicon-32x32.png",

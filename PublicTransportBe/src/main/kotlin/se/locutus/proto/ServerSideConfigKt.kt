@@ -285,6 +285,91 @@ public object ServerSideConfigKt {
       .clear() {
          _builder.clearLegacyStopMapping()
        }
+
+    /**
+     * An uninstantiable, behaviorless type to represent the field in
+     * generics.
+     */
+    @kotlin.OptIn(com.google.protobuf.kotlin.OnlyForUseByGeneratedProtoCode::class)
+    public class HardcodedColorMappingsProxy private constructor() : com.google.protobuf.kotlin.DslProxy()
+    /**
+     * ```
+     * Map known colors values, operator_trafficType_lineNumber -> 32 bit color value.
+     * ```
+     *
+     * `map<string, int32> hardcoded_color_mappings = 4;`
+     */
+     public val hardcodedColorMappings: com.google.protobuf.kotlin.DslMap<kotlin.String, kotlin.Int, HardcodedColorMappingsProxy>
+      @kotlin.jvm.JvmSynthetic
+      @JvmName("getHardcodedColorMappingsMap")
+      get() = com.google.protobuf.kotlin.DslMap(
+        _builder.getHardcodedColorMappingsMap()
+      )
+    /**
+     * ```
+     * Map known colors values, operator_trafficType_lineNumber -> 32 bit color value.
+     * ```
+     *
+     * `map<string, int32> hardcoded_color_mappings = 4;`
+     */
+    @JvmName("putHardcodedColorMappings")
+    public fun com.google.protobuf.kotlin.DslMap<kotlin.String, kotlin.Int, HardcodedColorMappingsProxy>
+      .put(key: kotlin.String, value: kotlin.Int) {
+         _builder.putHardcodedColorMappings(key, value)
+       }
+    /**
+     * ```
+     * Map known colors values, operator_trafficType_lineNumber -> 32 bit color value.
+     * ```
+     *
+     * `map<string, int32> hardcoded_color_mappings = 4;`
+     */
+    @kotlin.jvm.JvmSynthetic
+    @JvmName("setHardcodedColorMappings")
+    @Suppress("NOTHING_TO_INLINE")
+    public inline operator fun com.google.protobuf.kotlin.DslMap<kotlin.String, kotlin.Int, HardcodedColorMappingsProxy>
+      .set(key: kotlin.String, value: kotlin.Int) {
+         put(key, value)
+       }
+    /**
+     * ```
+     * Map known colors values, operator_trafficType_lineNumber -> 32 bit color value.
+     * ```
+     *
+     * `map<string, int32> hardcoded_color_mappings = 4;`
+     */
+    @kotlin.jvm.JvmSynthetic
+    @JvmName("removeHardcodedColorMappings")
+    public fun com.google.protobuf.kotlin.DslMap<kotlin.String, kotlin.Int, HardcodedColorMappingsProxy>
+      .remove(key: kotlin.String) {
+         _builder.removeHardcodedColorMappings(key)
+       }
+    /**
+     * ```
+     * Map known colors values, operator_trafficType_lineNumber -> 32 bit color value.
+     * ```
+     *
+     * `map<string, int32> hardcoded_color_mappings = 4;`
+     */
+    @kotlin.jvm.JvmSynthetic
+    @JvmName("putAllHardcodedColorMappings")
+    public fun com.google.protobuf.kotlin.DslMap<kotlin.String, kotlin.Int, HardcodedColorMappingsProxy>
+      .putAll(map: kotlin.collections.Map<kotlin.String, kotlin.Int>) {
+         _builder.putAllHardcodedColorMappings(map)
+       }
+    /**
+     * ```
+     * Map known colors values, operator_trafficType_lineNumber -> 32 bit color value.
+     * ```
+     *
+     * `map<string, int32> hardcoded_color_mappings = 4;`
+     */
+    @kotlin.jvm.JvmSynthetic
+    @JvmName("clearHardcodedColorMappings")
+    public fun com.google.protobuf.kotlin.DslMap<kotlin.String, kotlin.Int, HardcodedColorMappingsProxy>
+      .clear() {
+         _builder.clearHardcodedColorMappings()
+       }
   }
 }
 @kotlin.jvm.JvmSynthetic

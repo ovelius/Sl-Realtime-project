@@ -28381,6 +28381,58 @@ java.lang.String defaultValue);
      */
     java.lang.String getLegacyStopMappingOrThrow(
         long key);
+
+    /**
+     * <pre>
+     * Map known colors values, operator_trafficType_lineNumber -&gt; 32 bit color value.
+     * </pre>
+     *
+     * <code>map&lt;string, int32&gt; hardcoded_color_mappings = 4;</code>
+     */
+    int getHardcodedColorMappingsCount();
+    /**
+     * <pre>
+     * Map known colors values, operator_trafficType_lineNumber -&gt; 32 bit color value.
+     * </pre>
+     *
+     * <code>map&lt;string, int32&gt; hardcoded_color_mappings = 4;</code>
+     */
+    boolean containsHardcodedColorMappings(
+        java.lang.String key);
+    /**
+     * Use {@link #getHardcodedColorMappingsMap()} instead.
+     */
+    @java.lang.Deprecated
+    java.util.Map<java.lang.String, java.lang.Integer>
+    getHardcodedColorMappings();
+    /**
+     * <pre>
+     * Map known colors values, operator_trafficType_lineNumber -&gt; 32 bit color value.
+     * </pre>
+     *
+     * <code>map&lt;string, int32&gt; hardcoded_color_mappings = 4;</code>
+     */
+    java.util.Map<java.lang.String, java.lang.Integer>
+    getHardcodedColorMappingsMap();
+    /**
+     * <pre>
+     * Map known colors values, operator_trafficType_lineNumber -&gt; 32 bit color value.
+     * </pre>
+     *
+     * <code>map&lt;string, int32&gt; hardcoded_color_mappings = 4;</code>
+     */
+    int getHardcodedColorMappingsOrDefault(
+        java.lang.String key,
+        int defaultValue);
+    /**
+     * <pre>
+     * Map known colors values, operator_trafficType_lineNumber -&gt; 32 bit color value.
+     * </pre>
+     *
+     * <code>map&lt;string, int32&gt; hardcoded_color_mappings = 4;</code>
+     */
+    int getHardcodedColorMappingsOrThrow(
+        java.lang.String key);
   }
   /**
    * <pre>
@@ -28424,6 +28476,8 @@ java.lang.String defaultValue);
           return internalGetOperatorIconUrls();
         case 3:
           return internalGetLegacyStopMapping();
+        case 4:
+          return internalGetHardcodedColorMappings();
         default:
           throw new RuntimeException(
               "Invalid map field number: " + number);
@@ -28722,6 +28776,99 @@ java.lang.String defaultValue) {
       return map.get(key);
     }
 
+    public static final int HARDCODED_COLOR_MAPPINGS_FIELD_NUMBER = 4;
+    private static final class HardcodedColorMappingsDefaultEntryHolder {
+      static final com.google.protobuf.MapEntry<
+          java.lang.String, java.lang.Integer> defaultEntry =
+              com.google.protobuf.MapEntry
+              .<java.lang.String, java.lang.Integer>newDefaultInstance(
+                  se.locutus.proto.Ng.internal_static_se_locutus_proto_ServerSideConfig_HardcodedColorMappingsEntry_descriptor, 
+                  com.google.protobuf.WireFormat.FieldType.STRING,
+                  "",
+                  com.google.protobuf.WireFormat.FieldType.INT32,
+                  0);
+    }
+    @SuppressWarnings("serial")
+    private com.google.protobuf.MapField<
+        java.lang.String, java.lang.Integer> hardcodedColorMappings_;
+    private com.google.protobuf.MapField<java.lang.String, java.lang.Integer>
+    internalGetHardcodedColorMappings() {
+      if (hardcodedColorMappings_ == null) {
+        return com.google.protobuf.MapField.emptyMapField(
+            HardcodedColorMappingsDefaultEntryHolder.defaultEntry);
+      }
+      return hardcodedColorMappings_;
+    }
+    public int getHardcodedColorMappingsCount() {
+      return internalGetHardcodedColorMappings().getMap().size();
+    }
+    /**
+     * <pre>
+     * Map known colors values, operator_trafficType_lineNumber -&gt; 32 bit color value.
+     * </pre>
+     *
+     * <code>map&lt;string, int32&gt; hardcoded_color_mappings = 4;</code>
+     */
+    @java.lang.Override
+    public boolean containsHardcodedColorMappings(
+        java.lang.String key) {
+      if (key == null) { throw new NullPointerException("map key"); }
+      return internalGetHardcodedColorMappings().getMap().containsKey(key);
+    }
+    /**
+     * Use {@link #getHardcodedColorMappingsMap()} instead.
+     */
+    @java.lang.Override
+    @java.lang.Deprecated
+    public java.util.Map<java.lang.String, java.lang.Integer> getHardcodedColorMappings() {
+      return getHardcodedColorMappingsMap();
+    }
+    /**
+     * <pre>
+     * Map known colors values, operator_trafficType_lineNumber -&gt; 32 bit color value.
+     * </pre>
+     *
+     * <code>map&lt;string, int32&gt; hardcoded_color_mappings = 4;</code>
+     */
+    @java.lang.Override
+    public java.util.Map<java.lang.String, java.lang.Integer> getHardcodedColorMappingsMap() {
+      return internalGetHardcodedColorMappings().getMap();
+    }
+    /**
+     * <pre>
+     * Map known colors values, operator_trafficType_lineNumber -&gt; 32 bit color value.
+     * </pre>
+     *
+     * <code>map&lt;string, int32&gt; hardcoded_color_mappings = 4;</code>
+     */
+    @java.lang.Override
+    public int getHardcodedColorMappingsOrDefault(
+        java.lang.String key,
+        int defaultValue) {
+      if (key == null) { throw new NullPointerException("map key"); }
+      java.util.Map<java.lang.String, java.lang.Integer> map =
+          internalGetHardcodedColorMappings().getMap();
+      return map.containsKey(key) ? map.get(key) : defaultValue;
+    }
+    /**
+     * <pre>
+     * Map known colors values, operator_trafficType_lineNumber -&gt; 32 bit color value.
+     * </pre>
+     *
+     * <code>map&lt;string, int32&gt; hardcoded_color_mappings = 4;</code>
+     */
+    @java.lang.Override
+    public int getHardcodedColorMappingsOrThrow(
+        java.lang.String key) {
+      if (key == null) { throw new NullPointerException("map key"); }
+      java.util.Map<java.lang.String, java.lang.Integer> map =
+          internalGetHardcodedColorMappings().getMap();
+      if (!map.containsKey(key)) {
+        throw new java.lang.IllegalArgumentException();
+      }
+      return map.get(key);
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -28754,6 +28901,12 @@ java.lang.String defaultValue) {
           internalGetLegacyStopMapping(),
           LegacyStopMappingDefaultEntryHolder.defaultEntry,
           3);
+      com.google.protobuf.GeneratedMessageV3
+        .serializeStringMapTo(
+          output,
+          internalGetHardcodedColorMappings(),
+          HardcodedColorMappingsDefaultEntryHolder.defaultEntry,
+          4);
       getUnknownFields().writeTo(output);
     }
 
@@ -28793,6 +28946,16 @@ java.lang.String defaultValue) {
         size += com.google.protobuf.CodedOutputStream
             .computeMessageSize(3, legacyStopMapping__);
       }
+      for (java.util.Map.Entry<java.lang.String, java.lang.Integer> entry
+           : internalGetHardcodedColorMappings().getMap().entrySet()) {
+        com.google.protobuf.MapEntry<java.lang.String, java.lang.Integer>
+        hardcodedColorMappings__ = HardcodedColorMappingsDefaultEntryHolder.defaultEntry.newBuilderForType()
+            .setKey(entry.getKey())
+            .setValue(entry.getValue())
+            .build();
+        size += com.google.protobuf.CodedOutputStream
+            .computeMessageSize(4, hardcodedColorMappings__);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -28814,6 +28977,8 @@ java.lang.String defaultValue) {
           other.internalGetOperatorIconUrls())) return false;
       if (!internalGetLegacyStopMapping().equals(
           other.internalGetLegacyStopMapping())) return false;
+      if (!internalGetHardcodedColorMappings().equals(
+          other.internalGetHardcodedColorMappings())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -28836,6 +29001,10 @@ java.lang.String defaultValue) {
       if (!internalGetLegacyStopMapping().getMap().isEmpty()) {
         hash = (37 * hash) + LEGACY_STOP_MAPPING_FIELD_NUMBER;
         hash = (53 * hash) + internalGetLegacyStopMapping().hashCode();
+      }
+      if (!internalGetHardcodedColorMappings().getMap().isEmpty()) {
+        hash = (37 * hash) + HARDCODED_COLOR_MAPPINGS_FIELD_NUMBER;
+        hash = (53 * hash) + internalGetHardcodedColorMappings().hashCode();
       }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
@@ -28960,6 +29129,8 @@ java.lang.String defaultValue) {
             return internalGetOperatorIconUrls();
           case 3:
             return internalGetLegacyStopMapping();
+          case 4:
+            return internalGetHardcodedColorMappings();
           default:
             throw new RuntimeException(
                 "Invalid map field number: " + number);
@@ -28975,6 +29146,8 @@ java.lang.String defaultValue) {
             return internalGetMutableOperatorIconUrls();
           case 3:
             return internalGetMutableLegacyStopMapping();
+          case 4:
+            return internalGetMutableHardcodedColorMappings();
           default:
             throw new RuntimeException(
                 "Invalid map field number: " + number);
@@ -29005,6 +29178,7 @@ java.lang.String defaultValue) {
         internalGetMutableVariableSettings().clear();
         internalGetMutableOperatorIconUrls().clear();
         internalGetMutableLegacyStopMapping().clear();
+        internalGetMutableHardcodedColorMappings().clear();
         return this;
       }
 
@@ -29049,6 +29223,10 @@ java.lang.String defaultValue) {
         if (((from_bitField0_ & 0x00000004) != 0)) {
           result.legacyStopMapping_ = internalGetLegacyStopMapping();
           result.legacyStopMapping_.makeImmutable();
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.hardcodedColorMappings_ = internalGetHardcodedColorMappings();
+          result.hardcodedColorMappings_.makeImmutable();
         }
       }
 
@@ -29105,6 +29283,9 @@ java.lang.String defaultValue) {
         internalGetMutableLegacyStopMapping().mergeFrom(
             other.internalGetLegacyStopMapping());
         bitField0_ |= 0x00000004;
+        internalGetMutableHardcodedColorMappings().mergeFrom(
+            other.internalGetHardcodedColorMappings());
+        bitField0_ |= 0x00000008;
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -29158,6 +29339,15 @@ java.lang.String defaultValue) {
                 bitField0_ |= 0x00000004;
                 break;
               } // case 26
+              case 34: {
+                com.google.protobuf.MapEntry<java.lang.String, java.lang.Integer>
+                hardcodedColorMappings__ = input.readMessage(
+                    HardcodedColorMappingsDefaultEntryHolder.defaultEntry.getParserForType(), extensionRegistry);
+                internalGetMutableHardcodedColorMappings().getMutableMap().put(
+                    hardcodedColorMappings__.getKey(), hardcodedColorMappings__.getValue());
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 34
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -29639,6 +29829,159 @@ java.lang.String defaultValue) {
         bitField0_ |= 0x00000004;
         return this;
       }
+
+      private com.google.protobuf.MapField<
+          java.lang.String, java.lang.Integer> hardcodedColorMappings_;
+      private com.google.protobuf.MapField<java.lang.String, java.lang.Integer>
+          internalGetHardcodedColorMappings() {
+        if (hardcodedColorMappings_ == null) {
+          return com.google.protobuf.MapField.emptyMapField(
+              HardcodedColorMappingsDefaultEntryHolder.defaultEntry);
+        }
+        return hardcodedColorMappings_;
+      }
+      private com.google.protobuf.MapField<java.lang.String, java.lang.Integer>
+          internalGetMutableHardcodedColorMappings() {
+        if (hardcodedColorMappings_ == null) {
+          hardcodedColorMappings_ = com.google.protobuf.MapField.newMapField(
+              HardcodedColorMappingsDefaultEntryHolder.defaultEntry);
+        }
+        if (!hardcodedColorMappings_.isMutable()) {
+          hardcodedColorMappings_ = hardcodedColorMappings_.copy();
+        }
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return hardcodedColorMappings_;
+      }
+      public int getHardcodedColorMappingsCount() {
+        return internalGetHardcodedColorMappings().getMap().size();
+      }
+      /**
+       * <pre>
+       * Map known colors values, operator_trafficType_lineNumber -&gt; 32 bit color value.
+       * </pre>
+       *
+       * <code>map&lt;string, int32&gt; hardcoded_color_mappings = 4;</code>
+       */
+      @java.lang.Override
+      public boolean containsHardcodedColorMappings(
+          java.lang.String key) {
+        if (key == null) { throw new NullPointerException("map key"); }
+        return internalGetHardcodedColorMappings().getMap().containsKey(key);
+      }
+      /**
+       * Use {@link #getHardcodedColorMappingsMap()} instead.
+       */
+      @java.lang.Override
+      @java.lang.Deprecated
+      public java.util.Map<java.lang.String, java.lang.Integer> getHardcodedColorMappings() {
+        return getHardcodedColorMappingsMap();
+      }
+      /**
+       * <pre>
+       * Map known colors values, operator_trafficType_lineNumber -&gt; 32 bit color value.
+       * </pre>
+       *
+       * <code>map&lt;string, int32&gt; hardcoded_color_mappings = 4;</code>
+       */
+      @java.lang.Override
+      public java.util.Map<java.lang.String, java.lang.Integer> getHardcodedColorMappingsMap() {
+        return internalGetHardcodedColorMappings().getMap();
+      }
+      /**
+       * <pre>
+       * Map known colors values, operator_trafficType_lineNumber -&gt; 32 bit color value.
+       * </pre>
+       *
+       * <code>map&lt;string, int32&gt; hardcoded_color_mappings = 4;</code>
+       */
+      @java.lang.Override
+      public int getHardcodedColorMappingsOrDefault(
+          java.lang.String key,
+          int defaultValue) {
+        if (key == null) { throw new NullPointerException("map key"); }
+        java.util.Map<java.lang.String, java.lang.Integer> map =
+            internalGetHardcodedColorMappings().getMap();
+        return map.containsKey(key) ? map.get(key) : defaultValue;
+      }
+      /**
+       * <pre>
+       * Map known colors values, operator_trafficType_lineNumber -&gt; 32 bit color value.
+       * </pre>
+       *
+       * <code>map&lt;string, int32&gt; hardcoded_color_mappings = 4;</code>
+       */
+      @java.lang.Override
+      public int getHardcodedColorMappingsOrThrow(
+          java.lang.String key) {
+        if (key == null) { throw new NullPointerException("map key"); }
+        java.util.Map<java.lang.String, java.lang.Integer> map =
+            internalGetHardcodedColorMappings().getMap();
+        if (!map.containsKey(key)) {
+          throw new java.lang.IllegalArgumentException();
+        }
+        return map.get(key);
+      }
+      public Builder clearHardcodedColorMappings() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        internalGetMutableHardcodedColorMappings().getMutableMap()
+            .clear();
+        return this;
+      }
+      /**
+       * <pre>
+       * Map known colors values, operator_trafficType_lineNumber -&gt; 32 bit color value.
+       * </pre>
+       *
+       * <code>map&lt;string, int32&gt; hardcoded_color_mappings = 4;</code>
+       */
+      public Builder removeHardcodedColorMappings(
+          java.lang.String key) {
+        if (key == null) { throw new NullPointerException("map key"); }
+        internalGetMutableHardcodedColorMappings().getMutableMap()
+            .remove(key);
+        return this;
+      }
+      /**
+       * Use alternate mutation accessors instead.
+       */
+      @java.lang.Deprecated
+      public java.util.Map<java.lang.String, java.lang.Integer>
+          getMutableHardcodedColorMappings() {
+        bitField0_ |= 0x00000008;
+        return internalGetMutableHardcodedColorMappings().getMutableMap();
+      }
+      /**
+       * <pre>
+       * Map known colors values, operator_trafficType_lineNumber -&gt; 32 bit color value.
+       * </pre>
+       *
+       * <code>map&lt;string, int32&gt; hardcoded_color_mappings = 4;</code>
+       */
+      public Builder putHardcodedColorMappings(
+          java.lang.String key,
+          int value) {
+        if (key == null) { throw new NullPointerException("map key"); }
+
+        internalGetMutableHardcodedColorMappings().getMutableMap()
+            .put(key, value);
+        bitField0_ |= 0x00000008;
+        return this;
+      }
+      /**
+       * <pre>
+       * Map known colors values, operator_trafficType_lineNumber -&gt; 32 bit color value.
+       * </pre>
+       *
+       * <code>map&lt;string, int32&gt; hardcoded_color_mappings = 4;</code>
+       */
+      public Builder putAllHardcodedColorMappings(
+          java.util.Map<java.lang.String, java.lang.Integer> values) {
+        internalGetMutableHardcodedColorMappings().getMutableMap()
+            .putAll(values);
+        bitField0_ |= 0x00000008;
+        return this;
+      }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
@@ -29863,6 +30206,11 @@ java.lang.String defaultValue) {
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_se_locutus_proto_ServerSideConfig_LegacyStopMappingEntry_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_se_locutus_proto_ServerSideConfig_HardcodedColorMappingsEntry_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_se_locutus_proto_ServerSideConfig_HardcodedColorMappingsEntry_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -29978,39 +30326,43 @@ java.lang.String defaultValue) {
       "to.OperatorConfig.DepartureMetadataEntry" +
       "\032[\n\026DepartureMetadataEntry\022\013\n\003key\030\001 \001(\t\022" +
       "0\n\005value\030\002 \001(\0132!.se.locutus.proto.Traffi" +
-      "cMetaData:\0028\001\"\344\003\n\020ServerSideConfig\022S\n\021va" +
+      "cMetaData:\0028\001\"\205\005\n\020ServerSideConfig\022S\n\021va" +
       "riable_settings\030\001 \003(\01328.se.locutus.proto" +
       ".ServerSideConfig.VariableSettingsEntry\022" +
       "T\n\022operator_icon_urls\030\002 \003(\01328.se.locutus" +
       ".proto.ServerSideConfig.OperatorIconUrls" +
       "Entry\022V\n\023legacy_stop_mapping\030\003 \003(\01329.se." +
       "locutus.proto.ServerSideConfig.LegacySto" +
-      "pMappingEntry\032Z\n\025VariableSettingsEntry\022\013" +
-      "\n\003key\030\001 \001(\t\0220\n\005value\030\002 \001(\0132!.se.locutus." +
-      "proto.VariableSetting:\0028\001\0327\n\025OperatorIco" +
-      "nUrlsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\002" +
-      "8\001\0328\n\026LegacyStopMappingEntry\022\013\n\003key\030\001 \001(" +
-      "\003\022\r\n\005value\030\002 \001(\t:\0028\001*C\n\tErrorType\022\021\n\rUNK" +
-      "NOWN_ERROR\020\000\022\021\n\rNO_DEPARTURES\020\001\022\020\n\014SL_AP" +
-      "I_ERROR\020\002*\201\001\n\rNgTrafficType\022\030\n\024UNKNOWN_T" +
-      "RAFFIC_TYPE\020\000\022\t\n\005METRO\020\001\022\007\n\003BUS\020\002\022\t\n\005TRA" +
-      "IN\020\003\022\010\n\004TRAM\020\004\022\010\n\004BOAT\020\005\022\017\n\013SPEED_TRAIN\020" +
-      "\006\022\022\n\016REGIONAL_TRAIN\020\007*\326\004\n\024ResRobotOperat" +
-      "orEnum\022\023\n\017UKNOWN_OPERATOR\020\000\022\006\n\002SJ\020J\022\007\n\002U" +
-      "L\020\373\001\022\026\n\021SORMLANDSTRAFIKEN\020\374\001\022\024\n\017OSTGOTAT" +
-      "RAFIKEN\020\375\001\022\025\n\020HALLANDSTRAFIKEN\020\205\002\022\024\n\017VAR" +
-      "MLANDSTRAFIK\020\211\002\022\017\n\nDALATRAFIK\020\213\002\022\r\n\010X_TR" +
-      "AFIK\020\214\002\022\036\n\031LANSTRAFIKEN_VASTERBOTTEN\020\220\002\022" +
-      "\007\n\002SL\020\223\002\022\022\n\rSKANETRAFIKEN\020\224\002\022\022\n\rFLYGBUSS" +
-      "SARNA\020\225\002\022\017\n\nVASTTRAFIK\020\227\002\022\024\n\017ARLANDA_EXP" +
-      "RESS\020\237\002\022\030\n\023LANSTRAFIKEN_OREBRO\020\241\002\022\020\n\013ORE" +
-      "SUNDSTAG\020\254\002\022\r\n\010MALARTAG\020\271\002\022\032\n\025VARMLANDST" +
-      "RAFIK_TRAIN\020\275\002\022\016\n\tFLIXTRAIN\020\304\002\022\014\n\007BUS4YO" +
-      "U\020\307\002\022\017\n\nVY_EXPRESS\020\310\002\022\022\n\rHARJEDALINGEN\020\355" +
-      "\002\022\023\n\016ORESUNDSLINJEN\020\362\002\022\017\n\nSNALLTAGET\020\374\002\022" +
-      "\016\n\tVY_NATTAG\020\200\004\022\022\n\rKARLSTADSBUSS\020\331\004\022\026\n\021L" +
-      "ULEA_LOKALTRAFIK\020\332\004\022\020\n\013TROSABUSSEN\020\334\004\022\t\n" +
-      "\004MTRX\020\254\006\022\014\n\007FLIXBUS\020\306\006B\004B\002Ngb\006proto3"
+      "pMappingEntry\022`\n\030hardcoded_color_mapping" +
+      "s\030\004 \003(\0132>.se.locutus.proto.ServerSideCon" +
+      "fig.HardcodedColorMappingsEntry\032Z\n\025Varia" +
+      "bleSettingsEntry\022\013\n\003key\030\001 \001(\t\0220\n\005value\030\002" +
+      " \001(\0132!.se.locutus.proto.VariableSetting:" +
+      "\0028\001\0327\n\025OperatorIconUrlsEntry\022\013\n\003key\030\001 \001(" +
+      "\t\022\r\n\005value\030\002 \001(\t:\0028\001\0328\n\026LegacyStopMappin" +
+      "gEntry\022\013\n\003key\030\001 \001(\003\022\r\n\005value\030\002 \001(\t:\0028\001\032=" +
+      "\n\033HardcodedColorMappingsEntry\022\013\n\003key\030\001 \001" +
+      "(\t\022\r\n\005value\030\002 \001(\005:\0028\001*C\n\tErrorType\022\021\n\rUN" +
+      "KNOWN_ERROR\020\000\022\021\n\rNO_DEPARTURES\020\001\022\020\n\014SL_A" +
+      "PI_ERROR\020\002*\201\001\n\rNgTrafficType\022\030\n\024UNKNOWN_" +
+      "TRAFFIC_TYPE\020\000\022\t\n\005METRO\020\001\022\007\n\003BUS\020\002\022\t\n\005TR" +
+      "AIN\020\003\022\010\n\004TRAM\020\004\022\010\n\004BOAT\020\005\022\017\n\013SPEED_TRAIN" +
+      "\020\006\022\022\n\016REGIONAL_TRAIN\020\007*\326\004\n\024ResRobotOpera" +
+      "torEnum\022\023\n\017UKNOWN_OPERATOR\020\000\022\006\n\002SJ\020J\022\007\n\002" +
+      "UL\020\373\001\022\026\n\021SORMLANDSTRAFIKEN\020\374\001\022\024\n\017OSTGOTA" +
+      "TRAFIKEN\020\375\001\022\025\n\020HALLANDSTRAFIKEN\020\205\002\022\024\n\017VA" +
+      "RMLANDSTRAFIK\020\211\002\022\017\n\nDALATRAFIK\020\213\002\022\r\n\010X_T" +
+      "RAFIK\020\214\002\022\036\n\031LANSTRAFIKEN_VASTERBOTTEN\020\220\002" +
+      "\022\007\n\002SL\020\223\002\022\022\n\rSKANETRAFIKEN\020\224\002\022\022\n\rFLYGBUS" +
+      "SSARNA\020\225\002\022\017\n\nVASTTRAFIK\020\227\002\022\024\n\017ARLANDA_EX" +
+      "PRESS\020\237\002\022\030\n\023LANSTRAFIKEN_OREBRO\020\241\002\022\020\n\013OR" +
+      "ESUNDSTAG\020\254\002\022\r\n\010MALARTAG\020\271\002\022\032\n\025VARMLANDS" +
+      "TRAFIK_TRAIN\020\275\002\022\016\n\tFLIXTRAIN\020\304\002\022\014\n\007BUS4Y" +
+      "OU\020\307\002\022\017\n\nVY_EXPRESS\020\310\002\022\022\n\rHARJEDALINGEN\020" +
+      "\355\002\022\023\n\016ORESUNDSLINJEN\020\362\002\022\017\n\nSNALLTAGET\020\374\002" +
+      "\022\016\n\tVY_NATTAG\020\200\004\022\022\n\rKARLSTADSBUSS\020\331\004\022\026\n\021" +
+      "LULEA_LOKALTRAFIK\020\332\004\022\020\n\013TROSABUSSEN\020\334\004\022\t" +
+      "\n\004MTRX\020\254\006\022\014\n\007FLIXBUS\020\306\006B\004B\002Ngb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -30189,7 +30541,7 @@ java.lang.String defaultValue) {
     internal_static_se_locutus_proto_ServerSideConfig_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_ServerSideConfig_descriptor,
-        new java.lang.String[] { "VariableSettings", "OperatorIconUrls", "LegacyStopMapping", });
+        new java.lang.String[] { "VariableSettings", "OperatorIconUrls", "LegacyStopMapping", "HardcodedColorMappings", });
     internal_static_se_locutus_proto_ServerSideConfig_VariableSettingsEntry_descriptor =
       internal_static_se_locutus_proto_ServerSideConfig_descriptor.getNestedTypes().get(0);
     internal_static_se_locutus_proto_ServerSideConfig_VariableSettingsEntry_fieldAccessorTable = new
@@ -30207,6 +30559,12 @@ java.lang.String defaultValue) {
     internal_static_se_locutus_proto_ServerSideConfig_LegacyStopMappingEntry_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_ServerSideConfig_LegacyStopMappingEntry_descriptor,
+        new java.lang.String[] { "Key", "Value", });
+    internal_static_se_locutus_proto_ServerSideConfig_HardcodedColorMappingsEntry_descriptor =
+      internal_static_se_locutus_proto_ServerSideConfig_descriptor.getNestedTypes().get(3);
+    internal_static_se_locutus_proto_ServerSideConfig_HardcodedColorMappingsEntry_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_se_locutus_proto_ServerSideConfig_HardcodedColorMappingsEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
   }
 
