@@ -14,8 +14,18 @@ class OperatorConfigDb(val key : Ng.ResRobotOperatorEnum, var data : Ng.Operator
         val DROP_OPERATOR_CONFIG_TABLE = "DROP TABLE operator_config;"
 
         val CREATE_FROM_DB = "SELECT * FROM operator_config WHERE operator_key = ?"
+        val ALL_FROM_DB = "SELECT * FROM operator_config"
         val INSERT_OPERATOR_CONFIG = "INSERT INTO operator_config (operator_key,data_blob) VALUES(?, ?);"
         val UPDATE_OPERATOR_CONFIG = "UPDATE operator_config SET data_blob = ? WHERE operator_key = ?";
+
+        fun listAllFromDb(connection: Connection) = buildList<OperatorConfigDb> {
+            val statement = connection.prepareCall(ALL_FROM_DB)
+            val rs = statement.executeQuery()
+            while (rs.next()) {
+                val config = Ng.OperatorConfig.parseFrom(rs.getBytes("data_blob"))
+                add(OperatorConfigDb(config.operator, config))
+            }
+        }
     }
 
     var persisted = false

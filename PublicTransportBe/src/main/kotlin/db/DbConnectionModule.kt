@@ -6,10 +6,12 @@ import dagger.Provides
 import org.apache.commons.dbcp2.BasicDataSource
 import java.sql.Connection
 import java.sql.DriverManager
+import javax.inject.Provider
 
 
 @Component(modules = [DbConnectionModule::class])
 interface DatabaseComponent {
+    fun getConnectionProvider() : Provider<Connection>
     fun getConnection() : Connection
 }
 

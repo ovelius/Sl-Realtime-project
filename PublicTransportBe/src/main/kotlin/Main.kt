@@ -49,7 +49,7 @@ fun main(args: Array<String>) {
     val config = ConfigProvider()
     val p : MainComponent = DaggerMainComponent.create()
     val handler = p.getMainHandler()
-    prepTables(p.getConnection())
+    prepTables(p.getConnectionProvider().get())
 
     val connection = realConnection()
     val st = connection.prepareStatement("SELECT * FROM position LIMIT 99999")

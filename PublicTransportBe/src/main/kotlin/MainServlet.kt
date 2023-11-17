@@ -14,7 +14,7 @@ import jakarta.servlet.http.HttpServletResponse
 import se.locutus.proto.Ng
 
 
-@WebServlet(urlPatterns = arrayOf("/"))
+@WebServlet(urlPatterns = ["/"])
 class MainServlet : HttpServlet() {
 
     private val handler :MainHandler
@@ -23,7 +23,7 @@ class MainServlet : HttpServlet() {
         val p : MainComponent = DaggerMainComponent.create()
         handler = p.getMainHandler()
 
-        val connection = p.getConnection()
+        val connection = p.getConnectionProvider().get()
         connection.createStatement().executeUpdate(StopPosition.CREATE_TABLE)
         connection.createStatement().executeUpdate(StopPosition.CREATE_DEPATURE_TABLE)
         connection.createStatement().executeUpdate(OperatorConfigDb.CREATE_OPERATOR_CONFIG_TABLE)
@@ -39,13 +39,11 @@ class MainServlet : HttpServlet() {
     @kotlin.Throws(ServletException::class, java.io.IOException::class)
     protected override fun doGet(request: HttpServletRequest?, response: HttpServletResponse) {
 
-        val res = handler.handleRequest(Ng.RequestData.getDefaultInstance())
-
         if (request?.getParameter("reload_config") != null) {
             handler.configProvider.reload()
             response.getWriter().append("Config data was reloaded!")
         } else {
-            response.getWriter().append("Hello! Is Gradle working for you? ${res}\n")
+            response.sendRedirect("./start.jsp")
         }
     }
 
