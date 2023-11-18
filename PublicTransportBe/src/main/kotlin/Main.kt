@@ -6,6 +6,7 @@ import se.locutus.proto.Ng.RequestData
 import se.locutus.proto.Ng.ServerSideConfig
 import se.locutus.proto.Ng.StopData
 import se.locutus.proto.Ng.TrafficMetaData
+import java.net.URI
 import java.sql.Connection
 import java.sql.DriverManager
 import java.sql.ResultSet
@@ -40,12 +41,19 @@ fun prepTables(connection: Connection) {
 val red = "\u001b[31m"
 val reset = "\u001b[0m"
 
+fun ByteArray.toBase64(): String =
+    String(Base64.getEncoder().encode(this))
+fun main(args: Array<String>) {
+    val p : MainComponent = DaggerMainComponent.create()
+    val handler = p.getMainHandler()
 
-fun main3(args: Array<String>) {
-    println("Name ${sanitizeName("Rinkeby T-bana (Stockholm kn)")}")
+    val httpData = handler.httpBytesLoader(URI.create("https://sormlandstrafiken.se/favicon.ico"))
+    println("Got these bytes: ${httpData.toBase64()} length ${httpData.size}")
+    val imageData = handler.icoBytesToPng(httpData)
+    println("Got these bytes as PNG: ${imageData!!.toBase64()} length ${imageData!!.size}")
 }
 
-fun main(args: Array<String>) {
+fun main2(args: Array<String>) {
     val config = ConfigProvider()
     val p : MainComponent = DaggerMainComponent.create()
     val handler = p.getMainHandler()

@@ -33,6 +33,8 @@ dependencies {
     implementation("org.apache.httpcomponents:httpclient:4.5.14")
     implementation("javax:javaee-api:8.0.1")
 
+    implementation("org.jclarion:image4j:0.7")
+
     implementation("org.glassfish.web:jakarta.servlet.jsp.jstl:2.0.0")
     implementation("jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:2.0.0")
     implementation("jakarta.servlet:jakarta.servlet-api:5.0.0")

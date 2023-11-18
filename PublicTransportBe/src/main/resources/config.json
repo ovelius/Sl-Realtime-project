@@ -10,6 +10,9 @@
     }
   },
    "operator_icon_urls": {
+	"UL": "https://www.ul.se/favicon.ico",
+    "VASTTRAFIK": "https://www.vasttrafik.se/favicon.ico",
+	"SORMLANDSTRAFIKEN": "https://sormlandstrafiken.se/favicon.ico",
 	"ORESUNDSTAG": "https://www.datocms-assets.com/56794/1637330182-favicon.png?w=32&h=32",
 	"SL":"https://afde-slweb-prod-axgjc2gedaepaveg.z01.azurefd.net/frontend/2.8/favicon-32x32.png",
 	"SJ":"https://www.sj.se/etc/designs/sj/common/clientlib/img/favicon-32x32.png",

@@ -7,23 +7,25 @@ import com.google.protobuf.ByteString
 import db.OperatorConfigDb
 import db.StopPosition
 import departures.*
+import departures.DepartureData
 import mu.KLogging
 import net.HttpBytesLoader
 import net.HttpLoader
+import net.sf.image4j.codec.ico.ICODecoder
+import org.apache.commons.imaging.Imaging
 import se.locutus.proto.Ng
-import se.locutus.proto.Ng.OperatorConfig
-import se.locutus.proto.Ng.ResRobotOperatorEnum
-import se.locutus.proto.Ng.ResponseData
-import se.locutus.proto.Ng.SiteId
-import se.locutus.proto.Ng.WidgetLoadResponseData
-import se.locutus.proto.OperatorConfigKt
+import se.locutus.proto.Ng.*
 import se.locutus.reportException
 import se.locutus.reportStat
+import java.awt.image.BufferedImage
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
 import java.net.URI
 import java.net.URLEncoder
 import java.sql.Connection
 import java.time.Clock
 import java.time.Duration
+import javax.imageio.ImageIO
 import javax.inject.Inject
 import javax.inject.Provider
 
@@ -278,15 +280,25 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         return builder.build()
     }
 
+    fun icoBytesToPng(icoBytes : ByteArray) : ByteArray? {
+        val image: List<BufferedImage> = ICODecoder.read(ByteArrayInputStream(icoBytes))
+        val out = ByteArrayOutputStream()
+        check(image.isNotEmpty()) { "Could not convert from ICO to PNG :("}
+        ImageIO.write(image[0], "png", out)
+        return out.toByteArray()
+    }
+
     private fun validateAndLoadOperatorConfig(config : OperatorConfigDb,
         url : String) : OperatorConfig {
 
         val data = config.data
         if (data.faviconBytesPng.isEmpty || data.faviconUrl != url) {
             val isPng = url.endsWith(".png", ignoreCase = true)
+            val isIco = url.endsWith(".ico", ignoreCase = true)
+            check(isPng || isIco) {"Can only handle PNG/ICO files!" }
             try {
-                check(isPng) {"Can only handle PNG icons right now" }
-                val imageData = httpBytesLoader(URI.create(url))
+                val httpData = httpBytesLoader(URI.create(url))
+                val imageData = if (isIco) icoBytesToPng(httpData) else httpData
                 val newConfig = data.toBuilder().setFaviconBytesPng(ByteString.copyFrom(imageData))
                     .setOperator(config.key)
                     .setFaviconUrl(url)
