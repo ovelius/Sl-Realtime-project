@@ -15,14 +15,14 @@
 		</style>
 	</head>
 <body>
-<h1>Operators</h1>
+<h1>Operators configured</h1>
 <table>
   <c:forEach var="type" items="${operatorData}">
    <tr>
-    <th>${type.key}
-	  <img id="${type.key}_img" alt="Red dot" />
+    <th align="left">
+	  <img id="${type.key}_img" alt="Red dot" />${type.key}
 	</th>
-	<td style="max-width:200px">${type.value}</td>
+	<td id="${type.key}_td" style="max-width:200px">${type.value}</td>
    </tr>
   </c:forEach>
 </table>
@@ -33,7 +33,29 @@
 	  if (${type.key}.hasOwnProperty("faviconBytesPng")) {
 	    document.getElementById('${type.key}_img').src="data:image/png;base64, " + ${type.key}.faviconBytesPng;
 	  }
+	  ${type.key}.faviconBytesPng = ".";
+	  document.getElementById('${type.key}_td').innerHTML = JSON.stringify(${type.key});
 	</c:forEach>
 	</script>
+
+<h1>Operators NOT configured</h1>
+<table>
+  <c:forEach var="op" items="${unconfigured}">
+   <tr>
+    <th align="left">
+	  ${op}
+	</th>
+	<td>
+	  <form action="./operators">
+		  <label for="fname">Icon URL:</label>
+		  <input type="hidden" name="operatorName" value="${op}">
+		  <input type="text" name="operatorUrl" value="">
+		  <input type="submit" value="Submit">
+      </form>
+	</td>
+   </tr>
+  </c:forEach>
+</table>
+
 </body>
 </html>

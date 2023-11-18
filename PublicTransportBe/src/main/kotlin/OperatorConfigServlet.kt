@@ -28,7 +28,14 @@ class OperatorConfigServlet : HttpServlet() {
                 map[item.key] = json.print(item.data)
             }
         }
+        val unconfigured = mutableListOf<ResRobotOperatorEnum>()
+        for (op in ResRobotOperatorEnum.entries) {
+            if (!map.containsKey(op)) {
+                unconfigured.add(op)
+            }
+        }
         request!!.setAttribute("operatorData", map)
+        request!!.setAttribute("unconfigured", unconfigured)
         request.getRequestDispatcher("./operators.jsp").forward(request, response)
     }
 }
