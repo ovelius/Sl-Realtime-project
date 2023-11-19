@@ -18,7 +18,6 @@ var src =new Array(
     "http://images3.wikia.nocookie.net/__cb20111229175659/southpark/images/9/93/Wendy-happy.png",
     "http://laughingsquid.com/wp-content/uploads/mr-hankey.jpg",
     "http://images1.wikia.nocookie.net/__cb20120314220615/southpark/images/3/33/OfficerBarbrady.png",
-    "http://userserve-ak.last.fm/serve/_/38810379/Eric+Cartman+Moy+Williams+121760_1231699944697_319_300.jpg",
     "http://icons.iconarchive.com/icons/sykonist/south-park/256/Butters-Professor-Chaos-icon.png");
 var index = Math.floor(Math.random() * src.length);
 $(document).ready(function(){

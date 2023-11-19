@@ -1,8 +1,22 @@
 package db
 
+import departures.fallBackMetaDataKey
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.OperatorConfig
+import se.locutus.proto.Ng.ResRobotOperatorEnum
 import java.sql.Connection
+
+fun addPlaceHolderMetaData(data : Ng.OperatorConfig) : OperatorConfig {
+    val builder = data.toBuilder()
+    for (type in Ng.NgTrafficType.entries) {
+        if (type == Ng.NgTrafficType.UNRECOGNIZED) continue
+        val key = fallBackMetaDataKey(type)
+        if (!builder.containsDepartureMetadata(key)) {
+            builder.putDepartureMetadata(key, Ng.TrafficMetaData.newBuilder().setColor(0).build())
+        }
+    }
+    return builder.build()
+}
 
 class OperatorConfigDb(val key : Ng.ResRobotOperatorEnum, var data : Ng.OperatorConfig) {
 

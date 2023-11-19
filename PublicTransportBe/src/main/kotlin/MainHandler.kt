@@ -6,13 +6,13 @@ import com.google.common.cache.LoadingCache
 import com.google.protobuf.ByteString
 import db.OperatorConfigDb
 import db.StopPosition
+import db.addPlaceHolderMetaData
 import departures.*
 import departures.DepartureData
 import mu.KLogging
 import net.HttpBytesLoader
 import net.HttpLoader
 import net.sf.image4j.codec.ico.ICODecoder
-import org.apache.commons.imaging.Imaging
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.*
 import se.locutus.reportException
@@ -238,7 +238,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
                 continue
             }
             val operator = operatorConfigCache[dep.operator]
-            val url = configProvider.operatorIconUrl(dep.operator)
+            val url = operator.data.faviconUrl.ifEmpty { configProvider.operatorIconUrl(dep.operator) }
             if (url?.isNotEmpty() == true) {
                 if (!addedOperatorsSet.contains(dep.operator)) {
                     val config = validateAndLoadOperatorConfig(operator, url)
@@ -293,13 +293,13 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
 
         val data = config.data
         if (data.faviconBytesPng.isEmpty || data.faviconUrl != url) {
-            val isPng = url.endsWith(".png", ignoreCase = true)
-            val isIco = url.endsWith(".ico", ignoreCase = true)
-            check(isPng || isIco) {"Can only handle PNG/ICO files!" }
+            val isPng = url.contains(".png", ignoreCase = true)
+            val isIco = url.contains(".ico", ignoreCase = true)
+            check(isPng || isIco) {"Can only handle PNG/ICO files! Was $url for ${config.key}" }
             try {
                 val httpData = httpBytesLoader(URI.create(url))
                 val imageData = if (isIco) icoBytesToPng(httpData) else httpData
-                val newConfig = data.toBuilder().setFaviconBytesPng(ByteString.copyFrom(imageData))
+                val newConfig = addPlaceHolderMetaData(data).toBuilder().setFaviconBytesPng(ByteString.copyFrom(imageData))
                     .setOperator(config.key)
                     .setFaviconUrl(url)
                     .build()
