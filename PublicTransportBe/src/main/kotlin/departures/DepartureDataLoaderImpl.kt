@@ -8,9 +8,9 @@ import java.time.Clock
 import javax.inject.Inject
 
 class DepartureDataLoaderImpl @Inject constructor(val httpLoader : HttpLoader): DepartureDataLoader {
-    override fun invoke(siteId: Ng.SiteId): DepartureData {
+    override fun invoke(siteId: Ng.SiteId, durationMinutes : Int): DepartureData {
         check(siteId.strSiteId.isNotEmpty()) { "Can only handle strSiteId "}
-        val url = departureBoardFUrlFor(siteId.strSiteId)
+        val url = departureBoardFUrlFor(siteId.strSiteId, durationMinutes)
         try {
             val data = httpLoader(url)
             val resRobot = fromJsonToResRobotData(data)

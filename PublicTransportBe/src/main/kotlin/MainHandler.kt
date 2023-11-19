@@ -179,10 +179,11 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         check(site.strSiteId.isNotEmpty()) { "Missing SiteId!" }
 
         val filterPredicate = FilterPredicate(request)
-        val cacheExpiredPredicate = CacheExpiredPredicate(configProvider, clock, filterPredicate)
+        val cacheExpiredPredicate = if (filterPredicate.isInitialized())
+            CacheExpiredPredicate(configProvider, clock, filterPredicate) else null
         val departures = departureCache.get(site, cacheExpiredPredicate)
 
-        if (!filterPredicate.isInitialized()) {
+        if (cacheExpiredPredicate == null) {
             addAllDeparturesResponse(site, departures, response)
             return
         }

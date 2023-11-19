@@ -14,9 +14,15 @@ import java.util.function.Predicate
 import javax.inject.Inject
 
 
-typealias DepartureDataLoader = (@JvmSuppressWildcards SiteId) -> DepartureData
+typealias DepartureDataLoader = (@JvmSuppressWildcards SiteId, @JvmSuppressWildcards Int) -> DepartureData
 
 annotation class CacheLockTime
+
+
+// How long in the future to request departures.
+const val DURATION_DEFAULT = 70
+const val DURATION_NO_FILTER = 720
+
 
 class DepartureCache @Inject constructor(val loader : DepartureDataLoader,
                                          @CacheLockTime val lockTimeMillis : Long,
@@ -29,7 +35,7 @@ class DepartureCache @Inject constructor(val loader : DepartureDataLoader,
         .build()
     private val locks = ConcurrentHashMap<SiteId, Lock>()
 
-    fun get(key: SiteId, expiredPredicate: Predicate<DepartureData>): DepartureData {
+    fun get(key: SiteId, expiredPredicate: Predicate<DepartureData>?): DepartureData {
         var cacheData: DepartureData? = getIfValid(key, expiredPredicate)
         if (cacheData == null) {
             reportStat("departure_cache_miss")
@@ -48,7 +54,8 @@ class DepartureCache @Inject constructor(val loader : DepartureDataLoader,
      * Grab the lock for the key and try filling the cache by calling the Function.
      */
     @Throws(InterruptedException::class)
-    private fun lockAndLoad(key: SiteId,  expiredPredicate: Predicate<DepartureData>): DepartureData {
+    private fun lockAndLoad(key: SiteId,  expiredPredicate: Predicate<DepartureData>?): DepartureData {
+        val duration = if (expiredPredicate != null) DURATION_DEFAULT else DURATION_NO_FILTER
         var lock: Lock? = locks[key]
         if (lock == null) {
             lock = ReentrantLock()
@@ -63,7 +70,7 @@ class DepartureCache @Inject constructor(val loader : DepartureDataLoader,
             // Try again in case cached was filled while waiting for lock.
             var data: DepartureData? = getIfValid(key, expiredPredicate)
             if (data == null) {
-                data = loader(key)
+                data = loader(key, duration)
                 cache.put(key, data)
             } else {
                 reportStat("departure_cache_filled_waiting")
@@ -74,9 +81,9 @@ class DepartureCache @Inject constructor(val loader : DepartureDataLoader,
         }
     }
 
-    private fun getIfValid(key: SiteId, expiredPredicate: Predicate<DepartureData>): DepartureData? {
+    private fun getIfValid(key: SiteId, expiredPredicate: Predicate<DepartureData>?): DepartureData? {
         val data: DepartureData? = cache.getIfPresent(key)
-        return if (data != null && !expiredPredicate.test(data)) {
+        return if (data != null && expiredPredicate != null &&  !expiredPredicate.test(data)) {
             data
         } else null
     }

@@ -30,7 +30,7 @@ class HttpGetTest {
     @Test
     @Ignore
     fun getDataForStop() {
-        val url = departureBoardFUrlFor("740000050")
+        val url = departureBoardFUrlFor("740000050", 30)
         val data = loader(url)
 
         println("Got data $data")

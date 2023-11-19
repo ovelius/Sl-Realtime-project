@@ -98,7 +98,7 @@ class MainHandlerTest {
 
     @Test
     fun testGetDepartures() {
-        val url = departureBoardFUrlFor("1234").toString()
+        val url = departureBoardFUrlFor("1234", DURATION_NO_FILTER).toString()
         val data = setLoadFileAndSetClockFromIt("kista.json", fakeClock)
         fakeLoader.putFakeResponse(url, data)
 
@@ -142,7 +142,7 @@ class MainHandlerTest {
 
     @Test
     fun testGetDeparturesLegacy() {
-        val url = departureBoardFUrlFor("740012883").toString()
+        val url = departureBoardFUrlFor("740012883", DURATION_DEFAULT).toString()
         val data = setLoadFileAndSetClockFromIt("kista.json", fakeClock)
         fakeLoader.putFakeResponse(url, data)
 
@@ -173,7 +173,7 @@ class MainHandlerTest {
 
     @Test
     fun testGetWidgetResponseData() {
-        val url = departureBoardFUrlFor("123").toString()
+        val url = departureBoardFUrlFor("123", DURATION_DEFAULT).toString()
         val data = setLoadFileAndSetClockFromIt("fridhemsplan.json", fakeClock)
         fakeLoader.putFakeResponse(url, data)
 
@@ -227,7 +227,7 @@ class MainHandlerTest {
 
     @Test
     fun testGetLegacyMetroResponseData() {
-        val url = departureBoardFUrlFor("111").toString()
+        val url = departureBoardFUrlFor("111", DURATION_DEFAULT).toString()
         val data = setLoadFileAndSetClockFromIt("fridhemsplan.json", fakeClock)
         fakeLoader.putFakeResponse(url, data)
 
@@ -252,7 +252,7 @@ class MainHandlerTest {
 
     @Test
     fun testGetWidgetNoDeparturesResponse() {
-        val url = departureBoardFUrlFor("123").toString()
+        val url = departureBoardFUrlFor("123", DURATION_DEFAULT).toString()
         val data = setLoadFileAndSetClockFromIt("fridhemsplan.json", fakeClock)
         fakeLoader.putFakeResponse(url, data)
 
@@ -285,7 +285,7 @@ class MainHandlerTest {
         val firstStop = res.stopSearchResponse.stopDataList[0]
         val firstSite = firstStop.site
 
-        val url2 = departureBoardFUrlFor(firstSite.strSiteId).toString()
+        val url2 = departureBoardFUrlFor(firstSite.strSiteId, DURATION_DEFAULT).toString()
         val data2 = setLoadFileAndSetClockFromIt("fridhemsplan.json", fakeClock)
         fakeLoader.putFakeResponse(url2, data2)
 

@@ -11,8 +11,8 @@ import java.util.*
 
 private  val API_KEY = "2d20b659-eeb6-4dd4-ad62-8850e64ccc24"
 
-fun departureBoardFUrlFor(sid : String) : URI {
-    return URI("https://api.resrobot.se/v2.1/departureBoard?id=$sid&format=json&accessId=$API_KEY")
+fun departureBoardFUrlFor(sid : String, durationMinutes : Int) : URI {
+    return URI("https://api.resrobot.se/v2.1/departureBoard?id=$sid&format=json&duration=${durationMinutes}&accessId=$API_KEY")
 }
 
 fun stopSearchUrl(q : String) : URI {

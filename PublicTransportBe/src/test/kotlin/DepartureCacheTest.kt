@@ -22,7 +22,7 @@ class DepartureCacheTest {
     }
 
     var loaderCalls = 0
-    val fakeLoader : DepartureDataLoader = {
+    val fakeLoader : DepartureDataLoader = { siteId: @JvmSuppressWildcards SiteId, i: @JvmSuppressWildcards Int ->
         loaderCalls++
         data!!
     }
