@@ -43,7 +43,7 @@ val reset = "\u001b[0m"
 
 fun ByteArray.toBase64(): String =
     String(Base64.getEncoder().encode(this))
-fun main(args: Array<String>) {
+fun main2(args: Array<String>) {
     val p : MainComponent = DaggerMainComponent.create()
     val handler = p.getMainHandler()
 
@@ -53,11 +53,22 @@ fun main(args: Array<String>) {
     println("Got these bytes as PNG: ${imageData!!.toBase64()} length ${imageData!!.size}")
 }
 
-fun main2(args: Array<String>) {
+fun checkHasDepartures(sid : Long, connection: Connection) : Long {
+    val st = connection.prepareStatement("SELECT COUNT(*) FROM departures_ng WHERE sid = ?").apply {
+        setLong(1, sid)
+    }
+    val rs = st.executeQuery()
+    if (rs.next()) {
+        return rs.getLong(1)
+    }
+    return 0
+}
+
+fun main(args: Array<String>) {
     val config = ConfigProvider()
     val p : MainComponent = DaggerMainComponent.create()
     val handler = p.getMainHandler()
-    prepTables(p.getConnectionProvider().get())
+    // prepTables(p.getConnectionProvider().get())
 
     val connection = realConnection()
     val st = connection.prepareStatement("SELECT * FROM position LIMIT 99999")
@@ -72,16 +83,23 @@ fun main2(args: Array<String>) {
 
         val existing = config.legacyMapping(legacy.sid)
         if (existing != null) {
-            //print(".") // already mapped =)
+            print(".") // already mapped =)
             continue
         }
 
         // Check only subway...
-        if (!hasLegacyTrafficType(Ng.NgTrafficType.METRO, legacy.trafficTypes)) {
+        /* if (!hasLegacyTrafficType(Ng.NgTrafficType.METRO, legacy.trafficTypes)) {
             print("!m")
             continue
+        } */
+
+        val departures = checkHasDepartures(legacy.sid, connection)
+        if (departures <= 0) {
+            println("Skipping ${legacy.cName}, no departures!")
+            continue
+        } else {
+            println("${legacy.cName} has $departures departures")
         }
-        println()
 
         if (count++ % 1 == 0) {
             val req = stopSearch(sanitizeSearchQuery(legacy.name))
@@ -97,7 +115,7 @@ fun main2(args: Array<String>) {
                 mapStops[legacy.sid] = bestMatch.stopData.site.strSiteId
             }
 
-            if (handled++ > 20) break
+            if (handled++ > 30) break
         }
         count++
     }

@@ -47,7 +47,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         .ticker(ticker)
         .build()
     val operatorConfigCache : LoadingCache<ResRobotOperatorEnum, OperatorConfigDb> = CacheBuilder.newBuilder()
-        .expireAfterAccess(Duration.ofHours(configProvider.readIntValueOrDefault("operator_config_cache_expire_hours",24)
+        .expireAfterAccess(Duration.ofHours(configProvider.readIntValueOrDefault("operator_config_cache_expire_hours",12)
             .toLong()))
         .ticker(ticker)
         .build(

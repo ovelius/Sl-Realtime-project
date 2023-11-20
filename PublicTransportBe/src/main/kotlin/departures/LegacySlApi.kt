@@ -1,6 +1,7 @@
 package departures
 
 import calculateDistanceInMeters
+import com.google.common.cache.CacheLoader
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.NgTrafficType
 import se.locutus.proto.Ng.StopData
@@ -132,4 +133,10 @@ fun findBestMatch(legacy: LegacyStop, stopList : List<StopData>) : PickedBest {
         }
     }
     return checkNotNull(best) { "must have one match... "}
+}
+
+class Loader() : CacheLoader<Long, Ng.SiteId>() {
+    override fun load(key: Long): Ng.SiteId {
+        TODO("Not yet implemented")
+    }
 }
