@@ -76,26 +76,32 @@ fun main(args: Array<String>) {
 
     val mapStops = mutableMapOf<Long, String>()
     var count = 0
+    var alreadyMapped = 0
     var handled = 0;
 
     while (rs.next()) {
+        count++
+        if (count++ % 200 == 0) {
+            println("Count is $count")
+        }
         val legacy = LegacyStop(rs)
 
         val existing = config.legacyMapping(legacy.sid)
         if (existing != null) {
             print(".") // already mapped =)
+            alreadyMapped++
             continue
         }
 
         // Check only subway...
-        /* if (!hasLegacyTrafficType(Ng.NgTrafficType.METRO, legacy.trafficTypes)) {
-            print("!m")
-            continue
-        } */
+       // if (!hasLegacyTrafficType(Ng.NgTrafficType.TRAIN, legacy.trafficTypes)) {
+       //     print("!t")
+       //     continue
+       // }
 
         val departures = checkHasDepartures(legacy.sid, connection)
-        if (departures <= 0) {
-            println("Skipping ${legacy.cName}, no departures!")
+        if (departures <= 10) {
+            println("Skipping ${legacy.cName}, too few departures!")
             continue
         } else {
             println("${legacy.cName} has $departures departures")
@@ -115,12 +121,11 @@ fun main(args: Array<String>) {
                 mapStops[legacy.sid] = bestMatch.stopData.site.strSiteId
             }
 
-            if (handled++ > 30) break
+            if (handled++ > 50) break
         }
-        count++
     }
 
-    println("\nLooped $count stops, handled $handled")
+    println("\nLooped $count stops ($alreadyMapped mapped already), handled $handled")
 
     for (entry in mapStops) {
         println("\"${entry.key}\": \"${entry.value}\",");
