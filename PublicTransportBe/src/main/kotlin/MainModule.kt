@@ -7,6 +7,7 @@ import org.apache.lucene.util.SloppyMath
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.OperatorConfig
 import se.locutus.proto.Ng.ResRobotOperatorEnum
+import se.locutus.reportStat
 import java.time.Clock
 import java.time.Duration
 
@@ -44,6 +45,7 @@ class ConfigProvider (private var config : Ng.ServerSideConfig = configFromResou
         if (value != null) {
             return value.intValue
         }
+        reportStat("missing_int_key_$key")
         return default
     }
 
@@ -52,6 +54,7 @@ class ConfigProvider (private var config : Ng.ServerSideConfig = configFromResou
         if (value != null) {
             return value.strValue
         }
+        reportStat("missing_str_key_$key")
         return default
     }
 
