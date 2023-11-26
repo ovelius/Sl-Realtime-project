@@ -11,17 +11,25 @@ import jakarta.servlet.annotation.WebServlet
 import jakarta.servlet.http.HttpServlet
 import jakarta.servlet.http.HttpServletRequest
 import jakarta.servlet.http.HttpServletResponse
+import net.UdpServer
 import se.locutus.proto.Ng
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
 
 
 @WebServlet(urlPatterns = ["/"])
 class MainServlet : HttpServlet() {
 
     private val handler :MainHandler
+    private val workerPool: ExecutorService
+    private val udpServer: UdpServer
 
     init {
         val p : MainComponent = DaggerMainComponent.create()
         handler = p.getMainHandler()
+
+        workerPool = Executors.newFixedThreadPool(handler.configProvider.readIntValueOrDefault("thread_pool_size", 10))
+        udpServer = UdpServer(workerPool, handler.configProvider, handler)
 
         val connection = p.getConnectionProvider().get()
         connection.createStatement().executeUpdate(StopPosition.CREATE_TABLE)
@@ -34,6 +42,8 @@ class MainServlet : HttpServlet() {
             e.printStackTrace()
         }
         connection.close()
+
+        udpServer.start()
     }
 
     @kotlin.Throws(ServletException::class, java.io.IOException::class)
@@ -87,5 +97,11 @@ class MainServlet : HttpServlet() {
 
     companion object {
         private const val serialVersionUID = 1L
+    }
+
+    override fun destroy() {
+        super.destroy()
+        udpServer.stop()
+        workerPool.shutdown()
     }
 }

@@ -25,10 +25,14 @@ import java.net.URLEncoder
 import java.sql.Connection
 import java.time.Clock
 import java.time.Duration
+import java.util.function.Function
 import javax.imageio.ImageIO
 import javax.inject.Inject
 import javax.inject.Provider
+import javax.inject.Singleton
 
+
+typealias RequestHandlerFunction = (@JvmSuppressWildcards Ng.RequestData) -> Ng.ResponseData
 
 class MainHandler @Inject constructor(val connectionProvider : Provider<Connection>,
                                       val departureCache : DepartureCache,
@@ -36,7 +40,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
                                       val httpLoader : HttpLoader,
                                       val httpBytesLoader: HttpBytesLoader,
                                       ticker: Ticker,
-                                      val configProvider: ConfigProvider) {
+                                      val configProvider: ConfigProvider) : RequestHandlerFunction {
 
     companion object: KLogging()
 
@@ -58,6 +62,10 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
                     }
                 }
             });
+
+    override fun invoke(req: RequestData): ResponseData {
+        return handleRequest(req)
+    }
 
     fun handleRequest(req : Ng.RequestData) : Ng.ResponseData {
         val responseData = Ng.ResponseData.newBuilder()
@@ -318,4 +326,5 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             return op(it)
         }
     }
+
 }

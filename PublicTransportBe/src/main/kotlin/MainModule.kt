@@ -1,5 +1,6 @@
 import com.google.common.base.Ticker
 import com.google.protobuf.util.JsonFormat
+import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import org.apache.lucene.util.SloppyMath
@@ -75,7 +76,6 @@ class TimeModule {
 
 @Module
 class MainModule {
-
     private var config : ConfigProvider? = null
 
     @Provides
@@ -95,4 +95,10 @@ class MainModule {
     fun cacheExpireDuration() : Duration {
         return Duration.ofHours(1)
     }
+}
+
+@Module
+abstract class HandlerModule {
+    @Binds
+    abstract fun bindHandler(handler: MainHandler): RequestHandlerFunction
 }
