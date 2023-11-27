@@ -28,7 +28,8 @@ class StopPosition(val sid : String) {
             departure_data VARBINARY (10000) NOT NULL)"""
         val DROP_DEPARTURE_TABLE = "DROP TABLE stop_departures;"
         val QUERY_DEPARTURES = "SELECT * FROM stop_departures WHERE sid = ?"
-        val INSERT_NG_DEPARTURE = "INSERT INTO stop_departures (sid,canonical_name, departure_data) VALUES(?, ?, ?);"
+        val INSERT_NG_DEPARTURE = "INSERT INTO stop_departures (sid,canonical_name, departure_data) VALUES(?, ?, ?)"
+        val UPDATE_NG_DEPARTURE = "UPDATE stop_departures SET departure_data = ? WHERE sid = ? AND canonical_name = ?"
 
         val INSERT =
             "INSERT INTO stop_position (sid,name,lng,lat,trafficTypes) VALUES (?,?,?,?,?);"
@@ -136,18 +137,34 @@ class StopPosition(val sid : String) {
 
         var added = 0
         for (departure in departures) {
-            // TODO: Check equality here?
+
+            var updatedRequired = false
+
             if (departureMap.containsKey(departure.canonicalName)) {
-                continue
+                val oldData = departureMap[departure.canonicalName]
+                if (oldData!! == departure) {
+                    continue
+                }
+                updatedRequired = true
             }
 
             departureMap[departure.canonicalName] = departure
-            val insert = connection.prepareStatement(INSERT_NG_DEPARTURE).apply {
-                setString(1, sid)
-                setString(2, departure.canonicalName)
-                setBytes(3, departure.toByteArray())
+
+            added += if (updatedRequired) {
+                val update = connection.prepareStatement(UPDATE_NG_DEPARTURE).apply {
+                    setBytes(1, departure.toByteArray())
+                    setString(2, sid)
+                    setString(3, departure.canonicalName)
+                }
+                update.executeUpdate()
+            } else {
+                val insert = connection.prepareStatement(INSERT_NG_DEPARTURE).apply {
+                    setString(1, sid)
+                    setString(2, departure.canonicalName)
+                    setBytes(3, departure.toByteArray())
+                }
+                insert.executeUpdate()
             }
-            added += insert.executeUpdate()
             // Added to map.
             departureMap[departure.canonicalName] = departure
         }

@@ -285,6 +285,8 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
                 }
             }
             builder.setLine2(line2.toString())
+        } else {
+            reportStat("no_departures_returned")
         }
 
         return builder.build()

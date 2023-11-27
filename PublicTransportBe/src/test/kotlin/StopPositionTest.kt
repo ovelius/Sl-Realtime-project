@@ -152,10 +152,18 @@ class StopPositionTest {
 
         assertThat(stop.maybeUpdateDepartures(db.getConnection(), listOf(newDeparture("123 Kista").build())))
             .isEqualTo(1)
-        // Not stored again.
-        assertThat(stop.maybeUpdateDepartures(db.getConnection(), listOf(newDeparture("123 Kista").build())))
-            .isEqualTo(0)
 
+        // Not stored again.
+        var oneDeparture = newDeparture("123 Kista").build()
+        assertThat(stop.maybeUpdateDepartures(db.getConnection(), listOf(oneDeparture)))
+            .isEqualTo(0)
+        // Modify it.
+        oneDeparture = oneDeparture.toBuilder().setColor(33).build()
+        // Now updated.
+        assertThat(stop.maybeUpdateDepartures(db.getConnection(), listOf(oneDeparture)))
+            .isEqualTo(1)
+
+        // Two new items.
         assertThat(stop.maybeUpdateDepartures(db.getConnection(), listOf(newDeparture("123 Akalla").build(),
                 newDeparture("1234 BBB").build())))
             .isEqualTo(2)
@@ -165,13 +173,13 @@ class StopPositionTest {
         )
 
         assertThat(stop2.getAllDepartures(db.getConnection())).isEqualTo(mapOf(
-            "123 Kista" to newDeparture("123 Kista").build(),
+            "123 Kista" to newDeparture("123 Kista").setColor(33).build(),
             "123 Akalla" to newDeparture("123 Akalla").build(),
             "1234 BBB" to newDeparture("1234 BBB").build()
         ))
         // Is cached.
         assertThat(stop2.inMemoryDepartures).isEqualTo(mapOf(
-            "123 Kista" to newDeparture("123 Kista").build(),
+            "123 Kista" to newDeparture("123 Kista").setColor(33).build(),
             "123 Akalla" to newDeparture("123 Akalla").build(),
             "1234 BBB" to newDeparture("1234 BBB").build()
         ))

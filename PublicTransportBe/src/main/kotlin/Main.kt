@@ -84,7 +84,7 @@ fun main(args: Array<String>) {
         if (count++ % 200 == 0) {
             println("Count is $count")
         }
-        if (count < 2000) { continue }
+        if (count < 5000) { continue }
 
         val legacy = LegacyStop(rs)
 
