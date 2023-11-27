@@ -84,6 +84,8 @@ fun main(args: Array<String>) {
         if (count++ % 200 == 0) {
             println("Count is $count")
         }
+        if (count < 2000) { continue }
+
         val legacy = LegacyStop(rs)
 
         val existing = config.legacyMapping(legacy.sid)
@@ -100,8 +102,8 @@ fun main(args: Array<String>) {
        // }
 
         val departures = checkHasDepartures(legacy.sid, connection)
-        if (departures <= 10) {
-            println("Skipping ${legacy.cName}, too few departures!")
+        if (departures <= 5) {
+            println("Skipping ${legacy.cName}, too few departures ${departures}!")
             continue
         } else {
             println("${legacy.cName} has $departures departures")

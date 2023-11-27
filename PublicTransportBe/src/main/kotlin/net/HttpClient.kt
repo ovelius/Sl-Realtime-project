@@ -8,6 +8,7 @@ import org.apache.http.HttpResponse
 import org.apache.http.client.methods.HttpGet
 import org.apache.http.impl.client.HttpClients
 import org.apache.http.impl.conn.PoolingHttpClientConnectionManager
+import org.apache.http.pool.PoolStats
 import org.apache.http.util.EntityUtils
 import java.net.URI
 
@@ -24,10 +25,10 @@ class HttpClientModule {
         connectionManager!!.defaultMaxPerRoute = 30
     }
 
-    fun getData(uri : URI) : HttpEntity {
+    private fun getData(uri : URI) : HttpEntity {
         val client = HttpClients.custom().setConnectionManager(connectionManager).build()
         val httpGet = HttpGet(uri)
-        val response: HttpResponse = client.execute(httpGet)
+        var response =  client.execute(httpGet)
         val statusCode: Int = response.statusLine.statusCode
         check(200 == statusCode) {
             "Failed to load $uri statusCode: $statusCode"
@@ -35,16 +36,26 @@ class HttpClientModule {
         return response.entity
     }
 
-    val httpGet: HttpLoader = {
-        val entity = getData(it)
-        val data = EntityUtils.toString(entity)
-        data
+    private val httpGet: HttpLoader = {
+        var entity : HttpEntity? = null
+        try {
+            entity = getData(it)
+            val data = EntityUtils.toString(entity)
+            data
+        } finally {
+            EntityUtils.consume(entity)
+        }
     }
 
-    val httpBytesGet: HttpBytesLoader = {
-        val entity = getData(it)
-        val data = EntityUtils.toByteArray(entity)
-        data
+    private val httpBytesGet: HttpBytesLoader = {
+        var entity : HttpEntity? = null
+        try {
+            entity = getData(it)
+            val data = EntityUtils.toByteArray(entity)
+            data
+        } finally {
+            EntityUtils.consume(entity)
+        }
     }
 
     @Provides
@@ -55,6 +66,11 @@ class HttpClientModule {
     @Provides
     fun httpBytesGetFunction() : HttpBytesLoader {
         return httpBytesGet
+    }
+
+    @Provides
+    fun getPoolStats() : PoolStats {
+        return connectionManager!!.totalStats
     }
 }
 

@@ -17,21 +17,19 @@ import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
 
-@WebServlet(urlPatterns = ["/"])
+const val MENU_PATH = "/menu"
+
+@WebServlet(urlPatterns = ["/", MENU_PATH])
 class MainServlet : HttpServlet() {
 
-    private val handler :MainHandler
-    private val workerPool: ExecutorService
-    private val udpServer: UdpServer
+    private val mainComponent : MainComponent = DaggerMainComponent.create()
+    private val handler :MainHandler = mainComponent.getMainHandler()
+    private val workerPool: ExecutorService =
+        Executors.newFixedThreadPool(handler.configProvider.readIntValueOrDefault("thread_pool_size", 10))
+    private val udpServer: UdpServer = UdpServer(workerPool, handler.configProvider, handler)
 
     init {
-        val p : MainComponent = DaggerMainComponent.create()
-        handler = p.getMainHandler()
-
-        workerPool = Executors.newFixedThreadPool(handler.configProvider.readIntValueOrDefault("thread_pool_size", 10))
-        udpServer = UdpServer(workerPool, handler.configProvider, handler)
-
-        val connection = p.getConnectionProvider().get()
+        val connection = mainComponent.getConnectionProvider().get()
         connection.createStatement().executeUpdate(StopPosition.CREATE_TABLE)
         connection.createStatement().executeUpdate(StopPosition.CREATE_DEPATURE_TABLE)
         connection.createStatement().executeUpdate(OperatorConfigDb.CREATE_OPERATOR_CONFIG_TABLE)
@@ -42,26 +40,37 @@ class MainServlet : HttpServlet() {
             e.printStackTrace()
         }
         connection.close()
-
         udpServer.start()
+    }
+
+    private fun doHomeGet(request: HttpServletRequest?, response: HttpServletResponse) {
+        request!!.setAttribute("poolStats", mainComponent.getPoolStats())
+        request.getRequestDispatcher("./menu.jsp").forward(request, response)
     }
 
     @kotlin.Throws(ServletException::class, java.io.IOException::class)
     protected override fun doGet(request: HttpServletRequest?, response: HttpServletResponse) {
-
         if (request?.getParameter("reload_config") != null) {
             handler.configProvider.reload()
             response.getWriter().append("Config data was reloaded!")
         } else {
-            response.sendRedirect("./start.jsp")
+            when (request!!.servletPath) {
+                MENU_PATH -> {
+                    doHomeGet(request, response)
+                }
+                else -> {
+                    response.sendRedirect(MENU_PATH)
+                }
+            }
         }
     }
 
-    fun binaryContentType(request: HttpServletRequest) : Boolean {
+
+    private fun binaryContentType(request: HttpServletRequest) : Boolean {
         return request.getHeader("Content-Type").equals("application/octet-stream")
     }
 
-    fun parseRequest(request: HttpServletRequest) : Ng.RequestData {
+    private fun parseRequest(request: HttpServletRequest) : Ng.RequestData {
         if (binaryContentType(request)) {
             reportStat("binary_request_input")
             val bytes = request.inputStream.readBytes()

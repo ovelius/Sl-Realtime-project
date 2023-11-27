@@ -36,6 +36,10 @@ $(document).ready(function(){
   <li><a href="./operators" target="content">Operators</a></li>
   <li><a href="./exceptions.jsp" target="content">Exceptions</a></li>
 </ul>
+
+<h3>HTTP connection pool stats</h3>
+${poolStats}
+
  <img id="footer" width="200" style="position:aboslute; bottom 5px;">
 </body>
 </html>

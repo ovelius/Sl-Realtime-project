@@ -3,6 +3,7 @@ import dagger.Component
 import db.DbConnectionModule
 import departures.DeparturesModule
 import net.HttpClientModule
+import org.apache.http.pool.PoolStats
 import java.sql.Connection
 import java.time.Clock
 import javax.inject.Provider
@@ -15,4 +16,6 @@ interface MainComponent {
     fun getMainHandler() : MainHandler
 
     fun getClock(): Clock
+
+    fun getPoolStats() : PoolStats
 }

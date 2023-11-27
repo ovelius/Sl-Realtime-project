@@ -165,6 +165,7 @@ class MainHandlerTest {
             .setLine1("11 Akalla")
             .setLine2("11 Akalla 29 min,  11 Akalla 44 min.,  11 Akalla 59 min.")
             .setMinutes("14 min")
+            .setSeconds(840)
             .setTrafficType(Ng.NgTrafficType.METRO)
             .build()
 
@@ -191,6 +192,7 @@ class MainHandlerTest {
             .setLine1("61 Moa Martinsons torg")
             .setLine2("Arlanda terminal 2-3 buss 18 min.,  61 Moa Martinsons torg 33 min.,  Arlanda terminal 2-3 buss 38 min.,  61 Moa Martinsons torg 53 min.")
             .setMinutes("13 min")
+            .setSeconds(780)
             .setTrafficType(Ng.NgTrafficType.BUS)
             .build()
 
@@ -216,6 +218,7 @@ class MainHandlerTest {
             .setLine1("19 Alvik")
             .setMinutes("3 min")
             .setTrafficType(Ng.NgTrafficType.METRO)
+            .setSeconds(180)
             .setLine2("19 Hagsätra 11 min.,  61 Moa Martinsons torg 13 min,  19 Alvik 13 min,  19 Hagsätra 21 min.")
             .build()
 
@@ -244,6 +247,7 @@ class MainHandlerTest {
             .setLine1("11 Akalla")
             .setLine2("10 Hjulsta 7 min,  11 Akalla 12 min,  10 Hjulsta 17 min,  11 Akalla 22 min")
             .setMinutes("3 min")
+            .setSeconds(180)
             .setTrafficType(Ng.NgTrafficType.METRO)
             .build()
 

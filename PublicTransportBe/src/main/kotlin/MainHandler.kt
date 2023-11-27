@@ -271,6 +271,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             val firstItem = data[0]
             builder
                 .setTrafficType(data[0].trafficType)
+                .setSeconds(secondsUntilDeparture(clock, firstItem).toInt())
                 .setLine1(firstItem.getCanonicalName())
                 .setColor(firstItem.getColor(operatorConfigCache, configProvider))
                 .setMinutes(firstItem.computeMinuteString(clock))

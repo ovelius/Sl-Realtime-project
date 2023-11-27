@@ -8,6 +8,7 @@ import departures.DepartureData
 import departures.fromJsonToResRobotData
 import net.HttpBytesLoader
 import net.HttpLoader
+import org.apache.http.pool.PoolStats
 import se.locutus.proto.Ng
 import java.sql.Connection
 import java.sql.DriverManager
@@ -158,5 +159,10 @@ class TestDbModule {
     @Provides
     fun getTicker() : Ticker {
         return Ticker.systemTicker()
+    }
+
+    @Provides
+    fun getPoolStats() : PoolStats {
+        return PoolStats(1,1,1,1)
     }
 }

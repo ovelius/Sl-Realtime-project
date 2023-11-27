@@ -45,7 +45,7 @@ class ConfigProvider (private var config : Ng.ServerSideConfig = configFromResou
         if (value != null) {
             return value.intValue
         }
-        reportStat("missing_int_key_$key")
+        reportStat("missing_int_key_${key}_default_${default}")
         return default
     }
 
@@ -54,7 +54,7 @@ class ConfigProvider (private var config : Ng.ServerSideConfig = configFromResou
         if (value != null) {
             return value.strValue
         }
-        reportStat("missing_str_key_$key")
+        reportStat("missing_str_key_${key}_default_${default}")
         return default
     }
 
