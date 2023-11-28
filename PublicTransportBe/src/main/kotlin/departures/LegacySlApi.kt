@@ -7,10 +7,12 @@ import se.locutus.proto.Ng.NgTrafficType
 import se.locutus.proto.Ng.StopData
 import java.sql.ResultSet
 
-val slMetros = mapOf(
+val extraSlGroupOfLineSelectors = mapOf(
     "tunnelbanans blå linje".hashCode() to listOf("10", "11"),
     "tunnelbanans röda linje".hashCode() to listOf("13", "14"),
-    "tunnelbanans gröna linje".hashCode() to listOf("17", "18", "19"))
+    "tunnelbanans gröna linje".hashCode() to listOf("17", "18", "19"),
+    "Pendeltåg".hashCode() to listOf("40", "41", "41X", "42", "42X", "43", "43X", "44", "48")
+)
 
 fun hasLegacyTrafficType(type : NgTrafficType, types : Int) : Boolean {
     return when(type) {

@@ -17,7 +17,7 @@ class FilterPredicate(filter : Ng.StopDataRequest) : Predicate<SingleDepartureDa
 
         val mapBuilder = mutableMapOf<Int, MutableSet<Int>>()
         for (lineFilter in filter.lineFilterList) {
-            val legacyMetros = slMetros[lineFilter.groupOfLineId]
+            val legacyMetros = extraSlGroupOfLineSelectors[lineFilter.groupOfLineId]
             if (legacyMetros != null) {
                 for (legacyLine in legacyMetros) {
                     val lineId = legacyLine.hashCode()
