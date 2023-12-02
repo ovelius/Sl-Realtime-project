@@ -3,6 +3,10 @@ package departures
 import com.google.common.base.Ticker
 import com.google.common.cache.Cache
 import com.google.common.cache.CacheBuilder
+import com.google.common.cache.CacheLoader
+import com.google.common.cache.LoadingCache
+import db.OperatorConfigDb
+import se.locutus.proto.Ng
 import se.locutus.proto.Ng.SiteId
 import se.locutus.reportStat
 import java.time.Duration
@@ -33,7 +37,10 @@ class DepartureCache @Inject constructor(val loader : DepartureDataLoader,
         .expireAfterWrite(cacheExpireTime)
         .ticker(ticker)
         .build()
-    private val locks = ConcurrentHashMap<SiteId, Lock>()
+    private val locks : Cache<SiteId, Lock> = CacheBuilder.newBuilder()
+        .expireAfterWrite(Duration.ofSeconds(30))
+        .ticker(ticker)
+        .build();
 
     fun get(key: SiteId, expiredPredicate: Predicate<DepartureData>?): DepartureData {
         var cacheData: DepartureData? = getIfValid(key, expiredPredicate)
@@ -56,10 +63,8 @@ class DepartureCache @Inject constructor(val loader : DepartureDataLoader,
     @Throws(InterruptedException::class)
     private fun lockAndLoad(key: SiteId,  expiredPredicate: Predicate<DepartureData>?): DepartureData {
         val duration = if (expiredPredicate != null) DURATION_DEFAULT else DURATION_NO_FILTER
-        var lock: Lock? = locks[key]
-        if (lock == null) {
-            lock = ReentrantLock()
-            locks[key] = lock
+        val lock: Lock = locks.get(key) {
+            ReentrantLock()
         }
         if (!lock.tryLock(lockTimeMillis, TimeUnit.MILLISECONDS)) {
             throw InterruptedException(

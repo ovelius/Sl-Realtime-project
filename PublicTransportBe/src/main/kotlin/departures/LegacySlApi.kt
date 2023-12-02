@@ -74,6 +74,15 @@ fun sanitizeSearchQuery(name : String) : String {
     return name
 }
 
+fun sanitizeBetweenParanthesis(name : String) : String {
+    val start = name.indexOf("(")
+    val end = name.indexOf(")")
+    if (start > 0 && end > start) {
+        return name.substring(start + 1, end)
+    }
+    return name
+}
+
 fun scoreLegacyStop(legacy : LegacyStop, newStop : Ng.StopData) : List<MatchScore> {
     val list = mutableListOf<MatchScore>()
     val distance = legacy.distanceTo(newStop)

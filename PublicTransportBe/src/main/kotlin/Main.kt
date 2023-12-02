@@ -65,7 +65,7 @@ fun checkHasDepartures(sid : Long, connection: Connection) : Long {
 }
 
 fun main2(args: Array<String>) {
-    println("Sanitized ${sanitizeSearchQuery("Stora Essingen (Essingetorget)")} sanitize")
+    println("Sanitized ${sanitizeBetweenParanthesis("Stora Essingen (Essingetorget)")} sanitize")
 }
 fun main(args: Array<String>) {
     val config = ConfigProvider()
@@ -106,14 +106,19 @@ fun main(args: Array<String>) {
 
         val departures = checkHasDepartures(legacy.sid, connection)
         if (departures <= 5) {
-            print("!")
+            if (departures == 0L) {
+                print("0")
+            } else {
+                print("!")
+            }
             continue
         } else {
             println("${legacy.cName} has $departures departures")
         }
 
         if (count++ % 1 == 0) {
-            val req = stopSearch(sanitizeSearchQuery(legacy.name))
+            // sanitizeSearchQuery
+            val req = stopSearch(sanitizeBetweenParanthesis(legacy.name))
             val res = handler.handleRequest(req)
 
             val bestMatch = findBestMatch(legacy, res.stopSearchResponse.stopDataList)
