@@ -67,7 +67,7 @@ fun sanitizeName(name : String) : String {
 }
 
 fun sanitizeSearchQuery(name : String) : String {
-    val separator = name.indexOf(" ")
+    val separator = name.indexOf("(")
     if (separator > 1) {
         return name.substring(0, separator-1)
     }

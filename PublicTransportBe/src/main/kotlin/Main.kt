@@ -43,7 +43,7 @@ val reset = "\u001b[0m"
 
 fun ByteArray.toBase64(): String =
     String(Base64.getEncoder().encode(this))
-fun main2(args: Array<String>) {
+fun main3(args: Array<String>) {
     val p : MainComponent = DaggerMainComponent.create()
     val handler = p.getMainHandler()
 
@@ -64,6 +64,9 @@ fun checkHasDepartures(sid : Long, connection: Connection) : Long {
     return 0
 }
 
+fun main2(args: Array<String>) {
+    println("Sanitized ${sanitizeSearchQuery("Stora Essingen (Essingetorget)")} sanitize")
+}
 fun main(args: Array<String>) {
     val config = ConfigProvider()
     val p : MainComponent = DaggerMainComponent.create()
@@ -84,7 +87,7 @@ fun main(args: Array<String>) {
         if (count++ % 200 == 0) {
             println("Count is $count")
         }
-        if (count < 8000) { continue }
+        //if (count < 8000) { continue }
 
         val legacy = LegacyStop(rs)
 
@@ -103,7 +106,7 @@ fun main(args: Array<String>) {
 
         val departures = checkHasDepartures(legacy.sid, connection)
         if (departures <= 5) {
-            println("Skipping ${legacy.cName}, too few departures ${departures}!")
+            print("!")
             continue
         } else {
             println("${legacy.cName} has $departures departures")
@@ -117,7 +120,8 @@ fun main(args: Array<String>) {
 
 
             if (bestMatch.score < 1.0) {
-                println("$red FAILED to find match for ${legacy.sid} - ${legacy.cName} (best guess was $bestMatch) $reset")
+                println("$red FAILED to find match for ${legacy.sid} - ${legacy.cName} (best guess was $bestMatch)")
+                println("https://www.google.com/maps/@${legacy.lat},${legacy.lng},13z?entry=ttu  $reset")
             } else {
                 println("Best match for ${legacy.cName} is $bestMatch")
                 mapStops[legacy.sid] = bestMatch.stopData.site.strSiteId
