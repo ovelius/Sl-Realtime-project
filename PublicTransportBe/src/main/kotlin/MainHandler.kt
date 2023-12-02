@@ -30,6 +30,7 @@ import javax.imageio.ImageIO
 import javax.inject.Inject
 import javax.inject.Provider
 import javax.inject.Singleton
+import kotlin.math.max
 
 
 typealias RequestHandlerFunction = (@JvmSuppressWildcards Ng.RequestData) -> Ng.ResponseData
@@ -264,7 +265,11 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
     }
 
 
-    private fun createWidgetLoadResponse(data : List<SingleDepartureData>) : WidgetLoadResponseData {
+    private fun createWidgetLoadResponse(inputData : List<SingleDepartureData>) : WidgetLoadResponseData {
+        val maxItemInResponse = configProvider.readIntValueOrDefault("items_to_render_in_response", 4)
+        val cutoffMinutes = configProvider.readIntValueOrDefault("minutes_too_far", 80)
+
+        val data = inputData.sortedBy { secondsUntilDeparture(clock, it) }
         val builder = WidgetLoadResponseData.newBuilder()
 
         if (data.isNotEmpty()) {
@@ -278,9 +283,11 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
 
             val line2 = StringBuilder()
             for (i in 1..<data.size) {
-                if (i > 4) break
+                if (i > maxItemInResponse) break
+                val minutesLeft = secondsUntilDeparture(clock, data[i]) / 60
+                if (minutesLeft > cutoffMinutes) continue
                 line2.append("${data[i].getCanonicalName()} ${data[i].computeMinuteString(clock)}")
-                if (i != data.size - 1 && i != 4) {
+                if (i != data.size - 1 && i != maxItemInResponse) {
                     line2.append(",  ")
                 }
             }
