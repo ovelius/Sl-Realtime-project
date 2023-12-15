@@ -31,6 +31,10 @@ public final class Ng {
      * <code>SL_API_ERROR = 2;</code>
      */
     SL_API_ERROR(2),
+    /**
+     * <code>RESROBOT_API_ERROR = 3;</code>
+     */
+    RESROBOT_API_ERROR(3),
     UNRECOGNIZED(-1),
     ;
 
@@ -46,6 +50,10 @@ public final class Ng {
      * <code>SL_API_ERROR = 2;</code>
      */
     public static final int SL_API_ERROR_VALUE = 2;
+    /**
+     * <code>RESROBOT_API_ERROR = 3;</code>
+     */
+    public static final int RESROBOT_API_ERROR_VALUE = 3;
 
 
     public final int getNumber() {
@@ -75,6 +83,7 @@ public final class Ng {
         case 0: return UNKNOWN_ERROR;
         case 1: return NO_DEPARTURES;
         case 2: return SL_API_ERROR;
+        case 3: return RESROBOT_API_ERROR;
         default: return null;
       }
     }
@@ -475,6 +484,10 @@ public final class Ng {
      */
     TROSABUSSEN(604),
     /**
+     * <code>STADSBUSSARNA_OSTERSUND = 647;</code>
+     */
+    STADSBUSSARNA_OSTERSUND(647),
+    /**
      * <code>KROSATAGEN2 = 648;</code>
      */
     KROSATAGEN2(648),
@@ -482,6 +495,10 @@ public final class Ng {
      * <code>MTRX = 812;</code>
      */
     MTRX(812),
+    /**
+     * <code>VASTERVIK_EXPRESS = 821;</code>
+     */
+    VASTERVIK_EXPRESS(821),
     /**
      * <code>FLIXBUS = 838;</code>
      */
@@ -662,6 +679,10 @@ public final class Ng {
      */
     public static final int TROSABUSSEN_VALUE = 604;
     /**
+     * <code>STADSBUSSARNA_OSTERSUND = 647;</code>
+     */
+    public static final int STADSBUSSARNA_OSTERSUND_VALUE = 647;
+    /**
      * <code>KROSATAGEN2 = 648;</code>
      */
     public static final int KROSATAGEN2_VALUE = 648;
@@ -669,6 +690,10 @@ public final class Ng {
      * <code>MTRX = 812;</code>
      */
     public static final int MTRX_VALUE = 812;
+    /**
+     * <code>VASTERVIK_EXPRESS = 821;</code>
+     */
+    public static final int VASTERVIK_EXPRESS_VALUE = 821;
     /**
      * <code>FLIXBUS = 838;</code>
      */
@@ -742,8 +767,10 @@ public final class Ng {
         case 601: return KARLSTADSBUSS;
         case 602: return LULEA_LOKALTRAFIK;
         case 604: return TROSABUSSEN;
+        case 647: return STADSBUSSARNA_OSTERSUND;
         case 648: return KROSATAGEN2;
         case 812: return MTRX;
+        case 821: return VASTERVIK_EXPRESS;
         case 838: return FLIXBUS;
         default: return null;
       }
@@ -19928,7 +19955,7 @@ public final class Ng {
     /**
      * <code>int64 site_id = 1 [deprecated = true];</code>
      * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-     *     See messages.proto;l=269
+     *     See messages.proto;l=272
      * @return The siteId.
      */
     @java.lang.Deprecated long getSiteId();
@@ -20027,7 +20054,7 @@ public final class Ng {
     /**
      * <code>int64 site_id = 1 [deprecated = true];</code>
      * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-     *     See messages.proto;l=269
+     *     See messages.proto;l=272
      * @return The siteId.
      */
     @java.lang.Override
@@ -20634,7 +20661,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-       *     See messages.proto;l=269
+       *     See messages.proto;l=272
        * @return The siteId.
        */
       @java.lang.Override
@@ -20644,7 +20671,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-       *     See messages.proto;l=269
+       *     See messages.proto;l=272
        * @param value The siteId to set.
        * @return This builder for chaining.
        */
@@ -20658,7 +20685,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-       *     See messages.proto;l=269
+       *     See messages.proto;l=272
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearSiteId() {
@@ -21067,7 +21094,7 @@ public final class Ng {
     /**
      * <code>int64 site_id = 1 [deprecated = true];</code>
      * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-     *     See messages.proto;l=279
+     *     See messages.proto;l=282
      * @return The siteId.
      */
     @java.lang.Deprecated long getSiteId();
@@ -21188,7 +21215,7 @@ public final class Ng {
     /**
      * <code>int64 site_id = 1 [deprecated = true];</code>
      * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-     *     See messages.proto;l=279
+     *     See messages.proto;l=282
      * @return The siteId.
      */
     @java.lang.Override
@@ -21795,7 +21822,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-       *     See messages.proto;l=279
+       *     See messages.proto;l=282
        * @return The siteId.
        */
       @java.lang.Override
@@ -21805,7 +21832,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-       *     See messages.proto;l=279
+       *     See messages.proto;l=282
        * @param value The siteId to set.
        * @return This builder for chaining.
        */
@@ -21819,7 +21846,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-       *     See messages.proto;l=279
+       *     See messages.proto;l=282
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearSiteId() {
@@ -26026,10 +26053,34 @@ java.lang.String defaultValue) {
     int getColor();
 
     /**
+     * <pre>
+     * If we have realtime data.
+     * </pre>
+     *
      * <code>bool has_realtime_data = 2;</code>
      * @return The hasRealtimeData.
      */
     boolean getHasRealtimeData();
+
+    /**
+     * <pre>
+     * String that should be removed when displaying this departure.
+     * </pre>
+     *
+     * <code>string remove_string_in_departure_name = 3;</code>
+     * @return The removeStringInDepartureName.
+     */
+    java.lang.String getRemoveStringInDepartureName();
+    /**
+     * <pre>
+     * String that should be removed when displaying this departure.
+     * </pre>
+     *
+     * <code>string remove_string_in_departure_name = 3;</code>
+     * @return The bytes for removeStringInDepartureName.
+     */
+    com.google.protobuf.ByteString
+        getRemoveStringInDepartureNameBytes();
   }
   /**
    * Protobuf type {@code se.locutus.proto.TrafficMetaData}
@@ -26044,6 +26095,7 @@ java.lang.String defaultValue) {
       super(builder);
     }
     private TrafficMetaData() {
+      removeStringInDepartureName_ = "";
     }
 
     @java.lang.Override
@@ -26080,12 +26132,63 @@ java.lang.String defaultValue) {
     public static final int HAS_REALTIME_DATA_FIELD_NUMBER = 2;
     private boolean hasRealtimeData_ = false;
     /**
+     * <pre>
+     * If we have realtime data.
+     * </pre>
+     *
      * <code>bool has_realtime_data = 2;</code>
      * @return The hasRealtimeData.
      */
     @java.lang.Override
     public boolean getHasRealtimeData() {
       return hasRealtimeData_;
+    }
+
+    public static final int REMOVE_STRING_IN_DEPARTURE_NAME_FIELD_NUMBER = 3;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object removeStringInDepartureName_ = "";
+    /**
+     * <pre>
+     * String that should be removed when displaying this departure.
+     * </pre>
+     *
+     * <code>string remove_string_in_departure_name = 3;</code>
+     * @return The removeStringInDepartureName.
+     */
+    @java.lang.Override
+    public java.lang.String getRemoveStringInDepartureName() {
+      java.lang.Object ref = removeStringInDepartureName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        removeStringInDepartureName_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * String that should be removed when displaying this departure.
+     * </pre>
+     *
+     * <code>string remove_string_in_departure_name = 3;</code>
+     * @return The bytes for removeStringInDepartureName.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getRemoveStringInDepartureNameBytes() {
+      java.lang.Object ref = removeStringInDepartureName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        removeStringInDepartureName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
     }
 
     private byte memoizedIsInitialized = -1;
@@ -26108,6 +26211,9 @@ java.lang.String defaultValue) {
       if (hasRealtimeData_ != false) {
         output.writeBool(2, hasRealtimeData_);
       }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(removeStringInDepartureName_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 3, removeStringInDepartureName_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -26124,6 +26230,9 @@ java.lang.String defaultValue) {
       if (hasRealtimeData_ != false) {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(2, hasRealtimeData_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(removeStringInDepartureName_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(3, removeStringInDepartureName_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -26144,6 +26253,8 @@ java.lang.String defaultValue) {
           != other.getColor()) return false;
       if (getHasRealtimeData()
           != other.getHasRealtimeData()) return false;
+      if (!getRemoveStringInDepartureName()
+          .equals(other.getRemoveStringInDepartureName())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -26160,6 +26271,8 @@ java.lang.String defaultValue) {
       hash = (37 * hash) + HAS_REALTIME_DATA_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
           getHasRealtimeData());
+      hash = (37 * hash) + REMOVE_STRING_IN_DEPARTURE_NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getRemoveStringInDepartureName().hashCode();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -26293,6 +26406,7 @@ java.lang.String defaultValue) {
         bitField0_ = 0;
         color_ = 0;
         hasRealtimeData_ = false;
+        removeStringInDepartureName_ = "";
         return this;
       }
 
@@ -26331,6 +26445,9 @@ java.lang.String defaultValue) {
         }
         if (((from_bitField0_ & 0x00000002) != 0)) {
           result.hasRealtimeData_ = hasRealtimeData_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.removeStringInDepartureName_ = removeStringInDepartureName_;
         }
       }
 
@@ -26384,6 +26501,11 @@ java.lang.String defaultValue) {
         if (other.getHasRealtimeData() != false) {
           setHasRealtimeData(other.getHasRealtimeData());
         }
+        if (!other.getRemoveStringInDepartureName().isEmpty()) {
+          removeStringInDepartureName_ = other.removeStringInDepartureName_;
+          bitField0_ |= 0x00000004;
+          onChanged();
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -26420,6 +26542,11 @@ java.lang.String defaultValue) {
                 bitField0_ |= 0x00000002;
                 break;
               } // case 16
+              case 26: {
+                removeStringInDepartureName_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 26
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -26471,6 +26598,10 @@ java.lang.String defaultValue) {
 
       private boolean hasRealtimeData_ ;
       /**
+       * <pre>
+       * If we have realtime data.
+       * </pre>
+       *
        * <code>bool has_realtime_data = 2;</code>
        * @return The hasRealtimeData.
        */
@@ -26479,6 +26610,10 @@ java.lang.String defaultValue) {
         return hasRealtimeData_;
       }
       /**
+       * <pre>
+       * If we have realtime data.
+       * </pre>
+       *
        * <code>bool has_realtime_data = 2;</code>
        * @param value The hasRealtimeData to set.
        * @return This builder for chaining.
@@ -26491,12 +26626,108 @@ java.lang.String defaultValue) {
         return this;
       }
       /**
+       * <pre>
+       * If we have realtime data.
+       * </pre>
+       *
        * <code>bool has_realtime_data = 2;</code>
        * @return This builder for chaining.
        */
       public Builder clearHasRealtimeData() {
         bitField0_ = (bitField0_ & ~0x00000002);
         hasRealtimeData_ = false;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object removeStringInDepartureName_ = "";
+      /**
+       * <pre>
+       * String that should be removed when displaying this departure.
+       * </pre>
+       *
+       * <code>string remove_string_in_departure_name = 3;</code>
+       * @return The removeStringInDepartureName.
+       */
+      public java.lang.String getRemoveStringInDepartureName() {
+        java.lang.Object ref = removeStringInDepartureName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          removeStringInDepartureName_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * String that should be removed when displaying this departure.
+       * </pre>
+       *
+       * <code>string remove_string_in_departure_name = 3;</code>
+       * @return The bytes for removeStringInDepartureName.
+       */
+      public com.google.protobuf.ByteString
+          getRemoveStringInDepartureNameBytes() {
+        java.lang.Object ref = removeStringInDepartureName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          removeStringInDepartureName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * String that should be removed when displaying this departure.
+       * </pre>
+       *
+       * <code>string remove_string_in_departure_name = 3;</code>
+       * @param value The removeStringInDepartureName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRemoveStringInDepartureName(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        removeStringInDepartureName_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * String that should be removed when displaying this departure.
+       * </pre>
+       *
+       * <code>string remove_string_in_departure_name = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRemoveStringInDepartureName() {
+        removeStringInDepartureName_ = getDefaultInstance().getRemoveStringInDepartureName();
+        bitField0_ = (bitField0_ & ~0x00000004);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * String that should be removed when displaying this departure.
+       * </pre>
+       *
+       * <code>string remove_string_in_departure_name = 3;</code>
+       * @param value The bytes for removeStringInDepartureName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRemoveStringInDepartureNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        removeStringInDepartureName_ = value;
+        bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
@@ -27236,6 +27467,7 @@ java.lang.String defaultValue) {
     /**
      * <pre>
      * MetaData about departures.
+     * Key by NgTrafficType_LineId.
      * </pre>
      *
      * <code>map&lt;string, .se.locutus.proto.TrafficMetaData&gt; departure_metadata = 4;</code>
@@ -27244,6 +27476,7 @@ java.lang.String defaultValue) {
     /**
      * <pre>
      * MetaData about departures.
+     * Key by NgTrafficType_LineId.
      * </pre>
      *
      * <code>map&lt;string, .se.locutus.proto.TrafficMetaData&gt; departure_metadata = 4;</code>
@@ -27259,6 +27492,7 @@ java.lang.String defaultValue) {
     /**
      * <pre>
      * MetaData about departures.
+     * Key by NgTrafficType_LineId.
      * </pre>
      *
      * <code>map&lt;string, .se.locutus.proto.TrafficMetaData&gt; departure_metadata = 4;</code>
@@ -27268,6 +27502,7 @@ java.lang.String defaultValue) {
     /**
      * <pre>
      * MetaData about departures.
+     * Key by NgTrafficType_LineId.
      * </pre>
      *
      * <code>map&lt;string, .se.locutus.proto.TrafficMetaData&gt; departure_metadata = 4;</code>
@@ -27280,6 +27515,7 @@ se.locutus.proto.Ng.TrafficMetaData defaultValue);
     /**
      * <pre>
      * MetaData about departures.
+     * Key by NgTrafficType_LineId.
      * </pre>
      *
      * <code>map&lt;string, .se.locutus.proto.TrafficMetaData&gt; departure_metadata = 4;</code>
@@ -27446,6 +27682,7 @@ se.locutus.proto.Ng.TrafficMetaData defaultValue);
     /**
      * <pre>
      * MetaData about departures.
+     * Key by NgTrafficType_LineId.
      * </pre>
      *
      * <code>map&lt;string, .se.locutus.proto.TrafficMetaData&gt; departure_metadata = 4;</code>
@@ -27467,6 +27704,7 @@ se.locutus.proto.Ng.TrafficMetaData defaultValue);
     /**
      * <pre>
      * MetaData about departures.
+     * Key by NgTrafficType_LineId.
      * </pre>
      *
      * <code>map&lt;string, .se.locutus.proto.TrafficMetaData&gt; departure_metadata = 4;</code>
@@ -27478,6 +27716,7 @@ se.locutus.proto.Ng.TrafficMetaData defaultValue);
     /**
      * <pre>
      * MetaData about departures.
+     * Key by NgTrafficType_LineId.
      * </pre>
      *
      * <code>map&lt;string, .se.locutus.proto.TrafficMetaData&gt; departure_metadata = 4;</code>
@@ -27496,6 +27735,7 @@ se.locutus.proto.Ng.TrafficMetaData defaultValue) {
     /**
      * <pre>
      * MetaData about departures.
+     * Key by NgTrafficType_LineId.
      * </pre>
      *
      * <code>map&lt;string, .se.locutus.proto.TrafficMetaData&gt; departure_metadata = 4;</code>
@@ -28162,6 +28402,7 @@ se.locutus.proto.Ng.TrafficMetaData defaultValue) {
       /**
        * <pre>
        * MetaData about departures.
+       * Key by NgTrafficType_LineId.
        * </pre>
        *
        * <code>map&lt;string, .se.locutus.proto.TrafficMetaData&gt; departure_metadata = 4;</code>
@@ -28183,6 +28424,7 @@ se.locutus.proto.Ng.TrafficMetaData defaultValue) {
       /**
        * <pre>
        * MetaData about departures.
+       * Key by NgTrafficType_LineId.
        * </pre>
        *
        * <code>map&lt;string, .se.locutus.proto.TrafficMetaData&gt; departure_metadata = 4;</code>
@@ -28194,6 +28436,7 @@ se.locutus.proto.Ng.TrafficMetaData defaultValue) {
       /**
        * <pre>
        * MetaData about departures.
+       * Key by NgTrafficType_LineId.
        * </pre>
        *
        * <code>map&lt;string, .se.locutus.proto.TrafficMetaData&gt; departure_metadata = 4;</code>
@@ -28212,6 +28455,7 @@ se.locutus.proto.Ng.TrafficMetaData defaultValue) {
       /**
        * <pre>
        * MetaData about departures.
+       * Key by NgTrafficType_LineId.
        * </pre>
        *
        * <code>map&lt;string, .se.locutus.proto.TrafficMetaData&gt; departure_metadata = 4;</code>
@@ -28236,6 +28480,7 @@ se.locutus.proto.Ng.TrafficMetaData defaultValue) {
       /**
        * <pre>
        * MetaData about departures.
+       * Key by NgTrafficType_LineId.
        * </pre>
        *
        * <code>map&lt;string, .se.locutus.proto.TrafficMetaData&gt; departure_metadata = 4;</code>
@@ -28259,6 +28504,7 @@ se.locutus.proto.Ng.TrafficMetaData defaultValue) {
       /**
        * <pre>
        * MetaData about departures.
+       * Key by NgTrafficType_LineId.
        * </pre>
        *
        * <code>map&lt;string, .se.locutus.proto.TrafficMetaData&gt; departure_metadata = 4;</code>
@@ -28276,6 +28522,7 @@ se.locutus.proto.Ng.TrafficMetaData defaultValue) {
       /**
        * <pre>
        * MetaData about departures.
+       * Key by NgTrafficType_LineId.
        * </pre>
        *
        * <code>map&lt;string, .se.locutus.proto.TrafficMetaData&gt; departure_metadata = 4;</code>
@@ -30450,61 +30697,64 @@ java.lang.String defaultValue) {
       "res_filter\030\002 \001(\0132\".se.locutus.proto.Depa" +
       "rturesFilter\0221\n\013line_filter\030\003 \003(\0132\034.se.l" +
       "ocutus.proto.LineFilter\022/\n\ntheme_data\030\004 " +
-      "\001(\0132\033.se.locutus.proto.ThemeData\";\n\017Traf" +
+      "\001(\0132\033.se.locutus.proto.ThemeData\"d\n\017Traf" +
       "ficMetaData\022\r\n\005color\030\001 \001(\005\022\031\n\021has_realti" +
-      "me_data\030\002 \001(\010\"7\n\017VariableSetting\022\021\n\tint_" +
-      "value\030\001 \001(\005\022\021\n\tstr_value\030\002 \001(\t\"\254\002\n\016Opera" +
-      "torConfig\0228\n\010operator\030\001 \001(\0162&.se.locutus" +
-      ".proto.ResRobotOperatorEnum\022\023\n\013favicon_u" +
-      "rl\030\002 \001(\t\022\031\n\021favicon_bytes_png\030\003 \001(\014\022S\n\022d" +
-      "eparture_metadata\030\004 \003(\01327.se.locutus.pro" +
-      "to.OperatorConfig.DepartureMetadataEntry" +
-      "\032[\n\026DepartureMetadataEntry\022\013\n\003key\030\001 \001(\t\022" +
-      "0\n\005value\030\002 \001(\0132!.se.locutus.proto.Traffi" +
-      "cMetaData:\0028\001\"\205\005\n\020ServerSideConfig\022S\n\021va" +
-      "riable_settings\030\001 \003(\01328.se.locutus.proto" +
-      ".ServerSideConfig.VariableSettingsEntry\022" +
-      "T\n\022operator_icon_urls\030\002 \003(\01328.se.locutus" +
-      ".proto.ServerSideConfig.OperatorIconUrls" +
-      "Entry\022V\n\023legacy_stop_mapping\030\003 \003(\01329.se." +
-      "locutus.proto.ServerSideConfig.LegacySto" +
-      "pMappingEntry\022`\n\030hardcoded_color_mapping" +
-      "s\030\004 \003(\0132>.se.locutus.proto.ServerSideCon" +
-      "fig.HardcodedColorMappingsEntry\032Z\n\025Varia" +
-      "bleSettingsEntry\022\013\n\003key\030\001 \001(\t\0220\n\005value\030\002" +
-      " \001(\0132!.se.locutus.proto.VariableSetting:" +
-      "\0028\001\0327\n\025OperatorIconUrlsEntry\022\013\n\003key\030\001 \001(" +
-      "\t\022\r\n\005value\030\002 \001(\t:\0028\001\0328\n\026LegacyStopMappin" +
-      "gEntry\022\013\n\003key\030\001 \001(\003\022\r\n\005value\030\002 \001(\t:\0028\001\032=" +
-      "\n\033HardcodedColorMappingsEntry\022\013\n\003key\030\001 \001" +
-      "(\t\022\r\n\005value\030\002 \001(\005:\0028\001*C\n\tErrorType\022\021\n\rUN" +
-      "KNOWN_ERROR\020\000\022\021\n\rNO_DEPARTURES\020\001\022\020\n\014SL_A" +
-      "PI_ERROR\020\002*\201\001\n\rNgTrafficType\022\030\n\024UNKNOWN_" +
-      "TRAFFIC_TYPE\020\000\022\t\n\005METRO\020\001\022\007\n\003BUS\020\002\022\t\n\005TR" +
-      "AIN\020\003\022\010\n\004TRAM\020\004\022\010\n\004BOAT\020\005\022\017\n\013SPEED_TRAIN" +
-      "\020\006\022\022\n\016REGIONAL_TRAIN\020\007*\331\006\n\024ResRobotOpera" +
-      "torEnum\022\023\n\017UKNOWN_OPERATOR\020\000\022\006\n\002SJ\020J\022\006\n\002" +
-      "VY\020L\022\007\n\002UL\020\373\001\022\026\n\021SORMLANDSTRAFIKEN\020\374\001\022\024\n" +
-      "\017OSTGOTATRAFIKEN\020\375\001\022\010\n\003JLT\020\376\001\022\033\n\026LANSTRA" +
-      "FIKEN_KRONOBERG\020\377\001\022\010\n\003KLT\020\200\002\022\025\n\020BLEKINGE" +
-      "TRAFIKEN\020\202\002\022\025\n\020HALLANDSTRAFIKEN\020\205\002\022\024\n\017VA" +
-      "RMLANDSTRAFIK\020\211\002\022\007\n\002VL\020\212\002\022\017\n\nDALATRAFIK\020" +
-      "\213\002\022\r\n\010X_TRAFIK\020\214\002\022\032\n\025LANSTRAFIKEN_JAMTLA" +
-      "ND\020\217\002\022\036\n\031LANSTRAFIKEN_VASTERBOTTEN\020\220\002\022\034\n" +
-      "\027LANSTRAFIKEN_NORRBOTTEN\020\221\002\022\007\n\002SL\020\223\002\022\022\n\r" +
-      "SKANETRAFIKEN\020\224\002\022\022\n\rFLYGBUSSSARNA\020\225\002\022\017\n\n" +
-      "VASTTRAFIK\020\227\002\022\024\n\017ARLANDA_EXPRESS\020\237\002\022\030\n\023L" +
-      "ANSTRAFIKEN_OREBRO\020\241\002\022\020\n\013ORESUNDSTAG\020\254\002\022" +
-      "\r\n\010MALARTAG\020\271\002\022\013\n\006VY_TAG\020\273\002\022\032\n\025VARMLANDS" +
-      "TRAFIK_TRAIN\020\275\002\022\016\n\tFLIXTRAIN\020\304\002\022\014\n\007BUS4Y" +
-      "OU\020\307\002\022\017\n\nVY_EXPRESS\020\310\002\022\021\n\014MASEXPRESSEN\020\351" +
-      "\002\022\021\n\014SILVERLINJEN\020\354\002\022\022\n\rHARJEDALINGEN\020\355\002" +
-      "\022\023\n\016ORESUNDSLINJEN\020\362\002\022\017\n\nSNALLTAGET\020\374\002\022\016" +
-      "\n\tVY_NATTAG\020\200\004\022\014\n\007NORRTAG\020\201\004\022\017\n\nKROSATAG" +
-      "EN\020\307\004\022\n\n\005TAGAB\020\312\004\022\022\n\rKARLSTADSBUSS\020\331\004\022\026\n" +
-      "\021LULEA_LOKALTRAFIK\020\332\004\022\020\n\013TROSABUSSEN\020\334\004\022" +
-      "\020\n\013KROSATAGEN2\020\210\005\022\t\n\004MTRX\020\254\006\022\014\n\007FLIXBUS\020" +
-      "\306\006B\004B\002Ngb\006proto3"
+      "me_data\030\002 \001(\010\022\'\n\037remove_string_in_depart" +
+      "ure_name\030\003 \001(\t\"7\n\017VariableSetting\022\021\n\tint" +
+      "_value\030\001 \001(\005\022\021\n\tstr_value\030\002 \001(\t\"\254\002\n\016Oper" +
+      "atorConfig\0228\n\010operator\030\001 \001(\0162&.se.locutu" +
+      "s.proto.ResRobotOperatorEnum\022\023\n\013favicon_" +
+      "url\030\002 \001(\t\022\031\n\021favicon_bytes_png\030\003 \001(\014\022S\n\022" +
+      "departure_metadata\030\004 \003(\01327.se.locutus.pr" +
+      "oto.OperatorConfig.DepartureMetadataEntr" +
+      "y\032[\n\026DepartureMetadataEntry\022\013\n\003key\030\001 \001(\t" +
+      "\0220\n\005value\030\002 \001(\0132!.se.locutus.proto.Traff" +
+      "icMetaData:\0028\001\"\205\005\n\020ServerSideConfig\022S\n\021v" +
+      "ariable_settings\030\001 \003(\01328.se.locutus.prot" +
+      "o.ServerSideConfig.VariableSettingsEntry" +
+      "\022T\n\022operator_icon_urls\030\002 \003(\01328.se.locutu" +
+      "s.proto.ServerSideConfig.OperatorIconUrl" +
+      "sEntry\022V\n\023legacy_stop_mapping\030\003 \003(\01329.se" +
+      ".locutus.proto.ServerSideConfig.LegacySt" +
+      "opMappingEntry\022`\n\030hardcoded_color_mappin" +
+      "gs\030\004 \003(\0132>.se.locutus.proto.ServerSideCo" +
+      "nfig.HardcodedColorMappingsEntry\032Z\n\025Vari" +
+      "ableSettingsEntry\022\013\n\003key\030\001 \001(\t\0220\n\005value\030" +
+      "\002 \001(\0132!.se.locutus.proto.VariableSetting" +
+      ":\0028\001\0327\n\025OperatorIconUrlsEntry\022\013\n\003key\030\001 \001" +
+      "(\t\022\r\n\005value\030\002 \001(\t:\0028\001\0328\n\026LegacyStopMappi" +
+      "ngEntry\022\013\n\003key\030\001 \001(\003\022\r\n\005value\030\002 \001(\t:\0028\001\032" +
+      "=\n\033HardcodedColorMappingsEntry\022\013\n\003key\030\001 " +
+      "\001(\t\022\r\n\005value\030\002 \001(\005:\0028\001*[\n\tErrorType\022\021\n\rU" +
+      "NKNOWN_ERROR\020\000\022\021\n\rNO_DEPARTURES\020\001\022\020\n\014SL_" +
+      "API_ERROR\020\002\022\026\n\022RESROBOT_API_ERROR\020\003*\201\001\n\r" +
+      "NgTrafficType\022\030\n\024UNKNOWN_TRAFFIC_TYPE\020\000\022" +
+      "\t\n\005METRO\020\001\022\007\n\003BUS\020\002\022\t\n\005TRAIN\020\003\022\010\n\004TRAM\020\004" +
+      "\022\010\n\004BOAT\020\005\022\017\n\013SPEED_TRAIN\020\006\022\022\n\016REGIONAL_" +
+      "TRAIN\020\007*\217\007\n\024ResRobotOperatorEnum\022\023\n\017UKNO" +
+      "WN_OPERATOR\020\000\022\006\n\002SJ\020J\022\006\n\002VY\020L\022\007\n\002UL\020\373\001\022\026" +
+      "\n\021SORMLANDSTRAFIKEN\020\374\001\022\024\n\017OSTGOTATRAFIKE" +
+      "N\020\375\001\022\010\n\003JLT\020\376\001\022\033\n\026LANSTRAFIKEN_KRONOBERG" +
+      "\020\377\001\022\010\n\003KLT\020\200\002\022\025\n\020BLEKINGETRAFIKEN\020\202\002\022\025\n\020" +
+      "HALLANDSTRAFIKEN\020\205\002\022\024\n\017VARMLANDSTRAFIK\020\211" +
+      "\002\022\007\n\002VL\020\212\002\022\017\n\nDALATRAFIK\020\213\002\022\r\n\010X_TRAFIK\020" +
+      "\214\002\022\032\n\025LANSTRAFIKEN_JAMTLAND\020\217\002\022\036\n\031LANSTR" +
+      "AFIKEN_VASTERBOTTEN\020\220\002\022\034\n\027LANSTRAFIKEN_N" +
+      "ORRBOTTEN\020\221\002\022\007\n\002SL\020\223\002\022\022\n\rSKANETRAFIKEN\020\224" +
+      "\002\022\022\n\rFLYGBUSSSARNA\020\225\002\022\017\n\nVASTTRAFIK\020\227\002\022\024" +
+      "\n\017ARLANDA_EXPRESS\020\237\002\022\030\n\023LANSTRAFIKEN_ORE" +
+      "BRO\020\241\002\022\020\n\013ORESUNDSTAG\020\254\002\022\r\n\010MALARTAG\020\271\002\022" +
+      "\013\n\006VY_TAG\020\273\002\022\032\n\025VARMLANDSTRAFIK_TRAIN\020\275\002" +
+      "\022\016\n\tFLIXTRAIN\020\304\002\022\014\n\007BUS4YOU\020\307\002\022\017\n\nVY_EXP" +
+      "RESS\020\310\002\022\021\n\014MASEXPRESSEN\020\351\002\022\021\n\014SILVERLINJ" +
+      "EN\020\354\002\022\022\n\rHARJEDALINGEN\020\355\002\022\023\n\016ORESUNDSLIN" +
+      "JEN\020\362\002\022\017\n\nSNALLTAGET\020\374\002\022\016\n\tVY_NATTAG\020\200\004\022" +
+      "\014\n\007NORRTAG\020\201\004\022\017\n\nKROSATAGEN\020\307\004\022\n\n\005TAGAB\020" +
+      "\312\004\022\022\n\rKARLSTADSBUSS\020\331\004\022\026\n\021LULEA_LOKALTRA" +
+      "FIK\020\332\004\022\020\n\013TROSABUSSEN\020\334\004\022\034\n\027STADSBUSSARN" +
+      "A_OSTERSUND\020\207\005\022\020\n\013KROSATAGEN2\020\210\005\022\t\n\004MTRX" +
+      "\020\254\006\022\026\n\021VASTERVIK_EXPRESS\020\265\006\022\014\n\007FLIXBUS\020\306" +
+      "\006B\004B\002Ngb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -30659,7 +30909,7 @@ java.lang.String defaultValue) {
     internal_static_se_locutus_proto_TrafficMetaData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_TrafficMetaData_descriptor,
-        new java.lang.String[] { "Color", "HasRealtimeData", });
+        new java.lang.String[] { "Color", "HasRealtimeData", "RemoveStringInDepartureName", });
     internal_static_se_locutus_proto_VariableSetting_descriptor =
       getDescriptor().getMessageTypes().get(24);
     internal_static_se_locutus_proto_VariableSetting_fieldAccessorTable = new

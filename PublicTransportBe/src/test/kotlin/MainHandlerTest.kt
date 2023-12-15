@@ -343,4 +343,16 @@ class MainHandlerTest {
         assertThat(meta.persisted).isTrue()
         assertThat(meta.data.departureMetadataMap["Main_TRAM"]!!.color).isEqualTo(555)
     }
+
+    @Test
+    fun testGetErrorResponse() {
+        val req = RequestData.newBuilder()
+            .setRequestHeader(RequestHeader.newBuilder().setId(111))
+            .setStopDataRequest(StopDataRequest.getDefaultInstance())
+            .build()
+
+        val res = mainHandler.handleRequest(req)
+
+        assertThat(res.errorResponse.message).isNotEmpty()
+    }
 }

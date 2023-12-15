@@ -71,7 +71,16 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
     fun handleRequest(req : Ng.RequestData) : Ng.ResponseData {
         val responseData = Ng.ResponseData.newBuilder()
             .setResponseHeader(Ng.ResponseHeader.newBuilder().setId(req.requestHeader.id))
+        try {
+            handleRequestInternal(req, responseData)
+        } catch (e : Exception) {
+            reportException(e)
+            responseData.setErrorResponse(Ng.LoadErrorResponse.newBuilder().setMessage(e.toString()))
+        }
+        return responseData.build()
+    }
 
+    fun handleRequestInternal(req : Ng.RequestData, responseData : Ng.ResponseData.Builder) {
         if (req.pingRequest.localTimestampMillis > 0) {
             responseData.setPingResponse(
                 Ng.PingRequestResponse.newBuilder().setLocalTimestampMillis(
@@ -88,8 +97,6 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         if (req.hasSetDepatureMetaData()) {
             handleSetStopMetaData(req.setDepatureMetaData)
         }
-
-        return responseData.build()
     }
 
 

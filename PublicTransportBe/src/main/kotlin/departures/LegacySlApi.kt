@@ -59,7 +59,7 @@ val scoreMap = mapOf(
     Ng.NgTrafficType.METRO to 1.0,
     Ng.NgTrafficType.TRAIN to 0.5,
     Ng.NgTrafficType.BUS to 0.3,
-    Ng.NgTrafficType.TRAM to 0.3,
+    Ng.NgTrafficType.TRAM to 0.2,
 )
 
 fun sanitizeName(name : String) : String {
@@ -67,7 +67,7 @@ fun sanitizeName(name : String) : String {
 }
 
 fun sanitizeSearchQuery(name : String) : String {
-    val separator = name.indexOf("(")
+    val separator = name.indexOf("/")
     if (separator > 1) {
         return name.substring(0, separator-1)
     }
@@ -87,7 +87,7 @@ fun scoreLegacyStop(legacy : LegacyStop, newStop : Ng.StopData) : List<MatchScor
     val list = mutableListOf<MatchScore>()
     val distance = legacy.distanceTo(newStop)
 
-    var distanceScore = 1.1 - (distance/1000.0)
+    var distanceScore = 1.1 - (distance/1200.0)
 
     val name = sanitizeName(newStop.canonicalName)
     if (name == legacy.cName) {

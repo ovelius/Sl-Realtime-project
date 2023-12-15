@@ -45,6 +45,10 @@ public object TrafficMetaDataKt {
     }
 
     /**
+     * ```
+     * If we have realtime data.
+     * ```
+     *
      * `bool has_realtime_data = 2;`
      */
     public var hasRealtimeData: kotlin.Boolean
@@ -55,10 +59,39 @@ public object TrafficMetaDataKt {
         _builder.setHasRealtimeData(value)
       }
     /**
+     * ```
+     * If we have realtime data.
+     * ```
+     *
      * `bool has_realtime_data = 2;`
      */
     public fun clearHasRealtimeData() {
       _builder.clearHasRealtimeData()
+    }
+
+    /**
+     * ```
+     * String that should be removed when displaying this departure.
+     * ```
+     *
+     * `string remove_string_in_departure_name = 3;`
+     */
+    public var removeStringInDepartureName: kotlin.String
+      @JvmName("getRemoveStringInDepartureName")
+      get() = _builder.getRemoveStringInDepartureName()
+      @JvmName("setRemoveStringInDepartureName")
+      set(value) {
+        _builder.setRemoveStringInDepartureName(value)
+      }
+    /**
+     * ```
+     * String that should be removed when displaying this departure.
+     * ```
+     *
+     * `string remove_string_in_departure_name = 3;`
+     */
+    public fun clearRemoveStringInDepartureName() {
+      _builder.clearRemoveStringInDepartureName()
     }
   }
 }

@@ -81,12 +81,14 @@ fun main(args: Array<String>) {
     var count = 0
     var alreadyMapped = 0
     var handled = 0;
+    var failed= 0;
 
     while (rs.next()) {
         count++
         if (count++ % 200 == 0) {
             println("Count is $count")
         }
+        if (count < 7000) continue
         //if (count < 8000) { continue }
 
         val legacy = LegacyStop(rs)
@@ -105,7 +107,7 @@ fun main(args: Array<String>) {
        // }
 
         val departures = checkHasDepartures(legacy.sid, connection)
-        if (departures <= 5) {
+        if (departures <= 2) {
             if (departures == 0L) {
                 print("0")
             } else {
@@ -118,7 +120,7 @@ fun main(args: Array<String>) {
 
         if (count++ % 1 == 0) {
             // sanitizeSearchQuery
-            val req = stopSearch(sanitizeBetweenParanthesis(legacy.name))
+            val req = stopSearch(sanitizeSearchQuery(legacy.name)) //sanitizeBetweenParanthesis(legacy.name))
             val res = handler.handleRequest(req)
 
             val bestMatch = findBestMatch(legacy, res.stopSearchResponse.stopDataList)
@@ -127,16 +129,17 @@ fun main(args: Array<String>) {
             if (bestMatch.score < 1.0) {
                 println("$red FAILED to find match for ${legacy.sid} - ${legacy.cName} (best guess was $bestMatch)")
                 println("https://www.google.com/maps/@${legacy.lat},${legacy.lng},13z?entry=ttu  $reset")
+                failed++
             } else {
                 println("Best match for ${legacy.cName} is $bestMatch")
                 mapStops[legacy.sid] = bestMatch.stopData.site.strSiteId
             }
 
-            if (handled++ > 50) break
+            if (handled++ > 80) break
         }
     }
 
-    println("\nLooped $count stops ($alreadyMapped mapped already), handled $handled")
+    println("\nLooped $count stops ($alreadyMapped mapped already), handled $handled failed $failed")
 
     for (entry in mapStops) {
         println("\"${entry.key}\": \"${entry.value}\",");

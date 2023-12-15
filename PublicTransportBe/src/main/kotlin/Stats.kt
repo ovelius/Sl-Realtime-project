@@ -68,8 +68,14 @@ fun getAllExceptions() : Map<String, Int> {
     return exceptions.toMap()
 }
 
-fun getExceptionSamples() : Map<String, Exception> {
-    return exceptionSamples.toMap()
+fun getExceptionSamples() = buildMap<String, String> {
+    for (key in exceptionSamples.keys) {
+        var stack : String = exceptionSamples[key]!!.toString()
+        for (frame in exceptionSamples[key]!!.stackTrace) {
+            stack += frame
+        }
+        put(key, stack)
+    }
 }
 
 fun resetAll() {

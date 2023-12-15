@@ -110,6 +110,7 @@ public object OperatorConfigKt {
     /**
      * ```
      * MetaData about departures.
+     * Key by NgTrafficType_LineId.
      * ```
      *
      * `map<string, .se.locutus.proto.TrafficMetaData> departure_metadata = 4;`
@@ -123,6 +124,7 @@ public object OperatorConfigKt {
     /**
      * ```
      * MetaData about departures.
+     * Key by NgTrafficType_LineId.
      * ```
      *
      * `map<string, .se.locutus.proto.TrafficMetaData> departure_metadata = 4;`
@@ -135,6 +137,7 @@ public object OperatorConfigKt {
     /**
      * ```
      * MetaData about departures.
+     * Key by NgTrafficType_LineId.
      * ```
      *
      * `map<string, .se.locutus.proto.TrafficMetaData> departure_metadata = 4;`
@@ -149,6 +152,7 @@ public object OperatorConfigKt {
     /**
      * ```
      * MetaData about departures.
+     * Key by NgTrafficType_LineId.
      * ```
      *
      * `map<string, .se.locutus.proto.TrafficMetaData> departure_metadata = 4;`
@@ -162,6 +166,7 @@ public object OperatorConfigKt {
     /**
      * ```
      * MetaData about departures.
+     * Key by NgTrafficType_LineId.
      * ```
      *
      * `map<string, .se.locutus.proto.TrafficMetaData> departure_metadata = 4;`
@@ -175,6 +180,7 @@ public object OperatorConfigKt {
     /**
      * ```
      * MetaData about departures.
+     * Key by NgTrafficType_LineId.
      * ```
      *
      * `map<string, .se.locutus.proto.TrafficMetaData> departure_metadata = 4;`
