@@ -184,13 +184,23 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         }
     }
 
+    private fun isLegacyRequest(request: StopDataRequest) : Boolean {
+        return request.site.strSiteId.isEmpty() && request.siteId != 0L
+    }
+
     private fun handleStopLoadData(request : Ng.StopDataRequest, response : ResponseData.Builder) {
         var site = request.site
-        if (site.strSiteId.isEmpty() && request.siteId != 0L) {
+        if (isLegacyRequest(request)) {
             val legacySite = request.siteId
-            reportStat("LegacySiteHandled_$legacySite")
+            reportStat("LegacySiteHandled")
             val newSite = configProvider.legacyMapping(legacySite)
-            site = SiteId.newBuilder().setStrSiteId(newSite).build()
+            if (newSite != null) {
+                site = SiteId.newBuilder().setStrSiteId(newSite).build()
+            } else {
+                reportStat("legacy_request_unmapped_stop_$legacySite")
+                response.setLoadResponse(legacyHintResponse())
+                return
+            }
         }
         check(site.strSiteId.isNotEmpty()) { "Missing SiteId!" }
 
@@ -220,6 +230,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         }
 
         response.setLoadResponse(createWidgetLoadResponse(
+            request,
             departures.departures.filter { filterPredicate.test(it) }
         ))
     }
@@ -271,8 +282,14 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         }
     }
 
+    fun legacyHintResponse() : WidgetLoadResponseData {
+        return WidgetLoadResponseData.newBuilder()
+            .setLine1("Äldre konfig - fixa mig!")
+            .setLine2("Du kan behöva konfigurera om denna hållplats för att den ska fungera korrekt!")
+            .build()
+    }
 
-    private fun createWidgetLoadResponse(inputData : List<SingleDepartureData>) : WidgetLoadResponseData {
+    private fun createWidgetLoadResponse(request: StopDataRequest, inputData : List<SingleDepartureData>) : WidgetLoadResponseData {
         val maxItemInResponse = configProvider.readIntValueOrDefault("items_to_render_in_response", 4)
         val cutoffMinutes = configProvider.readIntValueOrDefault("minutes_too_far", 80)
 
@@ -300,6 +317,10 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             }
             builder.setLine2(line2.toString())
         } else {
+            if (isLegacyRequest(request)) {
+                reportStat("no_departures_returned_legacy_config")
+                return legacyHintResponse()
+            }
             reportStat("no_departures_returned")
         }
 

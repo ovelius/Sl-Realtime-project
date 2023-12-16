@@ -355,4 +355,17 @@ class MainHandlerTest {
 
         assertThat(res.errorResponse.message).isNotEmpty()
     }
+
+    @Test
+    fun testGetLegacyHintResponse() {
+        val req = RequestData.newBuilder()
+            .setStopDataRequest(
+                StopDataRequest.newBuilder()
+                    .addLineFilter(LineFilter.newBuilder().setGroupOfLineId(-477668346).setDirectionId(1))
+                    .setSiteId(88888))
+            .build()
+        val res = mainHandler.handleRequest(req)
+
+        assertThat(res.loadResponse).isEqualTo(mainHandler.legacyHintResponse())
+    }
 }
