@@ -7,8 +7,10 @@ import org.apache.http.pool.PoolStats
 import java.sql.Connection
 import java.time.Clock
 import javax.inject.Provider
+import javax.inject.Singleton
 
 
+@Singleton
 @Component( modules = [MainModule::class, TimeModule::class, DbConnectionModule::class, HttpClientModule::class, DeparturesModule::class, HandlerModule::class])
 interface MainComponent {
     fun getConnectionProvider() : Provider<Connection>

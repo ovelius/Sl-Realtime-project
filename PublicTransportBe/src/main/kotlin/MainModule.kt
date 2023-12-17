@@ -1,8 +1,12 @@
 import com.google.common.base.Ticker
+import com.google.common.cache.CacheBuilder
+import com.google.common.cache.CacheLoader
+import com.google.common.cache.LoadingCache
 import com.google.protobuf.util.JsonFormat
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
+import db.OperatorConfigDb
 import org.apache.lucene.util.SloppyMath
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.OperatorConfig
@@ -79,14 +83,11 @@ class TimeModule {
 
 @Module
 class MainModule {
-    private var config : ConfigProvider? = null
+    private var config : ConfigProvider = ConfigProvider()
 
     @Provides
-    @Synchronized fun getConfig() : ConfigProvider {
-        if (config == null) {
-            config = ConfigProvider()
-        }
-        return config!!
+    fun getConfig() : ConfigProvider {
+        return config
     }
 
     @Provides
@@ -104,4 +105,5 @@ class MainModule {
 abstract class HandlerModule {
     @Binds
     abstract fun bindHandler(handler: MainHandler): RequestHandlerFunction
+
 }

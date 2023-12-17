@@ -78,7 +78,7 @@ fun sanitizeBetweenParanthesis(name : String) : String {
     val start = name.indexOf("(")
     val end = name.indexOf(")")
     if (start > 0 && end > start) {
-        return name.substring(start + 1, end)
+        return "(" + name.substring(start + 1, end)
     }
     return name
 }

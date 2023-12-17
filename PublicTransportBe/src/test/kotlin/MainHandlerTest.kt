@@ -21,6 +21,7 @@ import se.locutus.resetAll
 import java.net.URLEncoder
 import java.sql.Connection
 import javax.inject.Inject
+import javax.inject.Singleton
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -37,6 +38,7 @@ class MainHandlerTest {
     @Inject
     lateinit var fakeClock: TestDbModule.FakeClock
 
+    @Singleton
     @Component(modules = [MainModule::class, TestDbModule::class, DeparturesModule::class])
     interface TestComponentMain : MainComponent {
         fun inject(test : MainHandlerTest)
@@ -225,7 +227,7 @@ class MainHandlerTest {
         assertThat(res2.loadResponse).isEqualTo(expectedLoadResponse)
 
 
-        assertThat(mainHandler.operatorConfigCache.size()).isEqualTo(1)
+        assertThat(mainHandler.operatorConfigCache.operatorConfigCache.size()).isEqualTo(1)
     }
 
     @Test

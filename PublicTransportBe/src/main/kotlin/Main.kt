@@ -88,7 +88,7 @@ fun main(args: Array<String>) {
         if (count++ % 200 == 0) {
             println("Count is $count")
         }
-        if (count < 7000) continue
+        //if (count < 7000) continue
         //if (count < 8000) { continue }
 
         val legacy = LegacyStop(rs)
@@ -120,7 +120,10 @@ fun main(args: Array<String>) {
 
         if (count++ % 1 == 0) {
             // sanitizeSearchQuery
-            val req = stopSearch(sanitizeSearchQuery(legacy.name)) //sanitizeBetweenParanthesis(legacy.name))
+            // val req = stopSearch(sanitizeSearchQuery(legacy.name)) //sanitizeBetweenParanthesis(legacy.name))
+            val q = sanitizeBetweenParanthesis(legacy.cName)
+            println("Search query for '$q'")
+            val req = stopSearch(q)
             val res = handler.handleRequest(req)
 
             val bestMatch = findBestMatch(legacy, res.stopSearchResponse.stopDataList)

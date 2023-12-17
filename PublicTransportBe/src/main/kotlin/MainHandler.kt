@@ -37,6 +37,7 @@ typealias RequestHandlerFunction = (@JvmSuppressWildcards Ng.RequestData) -> Ng.
 
 class MainHandler @Inject constructor(val connectionProvider : Provider<Connection>,
                                       val departureCache : DepartureCache,
+                                      val operatorConfigCache : OperatorConfigCache,
                                       val clock: Clock,
                                       val httpLoader : HttpLoader,
                                       val httpBytesLoader: HttpBytesLoader,
@@ -51,18 +52,6 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
                 .toLong()))
         .ticker(ticker)
         .build()
-    val operatorConfigCache : LoadingCache<ResRobotOperatorEnum, OperatorConfigDb> = CacheBuilder.newBuilder()
-        .expireAfterAccess(Duration.ofHours(configProvider.readIntValueOrDefault("operator_config_cache_expire_hours",12)
-            .toLong()))
-        .ticker(ticker)
-        .build(
-             object : CacheLoader<ResRobotOperatorEnum, OperatorConfigDb>() {
-                override fun load(key: ResRobotOperatorEnum): OperatorConfigDb {
-                    return withConnection {
-                        OperatorConfigDb(key, it)
-                    }
-                }
-            });
 
     override fun invoke(req: RequestData): ResponseData {
         return handleRequest(req)
@@ -173,15 +162,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             Ng.TrafficMetaData.newBuilder().setColor(departureData.color).build()
         )
 
-        refreshConfig(operatorConfig, newConfig.build())
-    }
-
-    private fun refreshConfig(operatorConfigDb: OperatorConfigDb, data : OperatorConfig) {
-        operatorConfigDb.data = data
-        withConnection {
-          operatorConfigDb.updateOrPersist(it)
-          operatorConfigCache.put(operatorConfigDb.key, operatorConfigDb)
-        }
+        operatorConfigCache.refreshConfig(operatorConfig, newConfig.build())
     }
 
     private fun isLegacyRequest(request: StopDataRequest) : Boolean {
@@ -265,7 +246,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             if (addedSet.contains(name)) {
                 continue
             }
-            val operator = operatorConfigCache[dep.operator]
+            val operator = operatorConfigCache.apply(dep.operator)
             val url = operator.data.faviconUrl.ifEmpty { configProvider.operatorIconUrl(dep.operator) }
             if (url?.isNotEmpty() == true) {
                 if (!addedOperatorsSet.contains(dep.operator)) {
@@ -316,6 +297,9 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
                 }
             }
             builder.setLine2(line2.toString())
+            if (data.size == 1 && isLegacyRequest(request)) {
+                builder.setLine2("Saknas något? Äldre konfig - konfigurera om mig!")
+            }
         } else {
             if (isLegacyRequest(request)) {
                 reportStat("no_departures_returned_legacy_config")
@@ -350,7 +334,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
                     .setOperator(config.key)
                     .setFaviconUrl(url)
                     .build()
-                refreshConfig(config, newConfig)
+                operatorConfigCache.refreshConfig(config, newConfig)
                 return newConfig
             } catch (e : Exception) {
                 reportException(e)
