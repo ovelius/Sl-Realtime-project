@@ -6,6 +6,7 @@ import db.OperatorConfigDb
 import db.StopPosition
 import departures.DepartureData
 import departures.fromJsonToResRobotData
+import departures.sanitizeDirection
 import net.HttpBytesLoader
 import net.HttpLoader
 import org.apache.http.pool.PoolStats
@@ -20,7 +21,10 @@ import javax.inject.Inject
 
 fun setLoadFileAndSetClockFromIt(file : String, clock : TestDbModule.FakeClock) : String {
     val depFile = DepartureDataTest::class.java.getResource(file)!!.readText(Charsets.UTF_8)
-    val baseDep = DepartureData("123", fromJsonToResRobotData(depFile), clock).departures[0]
+    val baseDep = DepartureData("123", fromJsonToResRobotData(depFile), clock
+    ) { _, it: String ->
+        sanitizeDirection(it)
+    }.departures[0]
     // Set time to first departure time.
     clock.timeInstant = baseDep.departureTime.toInstant()
     return depFile

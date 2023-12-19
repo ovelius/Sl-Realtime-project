@@ -1,5 +1,6 @@
 import db.OperatorConfigDb
 import departures.DepartureData
+import departures.DepartureNameReplacer
 import departures.SingleDepartureData
 import departures.fromJsonToResRobotData
 import main.ConfigProvider
@@ -23,6 +24,10 @@ class DepartureDataTest {
             .markPersistedForTest()
     }
 
+    private val nameReplace : DepartureNameReplacer = { _,  it : String ->
+        it
+    }
+
     @BeforeTest
     fun reset() {
         resetAll()
@@ -32,7 +37,8 @@ class DepartureDataTest {
     fun testParseResRobotData() {
         val data = DepartureDataTest::class.java.getResource("kista.json")!!.readText(Charsets.UTF_8)
         val resRobot = fromJsonToResRobotData(data)
-        val dep = DepartureData("123", resRobot, Clock.systemDefaultZone())
+
+        val dep = DepartureData("123", resRobot, Clock.systemDefaultZone(), nameReplace)
 
         assertThat(dep.departures).hasSize(23)
 
@@ -50,10 +56,22 @@ class DepartureDataTest {
     }
 
     @Test
+    fun testParseResRobotDataWithNameReplace() {
+        val data = DepartureDataTest::class.java.getResource("kista.json")!!.readText(Charsets.UTF_8)
+        val resRobot = fromJsonToResRobotData(data)
+        // Replace with cool string!
+        val dep = DepartureData("123", resRobot, Clock.systemDefaultZone()) { _, it -> ":)"}
+
+        val departure = dep.departures[0].toDepartureData(metaDataFunction, ConfigProvider(Ng.ServerSideConfig.getDefaultInstance()))
+
+        assertThat(departure.canonicalName).isEqualTo("179 :)")
+    }
+
+    @Test
     fun testNoDepartures() {
         val data = DepartureDataTest::class.java.getResource("empty.json")!!.readText(Charsets.UTF_8)
         val resRobot = fromJsonToResRobotData(data)
-        val dep = DepartureData("123", resRobot, Clock.systemDefaultZone())
+        val dep = DepartureData("123", resRobot, Clock.systemDefaultZone(), nameReplace)
 
         assertThat(dep.departures).isEmpty()
     }
@@ -62,7 +80,7 @@ class DepartureDataTest {
     fun testParseResRobotDataMapDepartures() {
         val data = DepartureDataTest::class.java.getResource("fridhemsplan.json")!!.readText(Charsets.UTF_8)
         val resRobot = fromJsonToResRobotData(data)
-        val dep = DepartureData("123", resRobot, Clock.systemDefaultZone())
+        val dep = DepartureData("123", resRobot, Clock.systemDefaultZone(), nameReplace)
 
         val lineMaps = mutableMapOf<String, MutableList<SingleDepartureData>>()
 
@@ -167,7 +185,7 @@ class DepartureDataTest {
     private fun loadDeparturesFrom(depFile : String, expectedCount : Int) {
         try {
             val depFile = DepartureDataTest::class.java.getResource(depFile)!!.readText(Charsets.UTF_8)
-            val deps = DepartureData("123", fromJsonToResRobotData(depFile), Clock.systemDefaultZone())
+            val deps = DepartureData("123", fromJsonToResRobotData(depFile), Clock.systemDefaultZone(), nameReplace)
 
             assertThat(deps.departures).hasSize(expectedCount)
 

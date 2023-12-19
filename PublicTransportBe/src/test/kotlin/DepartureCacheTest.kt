@@ -43,7 +43,7 @@ class DepartureCacheTest {
     fun testCacheLoading() {
         val file = DepartureDataTest::class.java.getResource("kista.json")!!.readText(Charsets.UTF_8)
         val resRobot = fromJsonToResRobotData(file)
-        data = DepartureData("123", resRobot, Clock.systemDefaultZone())
+        data = DepartureData("123", resRobot, Clock.systemDefaultZone()) { _,  it-> it}
 
         val got = cache.get(sid("123"), Predicates.alwaysTrue())
 
@@ -61,7 +61,7 @@ class DepartureCacheTest {
     fun testCacheLoadingTwoThreads() {
         val file = DepartureDataTest::class.java.getResource("kista.json")!!.readText(Charsets.UTF_8)
         val resRobot = fromJsonToResRobotData(file)
-        data = DepartureData("123", resRobot, Clock.systemDefaultZone())
+        data = DepartureData("123", resRobot, Clock.systemDefaultZone()) { _, it-> it}
 
         sleepLoading = 2000L
 

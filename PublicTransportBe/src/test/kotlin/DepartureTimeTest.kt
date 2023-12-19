@@ -8,11 +8,14 @@ import kotlin.test.Test
 class DepartureTimeTest {
 
     private var clock  = TestDbModule.FakeClock()
+    private val nameReplace : DepartureNameReplacer = { _, it : String ->
+        it
+    }
 
     @Test
     fun testSecondsUntilDeparture() {
         val depFile = setLoadFileAndSetClockFromIt("malmo.json", clock)
-        val baseDep = DepartureData("123", fromJsonToResRobotData(depFile), clock).departures[0]
+        val baseDep = DepartureData("123", fromJsonToResRobotData(depFile), clock, nameReplace).departures[0]
 
         // Set to departure time, should be 0
         clock.timeInstant = baseDep.departureTime.toInstant()
@@ -26,7 +29,7 @@ class DepartureTimeTest {
         assertThat(secondsUntilDeparture(clock, baseDep)).isEqualTo(10)
 
         // Reload the data.
-        val newData = DepartureData("123", fromJsonToResRobotData(depFile), clock)
+        val newData = DepartureData("123", fromJsonToResRobotData(depFile), clock, nameReplace)
         // Just loaded.
         assertThat(newData.secondsSinceLoaded(clock)).isEqualTo(0)
         // Yet we are still 10 seconds until the first departure expires.
@@ -41,7 +44,7 @@ class DepartureTimeTest {
     @Test
     fun testSecondsUntilDepartureWithRealtime() {
         val depFile = setLoadFileAndSetClockFromIt("centralen.json", clock)
-        val newData = DepartureData("123", fromJsonToResRobotData(depFile), clock)
+        val newData = DepartureData("123", fromJsonToResRobotData(depFile), clock, nameReplace)
         val dep2 = newData.departures[2]
 
         assertThat(dep2.isRealtime()).isTrue()
@@ -53,7 +56,7 @@ class DepartureTimeTest {
         val depFile = setLoadFileAndSetClockFromIt("centralen.json", clock)
         val config = ConfigProvider()
 
-        val newData = DepartureData("123", fromJsonToResRobotData(depFile), clock)
+        val newData = DepartureData("123", fromJsonToResRobotData(depFile), clock, nameReplace)
 
         val predicate = CacheExpiredPredicate(config, clock, Predicates.alwaysTrue())
 

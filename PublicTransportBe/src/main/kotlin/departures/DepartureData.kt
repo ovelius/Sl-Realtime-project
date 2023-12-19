@@ -12,11 +12,14 @@ import java.time.Clock
 import java.time.Instant
 import java.util.Date
 
+
+typealias DepartureNameReplacer = (operator: ResRobotOperatorEnum, @JvmSuppressWildcards String) -> String
+
 fun fallBackMetaDataKey(trafficType: NgTrafficType) : String {
     return "Main_${trafficType}"
 }
 
-class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDeparture) {
+class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDeparture, destinationNameReplacer: DepartureNameReplacer) {
     companion object: KLogging()
 
     private val lineNumber : String
@@ -31,7 +34,6 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
 
     init {
         lineNumber = resRobotData.ProductAtStop.displayNumber
-        destination = sanitizeDirection(replaceStrangeStrings(resRobotData.direction))
         trafficType = checkNotNull(trafficTypesCatCode[resRobotData.ProductAtStop.catCode]) {
             "Unmapped traffic type ${resRobotData.ProductAtStop.catCode}"
         }
@@ -51,6 +53,7 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
         operatorEnum = checkNotNull(maybeOperator) {
             "Unknown operatorCode ${resRobotData.ProductAtStop.operatorCode} named $operator"
         }
+        destination = destinationNameReplacer(operatorEnum, resRobotData.direction)
         departureTime = resRobotTimeConvert(resRobotData.date, resRobotData.time)
         realtimeDeparture = if (resRobotData.rtDate != null && resRobotData.rtTime != null) (resRobotTimeConvert(resRobotData.rtDate, resRobotData.rtTime)) else null
     }
@@ -175,7 +178,7 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
     }
 }
 
-class DepartureData(sid : String, resRobotData: ResRobotData, clock: Clock) {
+class DepartureData(sid : String, resRobotData: ResRobotData, clock: Clock, destinationNameReplacer: DepartureNameReplacer) {
     val createdAt : Instant
     val sid : String
     val departures:  List<SingleDepartureData>
@@ -189,7 +192,7 @@ class DepartureData(sid : String, resRobotData: ResRobotData, clock: Clock) {
                 continue
             }
 
-            list.add(SingleDepartureData(createdAt, departure))
+            list.add(SingleDepartureData(createdAt, departure, destinationNameReplacer))
         }
         departures = list.toList()
     }
