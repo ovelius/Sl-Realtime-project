@@ -1,21 +1,12 @@
-import com.google.protobuf.util.JsonFormat
 import db.StopPosition
 import departures.*
+import main.ConfigProvider
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.RequestData
-import se.locutus.proto.Ng.ServerSideConfig
-import se.locutus.proto.Ng.StopData
-import se.locutus.proto.Ng.TrafficMetaData
 import java.net.URI
 import java.sql.Connection
 import java.sql.DriverManager
-import java.sql.ResultSet
-import java.text.SimpleDateFormat
-import java.time.Clock
-import java.time.Instant
-import java.time.ZoneId
 import java.util.*
-import kotlin.math.ln
 
 fun  stopSearch(q : String) : RequestData {
     return Ng.RequestData.newBuilder()

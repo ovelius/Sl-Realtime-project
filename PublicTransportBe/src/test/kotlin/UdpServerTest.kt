@@ -1,8 +1,8 @@
 import com.google.protobuf.ByteString
+import main.ConfigProvider
 import net.UDP_SERVER_PORT
 import net.UdpServer
 import org.assertj.core.api.Assertions.assertThat
-import se.locutus.getAllStats
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.RequestData
 import se.locutus.proto.Ng.RequestHeader

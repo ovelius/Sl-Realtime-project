@@ -1,14 +1,13 @@
 import com.google.common.base.Ticker
 import com.google.common.cache.Cache
 import com.google.common.cache.CacheBuilder
-import com.google.common.cache.CacheLoader
-import com.google.common.cache.LoadingCache
 import com.google.protobuf.ByteString
 import db.OperatorConfigDb
 import db.StopPosition
 import db.addPlaceHolderMetaData
 import departures.*
 import departures.DepartureData
+import main.ConfigProvider
 import mu.KLogging
 import net.HttpBytesLoader
 import net.HttpLoader
@@ -25,12 +24,9 @@ import java.net.URLEncoder
 import java.sql.Connection
 import java.time.Clock
 import java.time.Duration
-import java.util.function.Function
 import javax.imageio.ImageIO
 import javax.inject.Inject
 import javax.inject.Provider
-import javax.inject.Singleton
-import kotlin.math.max
 
 
 typealias RequestHandlerFunction = (@JvmSuppressWildcards Ng.RequestData) -> Ng.ResponseData
@@ -42,7 +38,8 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
                                       val httpLoader : HttpLoader,
                                       val httpBytesLoader: HttpBytesLoader,
                                       ticker: Ticker,
-                                      val configProvider: ConfigProvider) : RequestHandlerFunction {
+                                      val configProvider: ConfigProvider
+) : RequestHandlerFunction {
 
     companion object: KLogging()
 

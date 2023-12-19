@@ -7,15 +7,16 @@ import java.lang.Exception
 import java.time.Clock
 import javax.inject.Inject
 
-class DepartureDataLoaderImpl @Inject constructor(val httpLoader : HttpLoader): DepartureDataLoader {
+class DepartureDataLoaderImpl @Inject constructor(val httpLoader : HttpLoader,
+                                                  val operatorConfigCache: OperatorConfigCache
+): DepartureDataLoader {
     override fun invoke(siteId: Ng.SiteId, durationMinutes : Int): DepartureData {
         check(siteId.strSiteId.isNotEmpty()) { "Can only handle strSiteId "}
         val url = departureBoardFUrlFor(siteId.strSiteId, durationMinutes)
         try {
             val data = httpLoader(url)
             val resRobot = fromJsonToResRobotData(data)
-            val returnData = DepartureData(siteId.strSiteId, resRobot, Clock.systemDefaultZone())
-            return returnData
+            return DepartureData(siteId.strSiteId, resRobot, Clock.systemDefaultZone())
         } catch (e: Exception) {
             reportStat("exception_loading_${siteId}")
             throw e

@@ -1,6 +1,7 @@
 import com.google.common.base.Predicate
 import com.google.common.base.Predicates
 import departures.*
+import main.ConfigProvider
 import org.assertj.core.api.Assertions.assertThat
 import kotlin.test.Test
 

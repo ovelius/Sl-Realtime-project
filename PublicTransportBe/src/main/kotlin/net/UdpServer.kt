@@ -1,6 +1,6 @@
 package net
 
-import ConfigProvider
+import main.ConfigProvider
 import RequestHandlerFunction
 import com.google.protobuf.ByteString
 import se.locutus.proto.Ng

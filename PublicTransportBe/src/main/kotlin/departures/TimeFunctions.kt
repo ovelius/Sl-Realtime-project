@@ -1,6 +1,6 @@
 package departures
 
-import ConfigProvider
+import main.ConfigProvider
 import se.locutus.reportStat
 import java.time.Clock
 import java.util.function.Predicate

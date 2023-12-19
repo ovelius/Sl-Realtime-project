@@ -2,6 +2,7 @@ import db.OperatorConfigDb
 import departures.DepartureData
 import departures.SingleDepartureData
 import departures.fromJsonToResRobotData
+import main.ConfigProvider
 import org.assertj.core.api.Assertions.assertThat
 import se.locutus.getAllStats
 import se.locutus.proto.Ng

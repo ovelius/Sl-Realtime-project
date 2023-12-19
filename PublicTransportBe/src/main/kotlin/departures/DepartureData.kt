@@ -1,6 +1,6 @@
 package departures
 
-import ConfigProvider
+import main.ConfigProvider
 import com.google.common.base.Function
 import db.OperatorConfigDb
 import mu.KLogging
@@ -103,7 +103,8 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
     }
 
     fun getColor(cache : Function<ResRobotOperatorEnum, OperatorConfigDb>,
-                 configProvider : ConfigProvider) : Int {
+                 configProvider : ConfigProvider
+    ) : Int {
         val config = cache.apply(operatorEnum)
         val primaryKey = primaryConfigurationKey()
         val secondaryKey = secondaryConfigurationKey()
@@ -130,7 +131,8 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
     }
 
     fun toDepartureData(cache : Function<ResRobotOperatorEnum, OperatorConfigDb>,
-                        configProvider : ConfigProvider) : Ng.DepartureData {
+                        configProvider : ConfigProvider
+    ) : Ng.DepartureData {
         return Ng.DepartureData.newBuilder()
             .setCanonicalName(getCanonicalName())
             .setOperator(operatorEnum)

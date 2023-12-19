@@ -1,3 +1,6 @@
+package departures
+
+import main.ConfigProvider
 import com.google.common.base.Function
 import com.google.common.cache.CacheBuilder
 import com.google.common.cache.CacheLoader
@@ -12,7 +15,8 @@ import javax.inject.Singleton
 
 @Singleton
 class OperatorConfigCache @Inject constructor(val connectionProvider : Provider<Connection>,
-                                              private val configProvider: ConfigProvider)
+                                              private val configProvider: ConfigProvider
+)
     : Function <Ng.ResRobotOperatorEnum, OperatorConfigDb> {
 
     val operatorConfigCache : LoadingCache<Ng.ResRobotOperatorEnum, OperatorConfigDb> = CacheBuilder.newBuilder()
