@@ -18,8 +18,9 @@ import java.util.concurrent.Executors
 
 
 const val MENU_PATH = "/menu"
+const val STOPS_PATH = "/stops"
 
-@WebServlet(urlPatterns = ["/", MENU_PATH])
+@WebServlet(urlPatterns = ["/", MENU_PATH, STOPS_PATH])
 class MainServlet : HttpServlet() {
 
     private val mainComponent : MainComponent = DaggerMainComponent.create()
@@ -29,17 +30,17 @@ class MainServlet : HttpServlet() {
     private val udpServer: UdpServer = UdpServer(workerPool, handler.configProvider, handler)
 
     init {
-        val connection = mainComponent.getConnectionProvider().get()
-        connection.createStatement().executeUpdate(StopPosition.CREATE_TABLE)
-        connection.createStatement().executeUpdate(StopPosition.CREATE_DEPATURE_TABLE)
-        connection.createStatement().executeUpdate(OperatorConfigDb.CREATE_OPERATOR_CONFIG_TABLE)
-        try {
-            connection.createStatement().executeUpdate(StopPosition.TRY_CREATE_INDEX)
-        } catch (e : Exception) {
-            System.err.println("Failed to create index $e")
-            e.printStackTrace()
+        mainComponent.getConnectionProvider().get().use {
+            it.createStatement().executeUpdate(StopPosition.CREATE_TABLE)
+            it.createStatement().executeUpdate(StopPosition.CREATE_DEPATURE_TABLE)
+            it.createStatement().executeUpdate(OperatorConfigDb.CREATE_OPERATOR_CONFIG_TABLE)
+            try {
+                it.createStatement().executeUpdate(StopPosition.TRY_CREATE_INDEX)
+            } catch (e: Exception) {
+                System.err.println("Failed to create index $e")
+                e.printStackTrace()
+            }
         }
-        connection.close()
         udpServer.start()
     }
 
@@ -47,6 +48,30 @@ class MainServlet : HttpServlet() {
         request!!.setAttribute("poolStats", mainComponent.getPoolStats())
         request.getRequestDispatcher("./menu.jsp").forward(request, response)
     }
+
+    private fun doStopsGet(request: HttpServletRequest?, response: HttpServletResponse) {
+        if (request!!.getParameter("stopSearch") != null) {
+            val q = request.getParameter("stopSearch")
+            val req = Ng.RequestData.newBuilder()
+                .setStopSearchRequest(Ng.StopSearchRequest.newBuilder().setQuery(q))
+                .build()
+            val stopSearchResponse = handler.handleRequest(req).stopSearchResponse
+
+            request.setAttribute("stopSearchResponse", stopSearchResponse)
+            request.getRequestDispatcher("./stops.jsp").forward(request, response)
+        }
+        if (request.getParameter("stopId") != null) {
+            val stopId = request.getParameter("stopId")
+            mainComponent.getConnectionProvider().get().use {
+                val stop = StopPosition(stopId, it)
+                val allDepartures = stop.getAllDepartures(it)
+                request.setAttribute("stop", stop)
+                request.setAttribute("allDepartures", allDepartures)
+            }
+            request.getRequestDispatcher("./stop.jsp").forward(request, response)
+        }
+    }
+
 
     @kotlin.Throws(ServletException::class, java.io.IOException::class)
     protected override fun doGet(request: HttpServletRequest?, response: HttpServletResponse) {
@@ -57,6 +82,9 @@ class MainServlet : HttpServlet() {
             when (request!!.servletPath) {
                 MENU_PATH -> {
                     doHomeGet(request, response)
+                }
+                STOPS_PATH -> {
+                    doStopsGet(request, response)
                 }
                 else -> {
                     response.sendRedirect(MENU_PATH)

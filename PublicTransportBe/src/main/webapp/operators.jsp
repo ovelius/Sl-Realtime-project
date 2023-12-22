@@ -20,76 +20,13 @@
 <table id="box-table-a">
   <c:forEach var="type" items="${operatorData}">
    <tr>
-    <td align="center">
+    <th>
 	  <img id="${type.key}_img" alt="Logo" />
-	  ${type.key}
-	  <form action="./operators" method="post">
-		  <label for="fname">Icon URL:</label>
-		  <input type="hidden" name="operatorName" value="${type.key}">
-		  <input type="text" id="${type.key}_url" name="operatorUrl" value="">
-		  <input type="submit" value="Submit">
-      </form>
-	</td>
-	</td>
-	<td style="max-width:200px">
-		<table id="${type.key}_colors"></table>
-	</td>
-	 <!-- <td id="${type.key}_td" style="max-width:200px">${type.value}</td> -->
+	  <a href="./operators?operatorName=${type.key}">${type.key}</a>
+	</th>
    </tr>
   </c:forEach>
 </table>
-
-	<script>
-	function toColor(num) {
-		num >>>= 0;
-		var b = num & 0xFF,
-			g = (num & 0xFF00) >>> 8,
-			r = (num & 0xFF0000) >>> 16,
-			a = (num & 0xFF000000) >>> 24;
-		return "rgba(" + [r, g, b, a].join(",") + ")";
-	}
-	function colorChange(input) {
-		if (input.value != 0) {
-			var color = toColor(input.value);
-   		    input.style = "background-color: " + color;
-		}
-	}
-	function inputKey(operator, key) {
-		return operator + '_' + key
-	}
-	function newColorForm(operator, key, color, hiddenKey = true) {
-		var base = '<form action="./operators" method="post">' +
-		       '<label for="operatorKey">Color  '+key+':</label>' +
-		       '<input type="hidden" name="operatorName" value="'+operator+'">'+
-			   '<input type="'+ (hiddenKey ? 'hidden' : 'text') + '" name="departureKey" value="'+key+'">' +
-			   '<input type="text" id="'+inputKey(operator, key)+'" name="departureColor" onchange="colorChange(this)" value="'+color+'">'+
-			   '<input type="submit" value="Submit"></form>';
-		return '<tr><td style="white-space:nowrap">' + base + '</td></tr>';
-	}
-
-	<c:forEach var="type" items="${operatorData}">
-	  var ${type.key} = ${type.value};
-	  if (${type.key}.hasOwnProperty("faviconBytesPng")) {
-	    document.getElementById('${type.key}_img').src="data:image/png;base64, " + ${type.key}.faviconBytesPng;
-	  }
-	  document.getElementById('${type.key}_url').value =  ${type.key}.faviconUrl;
-	  ${type.key}.faviconBytesPng = ".";
-	  // document.getElementById('${type.key}_td').innerHTML = JSON.stringify(${type.key});
-
-	  for (item in ${type.key}.departureMetadata) {
-		  var color = 0;
-		  var data = ${type.key}.departureMetadata[item]
-		  if (data.hasOwnProperty("color")) {
-			  color = data.color;
-		  }
-		  var newItem = newColorForm("${type.key}", item, color);
-		  document.getElementById('${type.key}_colors').innerHTML = document.getElementById('${type.key}_colors').innerHTML + newItem;
-		  colorChange(document.getElementById(inputKey("${type.key}", item)));
-	  }
-      var newItem = newColorForm("${type.key}", "?", color, false);
-	  document.getElementById('${type.key}_colors').innerHTML = document.getElementById('${type.key}_colors').innerHTML + newItem;
-	</c:forEach>
-	</script>
 
 <h2>Operators NOT configured</h2>
 <table id="box-table-a">
@@ -109,6 +46,17 @@
    </tr>
   </c:forEach>
 </table>
+
+
+<script>
+	<c:forEach var="type" items="${operatorData}">
+	  var ${type.key} = ${type.value};
+	  if (${type.key}.hasOwnProperty("faviconBytesPng")) {
+	    document.getElementById('${type.key}_img').src="data:image/png;base64, " + ${type.key}.faviconBytesPng;
+	  }
+	</c:forEach>
+</script>
+
 </div>
 </body>
 </html>

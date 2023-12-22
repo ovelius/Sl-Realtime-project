@@ -26,10 +26,14 @@ class OperatorConfigServlet : HttpServlet() {
 
     @kotlin.Throws(ServletException::class, java.io.IOException::class)
     protected override fun doGet(request: HttpServletRequest?, response: HttpServletResponse) {
+        val operator = if (request!!.getParameter("operatorName") != null)
+            ResRobotOperatorEnum.valueOf(request.getParameter("operatorName")) else  ResRobotOperatorEnum.UKNOWN_OPERATOR
+
         val json = JsonFormat.printer()
         val map = mutableMapOf<ResRobotOperatorEnum, String>()
         connection.get().use {
             for (item in listAllFromDb(it)) {
+                if (operator != ResRobotOperatorEnum.UKNOWN_OPERATOR && item.key != operator) continue
                 val data = addPlaceHolderMetaData(item.data)
                 map[item.key] = json.print(data)
             }
@@ -40,9 +44,16 @@ class OperatorConfigServlet : HttpServlet() {
                 unconfigured.add(op)
             }
         }
-        request!!.setAttribute("operatorData", map)
-        request!!.setAttribute("unconfigured", unconfigured)
-        request.getRequestDispatcher("./operators.jsp").forward(request, response)
+        request.setAttribute("operatorData", map)
+        request.setAttribute("unconfigured", unconfigured)
+
+        // Look at single operator.
+        if (operator != ResRobotOperatorEnum.UKNOWN_OPERATOR) {
+            request.getRequestDispatcher("./operator.jsp").forward(request, response)
+        } else {
+            // List operators.
+            request.getRequestDispatcher("./operators.jsp").forward(request, response)
+        }
     }
 
     @kotlin.Throws(ServletException::class, java.io.IOException::class)
@@ -55,21 +66,27 @@ class OperatorConfigServlet : HttpServlet() {
             val url = request.getParameter("operatorUrl")
             val departureKey = request.getParameter("departureKey")
             val departureColor = request.getParameter("departureColor")
+            val departureNameReplace = request.getParameter("departureNameReplace")
             if (url != null && url.isNotEmpty()) {
                 builder
                     .setFaviconBytesPng(ByteString.EMPTY)
                     .setFaviconUrl(url)
             }
-            if (departureKey != null && departureColor != null) {
-                val meta : Ng.TrafficMetaData.Builder = if (builder.departureMetadataMap.containsKey(departureKey))
+            if (departureKey != null) {
+                val meta: Ng.TrafficMetaData.Builder = if (builder.departureMetadataMap.containsKey(departureKey))
                     builder.departureMetadataMap[departureKey]!!.toBuilder() else TrafficMetaData.newBuilder()
-                meta.color = departureColor.toInt()
+                if (departureColor != null) {
+                    meta.color = departureColor.toInt()
+                }
+                if (departureNameReplace != null) {
+                    meta.removeStringInDepartureName = departureNameReplace
+                }
                 builder.putDepartureMetadata(departureKey, meta.build())
             }
             config.data = builder.build()
             config.updateOrPersist(it)
         }
 
-        response.sendRedirect("./operators")
+        response.sendRedirect("./operators?operatorName=$operator")
     }
 }
