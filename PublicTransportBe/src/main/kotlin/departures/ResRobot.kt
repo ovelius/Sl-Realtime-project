@@ -126,7 +126,7 @@ fun sanitizeDirection(direction : String) : String {
 }
 
 fun replaceStrangeStrings(str : String) : String {
-    return str.replace("T-bana ","")
+    return str.replace("T-bana ","").replace(" kn", "")
 }
 
 // https://www.trafiklab.se/api/trafiklab-apis/resrobot-v21/timetables/

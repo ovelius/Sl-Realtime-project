@@ -8,7 +8,7 @@ import kotlin.test.Test
 class DepartureTimeTest {
 
     private var clock  = TestDbModule.FakeClock()
-    private val nameReplace : DepartureNameReplacer = { _, it : String ->
+    private val nameReplace : DepartureNameReplacer = { _, _,it : String ->
         it
     }
 

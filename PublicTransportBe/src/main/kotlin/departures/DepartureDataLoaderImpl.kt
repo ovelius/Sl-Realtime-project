@@ -12,8 +12,14 @@ class DepartureDataLoaderImpl @Inject constructor(val httpLoader : HttpLoader,
                                                   val operatorConfigCache: OperatorConfigCache
 ): DepartureDataLoader {
 
-    private val nameReplace = { op: ResRobotOperatorEnum, it : String ->
-        sanitizeDirection(replaceStrangeStrings(it))
+    private val nameReplace = { op: ResRobotOperatorEnum, trafficType : Ng.NgTrafficType, it : String ->
+        val config = operatorConfigCache.apply(op)
+        var newName = sanitizeDirection(replaceStrangeStrings(it))
+        val metaData = config.data.departureMetadataMap[fallBackMetaDataKey(trafficType)]
+        if (metaData?.removeStringInDepartureName?.isNotEmpty() == true) {
+           newName = newName.replace(metaData.removeStringInDepartureName, "")
+        }
+        newName
     }
 
     override fun invoke(siteId: Ng.SiteId, durationMinutes : Int): DepartureData {

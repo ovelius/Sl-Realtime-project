@@ -22,7 +22,7 @@ import javax.inject.Inject
 fun setLoadFileAndSetClockFromIt(file : String, clock : TestDbModule.FakeClock) : String {
     val depFile = DepartureDataTest::class.java.getResource(file)!!.readText(Charsets.UTF_8)
     val baseDep = DepartureData("123", fromJsonToResRobotData(depFile), clock
-    ) { _, it: String ->
+    ) { _, _, it: String ->
         sanitizeDirection(it)
     }.departures[0]
     // Set time to first departure time.
@@ -60,7 +60,7 @@ class TestDbModule {
             logRequest(key)
 
             check(responses.containsKey(key)) {
-                "Missing faked response for $key"
+                "Missing faked response for $key, do have: ${responses.keys}"
             }
             val response = responses[key]!!
             responses.remove(key)
@@ -72,7 +72,7 @@ class TestDbModule {
             logRequest(key)
 
             check(responsesBytes.containsKey(key)) {
-                "Missing faked response for $key"
+                "Missing faked response for $key, does have: ${responses.keys}"
             }
             val response = responsesBytes[key]!!
             responsesBytes.remove(key)

@@ -13,7 +13,7 @@ import java.time.Instant
 import java.util.Date
 
 
-typealias DepartureNameReplacer = (operator: ResRobotOperatorEnum, @JvmSuppressWildcards String) -> String
+typealias DepartureNameReplacer = (operator: ResRobotOperatorEnum, trafficType: NgTrafficType,  @JvmSuppressWildcards String) -> String
 
 fun fallBackMetaDataKey(trafficType: NgTrafficType) : String {
     return "Main_${trafficType}"
@@ -50,10 +50,8 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
             reportStat("unknown_operator_${code}_name_${operator}")
             maybeOperator = ResRobotOperatorEnum.UKNOWN_OPERATOR
         }
-        operatorEnum = checkNotNull(maybeOperator) {
-            "Unknown operatorCode ${resRobotData.ProductAtStop.operatorCode} named $operator"
-        }
-        destination = destinationNameReplacer(operatorEnum, resRobotData.direction)
+        operatorEnum = maybeOperator
+        destination = destinationNameReplacer(operatorEnum, trafficType, resRobotData.direction)
         departureTime = resRobotTimeConvert(resRobotData.date, resRobotData.time)
         realtimeDeparture = if (resRobotData.rtDate != null && resRobotData.rtTime != null) (resRobotTimeConvert(resRobotData.rtDate, resRobotData.rtTime)) else null
     }

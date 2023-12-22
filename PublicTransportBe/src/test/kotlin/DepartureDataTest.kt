@@ -24,7 +24,7 @@ class DepartureDataTest {
             .markPersistedForTest()
     }
 
-    private val nameReplace : DepartureNameReplacer = { _,  it : String ->
+    private val nameReplace : DepartureNameReplacer = { _, _,  it : String ->
         it
     }
 
@@ -60,7 +60,7 @@ class DepartureDataTest {
         val data = DepartureDataTest::class.java.getResource("kista.json")!!.readText(Charsets.UTF_8)
         val resRobot = fromJsonToResRobotData(data)
         // Replace with cool string!
-        val dep = DepartureData("123", resRobot, Clock.systemDefaultZone()) { _, it -> ":)"}
+        val dep = DepartureData("123", resRobot, Clock.systemDefaultZone()) { _, _, _ -> ":)"}
 
         val departure = dep.departures[0].toDepartureData(metaDataFunction, ConfigProvider(Ng.ServerSideConfig.getDefaultInstance()))
 

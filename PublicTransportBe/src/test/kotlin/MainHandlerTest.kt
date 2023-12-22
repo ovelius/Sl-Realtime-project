@@ -29,7 +29,7 @@ import kotlin.test.Test
 class MainHandlerTest {
     @Inject
     lateinit var mainHandler: MainHandler
-    @Inject
+   @Inject
     lateinit var fakeLoader : TestDbModule.FakeHttpLoader
     @Inject
     lateinit var testDb : TestDbModule.TestDbCreator
@@ -227,7 +227,7 @@ class MainHandlerTest {
         assertThat(res2.loadResponse).isEqualTo(expectedLoadResponse)
 
 
-        assertThat(mainHandler.operatorConfigCache.operatorConfigCache.size()).isEqualTo(1)
+        assertThat(mainHandler.operatorConfigCache.operatorConfigCache.size()).isEqualTo(2)
     }
 
     @Test
@@ -315,6 +315,45 @@ class MainHandlerTest {
         assertThat(stop.getAllDepartures(connection)).hasSize(21)
     }
 
+    @Test
+    fun testGetDeparturesWithStringReplacements() {
+        val url = departureBoardFUrlFor("1234", DURATION_DEFAULT).toString()
+        val data = setLoadFileAndSetClockFromIt("grona.json", fakeClock)
+        fakeLoader.putFakeResponse(url, data)
+
+        val firstConfig = OperatorConfigDb(Ng.ResRobotOperatorEnum.SL, connection)
+        firstConfig.data = OperatorConfig.newBuilder().setOperator(Ng.ResRobotOperatorEnum.SL)
+            .putDepartureMetadata(fallBackMetaDataKey(Ng.NgTrafficType.TRAM), Ng.TrafficMetaData.newBuilder()
+                .setRemoveStringInDepartureName("Stockholm").build())
+            .build()
+        firstConfig.updateOrPersist(connection)
+
+        val req = requestData {
+            stopDataRequest = stopDataRequest{
+                site = siteId{
+                    strSiteId = "1234"
+                }
+                departuresFilter = departuresFilter {
+                    departures.add("7  Waldemarsudde")
+                }
+            }
+        }
+        val res = mainHandler.handleRequest(req)
+
+        val loadResponse = widgetLoadResponseData {
+            line1 = "7  Waldemarsudde"
+            line2 = "7  Waldemarsudde 10 min.,  7  Waldemarsudde 20 min.,  7  Waldemarsudde 30 min.,  7  Waldemarsudde 40 min."
+            minutes = "Nu"
+            trafficType = Ng.NgTrafficType.TRAM
+        }
+
+        val wantResponse = ResponseData.newBuilder()
+            .setLoadResponse(loadResponse)
+            .setResponseHeader(ResponseHeader.newBuilder())
+            .build()
+
+        assertThat(res).isEqualTo(wantResponse)
+    }
 
     @Test
     fun testHandleUpdateMetadata() {
