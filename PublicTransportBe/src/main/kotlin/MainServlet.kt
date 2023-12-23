@@ -52,19 +52,26 @@ class MainServlet : HttpServlet() {
     private fun doStopsGet(request: HttpServletRequest?, response: HttpServletResponse) {
         if (request!!.getParameter("stopSearch") != null) {
             val q = request.getParameter("stopSearch")
-            val req = Ng.RequestData.newBuilder()
+
+            val searchReq = Ng.RequestData.newBuilder()
                 .setStopSearchRequest(Ng.StopSearchRequest.newBuilder().setQuery(q))
                 .build()
-            val stopSearchResponse = handler.handleRequest(req).stopSearchResponse
+            val stopSearchResponse = handler.handleRequest(searchReq).stopSearchResponse
 
             request.setAttribute("stopSearchResponse", stopSearchResponse)
             request.getRequestDispatcher("./stops.jsp").forward(request, response)
         }
         if (request.getParameter("stopId") != null) {
             val stopId = request.getParameter("stopId")
+
+            val req = Ng.RequestData.newBuilder()
+                .setStopDataRequest(Ng.StopDataRequest.newBuilder().setSite(Ng.SiteId.newBuilder().setStrSiteId(stopId)))
+                .build()
+
+            val allDepartures = handler.handleRequest(req).allDepaturesResponse
+
             mainComponent.getConnectionProvider().get().use {
                 val stop = StopPosition(stopId, it)
-                val allDepartures = stop.getAllDepartures(it)
                 request.setAttribute("stop", stop)
                 request.setAttribute("allDepartures", allDepartures)
             }
