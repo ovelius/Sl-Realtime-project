@@ -43,6 +43,23 @@ public object StopSearchRequestKt {
     public fun clearQuery() {
       _builder.clearQuery()
     }
+
+    /**
+     * `int32 max_results = 2;`
+     */
+    public var maxResults: kotlin.Int
+      @JvmName("getMaxResults")
+      get() = _builder.getMaxResults()
+      @JvmName("setMaxResults")
+      set(value) {
+        _builder.setMaxResults(value)
+      }
+    /**
+     * `int32 max_results = 2;`
+     */
+    public fun clearMaxResults() {
+      _builder.clearMaxResults()
+    }
   }
 }
 @kotlin.jvm.JvmSynthetic

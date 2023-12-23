@@ -280,9 +280,9 @@ class MainHandlerTest {
     @Test
     fun testUpdateDeparturesFromWidgetLoadResponseAfterStopSearch() {
         val req = RequestData.newBuilder()
-            .setStopSearchRequest(StopSearchRequest.newBuilder().setQuery("test& "))
+            .setStopSearchRequest(StopSearchRequest.newBuilder().setQuery("test& ").setMaxResults(10))
             .build()
-        val url = stopSearchUrl(URLEncoder.encode("test& ", "UTF-8")).toString()
+        val url = stopSearchUrl(URLEncoder.encode("test& ", "UTF-8"), 10).toString()
         val data = DepartureDataTest::class.java.getResource("stop_search.json")!!.readText(Charsets.UTF_8)
         fakeLoader.putFakeResponse(url, data)
 

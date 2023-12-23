@@ -87,7 +87,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
 
 
     private fun handleStopSearch(req: Ng.StopSearchRequest) : Ng.StopSearchResponse {
-        val url = stopSearchUrl(URLEncoder.encode(req.query, "UTF-8"))
+        val url = if (req.maxResults <= 0) stopSearchUrl(URLEncoder.encode(req.query, "UTF-8")) else stopSearchUrl(URLEncoder.encode(req.query, "UTF-8"), req.maxResults)
         val data = fromJsonToResRobotStopData(httpLoader(url))
         val response = Ng.StopSearchResponse.newBuilder()
 
