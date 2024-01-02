@@ -1,5 +1,6 @@
 package departures
 
+import com.google.protobuf.ByteString.Output
 import db.StopPosition
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -127,6 +128,10 @@ fun sanitizeDirection(direction : String) : String {
 
 fun replaceStrangeStrings(str : String) : String {
     return str.replace("T-bana ","").replace(" kn", "")
+}
+
+fun replaceSpaces(input : String) : String {
+    return input.trim().replace(" +", " ");
 }
 
 // https://www.trafiklab.se/api/trafiklab-apis/resrobot-v21/timetables/

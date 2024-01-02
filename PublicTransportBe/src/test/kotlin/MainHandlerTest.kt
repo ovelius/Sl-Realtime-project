@@ -334,15 +334,15 @@ class MainHandlerTest {
                     strSiteId = "1234"
                 }
                 departuresFilter = departuresFilter {
-                    departures.add("7  Waldemarsudde")
+                    departures.add("7 Waldemarsudde")
                 }
             }
         }
         val res = mainHandler.handleRequest(req)
 
         val loadResponse = widgetLoadResponseData {
-            line1 = "7  Waldemarsudde"
-            line2 = "7  Waldemarsudde 10 min.,  7  Waldemarsudde 20 min.,  7  Waldemarsudde 30 min.,  7  Waldemarsudde 40 min."
+            line1 = "7 Waldemarsudde"
+            line2 = "7 Waldemarsudde 10 min.,  7 Waldemarsudde 20 min.,  7 Waldemarsudde 30 min.,  7 Waldemarsudde 40 min."
             minutes = "Nu"
             trafficType = Ng.NgTrafficType.TRAM
         }

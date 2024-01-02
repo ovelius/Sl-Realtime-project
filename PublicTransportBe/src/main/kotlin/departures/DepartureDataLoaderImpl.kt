@@ -19,7 +19,7 @@ class DepartureDataLoaderImpl @Inject constructor(val httpLoader : HttpLoader,
         if (metaData?.removeStringInDepartureName?.isNotEmpty() == true) {
            newName = newName.replace(metaData.removeStringInDepartureName, "")
         }
-        newName
+        replaceSpaces(newName)
     }
 
     override fun invoke(siteId: Ng.SiteId, durationMinutes : Int): DepartureData {
