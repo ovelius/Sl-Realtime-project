@@ -29,7 +29,7 @@ import kotlin.test.Test
 class MainHandlerTest {
     @Inject
     lateinit var mainHandler: MainHandler
-   @Inject
+    @Inject
     lateinit var fakeLoader : TestDbModule.FakeHttpLoader
     @Inject
     lateinit var testDb : TestDbModule.TestDbCreator
@@ -96,6 +96,25 @@ class MainHandlerTest {
             assertThat(loadStop.persisted).`as`("Stop got persisted").isTrue()
         }
         assertThat(mainHandler.positionCache.size()).isEqualTo(10)
+    }
+
+    @Test
+    fun testWideStopSearch() {
+        val req = RequestData.newBuilder()
+            .setStopSearchRequest(StopSearchRequest.newBuilder().setQuery("test& ")
+                .setMaxResults(2).setUseWideSearch(true))
+            .build()
+        val url = stopSearchUrl(URLEncoder.encode("test& ", "UTF-8"),2).toString()
+        val url2 = stopSearchUrl(URLEncoder.encode("(test& ", "UTF-8"),2).toString()
+        val data = DepartureDataTest::class.java.getResource("stop_search.json")!!.readText(Charsets.UTF_8)
+
+        fakeLoader.putFakeResponse(url, data)
+        fakeLoader.putFakeResponse(url2, data)
+
+        val res = mainHandler.handleRequest(req)
+
+        // Still only 10 results, got deduped!
+        assertThat(res.stopSearchResponse.stopDataCount).isEqualTo(10)
     }
 
     @Test

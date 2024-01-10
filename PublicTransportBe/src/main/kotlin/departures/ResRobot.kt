@@ -77,7 +77,18 @@ data class ResRobotStopLocation(val extId : String,
                                 val productAtStop: List<ResRobotproductAtStop> = listOf())
 
 @Serializable
-data class ResRobotStopLocationDelegate(val StopLocation :  ResRobotStopLocation? = null)
+data class ResRobotStopLocationDelegate(val StopLocation :  ResRobotStopLocation? = null) {
+    override fun equals(other: Any?): Boolean {
+        if (other is ResRobotStopLocationDelegate) {
+            return other.StopLocation?.extId == this.StopLocation?.extId
+        }
+        return false
+    }
+
+    override fun hashCode(): Int {
+        return StopLocation?.extId.hashCode() ?: 0
+    }
+}
 
 
 /*

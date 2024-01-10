@@ -60,6 +60,23 @@ public object StopSearchRequestKt {
     public fun clearMaxResults() {
       _builder.clearMaxResults()
     }
+
+    /**
+     * `bool use_wide_search = 3;`
+     */
+    public var useWideSearch: kotlin.Boolean
+      @JvmName("getUseWideSearch")
+      get() = _builder.getUseWideSearch()
+      @JvmName("setUseWideSearch")
+      set(value) {
+        _builder.setUseWideSearch(value)
+      }
+    /**
+     * `bool use_wide_search = 3;`
+     */
+    public fun clearUseWideSearch() {
+      _builder.clearUseWideSearch()
+    }
   }
 }
 @kotlin.jvm.JvmSynthetic

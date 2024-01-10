@@ -87,11 +87,20 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
 
 
     private fun handleStopSearch(req: Ng.StopSearchRequest) : Ng.StopSearchResponse {
-        val url = if (req.maxResults <= 0) stopSearchUrl(URLEncoder.encode(req.query, "UTF-8")) else stopSearchUrl(URLEncoder.encode(req.query, "UTF-8"), req.maxResults)
+        val q = URLEncoder.encode(req.query, "UTF-8")
+        val url = if (req.maxResults <= 0) stopSearchUrl(q) else stopSearchUrl(q, req.maxResults)
         val data = fromJsonToResRobotStopData(httpLoader(url))
-        val response = Ng.StopSearchResponse.newBuilder()
 
-        for (stop in data.stopLocationOrCoordLocation) {
+        val response = Ng.StopSearchResponse.newBuilder()
+        val allStops = data.stopLocationOrCoordLocation.toMutableSet()
+
+        if (req.useWideSearch) {
+            val wq = URLEncoder.encode("(${req.query}", "UTF-8")
+            val wideUrl = if (req.maxResults <= 0) stopSearchUrl(wq) else stopSearchUrl(wq, req.maxResults)
+            allStops.addAll(fromJsonToResRobotStopData(httpLoader(wideUrl)).stopLocationOrCoordLocation)
+        }
+
+        for (stop in allStops) {
             if (stop.StopLocation == null) {
                 continue
             }
