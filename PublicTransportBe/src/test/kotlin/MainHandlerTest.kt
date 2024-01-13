@@ -4,6 +4,7 @@ import db.OperatorConfigDb
 import db.StopPosition
 import departures.*
 import org.assertj.core.api.Assertions.assertThat
+import org.assertj.core.data.Percentage
 import se.locutus.proto.*
 import se.locutus.proto.Ng.LineFilter
 import se.locutus.proto.Ng.OperatorConfig
@@ -25,6 +26,7 @@ import javax.inject.Singleton
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
+import kotlin.test.fail
 
 class MainHandlerTest {
     @Inject
@@ -78,14 +80,10 @@ class MainHandlerTest {
 
     @Test
     fun testStopSearch() {
-        val req = RequestData.newBuilder()
-            .setStopSearchRequest(StopSearchRequest.newBuilder().setQuery("test& "))
-            .build()
+        val req = prepareStopSearch("test& ")
         val url = stopSearchUrl(URLEncoder.encode("test& ", "UTF-8")).toString()
-        val data = DepartureDataTest::class.java.getResource("stop_search.json")!!.readText(Charsets.UTF_8)
-        fakeLoader.putFakeResponse(url, data)
 
-        val res = mainHandler.handleRequest(req)
+        val res = handelRequestNoError(req)
 
         assertThat(fakeLoader.requests).isEqualTo(mapOf(url to 1))
         assertThat(res.stopSearchResponse.stopDataCount).isEqualTo(10)
@@ -100,14 +98,10 @@ class MainHandlerTest {
 
     @Test
     fun testStopSearchIsCached() {
-        val req = RequestData.newBuilder()
-            .setStopSearchRequest(StopSearchRequest.newBuilder().setQuery("test& "))
-            .build()
+        val req = prepareStopSearch("test& ")
         val url = stopSearchUrl(URLEncoder.encode("test& ", "UTF-8")).toString()
-        val data = DepartureDataTest::class.java.getResource("stop_search.json")!!.readText(Charsets.UTF_8)
-        fakeLoader.putFakeResponse(url, data)
 
-        val res = mainHandler.handleRequest(req)
+        val res = handelRequestNoError(req)
         assertThat(res.stopSearchResponse.stopDataCount).isEqualTo(10)
         val res2 = mainHandler.handleRequest(req)
         assertThat(res2.stopSearchResponse.stopDataCount).isEqualTo(10)
@@ -117,21 +111,42 @@ class MainHandlerTest {
     }
 
     @Test
+    fun testStopSearchByLocation() {
+        handelRequestNoError(prepareStopSearch("test& "))
+
+        val l = 57.732456
+        val ln = 12.023477
+        val positionRequest = requestData {
+            stopSearchRequest = stopSearchRequest{
+                lat = l
+                lng = ln
+                locationBoxArea = 0.008
+            }
+        }
+
+        val res = handelRequestNoError(positionRequest)
+
+
+        assertThat(res.stopSearchResponse.stopDataCount).isEqualTo(2)
+        val stop1 = res.stopSearchResponse.stopDataList[0]
+        val stop2 = res.stopSearchResponse.stopDataList[1]
+        assertThat(stop1.canonicalName).isEqualTo("Göteborg Sävenäs lokstation")
+        assertThat(stop2.canonicalName).isEqualTo("Göteborg Bellevue")
+
+        val dist1 = calculateDistanceInMeters(l, ln, stop1.lat, stop1.lng)
+        val dist2 = calculateDistanceInMeters(l, ln, stop2.lat, stop2.lng)
+
+        assertThat(dist1).isCloseTo( 732.642, Percentage.withPercentage(0.01))
+        assertThat(dist2).isEqualTo(0.0)
+    }
+
+    @Test
     fun testWideStopSearch() {
-        val req = RequestData.newBuilder()
-            .setStopSearchRequest(StopSearchRequest.newBuilder().setQuery("test& ")
-                .setMaxResults(2).setUseWideSearch(true))
-            .build()
-        val url = stopSearchUrl(URLEncoder.encode("test& ", "UTF-8"),2).toString()
-        val url2 = stopSearchUrl(URLEncoder.encode("(test& ", "UTF-8"),2).toString()
-        val data = DepartureDataTest::class.java.getResource("stop_search.json")!!.readText(Charsets.UTF_8)
+        val req = prepareStopSearch("test& ", true, 2)
 
-        fakeLoader.putFakeResponse(url, data)
-        fakeLoader.putFakeResponse(url2, data)
+        val res = handelRequestNoError(req)
 
-        val res = mainHandler.handleRequest(req)
-
-        // Still only 10 results, got deduped!
+        // Still only 10 results, got de-duped!
         assertThat(res.stopSearchResponse.stopDataCount).isEqualTo(10)
     }
 
@@ -161,7 +176,7 @@ class MainHandlerTest {
             .setStopDataRequest(StopDataRequest.newBuilder().setSite(SiteId.newBuilder().setStrSiteId("1234")))
             .build()
 
-        val res = mainHandler.handleRequest(req)
+        val res = handelRequestNoError(req)
 
         val expectedSize = 11
         assertThat(res.allDepaturesResponse.depatureDataCount).isEqualTo(expectedSize)
@@ -198,7 +213,7 @@ class MainHandlerTest {
             .build()
 
 
-        val res = mainHandler.handleRequest(req)
+        val res = handelRequestNoError(req)
 
         var expectedLoadResponse = WidgetLoadResponseData.newBuilder()
             .setLine1("11 Akalla")
@@ -445,5 +460,28 @@ class MainHandlerTest {
         val res = mainHandler.handleRequest(req)
 
         assertThat(res.loadResponse).isEqualTo(mainHandler.legacyHintResponse())
+    }
+
+    private fun prepareStopSearch(q : String, wide : Boolean = false, maxNo : Int = 500, file : String = "stop_search.json") : RequestData {
+        val req = RequestData.newBuilder()
+            .setStopSearchRequest(StopSearchRequest.newBuilder().setQuery(q).setUseWideSearch(wide)
+                .setMaxResults(maxNo))
+            .build()
+        val url = stopSearchUrl(URLEncoder.encode(q, "UTF-8"), maxNo).toString()
+        val data = DepartureDataTest::class.java.getResource(file)!!.readText(Charsets.UTF_8)
+        fakeLoader.putFakeResponse(url, data)
+        if (wide) {
+            val url2 = stopSearchUrl(URLEncoder.encode("(${q}", "UTF-8"),maxNo).toString()
+            fakeLoader.putFakeResponse(url2, data)
+        }
+        return req
+    }
+
+    private fun handelRequestNoError(req : RequestData) : ResponseData {
+        val response = mainHandler.handleRequest(req)
+        if (response.hasErrorResponse()) {
+            fail("Unexpected Error: ${response.errorResponse}")
+        }
+        return response
     }
 }

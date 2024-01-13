@@ -119,6 +119,33 @@ public object StopSearchRequestKt {
     public fun clearLng() {
       _builder.clearLng()
     }
+
+    /**
+     * ```
+     * Location search box area.
+     * 0.004 and means the box lat-0.004 lat+0.004 and lng-0.004 lng+0.004.
+     * ```
+     *
+     * `double location_box_area = 6;`
+     */
+    public var locationBoxArea: kotlin.Double
+      @JvmName("getLocationBoxArea")
+      get() = _builder.getLocationBoxArea()
+      @JvmName("setLocationBoxArea")
+      set(value) {
+        _builder.setLocationBoxArea(value)
+      }
+    /**
+     * ```
+     * Location search box area.
+     * 0.004 and means the box lat-0.004 lat+0.004 and lng-0.004 lng+0.004.
+     * ```
+     *
+     * `double location_box_area = 6;`
+     */
+    public fun clearLocationBoxArea() {
+      _builder.clearLocationBoxArea()
+    }
   }
 }
 @kotlin.jvm.JvmSynthetic

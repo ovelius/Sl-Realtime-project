@@ -5,6 +5,7 @@ import com.google.protobuf.ByteString
 import db.OperatorConfigDb
 import db.StopPosition
 import db.addPlaceHolderMetaData
+import db.queryByLocationBox
 import departures.*
 import departures.DepartureData
 import main.ConfigProvider
@@ -94,6 +95,12 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
     }
 
     private fun stopSearchAsCacheKey(req: StopSearchRequest) : String {
+        check(req.lat != 0.0 || req.query.isNotEmpty()) {
+            "Invalid StopSearchRequest"
+        }
+        if (req.lat != 0.0) {
+            return "${req.lat}-${req.lng}-${req.locationBoxArea}"
+        }
         return "${req.query.lowercase(Locale.getDefault())}_${req.useWideSearch}"
     }
 
@@ -104,35 +111,50 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         if (cachedResult != null) {
             return cachedResult
         }
-        val q = URLEncoder.encode(req.query, "UTF-8")
-        val url = if (req.maxResults <= 0) stopSearchUrl(q) else stopSearchUrl(q, req.maxResults)
-        val data = fromJsonToResRobotStopData(httpLoader(url))
 
         val response = Ng.StopSearchResponse.newBuilder()
-        val allStops = data.stopLocationOrCoordLocation.toMutableSet()
 
-        if (req.useWideSearch) {
-            val wq = URLEncoder.encode("(${req.query}", "UTF-8")
-            val wideUrl = if (req.maxResults <= 0) stopSearchUrl(wq) else stopSearchUrl(wq, req.maxResults)
-            allStops.addAll(fromJsonToResRobotStopData(httpLoader(wideUrl)).stopLocationOrCoordLocation)
-        }
+        if (req.query.isNotEmpty()) {
+            val q = URLEncoder.encode(req.query, "UTF-8")
+            val url = if (req.maxResults <= 0) stopSearchUrl(q) else stopSearchUrl(q, req.maxResults)
+            val data = fromJsonToResRobotStopData(httpLoader(url))
+            val allStops = data.stopLocationOrCoordLocation.toMutableSet()
 
-        for (stop in allStops) {
-            if (stop.StopLocation == null) {
-                continue
+            if (req.useWideSearch) {
+                val wq = URLEncoder.encode("(${req.query}", "UTF-8")
+                val wideUrl = if (req.maxResults <= 0) stopSearchUrl(wq) else stopSearchUrl(wq, req.maxResults)
+                allStops.addAll(fromJsonToResRobotStopData(httpLoader(wideUrl)).stopLocationOrCoordLocation)
             }
 
-            val newStop = createStopPositionFromResRobotData(stop.StopLocation)
-            val existingStop = ensureStopExists(newStop)
+            for (stop in allStops) {
+                if (stop.StopLocation == null) {
+                    continue
+                }
 
-            check(existingStop.persisted) { "Should get a persisted stop.."}
+                val newStop = createStopPositionFromResRobotData(stop.StopLocation)
+                val existingStop = ensureStopExists(newStop)
 
-            if (existingStop.maybeUpdateWithInfoFrom(newStop)) {
-                withConnection { existingStop.updateToDb(it)}
+                check(existingStop.persisted) { "Should get a persisted stop.." }
+
+                if (existingStop.maybeUpdateWithInfoFrom(newStop)) {
+                    withConnection { existingStop.updateToDb(it) }
+                }
+                response.addStopData(existingStop.toStopData())
             }
-
-            response.addStopData(existingStop.toStopData())
         }
+
+        if (req.lat != 0.0) {
+            val box = req.locationBoxArea
+            val locationResults = withConnection {
+                queryByLocationBox(it,
+                    req.lng - box, req.lng + box,
+                    req.lat - box, req.lat + box)
+            }
+            for (stop in locationResults) {
+                response.addStopData(stop.toStopData())
+            }
+        }
+
         val builtResult = response.build()
         positionSearchCache.put(searchKey, builtResult)
         return builtResult
