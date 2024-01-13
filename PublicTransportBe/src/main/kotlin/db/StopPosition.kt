@@ -6,7 +6,27 @@ import se.locutus.proto.Ng.NgTrafficType
 import se.locutus.proto.Ng.SiteId
 import se.locutus.proto.Ng.StopData
 import java.sql.Connection
+import java.sql.ResultSet
 import kotlin.math.ln
+
+val QUERY_POSITION = "SELECT * FROM stop_position WHERE lng > ? AND lng < ? AND lat > ? AND lat < ?;"
+
+fun queryByLocationBox(connection: Connection,
+                       lng1 : Double, lng2 : Double, lat1 : Double, lat2 : Double) = buildList<StopPosition> {
+    check(lng2 > lng1) { "lng1 must be smaller than lng2!"}
+    check(lat2 > lat1) { "lat1 must be smaller than lat2!"}
+
+    val statement = connection.prepareCall(QUERY_POSITION)
+    statement.setDouble(1, lng1)
+    statement.setDouble(2, lng2)
+    statement.setDouble(3, lat1)
+    statement.setDouble(4, lat2)
+
+    val rs = statement.executeQuery()
+    while (rs.next()) {
+        add(StopPosition(rs))
+    }
+}
 
 class StopPosition(val sid : String) {
     companion object {
@@ -52,12 +72,20 @@ class StopPosition(val sid : String) {
         statement.setString(1, sid)
         val rs = statement.executeQuery()
         if (rs.next()) {
-            name = rs.getString("name")
-            lat = rs.getDouble("lat")
-            lng = rs.getDouble("lng")
-            trafficTypes = rs.getInt("trafficTypes")
-            persisted = true
+            setFromResultSet(rs)
         }
+    }
+
+    constructor(rs : ResultSet) :this(rs.getString("sid")) {
+        setFromResultSet(rs)
+    }
+
+    private fun setFromResultSet(rs : ResultSet) {
+        name = rs.getString("name")
+        lat = rs.getDouble("lat")
+        lng = rs.getDouble("lng")
+        trafficTypes = rs.getInt("trafficTypes")
+        persisted = true
     }
 
     constructor(sid: String, name : String, lat :Double, lng: Double) :this(sid) {
@@ -226,5 +254,9 @@ class StopPosition(val sid : String) {
             .setDisplayName(display)
             .setSite(SiteId.newBuilder().setStrSiteId(sid))
             .build()
+    }
+
+    override fun toString(): String {
+        return "StopPosition(sid='$sid', name='$name', lng=$lng, lat=$lat, trafficTypes=$trafficTypes)"
     }
 }

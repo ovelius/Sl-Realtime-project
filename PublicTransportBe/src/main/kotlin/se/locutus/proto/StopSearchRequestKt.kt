@@ -77,6 +77,48 @@ public object StopSearchRequestKt {
     public fun clearUseWideSearch() {
       _builder.clearUseWideSearch()
     }
+
+    /**
+     * ```
+     * If searching by position instead.
+     * ```
+     *
+     * `double lat = 4;`
+     */
+    public var lat: kotlin.Double
+      @JvmName("getLat")
+      get() = _builder.getLat()
+      @JvmName("setLat")
+      set(value) {
+        _builder.setLat(value)
+      }
+    /**
+     * ```
+     * If searching by position instead.
+     * ```
+     *
+     * `double lat = 4;`
+     */
+    public fun clearLat() {
+      _builder.clearLat()
+    }
+
+    /**
+     * `double lng = 5;`
+     */
+    public var lng: kotlin.Double
+      @JvmName("getLng")
+      get() = _builder.getLng()
+      @JvmName("setLng")
+      set(value) {
+        _builder.setLng(value)
+      }
+    /**
+     * `double lng = 5;`
+     */
+    public fun clearLng() {
+      _builder.clearLng()
+    }
   }
 }
 @kotlin.jvm.JvmSynthetic

@@ -99,6 +99,24 @@ class MainHandlerTest {
     }
 
     @Test
+    fun testStopSearchIsCached() {
+        val req = RequestData.newBuilder()
+            .setStopSearchRequest(StopSearchRequest.newBuilder().setQuery("test& "))
+            .build()
+        val url = stopSearchUrl(URLEncoder.encode("test& ", "UTF-8")).toString()
+        val data = DepartureDataTest::class.java.getResource("stop_search.json")!!.readText(Charsets.UTF_8)
+        fakeLoader.putFakeResponse(url, data)
+
+        val res = mainHandler.handleRequest(req)
+        assertThat(res.stopSearchResponse.stopDataCount).isEqualTo(10)
+        val res2 = mainHandler.handleRequest(req)
+        assertThat(res2.stopSearchResponse.stopDataCount).isEqualTo(10)
+
+        // Only one request.
+        assertThat(fakeLoader.requests).isEqualTo(mapOf(url to 1))
+    }
+
+    @Test
     fun testWideStopSearch() {
         val req = RequestData.newBuilder()
             .setStopSearchRequest(StopSearchRequest.newBuilder().setQuery("test& ")

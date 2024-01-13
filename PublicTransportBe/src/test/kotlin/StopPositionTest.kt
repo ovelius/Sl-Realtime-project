@@ -1,6 +1,7 @@
 import dagger.Component
 import db.DatabaseComponent
 import db.StopPosition
+import db.queryByLocationBox
 import se.locutus.proto.Ng
 import org.assertj.core.api.Assertions.assertThat
 import se.locutus.proto.Ng.DepartureData
@@ -11,6 +12,8 @@ import kotlin.test.*
 
 class StopPositionTest {
     val stopId1 = "site1"
+    val stopId2 = "site2"
+    val stopId3 = "site3"
 
     lateinit var db : TestDb
     lateinit var testDb : TestDbModule.TestDbCreator
@@ -185,4 +188,23 @@ class StopPositionTest {
         ))
     }
 
+
+    @Test
+    fun testQueryByLocation() {
+        val stop1 = StopPosition(stopId1, "stop1", 5.0, 5.0)
+        stop1.persistToDb(db.getConnection())
+        val stop2 = StopPosition(stopId2, "stop2", 5.0, 10.0)
+        stop2.persistToDb(db.getConnection())
+        val stop3 = StopPosition(stopId3, "stop3", 10.0, 10.0)
+        stop3.persistToDb(db.getConnection())
+
+        assertThat(queryByLocationBox(db.getConnection(), 3.0, 11.0, 3.0, 11.0)).hasSize(3)
+        assertThat(queryByLocationBox(db.getConnection(), 3.0, 11.0, 8.0, 11.0)).containsExactly(
+            StopPosition(stopId3, "stop3", 10.0, 10.0)
+        )
+        assertThat(queryByLocationBox(db.getConnection(), 3.0, 6.0, 4.0, 6.0)).containsExactly(
+            StopPosition(stopId1, "stop1", 10.0, 10.0)
+        )
+        assertThat(queryByLocationBox(db.getConnection(), 8.0, 11.0, 10.2, 11.0)).hasSize(0)
+    }
 }

@@ -7178,6 +7178,22 @@ public final class Ng {
      * @return The useWideSearch.
      */
     boolean getUseWideSearch();
+
+    /**
+     * <pre>
+     * If searching by position instead.
+     * </pre>
+     *
+     * <code>double lat = 4;</code>
+     * @return The lat.
+     */
+    double getLat();
+
+    /**
+     * <code>double lng = 5;</code>
+     * @return The lng.
+     */
+    double getLng();
   }
   /**
    * Protobuf type {@code se.locutus.proto.StopSearchRequest}
@@ -7276,6 +7292,32 @@ public final class Ng {
       return useWideSearch_;
     }
 
+    public static final int LAT_FIELD_NUMBER = 4;
+    private double lat_ = 0D;
+    /**
+     * <pre>
+     * If searching by position instead.
+     * </pre>
+     *
+     * <code>double lat = 4;</code>
+     * @return The lat.
+     */
+    @java.lang.Override
+    public double getLat() {
+      return lat_;
+    }
+
+    public static final int LNG_FIELD_NUMBER = 5;
+    private double lng_ = 0D;
+    /**
+     * <code>double lng = 5;</code>
+     * @return The lng.
+     */
+    @java.lang.Override
+    public double getLng() {
+      return lng_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -7299,6 +7341,12 @@ public final class Ng {
       if (useWideSearch_ != false) {
         output.writeBool(3, useWideSearch_);
       }
+      if (java.lang.Double.doubleToRawLongBits(lat_) != 0) {
+        output.writeDouble(4, lat_);
+      }
+      if (java.lang.Double.doubleToRawLongBits(lng_) != 0) {
+        output.writeDouble(5, lng_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -7318,6 +7366,14 @@ public final class Ng {
       if (useWideSearch_ != false) {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(3, useWideSearch_);
+      }
+      if (java.lang.Double.doubleToRawLongBits(lat_) != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeDoubleSize(4, lat_);
+      }
+      if (java.lang.Double.doubleToRawLongBits(lng_) != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeDoubleSize(5, lng_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -7340,6 +7396,12 @@ public final class Ng {
           != other.getMaxResults()) return false;
       if (getUseWideSearch()
           != other.getUseWideSearch()) return false;
+      if (java.lang.Double.doubleToLongBits(getLat())
+          != java.lang.Double.doubleToLongBits(
+              other.getLat())) return false;
+      if (java.lang.Double.doubleToLongBits(getLng())
+          != java.lang.Double.doubleToLongBits(
+              other.getLng())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -7358,6 +7420,12 @@ public final class Ng {
       hash = (37 * hash) + USE_WIDE_SEARCH_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
           getUseWideSearch());
+      hash = (37 * hash) + LAT_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          java.lang.Double.doubleToLongBits(getLat()));
+      hash = (37 * hash) + LNG_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          java.lang.Double.doubleToLongBits(getLng()));
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -7492,6 +7560,8 @@ public final class Ng {
         query_ = "";
         maxResults_ = 0;
         useWideSearch_ = false;
+        lat_ = 0D;
+        lng_ = 0D;
         return this;
       }
 
@@ -7533,6 +7603,12 @@ public final class Ng {
         }
         if (((from_bitField0_ & 0x00000004) != 0)) {
           result.useWideSearch_ = useWideSearch_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.lat_ = lat_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.lng_ = lng_;
         }
       }
 
@@ -7591,6 +7667,12 @@ public final class Ng {
         if (other.getUseWideSearch() != false) {
           setUseWideSearch(other.getUseWideSearch());
         }
+        if (other.getLat() != 0D) {
+          setLat(other.getLat());
+        }
+        if (other.getLng() != 0D) {
+          setLng(other.getLng());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -7632,6 +7714,16 @@ public final class Ng {
                 bitField0_ |= 0x00000004;
                 break;
               } // case 24
+              case 33: {
+                lat_ = input.readDouble();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 33
+              case 41: {
+                lng_ = input.readDouble();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 41
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -7781,6 +7873,82 @@ public final class Ng {
       public Builder clearUseWideSearch() {
         bitField0_ = (bitField0_ & ~0x00000004);
         useWideSearch_ = false;
+        onChanged();
+        return this;
+      }
+
+      private double lat_ ;
+      /**
+       * <pre>
+       * If searching by position instead.
+       * </pre>
+       *
+       * <code>double lat = 4;</code>
+       * @return The lat.
+       */
+      @java.lang.Override
+      public double getLat() {
+        return lat_;
+      }
+      /**
+       * <pre>
+       * If searching by position instead.
+       * </pre>
+       *
+       * <code>double lat = 4;</code>
+       * @param value The lat to set.
+       * @return This builder for chaining.
+       */
+      public Builder setLat(double value) {
+
+        lat_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * If searching by position instead.
+       * </pre>
+       *
+       * <code>double lat = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearLat() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        lat_ = 0D;
+        onChanged();
+        return this;
+      }
+
+      private double lng_ ;
+      /**
+       * <code>double lng = 5;</code>
+       * @return The lng.
+       */
+      @java.lang.Override
+      public double getLng() {
+        return lng_;
+      }
+      /**
+       * <code>double lng = 5;</code>
+       * @param value The lng to set.
+       * @return This builder for chaining.
+       */
+      public Builder setLng(double value) {
+
+        lng_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>double lng = 5;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearLng() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        lng_ = 0D;
         onChanged();
         return this;
       }
@@ -20109,7 +20277,7 @@ public final class Ng {
     /**
      * <code>int64 site_id = 1 [deprecated = true];</code>
      * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-     *     See messages.proto;l=275
+     *     See messages.proto;l=279
      * @return The siteId.
      */
     @java.lang.Deprecated long getSiteId();
@@ -20208,7 +20376,7 @@ public final class Ng {
     /**
      * <code>int64 site_id = 1 [deprecated = true];</code>
      * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-     *     See messages.proto;l=275
+     *     See messages.proto;l=279
      * @return The siteId.
      */
     @java.lang.Override
@@ -20815,7 +20983,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-       *     See messages.proto;l=275
+       *     See messages.proto;l=279
        * @return The siteId.
        */
       @java.lang.Override
@@ -20825,7 +20993,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-       *     See messages.proto;l=275
+       *     See messages.proto;l=279
        * @param value The siteId to set.
        * @return This builder for chaining.
        */
@@ -20839,7 +21007,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-       *     See messages.proto;l=275
+       *     See messages.proto;l=279
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearSiteId() {
@@ -21248,7 +21416,7 @@ public final class Ng {
     /**
      * <code>int64 site_id = 1 [deprecated = true];</code>
      * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-     *     See messages.proto;l=285
+     *     See messages.proto;l=289
      * @return The siteId.
      */
     @java.lang.Deprecated long getSiteId();
@@ -21369,7 +21537,7 @@ public final class Ng {
     /**
      * <code>int64 site_id = 1 [deprecated = true];</code>
      * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-     *     See messages.proto;l=285
+     *     See messages.proto;l=289
      * @return The siteId.
      */
     @java.lang.Override
@@ -21976,7 +22144,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-       *     See messages.proto;l=285
+       *     See messages.proto;l=289
        * @return The siteId.
        */
       @java.lang.Override
@@ -21986,7 +22154,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-       *     See messages.proto;l=285
+       *     See messages.proto;l=289
        * @param value The siteId to set.
        * @return This builder for chaining.
        */
@@ -22000,7 +22168,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-       *     See messages.proto;l=285
+       *     See messages.proto;l=289
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearSiteId() {
@@ -30783,134 +30951,134 @@ java.lang.String defaultValue) {
       "nfig\030\007 \003(\0132 .se.locutus.proto.OperatorCo" +
       "nfig\"O\n\024SetDepartureMetaData\0227\n\016departur" +
       "e_data\030\001 \001(\0132\037.se.locutus.proto.Departur" +
-      "eData\"P\n\021StopSearchRequest\022\r\n\005query\030\001 \001(" +
+      "eData\"j\n\021StopSearchRequest\022\r\n\005query\030\001 \001(" +
       "\t\022\023\n\013max_results\030\002 \001(\005\022\027\n\017use_wide_searc" +
-      "h\030\003 \001(\010\"C\n\022StopSearchResponse\022-\n\tstop_da" +
-      "ta\030\001 \003(\0132\032.se.locutus.proto.StopData\"\301\001\n" +
-      "\026WidgetLoadResponseData\022\r\n\005line1\030\001 \001(\t\022\r" +
-      "\n\005line2\030\002 \001(\t\022\017\n\007minutes\030\003 \001(\t\022\017\n\007second" +
-      "s\030\004 \001(\005\022\r\n\005color\030\005 \001(\005\0225\n\014traffic_type\030\006" +
-      " \001(\0162\037.se.locutus.proto.NgTrafficType\022\024\n" +
-      "\014idle_message\030\007 \001(\t\022\013\n\003url\030\010 \001(\t\"U\n\021Load" +
-      "ErrorResponse\022/\n\nerror_type\030\001 \001(\0162\033.se.l" +
-      "ocutus.proto.ErrorType\022\017\n\007message\030\002 \001(\t\"" +
-      "\201\001\n\030AllDepaturesResponseData\022-\n\tstop_dat" +
-      "a\030\001 \001(\0132\032.se.locutus.proto.StopData\0226\n\rd" +
-      "epature_data\030\002 \003(\0132\037.se.locutus.proto.De" +
-      "partureData\"\356\001\n\rDepartureData\022\026\n\016canonic" +
-      "al_name\030\001 \001(\t\022\r\n\005color\030\002 \001(\005\022\030\n\020group_of" +
-      "_line_id\030\003 \001(\005\022\024\n\014direction_id\030\004 \001(\005\0225\n\014" +
-      "traffic_type\030\005 \001(\0162\037.se.locutus.proto.Ng" +
-      "TrafficType\0228\n\010operator\030\006 \001(\0162&.se.locut" +
-      "us.proto.ResRobotOperatorEnum\022\025\n\roperato" +
-      "r_name\030\007 \001(\t\".\n\006SiteId\022\017\n\007site_id\030\001 \001(\003\022" +
-      "\023\n\013str_site_id\030\002 \001(\t\"\325\001\n\010StopData\022\017\n\007sit" +
-      "e_id\030\001 \001(\003\022&\n\004site\030\006 \001(\0132\030.se.locutus.pr" +
-      "oto.SiteId\022\026\n\016canonical_name\030\002 \001(\t\022\024\n\014di" +
-      "splay_name\030\003 \001(\t\022\013\n\003lat\030\004 \001(\001\022\013\n\003lng\030\005 \001" +
-      "(\001\0225\n\014traffic_type\030\007 \003(\0162\037.se.locutus.pr" +
-      "oto.NgTrafficType\022\021\n\tmeta_stop\030\010 \001(\010\"5\n\023" +
-      "PingRequestResponse\022\036\n\026local_timestamp_m" +
-      "illis\030\001 \001(\003\"<\n\nLineFilter\022\030\n\020group_of_li" +
-      "ne_id\030\001 \001(\005\022\024\n\014direction_id\030\002 \001(\005\"?\n\020Dep" +
-      "arturesFilter\022\022\n\ndepartures\030\001 \003(\t\022\027\n\017dep" +
-      "artures_hash\030\002 \003(\005\"\244\001\n\023WidgetConfigurati" +
-      "on\022\021\n\twidget_id\030\001 \001(\003\022?\n\022stop_configurat" +
-      "ion\030\002 \003(\0132#.se.locutus.proto.StopConfigu" +
-      "ration\0229\n\017update_settings\030\003 \001(\0132 .se.loc" +
-      "utus.proto.UpdateSettings\"\242\002\n\016UpdateSett" +
-      "ings\022@\n\013update_mode\030\001 \001(\0162+.se.locutus.p" +
-      "roto.UpdateSettings.UpdateMode\022\035\n\025update" +
-      "_when_screen_on\030\002 \001(\010\022\036\n\026update_sequence" +
-      "_length\030\003 \001(\005\022\035\n\025interactions_to_learn\030\004" +
-      " \001(\005\022\030\n\020learning_periods\030\005 \001(\005\"V\n\nUpdate" +
-      "Mode\022\030\n\024LEARNING_UPDATE_MODE\020\000\022\026\n\022MANUAL" +
-      "_UPDATE_MODE\020\001\022\026\n\022ALWAYS_UPDATE_MODE\020\002\"\225" +
-      "\001\n\016StoredStopData\022\023\n\007site_id\030\001 \001(\003B\002\030\001\022&" +
-      "\n\004site\030\006 \001(\0132\030.se.locutus.proto.SiteId\022\026" +
-      "\n\016canonical_name\030\002 \001(\t\022\024\n\014display_name\030\003" +
-      " \001(\t\022\013\n\003lat\030\004 \001(\001\022\013\n\003lng\030\005 \001(\001\"\300\001\n\017StopD" +
-      "ataRequest\022\023\n\007site_id\030\001 \001(\003B\002\030\001\022&\n\004site\030" +
-      "\004 \001(\0132\030.se.locutus.proto.SiteId\022=\n\021depar" +
-      "tures_filter\030\002 \001(\0132\".se.locutus.proto.De" +
-      "parturesFilter\0221\n\013line_filter\030\003 \003(\0132\034.se" +
-      ".locutus.proto.LineFilter\"\222\002\n\013ColorConfi" +
-      "g\022\033\n\023override_main_color\030\001 \001(\010\022\022\n\nmain_c" +
-      "olor\030\002 \001(\005\022\033\n\023override_text_color\030\003 \001(\010\022" +
-      "\022\n\ntext_color\030\004 \001(\005\022\031\n\021override_bg_color" +
-      "\030\005 \001(\010\022\020\n\010bg_color\030\006 \001(\005\022\037\n\027override_tag" +
-      "_text_color\030\007 \001(\010\022\026\n\016tag_text_color\030\010 \001(" +
-      "\005\022!\n\031override_middle_bar_color\030\t \001(\010\022\030\n\020" +
-      "middle_bar_color\030\n \001(\005\"\327\001\n\tThemeData\0223\n\014" +
-      "color_config\030\001 \001(\0132\035.se.locutus.proto.Co" +
-      "lorConfig\022W\n\027departure_name_mappings\030\002 \003" +
-      "(\01326.se.locutus.proto.ThemeData.Departur" +
-      "eNameMappingsEntry\032<\n\032DepartureNameMappi" +
-      "ngsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001" +
-      "\"\353\001\n\021StopConfiguration\0223\n\tstop_data\030\001 \001(" +
-      "\0132 .se.locutus.proto.StoredStopData\022=\n\021d" +
-      "epartures_filter\030\002 \001(\0132\".se.locutus.prot" +
-      "o.DeparturesFilter\0221\n\013line_filter\030\003 \003(\0132" +
-      "\034.se.locutus.proto.LineFilter\022/\n\ntheme_d" +
-      "ata\030\004 \001(\0132\033.se.locutus.proto.ThemeData\"d" +
-      "\n\017TrafficMetaData\022\r\n\005color\030\001 \001(\005\022\031\n\021has_" +
-      "realtime_data\030\002 \001(\010\022\'\n\037remove_string_in_" +
-      "departure_name\030\003 \001(\t\"7\n\017VariableSetting\022" +
-      "\021\n\tint_value\030\001 \001(\005\022\021\n\tstr_value\030\002 \001(\t\"\254\002" +
-      "\n\016OperatorConfig\0228\n\010operator\030\001 \001(\0162&.se." +
-      "locutus.proto.ResRobotOperatorEnum\022\023\n\013fa" +
-      "vicon_url\030\002 \001(\t\022\031\n\021favicon_bytes_png\030\003 \001" +
-      "(\014\022S\n\022departure_metadata\030\004 \003(\01327.se.locu" +
-      "tus.proto.OperatorConfig.DepartureMetada" +
-      "taEntry\032[\n\026DepartureMetadataEntry\022\013\n\003key" +
-      "\030\001 \001(\t\0220\n\005value\030\002 \001(\0132!.se.locutus.proto" +
-      ".TrafficMetaData:\0028\001\"\205\005\n\020ServerSideConfi" +
-      "g\022S\n\021variable_settings\030\001 \003(\01328.se.locutu" +
-      "s.proto.ServerSideConfig.VariableSetting" +
-      "sEntry\022T\n\022operator_icon_urls\030\002 \003(\01328.se." +
-      "locutus.proto.ServerSideConfig.OperatorI" +
-      "conUrlsEntry\022V\n\023legacy_stop_mapping\030\003 \003(" +
-      "\01329.se.locutus.proto.ServerSideConfig.Le" +
-      "gacyStopMappingEntry\022`\n\030hardcoded_color_" +
-      "mappings\030\004 \003(\0132>.se.locutus.proto.Server" +
-      "SideConfig.HardcodedColorMappingsEntry\032Z" +
-      "\n\025VariableSettingsEntry\022\013\n\003key\030\001 \001(\t\0220\n\005" +
-      "value\030\002 \001(\0132!.se.locutus.proto.VariableS" +
-      "etting:\0028\001\0327\n\025OperatorIconUrlsEntry\022\013\n\003k" +
-      "ey\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\0328\n\026LegacySto" +
-      "pMappingEntry\022\013\n\003key\030\001 \001(\003\022\r\n\005value\030\002 \001(" +
-      "\t:\0028\001\032=\n\033HardcodedColorMappingsEntry\022\013\n\003" +
-      "key\030\001 \001(\t\022\r\n\005value\030\002 \001(\005:\0028\001*[\n\tErrorTyp" +
-      "e\022\021\n\rUNKNOWN_ERROR\020\000\022\021\n\rNO_DEPARTURES\020\001\022" +
-      "\020\n\014SL_API_ERROR\020\002\022\026\n\022RESROBOT_API_ERROR\020" +
-      "\003*\201\001\n\rNgTrafficType\022\030\n\024UNKNOWN_TRAFFIC_T" +
-      "YPE\020\000\022\t\n\005METRO\020\001\022\007\n\003BUS\020\002\022\t\n\005TRAIN\020\003\022\010\n\004" +
-      "TRAM\020\004\022\010\n\004BOAT\020\005\022\017\n\013SPEED_TRAIN\020\006\022\022\n\016REG" +
-      "IONAL_TRAIN\020\007*\246\007\n\024ResRobotOperatorEnum\022\023" +
-      "\n\017UKNOWN_OPERATOR\020\000\022\006\n\002SJ\020J\022\006\n\002VY\020L\022\007\n\002U" +
-      "L\020\373\001\022\026\n\021SORMLANDSTRAFIKEN\020\374\001\022\024\n\017OSTGOTAT" +
-      "RAFIKEN\020\375\001\022\010\n\003JLT\020\376\001\022\033\n\026LANSTRAFIKEN_KRO" +
-      "NOBERG\020\377\001\022\010\n\003KLT\020\200\002\022\025\n\020BLEKINGETRAFIKEN\020" +
-      "\202\002\022\025\n\020HALLANDSTRAFIKEN\020\205\002\022\024\n\017VARMLANDSTR" +
-      "AFIK\020\211\002\022\007\n\002VL\020\212\002\022\017\n\nDALATRAFIK\020\213\002\022\r\n\010X_T" +
-      "RAFIK\020\214\002\022\032\n\025LANSTRAFIKEN_JAMTLAND\020\217\002\022\036\n\031" +
-      "LANSTRAFIKEN_VASTERBOTTEN\020\220\002\022\034\n\027LANSTRAF" +
-      "IKEN_NORRBOTTEN\020\221\002\022\007\n\002SL\020\223\002\022\022\n\rSKANETRAF" +
-      "IKEN\020\224\002\022\022\n\rFLYGBUSSSARNA\020\225\002\022\017\n\nVASTTRAFI" +
-      "K\020\227\002\022\024\n\017ARLANDA_EXPRESS\020\237\002\022\030\n\023LANSTRAFIK" +
-      "EN_OREBRO\020\241\002\022\020\n\013ORESUNDSTAG\020\254\002\022\r\n\010MALART" +
-      "AG\020\271\002\022\013\n\006VY_TAG\020\273\002\022\032\n\025VARMLANDSTRAFIK_TR" +
-      "AIN\020\275\002\022\016\n\tFLIXTRAIN\020\304\002\022\025\n\020TAG_I_BERGSLAG" +
-      "EN\020\305\002\022\014\n\007BUS4YOU\020\307\002\022\017\n\nVY_EXPRESS\020\310\002\022\021\n\014" +
-      "MASEXPRESSEN\020\351\002\022\021\n\014SILVERLINJEN\020\354\002\022\022\n\rHA" +
-      "RJEDALINGEN\020\355\002\022\023\n\016ORESUNDSLINJEN\020\362\002\022\017\n\nS" +
-      "NALLTAGET\020\374\002\022\016\n\tVY_NATTAG\020\200\004\022\014\n\007NORRTAG\020" +
-      "\201\004\022\017\n\nKROSATAGEN\020\307\004\022\n\n\005TAGAB\020\312\004\022\022\n\rKARLS" +
-      "TADSBUSS\020\331\004\022\026\n\021LULEA_LOKALTRAFIK\020\332\004\022\020\n\013T" +
-      "ROSABUSSEN\020\334\004\022\034\n\027STADSBUSSARNA_OSTERSUND" +
-      "\020\207\005\022\020\n\013KROSATAGEN2\020\210\005\022\t\n\004MTRX\020\254\006\022\026\n\021VAST" +
-      "ERVIK_EXPRESS\020\265\006\022\014\n\007FLIXBUS\020\306\006B\004B\002Ngb\006pr" +
-      "oto3"
+      "h\030\003 \001(\010\022\013\n\003lat\030\004 \001(\001\022\013\n\003lng\030\005 \001(\001\"C\n\022Sto" +
+      "pSearchResponse\022-\n\tstop_data\030\001 \003(\0132\032.se." +
+      "locutus.proto.StopData\"\301\001\n\026WidgetLoadRes" +
+      "ponseData\022\r\n\005line1\030\001 \001(\t\022\r\n\005line2\030\002 \001(\t\022" +
+      "\017\n\007minutes\030\003 \001(\t\022\017\n\007seconds\030\004 \001(\005\022\r\n\005col" +
+      "or\030\005 \001(\005\0225\n\014traffic_type\030\006 \001(\0162\037.se.locu" +
+      "tus.proto.NgTrafficType\022\024\n\014idle_message\030" +
+      "\007 \001(\t\022\013\n\003url\030\010 \001(\t\"U\n\021LoadErrorResponse\022" +
+      "/\n\nerror_type\030\001 \001(\0162\033.se.locutus.proto.E" +
+      "rrorType\022\017\n\007message\030\002 \001(\t\"\201\001\n\030AllDepatur" +
+      "esResponseData\022-\n\tstop_data\030\001 \001(\0132\032.se.l" +
+      "ocutus.proto.StopData\0226\n\rdepature_data\030\002" +
+      " \003(\0132\037.se.locutus.proto.DepartureData\"\356\001" +
+      "\n\rDepartureData\022\026\n\016canonical_name\030\001 \001(\t\022" +
+      "\r\n\005color\030\002 \001(\005\022\030\n\020group_of_line_id\030\003 \001(\005" +
+      "\022\024\n\014direction_id\030\004 \001(\005\0225\n\014traffic_type\030\005" +
+      " \001(\0162\037.se.locutus.proto.NgTrafficType\0228\n" +
+      "\010operator\030\006 \001(\0162&.se.locutus.proto.ResRo" +
+      "botOperatorEnum\022\025\n\roperator_name\030\007 \001(\t\"." +
+      "\n\006SiteId\022\017\n\007site_id\030\001 \001(\003\022\023\n\013str_site_id" +
+      "\030\002 \001(\t\"\325\001\n\010StopData\022\017\n\007site_id\030\001 \001(\003\022&\n\004" +
+      "site\030\006 \001(\0132\030.se.locutus.proto.SiteId\022\026\n\016" +
+      "canonical_name\030\002 \001(\t\022\024\n\014display_name\030\003 \001" +
+      "(\t\022\013\n\003lat\030\004 \001(\001\022\013\n\003lng\030\005 \001(\001\0225\n\014traffic_" +
+      "type\030\007 \003(\0162\037.se.locutus.proto.NgTrafficT" +
+      "ype\022\021\n\tmeta_stop\030\010 \001(\010\"5\n\023PingRequestRes" +
+      "ponse\022\036\n\026local_timestamp_millis\030\001 \001(\003\"<\n" +
+      "\nLineFilter\022\030\n\020group_of_line_id\030\001 \001(\005\022\024\n" +
+      "\014direction_id\030\002 \001(\005\"?\n\020DeparturesFilter\022" +
+      "\022\n\ndepartures\030\001 \003(\t\022\027\n\017departures_hash\030\002" +
+      " \003(\005\"\244\001\n\023WidgetConfiguration\022\021\n\twidget_i" +
+      "d\030\001 \001(\003\022?\n\022stop_configuration\030\002 \003(\0132#.se" +
+      ".locutus.proto.StopConfiguration\0229\n\017upda" +
+      "te_settings\030\003 \001(\0132 .se.locutus.proto.Upd" +
+      "ateSettings\"\242\002\n\016UpdateSettings\022@\n\013update" +
+      "_mode\030\001 \001(\0162+.se.locutus.proto.UpdateSet" +
+      "tings.UpdateMode\022\035\n\025update_when_screen_o" +
+      "n\030\002 \001(\010\022\036\n\026update_sequence_length\030\003 \001(\005\022" +
+      "\035\n\025interactions_to_learn\030\004 \001(\005\022\030\n\020learni" +
+      "ng_periods\030\005 \001(\005\"V\n\nUpdateMode\022\030\n\024LEARNI" +
+      "NG_UPDATE_MODE\020\000\022\026\n\022MANUAL_UPDATE_MODE\020\001" +
+      "\022\026\n\022ALWAYS_UPDATE_MODE\020\002\"\225\001\n\016StoredStopD" +
+      "ata\022\023\n\007site_id\030\001 \001(\003B\002\030\001\022&\n\004site\030\006 \001(\0132\030" +
+      ".se.locutus.proto.SiteId\022\026\n\016canonical_na" +
+      "me\030\002 \001(\t\022\024\n\014display_name\030\003 \001(\t\022\013\n\003lat\030\004 " +
+      "\001(\001\022\013\n\003lng\030\005 \001(\001\"\300\001\n\017StopDataRequest\022\023\n\007" +
+      "site_id\030\001 \001(\003B\002\030\001\022&\n\004site\030\004 \001(\0132\030.se.loc" +
+      "utus.proto.SiteId\022=\n\021departures_filter\030\002" +
+      " \001(\0132\".se.locutus.proto.DeparturesFilter" +
+      "\0221\n\013line_filter\030\003 \003(\0132\034.se.locutus.proto" +
+      ".LineFilter\"\222\002\n\013ColorConfig\022\033\n\023override_" +
+      "main_color\030\001 \001(\010\022\022\n\nmain_color\030\002 \001(\005\022\033\n\023" +
+      "override_text_color\030\003 \001(\010\022\022\n\ntext_color\030" +
+      "\004 \001(\005\022\031\n\021override_bg_color\030\005 \001(\010\022\020\n\010bg_c" +
+      "olor\030\006 \001(\005\022\037\n\027override_tag_text_color\030\007 " +
+      "\001(\010\022\026\n\016tag_text_color\030\010 \001(\005\022!\n\031override_" +
+      "middle_bar_color\030\t \001(\010\022\030\n\020middle_bar_col" +
+      "or\030\n \001(\005\"\327\001\n\tThemeData\0223\n\014color_config\030\001" +
+      " \001(\0132\035.se.locutus.proto.ColorConfig\022W\n\027d" +
+      "eparture_name_mappings\030\002 \003(\01326.se.locutu" +
+      "s.proto.ThemeData.DepartureNameMappingsE" +
+      "ntry\032<\n\032DepartureNameMappingsEntry\022\013\n\003ke" +
+      "y\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"\353\001\n\021StopConfi" +
+      "guration\0223\n\tstop_data\030\001 \001(\0132 .se.locutus" +
+      ".proto.StoredStopData\022=\n\021departures_filt" +
+      "er\030\002 \001(\0132\".se.locutus.proto.DeparturesFi" +
+      "lter\0221\n\013line_filter\030\003 \003(\0132\034.se.locutus.p" +
+      "roto.LineFilter\022/\n\ntheme_data\030\004 \001(\0132\033.se" +
+      ".locutus.proto.ThemeData\"d\n\017TrafficMetaD" +
+      "ata\022\r\n\005color\030\001 \001(\005\022\031\n\021has_realtime_data\030" +
+      "\002 \001(\010\022\'\n\037remove_string_in_departure_name" +
+      "\030\003 \001(\t\"7\n\017VariableSetting\022\021\n\tint_value\030\001" +
+      " \001(\005\022\021\n\tstr_value\030\002 \001(\t\"\254\002\n\016OperatorConf" +
+      "ig\0228\n\010operator\030\001 \001(\0162&.se.locutus.proto." +
+      "ResRobotOperatorEnum\022\023\n\013favicon_url\030\002 \001(" +
+      "\t\022\031\n\021favicon_bytes_png\030\003 \001(\014\022S\n\022departur" +
+      "e_metadata\030\004 \003(\01327.se.locutus.proto.Oper" +
+      "atorConfig.DepartureMetadataEntry\032[\n\026Dep" +
+      "artureMetadataEntry\022\013\n\003key\030\001 \001(\t\0220\n\005valu" +
+      "e\030\002 \001(\0132!.se.locutus.proto.TrafficMetaDa" +
+      "ta:\0028\001\"\205\005\n\020ServerSideConfig\022S\n\021variable_" +
+      "settings\030\001 \003(\01328.se.locutus.proto.Server" +
+      "SideConfig.VariableSettingsEntry\022T\n\022oper" +
+      "ator_icon_urls\030\002 \003(\01328.se.locutus.proto." +
+      "ServerSideConfig.OperatorIconUrlsEntry\022V" +
+      "\n\023legacy_stop_mapping\030\003 \003(\01329.se.locutus" +
+      ".proto.ServerSideConfig.LegacyStopMappin" +
+      "gEntry\022`\n\030hardcoded_color_mappings\030\004 \003(\013" +
+      "2>.se.locutus.proto.ServerSideConfig.Har" +
+      "dcodedColorMappingsEntry\032Z\n\025VariableSett" +
+      "ingsEntry\022\013\n\003key\030\001 \001(\t\0220\n\005value\030\002 \001(\0132!." +
+      "se.locutus.proto.VariableSetting:\0028\001\0327\n\025" +
+      "OperatorIconUrlsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005va" +
+      "lue\030\002 \001(\t:\0028\001\0328\n\026LegacyStopMappingEntry\022" +
+      "\013\n\003key\030\001 \001(\003\022\r\n\005value\030\002 \001(\t:\0028\001\032=\n\033Hardc" +
+      "odedColorMappingsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005v" +
+      "alue\030\002 \001(\005:\0028\001*[\n\tErrorType\022\021\n\rUNKNOWN_E" +
+      "RROR\020\000\022\021\n\rNO_DEPARTURES\020\001\022\020\n\014SL_API_ERRO" +
+      "R\020\002\022\026\n\022RESROBOT_API_ERROR\020\003*\201\001\n\rNgTraffi" +
+      "cType\022\030\n\024UNKNOWN_TRAFFIC_TYPE\020\000\022\t\n\005METRO" +
+      "\020\001\022\007\n\003BUS\020\002\022\t\n\005TRAIN\020\003\022\010\n\004TRAM\020\004\022\010\n\004BOAT" +
+      "\020\005\022\017\n\013SPEED_TRAIN\020\006\022\022\n\016REGIONAL_TRAIN\020\007*" +
+      "\246\007\n\024ResRobotOperatorEnum\022\023\n\017UKNOWN_OPERA" +
+      "TOR\020\000\022\006\n\002SJ\020J\022\006\n\002VY\020L\022\007\n\002UL\020\373\001\022\026\n\021SORMLA" +
+      "NDSTRAFIKEN\020\374\001\022\024\n\017OSTGOTATRAFIKEN\020\375\001\022\010\n\003" +
+      "JLT\020\376\001\022\033\n\026LANSTRAFIKEN_KRONOBERG\020\377\001\022\010\n\003K" +
+      "LT\020\200\002\022\025\n\020BLEKINGETRAFIKEN\020\202\002\022\025\n\020HALLANDS" +
+      "TRAFIKEN\020\205\002\022\024\n\017VARMLANDSTRAFIK\020\211\002\022\007\n\002VL\020" +
+      "\212\002\022\017\n\nDALATRAFIK\020\213\002\022\r\n\010X_TRAFIK\020\214\002\022\032\n\025LA" +
+      "NSTRAFIKEN_JAMTLAND\020\217\002\022\036\n\031LANSTRAFIKEN_V" +
+      "ASTERBOTTEN\020\220\002\022\034\n\027LANSTRAFIKEN_NORRBOTTE" +
+      "N\020\221\002\022\007\n\002SL\020\223\002\022\022\n\rSKANETRAFIKEN\020\224\002\022\022\n\rFLY" +
+      "GBUSSSARNA\020\225\002\022\017\n\nVASTTRAFIK\020\227\002\022\024\n\017ARLAND" +
+      "A_EXPRESS\020\237\002\022\030\n\023LANSTRAFIKEN_OREBRO\020\241\002\022\020" +
+      "\n\013ORESUNDSTAG\020\254\002\022\r\n\010MALARTAG\020\271\002\022\013\n\006VY_TA" +
+      "G\020\273\002\022\032\n\025VARMLANDSTRAFIK_TRAIN\020\275\002\022\016\n\tFLIX" +
+      "TRAIN\020\304\002\022\025\n\020TAG_I_BERGSLAGEN\020\305\002\022\014\n\007BUS4Y" +
+      "OU\020\307\002\022\017\n\nVY_EXPRESS\020\310\002\022\021\n\014MASEXPRESSEN\020\351" +
+      "\002\022\021\n\014SILVERLINJEN\020\354\002\022\022\n\rHARJEDALINGEN\020\355\002" +
+      "\022\023\n\016ORESUNDSLINJEN\020\362\002\022\017\n\nSNALLTAGET\020\374\002\022\016" +
+      "\n\tVY_NATTAG\020\200\004\022\014\n\007NORRTAG\020\201\004\022\017\n\nKROSATAG" +
+      "EN\020\307\004\022\n\n\005TAGAB\020\312\004\022\022\n\rKARLSTADSBUSS\020\331\004\022\026\n" +
+      "\021LULEA_LOKALTRAFIK\020\332\004\022\020\n\013TROSABUSSEN\020\334\004\022" +
+      "\034\n\027STADSBUSSARNA_OSTERSUND\020\207\005\022\020\n\013KROSATA" +
+      "GEN2\020\210\005\022\t\n\004MTRX\020\254\006\022\026\n\021VASTERVIK_EXPRESS\020" +
+      "\265\006\022\014\n\007FLIXBUS\020\306\006B\004B\002Ngb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -30951,7 +31119,7 @@ java.lang.String defaultValue) {
     internal_static_se_locutus_proto_StopSearchRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_StopSearchRequest_descriptor,
-        new java.lang.String[] { "Query", "MaxResults", "UseWideSearch", });
+        new java.lang.String[] { "Query", "MaxResults", "UseWideSearch", "Lat", "Lng", });
     internal_static_se_locutus_proto_StopSearchResponse_descriptor =
       getDescriptor().getMessageTypes().get(6);
     internal_static_se_locutus_proto_StopSearchResponse_fieldAccessorTable = new

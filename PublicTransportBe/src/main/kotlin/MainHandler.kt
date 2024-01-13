@@ -24,6 +24,7 @@ import java.net.URLEncoder
 import java.sql.Connection
 import java.time.Clock
 import java.time.Duration
+import java.util.*
 import javax.imageio.ImageIO
 import javax.inject.Inject
 import javax.inject.Provider
@@ -46,6 +47,13 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
     val positionCache : Cache<String, StopPosition> = CacheBuilder.newBuilder()
         .expireAfterAccess(Duration.ofHours(
             configProvider.readIntValueOrDefault("position_expire_hours", 2)
+                .toLong()))
+        .ticker(ticker)
+        .build()
+
+    private val positionSearchCache : Cache<String, StopSearchResponse> = CacheBuilder.newBuilder()
+        .expireAfterAccess(Duration.ofSeconds(
+            configProvider.readIntValueOrDefault("search_cache_expire_seconds", 120)
                 .toLong()))
         .ticker(ticker)
         .build()
@@ -85,8 +93,17 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         }
     }
 
+    private fun stopSearchAsCacheKey(req: StopSearchRequest) : String {
+        return "${req.query.lowercase(Locale.getDefault())}_${req.useWideSearch}"
+    }
 
     private fun handleStopSearch(req: Ng.StopSearchRequest) : Ng.StopSearchResponse {
+        val searchKey = stopSearchAsCacheKey(req)
+        // Check cache first...
+        val cachedResult =  positionSearchCache.getIfPresent(searchKey)
+        if (cachedResult != null) {
+            return cachedResult
+        }
         val q = URLEncoder.encode(req.query, "UTF-8")
         val url = if (req.maxResults <= 0) stopSearchUrl(q) else stopSearchUrl(q, req.maxResults)
         val data = fromJsonToResRobotStopData(httpLoader(url))
@@ -116,7 +133,9 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
 
             response.addStopData(existingStop.toStopData())
         }
-        return response.build()
+        val builtResult = response.build()
+        positionSearchCache.put(searchKey, builtResult)
+        return builtResult
     }
 
     private fun ensureStopExists(transient: StopPosition) : StopPosition {
