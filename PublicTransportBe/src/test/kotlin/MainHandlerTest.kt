@@ -462,7 +462,7 @@ class MainHandlerTest {
         assertThat(res.loadResponse).isEqualTo(mainHandler.legacyHintResponse())
     }
 
-    private fun prepareStopSearch(q : String, wide : Boolean = false, maxNo : Int = 500, file : String = "stop_search.json") : RequestData {
+    private fun prepareStopSearch(q : String, wide : Boolean = false, maxNo : Int = 30, file : String = "stop_search.json") : RequestData {
         val req = RequestData.newBuilder()
             .setStopSearchRequest(StopSearchRequest.newBuilder().setQuery(q).setUseWideSearch(wide)
                 .setMaxResults(maxNo))

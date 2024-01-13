@@ -16,7 +16,7 @@ fun departureBoardFUrlFor(sid : String, durationMinutes : Int) : URI {
     return URI("https://api.resrobot.se/v2.1/departureBoard?id=$sid&format=json&duration=${durationMinutes}&accessId=$API_KEY")
 }
 
-fun stopSearchUrl(q : String, maxNo : Int = 500) : URI {
+fun stopSearchUrl(q : String, maxNo : Int = 30) : URI {
     return URI("https://api.resrobot.se/v2.1/location.name?input=$q&maxNo=$maxNo&format=json&accessId=$API_KEY")
 }
 
