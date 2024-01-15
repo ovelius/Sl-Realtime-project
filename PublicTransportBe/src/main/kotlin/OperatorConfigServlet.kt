@@ -56,6 +56,22 @@ class OperatorConfigServlet : HttpServlet() {
         }
     }
 
+    private fun tryGetColorInt(input : String) : Int {
+        var intValue = 0
+        intValue = try {
+            input.toInt()
+        } catch (e : java.lang.NumberFormatException) {
+            Integer.parseInt(input, 16)
+        }
+
+        // Make sure there is alpha...
+        val mask = 0xff shl  24
+        if (intValue and mask == 0) {
+            intValue = intValue or mask
+        }
+        return intValue
+    }
+
     @kotlin.Throws(ServletException::class, java.io.IOException::class)
     protected override fun doPost(request: HttpServletRequest?, response: HttpServletResponse) {
         val operator = ResRobotOperatorEnum.valueOf(request!!.getParameter("operatorName"))
@@ -76,7 +92,7 @@ class OperatorConfigServlet : HttpServlet() {
                 val meta: Ng.TrafficMetaData.Builder = if (builder.departureMetadataMap.containsKey(departureKey))
                     builder.departureMetadataMap[departureKey]!!.toBuilder() else TrafficMetaData.newBuilder()
                 if (departureColor != null) {
-                    meta.color = departureColor.toInt()
+                    meta.color = tryGetColorInt(departureColor)
                 }
                 if (departureNameReplace != null) {
                     meta.removeStringInDepartureName = departureNameReplace

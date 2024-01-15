@@ -54,7 +54,7 @@ class MainServlet : HttpServlet() {
             val q = request.getParameter("stopSearch")
 
             val searchReq = Ng.RequestData.newBuilder()
-                .setStopSearchRequest(Ng.StopSearchRequest.newBuilder().setQuery(q))
+                .setStopSearchRequest(Ng.StopSearchRequest.newBuilder().setQuery(q).setUseWideSearch(true))
                 .build()
             val stopSearchResponse = handler.handleRequest(searchReq).stopSearchResponse
 

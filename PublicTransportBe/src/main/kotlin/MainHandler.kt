@@ -109,6 +109,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         // Check cache first...
         val cachedResult =  positionSearchCache.getIfPresent(searchKey)
         if (cachedResult != null) {
+            reportStat("stop_search_cache_hit")
             return cachedResult
         }
 
@@ -157,6 +158,9 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
 
         val builtResult = response.build()
         positionSearchCache.put(searchKey, builtResult)
+        if (builtResult.stopDataList.isEmpty()) {
+            reportStat("empty_stop_search_result")
+        }
         return builtResult
     }
 
