@@ -140,6 +140,13 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
                 if (existingStop.maybeUpdateWithInfoFrom(newStop)) {
                     withConnection { existingStop.updateToDb(it) }
                 }
+                // Don't add meta stops, they kind of don't work.
+                // https://support.trafiklab.se/org/trafiklabse/d/saknar-realtidsdata-i-resrobot-for-malartag/?subscription=mfk187uw54k9ji1o8nkqaaoznxza1dnk#c4548684
+                if (configProvider.readIntValueOrDefault("drop_meta_stops_in_search", 1) > 0) {
+                    if (newStop.isMetaStop()) {
+                        continue
+                    }
+                }
                 response.addStopData(existingStop.toStopData())
             }
         }

@@ -7,9 +7,9 @@ import se.locutus.proto.Ng.SiteId
 import se.locutus.proto.Ng.StopData
 import java.sql.Connection
 import java.sql.ResultSet
-import kotlin.math.ln
 
 val QUERY_POSITION = "SELECT * FROM stop_position WHERE lng > ? AND lng < ? AND lat > ? AND lat < ?;"
+val QUERY_SID_BY_DEPARTURE = "SELECT sid FROM stop_departures WHERE canonical_name = ?"
 
 fun queryByLocationBox(connection: Connection,
                        lng1 : Double, lng2 : Double, lat1 : Double, lat2 : Double) = buildList<StopPosition> {
@@ -26,6 +26,11 @@ fun queryByLocationBox(connection: Connection,
     while (rs.next()) {
         add(StopPosition(rs))
     }
+}
+
+fun queryByDepartureName(connection: Connection, canonicalName: String) = buildList<StopPosition>{
+    val statement = connection.prepareCall(QUERY_SID_BY_DEPARTURE)
+    statement.setString(1, canonicalName)
 }
 
 class StopPosition(val sid : String) {

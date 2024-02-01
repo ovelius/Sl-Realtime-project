@@ -86,8 +86,8 @@ class MainHandlerTest {
         val res = handelRequestNoError(req)
 
         assertThat(fakeLoader.requests).isEqualTo(mapOf(url to 1))
-        assertThat(res.stopSearchResponse.stopDataCount).isEqualTo(10)
-        assertThat(res.stopSearchResponse.stopDataList[0].trafficTypeCount).isEqualTo(6)
+        assertThat(res.stopSearchResponse.stopDataCount).isEqualTo(8)
+        assertThat(res.stopSearchResponse.stopDataList[0].trafficTypeCount).isEqualTo(5)
 
         for (stop in res.stopSearchResponse.stopDataList) {
             val loadStop = StopPosition(stop.site.strSiteId, connection)
@@ -102,9 +102,9 @@ class MainHandlerTest {
         val url = stopSearchUrl(URLEncoder.encode("test& ", "UTF-8")).toString()
 
         val res = handelRequestNoError(req)
-        assertThat(res.stopSearchResponse.stopDataCount).isEqualTo(10)
+        assertThat(res.stopSearchResponse.stopDataCount).isEqualTo(8)
         val res2 = mainHandler.handleRequest(req)
-        assertThat(res2.stopSearchResponse.stopDataCount).isEqualTo(10)
+        assertThat(res2.stopSearchResponse.stopDataCount).isEqualTo(8)
 
         // Only one request.
         assertThat(fakeLoader.requests).isEqualTo(mapOf(url to 1))
@@ -147,7 +147,7 @@ class MainHandlerTest {
         val res = handelRequestNoError(req)
 
         // Still only 10 results, got de-duped!
-        assertThat(res.stopSearchResponse.stopDataCount).isEqualTo(10)
+        assertThat(res.stopSearchResponse.stopDataCount).isEqualTo(8)
     }
 
     @Test
