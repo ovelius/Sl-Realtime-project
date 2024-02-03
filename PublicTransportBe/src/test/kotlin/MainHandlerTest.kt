@@ -192,6 +192,9 @@ class MainHandlerTest {
 
         // New departures was put in!
         assertThat(stop.getAllDepartures(connection)).hasSize(11)
+
+        // Popularity incremented.
+        assertThat(mainHandler.stopPopularity.asMap()).isEqualTo(mapOf("1234" to 1))
     }
 
     @Test

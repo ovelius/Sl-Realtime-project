@@ -1,4 +1,5 @@
 <%@ page import="se.locutus.StatsKt,java.util.Map" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -17,23 +18,40 @@
 
 <h1>Statistics</h1>
 
-<%
-Map<String, Map<String, Integer>> klassStats = StatsKt.partitionStatsByClass();
-for(String klassKey : klassStats.keySet()) { %>
+<h2>Stop popularity map</h2>
 <table id="box-table-a">
-	<tr>
-	  <th colspan="2"><%=klassKey%></th>
-    </tr>
-
-	<%
-	Map<String, Integer> stats = klassStats.get(klassKey);
-	for(String k : stats.keySet()) { %>
-		<tr><td><%=k%></td><td><%=stats.get(k)%></td></tr>
-	<% } %>
+   <tr>
+     <th>Stop</th>
+	 <th>Loads</th>
+   </tr>
+	<c:forEach items="${popularStops}" var="entry">
+	   <tr>
+		 <td><a href="./stops?stopId=${entry.key.getSid()}">${entry.key.getName()}</a></td>
+		 <td>${entry.value}</td>
+	   </tr>
+	</c:forEach>
 </table>
-<% } %>
 
-<h1>Exceptions</h1>
+<div>
+	<h2>Class stats</h2>
+	<%
+	Map<String, Map<String, Integer>> klassStats = StatsKt.partitionStatsByClass();
+	for(String klassKey : klassStats.keySet()) { %>
+	<table id="box-table-a">
+		<tr>
+		  <th colspan="2"><%=klassKey%></th>
+		</tr>
+
+		<%
+		Map<String, Integer> stats = klassStats.get(klassKey);
+		for(String k : stats.keySet()) { %>
+			<tr><td><%=k%></td><td><%=stats.get(k)%></td></tr>
+		<% } %>
+	</table>
+	<% } %>
+</div>
+
+<h2>Exceptions</h2>
 
 <table id="box-table-a">
    <tr>

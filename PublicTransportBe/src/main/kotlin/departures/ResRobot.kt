@@ -95,7 +95,7 @@ data class ResRobotStopLocationDelegate(val StopLocation :  ResRobotStopLocation
 	kotlinx.serialization.MissingFieldException: Field 'stopLocationOrCoordLocation' is required for type with serial name 'departures.ResRobotStopData', but it was missing at path: $
  */
 @Serializable
-data class ResRobotStopData(val stopLocationOrCoordLocation: List<ResRobotStopLocationDelegate>)
+data class ResRobotStopData(val stopLocationOrCoordLocation: List<ResRobotStopLocationDelegate> = emptyList())
 
 fun fromJsonToResRobotStopData(json : String) : ResRobotStopData {
     val format = Json { ignoreUnknownKeys = true }

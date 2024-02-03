@@ -32,7 +32,7 @@ $(document).ready(function(){
 <ul>
   <li><a href="./test_stop_search.jsp" target="content">Test stop search</a></li>
   <li><a href="./test_fetch_stop_data.jsp" target="content">Test fetch stop data</a></li>
-  <li><a href="./stats.jsp" target="content">Statistics</a></li>
+  <li><a href="./stats" target="content">Statistics</a></li>
   <li><a href="./operators" target="content">Operators</a></li>
   <li><a href="./stops.jsp" target="content">Find stop</a></li>
   <li><a href="./exceptions.jsp" target="content">Exceptions</a></li>
@@ -41,7 +41,7 @@ $(document).ready(function(){
 <h3>HTTP connection pool stats</h3>
 ${poolStats}
 
-<h3>Of out last ${requestWindowSize} failure rate is ${requestFailureRatio}</h3>
+<h3>Failure rate is ${requestFailureRatio} (Last ${requestWindowSize} requests)</h3>
 
  <img id="footer" width="200" style="position:aboslute; bottom 5px;">
 </body>

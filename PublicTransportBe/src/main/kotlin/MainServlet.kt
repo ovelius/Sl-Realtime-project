@@ -3,6 +3,7 @@ package se.locutus
 
 import MainComponent
 import MainHandler
+import com.google.common.collect.ImmutableMap
 import com.google.protobuf.util.JsonFormat
 import db.OperatorConfigDb
 import db.StopPosition
@@ -19,8 +20,9 @@ import java.util.concurrent.Executors
 
 const val MENU_PATH = "/menu"
 const val STOPS_PATH = "/stops"
+const val STATS_PATH = "/stats"
 
-@WebServlet(urlPatterns = ["/", MENU_PATH, STOPS_PATH])
+@WebServlet(urlPatterns = ["/", MENU_PATH, STOPS_PATH, STATS_PATH])
 class MainServlet : HttpServlet() {
 
     private val mainComponent : MainComponent = DaggerMainComponent.create()
@@ -49,6 +51,16 @@ class MainServlet : HttpServlet() {
         request.setAttribute("requestFailureRatio", sampleRequestFailureRate())
         request.setAttribute("requestWindowSize", requestWindowSize())
         request.getRequestDispatcher("./menu.jsp").forward(request, response)
+    }
+
+    private fun doStatsGet(request: HttpServletRequest?, response: HttpServletResponse) {
+        val popularMap = handler.stopPopularity.asMap()
+        val popularStops = ImmutableMap.Builder<StopPosition, Int>()
+        for (popular in popularMap) {
+            handler.getStopPositionFromCacheOrDb(popular.key)?.let { popularStops.put(it, popular.value) }
+        }
+        request!!.setAttribute("popularStops", popularStops.build())
+        request.getRequestDispatcher("./stats.jsp").forward(request, response)
     }
 
     private fun doStopsGet(request: HttpServletRequest?, response: HttpServletResponse) {
@@ -94,6 +106,9 @@ class MainServlet : HttpServlet() {
                 }
                 STOPS_PATH -> {
                     doStopsGet(request, response)
+                }
+                STATS_PATH -> {
+                    doStatsGet(request, response)
                 }
                 else -> {
                     response.sendRedirect(MENU_PATH)

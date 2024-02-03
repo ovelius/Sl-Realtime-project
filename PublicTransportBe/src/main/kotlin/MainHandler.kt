@@ -48,7 +48,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
 
     val positionCache : Cache<String, StopPosition> = CacheBuilder.newBuilder()
         .expireAfterAccess(Duration.ofHours(
-            configProvider.readIntValueOrDefault("position_expire_hours", 2)
+            configProvider.readIntValueOrDefault("position_expire_hours", 1)
                 .toLong()))
         .ticker(ticker)
         .build()
@@ -58,6 +58,14 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             configProvider.readIntValueOrDefault("search_cache_expire_seconds", 120)
                 .toLong()))
         .ticker(ticker)
+        .build()
+
+    val stopPopularity : Cache<String, Int> = CacheBuilder.newBuilder()
+        .expireAfterAccess(Duration.ofMinutes(
+            configProvider.readIntValueOrDefault("stop_popularity_expire_cache_minutes", 60)
+                .toLong()))
+        .ticker(ticker)
+        .maximumSize(configProvider.readIntValueOrDefault("stop_popularity_max_size", 100).toLong())
         .build()
 
     override fun invoke(req: RequestData): ResponseData {
@@ -192,7 +200,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         return result
     }
 
-    private fun getStopPositionFromCacheOrDb(sid : String) : StopPosition? {
+    fun getStopPositionFromCacheOrDb(sid : String) : StopPosition? {
         val fromCache =  positionCache.getIfPresent(sid)
         if (fromCache != null) {
             return fromCache
@@ -245,6 +253,10 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             }
         }
         check(site.strSiteId.isNotEmpty()) { "Missing SiteId!" }
+
+        // Increment stop popularity.
+        val existing = stopPopularity.getIfPresent(site.strSiteId)
+        stopPopularity.put(site.strSiteId, if (existing == null) 1 else existing + 1)
 
         val filterPredicate = FilterPredicate(request)
         val cacheExpiredPredicate = if (filterPredicate.isInitialized())
