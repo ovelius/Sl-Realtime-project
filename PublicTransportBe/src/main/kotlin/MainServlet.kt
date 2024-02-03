@@ -46,6 +46,8 @@ class MainServlet : HttpServlet() {
 
     private fun doHomeGet(request: HttpServletRequest?, response: HttpServletResponse) {
         request!!.setAttribute("poolStats", mainComponent.getPoolStats())
+        request.setAttribute("requestFailureRatio", sampleRequestFailureRate())
+        request.setAttribute("requestWindowSize", requestWindowSize())
         request.getRequestDispatcher("./menu.jsp").forward(request, response)
     }
 
@@ -123,6 +125,7 @@ class MainServlet : HttpServlet() {
     @kotlin.Throws(ServletException::class, java.io.IOException::class)
     protected override fun doPost(request: HttpServletRequest?, response: HttpServletResponse) {
         try {
+            reportStat("http_request")
             val protoRequest = parseRequest(request!!)
             val protoResponse = handler.handleRequest(protoRequest)
 

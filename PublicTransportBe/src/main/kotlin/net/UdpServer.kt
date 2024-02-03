@@ -54,6 +54,7 @@ class UdpServer (
             try {
                 val packet = readPacket()
                 val request = Ng.RequestData.parseFrom(ByteString.copyFrom(packet.data, 0, packet.length))
+                reportStat("udp_request")
                 val response = handler.invoke(request)
                 sendResponse(packet, response)
             } catch (e: Exception) {

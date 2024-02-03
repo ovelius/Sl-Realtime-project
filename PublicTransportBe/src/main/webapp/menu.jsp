@@ -41,6 +41,8 @@ $(document).ready(function(){
 <h3>HTTP connection pool stats</h3>
 ${poolStats}
 
+<h3>Of out last ${requestWindowSize} failure rate is ${requestFailureRatio}</h3>
+
  <img id="footer" width="200" style="position:aboslute; bottom 5px;">
 </body>
 </html>

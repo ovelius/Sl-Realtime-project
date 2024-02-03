@@ -16,6 +16,7 @@ import net.sf.image4j.codec.ico.ICODecoder
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.*
 import se.locutus.reportException
+import se.locutus.reportRequest
 import se.locutus.reportStat
 import java.awt.image.BufferedImage
 import java.io.ByteArrayInputStream
@@ -68,9 +69,11 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             .setResponseHeader(Ng.ResponseHeader.newBuilder().setId(req.requestHeader.id))
         try {
             handleRequestInternal(req, responseData)
+            reportRequest(false)
         } catch (e : Exception) {
             reportException(e)
             responseData.setErrorResponse(Ng.LoadErrorResponse.newBuilder().setMessage(e.toString()))
+            reportRequest(true)
         }
         return responseData.build()
     }

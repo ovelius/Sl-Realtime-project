@@ -7,6 +7,7 @@ import java.util.concurrent.ConcurrentMap
 import java.util.concurrent.atomic.AtomicInteger
 
 const val DELIMITER = "/"
+const val REQUEST_SAMPLE_WINDOW = 30
 
 private fun functionNameWithStackWalker(): String? {
     return getInstance().walk { frames ->
@@ -18,6 +19,29 @@ private fun functionNameWithStackWalker(): String? {
 val stats: ConcurrentMap<String, Int> = Maps.newConcurrentMap<String, Int>()
 val exceptions: ConcurrentMap<String, Int> = Maps.newConcurrentMap<String, Int>()
 val exceptionSamples: ConcurrentMap<String, Exception> = Maps.newConcurrentMap<String, Exception>()
+
+val requestSuccessFul = AtomicInteger(0)
+val requestErrors = AtomicInteger(0)
+
+fun reportRequest(failed : Boolean) {
+    val errors = if (failed) requestErrors.incrementAndGet() else  requestErrors.get()
+    val success = if (failed) requestSuccessFul.get() else  requestSuccessFul.incrementAndGet()
+
+    if (errors + success > REQUEST_SAMPLE_WINDOW) {
+        requestErrors.set(if (failed) 1 else 0)
+        requestSuccessFul.set(if (failed) 0 else 1)
+    }
+}
+
+fun sampleRequestFailureRate() : Double {
+    val errors = requestErrors.get()
+    val success = requestSuccessFul.get()
+    return errors.toDouble() / (errors + success).coerceAtLeast(1)
+}
+
+fun requestWindowSize() : Int {
+  return requestErrors.get() + requestSuccessFul.get()
+}
 
 fun reportStat(key : String) {
     reportStat(key, 1)
