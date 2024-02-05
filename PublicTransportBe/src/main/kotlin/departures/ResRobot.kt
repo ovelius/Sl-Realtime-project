@@ -21,7 +21,7 @@ fun stopSearchUrl(q : String, maxNo : Int = 30) : URI {
 }
 
 @Serializable
-data class ProductAtStop(val displayNumber : String, val catCode : Int, val lineId: String? = null,
+data class ProductAtStop(val displayNumber : String = "", val catCode : Int, val lineId: String? = null,
                          val operator: String, val operatorCode: Int)
 
 @Serializable
@@ -49,6 +49,10 @@ fun validateResRobotData(stopId : String, dep : ResRobotDeparture) : Boolean {
     }
     if (dep.ProductAtStop.lineId == null) {
         reportStat("${stopId}_${dep}_missing_line_id")
+        return false
+    }
+    if (dep.ProductAtStop.displayNumber.isEmpty()) {
+        reportStat("${stopId}_${dep}_missing_display_number")
         return false
     }
     val code = trafficTypesCatCode[dep.ProductAtStop.catCode]

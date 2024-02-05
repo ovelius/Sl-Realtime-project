@@ -14,6 +14,7 @@ import jakarta.servlet.http.HttpServletRequest
 import jakarta.servlet.http.HttpServletResponse
 import net.UdpServer
 import se.locutus.proto.Ng
+import java.util.*
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
@@ -119,7 +120,7 @@ class MainServlet : HttpServlet() {
 
 
     private fun binaryContentType(request: HttpServletRequest) : Boolean {
-        return request.getHeader("Content-Type").equals("application/octet-stream")
+        return Objects.equals(request.getHeader("Content-Type"), "application/octet-stream")
     }
 
     private fun parseRequest(request: HttpServletRequest) : Ng.RequestData {

@@ -376,6 +376,14 @@ public final class Ng {
      */
     X_TRAFIK(268),
     /**
+     * <code>DIN_TUR = 269;</code>
+     */
+    DIN_TUR(269),
+    /**
+     * <code>DESTINATION_GOTLAND = 270;</code>
+     */
+    DESTINATION_GOTLAND(270),
+    /**
      * <code>LANSTRAFIKEN_JAMTLAND = 271;</code>
      */
     LANSTRAFIKEN_JAMTLAND(271),
@@ -579,6 +587,14 @@ public final class Ng {
      */
     public static final int X_TRAFIK_VALUE = 268;
     /**
+     * <code>DIN_TUR = 269;</code>
+     */
+    public static final int DIN_TUR_VALUE = 269;
+    /**
+     * <code>DESTINATION_GOTLAND = 270;</code>
+     */
+    public static final int DESTINATION_GOTLAND_VALUE = 270;
+    /**
      * <code>LANSTRAFIKEN_JAMTLAND = 271;</code>
      */
     public static final int LANSTRAFIKEN_JAMTLAND_VALUE = 271;
@@ -756,6 +772,8 @@ public final class Ng {
         case 266: return VL;
         case 267: return DALATRAFIK;
         case 268: return X_TRAFIK;
+        case 269: return DIN_TUR;
+        case 270: return DESTINATION_GOTLAND;
         case 271: return LANSTRAFIKEN_JAMTLAND;
         case 272: return LANSTRAFIKEN_VASTERBOTTEN;
         case 273: return LANSTRAFIKEN_NORRBOTTEN;
@@ -20385,7 +20403,7 @@ public final class Ng {
     /**
      * <code>int64 site_id = 1 [deprecated = true];</code>
      * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-     *     See messages.proto;l=283
+     *     See messages.proto;l=285
      * @return The siteId.
      */
     @java.lang.Deprecated long getSiteId();
@@ -20484,7 +20502,7 @@ public final class Ng {
     /**
      * <code>int64 site_id = 1 [deprecated = true];</code>
      * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-     *     See messages.proto;l=283
+     *     See messages.proto;l=285
      * @return The siteId.
      */
     @java.lang.Override
@@ -21091,7 +21109,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-       *     See messages.proto;l=283
+       *     See messages.proto;l=285
        * @return The siteId.
        */
       @java.lang.Override
@@ -21101,7 +21119,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-       *     See messages.proto;l=283
+       *     See messages.proto;l=285
        * @param value The siteId to set.
        * @return This builder for chaining.
        */
@@ -21115,7 +21133,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-       *     See messages.proto;l=283
+       *     See messages.proto;l=285
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearSiteId() {
@@ -21524,7 +21542,7 @@ public final class Ng {
     /**
      * <code>int64 site_id = 1 [deprecated = true];</code>
      * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-     *     See messages.proto;l=293
+     *     See messages.proto;l=295
      * @return The siteId.
      */
     @java.lang.Deprecated long getSiteId();
@@ -21645,7 +21663,7 @@ public final class Ng {
     /**
      * <code>int64 site_id = 1 [deprecated = true];</code>
      * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-     *     See messages.proto;l=293
+     *     See messages.proto;l=295
      * @return The siteId.
      */
     @java.lang.Override
@@ -22252,7 +22270,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-       *     See messages.proto;l=293
+       *     See messages.proto;l=295
        * @return The siteId.
        */
       @java.lang.Override
@@ -22262,7 +22280,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-       *     See messages.proto;l=293
+       *     See messages.proto;l=295
        * @param value The siteId to set.
        * @return This builder for chaining.
        */
@@ -22276,7 +22294,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-       *     See messages.proto;l=293
+       *     See messages.proto;l=295
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearSiteId() {
@@ -31163,7 +31181,7 @@ java.lang.String defaultValue) {
       "BOT_API_ERROR\020\003*\201\001\n\rNgTrafficType\022\030\n\024UNK" +
       "NOWN_TRAFFIC_TYPE\020\000\022\t\n\005METRO\020\001\022\007\n\003BUS\020\002\022" +
       "\t\n\005TRAIN\020\003\022\010\n\004TRAM\020\004\022\010\n\004BOAT\020\005\022\017\n\013SPEED_" +
-      "TRAIN\020\006\022\022\n\016REGIONAL_TRAIN\020\007*\273\007\n\024ResRobot" +
+      "TRAIN\020\006\022\022\n\016REGIONAL_TRAIN\020\007*\343\007\n\024ResRobot" +
       "OperatorEnum\022\023\n\017UKNOWN_OPERATOR\020\000\022\006\n\002SJ\020" +
       "J\022\006\n\002VY\020L\022\007\n\002UL\020\373\001\022\026\n\021SORMLANDSTRAFIKEN\020" +
       "\374\001\022\024\n\017OSTGOTATRAFIKEN\020\375\001\022\010\n\003JLT\020\376\001\022\033\n\026LA" +
@@ -31171,7 +31189,8 @@ java.lang.String defaultValue) {
       "ION_GOTLAND\020\201\002\022\025\n\020BLEKINGETRAFIKEN\020\202\002\022\025\n" +
       "\020HALLANDSTRAFIKEN\020\205\002\022\024\n\017VARMLANDSTRAFIK\020" +
       "\211\002\022\007\n\002VL\020\212\002\022\017\n\nDALATRAFIK\020\213\002\022\r\n\010X_TRAFIK" +
-      "\020\214\002\022\032\n\025LANSTRAFIKEN_JAMTLAND\020\217\002\022\036\n\031LANST" +
+      "\020\214\002\022\014\n\007DIN_TUR\020\215\002\022\030\n\023DESTINATION_GOTLAND" +
+      "\020\216\002\022\032\n\025LANSTRAFIKEN_JAMTLAND\020\217\002\022\036\n\031LANST" +
       "RAFIKEN_VASTERBOTTEN\020\220\002\022\034\n\027LANSTRAFIKEN_" +
       "NORRBOTTEN\020\221\002\022\007\n\002SL\020\223\002\022\022\n\rSKANETRAFIKEN\020" +
       "\224\002\022\022\n\rFLYGBUSSSARNA\020\225\002\022\017\n\nVASTTRAFIK\020\227\002\022" +
