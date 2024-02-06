@@ -23,7 +23,7 @@
     </tr>
 	<%
 	Map<String, Integer> stats = StatsKt.getAllExceptions();
-	Map<String, Exception> samples = StatsKt.getExceptionSamples();
+	Map<String, String> samples = StatsKt.getExceptionSamplesAsString();
 	for(String k : stats.keySet()) { %>
 		<tr>
 		  <td><%=k%></td>

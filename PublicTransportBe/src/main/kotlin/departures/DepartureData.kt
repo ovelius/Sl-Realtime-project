@@ -22,9 +22,9 @@ fun fallBackMetaDataKey(trafficType: NgTrafficType) : String {
 class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDeparture, destinationNameReplacer: DepartureNameReplacer) {
     companion object: KLogging()
 
-    private val lineNumber : String
+    val lineNumber : String
     val lineId : String
-    private val destination : String
+    val destination : String
     val directionFlag : String
     val trafficType : NgTrafficType
     val operatorEnum : ResRobotOperatorEnum

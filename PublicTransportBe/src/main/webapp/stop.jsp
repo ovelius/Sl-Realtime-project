@@ -14,7 +14,7 @@
 		</style>
     </head>
     <body>
-    <h2>Stop  ${stop.getName()}</h2>
+    <h2>Stop  ${stop.getName()} ${stop.getSid()}</h2>
 
 	<!-- https://console.cloud.google.com/apis/credentials/key/8e621922-6f32-495a-94bb-e19f7fd625a2?project=slrealtime -->
 	<iframe
@@ -29,7 +29,8 @@
 	</iframe>
 
 
-    <!-- ${allDepartures} -->
+    <h2>All departures</h2>
+
 
 	<table class="box-table-a">
 	<%
@@ -50,5 +51,25 @@
 	</tr>
 	<%}%>
     </table>
+
+    <h2>Raw json</h2>
+	<textArea rows=100 cols=300>${rawData}</textArea>
+
+    <h2>Time table</h2>
+	<table class="box-table-a">
+	<tr>
+	 <th>Type</th><th>LineNumber</th><th>Destination</th><th>Minutes</th><th>DirectionFlag</th><th>DepartureTime</th><th>RealtimeDepartureTime</th><th>LineId</th>
+	</tr>
+	<c:forEach var="d" items="${allRealtimeData.getDepartures()}">
+      <tr>
+	   <td>${d.getTrafficType()}</td><td>${d.getLineNumber()}</td>
+	   <td>${d.getDestination()}</td><td>${d.computeMinuteString(clock)}</td>
+	   <td>${d.getDirectionFlag()}</td><td>${d.getDepartureTime()}</td>
+	   <td>${d.getRealtimeDeparture()}</td><td>${d.getLineId()}</td>
+	  </tr>
+	</c:forEach>
+    </table>
+
+
     </body>
 </html>

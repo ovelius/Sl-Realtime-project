@@ -17,6 +17,7 @@ import se.locutus.proto.Ng
 import se.locutus.proto.Ng.*
 import se.locutus.reportException
 import se.locutus.reportRequest
+import se.locutus.reportRequestVersion
 import se.locutus.reportStat
 import java.awt.image.BufferedImage
 import java.io.ByteArrayInputStream
@@ -73,6 +74,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
     }
 
     fun handleRequest(req : Ng.RequestData) : Ng.ResponseData {
+        reportRequestVersion(req.requestHeader)
         val responseData = Ng.ResponseData.newBuilder()
             .setResponseHeader(Ng.ResponseHeader.newBuilder().setId(req.requestHeader.id))
         try {

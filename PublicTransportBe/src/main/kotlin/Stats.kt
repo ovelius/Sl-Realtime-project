@@ -1,6 +1,7 @@
 package se.locutus
 
 import com.google.common.collect.Maps
+import se.locutus.proto.Ng
 import java.lang.Exception
 import java.lang.StackWalker.*
 import java.util.concurrent.ConcurrentMap
@@ -18,6 +19,7 @@ private fun functionNameWithStackWalker(): String? {
 
 val stats: ConcurrentMap<String, Int> = Maps.newConcurrentMap<String, Int>()
 val exceptions: ConcurrentMap<String, Int> = Maps.newConcurrentMap<String, Int>()
+val clientVersionMap: ConcurrentMap<Int, Int> = Maps.newConcurrentMap<Int, Int>()
 val exceptionSamples: ConcurrentMap<String, Exception> = Maps.newConcurrentMap<String, Exception>()
 
 val requestSuccessFul = AtomicInteger(0)
@@ -31,6 +33,14 @@ fun reportRequest(failed : Boolean) {
         requestErrors.set(if (failed) 1 else 0)
         requestSuccessFul.set(if (failed) 0 else 1)
     }
+}
+
+fun reportRequestVersion(header : Ng.RequestHeader) {
+    val api = header.api
+    if (!clientVersionMap.containsKey(api)) {
+        clientVersionMap[api] = 0
+    }
+    clientVersionMap[api] = clientVersionMap[api]!! + 1
 }
 
 fun sampleRequestFailureRate() : Double {
@@ -92,7 +102,7 @@ fun getAllExceptions() : Map<String, Int> {
     return exceptions.toMap()
 }
 
-fun getExceptionSamples() = buildMap<String, String> {
+fun getExceptionSamplesAsString() = buildMap<String, String> {
     for (key in exceptionSamples.keys) {
         var stack : String = exceptionSamples[key]!!.toString()
         for (frame in exceptionSamples[key]!!.stackTrace) {

@@ -3,6 +3,7 @@ import dagger.Component
 import db.DbConnectionModule
 import departures.DeparturesModule
 import net.HttpClientModule
+import net.HttpLoader
 import org.apache.http.pool.PoolStats
 import java.sql.Connection
 import java.time.Clock
@@ -20,4 +21,6 @@ interface MainComponent {
     fun getClock(): Clock
 
     fun getPoolStats() : PoolStats
+
+    fun getHttpLoader(): HttpLoader
 }

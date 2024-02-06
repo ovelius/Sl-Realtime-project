@@ -61,7 +61,7 @@
    </tr>
 	<%
 	Map<String, Integer> eStats = StatsKt.getAllExceptions();
-	Map<String, Exception> examples = StatsKt.getExceptionSamples();
+	Map<String, String> examples = StatsKt.getExceptionSamplesAsString();
 	for(String k : eStats.keySet()) { %>
 			<tr>
 			  <td><%=k%></td><td><%=eStats.get(k)%></td>

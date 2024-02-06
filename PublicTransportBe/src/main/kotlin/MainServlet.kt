@@ -7,6 +7,7 @@ import com.google.common.collect.ImmutableMap
 import com.google.protobuf.util.JsonFormat
 import db.OperatorConfigDb
 import db.StopPosition
+import departures.departureBoardFUrlFor
 import jakarta.servlet.ServletException
 import jakarta.servlet.annotation.WebServlet
 import jakarta.servlet.http.HttpServlet
@@ -14,9 +15,11 @@ import jakarta.servlet.http.HttpServletRequest
 import jakarta.servlet.http.HttpServletResponse
 import net.UdpServer
 import se.locutus.proto.Ng
+import java.time.Clock
 import java.util.*
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import java.util.function.Predicate
 
 
 const val MENU_PATH = "/menu"
@@ -61,6 +64,7 @@ class MainServlet : HttpServlet() {
             handler.getStopPositionFromCacheOrDb(popular.key)?.let { popularStops.put(it, popular.value) }
         }
         request!!.setAttribute("popularStops", popularStops.build())
+        request!!.setAttribute("clientApiVersions", clientVersionMap)
         request.getRequestDispatcher("./stats.jsp").forward(request, response)
     }
 
@@ -79,16 +83,24 @@ class MainServlet : HttpServlet() {
         if (request.getParameter("stopId") != null) {
             val stopId = request.getParameter("stopId")
 
+            val siteId = Ng.SiteId.newBuilder().setStrSiteId(stopId).build()
             val req = Ng.RequestData.newBuilder()
-                .setStopDataRequest(Ng.StopDataRequest.newBuilder().setSite(Ng.SiteId.newBuilder().setStrSiteId(stopId)))
+                .setStopDataRequest(Ng.StopDataRequest.newBuilder().setSite(siteId))
                 .build()
 
             val allDepartures = handler.handleRequest(req).allDepaturesResponse
+            val allRealtimeData = handler.departureCache.get(siteId) { false }
+
+            val url = departureBoardFUrlFor(siteId.strSiteId, 60)
+            val rawData = mainComponent.getHttpLoader()(url)
 
             mainComponent.getConnectionProvider().get().use {
                 val stop = StopPosition(stopId, it)
                 request.setAttribute("stop", stop)
                 request.setAttribute("allDepartures", allDepartures)
+                request.setAttribute("allRealtimeData", allRealtimeData)
+                request.setAttribute("rawData", rawData)
+                request.setAttribute("clock", Clock.systemUTC())
             }
             request.getRequestDispatcher("./stop.jsp").forward(request, response)
         }
