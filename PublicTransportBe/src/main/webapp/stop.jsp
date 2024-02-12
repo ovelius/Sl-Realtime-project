@@ -43,7 +43,8 @@
 	    <c:forEach var="departure" items="${allDepartures.getDepatureDataList()}">
 		  <c:if test="${trafficType == departure.getTrafficType()}">
 		   <p>
-		    ${departure.getCanonicalName()} - <a href="./operators?operatorName=${departure.getOperator()}">${departure.getOperator()}</a>
+		    <a href="./departure?departure=${departure.getCanonicalName()}">${departure.getCanonicalName()}</a>
+		    - <a href="./operators?operatorName=${departure.getOperator()}">${departure.getOperator()}</a>
 		   </p>
 		  </c:if>
 		</c:forEach>

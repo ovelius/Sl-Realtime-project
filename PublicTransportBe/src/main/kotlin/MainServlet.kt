@@ -7,6 +7,7 @@ import com.google.common.collect.ImmutableMap
 import com.google.protobuf.util.JsonFormat
 import db.OperatorConfigDb
 import db.StopPosition
+import db.queryByDepartureName
 import departures.departureBoardFUrlFor
 import jakarta.servlet.ServletException
 import jakarta.servlet.annotation.WebServlet
@@ -24,9 +25,10 @@ import java.util.function.Predicate
 
 const val MENU_PATH = "/menu"
 const val STOPS_PATH = "/stops"
+const val DEPARTURE_PATH = "/departure"
 const val STATS_PATH = "/stats"
 
-@WebServlet(urlPatterns = ["/", MENU_PATH, STOPS_PATH, STATS_PATH])
+@WebServlet(urlPatterns = ["/", MENU_PATH, STOPS_PATH, STATS_PATH, DEPARTURE_PATH])
 class MainServlet : HttpServlet() {
 
     private val mainComponent : MainComponent = DaggerMainComponent.create()
@@ -66,6 +68,16 @@ class MainServlet : HttpServlet() {
         request!!.setAttribute("popularStops", popularStops.build())
         request!!.setAttribute("clientApiVersions", clientVersionMap)
         request.getRequestDispatcher("./stats.jsp").forward(request, response)
+    }
+
+    private fun doDepartureGet(request: HttpServletRequest?, response: HttpServletResponse) {
+        val dep = request!!.getParameter("departure")
+        mainComponent.getConnectionProvider().get().use {
+            val stops = queryByDepartureName(it, dep)
+            request.setAttribute("stops", stops)
+        }
+        request.setAttribute("departure", dep)
+        request.getRequestDispatcher("./departure.jsp").forward(request, response)
     }
 
     private fun doStopsGet(request: HttpServletRequest?, response: HttpServletResponse) {
@@ -119,6 +131,9 @@ class MainServlet : HttpServlet() {
                 }
                 STOPS_PATH -> {
                     doStopsGet(request, response)
+                }
+                DEPARTURE_PATH -> {
+                    doDepartureGet(request, response)
                 }
                 STATS_PATH -> {
                     doStatsGet(request, response)

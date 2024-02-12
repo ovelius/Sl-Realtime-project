@@ -31,6 +31,10 @@ fun queryByLocationBox(connection: Connection,
 fun queryByDepartureName(connection: Connection, canonicalName: String) = buildList<StopPosition>{
     val statement = connection.prepareCall(QUERY_SID_BY_DEPARTURE)
     statement.setString(1, canonicalName)
+    val rs = statement.executeQuery()
+    while (rs.next()) {
+        add(StopPosition(rs.getString(1), connection))
+    }
 }
 
 class StopPosition(val sid : String) {
@@ -133,7 +137,7 @@ class StopPosition(val sid : String) {
         return set
     }
 
-    fun persistToDb(connection: Connection) {
+    fun persistToDb(connection: Connection) : StopPosition {
         check(!persisted) {"Can not save to DB if already persisted!" }
         val statement = connection.prepareStatement(INSERT)
         statement.setString(1, sid)
@@ -146,6 +150,7 @@ class StopPosition(val sid : String) {
             throw IllegalStateException("Expected 1 row to be updated.");
         }
         persisted = true
+        return this
     }
 
     fun updateToDb(connection: Connection) {

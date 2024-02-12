@@ -1,6 +1,7 @@
 import dagger.Component
 import db.DatabaseComponent
 import db.StopPosition
+import db.queryByDepartureName
 import db.queryByLocationBox
 import se.locutus.proto.Ng
 import org.assertj.core.api.Assertions.assertThat
@@ -143,6 +144,26 @@ class StopPositionTest {
         assertThat(stop.hasTrafficType(Ng.NgTrafficType.BUS)).isTrue()
         assertThat(stop.hasTrafficType(Ng.NgTrafficType.BOAT)).isTrue()
         assertThat(stop.hasTrafficType(Ng.NgTrafficType.TRAIN)).isTrue()
+    }
+
+    @Test
+    fun testQueryAllStopsWithDeparture() {
+        val stop1 = StopPosition(
+                stopId1, "stop", 1.0, 2.0
+        ).persistToDb(db.getConnection())
+        val stop2 = StopPosition(
+            stopId2, "stop2", 1.0, 2.0
+        ).persistToDb(db.getConnection())
+
+        assertThat(stop1.maybeUpdateDepartures(db.getConnection(), listOf(newDeparture("123 Kista").build())))
+            .isEqualTo(1)
+        assertThat(stop2.maybeUpdateDepartures(db.getConnection(), listOf(newDeparture("123 Kista").build())))
+            .isEqualTo(1)
+
+        val stops = queryByDepartureName(db.getConnection(), "123 Kista")
+        assertThat(stops).hasSize(2)
+        assertThat(stops[0].sid).isEqualTo(stopId1)
+        assertThat(stops[1].sid).isEqualTo(stopId2)
     }
 
     @Test
