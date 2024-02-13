@@ -19,9 +19,11 @@
 	<div id="map" style="height:400px;width:800px">Test</div>
 
 	<script>
+	let map;
+
 	function initMap() {
 	  const myLatLng = { lat: ${stops.get(0).getLat()}, lng: ${stops.get(0).getLng()} };
-	  const map = new google.maps.Map(document.getElementById("map"), {
+	  map = new google.maps.Map(document.getElementById("map"), {
 		zoom: 10,
 		center: myLatLng,
 	  });
@@ -34,7 +36,13 @@
 		title: "${stop.getName()}",
 	  });
 	 </c:forEach>
+	}
 
+    function zoomAndCenter(lat, lng) {
+	  map.setCenter(
+		new google.maps.LatLng(lat, lng)
+	  );
+	  map.setZoom(11);
 	}
 
 	window.initMap = initMap;
@@ -45,12 +53,13 @@
 
 	<table class="box-table-a">
 	<tr>
-	 <th>Sid</th><th>Stop</th>
+	 <th>Sid</th><th>Stop</th><th>Location</th>
 	 </tr>
 	 <c:forEach var="stop" items="${stops}">
 	 <tr>
 	  <td><a href="./stops?stopId=${stop.getSid()}">${stop.getSid()}</a></td>
 	  <td>${stop.getName()}</td>
+	  <td><a href="#" onclick="zoomAndCenter(${stop.getLat()}, ${stop.getLng()});">${stop.getLat()} - ${stop.getLng()}</a></td>
 	 </tr>
 	 </c:forEach>
 	</tr>
