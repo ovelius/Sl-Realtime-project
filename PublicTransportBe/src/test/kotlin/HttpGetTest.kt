@@ -35,4 +35,13 @@ class HttpGetTest {
 
         println("Got data $data")
     }
+
+    @Test
+    @Ignore
+    fun testFailed() {
+        val url = URI("https://www.snalltaget.se/img/favicons/snalltaget-32.png")
+        val data = loader(url)
+
+        println("Got data $data")
+    }
 }

@@ -2,6 +2,6 @@
 <html>
 <frameset cols="15% , *" >
   <frame src="menu" name="menu">
-  <frame src="test_stop_search.jsp" name="content">
+  <frame src="stats" name="content">
 </frameset>
 </html>
