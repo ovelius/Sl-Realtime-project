@@ -18,6 +18,44 @@
 
 <h1>Statistics</h1>
 
+<h2>Api versions</h2>
+<table id="box-table-a">
+   <tr>
+     <th>Api version</th>
+	 <th>Count</th>
+   </tr>
+	<c:forEach items="${clientApiVersions}" var="entry">
+	   <tr>
+		 <td>${entry.key}</td>
+		 <td>${entry.value}</td>
+	   </tr>
+	</c:forEach>
+</table>
+
+<h2>Requests by hour versions</h2>
+<table id="box-table-a">
+   <tr>
+     <th>Time</th>
+	 <th>Count</th>
+	 <th>latencyMs</th>
+   </tr>
+	<c:forEach items="${hourSamples}" var="hour" varStatus="index">
+	   <tr>
+		 <td>${hour.getStartHour()}</td>
+		 <td>${hour.getRequests()}</td>
+		 <c:choose>
+			<c:when test="${index.index == 0}">
+				<td>${hour.getLatencyMs() / hour.getRequests()}</td>
+			</c:when>
+			<c:otherwise>
+				<td>${hour.getLatencyMs()}</td>
+			</c:otherwise>
+		</c:choose>
+	   </tr>
+	</c:forEach>
+</table>
+
+
 <h2>Stop popularity map</h2>
 <table id="box-table-a">
    <tr>

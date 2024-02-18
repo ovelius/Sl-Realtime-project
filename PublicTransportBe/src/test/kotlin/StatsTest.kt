@@ -50,46 +50,47 @@ class StatsTest {
         val startInstantPlusTwoHour = fakeClock.timeInstant.plus(Duration.ofHours(2))
         val startInstantPlusThreeHour = fakeClock.timeInstant.plus(Duration.ofHours(3))
 
-        h.logRequest()
-        h.logRequest()
-        h.logRequest()
+        h.logRequest(1)
+        h.logRequest(2)
+        h.logRequest(1)
 
-        assertThat(h.getHourlySamples()).isEqualTo(listOf(HourRequestSample(startInstant, 3)))
+        assertThat(h.getHourlySamples()).isEqualTo(listOf(HourRequestSample(startInstant, 3, latencyMs = 4)))
 
         // Still same hour.
         fakeClock.timeInstant = fakeClock.timeInstant.plus(Duration.ofMinutes(59))
-        h.logRequest()
-        assertThat(h.getHourlySamples()).isEqualTo(listOf(HourRequestSample(startInstant, 4)))
+        h.logRequest(36)
+        assertThat(h.getHourlySamples()).isEqualTo(listOf(HourRequestSample(startInstant, 4, 40)))
 
         fakeClock.timeInstant = fakeClock.timeInstant.plus(Duration.ofMinutes(2))
-        h.logRequest()
+        h.logRequest(5)
         // Started new hour.
         assertThat(h.getHourlySamples()).isEqualTo(listOf(
-            HourRequestSample(startInstantPlusHour, 1),
-            HourRequestSample(startInstant, 4)))
+            HourRequestSample(startInstantPlusHour, 1, 5),
+            // 10 ms avg.
+            HourRequestSample(startInstant, 4, 10)))
 
-        h.logRequest()
+        h.logRequest(2)
         assertThat(h.getHourlySamples()).isEqualTo(listOf(
-            HourRequestSample(startInstantPlusHour, 2),
-            HourRequestSample(startInstant, 4)))
+            HourRequestSample(startInstantPlusHour, 2, 7),
+            HourRequestSample(startInstant, 4, 10)))
 
         // One more hour.
         fakeClock.timeInstant = fakeClock.timeInstant.plus(Duration.ofMinutes(61))
-        h.logRequest()
+        h.logRequest(10)
         assertThat(h.getHourlySamples()).isEqualTo(listOf(
-            HourRequestSample(startInstantPlusTwoHour, 1),
-            HourRequestSample(startInstantPlusHour, 2),
-            HourRequestSample(startInstant, 4)))
+            HourRequestSample(startInstantPlusTwoHour, 1, 10),
+            HourRequestSample(startInstantPlusHour, 2, 3),
+            HourRequestSample(startInstant, 4, 10)))
 
         // Now window ends.
         fakeClock.timeInstant = fakeClock.timeInstant.plus(Duration.ofMinutes(61))
-        h.logRequest()
-        h.logRequest()
+        h.logRequest(5)
+        h.logRequest(5)
 
         // Removed oldest data.
         assertThat(h.getHourlySamples()).isEqualTo(listOf(
-            HourRequestSample(startInstantPlusThreeHour, 2),
-            HourRequestSample(startInstantPlusTwoHour, 1),
-            HourRequestSample(startInstantPlusHour, 2)))
+            HourRequestSample(startInstantPlusThreeHour, 2, 10),
+            HourRequestSample(startInstantPlusTwoHour, 1, 10),
+            HourRequestSample(startInstantPlusHour, 2,3 )))
     }
 }

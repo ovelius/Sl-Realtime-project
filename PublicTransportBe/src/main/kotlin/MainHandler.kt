@@ -64,7 +64,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
 
     val stopPopularity : Cache<String, Int> = CacheBuilder.newBuilder()
         .expireAfterAccess(Duration.ofMinutes(
-            configProvider.readIntValueOrDefault("stop_popularity_expire_cache_minutes", 7)
+            configProvider.readIntValueOrDefault("stop_popularity_expire_cache_minutes", 5)
                 .toLong()))
         .ticker(ticker)
         .maximumSize(configProvider.readIntValueOrDefault("stop_popularity_max_size", 100).toLong())
@@ -134,7 +134,6 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         val responseData = Ng.ResponseData.newBuilder()
             .setResponseHeader(Ng.ResponseHeader.newBuilder().setId(req.requestHeader.id))
         try {
-            hourlyStatsCollector.logRequest()
             handleRequestInternal(req, responseData)
             reportRequest(false)
         } catch (e : Exception) {
@@ -157,7 +156,9 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             responseData.setStopSearchResponse(handleStopSearch(req.stopSearchRequest))
         }
         if (req.hasStopDataRequest()) {
+            val now = System.currentTimeMillis()
             handleStopLoadData(req.stopDataRequest, responseData)
+            hourlyStatsCollector.logRequest((System.currentTimeMillis() - now).toInt())
         }
         if (req.hasSetDepatureMetaData()) {
             handleSetStopMetaData(req.setDepatureMetaData)

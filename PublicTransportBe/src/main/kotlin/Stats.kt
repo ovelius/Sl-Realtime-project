@@ -24,20 +24,21 @@ private fun functionNameWithStackWalker(): String? {
     }
 }
 
-data class HourRequestSample(val startHour : Instant, var requests : Int) {
+data class HourRequestSample(val startHour : Instant, var requests : Int, var latencyMs : Int) {
 }
 
 @Singleton
 class HourlyStatsCollector @Inject constructor(val clock : Clock, private val hoursToKeep : Int = 24) {
     private var periodInstant = clock.instant()
-    private var collectedSamples = mutableListOf(HourRequestSample(periodInstant, 0))
+    private var collectedSamples = mutableListOf(HourRequestSample(periodInstant, 0, 0))
 
-    fun logRequest() {
+    fun logRequest(latencyMs : Int) {
        val now = clock.instant()
        if (now.isAfter(periodInstant.plus(Duration.ofHours(1)))) {
            synchronized(collectedSamples) {
                periodInstant = periodInstant.plus(Duration.ofHours(1))
-               collectedSamples.add(0, HourRequestSample(periodInstant, 0))
+               collectedSamples[0].latencyMs /= collectedSamples[0].requests
+               collectedSamples.add(0, HourRequestSample(periodInstant, 0, 0))
 
                while (collectedSamples.size > hoursToKeep) {
                    collectedSamples.removeLast()
@@ -45,6 +46,7 @@ class HourlyStatsCollector @Inject constructor(val clock : Clock, private val ho
            }
        }
        collectedSamples[0].requests++
+       collectedSamples[0].latencyMs += latencyMs
     }
 
     fun getHourlySamples() : List<HourRequestSample> {
