@@ -13,12 +13,9 @@ import mu.KLogging
 import net.HttpBytesLoader
 import net.HttpLoader
 import net.sf.image4j.codec.ico.ICODecoder
+import se.locutus.*
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.*
-import se.locutus.reportException
-import se.locutus.reportRequest
-import se.locutus.reportRequestVersion
-import se.locutus.reportStat
 import java.awt.image.BufferedImage
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
@@ -28,10 +25,13 @@ import java.sql.Connection
 import java.time.Clock
 import java.time.Duration
 import java.util.*
+import java.util.concurrent.Executors
+import java.util.concurrent.ScheduledExecutorService
+import java.util.concurrent.ScheduledFuture
+import java.util.concurrent.TimeUnit
 import javax.imageio.ImageIO
 import javax.inject.Inject
 import javax.inject.Provider
-
 
 typealias RequestHandlerFunction = (@JvmSuppressWildcards Ng.RequestData) -> Ng.ResponseData
 
@@ -41,6 +41,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
                                       val clock: Clock,
                                       val httpLoader : HttpLoader,
                                       val httpBytesLoader: HttpBytesLoader,
+                                      val hourlyStatsCollector: HourlyStatsCollector,
                                       ticker: Ticker,
                                       val configProvider: ConfigProvider
 ) : RequestHandlerFunction {
@@ -63,11 +64,66 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
 
     val stopPopularity : Cache<String, Int> = CacheBuilder.newBuilder()
         .expireAfterAccess(Duration.ofMinutes(
-            configProvider.readIntValueOrDefault("stop_popularity_expire_cache_minutes", 60)
+            configProvider.readIntValueOrDefault("stop_popularity_expire_cache_minutes", 7)
                 .toLong()))
         .ticker(ticker)
         .maximumSize(configProvider.readIntValueOrDefault("stop_popularity_max_size", 100).toLong())
         .build()
+
+    private var scheduler : ScheduledExecutorService = Executors.newScheduledThreadPool(1)
+    private var scheduledFuture : ScheduledFuture<*>? = null
+    private val autoFetcherTask = Runnable {
+        reportStat("auto_fetcher_running")
+
+        val runSeconds = configProvider.readIntValueOrDefault("auto_fetcher_run_seconds", 0).toLong()
+        if (runSeconds <= 0) {
+            scheduledFuture?.cancel(false)
+            scheduledFuture = null
+            reportStat("auto_fetcher_cancelled")
+            return@Runnable
+        }
+        val startTime = clock.instant()
+        val stops = stopPopularity.asMap()
+
+        for (key in stops.keys) {
+            val req = StopDataRequest.newBuilder().setSite(SiteId.newBuilder().setStrSiteId(key))
+                    .setDeparturesFilter(Ng.DeparturesFilter.newBuilder()
+                        .addDepartures("STATIC_DUMMY_DEPARTURE"))
+                    .build()
+            val builder = ResponseData.newBuilder()
+
+            try {
+                handleStopLoadData(req, builder, false)
+            } catch (e :Exception) {
+                reportException(e)
+                reportStat("auto_fetcher_exception")
+            }
+
+            reportStat("auto_fetcher_loaded_stop")
+
+            val secondsSpent = clock.instant().epochSecond - startTime.epochSecond
+            if (secondsSpent >=  runSeconds) {
+                reportStat("auto_fetcher_overtime")
+                return@Runnable
+            }
+        }
+        reportStat("auto_fetcher_complete")
+    }
+
+    private fun maybeStartPeriodicFetching() {
+        if (scheduledFuture == null) {
+            val runSeconds = configProvider.readIntValueOrDefault("auto_fetcher_run_seconds", 0).toLong()
+            if (runSeconds > 0) {
+                reportStat("auto_fetcher_started_interval_${runSeconds}_seconds")
+                synchronized(autoFetcherTask) {
+                    if (scheduledFuture == null) {
+                        scheduledFuture = scheduler.scheduleWithFixedDelay(
+                            autoFetcherTask, runSeconds, runSeconds, TimeUnit.SECONDS)
+                    }
+                }
+            }
+        }
+    }
 
     override fun invoke(req: RequestData): ResponseData {
         return handleRequest(req)
@@ -78,6 +134,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         val responseData = Ng.ResponseData.newBuilder()
             .setResponseHeader(Ng.ResponseHeader.newBuilder().setId(req.requestHeader.id))
         try {
+            hourlyStatsCollector.logRequest()
             handleRequestInternal(req, responseData)
             reportRequest(false)
         } catch (e : Exception) {
@@ -240,7 +297,8 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         return request.site.strSiteId.isEmpty() && request.siteId != 0L
     }
 
-    private fun handleStopLoadData(request : Ng.StopDataRequest, response : ResponseData.Builder) {
+    private fun handleStopLoadData(request : Ng.StopDataRequest, response : ResponseData.Builder,
+                                   incrementPopuplarity : Boolean= true) {
         var site = request.site
         if (isLegacyRequest(request)) {
             val legacySite = request.siteId
@@ -257,8 +315,12 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         check(site.strSiteId.isNotEmpty()) { "Missing SiteId!" }
 
         // Increment stop popularity.
-        val existing = stopPopularity.getIfPresent(site.strSiteId)
-        stopPopularity.put(site.strSiteId, if (existing == null) 1 else existing + 1)
+        if (incrementPopuplarity) {
+            val existing = stopPopularity.getIfPresent(site.strSiteId)
+            stopPopularity.put(site.strSiteId, if (existing == null) 1 else existing + 1)
+            // Maybe start auto fetching this stop.
+            maybeStartPeriodicFetching()
+        }
 
         val filterPredicate = FilterPredicate(request)
         val cacheExpiredPredicate = if (filterPredicate.isInitialized())

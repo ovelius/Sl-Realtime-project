@@ -2,6 +2,7 @@ package main
 
 import configFromResourceFile
 import se.locutus.proto.Ng
+import se.locutus.proto.variableSetting
 import se.locutus.reportStat
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -46,5 +47,11 @@ class ConfigProvider(var config : Ng.ServerSideConfig) {
 
     fun legacyMapping(sid : Long) : String? {
         return config.legacyStopMappingMap[sid]
+    }
+
+    fun overrideIntVariableForTest(key : String, value : Int) {
+        val builder = config.toBuilder()
+        builder.putVariableSettings(key, variableSetting { intValue = value })
+        config = builder.build()
     }
 }

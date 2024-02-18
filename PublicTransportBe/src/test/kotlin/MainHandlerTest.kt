@@ -3,8 +3,11 @@ import dagger.Component
 import db.OperatorConfigDb
 import db.StopPosition
 import departures.*
+import org.assertj.core.api.Assertions.`as`
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.data.Percentage
+import se.locutus.getAllExceptions
+import se.locutus.getAllStats
 import se.locutus.proto.*
 import se.locutus.proto.Ng.LineFilter
 import se.locutus.proto.Ng.OperatorConfig
@@ -463,6 +466,42 @@ class MainHandlerTest {
         val res = mainHandler.handleRequest(req)
 
         assertThat(res.loadResponse).isEqualTo(mainHandler.legacyHintResponse())
+    }
+
+    @Test
+    fun testAutoFetcherActivates() {
+        mainHandler.configProvider.overrideIntVariableForTest("auto_fetcher_run_seconds", 1)
+        // Disable caching.
+        mainHandler.configProvider.overrideIntVariableForTest("seconds_always_expired", -999999999)
+
+        val url = departureBoardFUrlFor("123", DURATION_DEFAULT).toString()
+        val data = setLoadFileAndSetClockFromIt("fridhemsplan.json", fakeClock)
+        fakeLoader.putFakeResponse(url, data)
+
+        val req = RequestData.newBuilder()
+            .setStopDataRequest(StopDataRequest.newBuilder()
+                .setDeparturesFilter(Ng.DeparturesFilter.newBuilder()
+                    .addDepartures("61 Moa Martinsons torg")
+                    .addDepartures("Arlanda terminal 2-3 buss"))
+                .setSite(SiteId.newBuilder().setStrSiteId("123")))
+            .build()
+
+        handelRequestNoError(req)
+        // One request, register as popular =)
+        assertThat(fakeLoader.requests).isEqualTo(mapOf(url to 1))
+        assertThat(mainHandler.stopPopularity.asMap()).isEqualTo(mapOf("123" to 1))
+
+        // Needed again.
+        fakeLoader.putFakeResponse(url, data)
+        Thread.sleep( 2000 )
+
+        // Data fetched again.
+        assertThat(fakeLoader.requests).isEqualTo(mapOf(url to 2))
+
+        // Nothing bad happened!
+        assertThat(getAllExceptions()).isEmpty()
+        // Dit not become more popular.
+        assertThat(mainHandler.stopPopularity.asMap()).isEqualTo(mapOf("123" to 1))
     }
 
     private fun prepareStopSearch(q : String, wide : Boolean = false, maxNo : Int = 30, file : String = "stop_search.json") : RequestData {

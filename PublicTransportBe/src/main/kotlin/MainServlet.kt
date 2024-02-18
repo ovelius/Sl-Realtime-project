@@ -50,6 +50,7 @@ class MainServlet : HttpServlet() {
             }
         }
         udpServer.start()
+        reportStat("Main servlet startup at ${Date()}")
     }
 
     private fun doHomeGet(request: HttpServletRequest?, response: HttpServletResponse) {

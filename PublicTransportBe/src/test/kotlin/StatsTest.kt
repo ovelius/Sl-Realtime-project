@@ -2,6 +2,7 @@ import kotlin.test.Test
 import org.assertj.core.api.Assertions.assertThat
 import se.locutus.*
 import java.lang.IllegalStateException
+import java.time.Duration
 import kotlin.test.BeforeTest
 
 class StatsTest {
@@ -38,5 +39,57 @@ class StatsTest {
         reportException(e2)
 
         assertThat(getAllExceptions()).hasSize(2)
+    }
+
+    @Test
+    fun testHourlyStats() {
+        val fakeClock = TestDbModule.FakeClock()
+        val h = HourlyStatsCollector(fakeClock, 3)
+        val startInstant = fakeClock.timeInstant
+        val startInstantPlusHour = fakeClock.timeInstant.plus(Duration.ofHours(1))
+        val startInstantPlusTwoHour = fakeClock.timeInstant.plus(Duration.ofHours(2))
+        val startInstantPlusThreeHour = fakeClock.timeInstant.plus(Duration.ofHours(3))
+
+        h.logRequest()
+        h.logRequest()
+        h.logRequest()
+
+        assertThat(h.getHourlySamples()).isEqualTo(listOf(HourRequestSample(startInstant, 3)))
+
+        // Still same hour.
+        fakeClock.timeInstant = fakeClock.timeInstant.plus(Duration.ofMinutes(59))
+        h.logRequest()
+        assertThat(h.getHourlySamples()).isEqualTo(listOf(HourRequestSample(startInstant, 4)))
+
+        fakeClock.timeInstant = fakeClock.timeInstant.plus(Duration.ofMinutes(2))
+        h.logRequest()
+        // Started new hour.
+        assertThat(h.getHourlySamples()).isEqualTo(listOf(
+            HourRequestSample(startInstantPlusHour, 1),
+            HourRequestSample(startInstant, 4)))
+
+        h.logRequest()
+        assertThat(h.getHourlySamples()).isEqualTo(listOf(
+            HourRequestSample(startInstantPlusHour, 2),
+            HourRequestSample(startInstant, 4)))
+
+        // One more hour.
+        fakeClock.timeInstant = fakeClock.timeInstant.plus(Duration.ofMinutes(61))
+        h.logRequest()
+        assertThat(h.getHourlySamples()).isEqualTo(listOf(
+            HourRequestSample(startInstantPlusTwoHour, 1),
+            HourRequestSample(startInstantPlusHour, 2),
+            HourRequestSample(startInstant, 4)))
+
+        // Now window ends.
+        fakeClock.timeInstant = fakeClock.timeInstant.plus(Duration.ofMinutes(61))
+        h.logRequest()
+        h.logRequest()
+
+        // Removed oldest data.
+        assertThat(h.getHourlySamples()).isEqualTo(listOf(
+            HourRequestSample(startInstantPlusThreeHour, 2),
+            HourRequestSample(startInstantPlusTwoHour, 1),
+            HourRequestSample(startInstantPlusHour, 2)))
     }
 }

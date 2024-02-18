@@ -45,6 +45,11 @@ class MainModule {
     }
 
     @Provides
+    fun hourStatsHours() : Int {
+        return 24
+    }
+
+    @Provides
     fun cacheExpireDuration() : Duration {
         return Duration.ofHours(1)
     }

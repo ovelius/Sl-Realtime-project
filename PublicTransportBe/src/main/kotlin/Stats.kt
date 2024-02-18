@@ -4,8 +4,15 @@ import com.google.common.collect.Maps
 import se.locutus.proto.Ng
 import java.lang.Exception
 import java.lang.StackWalker.*
+import java.time.Clock
+import java.time.Duration
+import java.time.Instant
+import java.time.temporal.TemporalAmount
+import java.time.temporal.TemporalUnit
 import java.util.concurrent.ConcurrentMap
 import java.util.concurrent.atomic.AtomicInteger
+import javax.inject.Inject
+import javax.inject.Singleton
 
 const val DELIMITER = "/"
 const val REQUEST_SAMPLE_WINDOW = 30
@@ -14,6 +21,36 @@ private fun functionNameWithStackWalker(): String? {
     return getInstance().walk { frames ->
         frames.filter { !it.className.endsWith("StatsKt") }
             .findFirst().map { it.className }.orElse(null)
+    }
+}
+
+data class HourRequestSample(val startHour : Instant, var requests : Int) {
+}
+
+@Singleton
+class HourlyStatsCollector @Inject constructor(val clock : Clock, private val hoursToKeep : Int = 24) {
+    private var periodInstant = clock.instant()
+    private var collectedSamples = mutableListOf(HourRequestSample(periodInstant, 0))
+
+    fun logRequest() {
+       val now = clock.instant()
+       if (now.isAfter(periodInstant.plus(Duration.ofHours(1)))) {
+           synchronized(collectedSamples) {
+               periodInstant = periodInstant.plus(Duration.ofHours(1))
+               collectedSamples.add(0, HourRequestSample(periodInstant, 0))
+
+               while (collectedSamples.size > hoursToKeep) {
+                   collectedSamples.removeLast()
+               }
+           }
+       }
+       collectedSamples[0].requests++
+    }
+
+    fun getHourlySamples() : List<HourRequestSample> {
+        synchronized(collectedSamples) {
+            return collectedSamples.toList()
+        }
     }
 }
 
