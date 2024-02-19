@@ -64,7 +64,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
 
     val stopPopularity : Cache<String, Int> = CacheBuilder.newBuilder()
         .expireAfterAccess(Duration.ofMinutes(
-            configProvider.readIntValueOrDefault("stop_popularity_expire_cache_minutes", 5)
+            configProvider.readIntValueOrDefault("stop_popularity_expire_cache_minutes", 7)
                 .toLong()))
         .ticker(ticker)
         .maximumSize(configProvider.readIntValueOrDefault("stop_popularity_max_size", 100).toLong())

@@ -6,6 +6,45 @@
 	<head>
 		<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
 		<title>SL Realtime Dashboard</title>
+		<script type="text/javascript" src="https://www.google.com/jsapi"></script>
+		<script>
+		  google.load('visualization', '1.0', {'packages':['corechart']});
+		  google.setOnLoadCallback(drawCharts);
+
+		  function drawCharts() {
+			  var data = [];
+			  <c:forEach items="${hourSamples}" var="hour" varStatus="index">
+				 <c:choose><c:when test="${index.index == 0}">data.push([new Date(${hour.getStartHour().toEpochMilli()}), ${hour.getRequests()}, ${hour.getLatencyMs() / hour.getRequests()}]);</c:when>
+			    <c:otherwise>data.push([new Date(${hour.getStartHour().toEpochMilli()}), ${hour.getRequests()}, ${hour.getLatencyMs()}]);</c:otherwise>
+				</c:choose>
+			</c:forEach>
+
+			responseChart(data, 'responseHour', "Response time by hour");
+		  }
+
+		  function responseChart(chart_data, id, title) {
+			var data = new google.visualization.DataTable();
+			for (var i in chart_data) {
+			  if (chart_data[i][3] == 'null') {
+				chart_data[i][3] = null;
+			  }
+			}
+			data.addColumn('datetime', 'time');
+			data.addColumn('number', 'Requests');
+			data.addColumn('number', 'Average response time');
+			data.addRows(chart_data);
+
+			new google.visualization.AreaChart(document.getElementById(id)).
+			   draw(data, {vAxes: {0: {logScale: false, title: 'Request count', viewWindowMode:'explicit', viewWindow:{min:0}},
+								   1: {logScale: false, title: 'Avg(ms)',  viewWindowMode:'explicit', viewWindow:{min:0}}},
+						   hAxis: {title: "Time ago"},
+						   title: title,
+						   displayAnnotations: true,
+						   series: { 0: {targetAxisIndex: 0},
+									 1: {targetAxisIndex: 1},
+									 2: {targetAxisIndex: 1}}});
+		  }
+		</script>
 		<style>
 		#box-table-a th{font-size: 13px;font-weight: normal;background: #B9C9FE;border-top: 4px solid #AABCFE;border-bottom: 1px solid white;color: #039;padding: 8px;}
 		#box-table-a{float:left;font-family:"Lucida Sans Unicode", "Lucida Grande", Sans-Serif;font-size:12px;width:480px;text-align:left;border-collapse:collapse;margin:20px;}
@@ -18,19 +57,7 @@
 
 <h1>Statistics</h1>
 
-<h2>Api versions</h2>
-<table id="box-table-a">
-   <tr>
-     <th>Api version</th>
-	 <th>Count</th>
-   </tr>
-	<c:forEach items="${clientApiVersions}" var="entry">
-	   <tr>
-		 <td>${entry.key}</td>
-		 <td>${entry.value}</td>
-	   </tr>
-	</c:forEach>
-</table>
+<div id="responseHour" style="width: 100%; height: 240px;"></div>
 
 <h2>Requests by hour versions</h2>
 <table id="box-table-a">
@@ -51,6 +78,20 @@
 				<td>${hour.getLatencyMs()}</td>
 			</c:otherwise>
 		</c:choose>
+	   </tr>
+	</c:forEach>
+</table>
+
+<h2>Api versions</h2>
+<table id="box-table-a">
+   <tr>
+     <th>Api version</th>
+	 <th>Count</th>
+   </tr>
+	<c:forEach items="${clientApiVersions}" var="entry">
+	   <tr>
+		 <td>${entry.key}</td>
+		 <td>${entry.value}</td>
 	   </tr>
 	</c:forEach>
 </table>
