@@ -65,6 +65,8 @@
      <th>Time</th>
 	 <th>Count</th>
 	 <th>latencyMs</th>
+	 <th>minMs</th>
+	 <th>maxMs</th>
    </tr>
 	<c:forEach items="${hourSamples}" var="hour" varStatus="index">
 	   <tr>
@@ -77,7 +79,9 @@
 			<c:otherwise>
 				<td>${hour.getLatencyMs()}</td>
 			</c:otherwise>
-		</c:choose>
+		 </c:choose>
+		 <td>${hour.getMinMs()}</td>
+		 <td>${hour.getMaxMs()}</td>
 	   </tr>
 	</c:forEach>
 </table>

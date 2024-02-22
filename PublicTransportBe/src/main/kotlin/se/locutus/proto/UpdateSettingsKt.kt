@@ -150,6 +150,31 @@ public object UpdateSettingsKt {
     public fun clearLearningPeriods() {
       _builder.clearLearningPeriods()
     }
+
+    /**
+     * ```
+     * How long the scroll thread should wait for each step.
+     * ```
+     *
+     * `int32 scroll_thread_step_ms = 6;`
+     */
+    public var scrollThreadStepMs: kotlin.Int
+      @JvmName("getScrollThreadStepMs")
+      get() = _builder.getScrollThreadStepMs()
+      @JvmName("setScrollThreadStepMs")
+      set(value) {
+        _builder.setScrollThreadStepMs(value)
+      }
+    /**
+     * ```
+     * How long the scroll thread should wait for each step.
+     * ```
+     *
+     * `int32 scroll_thread_step_ms = 6;`
+     */
+    public fun clearScrollThreadStepMs() {
+      _builder.clearScrollThreadStepMs()
+    }
   }
 }
 @kotlin.jvm.JvmSynthetic

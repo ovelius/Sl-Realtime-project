@@ -13,6 +13,8 @@ import java.util.concurrent.ConcurrentMap
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.math.max
+import kotlin.math.min
 
 const val DELIMITER = "/"
 const val REQUEST_SAMPLE_WINDOW = 30
@@ -24,7 +26,8 @@ private fun functionNameWithStackWalker(): String? {
     }
 }
 
-data class HourRequestSample(val startHour : Instant, var requests : Int, var latencyMs : Int) {
+data class HourRequestSample(val startHour : Instant, var requests : Int, var latencyMs : Int,
+                             var minMs : Int = Int.MAX_VALUE, var maxMs : Int = 0) {
 }
 
 @Singleton
@@ -47,6 +50,8 @@ class HourlyStatsCollector @Inject constructor(val clock : Clock, private val ho
        }
        collectedSamples[0].requests++
        collectedSamples[0].latencyMs += latencyMs
+       collectedSamples[0].minMs = min(collectedSamples[0].minMs, latencyMs)
+       collectedSamples[0].maxMs = max(collectedSamples[0].minMs, latencyMs)
     }
 
     fun getHourlySamples() : List<HourRequestSample> {

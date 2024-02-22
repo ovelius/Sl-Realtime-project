@@ -85,6 +85,10 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         val startTime = clock.instant()
         val stops = stopPopularity.asMap()
 
+        if (stops.isEmpty()) {
+            reportStat("auto_fetcher_no_stops")
+        }
+
         for (key in stops.keys) {
             val req = StopDataRequest.newBuilder().setSite(SiteId.newBuilder().setStrSiteId(key))
                     .setDeparturesFilter(Ng.DeparturesFilter.newBuilder()

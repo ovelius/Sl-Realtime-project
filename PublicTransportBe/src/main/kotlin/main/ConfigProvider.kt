@@ -32,7 +32,7 @@ class ConfigProvider(var config : Ng.ServerSideConfig) {
         if (value != null) {
             return value.intValue
         }
-        reportStat("missing_int_key_${key}_default_${default}")
+        reportStat("missing_int_key_'${key}'_default_${default}")
         return default
     }
 
@@ -41,7 +41,7 @@ class ConfigProvider(var config : Ng.ServerSideConfig) {
         if (value != null) {
             return value.strValue
         }
-        reportStat("missing_str_key_${key}_default_${default}")
+        reportStat("missing_str_key_'${key}'_default_${default}")
         return default
     }
 

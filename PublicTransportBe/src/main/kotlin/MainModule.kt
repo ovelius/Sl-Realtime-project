@@ -5,13 +5,28 @@ import dagger.Module
 import dagger.Provides
 import org.apache.lucene.util.SloppyMath
 import se.locutus.proto.Ng
+import se.locutus.reportStat
+import java.io.File
 import java.time.Clock
 import java.time.Duration
 
+private val configFileName = "${System.getProperty("user.home")}/public_transport_config.json"
+const val CONFIG_RESOURCE = "config.json"
+
 fun configFromResourceFile() : Ng.ServerSideConfig {
-    val fileData = MainModule::class.java.getResource("config.json")!!.readText(Charsets.UTF_8)
+    val resource = MainModule::class.java.getResource(CONFIG_RESOURCE)!!
+    val file = File(configFileName)
+    var fileData = resource.readText(Charsets.UTF_8)
+    if (file.exists()) {
+        reportStat("Reading config from file $configFileName")
+        fileData = file.readText(Charsets.UTF_8)
+    }
     val newConfig = Ng.ServerSideConfig.newBuilder()
     JsonFormat.parser().merge(fileData, newConfig)
+    if (!file.exists()) {
+        reportStat("Reading config resource, rewriting to $configFileName :)")
+        file.writeText(fileData)
+    }
     return newConfig.build()
 }
 
