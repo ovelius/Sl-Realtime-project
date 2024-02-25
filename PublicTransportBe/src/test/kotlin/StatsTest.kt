@@ -30,6 +30,17 @@ class StatsTest {
     }
 
     @Test
+    fun testStatsCustomKey() {
+        reportStat("my_event", "Super")
+        reportStat("my_event", 2, "Super")
+        reportStat("my_event2", "Super")
+
+        assertThat(partitionStatsByClass())
+            .isEqualTo(mapOf(
+                "Super" to mapOf("my_event" to 3, "my_event2" to 1)))
+    }
+
+    @Test
     fun testReportException() {
         val e = IllegalArgumentException("test")
         val e2 = IllegalStateException("test2")

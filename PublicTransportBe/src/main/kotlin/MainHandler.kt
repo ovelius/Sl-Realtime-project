@@ -332,7 +332,9 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         val filterPredicate = FilterPredicate(request)
         val cacheExpiredPredicate = if (filterPredicate.isInitialized())
             CacheExpiredPredicate(configProvider, clock, filterPredicate) else null
-        val departures = departureCache.get(site, cacheExpiredPredicate)
+        val departuresCacheResult = departureCache.get(site, cacheExpiredPredicate)
+        reportStat(departuresCacheResult.cacheHit.toString(), "UserCacheHit")
+        val departures = departuresCacheResult.data
 
         if (cacheExpiredPredicate == null) {
             addAllDeparturesResponse(site, departures, response)

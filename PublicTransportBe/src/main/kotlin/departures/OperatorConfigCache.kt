@@ -21,7 +21,7 @@ class OperatorConfigCache @Inject constructor(val connectionProvider : Provider<
 
     val operatorConfigCache : LoadingCache<Ng.ResRobotOperatorEnum, OperatorConfigDb> = CacheBuilder.newBuilder()
         .expireAfterAccess(
-            Duration.ofHours(configProvider.readIntValueOrDefault("operator_config_cache_expire_hours",12)
+            Duration.ofHours(configProvider.readIntValueOrDefault("operator_config_cache_expire_hours",2)
             .toLong()))
         .build(
             object : CacheLoader<Ng.ResRobotOperatorEnum, OperatorConfigDb>() {

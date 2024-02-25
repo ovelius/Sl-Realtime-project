@@ -99,11 +99,12 @@ fun requestWindowSize() : Int {
   return requestErrors.get() + requestSuccessFul.get()
 }
 
-fun reportStat(key : String) {
-    reportStat(key, 1)
+fun reportStat(key : String,  classKey : String? = null) {
+    reportStat(key, 1, classKey)
 }
-fun reportStat(key : String, count : Int) {
-    val klass = functionNameWithStackWalker()
+
+fun reportStat(key : String, count : Int, classKey : String? = null) {
+    val klass = classKey ?: functionNameWithStackWalker()
     val fullKey = "$klass${DELIMITER}$key"
     if (!stats.containsKey(fullKey)) {
         stats[fullKey] = count

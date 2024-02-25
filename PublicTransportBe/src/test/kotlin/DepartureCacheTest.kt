@@ -1,9 +1,6 @@
 import com.google.common.base.Predicates
 import com.google.common.base.Ticker
-import departures.DepartureData
-import departures.DepartureDataLoader
-import departures.DepartureCache
-import departures.fromJsonToResRobotData
+import departures.*
 import org.mockito.kotlin.mock
 import java.time.Clock
 
@@ -47,7 +44,7 @@ class DepartureCacheTest {
 
         val got = cache.get(sid("123"), Predicates.alwaysTrue())
 
-        assertThat(got).isEqualTo(data)
+        assertThat(got).isEqualTo(DepartureCacheResult(data!!, false))
         assertThat(loaderCalls).isEqualTo(1)
         cache.get(sid("123"), Predicates.alwaysTrue())
         assertThat(loaderCalls).isEqualTo(2)
@@ -69,12 +66,12 @@ class DepartureCacheTest {
             Thread {
                 val got = cache.get(sid("123"), Predicates.alwaysFalse())
                 println("Thread $i finished")
-                assertThat(got).isEqualTo(data)
+                assertThat(got).isEqualTo(DepartureCacheResult(data!!, true))
             }.start()
         }
 
         val got = cache.get(sid("123"), Predicates.alwaysFalse())
-        assertThat(got).isEqualTo(data)
+        assertThat(got).isEqualTo(DepartureCacheResult(data!!, true))
         // Only loaded data once.
         assertThat(loaderCalls).isEqualTo(1)
     }
