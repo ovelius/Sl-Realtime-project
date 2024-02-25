@@ -40,7 +40,7 @@
 	<tr>
 	 <th><%=type%></th>
 	 <td>
-	    <c:forEach var="departure" items="${allDepartures.getDepatureDataList()}">
+	    <c:forEach var="departure" items="${allDepartures.getData().getDepartureDataList()}">
 		  <c:if test="${trafficType == departure.getTrafficType()}">
 		   <p>
 		    <a href="./departure?departure=${departure.getCanonicalName()}">${departure.getCanonicalName()}</a>
@@ -61,7 +61,7 @@
 	<tr>
 	 <th>Type</th><th>LineNumber</th><th>Destination</th><th>Minutes</th><th>DirectionFlag</th><th>DepartureTime</th><th>RealtimeDepartureTime</th><th>LineId</th>
 	</tr>
-	<c:forEach var="d" items="${allRealtimeData.getDepartures()}">
+	<c:forEach var="d" items="${allRealtimeData.getData().getDepartures()}">
       <tr>
 	   <td>${d.getTrafficType()}</td><td>${d.getLineNumber()}</td>
 	   <td>${d.getDestination()}</td><td>${d.computeMinuteString(clock)}</td>
