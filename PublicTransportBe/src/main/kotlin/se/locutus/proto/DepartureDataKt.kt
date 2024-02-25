@@ -211,6 +211,31 @@ public object DepartureDataKt {
     public fun clearOperatorName() {
       _builder.clearOperatorName()
     }
+
+    /**
+     * ```
+     * Indication that this departure has realtime information.
+     * ```
+     *
+     * `bool is_realtime = 8;`
+     */
+    public var isRealtime: kotlin.Boolean
+      @JvmName("getIsRealtime")
+      get() = _builder.getIsRealtime()
+      @JvmName("setIsRealtime")
+      set(value) {
+        _builder.setIsRealtime(value)
+      }
+    /**
+     * ```
+     * Indication that this departure has realtime information.
+     * ```
+     *
+     * `bool is_realtime = 8;`
+     */
+    public fun clearIsRealtime() {
+      _builder.clearIsRealtime()
+    }
   }
 }
 @kotlin.jvm.JvmSynthetic

@@ -7,6 +7,7 @@ import mu.KLogging
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.NgTrafficType
 import se.locutus.proto.Ng.ResRobotOperatorEnum
+import se.locutus.proto.Ng.TrafficMetaData
 import se.locutus.reportStat
 import java.time.Clock
 import java.time.Instant
@@ -17,6 +18,10 @@ typealias DepartureNameReplacer = (operator: ResRobotOperatorEnum, trafficType: 
 
 fun fallBackMetaDataKey(trafficType: NgTrafficType) : String {
     return "Main_${trafficType}"
+}
+
+fun primaryMetaDataKey(trafficType: NgTrafficType, lineNumber: String) : String {
+    return "${trafficType}_${lineNumber}"
 }
 
 class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDeparture, destinationNameReplacer: DepartureNameReplacer) {
@@ -103,31 +108,41 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
         return directionFlag.toIntOrNull() ?: directionFlag.hashCode()
     }
 
-    fun getColor(cache : Function<ResRobotOperatorEnum, OperatorConfigDb>,
-                 configProvider : ConfigProvider
-    ) : Int {
+    data class KeyedTrafficMetaData(val key : String, val trafficMetaData :TrafficMetaData) { }
+
+    fun findMetaDataConfig(cache : Function<ResRobotOperatorEnum, OperatorConfigDb>) : KeyedTrafficMetaData? {
         val config = cache.apply(operatorEnum)
         val primaryKey = primaryConfigurationKey()
         val secondaryKey = secondaryConfigurationKey()
-        val colorFromConfig = configProvider.colorFromConfig(operatorEnum, primaryKey)
-
         if (config.persisted) {
-            val primaryConfig = config.data.departureMetadataMap[primaryKey]
-            if (primaryConfig != null) {
-                return primaryConfig.color
+            val configMap = config.data.departureMetadataMap
+            if (configMap.containsKey(primaryKey)) {
+                return KeyedTrafficMetaData(primaryKey, configMap[primaryKey]!!)
             }
-            val secondaryConfig = config.data.departureMetadataMap[secondaryKey]
-            if (secondaryConfig != null) {
-                return secondaryConfig.color
+            if (configMap.containsKey(secondaryKey)) {
+                return KeyedTrafficMetaData(secondaryKey, configMap[secondaryKey]!!)
             }
-            if (colorFromConfig != null) {
-                return colorFromConfig
-            }
-            // Report missing data if we know the operator.
             if (operatorEnum != ResRobotOperatorEnum.UKNOWN_OPERATOR) {
                 reportStat("missing_metadata_${operatorEnum}_key_$primaryKey")
             }
         }
+        return null
+    }
+
+    fun getColor(cache : Function<ResRobotOperatorEnum, OperatorConfigDb>,
+                 configProvider : ConfigProvider
+    ) : Int {
+        val metaDatafromDb = findMetaDataConfig(cache)
+        val colorFromConfig = configProvider.colorFromConfig(operatorEnum, primaryConfigurationKey())
+
+        if (metaDatafromDb != null) {
+            return metaDatafromDb.trafficMetaData.color
+        }
+
+        if (colorFromConfig != null) {
+            return colorFromConfig
+        }
+        // TODO: Use better default color here?
         return 0
     }
 
@@ -138,6 +153,7 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
             .setCanonicalName(getCanonicalName())
             .setOperator(operatorEnum)
             .setOperatorName(operator)
+            .setIsRealtime(isRealtime())
             .setGroupOfLineId(getLineId())
             .setColor(getColor(cache, configProvider))
             .setDirectionId(getDirectionId())
@@ -148,10 +164,10 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
     // How we should appear in the TrafficMetaData configuration.
     // Primary key identifies a specific line for a specific operator.
     private fun primaryConfigurationKey() : String {
-        if (shouldUseLineNumber()) {
-            return "${trafficType}_${lineNumber}"
+        return if (shouldUseLineNumber()) {
+            primaryMetaDataKey(trafficType, lineNumber)
         } else {
-            return "$trafficType"
+            "$trafficType"
         }
     }
     // Secondary key is more generic & fallback.

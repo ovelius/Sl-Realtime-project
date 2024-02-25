@@ -67,9 +67,11 @@ class MainServlet : HttpServlet() {
             handler.getStopPositionFromCacheOrDb(popular.key)?.let { popularStops.put(it, popular.value) }
         }
         val hourSamples = mainComponent.getMainHandler().hourlyStatsCollector.getHourlySamples()
+        val backendHourSamples = mainComponent.getMainHandler().backendStatsCollector.getHourlySamples()
         request!!.setAttribute("popularStops", popularStops.build())
         request!!.setAttribute("clientApiVersions", clientVersionMap)
         request!!.setAttribute("hourSamples", hourSamples)
+        request!!.setAttribute("backendHourSamples", backendHourSamples)
         request.getRequestDispatcher("./stats.jsp").forward(request, response)
     }
 

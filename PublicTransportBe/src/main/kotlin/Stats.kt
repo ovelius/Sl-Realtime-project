@@ -31,7 +31,7 @@ data class HourRequestSample(val startHour : Instant, var requests : Int, var la
 }
 
 @Singleton
-class HourlyStatsCollector @Inject constructor(val clock : Clock, private val hoursToKeep : Int = 24) {
+class HourlyStatsCollector(val clock : Clock, private val hoursToKeep : Int = 24) {
     private var periodInstant = clock.instant()
     private var collectedSamples = mutableListOf(HourRequestSample(periodInstant, 0, 0))
 
@@ -50,8 +50,10 @@ class HourlyStatsCollector @Inject constructor(val clock : Clock, private val ho
        }
        collectedSamples[0].requests++
        collectedSamples[0].latencyMs += latencyMs
-       collectedSamples[0].minMs = min(collectedSamples[0].minMs, latencyMs)
-       collectedSamples[0].maxMs = max(collectedSamples[0].minMs, latencyMs)
+       val nowMin = collectedSamples[0].minMs
+       val nowMax = collectedSamples[0].maxMs
+       collectedSamples[0].minMs = min(nowMin, latencyMs)
+       collectedSamples[0].maxMs = max(nowMax, latencyMs)
     }
 
     fun getHourlySamples() : List<HourRequestSample> {

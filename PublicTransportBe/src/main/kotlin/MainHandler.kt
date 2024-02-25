@@ -41,10 +41,12 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
                                       val clock: Clock,
                                       val httpLoader : HttpLoader,
                                       val httpBytesLoader: HttpBytesLoader,
-                                      val hourlyStatsCollector: HourlyStatsCollector,
                                       ticker: Ticker,
                                       val configProvider: ConfigProvider
 ) : RequestHandlerFunction {
+
+    val hourlyStatsCollector = HourlyStatsCollector(clock)
+    val backendStatsCollector = HourlyStatsCollector(clock)
 
     companion object: KLogging()
 
@@ -368,6 +370,20 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         for (dep in departures.departures) {
             val data = dep.toDepartureData(operatorConfigCache, configProvider)
             departureList.add(data)
+
+
+            val metaData = dep.findMetaDataConfig(operatorConfigCache)
+            if (metaData != null) {
+                if (dep.isRealtime() && !metaData.trafficMetaData.hasRealtimeData) {
+                    val operator = operatorConfigCache.apply(dep.operatorEnum)
+                    val newConfig = operator.data.toBuilder().putDepartureMetadata(
+                        metaData.key,
+                        TrafficMetaData.newBuilder(metaData.trafficMetaData)
+                            .setHasRealtimeData(dep.isRealtime()).build()
+                    )
+                    operatorConfigCache.refreshConfig(operator, newConfig.build())
+                }
+            }
         }
 
         if (stopData != null) {

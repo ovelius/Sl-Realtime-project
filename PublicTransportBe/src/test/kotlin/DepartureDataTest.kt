@@ -51,6 +51,7 @@ class DepartureDataTest {
             .setDirectionId(1)
             .setTrafficType(Ng.NgTrafficType.BUS)
             .setOperator(Ng.ResRobotOperatorEnum.SL)
+            .setIsRealtime(true)
             .setOperatorName("SL")
             .build())
     }

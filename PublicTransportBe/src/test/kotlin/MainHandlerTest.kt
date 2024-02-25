@@ -20,6 +20,7 @@ import se.locutus.proto.Ng.SetDepartureMetaData
 import se.locutus.proto.Ng.SiteId
 import se.locutus.proto.Ng.StopDataRequest
 import se.locutus.proto.Ng.StopSearchRequest
+import se.locutus.proto.Ng.TrafficMetaData
 import se.locutus.proto.Ng.WidgetLoadResponseData
 import se.locutus.resetAll
 import java.net.URLEncoder
@@ -441,6 +442,40 @@ class MainHandlerTest {
 
         assertThat(meta.persisted).isTrue()
         assertThat(meta.data.departureMetadataMap["Main_TRAM"]!!.color).isEqualTo(555)
+    }
+
+    @Test
+    fun testHandleUpdateMetadataWithRealtime() {
+        // Put base config for SL and BUS 179.
+        val firstConfig = OperatorConfigDb(Ng.ResRobotOperatorEnum.SL, connection)
+        firstConfig.data = OperatorConfig.newBuilder().setOperator(Ng.ResRobotOperatorEnum.SL).build()
+        firstConfig.updateOrPersist(connection)
+        val config = mainHandler.operatorConfigCache.apply(Ng.ResRobotOperatorEnum.SL)
+        config.data = OperatorConfig.newBuilder(config.data)
+            .putDepartureMetadata(primaryMetaDataKey(Ng.NgTrafficType.BUS, "179"),
+                Ng.TrafficMetaData.newBuilder().setColor(123).build())
+            .build()
+
+        mainHandler.operatorConfigCache.refreshConfig(config, config.data)
+
+        // Fetch the data.
+        val url = departureBoardFUrlFor("1234", DURATION_NO_FILTER).toString()
+        val data = setLoadFileAndSetClockFromIt("kista.json", fakeClock)
+        fakeLoader.putFakeResponse(url, data)
+
+        val req = RequestData.newBuilder()
+            .setStopDataRequest(StopDataRequest.newBuilder().setSite(SiteId.newBuilder().setStrSiteId("1234")))
+            .build()
+        val res = handelRequestNoError(req)
+
+        assertThat(res.allDepaturesResponse.depatureDataCount).isEqualTo(10)
+
+
+        val newConfig = mainHandler.operatorConfigCache.apply(Ng.ResRobotOperatorEnum.SL)
+
+        // Realtime flag was set.
+        assertThat(newConfig.data.departureMetadataMap).isEqualTo(mapOf("BUS_179" to TrafficMetaData.newBuilder()
+            .setColor(123).setHasRealtimeData(true).build()))
     }
 
     @Test

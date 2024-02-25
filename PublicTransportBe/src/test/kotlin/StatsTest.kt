@@ -54,7 +54,7 @@ class StatsTest {
         h.logRequest(2)
         h.logRequest(1)
 
-        assertThat(h.getHourlySamples()).isEqualTo(listOf(HourRequestSample(startInstant, 3, latencyMs = 4, minMs = 1, maxMs = 1)))
+        assertThat(h.getHourlySamples()).isEqualTo(listOf(HourRequestSample(startInstant, 3, latencyMs = 4, minMs = 1, maxMs = 2)))
 
         // Still same hour.
         fakeClock.timeInstant = fakeClock.timeInstant.plus(Duration.ofMinutes(59))
@@ -71,7 +71,7 @@ class StatsTest {
 
         h.logRequest(2)
         assertThat(h.getHourlySamples()).isEqualTo(listOf(
-            HourRequestSample(startInstantPlusHour, 2, 7, minMs=2, maxMs = 2),
+            HourRequestSample(startInstantPlusHour, 2, 7, minMs=2, maxMs = 5),
             HourRequestSample(startInstant, 4, 10, minMs=1, maxMs = 36)))
 
         // One more hour.
@@ -79,7 +79,7 @@ class StatsTest {
         h.logRequest(10)
         assertThat(h.getHourlySamples()).isEqualTo(listOf(
             HourRequestSample(startInstantPlusTwoHour, 1, 10, minMs=10, maxMs = 10),
-            HourRequestSample(startInstantPlusHour, 2, 3, minMs=2, maxMs = 2),
+            HourRequestSample(startInstantPlusHour, 2, 3, minMs=2, maxMs = 5),
             HourRequestSample(startInstant, 4, 10, minMs=1, maxMs = 36)))
 
         // Now window ends.
@@ -91,6 +91,6 @@ class StatsTest {
         assertThat(h.getHourlySamples()).isEqualTo(listOf(
             HourRequestSample(startInstantPlusThreeHour, 2, 10, minMs=5, maxMs = 5),
             HourRequestSample(startInstantPlusTwoHour, 1, 10, minMs=10, maxMs = 10),
-            HourRequestSample(startInstantPlusHour, 2,3, minMs=2, maxMs = 2)))
+            HourRequestSample(startInstantPlusHour, 2,3, minMs=2, maxMs = 5)))
     }
 }

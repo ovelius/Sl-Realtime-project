@@ -4,11 +4,13 @@ import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import org.apache.lucene.util.SloppyMath
+import se.locutus.HourlyStatsCollector
 import se.locutus.proto.Ng
 import se.locutus.reportStat
 import java.io.File
 import java.time.Clock
 import java.time.Duration
+import javax.inject.Singleton
 
 private val configFileName = "${System.getProperty("user.home")}/public_transport_config.json"
 const val CONFIG_RESOURCE = "config.json"
@@ -36,7 +38,6 @@ fun calculateDistanceInMeters(
 ): Double {
     return SloppyMath.haversinMeters(lat1, long1, lat2, long2)
 }
-
 
 @Module
 class TimeModule {
