@@ -72,44 +72,44 @@ public object AllDepaturesResponseDataKt {
      * generics.
      */
     @kotlin.OptIn(com.google.protobuf.kotlin.OnlyForUseByGeneratedProtoCode::class)
-    public class DepatureDataProxy private constructor() : com.google.protobuf.kotlin.DslProxy()
+    public class DepartureDataProxy private constructor() : com.google.protobuf.kotlin.DslProxy()
     /**
      * ```
      * Details about all the known departure from this stop.
      * ```
      *
-     * `repeated .se.locutus.proto.DepartureData depature_data = 2;`
+     * `repeated .se.locutus.proto.DepartureData departure_data = 2;`
      */
-     public val depatureData: com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.DepartureData, DepatureDataProxy>
+     public val departureData: com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.DepartureData, DepartureDataProxy>
       @kotlin.jvm.JvmSynthetic
       get() = com.google.protobuf.kotlin.DslList(
-        _builder.getDepatureDataList()
+        _builder.getDepartureDataList()
       )
     /**
      * ```
      * Details about all the known departure from this stop.
      * ```
      *
-     * `repeated .se.locutus.proto.DepartureData depature_data = 2;`
-     * @param value The depatureData to add.
+     * `repeated .se.locutus.proto.DepartureData departure_data = 2;`
+     * @param value The departureData to add.
      */
     @kotlin.jvm.JvmSynthetic
-    @kotlin.jvm.JvmName("addDepatureData")
-    public fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.DepartureData, DepatureDataProxy>.add(value: se.locutus.proto.Ng.DepartureData) {
-      _builder.addDepatureData(value)
+    @kotlin.jvm.JvmName("addDepartureData")
+    public fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.DepartureData, DepartureDataProxy>.add(value: se.locutus.proto.Ng.DepartureData) {
+      _builder.addDepartureData(value)
     }
     /**
      * ```
      * Details about all the known departure from this stop.
      * ```
      *
-     * `repeated .se.locutus.proto.DepartureData depature_data = 2;`
-     * @param value The depatureData to add.
+     * `repeated .se.locutus.proto.DepartureData departure_data = 2;`
+     * @param value The departureData to add.
      */
     @kotlin.jvm.JvmSynthetic
-    @kotlin.jvm.JvmName("plusAssignDepatureData")
+    @kotlin.jvm.JvmName("plusAssignDepartureData")
     @Suppress("NOTHING_TO_INLINE")
-    public inline operator fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.DepartureData, DepatureDataProxy>.plusAssign(value: se.locutus.proto.Ng.DepartureData) {
+    public inline operator fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.DepartureData, DepartureDataProxy>.plusAssign(value: se.locutus.proto.Ng.DepartureData) {
       add(value)
     }
     /**
@@ -117,26 +117,26 @@ public object AllDepaturesResponseDataKt {
      * Details about all the known departure from this stop.
      * ```
      *
-     * `repeated .se.locutus.proto.DepartureData depature_data = 2;`
-     * @param values The depatureData to add.
+     * `repeated .se.locutus.proto.DepartureData departure_data = 2;`
+     * @param values The departureData to add.
      */
     @kotlin.jvm.JvmSynthetic
-    @kotlin.jvm.JvmName("addAllDepatureData")
-    public fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.DepartureData, DepatureDataProxy>.addAll(values: kotlin.collections.Iterable<se.locutus.proto.Ng.DepartureData>) {
-      _builder.addAllDepatureData(values)
+    @kotlin.jvm.JvmName("addAllDepartureData")
+    public fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.DepartureData, DepartureDataProxy>.addAll(values: kotlin.collections.Iterable<se.locutus.proto.Ng.DepartureData>) {
+      _builder.addAllDepartureData(values)
     }
     /**
      * ```
      * Details about all the known departure from this stop.
      * ```
      *
-     * `repeated .se.locutus.proto.DepartureData depature_data = 2;`
-     * @param values The depatureData to add.
+     * `repeated .se.locutus.proto.DepartureData departure_data = 2;`
+     * @param values The departureData to add.
      */
     @kotlin.jvm.JvmSynthetic
-    @kotlin.jvm.JvmName("plusAssignAllDepatureData")
+    @kotlin.jvm.JvmName("plusAssignAllDepartureData")
     @Suppress("NOTHING_TO_INLINE")
-    public inline operator fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.DepartureData, DepatureDataProxy>.plusAssign(values: kotlin.collections.Iterable<se.locutus.proto.Ng.DepartureData>) {
+    public inline operator fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.DepartureData, DepartureDataProxy>.plusAssign(values: kotlin.collections.Iterable<se.locutus.proto.Ng.DepartureData>) {
       addAll(values)
     }
     /**
@@ -144,26 +144,26 @@ public object AllDepaturesResponseDataKt {
      * Details about all the known departure from this stop.
      * ```
      *
-     * `repeated .se.locutus.proto.DepartureData depature_data = 2;`
+     * `repeated .se.locutus.proto.DepartureData departure_data = 2;`
      * @param index The index to set the value at.
-     * @param value The depatureData to set.
+     * @param value The departureData to set.
      */
     @kotlin.jvm.JvmSynthetic
-    @kotlin.jvm.JvmName("setDepatureData")
-    public operator fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.DepartureData, DepatureDataProxy>.set(index: kotlin.Int, value: se.locutus.proto.Ng.DepartureData) {
-      _builder.setDepatureData(index, value)
+    @kotlin.jvm.JvmName("setDepartureData")
+    public operator fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.DepartureData, DepartureDataProxy>.set(index: kotlin.Int, value: se.locutus.proto.Ng.DepartureData) {
+      _builder.setDepartureData(index, value)
     }
     /**
      * ```
      * Details about all the known departure from this stop.
      * ```
      *
-     * `repeated .se.locutus.proto.DepartureData depature_data = 2;`
+     * `repeated .se.locutus.proto.DepartureData departure_data = 2;`
      */
     @kotlin.jvm.JvmSynthetic
-    @kotlin.jvm.JvmName("clearDepatureData")
-    public fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.DepartureData, DepatureDataProxy>.clear() {
-      _builder.clearDepatureData()
+    @kotlin.jvm.JvmName("clearDepartureData")
+    public fun com.google.protobuf.kotlin.DslList<se.locutus.proto.Ng.DepartureData, DepartureDataProxy>.clear() {
+      _builder.clearDepartureData()
     }
 
   }

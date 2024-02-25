@@ -364,7 +364,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
 
     private fun addAllDeparturesResponse(site: SiteId, departures : DepartureData, response : ResponseData.Builder) {
         val stopData =  getStopPositionFromCacheOrDb(site.strSiteId)
-        val allDep = response.allDepaturesResponseBuilder
+        val allDep = response.allDeparturesResponseBuilder
         val addedSet = mutableSetOf<String>()
         val addedOperatorsSet = mutableSetOf<Ng.ResRobotOperatorEnum>()
         val departureList = mutableListOf<Ng.DepartureData>()
@@ -418,7 +418,7 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             } else if (dep.operator != ResRobotOperatorEnum.UKNOWN_OPERATOR ){
                 reportStat("missing_operator_config_${dep.operator}")
             }
-            allDep.addDepatureData(dep)
+            allDep.addDepartureData(dep)
             addedSet.add(name)
         }
     }

@@ -96,35 +96,35 @@ public object ResponseDataKt {
      * Returns all departures for a stop.
      * ```
      *
-     * `.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;`
+     * `.se.locutus.proto.AllDepaturesResponseData all_departures_response = 3;`
      */
-    public var allDepaturesResponse: se.locutus.proto.Ng.AllDepaturesResponseData
-      @JvmName("getAllDepaturesResponse")
-      get() = _builder.getAllDepaturesResponse()
-      @JvmName("setAllDepaturesResponse")
+    public var allDeparturesResponse: se.locutus.proto.Ng.AllDepaturesResponseData
+      @JvmName("getAllDeparturesResponse")
+      get() = _builder.getAllDeparturesResponse()
+      @JvmName("setAllDeparturesResponse")
       set(value) {
-        _builder.setAllDepaturesResponse(value)
+        _builder.setAllDeparturesResponse(value)
       }
     /**
      * ```
      * Returns all departures for a stop.
      * ```
      *
-     * `.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;`
+     * `.se.locutus.proto.AllDepaturesResponseData all_departures_response = 3;`
      */
-    public fun clearAllDepaturesResponse() {
-      _builder.clearAllDepaturesResponse()
+    public fun clearAllDeparturesResponse() {
+      _builder.clearAllDeparturesResponse()
     }
     /**
      * ```
      * Returns all departures for a stop.
      * ```
      *
-     * `.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;`
-     * @return Whether the allDepaturesResponse field is set.
+     * `.se.locutus.proto.AllDepaturesResponseData all_departures_response = 3;`
+     * @return Whether the allDeparturesResponse field is set.
      */
-    public fun hasAllDepaturesResponse(): kotlin.Boolean {
-      return _builder.hasAllDepaturesResponse()
+    public fun hasAllDeparturesResponse(): kotlin.Boolean {
+      return _builder.hasAllDeparturesResponse()
     }
 
     /**
@@ -346,8 +346,8 @@ public val se.locutus.proto.Ng.ResponseDataOrBuilder.responseHeaderOrNull: se.lo
 public val se.locutus.proto.Ng.ResponseDataOrBuilder.loadResponseOrNull: se.locutus.proto.Ng.WidgetLoadResponseData?
   get() = if (hasLoadResponse()) getLoadResponse() else null
 
-public val se.locutus.proto.Ng.ResponseDataOrBuilder.allDepaturesResponseOrNull: se.locutus.proto.Ng.AllDepaturesResponseData?
-  get() = if (hasAllDepaturesResponse()) getAllDepaturesResponse() else null
+public val se.locutus.proto.Ng.ResponseDataOrBuilder.allDeparturesResponseOrNull: se.locutus.proto.Ng.AllDepaturesResponseData?
+  get() = if (hasAllDeparturesResponse()) getAllDeparturesResponse() else null
 
 public val se.locutus.proto.Ng.ResponseDataOrBuilder.pingResponseOrNull: se.locutus.proto.Ng.PingRequestResponse?
   get() = if (hasPingResponse()) getPingResponse() else null

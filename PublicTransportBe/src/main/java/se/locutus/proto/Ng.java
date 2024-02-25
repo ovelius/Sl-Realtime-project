@@ -4173,27 +4173,27 @@ public final class Ng {
      * Returns all departures for a stop.
      * </pre>
      *
-     * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
-     * @return Whether the allDepaturesResponse field is set.
+     * <code>.se.locutus.proto.AllDepaturesResponseData all_departures_response = 3;</code>
+     * @return Whether the allDeparturesResponse field is set.
      */
-    boolean hasAllDepaturesResponse();
+    boolean hasAllDeparturesResponse();
     /**
      * <pre>
      * Returns all departures for a stop.
      * </pre>
      *
-     * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
-     * @return The allDepaturesResponse.
+     * <code>.se.locutus.proto.AllDepaturesResponseData all_departures_response = 3;</code>
+     * @return The allDeparturesResponse.
      */
-    se.locutus.proto.Ng.AllDepaturesResponseData getAllDepaturesResponse();
+    se.locutus.proto.Ng.AllDepaturesResponseData getAllDeparturesResponse();
     /**
      * <pre>
      * Returns all departures for a stop.
      * </pre>
      *
-     * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
+     * <code>.se.locutus.proto.AllDepaturesResponseData all_departures_response = 3;</code>
      */
-    se.locutus.proto.Ng.AllDepaturesResponseDataOrBuilder getAllDepaturesResponseOrBuilder();
+    se.locutus.proto.Ng.AllDepaturesResponseDataOrBuilder getAllDeparturesResponseOrBuilder();
 
     /**
      * <pre>
@@ -4425,18 +4425,18 @@ public final class Ng {
       return loadResponse_ == null ? se.locutus.proto.Ng.WidgetLoadResponseData.getDefaultInstance() : loadResponse_;
     }
 
-    public static final int ALL_DEPATURES_RESPONSE_FIELD_NUMBER = 3;
-    private se.locutus.proto.Ng.AllDepaturesResponseData allDepaturesResponse_;
+    public static final int ALL_DEPARTURES_RESPONSE_FIELD_NUMBER = 3;
+    private se.locutus.proto.Ng.AllDepaturesResponseData allDeparturesResponse_;
     /**
      * <pre>
      * Returns all departures for a stop.
      * </pre>
      *
-     * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
-     * @return Whether the allDepaturesResponse field is set.
+     * <code>.se.locutus.proto.AllDepaturesResponseData all_departures_response = 3;</code>
+     * @return Whether the allDeparturesResponse field is set.
      */
     @java.lang.Override
-    public boolean hasAllDepaturesResponse() {
+    public boolean hasAllDeparturesResponse() {
       return ((bitField0_ & 0x00000004) != 0);
     }
     /**
@@ -4444,23 +4444,23 @@ public final class Ng {
      * Returns all departures for a stop.
      * </pre>
      *
-     * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
-     * @return The allDepaturesResponse.
+     * <code>.se.locutus.proto.AllDepaturesResponseData all_departures_response = 3;</code>
+     * @return The allDeparturesResponse.
      */
     @java.lang.Override
-    public se.locutus.proto.Ng.AllDepaturesResponseData getAllDepaturesResponse() {
-      return allDepaturesResponse_ == null ? se.locutus.proto.Ng.AllDepaturesResponseData.getDefaultInstance() : allDepaturesResponse_;
+    public se.locutus.proto.Ng.AllDepaturesResponseData getAllDeparturesResponse() {
+      return allDeparturesResponse_ == null ? se.locutus.proto.Ng.AllDepaturesResponseData.getDefaultInstance() : allDeparturesResponse_;
     }
     /**
      * <pre>
      * Returns all departures for a stop.
      * </pre>
      *
-     * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
+     * <code>.se.locutus.proto.AllDepaturesResponseData all_departures_response = 3;</code>
      */
     @java.lang.Override
-    public se.locutus.proto.Ng.AllDepaturesResponseDataOrBuilder getAllDepaturesResponseOrBuilder() {
-      return allDepaturesResponse_ == null ? se.locutus.proto.Ng.AllDepaturesResponseData.getDefaultInstance() : allDepaturesResponse_;
+    public se.locutus.proto.Ng.AllDepaturesResponseDataOrBuilder getAllDeparturesResponseOrBuilder() {
+      return allDeparturesResponse_ == null ? se.locutus.proto.Ng.AllDepaturesResponseData.getDefaultInstance() : allDeparturesResponse_;
     }
 
     public static final int PING_RESPONSE_FIELD_NUMBER = 4;
@@ -4659,7 +4659,7 @@ public final class Ng {
         output.writeMessage(2, getLoadResponse());
       }
       if (((bitField0_ & 0x00000004) != 0)) {
-        output.writeMessage(3, getAllDepaturesResponse());
+        output.writeMessage(3, getAllDeparturesResponse());
       }
       if (((bitField0_ & 0x00000008) != 0)) {
         output.writeMessage(4, getPingResponse());
@@ -4692,7 +4692,7 @@ public final class Ng {
       }
       if (((bitField0_ & 0x00000004) != 0)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(3, getAllDepaturesResponse());
+          .computeMessageSize(3, getAllDeparturesResponse());
       }
       if (((bitField0_ & 0x00000008) != 0)) {
         size += com.google.protobuf.CodedOutputStream
@@ -4735,10 +4735,10 @@ public final class Ng {
         if (!getLoadResponse()
             .equals(other.getLoadResponse())) return false;
       }
-      if (hasAllDepaturesResponse() != other.hasAllDepaturesResponse()) return false;
-      if (hasAllDepaturesResponse()) {
-        if (!getAllDepaturesResponse()
-            .equals(other.getAllDepaturesResponse())) return false;
+      if (hasAllDeparturesResponse() != other.hasAllDeparturesResponse()) return false;
+      if (hasAllDeparturesResponse()) {
+        if (!getAllDeparturesResponse()
+            .equals(other.getAllDeparturesResponse())) return false;
       }
       if (hasPingResponse() != other.hasPingResponse()) return false;
       if (hasPingResponse()) {
@@ -4776,9 +4776,9 @@ public final class Ng {
         hash = (37 * hash) + LOAD_RESPONSE_FIELD_NUMBER;
         hash = (53 * hash) + getLoadResponse().hashCode();
       }
-      if (hasAllDepaturesResponse()) {
-        hash = (37 * hash) + ALL_DEPATURES_RESPONSE_FIELD_NUMBER;
-        hash = (53 * hash) + getAllDepaturesResponse().hashCode();
+      if (hasAllDeparturesResponse()) {
+        hash = (37 * hash) + ALL_DEPARTURES_RESPONSE_FIELD_NUMBER;
+        hash = (53 * hash) + getAllDeparturesResponse().hashCode();
       }
       if (hasPingResponse()) {
         hash = (37 * hash) + PING_RESPONSE_FIELD_NUMBER;
@@ -4932,7 +4932,7 @@ public final class Ng {
                 .alwaysUseFieldBuilders) {
           getResponseHeaderFieldBuilder();
           getLoadResponseFieldBuilder();
-          getAllDepaturesResponseFieldBuilder();
+          getAllDeparturesResponseFieldBuilder();
           getPingResponseFieldBuilder();
           getErrorResponseFieldBuilder();
           getStopSearchResponseFieldBuilder();
@@ -4953,10 +4953,10 @@ public final class Ng {
           loadResponseBuilder_.dispose();
           loadResponseBuilder_ = null;
         }
-        allDepaturesResponse_ = null;
-        if (allDepaturesResponseBuilder_ != null) {
-          allDepaturesResponseBuilder_.dispose();
-          allDepaturesResponseBuilder_ = null;
+        allDeparturesResponse_ = null;
+        if (allDeparturesResponseBuilder_ != null) {
+          allDeparturesResponseBuilder_.dispose();
+          allDeparturesResponseBuilder_ = null;
         }
         pingResponse_ = null;
         if (pingResponseBuilder_ != null) {
@@ -5040,9 +5040,9 @@ public final class Ng {
           to_bitField0_ |= 0x00000002;
         }
         if (((from_bitField0_ & 0x00000004) != 0)) {
-          result.allDepaturesResponse_ = allDepaturesResponseBuilder_ == null
-              ? allDepaturesResponse_
-              : allDepaturesResponseBuilder_.build();
+          result.allDeparturesResponse_ = allDeparturesResponseBuilder_ == null
+              ? allDeparturesResponse_
+              : allDeparturesResponseBuilder_.build();
           to_bitField0_ |= 0x00000004;
         }
         if (((from_bitField0_ & 0x00000008) != 0)) {
@@ -5116,8 +5116,8 @@ public final class Ng {
         if (other.hasLoadResponse()) {
           mergeLoadResponse(other.getLoadResponse());
         }
-        if (other.hasAllDepaturesResponse()) {
-          mergeAllDepaturesResponse(other.getAllDepaturesResponse());
+        if (other.hasAllDeparturesResponse()) {
+          mergeAllDeparturesResponse(other.getAllDeparturesResponse());
         }
         if (other.hasPingResponse()) {
           mergePingResponse(other.getPingResponse());
@@ -5196,7 +5196,7 @@ public final class Ng {
               } // case 18
               case 26: {
                 input.readMessage(
-                    getAllDepaturesResponseFieldBuilder().getBuilder(),
+                    getAllDeparturesResponseFieldBuilder().getBuilder(),
                     extensionRegistry);
                 bitField0_ |= 0x00000004;
                 break;
@@ -5530,18 +5530,18 @@ public final class Ng {
         return loadResponseBuilder_;
       }
 
-      private se.locutus.proto.Ng.AllDepaturesResponseData allDepaturesResponse_;
+      private se.locutus.proto.Ng.AllDepaturesResponseData allDeparturesResponse_;
       private com.google.protobuf.SingleFieldBuilderV3<
-          se.locutus.proto.Ng.AllDepaturesResponseData, se.locutus.proto.Ng.AllDepaturesResponseData.Builder, se.locutus.proto.Ng.AllDepaturesResponseDataOrBuilder> allDepaturesResponseBuilder_;
+          se.locutus.proto.Ng.AllDepaturesResponseData, se.locutus.proto.Ng.AllDepaturesResponseData.Builder, se.locutus.proto.Ng.AllDepaturesResponseDataOrBuilder> allDeparturesResponseBuilder_;
       /**
        * <pre>
        * Returns all departures for a stop.
        * </pre>
        *
-       * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
-       * @return Whether the allDepaturesResponse field is set.
+       * <code>.se.locutus.proto.AllDepaturesResponseData all_departures_response = 3;</code>
+       * @return Whether the allDeparturesResponse field is set.
        */
-      public boolean hasAllDepaturesResponse() {
+      public boolean hasAllDeparturesResponse() {
         return ((bitField0_ & 0x00000004) != 0);
       }
       /**
@@ -5549,14 +5549,14 @@ public final class Ng {
        * Returns all departures for a stop.
        * </pre>
        *
-       * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
-       * @return The allDepaturesResponse.
+       * <code>.se.locutus.proto.AllDepaturesResponseData all_departures_response = 3;</code>
+       * @return The allDeparturesResponse.
        */
-      public se.locutus.proto.Ng.AllDepaturesResponseData getAllDepaturesResponse() {
-        if (allDepaturesResponseBuilder_ == null) {
-          return allDepaturesResponse_ == null ? se.locutus.proto.Ng.AllDepaturesResponseData.getDefaultInstance() : allDepaturesResponse_;
+      public se.locutus.proto.Ng.AllDepaturesResponseData getAllDeparturesResponse() {
+        if (allDeparturesResponseBuilder_ == null) {
+          return allDeparturesResponse_ == null ? se.locutus.proto.Ng.AllDepaturesResponseData.getDefaultInstance() : allDeparturesResponse_;
         } else {
-          return allDepaturesResponseBuilder_.getMessage();
+          return allDeparturesResponseBuilder_.getMessage();
         }
       }
       /**
@@ -5564,16 +5564,16 @@ public final class Ng {
        * Returns all departures for a stop.
        * </pre>
        *
-       * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
+       * <code>.se.locutus.proto.AllDepaturesResponseData all_departures_response = 3;</code>
        */
-      public Builder setAllDepaturesResponse(se.locutus.proto.Ng.AllDepaturesResponseData value) {
-        if (allDepaturesResponseBuilder_ == null) {
+      public Builder setAllDeparturesResponse(se.locutus.proto.Ng.AllDepaturesResponseData value) {
+        if (allDeparturesResponseBuilder_ == null) {
           if (value == null) {
             throw new NullPointerException();
           }
-          allDepaturesResponse_ = value;
+          allDeparturesResponse_ = value;
         } else {
-          allDepaturesResponseBuilder_.setMessage(value);
+          allDeparturesResponseBuilder_.setMessage(value);
         }
         bitField0_ |= 0x00000004;
         onChanged();
@@ -5584,14 +5584,14 @@ public final class Ng {
        * Returns all departures for a stop.
        * </pre>
        *
-       * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
+       * <code>.se.locutus.proto.AllDepaturesResponseData all_departures_response = 3;</code>
        */
-      public Builder setAllDepaturesResponse(
+      public Builder setAllDeparturesResponse(
           se.locutus.proto.Ng.AllDepaturesResponseData.Builder builderForValue) {
-        if (allDepaturesResponseBuilder_ == null) {
-          allDepaturesResponse_ = builderForValue.build();
+        if (allDeparturesResponseBuilder_ == null) {
+          allDeparturesResponse_ = builderForValue.build();
         } else {
-          allDepaturesResponseBuilder_.setMessage(builderForValue.build());
+          allDeparturesResponseBuilder_.setMessage(builderForValue.build());
         }
         bitField0_ |= 0x00000004;
         onChanged();
@@ -5602,21 +5602,21 @@ public final class Ng {
        * Returns all departures for a stop.
        * </pre>
        *
-       * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
+       * <code>.se.locutus.proto.AllDepaturesResponseData all_departures_response = 3;</code>
        */
-      public Builder mergeAllDepaturesResponse(se.locutus.proto.Ng.AllDepaturesResponseData value) {
-        if (allDepaturesResponseBuilder_ == null) {
+      public Builder mergeAllDeparturesResponse(se.locutus.proto.Ng.AllDepaturesResponseData value) {
+        if (allDeparturesResponseBuilder_ == null) {
           if (((bitField0_ & 0x00000004) != 0) &&
-            allDepaturesResponse_ != null &&
-            allDepaturesResponse_ != se.locutus.proto.Ng.AllDepaturesResponseData.getDefaultInstance()) {
-            getAllDepaturesResponseBuilder().mergeFrom(value);
+            allDeparturesResponse_ != null &&
+            allDeparturesResponse_ != se.locutus.proto.Ng.AllDepaturesResponseData.getDefaultInstance()) {
+            getAllDeparturesResponseBuilder().mergeFrom(value);
           } else {
-            allDepaturesResponse_ = value;
+            allDeparturesResponse_ = value;
           }
         } else {
-          allDepaturesResponseBuilder_.mergeFrom(value);
+          allDeparturesResponseBuilder_.mergeFrom(value);
         }
-        if (allDepaturesResponse_ != null) {
+        if (allDeparturesResponse_ != null) {
           bitField0_ |= 0x00000004;
           onChanged();
         }
@@ -5627,14 +5627,14 @@ public final class Ng {
        * Returns all departures for a stop.
        * </pre>
        *
-       * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
+       * <code>.se.locutus.proto.AllDepaturesResponseData all_departures_response = 3;</code>
        */
-      public Builder clearAllDepaturesResponse() {
+      public Builder clearAllDeparturesResponse() {
         bitField0_ = (bitField0_ & ~0x00000004);
-        allDepaturesResponse_ = null;
-        if (allDepaturesResponseBuilder_ != null) {
-          allDepaturesResponseBuilder_.dispose();
-          allDepaturesResponseBuilder_ = null;
+        allDeparturesResponse_ = null;
+        if (allDeparturesResponseBuilder_ != null) {
+          allDeparturesResponseBuilder_.dispose();
+          allDeparturesResponseBuilder_ = null;
         }
         onChanged();
         return this;
@@ -5644,26 +5644,26 @@ public final class Ng {
        * Returns all departures for a stop.
        * </pre>
        *
-       * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
+       * <code>.se.locutus.proto.AllDepaturesResponseData all_departures_response = 3;</code>
        */
-      public se.locutus.proto.Ng.AllDepaturesResponseData.Builder getAllDepaturesResponseBuilder() {
+      public se.locutus.proto.Ng.AllDepaturesResponseData.Builder getAllDeparturesResponseBuilder() {
         bitField0_ |= 0x00000004;
         onChanged();
-        return getAllDepaturesResponseFieldBuilder().getBuilder();
+        return getAllDeparturesResponseFieldBuilder().getBuilder();
       }
       /**
        * <pre>
        * Returns all departures for a stop.
        * </pre>
        *
-       * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
+       * <code>.se.locutus.proto.AllDepaturesResponseData all_departures_response = 3;</code>
        */
-      public se.locutus.proto.Ng.AllDepaturesResponseDataOrBuilder getAllDepaturesResponseOrBuilder() {
-        if (allDepaturesResponseBuilder_ != null) {
-          return allDepaturesResponseBuilder_.getMessageOrBuilder();
+      public se.locutus.proto.Ng.AllDepaturesResponseDataOrBuilder getAllDeparturesResponseOrBuilder() {
+        if (allDeparturesResponseBuilder_ != null) {
+          return allDeparturesResponseBuilder_.getMessageOrBuilder();
         } else {
-          return allDepaturesResponse_ == null ?
-              se.locutus.proto.Ng.AllDepaturesResponseData.getDefaultInstance() : allDepaturesResponse_;
+          return allDeparturesResponse_ == null ?
+              se.locutus.proto.Ng.AllDepaturesResponseData.getDefaultInstance() : allDeparturesResponse_;
         }
       }
       /**
@@ -5671,20 +5671,20 @@ public final class Ng {
        * Returns all departures for a stop.
        * </pre>
        *
-       * <code>.se.locutus.proto.AllDepaturesResponseData all_depatures_response = 3;</code>
+       * <code>.se.locutus.proto.AllDepaturesResponseData all_departures_response = 3;</code>
        */
       private com.google.protobuf.SingleFieldBuilderV3<
           se.locutus.proto.Ng.AllDepaturesResponseData, se.locutus.proto.Ng.AllDepaturesResponseData.Builder, se.locutus.proto.Ng.AllDepaturesResponseDataOrBuilder> 
-          getAllDepaturesResponseFieldBuilder() {
-        if (allDepaturesResponseBuilder_ == null) {
-          allDepaturesResponseBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+          getAllDeparturesResponseFieldBuilder() {
+        if (allDeparturesResponseBuilder_ == null) {
+          allDeparturesResponseBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
               se.locutus.proto.Ng.AllDepaturesResponseData, se.locutus.proto.Ng.AllDepaturesResponseData.Builder, se.locutus.proto.Ng.AllDepaturesResponseDataOrBuilder>(
-                  getAllDepaturesResponse(),
+                  getAllDeparturesResponse(),
                   getParentForChildren(),
                   isClean());
-          allDepaturesResponse_ = null;
+          allDeparturesResponse_ = null;
         }
-        return allDepaturesResponseBuilder_;
+        return allDeparturesResponseBuilder_;
       }
 
       private se.locutus.proto.Ng.PingRequestResponse pingResponse_;
@@ -11301,43 +11301,43 @@ public final class Ng {
      * Details about all the known departure from this stop.
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+     * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
      */
     java.util.List<se.locutus.proto.Ng.DepartureData> 
-        getDepatureDataList();
+        getDepartureDataList();
     /**
      * <pre>
      * Details about all the known departure from this stop.
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+     * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
      */
-    se.locutus.proto.Ng.DepartureData getDepatureData(int index);
+    se.locutus.proto.Ng.DepartureData getDepartureData(int index);
     /**
      * <pre>
      * Details about all the known departure from this stop.
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+     * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
      */
-    int getDepatureDataCount();
+    int getDepartureDataCount();
     /**
      * <pre>
      * Details about all the known departure from this stop.
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+     * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
      */
     java.util.List<? extends se.locutus.proto.Ng.DepartureDataOrBuilder> 
-        getDepatureDataOrBuilderList();
+        getDepartureDataOrBuilderList();
     /**
      * <pre>
      * Details about all the known departure from this stop.
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+     * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
      */
-    se.locutus.proto.Ng.DepartureDataOrBuilder getDepatureDataOrBuilder(
+    se.locutus.proto.Ng.DepartureDataOrBuilder getDepartureDataOrBuilder(
         int index);
   }
   /**
@@ -11357,7 +11357,7 @@ public final class Ng {
       super(builder);
     }
     private AllDepaturesResponseData() {
-      depatureData_ = java.util.Collections.emptyList();
+      departureData_ = java.util.Collections.emptyList();
     }
 
     @java.lang.Override
@@ -11419,65 +11419,65 @@ public final class Ng {
       return stopData_ == null ? se.locutus.proto.Ng.StopData.getDefaultInstance() : stopData_;
     }
 
-    public static final int DEPATURE_DATA_FIELD_NUMBER = 2;
+    public static final int DEPARTURE_DATA_FIELD_NUMBER = 2;
     @SuppressWarnings("serial")
-    private java.util.List<se.locutus.proto.Ng.DepartureData> depatureData_;
+    private java.util.List<se.locutus.proto.Ng.DepartureData> departureData_;
     /**
      * <pre>
      * Details about all the known departure from this stop.
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+     * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
      */
     @java.lang.Override
-    public java.util.List<se.locutus.proto.Ng.DepartureData> getDepatureDataList() {
-      return depatureData_;
+    public java.util.List<se.locutus.proto.Ng.DepartureData> getDepartureDataList() {
+      return departureData_;
     }
     /**
      * <pre>
      * Details about all the known departure from this stop.
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+     * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
      */
     @java.lang.Override
     public java.util.List<? extends se.locutus.proto.Ng.DepartureDataOrBuilder> 
-        getDepatureDataOrBuilderList() {
-      return depatureData_;
+        getDepartureDataOrBuilderList() {
+      return departureData_;
     }
     /**
      * <pre>
      * Details about all the known departure from this stop.
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+     * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
      */
     @java.lang.Override
-    public int getDepatureDataCount() {
-      return depatureData_.size();
+    public int getDepartureDataCount() {
+      return departureData_.size();
     }
     /**
      * <pre>
      * Details about all the known departure from this stop.
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+     * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
      */
     @java.lang.Override
-    public se.locutus.proto.Ng.DepartureData getDepatureData(int index) {
-      return depatureData_.get(index);
+    public se.locutus.proto.Ng.DepartureData getDepartureData(int index) {
+      return departureData_.get(index);
     }
     /**
      * <pre>
      * Details about all the known departure from this stop.
      * </pre>
      *
-     * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+     * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
      */
     @java.lang.Override
-    public se.locutus.proto.Ng.DepartureDataOrBuilder getDepatureDataOrBuilder(
+    public se.locutus.proto.Ng.DepartureDataOrBuilder getDepartureDataOrBuilder(
         int index) {
-      return depatureData_.get(index);
+      return departureData_.get(index);
     }
 
     private byte memoizedIsInitialized = -1;
@@ -11497,8 +11497,8 @@ public final class Ng {
       if (((bitField0_ & 0x00000001) != 0)) {
         output.writeMessage(1, getStopData());
       }
-      for (int i = 0; i < depatureData_.size(); i++) {
-        output.writeMessage(2, depatureData_.get(i));
+      for (int i = 0; i < departureData_.size(); i++) {
+        output.writeMessage(2, departureData_.get(i));
       }
       getUnknownFields().writeTo(output);
     }
@@ -11513,9 +11513,9 @@ public final class Ng {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(1, getStopData());
       }
-      for (int i = 0; i < depatureData_.size(); i++) {
+      for (int i = 0; i < departureData_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(2, depatureData_.get(i));
+          .computeMessageSize(2, departureData_.get(i));
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -11537,8 +11537,8 @@ public final class Ng {
         if (!getStopData()
             .equals(other.getStopData())) return false;
       }
-      if (!getDepatureDataList()
-          .equals(other.getDepatureDataList())) return false;
+      if (!getDepartureDataList()
+          .equals(other.getDepartureDataList())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -11554,9 +11554,9 @@ public final class Ng {
         hash = (37 * hash) + STOP_DATA_FIELD_NUMBER;
         hash = (53 * hash) + getStopData().hashCode();
       }
-      if (getDepatureDataCount() > 0) {
-        hash = (37 * hash) + DEPATURE_DATA_FIELD_NUMBER;
-        hash = (53 * hash) + getDepatureDataList().hashCode();
+      if (getDepartureDataCount() > 0) {
+        hash = (37 * hash) + DEPARTURE_DATA_FIELD_NUMBER;
+        hash = (53 * hash) + getDepartureDataList().hashCode();
       }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
@@ -11693,7 +11693,7 @@ public final class Ng {
         if (com.google.protobuf.GeneratedMessageV3
                 .alwaysUseFieldBuilders) {
           getStopDataFieldBuilder();
-          getDepatureDataFieldBuilder();
+          getDepartureDataFieldBuilder();
         }
       }
       @java.lang.Override
@@ -11705,11 +11705,11 @@ public final class Ng {
           stopDataBuilder_.dispose();
           stopDataBuilder_ = null;
         }
-        if (depatureDataBuilder_ == null) {
-          depatureData_ = java.util.Collections.emptyList();
+        if (departureDataBuilder_ == null) {
+          departureData_ = java.util.Collections.emptyList();
         } else {
-          depatureData_ = null;
-          depatureDataBuilder_.clear();
+          departureData_ = null;
+          departureDataBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000002);
         return this;
@@ -11745,14 +11745,14 @@ public final class Ng {
       }
 
       private void buildPartialRepeatedFields(se.locutus.proto.Ng.AllDepaturesResponseData result) {
-        if (depatureDataBuilder_ == null) {
+        if (departureDataBuilder_ == null) {
           if (((bitField0_ & 0x00000002) != 0)) {
-            depatureData_ = java.util.Collections.unmodifiableList(depatureData_);
+            departureData_ = java.util.Collections.unmodifiableList(departureData_);
             bitField0_ = (bitField0_ & ~0x00000002);
           }
-          result.depatureData_ = depatureData_;
+          result.departureData_ = departureData_;
         } else {
-          result.depatureData_ = depatureDataBuilder_.build();
+          result.departureData_ = departureDataBuilder_.build();
         }
       }
 
@@ -11815,29 +11815,29 @@ public final class Ng {
         if (other.hasStopData()) {
           mergeStopData(other.getStopData());
         }
-        if (depatureDataBuilder_ == null) {
-          if (!other.depatureData_.isEmpty()) {
-            if (depatureData_.isEmpty()) {
-              depatureData_ = other.depatureData_;
+        if (departureDataBuilder_ == null) {
+          if (!other.departureData_.isEmpty()) {
+            if (departureData_.isEmpty()) {
+              departureData_ = other.departureData_;
               bitField0_ = (bitField0_ & ~0x00000002);
             } else {
-              ensureDepatureDataIsMutable();
-              depatureData_.addAll(other.depatureData_);
+              ensureDepartureDataIsMutable();
+              departureData_.addAll(other.departureData_);
             }
             onChanged();
           }
         } else {
-          if (!other.depatureData_.isEmpty()) {
-            if (depatureDataBuilder_.isEmpty()) {
-              depatureDataBuilder_.dispose();
-              depatureDataBuilder_ = null;
-              depatureData_ = other.depatureData_;
+          if (!other.departureData_.isEmpty()) {
+            if (departureDataBuilder_.isEmpty()) {
+              departureDataBuilder_.dispose();
+              departureDataBuilder_ = null;
+              departureData_ = other.departureData_;
               bitField0_ = (bitField0_ & ~0x00000002);
-              depatureDataBuilder_ = 
+              departureDataBuilder_ = 
                 com.google.protobuf.GeneratedMessageV3.alwaysUseFieldBuilders ?
-                   getDepatureDataFieldBuilder() : null;
+                   getDepartureDataFieldBuilder() : null;
             } else {
-              depatureDataBuilder_.addAllMessages(other.depatureData_);
+              departureDataBuilder_.addAllMessages(other.departureData_);
             }
           }
         }
@@ -11879,11 +11879,11 @@ public final class Ng {
                     input.readMessage(
                         se.locutus.proto.Ng.DepartureData.parser(),
                         extensionRegistry);
-                if (depatureDataBuilder_ == null) {
-                  ensureDepatureDataIsMutable();
-                  depatureData_.add(m);
+                if (departureDataBuilder_ == null) {
+                  ensureDepartureDataIsMutable();
+                  departureData_.add(m);
                 } else {
-                  depatureDataBuilder_.addMessage(m);
+                  departureDataBuilder_.addMessage(m);
                 }
                 break;
               } // case 18
@@ -12061,30 +12061,30 @@ public final class Ng {
         return stopDataBuilder_;
       }
 
-      private java.util.List<se.locutus.proto.Ng.DepartureData> depatureData_ =
+      private java.util.List<se.locutus.proto.Ng.DepartureData> departureData_ =
         java.util.Collections.emptyList();
-      private void ensureDepatureDataIsMutable() {
+      private void ensureDepartureDataIsMutable() {
         if (!((bitField0_ & 0x00000002) != 0)) {
-          depatureData_ = new java.util.ArrayList<se.locutus.proto.Ng.DepartureData>(depatureData_);
+          departureData_ = new java.util.ArrayList<se.locutus.proto.Ng.DepartureData>(departureData_);
           bitField0_ |= 0x00000002;
          }
       }
 
       private com.google.protobuf.RepeatedFieldBuilderV3<
-          se.locutus.proto.Ng.DepartureData, se.locutus.proto.Ng.DepartureData.Builder, se.locutus.proto.Ng.DepartureDataOrBuilder> depatureDataBuilder_;
+          se.locutus.proto.Ng.DepartureData, se.locutus.proto.Ng.DepartureData.Builder, se.locutus.proto.Ng.DepartureDataOrBuilder> departureDataBuilder_;
 
       /**
        * <pre>
        * Details about all the known departure from this stop.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+       * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
        */
-      public java.util.List<se.locutus.proto.Ng.DepartureData> getDepatureDataList() {
-        if (depatureDataBuilder_ == null) {
-          return java.util.Collections.unmodifiableList(depatureData_);
+      public java.util.List<se.locutus.proto.Ng.DepartureData> getDepartureDataList() {
+        if (departureDataBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(departureData_);
         } else {
-          return depatureDataBuilder_.getMessageList();
+          return departureDataBuilder_.getMessageList();
         }
       }
       /**
@@ -12092,13 +12092,13 @@ public final class Ng {
        * Details about all the known departure from this stop.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+       * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
        */
-      public int getDepatureDataCount() {
-        if (depatureDataBuilder_ == null) {
-          return depatureData_.size();
+      public int getDepartureDataCount() {
+        if (departureDataBuilder_ == null) {
+          return departureData_.size();
         } else {
-          return depatureDataBuilder_.getCount();
+          return departureDataBuilder_.getCount();
         }
       }
       /**
@@ -12106,13 +12106,13 @@ public final class Ng {
        * Details about all the known departure from this stop.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+       * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
        */
-      public se.locutus.proto.Ng.DepartureData getDepatureData(int index) {
-        if (depatureDataBuilder_ == null) {
-          return depatureData_.get(index);
+      public se.locutus.proto.Ng.DepartureData getDepartureData(int index) {
+        if (departureDataBuilder_ == null) {
+          return departureData_.get(index);
         } else {
-          return depatureDataBuilder_.getMessage(index);
+          return departureDataBuilder_.getMessage(index);
         }
       }
       /**
@@ -12120,19 +12120,19 @@ public final class Ng {
        * Details about all the known departure from this stop.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+       * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
        */
-      public Builder setDepatureData(
+      public Builder setDepartureData(
           int index, se.locutus.proto.Ng.DepartureData value) {
-        if (depatureDataBuilder_ == null) {
+        if (departureDataBuilder_ == null) {
           if (value == null) {
             throw new NullPointerException();
           }
-          ensureDepatureDataIsMutable();
-          depatureData_.set(index, value);
+          ensureDepartureDataIsMutable();
+          departureData_.set(index, value);
           onChanged();
         } else {
-          depatureDataBuilder_.setMessage(index, value);
+          departureDataBuilder_.setMessage(index, value);
         }
         return this;
       }
@@ -12141,16 +12141,16 @@ public final class Ng {
        * Details about all the known departure from this stop.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+       * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
        */
-      public Builder setDepatureData(
+      public Builder setDepartureData(
           int index, se.locutus.proto.Ng.DepartureData.Builder builderForValue) {
-        if (depatureDataBuilder_ == null) {
-          ensureDepatureDataIsMutable();
-          depatureData_.set(index, builderForValue.build());
+        if (departureDataBuilder_ == null) {
+          ensureDepartureDataIsMutable();
+          departureData_.set(index, builderForValue.build());
           onChanged();
         } else {
-          depatureDataBuilder_.setMessage(index, builderForValue.build());
+          departureDataBuilder_.setMessage(index, builderForValue.build());
         }
         return this;
       }
@@ -12159,18 +12159,18 @@ public final class Ng {
        * Details about all the known departure from this stop.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+       * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
        */
-      public Builder addDepatureData(se.locutus.proto.Ng.DepartureData value) {
-        if (depatureDataBuilder_ == null) {
+      public Builder addDepartureData(se.locutus.proto.Ng.DepartureData value) {
+        if (departureDataBuilder_ == null) {
           if (value == null) {
             throw new NullPointerException();
           }
-          ensureDepatureDataIsMutable();
-          depatureData_.add(value);
+          ensureDepartureDataIsMutable();
+          departureData_.add(value);
           onChanged();
         } else {
-          depatureDataBuilder_.addMessage(value);
+          departureDataBuilder_.addMessage(value);
         }
         return this;
       }
@@ -12179,19 +12179,19 @@ public final class Ng {
        * Details about all the known departure from this stop.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+       * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
        */
-      public Builder addDepatureData(
+      public Builder addDepartureData(
           int index, se.locutus.proto.Ng.DepartureData value) {
-        if (depatureDataBuilder_ == null) {
+        if (departureDataBuilder_ == null) {
           if (value == null) {
             throw new NullPointerException();
           }
-          ensureDepatureDataIsMutable();
-          depatureData_.add(index, value);
+          ensureDepartureDataIsMutable();
+          departureData_.add(index, value);
           onChanged();
         } else {
-          depatureDataBuilder_.addMessage(index, value);
+          departureDataBuilder_.addMessage(index, value);
         }
         return this;
       }
@@ -12200,16 +12200,16 @@ public final class Ng {
        * Details about all the known departure from this stop.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+       * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
        */
-      public Builder addDepatureData(
+      public Builder addDepartureData(
           se.locutus.proto.Ng.DepartureData.Builder builderForValue) {
-        if (depatureDataBuilder_ == null) {
-          ensureDepatureDataIsMutable();
-          depatureData_.add(builderForValue.build());
+        if (departureDataBuilder_ == null) {
+          ensureDepartureDataIsMutable();
+          departureData_.add(builderForValue.build());
           onChanged();
         } else {
-          depatureDataBuilder_.addMessage(builderForValue.build());
+          departureDataBuilder_.addMessage(builderForValue.build());
         }
         return this;
       }
@@ -12218,16 +12218,16 @@ public final class Ng {
        * Details about all the known departure from this stop.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+       * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
        */
-      public Builder addDepatureData(
+      public Builder addDepartureData(
           int index, se.locutus.proto.Ng.DepartureData.Builder builderForValue) {
-        if (depatureDataBuilder_ == null) {
-          ensureDepatureDataIsMutable();
-          depatureData_.add(index, builderForValue.build());
+        if (departureDataBuilder_ == null) {
+          ensureDepartureDataIsMutable();
+          departureData_.add(index, builderForValue.build());
           onChanged();
         } else {
-          depatureDataBuilder_.addMessage(index, builderForValue.build());
+          departureDataBuilder_.addMessage(index, builderForValue.build());
         }
         return this;
       }
@@ -12236,17 +12236,17 @@ public final class Ng {
        * Details about all the known departure from this stop.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+       * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
        */
-      public Builder addAllDepatureData(
+      public Builder addAllDepartureData(
           java.lang.Iterable<? extends se.locutus.proto.Ng.DepartureData> values) {
-        if (depatureDataBuilder_ == null) {
-          ensureDepatureDataIsMutable();
+        if (departureDataBuilder_ == null) {
+          ensureDepartureDataIsMutable();
           com.google.protobuf.AbstractMessageLite.Builder.addAll(
-              values, depatureData_);
+              values, departureData_);
           onChanged();
         } else {
-          depatureDataBuilder_.addAllMessages(values);
+          departureDataBuilder_.addAllMessages(values);
         }
         return this;
       }
@@ -12255,15 +12255,15 @@ public final class Ng {
        * Details about all the known departure from this stop.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+       * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
        */
-      public Builder clearDepatureData() {
-        if (depatureDataBuilder_ == null) {
-          depatureData_ = java.util.Collections.emptyList();
+      public Builder clearDepartureData() {
+        if (departureDataBuilder_ == null) {
+          departureData_ = java.util.Collections.emptyList();
           bitField0_ = (bitField0_ & ~0x00000002);
           onChanged();
         } else {
-          depatureDataBuilder_.clear();
+          departureDataBuilder_.clear();
         }
         return this;
       }
@@ -12272,15 +12272,15 @@ public final class Ng {
        * Details about all the known departure from this stop.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+       * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
        */
-      public Builder removeDepatureData(int index) {
-        if (depatureDataBuilder_ == null) {
-          ensureDepatureDataIsMutable();
-          depatureData_.remove(index);
+      public Builder removeDepartureData(int index) {
+        if (departureDataBuilder_ == null) {
+          ensureDepartureDataIsMutable();
+          departureData_.remove(index);
           onChanged();
         } else {
-          depatureDataBuilder_.remove(index);
+          departureDataBuilder_.remove(index);
         }
         return this;
       }
@@ -12289,24 +12289,24 @@ public final class Ng {
        * Details about all the known departure from this stop.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+       * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
        */
-      public se.locutus.proto.Ng.DepartureData.Builder getDepatureDataBuilder(
+      public se.locutus.proto.Ng.DepartureData.Builder getDepartureDataBuilder(
           int index) {
-        return getDepatureDataFieldBuilder().getBuilder(index);
+        return getDepartureDataFieldBuilder().getBuilder(index);
       }
       /**
        * <pre>
        * Details about all the known departure from this stop.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+       * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
        */
-      public se.locutus.proto.Ng.DepartureDataOrBuilder getDepatureDataOrBuilder(
+      public se.locutus.proto.Ng.DepartureDataOrBuilder getDepartureDataOrBuilder(
           int index) {
-        if (depatureDataBuilder_ == null) {
-          return depatureData_.get(index);  } else {
-          return depatureDataBuilder_.getMessageOrBuilder(index);
+        if (departureDataBuilder_ == null) {
+          return departureData_.get(index);  } else {
+          return departureDataBuilder_.getMessageOrBuilder(index);
         }
       }
       /**
@@ -12314,14 +12314,14 @@ public final class Ng {
        * Details about all the known departure from this stop.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+       * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
        */
       public java.util.List<? extends se.locutus.proto.Ng.DepartureDataOrBuilder> 
-           getDepatureDataOrBuilderList() {
-        if (depatureDataBuilder_ != null) {
-          return depatureDataBuilder_.getMessageOrBuilderList();
+           getDepartureDataOrBuilderList() {
+        if (departureDataBuilder_ != null) {
+          return departureDataBuilder_.getMessageOrBuilderList();
         } else {
-          return java.util.Collections.unmodifiableList(depatureData_);
+          return java.util.Collections.unmodifiableList(departureData_);
         }
       }
       /**
@@ -12329,10 +12329,10 @@ public final class Ng {
        * Details about all the known departure from this stop.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+       * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
        */
-      public se.locutus.proto.Ng.DepartureData.Builder addDepatureDataBuilder() {
-        return getDepatureDataFieldBuilder().addBuilder(
+      public se.locutus.proto.Ng.DepartureData.Builder addDepartureDataBuilder() {
+        return getDepartureDataFieldBuilder().addBuilder(
             se.locutus.proto.Ng.DepartureData.getDefaultInstance());
       }
       /**
@@ -12340,11 +12340,11 @@ public final class Ng {
        * Details about all the known departure from this stop.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+       * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
        */
-      public se.locutus.proto.Ng.DepartureData.Builder addDepatureDataBuilder(
+      public se.locutus.proto.Ng.DepartureData.Builder addDepartureDataBuilder(
           int index) {
-        return getDepatureDataFieldBuilder().addBuilder(
+        return getDepartureDataFieldBuilder().addBuilder(
             index, se.locutus.proto.Ng.DepartureData.getDefaultInstance());
       }
       /**
@@ -12352,25 +12352,25 @@ public final class Ng {
        * Details about all the known departure from this stop.
        * </pre>
        *
-       * <code>repeated .se.locutus.proto.DepartureData depature_data = 2;</code>
+       * <code>repeated .se.locutus.proto.DepartureData departure_data = 2;</code>
        */
       public java.util.List<se.locutus.proto.Ng.DepartureData.Builder> 
-           getDepatureDataBuilderList() {
-        return getDepatureDataFieldBuilder().getBuilderList();
+           getDepartureDataBuilderList() {
+        return getDepartureDataFieldBuilder().getBuilderList();
       }
       private com.google.protobuf.RepeatedFieldBuilderV3<
           se.locutus.proto.Ng.DepartureData, se.locutus.proto.Ng.DepartureData.Builder, se.locutus.proto.Ng.DepartureDataOrBuilder> 
-          getDepatureDataFieldBuilder() {
-        if (depatureDataBuilder_ == null) {
-          depatureDataBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
+          getDepartureDataFieldBuilder() {
+        if (departureDataBuilder_ == null) {
+          departureDataBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
               se.locutus.proto.Ng.DepartureData, se.locutus.proto.Ng.DepartureData.Builder, se.locutus.proto.Ng.DepartureDataOrBuilder>(
-                  depatureData_,
+                  departureData_,
                   ((bitField0_ & 0x00000002) != 0),
                   getParentForChildren(),
                   isClean());
-          depatureData_ = null;
+          departureData_ = null;
         }
-        return depatureDataBuilder_;
+        return departureDataBuilder_;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -31275,153 +31275,153 @@ java.lang.String defaultValue) {
       "depature_meta_data\030\005 \001(\0132&.se.locutus.pr" +
       "oto.SetDepartureMetaData\022G\n\027request_oper" +
       "ator_config\030\006 \003(\0162&.se.locutus.proto.Res" +
-      "RobotOperatorEnum\"\320\003\n\014ResponseData\0229\n\017re" +
+      "RobotOperatorEnum\"\321\003\n\014ResponseData\0229\n\017re" +
       "sponse_header\030\001 \001(\0132 .se.locutus.proto.R" +
       "esponseHeader\022?\n\rload_response\030\002 \001(\0132(.s" +
-      "e.locutus.proto.WidgetLoadResponseData\022J" +
-      "\n\026all_depatures_response\030\003 \001(\0132*.se.locu" +
-      "tus.proto.AllDepaturesResponseData\022<\n\rpi" +
-      "ng_response\030\004 \001(\0132%.se.locutus.proto.Pin" +
-      "gRequestResponse\022;\n\016error_response\030\005 \001(\013" +
-      "2#.se.locutus.proto.LoadErrorResponse\022B\n" +
-      "\024stop_search_response\030\006 \001(\0132$.se.locutus" +
-      ".proto.StopSearchResponse\0229\n\017operator_co" +
-      "nfig\030\007 \003(\0132 .se.locutus.proto.OperatorCo" +
-      "nfig\"O\n\024SetDepartureMetaData\0227\n\016departur" +
-      "e_data\030\001 \001(\0132\037.se.locutus.proto.Departur" +
-      "eData\"\205\001\n\021StopSearchRequest\022\r\n\005query\030\001 \001" +
-      "(\t\022\023\n\013max_results\030\002 \001(\005\022\027\n\017use_wide_sear" +
-      "ch\030\003 \001(\010\022\013\n\003lat\030\004 \001(\001\022\013\n\003lng\030\005 \001(\001\022\031\n\021lo" +
-      "cation_box_area\030\006 \001(\001\"C\n\022StopSearchRespo" +
-      "nse\022-\n\tstop_data\030\001 \003(\0132\032.se.locutus.prot" +
-      "o.StopData\"\301\001\n\026WidgetLoadResponseData\022\r\n" +
-      "\005line1\030\001 \001(\t\022\r\n\005line2\030\002 \001(\t\022\017\n\007minutes\030\003" +
-      " \001(\t\022\017\n\007seconds\030\004 \001(\005\022\r\n\005color\030\005 \001(\005\0225\n\014" +
-      "traffic_type\030\006 \001(\0162\037.se.locutus.proto.Ng" +
-      "TrafficType\022\024\n\014idle_message\030\007 \001(\t\022\013\n\003url" +
-      "\030\010 \001(\t\"U\n\021LoadErrorResponse\022/\n\nerror_typ" +
-      "e\030\001 \001(\0162\033.se.locutus.proto.ErrorType\022\017\n\007" +
-      "message\030\002 \001(\t\"\201\001\n\030AllDepaturesResponseDa" +
-      "ta\022-\n\tstop_data\030\001 \001(\0132\032.se.locutus.proto" +
-      ".StopData\0226\n\rdepature_data\030\002 \003(\0132\037.se.lo" +
-      "cutus.proto.DepartureData\"\203\002\n\rDepartureD" +
-      "ata\022\026\n\016canonical_name\030\001 \001(\t\022\r\n\005color\030\002 \001" +
-      "(\005\022\030\n\020group_of_line_id\030\003 \001(\005\022\024\n\014directio" +
-      "n_id\030\004 \001(\005\0225\n\014traffic_type\030\005 \001(\0162\037.se.lo" +
-      "cutus.proto.NgTrafficType\0228\n\010operator\030\006 " +
-      "\001(\0162&.se.locutus.proto.ResRobotOperatorE" +
-      "num\022\025\n\roperator_name\030\007 \001(\t\022\023\n\013is_realtim" +
-      "e\030\010 \001(\010\".\n\006SiteId\022\017\n\007site_id\030\001 \001(\003\022\023\n\013st" +
-      "r_site_id\030\002 \001(\t\"\325\001\n\010StopData\022\017\n\007site_id\030" +
-      "\001 \001(\003\022&\n\004site\030\006 \001(\0132\030.se.locutus.proto.S" +
-      "iteId\022\026\n\016canonical_name\030\002 \001(\t\022\024\n\014display" +
-      "_name\030\003 \001(\t\022\013\n\003lat\030\004 \001(\001\022\013\n\003lng\030\005 \001(\001\0225\n" +
-      "\014traffic_type\030\007 \003(\0162\037.se.locutus.proto.N" +
-      "gTrafficType\022\021\n\tmeta_stop\030\010 \001(\010\"5\n\023PingR" +
-      "equestResponse\022\036\n\026local_timestamp_millis" +
-      "\030\001 \001(\003\"<\n\nLineFilter\022\030\n\020group_of_line_id" +
-      "\030\001 \001(\005\022\024\n\014direction_id\030\002 \001(\005\"?\n\020Departur" +
-      "esFilter\022\022\n\ndepartures\030\001 \003(\t\022\027\n\017departur" +
-      "es_hash\030\002 \003(\005\"\244\001\n\023WidgetConfiguration\022\021\n" +
-      "\twidget_id\030\001 \001(\003\022?\n\022stop_configuration\030\002" +
-      " \003(\0132#.se.locutus.proto.StopConfiguratio" +
-      "n\0229\n\017update_settings\030\003 \001(\0132 .se.locutus." +
-      "proto.UpdateSettings\"\301\002\n\016UpdateSettings\022" +
-      "@\n\013update_mode\030\001 \001(\0162+.se.locutus.proto." +
-      "UpdateSettings.UpdateMode\022\035\n\025update_when" +
-      "_screen_on\030\002 \001(\010\022\036\n\026update_sequence_leng" +
-      "th\030\003 \001(\005\022\035\n\025interactions_to_learn\030\004 \001(\005\022" +
-      "\030\n\020learning_periods\030\005 \001(\005\022\035\n\025scroll_thre" +
-      "ad_step_ms\030\006 \001(\005\"V\n\nUpdateMode\022\030\n\024LEARNI" +
-      "NG_UPDATE_MODE\020\000\022\026\n\022MANUAL_UPDATE_MODE\020\001" +
-      "\022\026\n\022ALWAYS_UPDATE_MODE\020\002\"\225\001\n\016StoredStopD" +
-      "ata\022\023\n\007site_id\030\001 \001(\003B\002\030\001\022&\n\004site\030\006 \001(\0132\030" +
-      ".se.locutus.proto.SiteId\022\026\n\016canonical_na" +
-      "me\030\002 \001(\t\022\024\n\014display_name\030\003 \001(\t\022\013\n\003lat\030\004 " +
-      "\001(\001\022\013\n\003lng\030\005 \001(\001\"\300\001\n\017StopDataRequest\022\023\n\007" +
-      "site_id\030\001 \001(\003B\002\030\001\022&\n\004site\030\004 \001(\0132\030.se.loc" +
-      "utus.proto.SiteId\022=\n\021departures_filter\030\002" +
-      " \001(\0132\".se.locutus.proto.DeparturesFilter" +
-      "\0221\n\013line_filter\030\003 \003(\0132\034.se.locutus.proto" +
-      ".LineFilter\"\222\002\n\013ColorConfig\022\033\n\023override_" +
-      "main_color\030\001 \001(\010\022\022\n\nmain_color\030\002 \001(\005\022\033\n\023" +
-      "override_text_color\030\003 \001(\010\022\022\n\ntext_color\030" +
-      "\004 \001(\005\022\031\n\021override_bg_color\030\005 \001(\010\022\020\n\010bg_c" +
-      "olor\030\006 \001(\005\022\037\n\027override_tag_text_color\030\007 " +
-      "\001(\010\022\026\n\016tag_text_color\030\010 \001(\005\022!\n\031override_" +
-      "middle_bar_color\030\t \001(\010\022\030\n\020middle_bar_col" +
-      "or\030\n \001(\005\"\327\001\n\tThemeData\0223\n\014color_config\030\001" +
-      " \001(\0132\035.se.locutus.proto.ColorConfig\022W\n\027d" +
-      "eparture_name_mappings\030\002 \003(\01326.se.locutu" +
-      "s.proto.ThemeData.DepartureNameMappingsE" +
-      "ntry\032<\n\032DepartureNameMappingsEntry\022\013\n\003ke" +
-      "y\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"\353\001\n\021StopConfi" +
-      "guration\0223\n\tstop_data\030\001 \001(\0132 .se.locutus" +
-      ".proto.StoredStopData\022=\n\021departures_filt" +
-      "er\030\002 \001(\0132\".se.locutus.proto.DeparturesFi" +
-      "lter\0221\n\013line_filter\030\003 \003(\0132\034.se.locutus.p" +
-      "roto.LineFilter\022/\n\ntheme_data\030\004 \001(\0132\033.se" +
-      ".locutus.proto.ThemeData\"d\n\017TrafficMetaD" +
-      "ata\022\r\n\005color\030\001 \001(\005\022\031\n\021has_realtime_data\030" +
-      "\002 \001(\010\022\'\n\037remove_string_in_departure_name" +
-      "\030\003 \001(\t\"7\n\017VariableSetting\022\021\n\tint_value\030\001" +
-      " \001(\005\022\021\n\tstr_value\030\002 \001(\t\"\254\002\n\016OperatorConf" +
-      "ig\0228\n\010operator\030\001 \001(\0162&.se.locutus.proto." +
-      "ResRobotOperatorEnum\022\023\n\013favicon_url\030\002 \001(" +
-      "\t\022\031\n\021favicon_bytes_png\030\003 \001(\014\022S\n\022departur" +
-      "e_metadata\030\004 \003(\01327.se.locutus.proto.Oper" +
-      "atorConfig.DepartureMetadataEntry\032[\n\026Dep" +
-      "artureMetadataEntry\022\013\n\003key\030\001 \001(\t\0220\n\005valu" +
-      "e\030\002 \001(\0132!.se.locutus.proto.TrafficMetaDa" +
-      "ta:\0028\001\"\205\005\n\020ServerSideConfig\022S\n\021variable_" +
-      "settings\030\001 \003(\01328.se.locutus.proto.Server" +
-      "SideConfig.VariableSettingsEntry\022T\n\022oper" +
-      "ator_icon_urls\030\002 \003(\01328.se.locutus.proto." +
-      "ServerSideConfig.OperatorIconUrlsEntry\022V" +
-      "\n\023legacy_stop_mapping\030\003 \003(\01329.se.locutus" +
-      ".proto.ServerSideConfig.LegacyStopMappin" +
-      "gEntry\022`\n\030hardcoded_color_mappings\030\004 \003(\013" +
-      "2>.se.locutus.proto.ServerSideConfig.Har" +
-      "dcodedColorMappingsEntry\032Z\n\025VariableSett" +
-      "ingsEntry\022\013\n\003key\030\001 \001(\t\0220\n\005value\030\002 \001(\0132!." +
-      "se.locutus.proto.VariableSetting:\0028\001\0327\n\025" +
-      "OperatorIconUrlsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005va" +
-      "lue\030\002 \001(\t:\0028\001\0328\n\026LegacyStopMappingEntry\022" +
-      "\013\n\003key\030\001 \001(\003\022\r\n\005value\030\002 \001(\t:\0028\001\032=\n\033Hardc" +
-      "odedColorMappingsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005v" +
-      "alue\030\002 \001(\005:\0028\001*[\n\tErrorType\022\021\n\rUNKNOWN_E" +
-      "RROR\020\000\022\021\n\rNO_DEPARTURES\020\001\022\020\n\014SL_API_ERRO" +
-      "R\020\002\022\026\n\022RESROBOT_API_ERROR\020\003*\201\001\n\rNgTraffi" +
-      "cType\022\030\n\024UNKNOWN_TRAFFIC_TYPE\020\000\022\t\n\005METRO" +
-      "\020\001\022\007\n\003BUS\020\002\022\t\n\005TRAIN\020\003\022\010\n\004TRAM\020\004\022\010\n\004BOAT" +
-      "\020\005\022\017\n\013SPEED_TRAIN\020\006\022\022\n\016REGIONAL_TRAIN\020\007*" +
-      "\232\010\n\024ResRobotOperatorEnum\022\023\n\017UKNOWN_OPERA" +
-      "TOR\020\000\022\006\n\002SJ\020J\022\006\n\002VY\020L\022\007\n\002UL\020\373\001\022\026\n\021SORMLA" +
-      "NDSTRAFIKEN\020\374\001\022\024\n\017OSTGOTATRAFIKEN\020\375\001\022\010\n\003" +
-      "JLT\020\376\001\022\033\n\026LANSTRAFIKEN_KRONOBERG\020\377\001\022\010\n\003K" +
-      "LT\020\200\002\022\023\n\016REGION_GOTLAND\020\201\002\022\025\n\020BLEKINGETR" +
-      "AFIKEN\020\202\002\022\025\n\020HALLANDSTRAFIKEN\020\205\002\022\024\n\017VARM" +
-      "LANDSTRAFIK\020\211\002\022\007\n\002VL\020\212\002\022\017\n\nDALATRAFIK\020\213\002" +
-      "\022\r\n\010X_TRAFIK\020\214\002\022\014\n\007DIN_TUR\020\215\002\022\030\n\023DESTINA" +
-      "TION_GOTLAND\020\216\002\022\032\n\025LANSTRAFIKEN_JAMTLAND" +
-      "\020\217\002\022\036\n\031LANSTRAFIKEN_VASTERBOTTEN\020\220\002\022\034\n\027L" +
-      "ANSTRAFIKEN_NORRBOTTEN\020\221\002\022\007\n\002SL\020\223\002\022\022\n\rSK" +
-      "ANETRAFIKEN\020\224\002\022\022\n\rFLYGBUSSSARNA\020\225\002\022\017\n\nVA" +
-      "STTRAFIK\020\227\002\022\024\n\017ARLANDA_EXPRESS\020\237\002\022\030\n\023LAN" +
-      "STRAFIKEN_OREBRO\020\241\002\022\020\n\013ORESUNDSTAG\020\254\002\022\r\n" +
-      "\010MALARTAG\020\271\002\022\013\n\006VY_TAG\020\273\002\022\032\n\025VARMLANDSTR" +
-      "AFIK_TRAIN\020\275\002\022\024\n\017WAXHOLMSBOLAGET\020\300\002\022\016\n\tF" +
-      "LIXTRAIN\020\304\002\022\025\n\020TAG_I_BERGSLAGEN\020\305\002\022\014\n\007BU" +
-      "S4YOU\020\307\002\022\017\n\nVY_EXPRESS\020\310\002\022\013\n\006Y_BUSS\020\345\002\022\021" +
-      "\n\014MASEXPRESSEN\020\351\002\022\021\n\014SILVERLINJEN\020\354\002\022\022\n\r" +
-      "HARJEDALINGEN\020\355\002\022\023\n\016ORESUNDSLINJEN\020\362\002\022\017\n" +
-      "\nSNALLTAGET\020\374\002\022\022\n\rBERGKVARABUSS\020\340\003\022\016\n\tVY" +
-      "_NATTAG\020\200\004\022\014\n\007NORRTAG\020\201\004\022\017\n\nKROSATAGEN\020\307" +
-      "\004\022\n\n\005TAGAB\020\312\004\022\022\n\rKARLSTADSBUSS\020\331\004\022\026\n\021LUL" +
-      "EA_LOKALTRAFIK\020\332\004\022\020\n\013TROSABUSSEN\020\334\004\022\034\n\027S" +
-      "TADSBUSSARNA_OSTERSUND\020\207\005\022\020\n\013KROSATAGEN2" +
-      "\020\210\005\022\t\n\004MTRX\020\254\006\022\026\n\021VASTERVIK_EXPRESS\020\265\006\022\014" +
-      "\n\007FLIXBUS\020\306\006B\004B\002Ngb\006proto3"
+      "e.locutus.proto.WidgetLoadResponseData\022K" +
+      "\n\027all_departures_response\030\003 \001(\0132*.se.loc" +
+      "utus.proto.AllDepaturesResponseData\022<\n\rp" +
+      "ing_response\030\004 \001(\0132%.se.locutus.proto.Pi" +
+      "ngRequestResponse\022;\n\016error_response\030\005 \001(" +
+      "\0132#.se.locutus.proto.LoadErrorResponse\022B" +
+      "\n\024stop_search_response\030\006 \001(\0132$.se.locutu" +
+      "s.proto.StopSearchResponse\0229\n\017operator_c" +
+      "onfig\030\007 \003(\0132 .se.locutus.proto.OperatorC" +
+      "onfig\"O\n\024SetDepartureMetaData\0227\n\016departu" +
+      "re_data\030\001 \001(\0132\037.se.locutus.proto.Departu" +
+      "reData\"\205\001\n\021StopSearchRequest\022\r\n\005query\030\001 " +
+      "\001(\t\022\023\n\013max_results\030\002 \001(\005\022\027\n\017use_wide_sea" +
+      "rch\030\003 \001(\010\022\013\n\003lat\030\004 \001(\001\022\013\n\003lng\030\005 \001(\001\022\031\n\021l" +
+      "ocation_box_area\030\006 \001(\001\"C\n\022StopSearchResp" +
+      "onse\022-\n\tstop_data\030\001 \003(\0132\032.se.locutus.pro" +
+      "to.StopData\"\301\001\n\026WidgetLoadResponseData\022\r" +
+      "\n\005line1\030\001 \001(\t\022\r\n\005line2\030\002 \001(\t\022\017\n\007minutes\030" +
+      "\003 \001(\t\022\017\n\007seconds\030\004 \001(\005\022\r\n\005color\030\005 \001(\005\0225\n" +
+      "\014traffic_type\030\006 \001(\0162\037.se.locutus.proto.N" +
+      "gTrafficType\022\024\n\014idle_message\030\007 \001(\t\022\013\n\003ur" +
+      "l\030\010 \001(\t\"U\n\021LoadErrorResponse\022/\n\nerror_ty" +
+      "pe\030\001 \001(\0162\033.se.locutus.proto.ErrorType\022\017\n" +
+      "\007message\030\002 \001(\t\"\202\001\n\030AllDepaturesResponseD" +
+      "ata\022-\n\tstop_data\030\001 \001(\0132\032.se.locutus.prot" +
+      "o.StopData\0227\n\016departure_data\030\002 \003(\0132\037.se." +
+      "locutus.proto.DepartureData\"\203\002\n\rDepartur" +
+      "eData\022\026\n\016canonical_name\030\001 \001(\t\022\r\n\005color\030\002" +
+      " \001(\005\022\030\n\020group_of_line_id\030\003 \001(\005\022\024\n\014direct" +
+      "ion_id\030\004 \001(\005\0225\n\014traffic_type\030\005 \001(\0162\037.se." +
+      "locutus.proto.NgTrafficType\0228\n\010operator\030" +
+      "\006 \001(\0162&.se.locutus.proto.ResRobotOperato" +
+      "rEnum\022\025\n\roperator_name\030\007 \001(\t\022\023\n\013is_realt" +
+      "ime\030\010 \001(\010\".\n\006SiteId\022\017\n\007site_id\030\001 \001(\003\022\023\n\013" +
+      "str_site_id\030\002 \001(\t\"\325\001\n\010StopData\022\017\n\007site_i" +
+      "d\030\001 \001(\003\022&\n\004site\030\006 \001(\0132\030.se.locutus.proto" +
+      ".SiteId\022\026\n\016canonical_name\030\002 \001(\t\022\024\n\014displ" +
+      "ay_name\030\003 \001(\t\022\013\n\003lat\030\004 \001(\001\022\013\n\003lng\030\005 \001(\001\022" +
+      "5\n\014traffic_type\030\007 \003(\0162\037.se.locutus.proto" +
+      ".NgTrafficType\022\021\n\tmeta_stop\030\010 \001(\010\"5\n\023Pin" +
+      "gRequestResponse\022\036\n\026local_timestamp_mill" +
+      "is\030\001 \001(\003\"<\n\nLineFilter\022\030\n\020group_of_line_" +
+      "id\030\001 \001(\005\022\024\n\014direction_id\030\002 \001(\005\"?\n\020Depart" +
+      "uresFilter\022\022\n\ndepartures\030\001 \003(\t\022\027\n\017depart" +
+      "ures_hash\030\002 \003(\005\"\244\001\n\023WidgetConfiguration\022" +
+      "\021\n\twidget_id\030\001 \001(\003\022?\n\022stop_configuration" +
+      "\030\002 \003(\0132#.se.locutus.proto.StopConfigurat" +
+      "ion\0229\n\017update_settings\030\003 \001(\0132 .se.locutu" +
+      "s.proto.UpdateSettings\"\301\002\n\016UpdateSetting" +
+      "s\022@\n\013update_mode\030\001 \001(\0162+.se.locutus.prot" +
+      "o.UpdateSettings.UpdateMode\022\035\n\025update_wh" +
+      "en_screen_on\030\002 \001(\010\022\036\n\026update_sequence_le" +
+      "ngth\030\003 \001(\005\022\035\n\025interactions_to_learn\030\004 \001(" +
+      "\005\022\030\n\020learning_periods\030\005 \001(\005\022\035\n\025scroll_th" +
+      "read_step_ms\030\006 \001(\005\"V\n\nUpdateMode\022\030\n\024LEAR" +
+      "NING_UPDATE_MODE\020\000\022\026\n\022MANUAL_UPDATE_MODE" +
+      "\020\001\022\026\n\022ALWAYS_UPDATE_MODE\020\002\"\225\001\n\016StoredSto" +
+      "pData\022\023\n\007site_id\030\001 \001(\003B\002\030\001\022&\n\004site\030\006 \001(\013" +
+      "2\030.se.locutus.proto.SiteId\022\026\n\016canonical_" +
+      "name\030\002 \001(\t\022\024\n\014display_name\030\003 \001(\t\022\013\n\003lat\030" +
+      "\004 \001(\001\022\013\n\003lng\030\005 \001(\001\"\300\001\n\017StopDataRequest\022\023" +
+      "\n\007site_id\030\001 \001(\003B\002\030\001\022&\n\004site\030\004 \001(\0132\030.se.l" +
+      "ocutus.proto.SiteId\022=\n\021departures_filter" +
+      "\030\002 \001(\0132\".se.locutus.proto.DeparturesFilt" +
+      "er\0221\n\013line_filter\030\003 \003(\0132\034.se.locutus.pro" +
+      "to.LineFilter\"\222\002\n\013ColorConfig\022\033\n\023overrid" +
+      "e_main_color\030\001 \001(\010\022\022\n\nmain_color\030\002 \001(\005\022\033" +
+      "\n\023override_text_color\030\003 \001(\010\022\022\n\ntext_colo" +
+      "r\030\004 \001(\005\022\031\n\021override_bg_color\030\005 \001(\010\022\020\n\010bg" +
+      "_color\030\006 \001(\005\022\037\n\027override_tag_text_color\030" +
+      "\007 \001(\010\022\026\n\016tag_text_color\030\010 \001(\005\022!\n\031overrid" +
+      "e_middle_bar_color\030\t \001(\010\022\030\n\020middle_bar_c" +
+      "olor\030\n \001(\005\"\327\001\n\tThemeData\0223\n\014color_config" +
+      "\030\001 \001(\0132\035.se.locutus.proto.ColorConfig\022W\n" +
+      "\027departure_name_mappings\030\002 \003(\01326.se.locu" +
+      "tus.proto.ThemeData.DepartureNameMapping" +
+      "sEntry\032<\n\032DepartureNameMappingsEntry\022\013\n\003" +
+      "key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"\353\001\n\021StopCon" +
+      "figuration\0223\n\tstop_data\030\001 \001(\0132 .se.locut" +
+      "us.proto.StoredStopData\022=\n\021departures_fi" +
+      "lter\030\002 \001(\0132\".se.locutus.proto.Departures" +
+      "Filter\0221\n\013line_filter\030\003 \003(\0132\034.se.locutus" +
+      ".proto.LineFilter\022/\n\ntheme_data\030\004 \001(\0132\033." +
+      "se.locutus.proto.ThemeData\"d\n\017TrafficMet" +
+      "aData\022\r\n\005color\030\001 \001(\005\022\031\n\021has_realtime_dat" +
+      "a\030\002 \001(\010\022\'\n\037remove_string_in_departure_na" +
+      "me\030\003 \001(\t\"7\n\017VariableSetting\022\021\n\tint_value" +
+      "\030\001 \001(\005\022\021\n\tstr_value\030\002 \001(\t\"\254\002\n\016OperatorCo" +
+      "nfig\0228\n\010operator\030\001 \001(\0162&.se.locutus.prot" +
+      "o.ResRobotOperatorEnum\022\023\n\013favicon_url\030\002 " +
+      "\001(\t\022\031\n\021favicon_bytes_png\030\003 \001(\014\022S\n\022depart" +
+      "ure_metadata\030\004 \003(\01327.se.locutus.proto.Op" +
+      "eratorConfig.DepartureMetadataEntry\032[\n\026D" +
+      "epartureMetadataEntry\022\013\n\003key\030\001 \001(\t\0220\n\005va" +
+      "lue\030\002 \001(\0132!.se.locutus.proto.TrafficMeta" +
+      "Data:\0028\001\"\205\005\n\020ServerSideConfig\022S\n\021variabl" +
+      "e_settings\030\001 \003(\01328.se.locutus.proto.Serv" +
+      "erSideConfig.VariableSettingsEntry\022T\n\022op" +
+      "erator_icon_urls\030\002 \003(\01328.se.locutus.prot" +
+      "o.ServerSideConfig.OperatorIconUrlsEntry" +
+      "\022V\n\023legacy_stop_mapping\030\003 \003(\01329.se.locut" +
+      "us.proto.ServerSideConfig.LegacyStopMapp" +
+      "ingEntry\022`\n\030hardcoded_color_mappings\030\004 \003" +
+      "(\0132>.se.locutus.proto.ServerSideConfig.H" +
+      "ardcodedColorMappingsEntry\032Z\n\025VariableSe" +
+      "ttingsEntry\022\013\n\003key\030\001 \001(\t\0220\n\005value\030\002 \001(\0132" +
+      "!.se.locutus.proto.VariableSetting:\0028\001\0327" +
+      "\n\025OperatorIconUrlsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005" +
+      "value\030\002 \001(\t:\0028\001\0328\n\026LegacyStopMappingEntr" +
+      "y\022\013\n\003key\030\001 \001(\003\022\r\n\005value\030\002 \001(\t:\0028\001\032=\n\033Har" +
+      "dcodedColorMappingsEntry\022\013\n\003key\030\001 \001(\t\022\r\n" +
+      "\005value\030\002 \001(\005:\0028\001*[\n\tErrorType\022\021\n\rUNKNOWN" +
+      "_ERROR\020\000\022\021\n\rNO_DEPARTURES\020\001\022\020\n\014SL_API_ER" +
+      "ROR\020\002\022\026\n\022RESROBOT_API_ERROR\020\003*\201\001\n\rNgTraf" +
+      "ficType\022\030\n\024UNKNOWN_TRAFFIC_TYPE\020\000\022\t\n\005MET" +
+      "RO\020\001\022\007\n\003BUS\020\002\022\t\n\005TRAIN\020\003\022\010\n\004TRAM\020\004\022\010\n\004BO" +
+      "AT\020\005\022\017\n\013SPEED_TRAIN\020\006\022\022\n\016REGIONAL_TRAIN\020" +
+      "\007*\232\010\n\024ResRobotOperatorEnum\022\023\n\017UKNOWN_OPE" +
+      "RATOR\020\000\022\006\n\002SJ\020J\022\006\n\002VY\020L\022\007\n\002UL\020\373\001\022\026\n\021SORM" +
+      "LANDSTRAFIKEN\020\374\001\022\024\n\017OSTGOTATRAFIKEN\020\375\001\022\010" +
+      "\n\003JLT\020\376\001\022\033\n\026LANSTRAFIKEN_KRONOBERG\020\377\001\022\010\n" +
+      "\003KLT\020\200\002\022\023\n\016REGION_GOTLAND\020\201\002\022\025\n\020BLEKINGE" +
+      "TRAFIKEN\020\202\002\022\025\n\020HALLANDSTRAFIKEN\020\205\002\022\024\n\017VA" +
+      "RMLANDSTRAFIK\020\211\002\022\007\n\002VL\020\212\002\022\017\n\nDALATRAFIK\020" +
+      "\213\002\022\r\n\010X_TRAFIK\020\214\002\022\014\n\007DIN_TUR\020\215\002\022\030\n\023DESTI" +
+      "NATION_GOTLAND\020\216\002\022\032\n\025LANSTRAFIKEN_JAMTLA" +
+      "ND\020\217\002\022\036\n\031LANSTRAFIKEN_VASTERBOTTEN\020\220\002\022\034\n" +
+      "\027LANSTRAFIKEN_NORRBOTTEN\020\221\002\022\007\n\002SL\020\223\002\022\022\n\r" +
+      "SKANETRAFIKEN\020\224\002\022\022\n\rFLYGBUSSSARNA\020\225\002\022\017\n\n" +
+      "VASTTRAFIK\020\227\002\022\024\n\017ARLANDA_EXPRESS\020\237\002\022\030\n\023L" +
+      "ANSTRAFIKEN_OREBRO\020\241\002\022\020\n\013ORESUNDSTAG\020\254\002\022" +
+      "\r\n\010MALARTAG\020\271\002\022\013\n\006VY_TAG\020\273\002\022\032\n\025VARMLANDS" +
+      "TRAFIK_TRAIN\020\275\002\022\024\n\017WAXHOLMSBOLAGET\020\300\002\022\016\n" +
+      "\tFLIXTRAIN\020\304\002\022\025\n\020TAG_I_BERGSLAGEN\020\305\002\022\014\n\007" +
+      "BUS4YOU\020\307\002\022\017\n\nVY_EXPRESS\020\310\002\022\013\n\006Y_BUSS\020\345\002" +
+      "\022\021\n\014MASEXPRESSEN\020\351\002\022\021\n\014SILVERLINJEN\020\354\002\022\022" +
+      "\n\rHARJEDALINGEN\020\355\002\022\023\n\016ORESUNDSLINJEN\020\362\002\022" +
+      "\017\n\nSNALLTAGET\020\374\002\022\022\n\rBERGKVARABUSS\020\340\003\022\016\n\t" +
+      "VY_NATTAG\020\200\004\022\014\n\007NORRTAG\020\201\004\022\017\n\nKROSATAGEN" +
+      "\020\307\004\022\n\n\005TAGAB\020\312\004\022\022\n\rKARLSTADSBUSS\020\331\004\022\026\n\021L" +
+      "ULEA_LOKALTRAFIK\020\332\004\022\020\n\013TROSABUSSEN\020\334\004\022\034\n" +
+      "\027STADSBUSSARNA_OSTERSUND\020\207\005\022\020\n\013KROSATAGE" +
+      "N2\020\210\005\022\t\n\004MTRX\020\254\006\022\026\n\021VASTERVIK_EXPRESS\020\265\006" +
+      "\022\014\n\007FLIXBUS\020\306\006B\004B\002Ngb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -31450,7 +31450,7 @@ java.lang.String defaultValue) {
     internal_static_se_locutus_proto_ResponseData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_ResponseData_descriptor,
-        new java.lang.String[] { "ResponseHeader", "LoadResponse", "AllDepaturesResponse", "PingResponse", "ErrorResponse", "StopSearchResponse", "OperatorConfig", });
+        new java.lang.String[] { "ResponseHeader", "LoadResponse", "AllDeparturesResponse", "PingResponse", "ErrorResponse", "StopSearchResponse", "OperatorConfig", });
     internal_static_se_locutus_proto_SetDepartureMetaData_descriptor =
       getDescriptor().getMessageTypes().get(4);
     internal_static_se_locutus_proto_SetDepartureMetaData_fieldAccessorTable = new
@@ -31486,7 +31486,7 @@ java.lang.String defaultValue) {
     internal_static_se_locutus_proto_AllDepaturesResponseData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_AllDepaturesResponseData_descriptor,
-        new java.lang.String[] { "StopData", "DepatureData", });
+        new java.lang.String[] { "StopData", "DepartureData", });
     internal_static_se_locutus_proto_DepartureData_descriptor =
       getDescriptor().getMessageTypes().get(10);
     internal_static_se_locutus_proto_DepartureData_fieldAccessorTable = new

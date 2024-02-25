@@ -40,7 +40,7 @@
 	<tr>
 	 <th><%=type%></th>
 	 <td>
-	    <c:forEach var="departure" items="${allDepartures.getData().getDepartureDataList()}">
+	    <c:forEach var="departure" items="${allDepartures.getDepartureDataList()}">
 		  <c:if test="${trafficType == departure.getTrafficType()}">
 		   <p>
 		    <a href="./departure?departure=${departure.getCanonicalName()}">${departure.getCanonicalName()}</a>

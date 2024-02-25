@@ -66,8 +66,8 @@ class MainServlet : HttpServlet() {
         for (popular in popularMap) {
             handler.getStopPositionFromCacheOrDb(popular.key)?.let { popularStops.put(it, popular.value) }
         }
-        val hourSamples = mainComponent.getMainHandler().hourlyStatsCollector.getHourlySamples()
-        val backendHourSamples = mainComponent.getMainHandler().backendStatsCollector.getHourlySamples()
+        val hourSamples = handler.hourlyStatsCollector.getHourlySamples()
+        val backendHourSamples = handler.backendStatsCollector.getHourlySamples()
         request!!.setAttribute("popularStops", popularStops.build())
         request!!.setAttribute("clientApiVersions", clientVersionMap)
         request!!.setAttribute("hourSamples", hourSamples)
@@ -105,7 +105,7 @@ class MainServlet : HttpServlet() {
                 .setStopDataRequest(Ng.StopDataRequest.newBuilder().setSite(siteId))
                 .build()
 
-            val allDepartures = handler.handleRequest(req).allDepaturesResponse
+            val allDepartures = handler.handleRequest(req).allDeparturesResponse
             val allRealtimeData = handler.departureCache.get(siteId) { false }
 
             val url = departureBoardFUrlFor(siteId.strSiteId, 60)

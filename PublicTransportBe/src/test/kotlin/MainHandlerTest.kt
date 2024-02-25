@@ -183,10 +183,10 @@ class MainHandlerTest {
         val res = handelRequestNoError(req)
 
         val expectedSize = 11
-        assertThat(res.allDepaturesResponse.depatureDataCount).isEqualTo(expectedSize)
+        assertThat(res.allDeparturesResponse.departureDataCount).isEqualTo(expectedSize)
         // Was sorted last =)
-        assertThat(res.allDepaturesResponse.depatureDataList[expectedSize - 1].canonicalName).isEqualTo("999 Kista")
-        assertThat(res.allDepaturesResponse.stopData.canonicalName).isEqualTo("SuperStop")
+        assertThat(res.allDeparturesResponse.departureDataList[expectedSize - 1].canonicalName).isEqualTo("999 Kista")
+        assertThat(res.allDeparturesResponse.stopData.canonicalName).isEqualTo("SuperStop")
         assertThat(res.operatorConfigCount).isEqualTo(2)
 
 
@@ -468,7 +468,7 @@ class MainHandlerTest {
             .build()
         val res = handelRequestNoError(req)
 
-        assertThat(res.allDepaturesResponse.depatureDataCount).isEqualTo(10)
+        assertThat(res.allDeparturesResponse.departureDataCount).isEqualTo(10)
 
 
         val newConfig = mainHandler.operatorConfigCache.apply(Ng.ResRobotOperatorEnum.SL)
