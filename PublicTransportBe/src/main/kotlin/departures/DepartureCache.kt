@@ -6,6 +6,7 @@ import com.google.common.cache.CacheBuilder
 import com.google.common.cache.CacheLoader
 import com.google.common.cache.LoadingCache
 import db.OperatorConfigDb
+import main.ConfigProvider
 import se.locutus.proto.Ng
 import se.locutus.proto.Ng.SiteId
 import se.locutus.reportStat
@@ -34,6 +35,7 @@ data class DepartureCacheResult(val data : DepartureData, val cacheHit : Boolean
 class DepartureCache @Inject constructor(val loader : DepartureDataLoader,
                                          @CacheLockTime val lockTimeMillis : Long,
                                          ticker : Ticker,
+                                         val configProvider: ConfigProvider,
                                          cacheExpireTime : Duration) {
 
     private val cache : Cache<SiteId, DepartureData> = CacheBuilder.newBuilder()
@@ -65,7 +67,9 @@ class DepartureCache @Inject constructor(val loader : DepartureDataLoader,
      */
     @Throws(InterruptedException::class)
     private fun lockAndLoad(key: SiteId,  expiredPredicate: Predicate<DepartureData>?): DepartureCacheResult {
-        val duration = if (expiredPredicate != null) DURATION_DEFAULT else DURATION_NO_FILTER
+        val duration = if (expiredPredicate != null)
+            configProvider.readIntValueOrDefault("minutes_departure_fetch" ,DURATION_DEFAULT)
+            else configProvider.readIntValueOrDefault("minutes_all_departures_fetch" ,DURATION_NO_FILTER)
         val lock: Lock = locks.get(key) {
             ReentrantLock()
         }

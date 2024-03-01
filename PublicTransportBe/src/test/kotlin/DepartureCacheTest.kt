@@ -1,6 +1,7 @@
 import com.google.common.base.Predicates
 import com.google.common.base.Ticker
 import departures.*
+import main.ConfigProvider
 import org.mockito.kotlin.mock
 import java.time.Clock
 
@@ -30,7 +31,7 @@ class DepartureCacheTest {
         }
         data!!
     }
-    val cache = DepartureCache(fakeLoader, 10000, ticker, Duration.ofMillis(2000))
+    val cache = DepartureCache(fakeLoader, 10000, ticker, ConfigProvider(), Duration.ofMillis(2000))
 
     fun sid(str: String) :SiteId {
         return SiteId.newBuilder().setStrSiteId(str).build()
