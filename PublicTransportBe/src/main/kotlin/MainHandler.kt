@@ -35,6 +35,9 @@ import javax.inject.Provider
 
 typealias RequestHandlerFunction = (@JvmSuppressWildcards Ng.RequestData) -> Ng.ResponseData
 
+val AUTO_FETCHER_FILTER: DeparturesFilter = Ng.DeparturesFilter.newBuilder()
+        .addDepartures("STATIC_DUMMY_DEPARTURE").build()
+
 class MainHandler @Inject constructor(val connectionProvider : Provider<Connection>,
                                       val departureCache : DepartureCache,
                                       val operatorConfigCache : OperatorConfigCache,
@@ -93,9 +96,8 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
 
         for (key in stops.keys) {
             val req = StopDataRequest.newBuilder().setSite(SiteId.newBuilder().setStrSiteId(key))
-                    .setDeparturesFilter(Ng.DeparturesFilter.newBuilder()
-                        .addDepartures("STATIC_DUMMY_DEPARTURE"))
-                    .build()
+                .setDeparturesFilter(AUTO_FETCHER_FILTER)
+                .build()
             val builder = ResponseData.newBuilder()
 
             try {
@@ -164,7 +166,9 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         if (req.hasStopDataRequest()) {
             val now = System.currentTimeMillis()
             handleStopLoadData(req.stopDataRequest, responseData)
-            hourlyStatsCollector.logRequest((System.currentTimeMillis() - now).toInt())
+            if (!req.stopDataRequest.departuresFilter.equals(AUTO_FETCHER_FILTER)) {
+                hourlyStatsCollector.logRequest((System.currentTimeMillis() - now).toInt())
+            }
         }
         if (req.hasSetDepatureMetaData()) {
             handleSetStopMetaData(req.setDepatureMetaData)
