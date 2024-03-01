@@ -4,6 +4,7 @@ import com.google.protobuf.ByteString.Output
 import db.StopPosition
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import org.checkerframework.checker.signature.qual.CanonicalName
 import se.locutus.proto.Ng.NgTrafficType
 import se.locutus.reportStat
 import java.net.URI
@@ -28,7 +29,7 @@ data class ProductAtStop(val displayNumber : String = "", val catCode : Int, val
 data class ResRobotDeparture(
     val ProductAtStop: ProductAtStop,
     val direction: String,
-    val directionFlag: String? = null,
+    var directionFlag: String? = null,
     val time: String,
     val rtTime: String? = null,
     val date: String,
@@ -42,8 +43,16 @@ data class ResRobotDeparture(
 @Serializable
 data class ResRobotData(val Departure: List<ResRobotDeparture> = listOf())
 
-fun validateResRobotData(stopId : String, dep : ResRobotDeparture) : Boolean {
+fun validateResRobotData(stopId : String, dep : ResRobotDeparture,
+                         loader : StopDepartureCacheLoader?, canonicalName: String) : Boolean {
     if (dep.directionFlag == null) {
+        if (loader != null) {
+            val data = loader(stopId, canonicalName)
+            if (data != null) {
+                reportStat("recycling_direction_id")
+                dep.directionFlag = reverseDirectionId(data.directionId)
+            }
+        }
         reportStat("${stopId}_${dep}_missing_direction_flag")
         return false
     }

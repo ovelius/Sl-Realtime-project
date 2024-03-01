@@ -15,6 +15,7 @@ import java.util.Date
 
 
 typealias DepartureNameReplacer = (operator: ResRobotOperatorEnum, trafficType: NgTrafficType,  @JvmSuppressWildcards String) -> String
+typealias StopDepartureCacheLoader = (sid:  @JvmSuppressWildcards String, canonicalName :  @JvmSuppressWildcards String) -> Ng.DepartureData?
 
 fun fallBackMetaDataKey(trafficType: NgTrafficType) : String {
     return "Main_${trafficType}"
@@ -22,6 +23,14 @@ fun fallBackMetaDataKey(trafficType: NgTrafficType) : String {
 
 fun primaryMetaDataKey(trafficType: NgTrafficType, lineNumber: String) : String {
     return "${trafficType}_${lineNumber}"
+}
+
+fun directionId(singleDepartureData : SingleDepartureData) : Int {
+    return singleDepartureData.directionFlag.toIntOrNull() ?: singleDepartureData.directionFlag.hashCode()
+}
+
+fun reverseDirectionId(directionId : Int) : String {
+    return directionId.toString()
 }
 
 class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDeparture, destinationNameReplacer: DepartureNameReplacer) {
@@ -105,7 +114,7 @@ class SingleDepartureData(val createdAt : Instant, resRobotData: ResRobotDepartu
     }
 
     fun getDirectionId() : Int {
-        return directionFlag.toIntOrNull() ?: directionFlag.hashCode()
+        return directionId(this)
     }
 
     data class KeyedTrafficMetaData(val key : String, val trafficMetaData :TrafficMetaData) { }
@@ -202,7 +211,9 @@ class DepartureData(sid : String, resRobotData: ResRobotData, clock: Clock, dest
         this.sid = sid
         val list = mutableListOf<SingleDepartureData>()
         for (departure in resRobotData.Departure) {
-            if (!validateResRobotData(sid, departure)) {
+            // Save the departure here in case of 740020991_direction_Gåshaga_displayNumber5_missing_direction_flag
+            // TODO: Make this work.
+            if (!validateResRobotData(sid, departure, null, "empty")) {
                 continue
             }
 

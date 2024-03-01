@@ -5,6 +5,7 @@ import se.locutus.proto.Ng.DepartureData
 import se.locutus.proto.Ng.NgTrafficType
 import se.locutus.proto.Ng.SiteId
 import se.locutus.proto.Ng.StopData
+import se.locutus.reportStat
 import java.sql.Connection
 import java.sql.ResultSet
 
@@ -182,6 +183,8 @@ class StopPosition(val sid : String) {
                 val oldData = departureMap[departure.canonicalName]
                 if (oldData!! == departure) {
                     continue
+                } else {
+                    reportStat("updating_existing_departure")
                 }
                 updatedRequired = true
             }

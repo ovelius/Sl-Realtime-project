@@ -1,8 +1,5 @@
 import db.OperatorConfigDb
-import departures.DepartureData
-import departures.DepartureNameReplacer
-import departures.SingleDepartureData
-import departures.fromJsonToResRobotData
+import departures.*
 import main.ConfigProvider
 import org.assertj.core.api.Assertions.assertThat
 import se.locutus.getAllStats
@@ -178,9 +175,20 @@ class DepartureDataTest {
         loadDeparturesFrom("copenhagen.json", 8)
 
         // Check for unexpected events.
+        // TODO: We should be able to remove this by recyling direction_flag from previous departure.
         val allStats = getAllStats().filter { !it.key.contains("missing_metadata") }
         assertThat(allStats).isEqualTo(
             mapOf("departures.ResRobotKt/123_direction_Kungsträdgården_displayNumber11_missing_direction_flag" to 1))
+    }
+
+    @Test
+    fun testDirectionId() {
+        val data = DepartureDataTest::class.java.getResource("fridhemsplan.json")!!.readText(Charsets.UTF_8)
+        val resRobot = fromJsonToResRobotData(data)
+        val dep = DepartureData("123", resRobot, Clock.systemDefaultZone(), nameReplace)
+
+        assertThat(directionId(dep.departures[0])).isEqualTo(1)
+        assertThat(reverseDirectionId(directionId(dep.departures[0]))).isEqualTo("1")
     }
 
     private fun loadDeparturesFrom(depFile : String, expectedCount : Int) {
