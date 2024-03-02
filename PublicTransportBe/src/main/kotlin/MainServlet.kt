@@ -27,8 +27,9 @@ const val MENU_PATH = "/menu"
 const val STOPS_PATH = "/stops"
 const val DEPARTURE_PATH = "/departure"
 const val STATS_PATH = "/stats"
+const val LEGACY_PATH = "/NG"
 
-@WebServlet(urlPatterns = ["/", MENU_PATH, STOPS_PATH, STATS_PATH, DEPARTURE_PATH])
+@WebServlet(urlPatterns = ["/", LEGACY_PATH, MENU_PATH, STOPS_PATH, STATS_PATH, DEPARTURE_PATH])
 class MainServlet : HttpServlet() {
 
     private val mainComponent : MainComponent = DaggerMainComponent.create()
