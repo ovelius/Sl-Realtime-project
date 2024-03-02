@@ -80,6 +80,38 @@ public object RequestHeaderKt {
     public fun clearId() {
       _builder.clearId()
     }
+
+    /**
+     * ```
+     * The update mode of this client.
+     * ```
+     *
+     * `.se.locutus.proto.UpdateMode update_mode = 3;`
+     */
+    public var updateMode: se.locutus.proto.Ng.UpdateMode
+      @JvmName("getUpdateMode")
+      get() = _builder.getUpdateMode()
+      @JvmName("setUpdateMode")
+      set(value) {
+        _builder.setUpdateMode(value)
+      }
+    public var updateModeValue: kotlin.Int
+      @JvmName("getUpdateModeValue")
+      get() = _builder.getUpdateModeValue()
+      @JvmName("setUpdateModeValue")
+      set(value) {
+        _builder.setUpdateModeValue(value)
+      }
+    /**
+     * ```
+     * The update mode of this client.
+     * ```
+     *
+     * `.se.locutus.proto.UpdateMode update_mode = 3;`
+     */
+    public fun clearUpdateMode() {
+      _builder.clearUpdateMode()
+    }
   }
 }
 @kotlin.jvm.JvmSynthetic

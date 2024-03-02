@@ -160,6 +160,8 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             ))
         }
 
+        reportStat(req.requestHeader.updateMode.toString(), "ClientUpdateMode")
+
         if (req.hasStopSearchRequest()) {
             responseData.setStopSearchResponse(handleStopSearch(req.stopSearchRequest))
         }
@@ -337,7 +339,9 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
         val cacheExpiredPredicate = if (filterPredicate.isInitialized())
             CacheExpiredPredicate(configProvider, clock, filterPredicate) else null
         val departuresCacheResult = departureCache.get(site, cacheExpiredPredicate)
-        reportStat(departuresCacheResult.cacheHit.toString(), "UserCacheHit")
+        if (!request.departuresFilter.equals(AUTO_FETCHER_FILTER)) {
+            reportStat(departuresCacheResult.cacheHit.toString(), "UserCacheHit")
+        }
         val departures = departuresCacheResult.data
 
         if (cacheExpiredPredicate == null) {

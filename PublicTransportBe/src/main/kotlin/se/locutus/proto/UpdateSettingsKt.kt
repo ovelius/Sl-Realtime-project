@@ -28,9 +28,9 @@ public object UpdateSettingsKt {
     internal fun _build(): se.locutus.proto.Ng.UpdateSettings = _builder.build()
 
     /**
-     * `.se.locutus.proto.UpdateSettings.UpdateMode update_mode = 1;`
+     * `.se.locutus.proto.UpdateMode update_mode = 1;`
      */
-    public var updateMode: se.locutus.proto.Ng.UpdateSettings.UpdateMode
+    public var updateMode: se.locutus.proto.Ng.UpdateMode
       @JvmName("getUpdateMode")
       get() = _builder.getUpdateMode()
       @JvmName("setUpdateMode")
@@ -45,7 +45,7 @@ public object UpdateSettingsKt {
         _builder.setUpdateModeValue(value)
       }
     /**
-     * `.se.locutus.proto.UpdateSettings.UpdateMode update_mode = 1;`
+     * `.se.locutus.proto.UpdateMode update_mode = 1;`
      */
     public fun clearUpdateMode() {
       _builder.clearUpdateMode()
