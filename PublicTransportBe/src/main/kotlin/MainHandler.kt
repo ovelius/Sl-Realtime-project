@@ -366,7 +366,8 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
 
         response.setLoadResponse(createWidgetLoadResponse(
             request,
-            departures.departures.filter { filterPredicate.test(it) }
+            departures.departures.filter { filterPredicate.test(it) },
+            site
         ))
     }
 
@@ -438,12 +439,16 @@ class MainHandler @Inject constructor(val connectionProvider : Provider<Connecti
             .build()
     }
 
-    private fun createWidgetLoadResponse(request: StopDataRequest, inputData : List<SingleDepartureData>) : WidgetLoadResponseData {
+    private fun createWidgetLoadResponse(request: StopDataRequest, inputData : List<SingleDepartureData>,
+     resolvedSite : Ng.SiteId) : WidgetLoadResponseData {
         val maxItemInResponse = configProvider.readIntValueOrDefault("items_to_render_in_response", 4)
         val cutoffMinutes = configProvider.readIntValueOrDefault("minutes_too_far", 80)
 
         val data = inputData.sortedBy { secondsUntilDeparture(clock, it) }
         val builder = WidgetLoadResponseData.newBuilder()
+
+        // Echo back real site.
+        builder.setSite(resolvedSite)
 
         if (data.isNotEmpty()) {
             val firstItem = data[0]

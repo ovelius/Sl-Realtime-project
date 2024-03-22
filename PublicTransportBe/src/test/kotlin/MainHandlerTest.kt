@@ -227,6 +227,7 @@ class MainHandlerTest {
             .setLine2("11 Akalla 29 min,  11 Akalla 44 min.,  11 Akalla 59 min.")
             .setMinutes("14 min")
             .setSeconds(840)
+            .setSite(SiteId.newBuilder().setStrSiteId("740012883"))
             .setTrafficType(Ng.NgTrafficType.METRO)
             .build()
 
@@ -254,6 +255,7 @@ class MainHandlerTest {
             .setLine2("Arlanda terminal 2-3 buss 18 min.,  61 Moa Martinsons torg 33 min.,  Arlanda terminal 2-3 buss 38 min.,  61 Moa Martinsons torg 53 min.")
             .setMinutes("13 min")
             .setSeconds(780)
+            .setSite(SiteId.newBuilder().setStrSiteId("123"))
             .setTrafficType(Ng.NgTrafficType.BUS)
             .build()
 
@@ -280,6 +282,7 @@ class MainHandlerTest {
             .setMinutes("3 min")
             .setTrafficType(Ng.NgTrafficType.METRO)
             .setSeconds(180)
+            .setSite(SiteId.newBuilder().setStrSiteId("123"))
             .setLine2("19 Hagsätra 11 min.,  61 Moa Martinsons torg 13 min,  19 Alvik 13 min,  19 Hagsätra 21 min.")
             .build()
 
@@ -309,6 +312,7 @@ class MainHandlerTest {
             .setLine2("10 Hjulsta 7 min,  11 Akalla 12 min,  10 Hjulsta 17 min,  11 Akalla 22 min")
             .setMinutes("3 min")
             .setSeconds(180)
+            .setSite(SiteId.newBuilder().setStrSiteId("111"))
             .setTrafficType(Ng.NgTrafficType.METRO)
             .build()
 
@@ -331,6 +335,7 @@ class MainHandlerTest {
         val res = mainHandler.handleRequest(req)
 
         var expectedLoadResponse = WidgetLoadResponseData.newBuilder()
+            .setSite(SiteId.newBuilder().setStrSiteId("123"))
             .build()
 
         assertThat(res.loadResponse).isEqualTo(expectedLoadResponse)
@@ -404,6 +409,9 @@ class MainHandlerTest {
             line2 = "7 Waldemarsudde 10 min.,  7 Waldemarsudde 20 min.,  7 Waldemarsudde 30 min.,  7 Waldemarsudde 40 min."
             minutes = "Nu"
             trafficType = Ng.NgTrafficType.TRAM
+            site = siteId{
+                strSiteId = "1234"
+            }
         }
 
         val wantResponse = ResponseData.newBuilder()

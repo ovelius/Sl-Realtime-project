@@ -9392,6 +9392,33 @@ public final class Ng {
      */
     com.google.protobuf.ByteString
         getUrlBytes();
+
+    /**
+     * <pre>
+     * Echo back the siteId.
+     * </pre>
+     *
+     * <code>.se.locutus.proto.SiteId site = 9;</code>
+     * @return Whether the site field is set.
+     */
+    boolean hasSite();
+    /**
+     * <pre>
+     * Echo back the siteId.
+     * </pre>
+     *
+     * <code>.se.locutus.proto.SiteId site = 9;</code>
+     * @return The site.
+     */
+    se.locutus.proto.Ng.SiteId getSite();
+    /**
+     * <pre>
+     * Echo back the siteId.
+     * </pre>
+     *
+     * <code>.se.locutus.proto.SiteId site = 9;</code>
+     */
+    se.locutus.proto.Ng.SiteIdOrBuilder getSiteOrBuilder();
   }
   /**
    * <pre>
@@ -9438,6 +9465,7 @@ public final class Ng {
               se.locutus.proto.Ng.WidgetLoadResponseData.class, se.locutus.proto.Ng.WidgetLoadResponseData.Builder.class);
     }
 
+    private int bitField0_;
     public static final int LINE1_FIELD_NUMBER = 1;
     @SuppressWarnings("serial")
     private volatile java.lang.Object line1_ = "";
@@ -9729,6 +9757,44 @@ public final class Ng {
       }
     }
 
+    public static final int SITE_FIELD_NUMBER = 9;
+    private se.locutus.proto.Ng.SiteId site_;
+    /**
+     * <pre>
+     * Echo back the siteId.
+     * </pre>
+     *
+     * <code>.se.locutus.proto.SiteId site = 9;</code>
+     * @return Whether the site field is set.
+     */
+    @java.lang.Override
+    public boolean hasSite() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <pre>
+     * Echo back the siteId.
+     * </pre>
+     *
+     * <code>.se.locutus.proto.SiteId site = 9;</code>
+     * @return The site.
+     */
+    @java.lang.Override
+    public se.locutus.proto.Ng.SiteId getSite() {
+      return site_ == null ? se.locutus.proto.Ng.SiteId.getDefaultInstance() : site_;
+    }
+    /**
+     * <pre>
+     * Echo back the siteId.
+     * </pre>
+     *
+     * <code>.se.locutus.proto.SiteId site = 9;</code>
+     */
+    @java.lang.Override
+    public se.locutus.proto.Ng.SiteIdOrBuilder getSiteOrBuilder() {
+      return site_ == null ? se.locutus.proto.Ng.SiteId.getDefaultInstance() : site_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -9767,6 +9833,9 @@ public final class Ng {
       if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(url_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 8, url_);
       }
+      if (((bitField0_ & 0x00000001) != 0)) {
+        output.writeMessage(9, getSite());
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -9803,6 +9872,10 @@ public final class Ng {
       if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(url_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(8, url_);
       }
+      if (((bitField0_ & 0x00000001) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(9, getSite());
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -9833,6 +9906,11 @@ public final class Ng {
           .equals(other.getIdleMessage())) return false;
       if (!getUrl()
           .equals(other.getUrl())) return false;
+      if (hasSite() != other.hasSite()) return false;
+      if (hasSite()) {
+        if (!getSite()
+            .equals(other.getSite())) return false;
+      }
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -9860,6 +9938,10 @@ public final class Ng {
       hash = (53 * hash) + getIdleMessage().hashCode();
       hash = (37 * hash) + URL_FIELD_NUMBER;
       hash = (53 * hash) + getUrl().hashCode();
+      if (hasSite()) {
+        hash = (37 * hash) + SITE_FIELD_NUMBER;
+        hash = (53 * hash) + getSite().hashCode();
+      }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -9983,13 +10065,19 @@ public final class Ng {
 
       // Construct using se.locutus.proto.Ng.WidgetLoadResponseData.newBuilder()
       private Builder() {
-
+        maybeForceBuilderInitialization();
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+          getSiteFieldBuilder();
+        }
       }
       @java.lang.Override
       public Builder clear() {
@@ -10003,6 +10091,11 @@ public final class Ng {
         trafficType_ = 0;
         idleMessage_ = "";
         url_ = "";
+        site_ = null;
+        if (siteBuilder_ != null) {
+          siteBuilder_.dispose();
+          siteBuilder_ = null;
+        }
         return this;
       }
 
@@ -10060,6 +10153,14 @@ public final class Ng {
         if (((from_bitField0_ & 0x00000080) != 0)) {
           result.url_ = url_;
         }
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000100) != 0)) {
+          result.site_ = siteBuilder_ == null
+              ? site_
+              : siteBuilder_.build();
+          to_bitField0_ |= 0x00000001;
+        }
+        result.bitField0_ |= to_bitField0_;
       }
 
       @java.lang.Override
@@ -10140,6 +10241,9 @@ public final class Ng {
           bitField0_ |= 0x00000080;
           onChanged();
         }
+        if (other.hasSite()) {
+          mergeSite(other.getSite());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -10206,6 +10310,13 @@ public final class Ng {
                 bitField0_ |= 0x00000080;
                 break;
               } // case 66
+              case 74: {
+                input.readMessage(
+                    getSiteFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000100;
+                break;
+              } // case 74
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -10842,6 +10953,163 @@ public final class Ng {
         bitField0_ |= 0x00000080;
         onChanged();
         return this;
+      }
+
+      private se.locutus.proto.Ng.SiteId site_;
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.proto.Ng.SiteId, se.locutus.proto.Ng.SiteId.Builder, se.locutus.proto.Ng.SiteIdOrBuilder> siteBuilder_;
+      /**
+       * <pre>
+       * Echo back the siteId.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.SiteId site = 9;</code>
+       * @return Whether the site field is set.
+       */
+      public boolean hasSite() {
+        return ((bitField0_ & 0x00000100) != 0);
+      }
+      /**
+       * <pre>
+       * Echo back the siteId.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.SiteId site = 9;</code>
+       * @return The site.
+       */
+      public se.locutus.proto.Ng.SiteId getSite() {
+        if (siteBuilder_ == null) {
+          return site_ == null ? se.locutus.proto.Ng.SiteId.getDefaultInstance() : site_;
+        } else {
+          return siteBuilder_.getMessage();
+        }
+      }
+      /**
+       * <pre>
+       * Echo back the siteId.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.SiteId site = 9;</code>
+       */
+      public Builder setSite(se.locutus.proto.Ng.SiteId value) {
+        if (siteBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          site_ = value;
+        } else {
+          siteBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Echo back the siteId.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.SiteId site = 9;</code>
+       */
+      public Builder setSite(
+          se.locutus.proto.Ng.SiteId.Builder builderForValue) {
+        if (siteBuilder_ == null) {
+          site_ = builderForValue.build();
+        } else {
+          siteBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Echo back the siteId.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.SiteId site = 9;</code>
+       */
+      public Builder mergeSite(se.locutus.proto.Ng.SiteId value) {
+        if (siteBuilder_ == null) {
+          if (((bitField0_ & 0x00000100) != 0) &&
+            site_ != null &&
+            site_ != se.locutus.proto.Ng.SiteId.getDefaultInstance()) {
+            getSiteBuilder().mergeFrom(value);
+          } else {
+            site_ = value;
+          }
+        } else {
+          siteBuilder_.mergeFrom(value);
+        }
+        if (site_ != null) {
+          bitField0_ |= 0x00000100;
+          onChanged();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Echo back the siteId.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.SiteId site = 9;</code>
+       */
+      public Builder clearSite() {
+        bitField0_ = (bitField0_ & ~0x00000100);
+        site_ = null;
+        if (siteBuilder_ != null) {
+          siteBuilder_.dispose();
+          siteBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Echo back the siteId.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.SiteId site = 9;</code>
+       */
+      public se.locutus.proto.Ng.SiteId.Builder getSiteBuilder() {
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return getSiteFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * Echo back the siteId.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.SiteId site = 9;</code>
+       */
+      public se.locutus.proto.Ng.SiteIdOrBuilder getSiteOrBuilder() {
+        if (siteBuilder_ != null) {
+          return siteBuilder_.getMessageOrBuilder();
+        } else {
+          return site_ == null ?
+              se.locutus.proto.Ng.SiteId.getDefaultInstance() : site_;
+        }
+      }
+      /**
+       * <pre>
+       * Echo back the siteId.
+       * </pre>
+       *
+       * <code>.se.locutus.proto.SiteId site = 9;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          se.locutus.proto.Ng.SiteId, se.locutus.proto.Ng.SiteId.Builder, se.locutus.proto.Ng.SiteIdOrBuilder> 
+          getSiteFieldBuilder() {
+        if (siteBuilder_ == null) {
+          siteBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              se.locutus.proto.Ng.SiteId, se.locutus.proto.Ng.SiteId.Builder, se.locutus.proto.Ng.SiteIdOrBuilder>(
+                  getSite(),
+                  getParentForChildren(),
+                  isClean());
+          site_ = null;
+        }
+        return siteBuilder_;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -20773,7 +21041,7 @@ public final class Ng {
     /**
      * <code>int64 site_id = 1 [deprecated = true];</code>
      * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-     *     See messages.proto;l=297
+     *     See messages.proto;l=300
      * @return The siteId.
      */
     @java.lang.Deprecated long getSiteId();
@@ -20872,7 +21140,7 @@ public final class Ng {
     /**
      * <code>int64 site_id = 1 [deprecated = true];</code>
      * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-     *     See messages.proto;l=297
+     *     See messages.proto;l=300
      * @return The siteId.
      */
     @java.lang.Override
@@ -21479,7 +21747,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-       *     See messages.proto;l=297
+       *     See messages.proto;l=300
        * @return The siteId.
        */
       @java.lang.Override
@@ -21489,7 +21757,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-       *     See messages.proto;l=297
+       *     See messages.proto;l=300
        * @param value The siteId to set.
        * @return This builder for chaining.
        */
@@ -21503,7 +21771,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StoredStopData.site_id is deprecated.
-       *     See messages.proto;l=297
+       *     See messages.proto;l=300
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearSiteId() {
@@ -21912,7 +22180,7 @@ public final class Ng {
     /**
      * <code>int64 site_id = 1 [deprecated = true];</code>
      * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-     *     See messages.proto;l=307
+     *     See messages.proto;l=310
      * @return The siteId.
      */
     @java.lang.Deprecated long getSiteId();
@@ -22033,7 +22301,7 @@ public final class Ng {
     /**
      * <code>int64 site_id = 1 [deprecated = true];</code>
      * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-     *     See messages.proto;l=307
+     *     See messages.proto;l=310
      * @return The siteId.
      */
     @java.lang.Override
@@ -22640,7 +22908,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-       *     See messages.proto;l=307
+       *     See messages.proto;l=310
        * @return The siteId.
        */
       @java.lang.Override
@@ -22650,7 +22918,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-       *     See messages.proto;l=307
+       *     See messages.proto;l=310
        * @param value The siteId to set.
        * @return This builder for chaining.
        */
@@ -22664,7 +22932,7 @@ public final class Ng {
       /**
        * <code>int64 site_id = 1 [deprecated = true];</code>
        * @deprecated se.locutus.proto.StopDataRequest.site_id is deprecated.
-       *     See messages.proto;l=307
+       *     See messages.proto;l=310
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearSiteId() {
@@ -31453,12 +31721,13 @@ java.lang.String defaultValue) {
       "se_wide_search\030\003 \001(\010\022\013\n\003lat\030\004 \001(\001\022\013\n\003lng" +
       "\030\005 \001(\001\022\031\n\021location_box_area\030\006 \001(\001\"C\n\022Sto" +
       "pSearchResponse\022-\n\tstop_data\030\001 \003(\0132\032.se." +
-      "locutus.proto.StopData\"\301\001\n\026WidgetLoadRes" +
+      "locutus.proto.StopData\"\351\001\n\026WidgetLoadRes" +
       "ponseData\022\r\n\005line1\030\001 \001(\t\022\r\n\005line2\030\002 \001(\t\022" +
       "\017\n\007minutes\030\003 \001(\t\022\017\n\007seconds\030\004 \001(\005\022\r\n\005col" +
       "or\030\005 \001(\005\0225\n\014traffic_type\030\006 \001(\0162\037.se.locu" +
       "tus.proto.NgTrafficType\022\024\n\014idle_message\030" +
-      "\007 \001(\t\022\013\n\003url\030\010 \001(\t\"U\n\021LoadErrorResponse\022" +
+      "\007 \001(\t\022\013\n\003url\030\010 \001(\t\022&\n\004site\030\t \001(\0132\030.se.lo" +
+      "cutus.proto.SiteId\"U\n\021LoadErrorResponse\022" +
       "/\n\nerror_type\030\001 \001(\0162\033.se.locutus.proto.E" +
       "rrorType\022\017\n\007message\030\002 \001(\t\"\202\001\n\030AllDepatur" +
       "esResponseData\022-\n\tstop_data\030\001 \001(\0132\032.se.l" +
@@ -31634,7 +31903,7 @@ java.lang.String defaultValue) {
     internal_static_se_locutus_proto_WidgetLoadResponseData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_se_locutus_proto_WidgetLoadResponseData_descriptor,
-        new java.lang.String[] { "Line1", "Line2", "Minutes", "Seconds", "Color", "TrafficType", "IdleMessage", "Url", });
+        new java.lang.String[] { "Line1", "Line2", "Minutes", "Seconds", "Color", "TrafficType", "IdleMessage", "Url", "Site", });
     internal_static_se_locutus_proto_LoadErrorResponse_descriptor =
       getDescriptor().getMessageTypes().get(8);
     internal_static_se_locutus_proto_LoadErrorResponse_fieldAccessorTable = new

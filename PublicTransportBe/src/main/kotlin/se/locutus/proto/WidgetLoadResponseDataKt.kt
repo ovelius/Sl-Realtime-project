@@ -237,9 +237,48 @@ public object WidgetLoadResponseDataKt {
     public fun clearUrl() {
       _builder.clearUrl()
     }
+
+    /**
+     * ```
+     * Echo back the siteId.
+     * ```
+     *
+     * `.se.locutus.proto.SiteId site = 9;`
+     */
+    public var site: se.locutus.proto.Ng.SiteId
+      @JvmName("getSite")
+      get() = _builder.getSite()
+      @JvmName("setSite")
+      set(value) {
+        _builder.setSite(value)
+      }
+    /**
+     * ```
+     * Echo back the siteId.
+     * ```
+     *
+     * `.se.locutus.proto.SiteId site = 9;`
+     */
+    public fun clearSite() {
+      _builder.clearSite()
+    }
+    /**
+     * ```
+     * Echo back the siteId.
+     * ```
+     *
+     * `.se.locutus.proto.SiteId site = 9;`
+     * @return Whether the site field is set.
+     */
+    public fun hasSite(): kotlin.Boolean {
+      return _builder.hasSite()
+    }
   }
 }
 @kotlin.jvm.JvmSynthetic
 public inline fun se.locutus.proto.Ng.WidgetLoadResponseData.copy(block: se.locutus.proto.WidgetLoadResponseDataKt.Dsl.() -> kotlin.Unit): se.locutus.proto.Ng.WidgetLoadResponseData =
   se.locutus.proto.WidgetLoadResponseDataKt.Dsl._create(this.toBuilder()).apply { block() }._build()
+
+public val se.locutus.proto.Ng.WidgetLoadResponseDataOrBuilder.siteOrNull: se.locutus.proto.Ng.SiteId?
+  get() = if (hasSite()) getSite() else null
 
