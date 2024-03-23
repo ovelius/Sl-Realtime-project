@@ -15,6 +15,7 @@ import jakarta.servlet.http.HttpServlet
 import jakarta.servlet.http.HttpServletRequest
 import jakarta.servlet.http.HttpServletResponse
 import net.UdpServer
+import readConfigFileData
 import se.locutus.proto.Ng
 import java.time.Clock
 import java.util.*
@@ -27,9 +28,10 @@ const val MENU_PATH = "/menu"
 const val STOPS_PATH = "/stops"
 const val DEPARTURE_PATH = "/departure"
 const val STATS_PATH = "/stats"
+const val CONFIG_PATH = "/config"
 const val LEGACY_PATH = "/NG"
 
-@WebServlet(urlPatterns = ["/", LEGACY_PATH, MENU_PATH, STOPS_PATH, STATS_PATH, DEPARTURE_PATH])
+@WebServlet(urlPatterns = ["/", LEGACY_PATH, MENU_PATH, STOPS_PATH, CONFIG_PATH, STATS_PATH, DEPARTURE_PATH])
 class MainServlet : HttpServlet() {
 
     private val mainComponent : MainComponent = DaggerMainComponent.create()
@@ -74,6 +76,11 @@ class MainServlet : HttpServlet() {
         request!!.setAttribute("hourSamples", hourSamples)
         request!!.setAttribute("backendHourSamples", backendHourSamples)
         request.getRequestDispatcher("./stats.jsp").forward(request, response)
+    }
+
+    private fun doConfigGet(request: HttpServletRequest?, response: HttpServletResponse) {
+        request!!.setAttribute("configData", readConfigFileData())
+        request.getRequestDispatcher("./config.jsp").forward(request, response)
     }
 
     private fun doDepartureGet(request: HttpServletRequest?, response: HttpServletResponse) {
@@ -144,6 +151,9 @@ class MainServlet : HttpServlet() {
                 STATS_PATH -> {
                     doStatsGet(request, response)
                 }
+                CONFIG_PATH -> {
+                    doConfigGet(request, response)
+                }
                 else -> {
                     response.sendRedirect(MENU_PATH)
                 }
@@ -173,6 +183,13 @@ class MainServlet : HttpServlet() {
 
     @kotlin.Throws(ServletException::class, java.io.IOException::class)
     protected override fun doPost(request: HttpServletRequest?, response: HttpServletResponse) {
+        if (CONFIG_PATH == request!!.servletPath) {
+            val json = request!!.getParameter("config")
+            handler.configProvider.storeNew(json)
+            request!!.setAttribute("configData", readConfigFileData())
+            request.getRequestDispatcher("./config.jsp").forward(request, response)
+            return
+        }
         try {
             reportStat("http_request")
             val protoRequest = parseRequest(request!!)

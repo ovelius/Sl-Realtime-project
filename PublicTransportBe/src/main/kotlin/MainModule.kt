@@ -16,20 +16,38 @@ private val configFileName = "${System.getProperty("user.home")}/public_transpor
 const val CONFIG_RESOURCE = "config.json"
 
 fun configFromResourceFile() : Ng.ServerSideConfig {
-    val resource = MainModule::class.java.getResource(CONFIG_RESOURCE)!!
+    val fileData = readConfigFileData()
     val file = File(configFileName)
+    if (!file.exists()) {
+        reportStat("Reading config resource, rewriting to $configFileName :)")
+        file.writeText(fileData)
+    }
+    return configFromData(fileData)
+}
+
+fun configFromData(data : String) : Ng.ServerSideConfig {
+    val newConfig = Ng.ServerSideConfig.newBuilder()
+    JsonFormat.parser().merge(data, newConfig)
+    return newConfig.build()
+}
+
+fun readConfigFileData() : String {
+    val file = File(configFileName)
+    val resource = MainModule::class.java.getResource(CONFIG_RESOURCE)!!
     var fileData = resource.readText(Charsets.UTF_8)
     if (file.exists()) {
         reportStat("Reading config from file $configFileName")
         fileData = file.readText(Charsets.UTF_8)
     }
-    val newConfig = Ng.ServerSideConfig.newBuilder()
-    JsonFormat.parser().merge(fileData, newConfig)
-    if (!file.exists()) {
-        reportStat("Reading config resource, rewriting to $configFileName :)")
-        file.writeText(fileData)
-    }
-    return newConfig.build()
+    return fileData
+}
+
+fun writeConfigReturnNew(jsonConfig : String) : Ng.ServerSideConfig {
+    // Parse the json first before storing it.
+    val parsed = configFromData(jsonConfig)
+    val file = File(configFileName)
+    file.writeText(jsonConfig)
+    return parsed
 }
 
 fun calculateDistanceInMeters(

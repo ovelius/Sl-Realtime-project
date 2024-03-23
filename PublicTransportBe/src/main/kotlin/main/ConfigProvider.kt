@@ -4,6 +4,7 @@ import configFromResourceFile
 import se.locutus.proto.Ng
 import se.locutus.proto.variableSetting
 import se.locutus.reportStat
+import writeConfigReturnNew
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -17,6 +18,10 @@ class ConfigProvider(var config : Ng.ServerSideConfig) {
     fun reload() {
         config = configFromResourceFile()
         reportStat("Loaded ${legacyCount()} legacy mappings.")
+    }
+
+    fun storeNew(jsonConfig : String) {
+       config = writeConfigReturnNew(jsonConfig)
     }
 
     fun operatorIconUrl(operator: Ng.ResRobotOperatorEnum) : String? {

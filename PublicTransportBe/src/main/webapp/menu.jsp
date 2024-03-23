@@ -36,6 +36,7 @@ $(document).ready(function(){
   <li><a href="./operators" target="content">Operators</a></li>
   <li><a href="./stops.jsp" target="content">Find stop</a></li>
   <li><a href="./exceptions.jsp" target="content">Exceptions</a></li>
+  <li><a href="./config" target="content">Config</a></li>
   <li><a href="./stats?reload_config" target="content">Reload config</a></li>
 </ul>
 
