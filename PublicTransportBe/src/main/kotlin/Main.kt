@@ -60,6 +60,10 @@ fun main2(args: Array<String>) {
 }
 fun main(args: Array<String>) {
     val config = ConfigProvider()
+
+    println("Found ${config.legacyCount()} legacy mapping!")
+    Thread.sleep(5000)
+
     val p : MainComponent = DaggerMainComponent.create()
     val handler = p.getMainHandler()
     // prepTables(p.getConnectionProvider().get())
@@ -91,6 +95,10 @@ fun main(args: Array<String>) {
             continue
         }
 
+      //  if (legacy.sid != 4210L && legacy.sid != 9629L) {
+       //     continue
+     //   }
+
         // Check only subway...
        // if (!hasLegacyTrafficType(Ng.NgTrafficType.TRAIN, legacy.trafficTypes)) {
        //     print("!t")
@@ -98,7 +106,7 @@ fun main(args: Array<String>) {
        // }
 
         val departures = checkHasDepartures(legacy.sid, connection)
-        if (departures <= 2) {
+        if (departures <= 1) {
             if (departures == 0L) {
                 print("0")
             } else {
@@ -129,7 +137,7 @@ fun main(args: Array<String>) {
                 mapStops[legacy.sid] = bestMatch.stopData.site.strSiteId
             }
 
-            if (handled++ > 80) break
+            if (handled++ > 220) break
         }
     }
 

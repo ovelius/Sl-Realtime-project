@@ -16,6 +16,7 @@ class ConfigProvider(var config : Ng.ServerSideConfig) {
 
     fun reload() {
         config = configFromResourceFile()
+        reportStat("Loaded ${legacyCount()} legacy mappings.")
     }
 
     fun operatorIconUrl(operator: Ng.ResRobotOperatorEnum) : String? {
@@ -47,6 +48,10 @@ class ConfigProvider(var config : Ng.ServerSideConfig) {
 
     fun legacyMapping(sid : Long) : String? {
         return config.legacyStopMappingMap[sid]
+    }
+
+    fun legacyCount() : Int {
+        return config.legacyStopMappingCount
     }
 
     fun overrideIntVariableForTest(key : String, value : Int) {
